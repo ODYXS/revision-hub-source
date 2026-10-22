@@ -1,0 +1,181 @@
+# Revision Hub: project guide for Claude Code
+
+These are free revision websites for the EDHEC BBA1 courses, made by Zadig Colin for his classmates. Malo maintains them.
+
+- **Live site:** https://midterms-revison.netlify.app/. The address really is spelled "revison".
+- **Deploy:** Netlify deploys the site from the private GitHub repo `ODYXS/revision-hub`. That repo contains **only the build output**, which is `website/revision-hub/` here.
+- **Tech:** plain HTML/CSS/vanilla JS. There is no framework and no bundler, and each page ships as one self-contained HTML file.
+- **Language:** the interface text and course content are in English. The user talks to you in English or French.
+
+| Page | Site | Course |
+|---|---|---|
+| `index.html` | Revision Hub | Landing page with links to the 3 sites, reviews section, share button |
+| `ccs.html` | CCS Revision Desk | Composition & Communication Skills (academic writing, grammar) |
+| `sgc.html` | SGC Loop Lab | Societal and Global Challenges (systems thinking, causal loop diagrams) |
+| `accounting.html` | IT-4U Ledger Lab | Financial Accounting (journal entries, VAT, statements; IT-4U = the course case company) |
+
+## Commands
+
+```
+npm install                                   # once: dev server dependency (@netlify/blobs)
+pip install playwright                        # once: browser tests
+python -m playwright install chromium         # once
+python build_site.py                          # build -> website/revision-hub/ (+ website/revision-hub.zip)
+node dev/devserver.mjs                        # local site on http://localhost:8766 (fake AI, local reviews)
+python tests/run_all.py                       # all checks (starts its own dev server per suite)
+python tests/run_all.py full_cases            # only suites whose file name contains "full_cases"
+```
+
+You need Python 3.10+ and Node.js 22+ on PATH. On Windows, use `python` or `py`.
+
+**Always build, then run the tests, before saying a change is done.** Check phone widths 360 and 390 px, as well as 1280 px desktop.
+
+## Layout
+
+```
+build_site.py          the build: concatenates each site's head + JS files into one page, adds shared blocks
+hub_template.html      the hub page ({{UPDATED}} = build date)
+ccs/site/              CCS: p1_head.html (HTML+CSS), p2_data1-5.js (content), p3_app.js (app)
+sgc/site/              SGC: h_head.html, d1_diagrams d2_content d3_practice d4_more (content), e1_engine e2_causal e3_views (app)
+fa/site/               Accounting: h_head.html, f1_data (accounts, IT-4U case, flashcards), f2_engine (helpers, router, runner),
+                       f3_views (Learn, trainer, spot the error, mini-cases, MCQ, drills, calculators),
+                       f4_cases (full-case builder fxCase + rules), f5_casedata (the 10 full cases), f6_full (full-case UI + grading)
+ask/                   Ask AI: ask.mjs (Netlify Function), ask_client.js + ask.css (chat panel), kb_build.js (builds course notes kb.mjs)
+fb/                    feedback.js + feedback.css (reviews strip/section + price survey), reviews.mjs (Function), reviews-admin.html
+i18n/                  DORMANT interface translation (see below)
+dev/devserver.mjs      local stand-in for Netlify used by the tests
+tests/                 run_all.py + Playwright suites + fullcase_data_test.js (node)
+course-material/       text extracted from the course slides/PDFs (ccs: sessions 1-5 + grammar sheets; sgc: sessions 1-6)
+website/revision-hub/  BUILD OUTPUT = what goes to GitHub/Netlify. Never edit by hand: the build overwrites it.
+```
+
+The build owns `website/revision-hub/{public, netlify, netlify.toml, package.json}`. It clears only those, so a `.git` folder there survives a rebuild.
+
+## How the page code works (match it when editing)
+
+- **Engine:** each site is one global script (no modules). It has these helpers:
+  - `h(tag, props, ...kids)` creates elements; `s()` creates SVG.
+  - `props.text` sets textContent, `props.class` sets the class, `onclick` etc. attach listeners.
+  - `null`/`false` children are skipped.
+- **Router:**
+  - `VIEWS[name]` returns a node for `#name`. `render()` runs on `hashchange`.
+  - Tabs are the `.tab[data-view]` buttons in the head HTML.
+  - Accounting maps the old `#case` to `#full`.
+- **State:**
+  - The object `S` is saved with `save()` to localStorage under a versioned key: `ccs-revision-desk-v1`, `sgc-loop-lab-v1`, `it4u-ledger-lab-v1`.
+  - **Never rename these keys**, or students lose their progress. Add new fields with defaults instead.
+  - Other keys: `fb-v1` (survey/review state) and `ask-ai-v1` (daily AI count). The hub reads the site keys to show "Your progress".
+- **Theme:** `S.theme` is system, light or dark, applied through `data-theme` on `<html>`. Colors are CSS variables, so keep both themes working.
+- **Quiz-finish events:** the code calls `window.trackEvent(id, 'Finished: ' + id)` with these ids: `ccs-mock-mcq`, `ccs-practice-quiz`, `sgc-practice-quiz`, `sgc-mixed-test`, `fa-mcq`, `fa-mini-case`, `fa-full-case`.
+  - `fb/feedback.js` wraps `trackEvent` to show the price survey, so keep these ids.
+  - If `GOATCOUNTER` is set in `build_site.py`, the same events go to GoatCounter analytics. It is off now.
+- **No external scripts:** no CDNs and no extra libraries. Only Google Fonts (already in the heads).
+- **Style:**
+  - Short, plain UI copy.
+  - Real `<button>`s, aria labels and visible focus.
+  - No horizontal scroll at 360 px.
+  - The left-side floating "Ask AI" button must not hide controls.
+
+## Course rules (important for content)
+
+### Financial Accounting
+- **Accounts:** use only the accounts in `ACCT` (`fa/site/f1_data.js`).
+  - These were removed because the class hasn't covered them: Salaries Payable, Interest Payable, Fees Expense, Supplies Expense, Unearned Revenue, Prepaid Expenses. Don't bring them back unless the user says they've been taught.
+  - Insurance Expense stays.
+- **Rules:**
+  - VAT 20%. Revenue and expenses are recorded excluding VAT; receivables and payables include VAT.
+  - No VAT on salaries, loans, interest or capital.
+  - Interest = principal × rate × months/12.
+  - Straight-line depreciation by months used; land is not depreciated.
+  - Corporate income tax = 25% of profit before tax, recorded last.
+  - Year-end VAT: Output VAT − Input VAT gives VAT Payable or VAT Receivable.
+- **Full cases:**
+  - 10 made-up companies (BrightPixel Studio … SkyLens Drones), at levels 1–4, each taking about an hour at most and written like the IT-4U worksheet.
+  - Build them with the `fxCase` helpers in `f4_cases.js`; the data lives in `f5_casedata.js`.
+  - Scoring: +1 per correct journal line, −1 per extra line (an entry can't go below 0), +1 per correct statement figure. The result is a % out of 100.
+  - After editing cases, run `node tests/fullcase_data_test.js`. It checks balance, allowed accounts and statements, and must print `ALL OK`.
+
+### CCS and SGC
+Questions and cards must stay faithful to `course-material/`. Don't invent course facts.
+
+## Backend (Netlify)
+
+### Ask AI
+- **Endpoint:** `netlify/functions/ask/ask.mjs` handles `POST /api/ask`.
+- **Groq models:** tried in order: `openai/gpt-oss-120b`, then `qwen/qwen3.8-27b`, then `openai/gpt-oss-20b`. The optional env var `GROQ_MODEL` forces one first.
+- **Environment:** needs the env var `GROQ_API_KEY`, set as a secret on Netlify. Never put it in files.
+- **How answers are built:** the function picks the relevant notes from `kb.mjs`, which `ask/kb_build.js` generates from the course data at build time.
+- **System prompt rules:**
+  - reply in the student's language;
+  - keep course terms in English;
+  - no LaTeX (the client also converts any LaTeX to plain text);
+  - stick to the allowed accounting accounts.
+- **Limits:**
+  - 30 requests/min per IP (Netlify rate-limit config);
+  - 30 questions/day per device (client side);
+  - origin check, questions capped in length.
+- **Dev server:** fakes Groq. Questions containing BUSY, FALLBACK, LATEX or BADKEY trigger the test paths.
+
+### Reviews
+- **Endpoint:** `netlify/functions/reviews/reviews.mjs` handles `/api/reviews`, stored in the Netlify Blobs store `reviews`.
+- **GET:** returns the list and stats.
+- **POST:** adds a review.
+  - Stars 1–5, text ≤ 400 characters, first name ≤ 30 characters.
+  - Links are rejected. The honeypot field `website` drops bots.
+- **DELETE:** needs the header `x-admin-key` equal to the env var `REVIEWS_ADMIN_KEY` (12+ characters).
+- **Policy:** reviews are public and appear instantly. They are removed only if they're spam or insults; this was the user's choice "so it stays truthful".
+- **Admin page:** `/reviews-admin.html` (noindex, not linked).
+
+### Price survey
+- **Form:** Netlify Forms, form `willingness-to-pay`. The fields are price, why, course, test, score and page.
+  - The JS posts it URL-encoded to `/`.
+  - A hidden static copy of the form sits in each page so Netlify detects it. "Enable form detection" must be on in Netlify.
+- **When it shows:** after a finished quiz, **once per device**. "Not now" shows it again 3 quizzes later.
+
+### Netlify free plan
+- 300 credits/month. **Each production deploy costs 15 credits.** If credits run out, the whole site goes offline until the next month.
+- Group changes into one push, and ask the user before pushing.
+- Form submissions are free.
+
+## Deploying
+
+The user uploads the contents of `website/revision-hub/` to the GitHub repo, either by drag-and-drop in the GitHub web page or with git. Netlify then redeploys automatically.
+
+To push with git, set the folder up once:
+
+1. Delete `website/revision-hub/`.
+2. Run `git clone https://github.com/ODYXS/revision-hub.git website/revision-hub`.
+3. Run `python build_site.py`. The build keeps `.git`.
+
+After that, each release is: build, then `python tests/run_all.py`, then `git -C website/revision-hub add -A`, then commit, then push. Only push when the user asks.
+
+Settings at the top of `build_site.py`:
+
+- `WEBSITE_URL`
+- `GOATCOUNTER`
+- `SITES` (meta descriptions)
+- `ASK` (example questions per course)
+- `I18N_ON` / `I18N_LANGS`
+
+## Dormant: interface translation
+
+`i18n/` holds a runtime translator, `i18n.js`. It swaps interface strings in the DOM with a MutationObserver and adds a globe language menu; course content never translates.
+
+- **Status:** it was built, then **switched off at the user's request** (`I18N_ON = False`). Don't turn it on unless asked.
+- **Dictionaries:** they are in `i18n/out/<lang>.json`.
+  - `fr` was reviewed.
+  - `es`, `it`, `ko`, `zh`, `nl`, `tr` and `ar` are machine translations that haven't been reviewed.
+  - `ui_strings.json` is the English source list (718 strings, with context).
+- **Turning it back on:**
+  1. Set `I18N_ON = True` and list the languages in `I18N_LANGS`.
+  2. Run `node i18n/validate.cjs fr` to check a dictionary.
+  3. Run `tests/french_ui_test.py`, which tests the French version.
+  - New interface strings must be added to `ui_strings.json` and every dictionary.
+
+## Ideas discussed, not built (don't build without being asked)
+
+- **Paid "exam pass" / freemium:** Stripe Checkout, plus accounts (Netlify Identity), plus server-gated features. The candidates were more AI questions, AI essay feedback for CCS, all full cases, and unlimited generators.
+  - Payment needs a legal status: micro-entrepreneur in France.
+- **Ads:** these need a custom domain (AdSense refuses `*.netlify.app`) and a certified cookie-consent banner. Expected revenue is tiny.
+- **Copyright caution:** much of the content comes from EDHEC course material. Don't charge for it without permission. Paid features should be original: AI features, the made-up cases, the generators.
+- **"Coming soon" on the hub:** a Macroeconomics site.

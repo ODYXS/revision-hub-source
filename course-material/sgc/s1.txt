@@ -1,0 +1,602 @@
+Societal and global challenges
+
+Session 1: Introduction to the course format and
+to systems thinking
+
+                                         September 2026
+Learning objectives for this session
+
+
+
+
+By the end of today's session, you should be able to:
+
+■ understand the practicalities of the course;
+■ recognize the complexity of the challenges facing our societies, using the
+  example of heatwaves, which are occurring increasingly often;
+■ understand the usefulness of a systems approach for better understanding and
+  addressing such challenges;
+■ master several key concepts in systems thinking: “causal diagram,” “feedback
+  loop,” and “unintended consequence.”
+
+
+
+
+                                                                                 2
+Agenda
+
+
+
+
+1. Course presentation and practical information
+
+2. Applying systems thinking to the heatwaves of summer 2026
+
+3. Preview of the next session
+
+
+
+
+                                                               3
+Course presentation
+and practical
+information
+Course structure and learning objectives (1/2)
+
+
+
+This course consists of nine two-hour sessions, for a total of 18 hours.
+■ One session will be devoted to the “2tonnes workshop” (atelier 2 tonnes);
+■ The other eight sessions will alternate between full-cohort and half-cohort classes (the
+  latter including at least one group exercise).
+
+By the end of this course, you will have acquired:
+■ Fundamental knowledge of the main environmental and social challenges facing our
+  societies;
+■ An understanding of how these challenges influence one another;
+■ An understanding of how economic activity affects these challenges and is, in turn,
+  affected by them;
+■ Mastery of key concepts (such as “sustainable development”) and frameworks (such as
+  “Doughnut Economics”) for understanding these challenges holistically.
+
+
+                                                                                             5
+Course structure and learning objectives (2/2)
+
+
+
+
+This course will also introduce you to tools that are essential not only for understanding
+these issues, but also for managing the complex problems that a 21st-century manager
+will inevitably face:
+
+
+■ Systems thinking;
+■ Critical analysis of sources and data.
+
+
+
+
+                                                                                             6
+Course assessment
+
+
+Group work (session 6)
+20% of the grade
+Expectations:
+► Listen carefully during sessions 1–5;
+► Review the slides from these sessions;
+► Attend and participate actively in the group work.
+
+Individual examination organized by the Hub
+80% of the grade
+Expectations:
+► Master all course content (slides from sessions 1–8);
+► Be especially able to define the key concepts and
+  understand the lessons drawn from the empirical
+  research presented in class.
+
+
+
+                                                          7
+Classroom rules: the use of any digital device is prohibited unless required for
+an exercise and authorized by the instructor.
+
+
+
+
+                                                                                   8
+Course presentation and practical information
+
+
+
+
+                            Do you have any questions? Do you have any
+                       ?
+                                specific expectations for this course?
+
+
+
+
+                                                                         9
+Applying systems
+thinking to the
+heatwaves of summer
+2026
+Discussion
+
+
+
+
+                 How have the heatwaves we have just experienced
+             ?          affected you or those close to you?
+
+
+
+
+                                                                   11
+ Terminology (as used by the France’s meteorogological service)
+                                                                                        “Heat events”
+
+
+
+
+                 “Heat spike”                                                             “Heatwave”                                        “Severe Heatwave”
+ A brief episode (24 to 48 hours)                                            A prolonged period during                                          (canicule)
+ during which temperatures are                                                which temperatures are                                   A prolonged period (at least 3
+   well above seasonal norms,                                               abnormally high nationwide.                               consecutive days) during which
+      locally or nationwide.                                                                                                          temperatures are very high, day
+                                                                                                                                      and night, locally or nationwide.
+
+
+
+                                                                         The national thermal indicator1 is                           Temperature and duration thresholds
+                                                                         •  ≥ 25.3°C for 1 day                                        vary by department:
+                                                                         •  ≥ 23.4°C for at least 3 days
+                                                                                                                                       Nord (e.g., Lille):
+                                                                                                                                       •  Maximum temperatures > 33°C
+                                                                                                                                       •  Minimum temperatures > 18°C
+                                                                                                                                      Haute-Garonne (e.g., Toulouse):
+                                                                                                                                      •   Maximum temperatures > 36°C
+                                                                                                                                      •   Minimum temperatures > 21°C
+1 Average minimum and maximum temperatures over 24 hours across 30 weather stations in France. On this basis, June 24, 2026 was the
+
+hottest day recorded since 1947: NTI = 30°C.
+Sources: https://meteofrance.com/; https://canicule-france.fr/
+
+
+
+                                                                                                                                                                        12
+Meteorologists are observing earlier, more frequent, longer, and more
+severe heatwaves
+
+
+■    Of the 54 heatwaves recorded since 1947, two-
+     thirds have occurred in the 21st century and                                                       The frequency of heat waves has been increasing since the 2000s.
+     more than half since 2010 (in just 15 years).
+■    Since 2000, a heatwave has occurred almost
+     every year—and sometimes several times a
+     year—compared with only one summer in five
+     before 1989.
+■    Climatologists expect this trend to intensify:
+     -    The number of heatwave days will increase
+          fivefold by 2050.
+     -    Heatwaves will continue to occur earlier and
+          become more severe.
+                                                                                                  Each bubble represents a heat wave.
+                                                                                                  • The higher the bubble, the more intense the event (maximum temperature reached).
+                                                                                                  • The larger the bubble, the more severe the event was (total heat accumulated over the entire
+                                                                                                     duration of the event).
+
+
+
+
+Source: https://meteofrance.com/meteo-a-z/canicule-pic-ou-vague-de-chaleur-quelles-differences.
+
+
+
+                                                                                                                                                                                               13
+Discussion
+
+
+
+
+                 What is causing heatwaves to become more
+             ?
+                            frequent and severe?
+
+
+
+
+                                                            14
+Answer: global warming driven by rising GHG concentrations in the
+atmosphere
+
+
+■ Global warming refers to the increase in the planet's average temperature.
+
+■ It is caused by rising concentrations of greenhouse gases (GHGs), including carbon
+  dioxide (CO₂), in the atmosphere.
+
+■ Climate change is a broader concept encompassing all climate transformations—not
+  only temperature, but also humidity, precipitation, the frequency of extreme weather
+  events, and more.
+
+■ Climate change is one of the major environmental challenges we will address in
+  sessions 3 and 4.
+
+
+
+
+                                                                                         15
+Discussion
+
+
+
+
+                 Form groups of 4–5 students with those seated near you
+                 and identify at least five consequences of increasingly
+                 frequent and severe heatwaves:
+                 -   Environmental consequences if your group is seated to
+             ?       the instructor's left;
+                 -   Social consequences if your group is seated in the middle
+                     of the classroom;
+                 -   Economic consequences if your group is seated to the
+                     instructor's right.
+
+
+
+
+                                                                                 16
+Environmental, social, and economic consequences reported in the press
+
+
+
+
+                                                                         17
+The consequences are numerous and varied
+
+
+
+Examples of environmental    Examples of social             Examples of economic
+consequences:                consequences:                  consequences:
+
+•   Marine heatwaves         •   Disruption to daily life   •   Lower agricultural yields
+•   Soil drying              •   Effects on physical and    •   Reduced workplace
+•   Water scarcity               mental health                  productivity
+•   Forest fires             •   Higher mortality           •   Higher prices (e.g., food,
+                             •   Worsening of some forms        energy, water, insurance)
+•   Vegetation stress
+    (stomatal closure)           of poverty                 •   Disruption to tourism and
+                             •   Pressure on healthcare         the rise of new tourist
+•   Biodiversity loss                                           destinations
+                                 services
+•   Declining air quality                                   •   Transport disruption
+                             •   Deteriorating working
+•   …                            conditions                 •   …
+                             •   …
+
+
+
+                                                                                             18
+Discussion
+
+
+
+
+                       Are some of these consequences
+             ?
+                 interconnected? If so, which ones, and why?
+
+
+
+               How could these connections be represented to
+             ?       better understand the implications of
+                increasingly frequent and intense heatwaves?
+
+
+
+                                                               19
+A “causal diagram” (or “causal loop diagram”) represents the cause-
+and-effect relationships involved in a phenomenon such as this one
+
+
+
+■ The causes and consequences of increasingly frequent                                            …       +
+  and severe heatwaves can be viewed as a system.
+                                                                                                      +
+
+                                                               +
+                                                                      …                           …
+
+   System = a set of interacting elements                                     +           +
+                                                                          Key indicator of a
+                                                                           phenomenon
+
+■ A causal diagram is a visual representation of the                  +                       +
+
+  variables in such a system and the cause-and-effect                 …                           …
+  relationships between them.                                             +
+
+                                                                      …             -
+                                                                      +
+
+                                                                      …
+
+
+
+
+                                                                                                              20
+Key elements of a causal diagram (1/4)
+
+
+
+
+                                                                                                       + or −
+                                            Variable A                                                                       Variable B
+
+
+         The arrow indicates an influence (a cause-and-effect relationship)
+         The sign (+ or −) indicates whether the variables move in the same direction (+)
+          or in opposite directions (−).1
+         This link is to be interpreted “all else being equal” (i.e., assuming that other
+          variables that may also influence B remain unchanged).
+
+
+
+
+1 Here we use simple causal diagrams, assuming that the signs remain unchanged regardless the values of the variables (and setting aside more complex relationships, such as when B varies with A along a
+
+bell-shaped curve).
+
+
+                                                                                                                                                                                                            21
+Key elements of a causal diagram (2/4)
+
+Example:
+
+                        Attention level in                             +
+                                                                           Grades achieved
+                              class
+
+         “All else being equal (= setting aside other factors), the more attentive a student is in class, the
+                                             higher their grades will be.”
+
+Cause-and-effect links can generally be specified in greater detail:
+
+               Attention level in            +   Mastery of course             +
+                                                                                     Grades achieved
+                     class                           content
+
+A causal diagram can also be expanded with additional factors:
+
+               Attention level in
+                     class                   +
+                                                 Mastery of course             +     Grades achieved
+                                                     content
+                Study intensity              +                                 -
+                                                  Exam difficulty
+
+                                                                                                                22
+Key elements of a causal diagram (3/4)
+
+
+Further analysis of cause-and-effect relationships may suggest the existence of “feedback loops”:
+
+
+
+                                             +                                -
+                              Motivation                Parental reprimands
+
+
+
+
+      +    Attention level in
+                 class                 +
+                                           Mastery of course         +    Grades achieved
+                                               content
+            Study intensity            +                              -
+      +
+                                            Exam difficulty
+
+
+
+
+                                                                                                    23
+Key elements of a causal diagram (4/4)
+
+
+
+Feedback loop
+= a mechanism through which the consequences of a phenomenon act on its cause
+= an influence process in which a change in one variable causes a change in a second variable, which
+in turn affects the value of the initial variable.
+
+
+
+                          + or −
+
+
+                         Variable A                               Variable B
+
+                                                                         + or −
+
+
+
+
+                                                                                                       24
+Returning to the heatwave example (a non-exhaustive causal diagram)
+
+                                                     +
+                                                          GHG concentration in
+                                                            the atmosphere
+                                                     -
+                                                                        +
+                                                                Global average
+                                                                 temperature
+                                                                        +
+                                                           Heatwave frequency
+                                                                                                                      Monetary poverty rate
+                                                              and severity
+
+                                             +                                             +                                      +
+                                                                                    -                             +
+                          Level of soil drying                                           Indoor temperatures           Energy poverty rate
+                                                                                                                  +
+                      +                          +                                                   +
+
+                                                                                         Air-conditioning use     +     Health problems
+       Vegetation stress                             Forest fires
+
+
+                                                                            +                        +
+                -                                           +
+                                                                                +
+        CO₂ absorption                           CO₂ emissions                          Electricity consumption          Legend
+                                                                                    -
+                                                                                                                                  Environmental variables
+                                                                                                      +
+                                                                                                                                  Social variables
+
+                                                                                            Electricity price
+                                                                                                                                  Economic variables
+
+
+
+                                                                                                                                                            25
+In this example, note the presence of positive and negative “feedback
+loops”…
+
+                                                       +
+Positive (or “reinforcing”) feedback
+                                                 Global average
+loop: tends to amplify the change in                              (+)     Soil drying
+                                                  temperature
+the initial variable
+                                                                                 +
+
+
+
+                                                       -
+Negative (or “balancing”) feedback
+loop: tends to attenuate the change                Electricity
+                                                                  (-)   Electricity price
+                                                 consumption
+in the initial variable
+                                                                                 +
+
+Note (“loop polarity rule”):
+The “sign rules” determines the nature of a feedback loop:
+ Only “+” signs: positive feedback
+ An even number of “−” signs: positive feedback
+ An odd number of “−” signs: negative feedback
+
+                                                                                            26
+…as well as an unintended consequence.
+
+
+Unintended consequence (effet pervers)
+= an undesirable and problematic, or even counterproductive, effect of a behavior or
+measure adopted to adapt to a problem or attempt to solve it
+
+
+                                                         Unintended
+                                                         consequence
+
+                      +
+
+               Global average      +      Indoor         + Air-conditioning
+                temperature            temperatures              use
+
+                                             -
+
+                                                              Desired effect
+                                                                                       27
+Considering possible measures
+
+
+■ As we will see in session 2 through the example of the “Meadows report,” one
+  function of causal diagrams is to support simulations that estimate how certain
+  variables may evolve under different scenarios.
+
+■ They can also help us consider measures that could improve the situation or, at
+  least, limit future problems.
+
+
+
+
+                        What measures could a government take to limit
+                      ? the effects of heatwaves? Would these measures
+                          have drawbacks? If so, what would they be?
+
+
+
+                                                                                    28
+Examples of possible measures
+
+■ Limit the increase in health risks caused by rising indoor temperatures by subsidizing widespread
+  use of air conditioners (but this would have the major drawback of reinforcing the unintended
+  increase in CO₂ emissions!).
+■ Strengthen guidance on AC use (e.g., “limit indoor cooling to 26°C”).
+■ Promote lower-emission alternatives to air conditioning (building insulation, urban greening, solar
+  shading, etc.).
+■ Limit the rise in energy poverty by providing low-income households with assistance for part of their
+  energy expenses (e.g., “energy vouchers”(chèques énergie)).
+■ Adopt measures to prevent and fight forest fires.
+■ Continue the policy of decarbonizing electricity (comparatively low-carbon in France but much less
+  so in other countries).
+■ …
+
+Note: These are “macro”-level measures—that is, measures taken at a broader, societal level.
+Measures can also be taken at the “meso” (organizational) and “micro” (individual) levels.
+
+
+
+
+                                                                                                        29
+Conclusion
+
+ The increasing frequency and severity of heatwaves pose a complex challenge for our
+  societies.
+ This complexity stems in particular from the diversity of environmental, social, and
+  economic causes and consequences, and from the interactions among them.
+ Accounting for this complexity is essential if we are to develop measures—or
+  combinations of measures—suited to this type of challenge.
+ Systems thinking enables us to understand such a challenge in all its complexity. As a
+  holistic approach, it considers a phenomenon as a whole and accounts for its many causes
+  and effects.
+ Systems thinking is an excellent antidote to our tendency to reason linearly and seek a
+  single cause: we generally look for one main cause, then for a solution that can eliminate
+  it. This way of thinking is reassuring because it simplifies reality and enables rapid action.
+  But it becomes inadequate or even counterproductive when the challenge is complex.
+ The causal diagram is an essential tool of systems thinking.
+
+
+                                                                                               30
+Preview of the next
+session
+The concept of “sustainable development”
+
+
+
+
+There is now a well-established concept that expresses our societies' ambition to address
+the various challenges we face satisfactorily, while accounting for the multiplicity and
+interdependence of environmental, social, and economic factors: “sustainable
+development.”
+
+In session 2:
+ We will define this concept;
+ We will examine its origins;
+ We will discuss why our societies struggle to achieve the ambition of sustainable
+  development.
+
+
+
+
+                                                                                            32
+Thank you for your
+    attention!
+
+                     33
+

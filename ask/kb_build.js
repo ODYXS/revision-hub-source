@@ -1,0 +1,80 @@
+// Builds the course notes used by the "Ask AI" function: node ask/kb_build.js <out.mjs>
+const fs = require('fs'), vm = require('vm'), path = require('path');
+const ROOT = path.join(__dirname, '..');
+const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+function load(src, names) { const ctx = {}; vm.createContext(ctx); vm.runInContext(src + `\nthis.__ = {${names.join(',')}};`, ctx); return ctx.__; }
+const fmt = x => (Math.round((x + Number.EPSILON) * 100) / 100).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const clean = s => String(s).replace(/\s+/g, ' ').replace(/([.!?:;])\.(?=\s|$)/g, '$1').replace(/\s+\./g, '.').trim();
+function chunk(docs, title, text, max = 900) {
+  text = clean(text); if (!text) return;
+  if (text.length <= max) { docs.push({ t: title, x: text }); return; }
+  const parts = text.split(/(?<=[.;!?])\s+/); let cur = '';
+  for (const p of parts) { if ((cur + ' ' + p).length > max && cur) { docs.push({ t: title, x: cur.trim() }); cur = ''; } cur += ' ' + p; }
+  if (cur.trim()) docs.push({ t: title, x: cur.trim() });
+}
+const card = (c, topics) => [c.must, ...(c.table || []).map(r => r.join(': ')), ...(c.bullets || [])].filter(Boolean).join('. ');
+const quizDoc = (docs, topics, [tp, q, right, , ex]) => chunk(docs, `${topics[tp] || 'Course'} · quiz`, `Question: ${q} Answer: ${right}. ${ex || ''}`);
+
+/* ---------- CCS ---------- */
+function ccs() {
+  const D = load(['ccs/site/p2_data1.js', 'ccs/site/p2_data2.js', 'ccs/site/p2_data3.js', 'ccs/site/p2_data4.js', 'ccs/site/p2_data5.js'].map(rd).join('\n'), ['TOPICS', 'FLASH', 'KEYCARDS', 'QUIZ', 'DRILLS', 'QUIZ_NEW']);
+  const docs = [], T = D.TOPICS;
+  D.KEYCARDS.forEach(c => chunk(docs, `${T[c.t] || ''} · ${c.title}`, card(c)));
+  D.FLASH.forEach(([tp, q, a]) => chunk(docs, `${T[tp] || 'Course'} · flashcard`, `${q} ${a}`));
+  [...D.QUIZ, ...D.QUIZ_NEW].forEach(q => quizDoc(docs, T, q));
+  D.DRILLS.forEach(d => chunk(docs, `${T[d.t] || 'Course'} · ${d.title}`, `${d.desc || ''} Examples: ` + (d.items || []).map(it => Array.isArray(it) ? `"${it[0]}" → ${it[1]}${it[2] ? ' (' + it[2] + ')' : ''}` : '').join('; ')));
+  return docs;
+}
+/* ---------- SGC ---------- */
+function sgc() {
+  const D = load(['sgc/site/d1_diagrams.js', 'sgc/site/d2_content.js', 'sgc/site/d3_practice.js', 'sgc/site/d4_more.js'].map(rd).join('\n'), ['DIAGRAMS', 'TOPICS', 'KEYCARDS', 'FLASH', 'QUIZ', 'DRILLS', 'TIMELINE']);
+  const docs = [], T = D.TOPICS;
+  D.KEYCARDS.forEach(c => chunk(docs, `${T[c.t] || ''} · ${c.title}`, card(c)));
+  D.FLASH.forEach(([tp, q, a]) => chunk(docs, `${T[tp] || 'Course'} · flashcard`, `${q} ${a}`));
+  D.QUIZ.forEach(q => quizDoc(docs, T, q));
+  D.DIAGRAMS.forEach(d => {
+    const lab = Object.fromEntries(d.nodes.map(n => [n[0], n[1]]));
+    chunk(docs, `Causal diagram · ${d.title}`, `${d.intro || ''} ${d.takeaway || ''} ` + (d.tour || []).map(s => `${s.t}: ${s.x}`).join(' '));
+    chunk(docs, `Causal diagram · ${d.title} · links`, d.edges.map(e => { const k = e[0] + '|' + e[1]; return `${lab[e[0]]} →(${e[2] > 0 ? '+' : '−'}) ${lab[e[1]]}${d.notes && d.notes[k] ? ': ' + d.notes[k] : ''}.`; }).join(' '));
+    if (d.loopNotes) chunk(docs, `Causal diagram · ${d.title} · feedback loops`, Object.entries(d.loopNotes).map(([k, v]) => `Loop ${k.split('|').map(x => lab[x] || x).join(' / ')}: ${v}`).join(' '));
+  });
+  D.DRILLS.forEach(d => chunk(docs, `${T[d.t] || 'Course'} · ${d.title}`, `${d.desc || ''} Examples: ` + (d.items || []).map(it => Array.isArray(it) ? `${it[0]} → ${it[1]}${it[2] ? ' (' + it[2] + ')' : ''}` : '').join('; ')));
+  chunk(docs, 'Timeline of key dates', D.TIMELINE.map(([y, e]) => `${y}: ${e}`).join('. '));
+  return docs;
+}
+/* ---------- FA ---------- */
+function fa() {
+  const f1 = rd('fa/site/f1_data.js'), f3 = rd('fa/site/f3_views.js');
+  const chap = f3.slice(f3.indexOf('const CHAPTERS = ['), f3.indexOf('];\nVIEWS.learn') + 2);
+  const frSrc = f3.slice(f3.indexOf('const FR = {'), f3.indexOf('};', f3.indexOf('const FR = {')) + 2);
+  const calcSrc = f3.slice(f3.indexOf('const CALC = {'), f3.indexOf('};', f3.indexOf('const CALC = {')) + 2);
+  const D = load(f1 + '\nconst TX = n => TXNS.find(t => t.n === n);\n' + frSrc + '\n' + calcSrc + '\n' + chap, ['FLASH', 'LEARN', 'TXNS', 'ACCT', 'TYPE_LABEL', 'FR', 'CHAPTERS']);
+  D.FR['Insurance Expense'] = "Primes d'assurance";
+  const docs = [], TX = n => D.TXNS.find(t => t.n === n);
+  const entry = lines => lines.map(([a, d, c]) => (d ? 'Dr ' : 'Cr ') + a + ' ' + fmt(d || c)).join(' / ');
+  const flat = b => { const out = []; const walk = v => { if (typeof v === 'string') out.push(v); else if (Array.isArray(v)) v.forEach(walk); }; walk(b); return out.join('. '); };
+  D.CHAPTERS.forEach(c => {
+    let sec = c.title, buf = c.key + '. ';
+    const flush = () => { chunk(docs, `Learn · ${sec}`, buf); buf = ''; };
+    c.body.forEach(b => {
+      const [k, ...rest] = b;
+      if (k === 'tools' || k === 'dc' || k === 'gloss') return;
+      if (k === 'h') { flush(); sec = `${c.title} · ${rest[0]}`; return; }
+      if ((k === 'entry' || k === 'reason') && typeof rest[0] === 'number') { const t = TX(rest[0]); if (t) buf += ` IT-4U transaction ${t.n}: ${t.text} Entry: ${entry(t.lines)}.`; return; }
+      if (k === 'mistakes') { buf += ' Common mistakes: ' + flat(rest) + '.'; return; }
+      buf += ' ' + flat(rest) + '.';
+    });
+    flush();
+  });
+  D.LEARN.forEach(c => chunk(docs, `Key card · ${c.title}`, card(c)));
+  D.FLASH.forEach(([q, a]) => chunk(docs, 'Flashcard', `${q} ${a}`));
+  D.TXNS.forEach(t => chunk(docs, `IT-4U case · transaction ${t.n} (${t.m}) · ${t.title}`, `${t.text} Correct entry: ${entry(t.lines)}. ${t.explain}`));
+  chunk(docs, 'Accounts of the course (English → French)', Object.keys(D.ACCT).map(a => `${a} (${D.TYPE_LABEL[D.ACCT[a]]}) = ${D.FR[a] || ''}`).join('; '));
+  return { docs, accounts: Object.keys(D.ACCT), fr: Object.entries(D.FR).filter(([a]) => a in D.ACCT) };
+}
+const F = fa();
+const KB = { ccs: ccs(), sgc: sgc(), fa: F.docs };
+const out = process.argv[2];
+fs.mkdirSync(path.dirname(out), { recursive: true });
+fs.writeFileSync(out, '// Generated by kb_build.js: course notes used by the Ask AI function.\nexport const KB = ' + JSON.stringify(KB) + ';\nexport const ACCOUNTS = ' + JSON.stringify(F.accounts) + ';\nexport const FR_ACCOUNTS = ' + JSON.stringify(F.fr) + ';\n');
+console.log('kb', Object.fromEntries(Object.entries(KB).map(([k, v]) => [k, v.length])), Math.round(fs.statSync(out).size / 1024) + ' KB');

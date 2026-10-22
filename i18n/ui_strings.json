@@ -1,0 +1,3606 @@
+{
+ "in {0} days": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": true,
+  "plural": []
+ },
+ "Tomorrow": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": false,
+  "plural": []
+ },
+ "Today": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": false,
+  "plural": []
+ },
+ "Done": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": false,
+  "plural": []
+ },
+ "Read the key cards": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": false,
+  "plural": []
+ },
+ "One card per session and grammar sheet. 10 minutes.": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": false,
+  "plural": []
+ },
+ "Flashcards until everything is \"Got it\"": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": false,
+  "plural": []
+ },
+ "{0} cards, weakest first.": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": true,
+  "plural": []
+ },
+ "Run the drills": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": false,
+  "plural": []
+ },
+ "{0} drills, {1} items with explanations.": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": true,
+  "plural": []
+ },
+ "Sit a mock MCQ": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": false,
+  "plural": []
+ },
+ "50 questions, 30 minutes, like Session 6.": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": false,
+  "plural": []
+ },
+ "Paragraph lab": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": false,
+  "plural": []
+ },
+ "Label Point / Illustration / Explanation and fix the order.": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": false,
+  "plural": []
+ },
+ "Essay trainer (final exam)": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": false,
+  "plural": []
+ },
+ "250–300 words with a thesis builder and timer.": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": false,
+  "plural": []
+ },
+ "Erase all your progress on this device?": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": false,
+  "plural": []
+ },
+ "Erase": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": false,
+  "plural": []
+ },
+ "Cancel": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": false,
+  "plural": []
+ },
+ "Reset progress": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": false,
+  "plural": []
+ },
+ "Everything from the slides, e-learning and homework: key cards, flashcards, drills, a paragraph lab, a timed mock MCQ and an essay trainer. Progress is saved in this browser.": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": false,
+  "plural": []
+ },
+ "Session 6 · MCQ · 20 Oct 2026": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": false,
+  "plural": []
+ },
+ "50 questions · 30 minutes · 20% of the grade. Covers E-learning 1–2 and homework S1–5.": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": false,
+  "plural": []
+ },
+ "Start a mock MCQ": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": false,
+  "plural": []
+ },
+ "Flashcards known": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": false,
+  "plural": []
+ },
+ "Drills completed": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": false,
+  "plural": []
+ },
+ "Drill accuracy (best)": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": false,
+  "plural": []
+ },
+ "Best mock MCQ": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": false,
+  "plural": []
+ },
+ "Revision plan for tonight": {
+  "ctx": "p3_app fn:viewToday",
+  "tpl": false,
+  "plural": []
+ },
+ "All": {
+  "ctx": "p3_app fn:viewCards",
+  "tpl": false,
+  "plural": []
+ },
+ "Key cards": {
+  "ctx": "p3_app fn:viewCards",
+  "tpl": false,
+  "plural": []
+ },
+ "The one-line \"must know\" in blue is the thing to remember if you remember nothing else.": {
+  "ctx": "p3_app fn:viewCards",
+  "tpl": false,
+  "plural": []
+ },
+ "Deck": {
+  "ctx": "p3_app fn:viewFlash",
+  "tpl": false,
+  "plural": []
+ },
+ "All topics ({0})": {
+  "ctx": "p3_app fn:viewFlash",
+  "tpl": true,
+  "plural": []
+ },
+ "New {0}": {
+  "ctx": "p3_app fn:viewFlash",
+  "tpl": true,
+  "plural": []
+ },
+ "Learning {0}": {
+  "ctx": "p3_app fn:viewFlash",
+  "tpl": true,
+  "plural": []
+ },
+ "Known {0}": {
+  "ctx": "p3_app fn:viewFlash",
+  "tpl": true,
+  "plural": []
+ },
+ "Mastered {0}": {
+  "ctx": "p3_app fn:viewFlash",
+  "tpl": true,
+  "plural": []
+ },
+ "Round complete": {
+  "ctx": "p3_app fn:viewFlash",
+  "tpl": false,
+  "plural": []
+ },
+ "{0} cards reviewed. Cards you marked \"Again\" come back first next round.": {
+  "ctx": "p3_app fn:viewFlash",
+  "tpl": true,
+  "plural": []
+ },
+ "New round": {
+  "ctx": "p3_app fn:viewFlash",
+  "tpl": false,
+  "plural": []
+ },
+ "Flip card": {
+  "ctx": "p3_app fn:viewFlash",
+  "tpl": false,
+  "plural": []
+ },
+ "click or Space to flip": {
+  "ctx": "p3_app fn:viewFlash",
+  "tpl": false,
+  "plural": []
+ },
+ "Answer": {
+  "ctx": "p3_app fn:viewFlash",
+  "tpl": false,
+  "plural": []
+ },
+ "1 Again · 2 Hard · 3 Got it": {
+  "ctx": "p3_app fn:viewFlash",
+  "tpl": false,
+  "plural": []
+ },
+ "Again": {
+  "ctx": "p3_app fn:viewFlash",
+  "tpl": false,
+  "plural": []
+ },
+ "Hard": {
+  "ctx": "p3_app fn:viewFlash",
+  "tpl": false,
+  "plural": []
+ },
+ "Got it": {
+  "ctx": "p3_app fn:viewFlash",
+  "tpl": false,
+  "plural": []
+ },
+ "Card {0} of {1}": {
+  "ctx": "p3_app fn:viewFlash",
+  "tpl": true,
+  "plural": []
+ },
+ "Flashcards": {
+  "ctx": "p3_app fn:viewFlash",
+  "tpl": false,
+  "plural": []
+ },
+ "Weakest cards come first. ": {
+  "ctx": "p3_app fn:viewFlash",
+  "tpl": false,
+  "plural": []
+ },
+ " grade.": {
+  "ctx": "p3_app fn:viewFlash",
+  "tpl": false,
+  "plural": []
+ },
+ "Question {0}": {
+  "ctx": "p3_app fn:runner",
+  "tpl": true,
+  "plural": []
+ },
+ "Right answers": {
+  "ctx": "p3_app fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "Wrong answers": {
+  "ctx": "p3_app fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "Quit": {
+  "ctx": "p3_app fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "✓ Your answer": {
+  "ctx": "p3_app fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "✓ Right answer": {
+  "ctx": "p3_app fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "✗ Your answer": {
+  "ctx": "p3_app fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "Correct!": {
+  "ctx": "p3_app fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "Wrong answer": {
+  "ctx": "p3_app fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "Right answer: ": {
+  "ctx": "p3_app fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "Previous": {
+  "ctx": "p3_app fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "Next": {
+  "ctx": "p3_app fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "Finish ({0}/{1} answered)": {
+  "ctx": "p3_app fn:runner",
+  "tpl": true,
+  "plural": []
+ },
+ "See results": {
+  "ctx": "p3_app fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "Next question": {
+  "ctx": "p3_app fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "Other": {
+  "ctx": "p3_app fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "✓ Right": {
+  "ctx": "p3_app fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "✗ Wrong": {
+  "ctx": "p3_app fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "– Not answered": {
+  "ctx": "p3_app fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "✓ Correct answer": {
+  "ctx": "p3_app fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "Mistakes ({0})": {
+  "ctx": "p3_app fn:runner",
+  "tpl": true,
+  "plural": []
+ },
+ "All questions ({0})": {
+  "ctx": "p3_app fn:runner",
+  "tpl": true,
+  "plural": []
+ },
+ "No mistakes. Well done.": {
+  "ctx": "p3_app fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "Question {0}: {1}": {
+  "ctx": "p3_app fn:runner",
+  "tpl": true,
+  "plural": []
+ },
+ " · result": {
+  "ctx": "p3_app fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "✓ {0} right": {
+  "ctx": "p3_app fn:runner",
+  "tpl": true,
+  "plural": []
+ },
+ "✗ {0} wrong": {
+  "ctx": "p3_app fn:runner",
+  "tpl": true,
+  "plural": []
+ },
+ "– {0} not answered": {
+  "ctx": "p3_app fn:runner",
+  "tpl": true,
+  "plural": []
+ },
+ "Review first: ": {
+  "ctx": "p3_app fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "Retry the {0} mistake{1}": {
+  "ctx": "p3_app fn:runner",
+  "tpl": true,
+  "plural": [
+   1
+  ]
+ },
+ "Start again": {
+  "ctx": "p3_app fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "Back": {
+  "ctx": "p3_app fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "Question by question": {
+  "ctx": "p3_app fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "Green = right, red = wrong": {
+  "ctx": "p3_app fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ ", grey = not answered": {
+  "ctx": "p3_app fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "Review": {
+  "ctx": "p3_app fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "Drills": {
+  "ctx": "p3_app fn:viewDrills",
+  "tpl": false,
+  "plural": []
+ },
+ "{0} drills, {1} items. Instant feedback with the rule behind each answer. Keys 1–4 answer, Enter goes on.": {
+  "ctx": "p3_app fn:viewDrills",
+  "tpl": true,
+  "plural": []
+ },
+ "Best {0}/{1}": {
+  "ctx": "p3_app fn:viewDrills",
+  "tpl": true,
+  "plural": []
+ },
+ "{0} items · not tried yet": {
+  "ctx": "p3_app fn:viewDrills",
+  "tpl": true,
+  "plural": []
+ },
+ "Label the functions": {
+  "ctx": "p3_app fn:viewLab",
+  "tpl": false,
+  "plural": []
+ },
+ "Rebuild reader order": {
+  "ctx": "p3_app fn:viewLab",
+  "tpl": false,
+  "plural": []
+ },
+ "Session 4 in practice. PIE describes functions, not a fixed number of sentences, and the Conclusion is optional.": {
+  "ctx": "p3_app fn:viewLab",
+  "tpl": false,
+  "plural": []
+ },
+ "Function": {
+  "ctx": "p3_app fn:viewLab",
+  "tpl": false,
+  "plural": []
+ },
+ "{0} / {1} correct. ": {
+  "ctx": "p3_app fn:viewLab",
+  "tpl": true,
+  "plural": []
+ },
+ "Answer: ": {
+  "ctx": "p3_app fn:viewLab",
+  "tpl": false,
+  "plural": []
+ },
+ "Check": {
+  "ctx": "p3_app fn:viewLab",
+  "tpl": false,
+  "plural": []
+ },
+ "Next paragraph": {
+  "ctx": "p3_app fn:viewLab",
+  "tpl": false,
+  "plural": []
+ },
+ "Send back": {
+  "ctx": "p3_app fn:viewLab",
+  "tpl": false,
+  "plural": []
+ },
+ "Tap the sentences in the order a reader needs them.": {
+  "ctx": "p3_app fn:viewLab",
+  "tpl": false,
+  "plural": []
+ },
+ "Place every sentence first.": {
+  "ctx": "p3_app fn:viewLab",
+  "tpl": false,
+  "plural": []
+ },
+ "Reader order. ": {
+  "ctx": "p3_app fn:viewLab",
+  "tpl": false,
+  "plural": []
+ },
+ "Not yet. ": {
+  "ctx": "p3_app fn:viewLab",
+  "tpl": false,
+  "plural": []
+ },
+ "Sentences": {
+  "ctx": "p3_app fn:viewLab",
+  "tpl": false,
+  "plural": []
+ },
+ "Your paragraph": {
+  "ctx": "p3_app fn:viewLab",
+  "tpl": false,
+  "plural": []
+ },
+ "Shuffle again": {
+  "ctx": "p3_app fn:viewLab",
+  "tpl": false,
+  "plural": []
+ },
+ "From the course": {
+  "ctx": "p3_app SRC_LABEL",
+  "tpl": false,
+  "plural": []
+ },
+ "New practice questions": {
+  "ctx": "p3_app SRC_LABEL",
+  "tpl": false,
+  "plural": []
+ },
+ "Mix of both": {
+  "ctx": "p3_app SRC_LABEL",
+  "tpl": false,
+  "plural": []
+ },
+ "Questions on the knowledge from the slides, readings and homework. No questions about the sessions themselves.": {
+  "ctx": "p3_app SRC_DESC",
+  "tpl": false,
+  "plural": []
+ },
+ "New questions written for practice: the same knowledge, tested with new sentences and examples that are not in the PDFs.": {
+  "ctx": "p3_app SRC_DESC",
+  "tpl": false,
+  "plural": []
+ },
+ "Half course questions, half new practice questions.": {
+  "ctx": "p3_app SRC_DESC",
+  "tpl": false,
+  "plural": []
+ },
+ "Number of questions": {
+  "ctx": "p3_app fn:viewQuiz",
+  "tpl": false,
+  "plural": []
+ },
+ "{0} questions": {
+  "ctx": "p3_app fn:viewQuiz",
+  "tpl": true,
+  "plural": []
+ },
+ "Quiz & mock MCQ": {
+  "ctx": "p3_app fn:viewQuiz",
+  "tpl": false,
+  "plural": []
+ },
+ "{0} course questions and {1} new practice questions. Keys 1–4 answer.": {
+  "ctx": "p3_app fn:viewQuiz",
+  "tpl": true,
+  "plural": []
+ },
+ "Questions · applies to the mock and the practice quiz": {
+  "ctx": "p3_app fn:viewQuiz",
+  "tpl": false,
+  "plural": []
+ },
+ "Mock MCQ · Session 6 format": {
+  "ctx": "p3_app fn:viewQuiz",
+  "tpl": false,
+  "plural": []
+ },
+ "50 questions in 30 minutes · {0}": {
+  "ctx": "p3_app fn:viewQuiz",
+  "tpl": true,
+  "plural": []
+ },
+ "Show right / wrong after each answer": {
+  "ctx": "p3_app fn:viewQuiz",
+  "tpl": false,
+  "plural": []
+ },
+ "Untick for real test conditions: no feedback until the end, and you can go back with Previous or the arrow keys.": {
+  "ctx": "p3_app fn:viewQuiz",
+  "tpl": false,
+  "plural": []
+ },
+ "Last attempts: ": {
+  "ctx": "p3_app fn:viewQuiz",
+  "tpl": false,
+  "plural": []
+ },
+ "Start mock MCQ": {
+  "ctx": "p3_app fn:viewQuiz",
+  "tpl": false,
+  "plural": []
+ },
+ "Practice quiz · instant feedback": {
+  "ctx": "p3_app fn:viewQuiz",
+  "tpl": false,
+  "plural": []
+ },
+ "Pick topics (tap one to focus on it, tap more to add them).": {
+  "ctx": "p3_app fn:viewQuiz",
+  "tpl": false,
+  "plural": []
+ },
+ "Start practice": {
+  "ctx": "p3_app fn:viewQuiz",
+  "tpl": false,
+  "plural": []
+ },
+ "Best: {0}%": {
+  "ctx": "p3_app fn:viewQuiz",
+  "tpl": true,
+  "plural": []
+ },
+ "Practice quiz": {
+  "ctx": "p3_app fn:viewQuiz",
+  "tpl": false,
+  "plural": []
+ },
+ "Mock MCQ": {
+  "ctx": "p3_app fn:viewQuiz",
+  "tpl": false,
+  "plural": []
+ },
+ "Mistakes from the mock": {
+  "ctx": "p3_app fn:viewQuiz",
+  "tpl": false,
+  "plural": []
+ },
+ "Essay question": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Introduction: paraphrase the question + thesis.\n\nBody 1: Point – Illustration – Explanation.\n\nBody 2: Point – Illustration – Explanation.\n\n(Objection / concession.)\n\nConclusion.": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Fill in your overall claim and two supporting claims to build your thesis.": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "While {0}, {1}": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": true,
+  "plural": []
+ },
+ "{0} words": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": true,
+  "plural": []
+ },
+ "Time!": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "I paraphrased the question instead of copying it": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "My thesis = overall claim + two supporting claims": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Each body paragraph has a clear Point, a relevant Illustration and a real Explanation": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Ideas appear in the order the reader needs": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "I acknowledged a reasonable objection (People, Practicality or Principles)": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "My examples are specific, not vague": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "No fragments, run-ons or comma splices": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Connectors are punctuated correctly (; however, — , so)": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Relative pronouns, capitals and dates are correct": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "250–300 words": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Type of objection": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Essay trainer": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Final exam part 2: one essay of 250–300 words. Diverge, converge, then write in reader order. Your draft is saved in this browser.": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Question (all taken from the course)": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Random question": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Step 1 · Diverge (about 5 minutes)": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Different perspectives: who is affected?": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Students, commuters, taxpayers…": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Hidden systems: what makes it possible?": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Funding, infrastructure, regulation…": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Consequence chain: then what happens?": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Change → consequence → new consequence…": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Step 2 · Converge: build the thesis": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Overall claim (what readers should accept)": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "e.g. Public transport should be free for students": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Supporting claim 1 (why)": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "e.g. it reduces congestion": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Supporting claim 2 (why)": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "e.g. it widens access to education and jobs": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Strongest objection is about…": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "The objection": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Yes, BUT what about…?": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "What you grant (optional, makes a \"While…\" thesis)": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "e.g. free transport has a real cost for taxpayers": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Your thesis": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Step 3 · Write": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Stop": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Suggested budget: introduction ~45 words · two body paragraphs ~90 words each · objection + conclusion ~50 words.": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Step 4 · Self-check before you submit": {
+  "ctx": "p3_app fn:viewEssay",
+  "tpl": false,
+  "plural": []
+ },
+ "Score {0} / {1}": {
+  "ctx": "e1_engine fn:runner",
+  "tpl": true,
+  "plural": []
+ },
+ "Correct. ": {
+  "ctx": "e1_engine fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "Not quite. ": {
+  "ctx": "e1_engine fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "Finish ({0}/{1})": {
+  "ctx": "e1_engine fn:runner",
+  "tpl": true,
+  "plural": []
+ },
+ "No mistakes.": {
+  "ctx": "e1_engine fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "Your mistakes": {
+  "ctx": "e1_engine fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "Your answer: ": {
+  "ctx": "e1_engine fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "Correct: ": {
+  "ctx": "e1_engine fn:runner",
+  "tpl": false,
+  "plural": []
+ },
+ "The highlighted line on each card is the one to know by heart. The exam asks you to define key concepts and know the lessons from the research shown in class.": {
+  "ctx": "e1_engine VIEWS.cards",
+  "tpl": false,
+  "plural": []
+ },
+ "{0} cards reviewed. Cards marked \"Again\" come back first next round.": {
+  "ctx": "e1_engine VIEWS.flash",
+  "tpl": true,
+  "plural": []
+ },
+ "Weakest cards first. ": {
+  "ctx": "e1_engine VIEWS.flash",
+  "tpl": false,
+  "plural": []
+ },
+ "{0} drills. The causal-diagram drills generate new questions every time; the others hold {1} items with explanations. Keys 1–4 answer, Enter goes on.": {
+  "ctx": "e1_engine VIEWS.drills",
+  "tpl": true,
+  "plural": []
+ },
+ "Endless · 10 per round": {
+  "ctx": "e1_engine VIEWS.drills",
+  "tpl": false,
+  "plural": []
+ },
+ "Quiz": {
+  "ctx": "e1_engine VIEWS.quiz",
+  "tpl": false,
+  "plural": []
+ },
+ "{0} exam-style questions, plus generated causal-diagram questions in the mixed test.": {
+  "ctx": "e1_engine VIEWS.quiz",
+  "tpl": true,
+  "plural": []
+ },
+ "Mixed test · 40 questions · 40 minutes": {
+  "ctx": "e1_engine VIEWS.quiz",
+  "tpl": false,
+  "plural": []
+ },
+ "All sessions, no feedback until the end": {
+  "ctx": "e1_engine VIEWS.quiz",
+  "tpl": false,
+  "plural": []
+ },
+ "The slides don't give the Hub exam format, so this is a practice format: 28 course questions + 12 causal-diagram questions. You can go back with Previous or the arrow keys.": {
+  "ctx": "e1_engine VIEWS.quiz",
+  "tpl": false,
+  "plural": []
+ },
+ "Start the mixed test": {
+  "ctx": "e1_engine VIEWS.quiz",
+  "tpl": false,
+  "plural": []
+ },
+ "Tap one topic to focus on it, tap more to add them.": {
+  "ctx": "e1_engine VIEWS.quiz",
+  "tpl": false,
+  "plural": []
+ },
+ "Mixed test": {
+  "ctx": "e1_engine VIEWS.quiz",
+  "tpl": false,
+  "plural": []
+ },
+ "Mistakes from the test": {
+  "ctx": "e1_engine VIEWS.quiz",
+  "tpl": false,
+  "plural": []
+ },
+ "Causal diagram": {
+  "ctx": "e2_causal fn:renderCLD",
+  "tpl": false,
+  "plural": []
+ },
+ "{0} to {1}, sign {2}": {
+  "ctx": "e2_causal fn:renderCLD",
+  "tpl": true,
+  "plural": []
+ },
+ "Loop {0}: {1}": {
+  "ctx": "e2_causal fn:renderCLD",
+  "tpl": true,
+  "plural": []
+ },
+ "Learn the rules": {
+  "ctx": "e2_causal VIEWS.loops",
+  "tpl": false,
+  "plural": []
+ },
+ "Explore the course diagrams": {
+  "ctx": "e2_causal VIEWS.loops",
+  "tpl": false,
+  "plural": []
+ },
+ "Build your own": {
+  "ctx": "e2_causal VIEWS.loops",
+  "tpl": false,
+  "plural": []
+ },
+ "Loop trainer": {
+  "ctx": "e2_causal VIEWS.loops",
+  "tpl": false,
+  "plural": []
+ },
+ "Causal diagrams": {
+  "ctx": "e2_causal VIEWS.loops",
+  "tpl": false,
+  "plural": []
+ },
+ "The key systems-thinking tool of the course: variables, signed arrows, feedback loops and unintended consequences.": {
+  "ctx": "e2_causal VIEWS.loops",
+  "tpl": false,
+  "plural": []
+ },
+ "Click an arrow to read it or a variable to push it up. Drag variables to move them.": {
+  "ctx": "e2_causal fn:diagramPanel",
+  "tpl": false,
+  "plural": []
+ },
+ "Click an arrow to read it, a variable to push it up, or a loop badge (R / B) to highlight its loop.": {
+  "ctx": "e2_causal fn:diagramPanel",
+  "tpl": false,
+  "plural": []
+ },
+ "only \"+\"": {
+  "ctx": "e2_causal fn:diagramPanel",
+  "tpl": false,
+  "plural": []
+ },
+ "{0} \"−\" sign{1} → {2}": {
+  "ctx": "e2_causal fn:diagramPanel",
+  "tpl": true,
+  "plural": [
+   1
+  ]
+ },
+ "Zoom in": {
+  "ctx": "e2_causal fn:diagramPanel",
+  "tpl": false,
+  "plural": []
+ },
+ "Fit to screen": {
+  "ctx": "e2_causal fn:diagramPanel",
+  "tpl": false,
+  "plural": []
+ },
+ "Swipe sideways inside the diagram to see all of it.": {
+  "ctx": "e2_causal fn:diagramPanel",
+  "tpl": false,
+  "plural": []
+ },
+ "Every arrow explained ({0})": {
+  "ctx": "e2_causal fn:diagramPanel",
+  "tpl": true,
+  "plural": []
+ },
+ " · and the variables as a list": {
+  "ctx": "e2_causal fn:diagramPanel",
+  "tpl": false,
+  "plural": []
+ },
+ "Tap a variable to push it up": {
+  "ctx": "e2_causal fn:diagramPanel",
+  "tpl": false,
+  "plural": []
+ },
+ "Reinforcing loop (positive)": {
+  "ctx": "e2_causal fn:diagramPanel",
+  "tpl": false,
+  "plural": []
+ },
+ "Balancing loop (negative)": {
+  "ctx": "e2_causal fn:diagramPanel",
+  "tpl": false,
+  "plural": []
+ },
+ "No feedback loop in this diagram: it is a chain of causes and effects.": {
+  "ctx": "e2_causal fn:diagramPanel",
+  "tpl": false,
+  "plural": []
+ },
+ "Follow the {0} steps to see how the diagram is built, one part at a time. The rest of the diagram fades out while you read.": {
+  "ctx": "e2_causal fn:explorePane",
+  "tpl": true,
+  "plural": []
+ },
+ "Start the guided tour": {
+  "ctx": "e2_causal fn:explorePane",
+  "tpl": false,
+  "plural": []
+ },
+ "← Previous": {
+  "ctx": "e2_causal fn:explorePane",
+  "tpl": false,
+  "plural": []
+ },
+ "Next step →": {
+  "ctx": "e2_causal fn:explorePane",
+  "tpl": false,
+  "plural": []
+ },
+ "Show the whole diagram": {
+  "ctx": "e2_causal fn:explorePane",
+  "tpl": false,
+  "plural": []
+ },
+ "Step {0} of {1}": {
+  "ctx": "e2_causal fn:explorePane",
+  "tpl": true,
+  "plural": []
+ },
+ "Tour paused. Pick a step to continue.": {
+  "ctx": "e2_causal fn:explorePane",
+  "tpl": false,
+  "plural": []
+ },
+ "Key takeaway": {
+  "ctx": "e2_causal fn:explorePane",
+  "tpl": false,
+  "plural": []
+ },
+ "Guided tour · read the diagram step by step": {
+  "ctx": "e2_causal fn:explorePane",
+  "tpl": false,
+  "plural": []
+ },
+ "Cleared. ": {
+  "ctx": "e2_causal fn:explorePane",
+  "tpl": false,
+  "plural": []
+ },
+ "Clear highlights": {
+  "ctx": "e2_causal fn:explorePane",
+  "tpl": false,
+  "plural": []
+ },
+ "Reading": {
+  "ctx": "e2_causal fn:explorePane",
+  "tpl": false,
+  "plural": []
+ },
+ "Feedback loops in this diagram": {
+  "ctx": "e2_causal fn:explorePane",
+  "tpl": false,
+  "plural": []
+ },
+ "Your causal diagram": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": false,
+  "plural": []
+ },
+ "e.g. Urban greening": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": false,
+  "plural": []
+ },
+ "Variable type": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": false,
+  "plural": []
+ },
+ "Cause": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": false,
+  "plural": []
+ },
+ "Effect": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": false,
+  "plural": []
+ },
+ "Sign": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": false,
+  "plural": []
+ },
+ "+ same direction": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": false,
+  "plural": []
+ },
+ "− opposite direction": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": false,
+  "plural": []
+ },
+ "Type a variable name first.": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": false,
+  "plural": []
+ },
+ "A link needs two different variables.": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": false,
+  "plural": []
+ },
+ "That link already exists — flip its sign below instead.": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": false,
+  "plural": []
+ },
+ "Delete every variable and link?": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": false,
+  "plural": []
+ },
+ "Delete all": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": false,
+  "plural": []
+ },
+ "Clear all": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": false,
+  "plural": []
+ },
+ "Draft your own diagram for any challenge from the course. Drag variables to arrange them; loops are detected and classified automatically. Your diagram is saved in this browser.": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": false,
+  "plural": []
+ },
+ "Feedback loops": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": false,
+  "plural": []
+ },
+ "Add a variable": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": false,
+  "plural": []
+ },
+ "Name (a quantity that can rise or fall)": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": false,
+  "plural": []
+ },
+ "Add variable": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": false,
+  "plural": []
+ },
+ "Add a link": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": false,
+  "plural": []
+ },
+ "Add link": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": false,
+  "plural": []
+ },
+ "Links ({0}) and variables ({1})": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": true,
+  "plural": []
+ },
+ "Load the example": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": false,
+  "plural": []
+ },
+ "Flip sign": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": false,
+  "plural": []
+ },
+ "Delete link": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": false,
+  "plural": []
+ },
+ "Delete": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": false,
+  "plural": []
+ },
+ "No links yet.": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": false,
+  "plural": []
+ },
+ "Delete this variable and its links": {
+  "ctx": "e2_causal fn:buildPane",
+  "tpl": false,
+  "plural": []
+ },
+ "Loop trainer · endless": {
+  "ctx": "e2_causal fn:trainPane",
+  "tpl": false,
+  "plural": []
+ },
+ "Streak {0} · best {1}": {
+  "ctx": "e2_causal fn:trainPane",
+  "tpl": true,
+  "plural": []
+ },
+ "Next loop": {
+  "ctx": "e2_causal fn:trainPane",
+  "tpl": false,
+  "plural": []
+ },
+ "Some loops come from the course diagrams, others are random practice loops: what matters is the sign rule.": {
+  "ctx": "e2_causal fn:trainPane",
+  "tpl": false,
+  "plural": []
+ },
+ "More practice:": {
+  "ctx": "e2_causal fn:trainPane",
+  "tpl": false,
+  "plural": []
+ },
+ "Causal-diagram drills": {
+  "ctx": "e2_causal fn:trainPane",
+  "tpl": false,
+  "plural": []
+ },
+ "Click a variable to push it up.": {
+  "ctx": "e3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Erase your progress on this device?": {
+  "ctx": "e3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "We tend to look for one cause and one fix. This course trains the opposite reflex: map the environmental, social and economic variables, sign the links, and spot the feedback loops before acting.": {
+  "ctx": "e3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Open the causal-diagram lab": {
+  "ctx": "e3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Take the mixed test": {
+  "ctx": "e3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Try it · the S1 unintended consequence": {
+  "ctx": "e3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Best practice quiz": {
+  "ctx": "e3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Best loop streak": {
+  "ctx": "e3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "The course in eight sessions": {
+  "ctx": "e3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Open key cards": {
+  "ctx": "e3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Not in these slides": {
+  "ctx": "e3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Assessment": {
+  "ctx": "e3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Timeline": {
+  "ctx": "e3_views VIEWS.time",
+  "tpl": false,
+  "plural": []
+ },
+ "Dates the course attaches to concepts, reports and boundaries.": {
+  "ctx": "e3_views VIEWS.time",
+  "tpl": false,
+  "plural": []
+ },
+ "Put 5 events in order": {
+  "ctx": "e3_views VIEWS.time",
+  "tpl": false,
+  "plural": []
+ },
+ "Which year? (10 questions)": {
+  "ctx": "e3_views VIEWS.time",
+  "tpl": false,
+  "plural": []
+ },
+ "In which year? {0}": {
+  "ctx": "e3_views VIEWS.time",
+  "tpl": true,
+  "plural": []
+ },
+ "Which year?": {
+  "ctx": "e3_views VIEWS.time",
+  "tpl": false,
+  "plural": []
+ },
+ "Tap the events from oldest to most recent.": {
+  "ctx": "e3_views VIEWS.time",
+  "tpl": false,
+  "plural": []
+ },
+ "Oldest → most recent": {
+  "ctx": "e3_views VIEWS.time",
+  "tpl": false,
+  "plural": []
+ },
+ "Your order": {
+  "ctx": "e3_views VIEWS.time",
+  "tpl": false,
+  "plural": []
+ },
+ "Place all five events first.": {
+  "ctx": "e3_views VIEWS.time",
+  "tpl": false,
+  "plural": []
+ },
+ "Right order. ": {
+  "ctx": "e3_views VIEWS.time",
+  "tpl": false,
+  "plural": []
+ },
+ "New set": {
+  "ctx": "e3_views VIEWS.time",
+  "tpl": false,
+  "plural": []
+ },
+ "Household income (€/month)": {
+  "ctx": "e3_views VIEWS.poverty",
+  "tpl": false,
+  "plural": []
+ },
+ "Mandatory payments: direct taxes (€/month)": {
+  "ctx": "e3_views VIEWS.poverty",
+  "tpl": false,
+  "plural": []
+ },
+ "People aged 14 or over (incl. you)": {
+  "ctx": "e3_views VIEWS.poverty",
+  "tpl": false,
+  "plural": []
+ },
+ "Children under 14": {
+  "ctx": "e3_views VIEWS.poverty",
+  "tpl": false,
+  "plural": []
+ },
+ "standard of living per month": {
+  "ctx": "e3_views VIEWS.poverty",
+  "tpl": false,
+  "plural": []
+ },
+ "Below the French poverty line. ": {
+  "ctx": "e3_views VIEWS.poverty",
+  "tpl": false,
+  "plural": []
+ },
+ "Above the French poverty line. ": {
+  "ctx": "e3_views VIEWS.poverty",
+  "tpl": false,
+  "plural": []
+ },
+ "This household": {
+  "ctx": "e3_views VIEWS.poverty",
+  "tpl": false,
+  "plural": []
+ },
+ "Yes, below the line": {
+  "ctx": "e3_views VIEWS.poverty",
+  "tpl": false,
+  "plural": []
+ },
+ "No, above the line": {
+  "ctx": "e3_views VIEWS.poverty",
+  "tpl": false,
+  "plural": []
+ },
+ "Poor or not?": {
+  "ctx": "e3_views VIEWS.poverty",
+  "tpl": false,
+  "plural": []
+ },
+ "Poverty lab": {
+  "ctx": "e3_views VIEWS.poverty",
+  "tpl": false,
+  "plural": []
+ },
+ "Session 5: how Insee computes the standard of living and the relative poverty line. Pre-filled with the course example (2 adults + a 9-year-old).": {
+  "ctx": "e3_views VIEWS.poverty",
+  "tpl": false,
+  "plural": []
+ },
+ "Practise: poor or not? (6 households)": {
+  "ctx": "e3_views VIEWS.poverty",
+  "tpl": false,
+  "plural": []
+ },
+ "Financial accounting": {
+  "ctx": "f2_engine VIEWS.flash",
+  "tpl": false,
+  "plural": []
+ },
+ "Type": {
+  "ctx": "f3_views fn:reasonTable",
+  "tpl": false,
+  "plural": []
+ },
+ "It…": {
+  "ctx": "f3_views fn:reasonTable",
+  "tpl": false,
+  "plural": []
+ },
+ "So we write": {
+  "ctx": "f3_views fn:reasonTable",
+  "tpl": false,
+  "plural": []
+ },
+ "↑ increases": {
+  "ctx": "f3_views fn:reasonTable",
+  "tpl": false,
+  "plural": []
+ },
+ "↓ decreases": {
+  "ctx": "f3_views fn:reasonTable",
+  "tpl": false,
+  "plural": []
+ },
+ "1 · Which accounts move, and in which direction?": {
+  "ctx": "f3_views fn:solutionBlocks",
+  "tpl": false,
+  "plural": []
+ },
+ "2 · The calculation": {
+  "ctx": "f3_views fn:solutionBlocks",
+  "tpl": false,
+  "plural": []
+ },
+ "3 · The journal entry": {
+  "ctx": "f3_views fn:solutionBlocks",
+  "tpl": false,
+  "plural": []
+ },
+ "In plain words: ": {
+  "ctx": "f3_views fn:solutionBlocks",
+  "tpl": false,
+  "plural": []
+ },
+ "Proposed solution: correct": {
+  "ctx": "f3_views fn:solutionBlocks",
+  "tpl": false,
+  "plural": []
+ },
+ "Proposed solution: error": {
+  "ctx": "f3_views fn:solutionBlocks",
+  "tpl": false,
+  "plural": []
+ },
+ "Read": {
+  "ctx": "f3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "What happened? Which resources moved in or out, and was there an exchange with a customer, supplier, lender, owner or the State?": {
+  "ctx": "f3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Name the accounts": {
+  "ctx": "f3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Pick each account and its type: asset, liability, equity, revenue or expense.": {
+  "ctx": "f3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Up or down → Dr or Cr": {
+  "ctx": "f3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Assets and expenses increase on the debit side; liabilities, equity and revenue on the credit side.": {
+  "ctx": "f3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Check VAT": {
+  "ctx": "f3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Is the amount VAT excl. or incl.? Does VAT apply at all (not on salaries, loans, interest, capital)?": {
+  "ctx": "f3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Compute and balance": {
+  "ctx": "f3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Work out each amount, then check total debits = total credits.": {
+  "ctx": "f3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Post and report": {
+  "ctx": "f3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Post to the ledger, build the income statement and the balance sheet, check Assets = Liabilities + Equity.": {
+  "ctx": "f3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Financial accounting · the IT-4U course": {
+  "ctx": "f3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Learn the rules, then practise on ten full cases written like the IT-4U worksheet, each with a score out of 100%. Keep training on endless new material: mini-cases with a new company every time, exam-format MCQs, journal entries and spot-the-error cases.": {
+  "ctx": "f3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Start a full case": {
+  "ctx": "f3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Try a mini-case": {
+  "ctx": "f3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Practise journal entries": {
+  "ctx": "f3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Full cases completed": {
+  "ctx": "f3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Journal entries solved": {
+  "ctx": "f3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Spot the error · best": {
+  "ctx": "f3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "MCQ · best": {
+  "ctx": "f3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Mini-cases finished": {
+  "ctx": "f3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Method for any transaction": {
+  "ctx": "f3_views VIEWS.home",
+  "tpl": false,
+  "plural": []
+ },
+ "Flashcards known: {0} / {1}": {
+  "ctx": "f3_views VIEWS.home",
+  "tpl": true,
+  "plural": []
+ },
+ "Account type": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "Increase": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "Decrease": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "Amount type": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "Type an amount.": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "Excl. {0} + VAT {1} = Incl. {2}": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": true,
+  "plural": []
+ },
+ "Fill in all three.": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "{0} per year · {1} per month · {2} for {3} month{4}": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": true,
+  "plural": [
+   4
+  ]
+ },
+ "VAT 20%": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "Amount": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "Straight-line depreciation": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "Cost": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "Life (years)": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "Months": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "Loan interest": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "Principal": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "Rate %": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "Net income": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "Profit before tax": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "Good to know · ": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "Common mistakes": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "Example · ": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "In one sentence": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "Learn the framework": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "Everything the course relies on, in chapters. Open one at a time: each starts with the rule in one sentence, then explains it with the IT-4U numbers, the entries and the common mistakes.": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "Everything balances": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "What the company has (assets) is financed by what it owes (liabilities) or by its owners (equity).": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "Two sides to every entry": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "Money comes from somewhere and goes somewhere: one debit, one credit, same total.": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "The side depends on the account": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "Assets and expenses go up on the debit side; liabilities, equity and revenue on the credit side.": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "{0} chapters": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": true,
+  "plural": []
+ },
+ "Open all": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "Close all": {
+  "ctx": "f3_views VIEWS.learn",
+  "tpl": false,
+  "plural": []
+ },
+ "Add 20% VAT (VAT excl. → VAT incl.)": {
+  "ctx": "f3_views CALC_TIP",
+  "tpl": false,
+  "plural": []
+ },
+ "Remove VAT (VAT incl. → VAT excl.)": {
+  "ctx": "f3_views CALC_TIP",
+  "tpl": false,
+  "plural": []
+ },
+ "The VAT inside a VAT-incl. amount": {
+  "ctx": "f3_views CALC_TIP",
+  "tpl": false,
+  "plural": []
+ },
+ "One month of a yearly amount": {
+  "ctx": "f3_views CALC_TIP",
+  "tpl": false,
+  "plural": []
+ },
+ "Clear": {
+  "ctx": "f3_views CALC_TIP",
+  "tpl": false,
+  "plural": []
+ },
+ "Delete last character": {
+  "ctx": "f3_views CALC_TIP",
+  "tpl": false,
+  "plural": []
+ },
+ "Calculate (Enter)": {
+  "ctx": "f3_views CALC_TIP",
+  "tpl": false,
+  "plural": []
+ },
+ "Percent: 5% = 0.05": {
+  "ctx": "f3_views CALC_TIP",
+  "tpl": false,
+  "plural": []
+ },
+ "Calculation (you can type it)": {
+  "ctx": "f3_views fn:makeCalc",
+  "tpl": false,
+  "plural": []
+ },
+ "Recent · tap to reuse": {
+  "ctx": "f3_views fn:makeCalc",
+  "tpl": false,
+  "plural": []
+ },
+ "Reuse this result": {
+  "ctx": "f3_views fn:makeCalc",
+  "tpl": false,
+  "plural": []
+ },
+ "Error": {
+  "ctx": "f3_views fn:makeCalc",
+  "tpl": false,
+  "plural": []
+ },
+ "Calculator": {
+  "ctx": "f3_views fn:makeCalc",
+  "tpl": false,
+  "plural": []
+ },
+ "Close calculator": {
+  "ctx": "f3_views fn:makeCalc",
+  "tpl": false,
+  "plural": []
+ },
+ "Close": {
+  "ctx": "f3_views fn:makeCalc",
+  "tpl": false,
+  "plural": []
+ },
+ " add VAT · ": {
+  "ctx": "f3_views fn:makeCalc",
+  "tpl": false,
+  "plural": []
+ },
+ " remove VAT · ": {
+  "ctx": "f3_views fn:makeCalc",
+  "tpl": false,
+  "plural": []
+ },
+ " VAT inside an incl. price · ": {
+  "ctx": "f3_views fn:makeCalc",
+  "tpl": false,
+  "plural": []
+ },
+ " +VAT · ": {
+  "ctx": "f3_views fn:makeCalc",
+  "tpl": false,
+  "plural": []
+ },
+ " −VAT · ": {
+  "ctx": "f3_views fn:makeCalc",
+  "tpl": false,
+  "plural": []
+ },
+ " VAT part · ": {
+  "ctx": "f3_views fn:makeCalc",
+  "tpl": false,
+  "plural": []
+ },
+ "Hide calculator": {
+  "ctx": "f3_views VIEWS.spot",
+  "tpl": false,
+  "plural": []
+ },
+ "Spot the error": {
+  "ctx": "f3_views VIEWS.spot",
+  "tpl": false,
+  "plural": []
+ },
+ "Short cases with a journal entry. Is it right? Think of the correct entry first, then decide. New cases every round.": {
+  "ctx": "f3_views VIEWS.spot",
+  "tpl": false,
+  "plural": []
+ },
+ "Right. ": {
+  "ctx": "f3_views VIEWS.spot",
+  "tpl": false,
+  "plural": []
+ },
+ "The entry is correct: ": {
+  "ctx": "f3_views VIEWS.spot",
+  "tpl": false,
+  "plural": []
+ },
+ "The error: ": {
+  "ctx": "f3_views VIEWS.spot",
+  "tpl": false,
+  "plural": []
+ },
+ "Correct entry (green = fixed lines)": {
+  "ctx": "f3_views VIEWS.spot",
+  "tpl": false,
+  "plural": []
+ },
+ "Next case": {
+  "ctx": "f3_views VIEWS.spot",
+  "tpl": false,
+  "plural": []
+ },
+ "Case {0} of {1}": {
+  "ctx": "f3_views VIEWS.spot",
+  "tpl": true,
+  "plural": []
+ },
+ "Proposed entry (red = wrong lines)": {
+  "ctx": "f3_views VIEWS.spot",
+  "tpl": false,
+  "plural": []
+ },
+ "Proposed entry": {
+  "ctx": "f3_views VIEWS.spot",
+  "tpl": false,
+  "plural": []
+ },
+ "Correct": {
+  "ctx": "f3_views VIEWS.spot",
+  "tpl": false,
+  "plural": []
+ },
+ "Contains an error": {
+  "ctx": "f3_views VIEWS.spot",
+  "tpl": false,
+  "plural": []
+ },
+ "Spot the error · result": {
+  "ctx": "f3_views VIEWS.spot",
+  "tpl": false,
+  "plural": []
+ },
+ "Best round: {0} / {1}": {
+  "ctx": "f3_views VIEWS.spot",
+  "tpl": true,
+  "plural": []
+ },
+ "Write entries yourself": {
+  "ctx": "f3_views VIEWS.spot",
+  "tpl": false,
+  "plural": []
+ },
+ "To review": {
+  "ctx": "f3_views VIEWS.spot",
+  "tpl": false,
+  "plural": []
+ },
+ "The entry was correct: ": {
+  "ctx": "f3_views VIEWS.spot",
+  "tpl": false,
+  "plural": []
+ },
+ "IT-4U transaction {0} · {1}": {
+  "ctx": "f3_views VIEWS.trainer",
+  "tpl": true,
+  "plural": []
+ },
+ "Random transaction": {
+  "ctx": "f3_views VIEWS.trainer",
+  "tpl": false,
+  "plural": []
+ },
+ "Choose an account…": {
+  "ctx": "f3_views VIEWS.trainer",
+  "tpl": false,
+  "plural": []
+ },
+ "Debit amount": {
+  "ctx": "f3_views VIEWS.trainer",
+  "tpl": false,
+  "plural": []
+ },
+ "Credit amount": {
+  "ctx": "f3_views VIEWS.trainer",
+  "tpl": false,
+  "plural": []
+ },
+ "Remove line": {
+  "ctx": "f3_views VIEWS.trainer",
+  "tpl": false,
+  "plural": []
+ },
+ "Totals": {
+  "ctx": "f3_views VIEWS.trainer",
+  "tpl": false,
+  "plural": []
+ },
+ "Correct entry. ": {
+  "ctx": "f3_views VIEWS.trainer",
+  "tpl": false,
+  "plural": []
+ },
+ "Each line needs one account and an amount in either the debit or the credit column.": {
+  "ctx": "f3_views VIEWS.trainer",
+  "tpl": false,
+  "plural": []
+ },
+ "Your debits and credits don't balance.": {
+  "ctx": "f3_views VIEWS.trainer",
+  "tpl": false,
+  "plural": []
+ },
+ "Missing lines: {0}.": {
+  "ctx": "f3_views VIEWS.trainer",
+  "tpl": true,
+  "plural": []
+ },
+ "Wrong lines (account, side or amount): {0}.": {
+  "ctx": "f3_views VIEWS.trainer",
+  "tpl": true,
+  "plural": []
+ },
+ "Hint: ": {
+  "ctx": "f3_views VIEWS.trainer",
+  "tpl": false,
+  "plural": []
+ },
+ "{0} accounts are involved: {1}.": {
+  "ctx": "f3_views VIEWS.trainer",
+  "tpl": true,
+  "plural": []
+ },
+ "Solution": {
+  "ctx": "f3_views VIEWS.trainer",
+  "tpl": false,
+  "plural": []
+ },
+ "Journal trainer": {
+  "ctx": "f3_views VIEWS.trainer",
+  "tpl": false,
+  "plural": []
+ },
+ "Write the journal entry yourself, then check it. Amounts accept 1600, 1,600 or 666.67; rounding to the cent is fine.": {
+  "ctx": "f3_views VIEWS.trainer",
+  "tpl": false,
+  "plural": []
+ },
+ "Random transactions (endless)": {
+  "ctx": "f3_views VIEWS.trainer",
+  "tpl": false,
+  "plural": []
+ },
+ "The 21 IT-4U transactions": {
+  "ctx": "f3_views VIEWS.trainer",
+  "tpl": false,
+  "plural": []
+ },
+ "Solved {0} · streak {1} · best {2}": {
+  "ctx": "f3_views VIEWS.trainer",
+  "tpl": true,
+  "plural": []
+ },
+ "+ Add a line": {
+  "ctx": "f3_views VIEWS.trainer",
+  "tpl": false,
+  "plural": []
+ },
+ "Hint": {
+  "ctx": "f3_views VIEWS.trainer",
+  "tpl": false,
+  "plural": []
+ },
+ "Show solution": {
+  "ctx": "f3_views VIEWS.trainer",
+  "tpl": false,
+  "plural": []
+ },
+ "Next IT-4U transaction": {
+  "ctx": "f3_views VIEWS.trainer",
+  "tpl": false,
+  "plural": []
+ },
+ "New transaction": {
+  "ctx": "f3_views VIEWS.trainer",
+  "tpl": false,
+  "plural": []
+ },
+ "Short rounds with instant feedback. The maths drills generate new numbers every time. Keys 1–6 answer, Enter goes on.": {
+  "ctx": "f3_views VIEWS.drills",
+  "tpl": false,
+  "plural": []
+ },
+ "{0} items": {
+  "ctx": "f3_views VIEWS.drills",
+  "tpl": true,
+  "plural": []
+ },
+ "Sales & receivables": {
+  "ctx": "f3_views MT",
+  "tpl": false,
+  "plural": []
+ },
+ "Purchases & payables": {
+  "ctx": "f3_views MT",
+  "tpl": false,
+  "plural": []
+ },
+ "Loans & interest": {
+  "ctx": "f3_views MT",
+  "tpl": false,
+  "plural": []
+ },
+ "Assets & depreciation": {
+  "ctx": "f3_views MT",
+  "tpl": false,
+  "plural": []
+ },
+ "Year-end & tax": {
+  "ctx": "f3_views MT",
+  "tpl": false,
+  "plural": []
+ },
+ "Statements & accounts": {
+  "ctx": "f3_views MT",
+  "tpl": false,
+  "plural": []
+ },
+ "MCQ": {
+  "ctx": "f3_views VIEWS.mcq",
+  "tpl": false,
+  "plural": []
+ },
+ "Short example cases in the exam format. Work out the answer first, then look at the options: like in the exam, \"{0}\" is sometimes right. New numbers every time.": {
+  "ctx": "f3_views VIEWS.mcq",
+  "tpl": true,
+  "plural": []
+ },
+ "Best score (20+ questions): {0}%": {
+  "ctx": "f3_views VIEWS.mcq",
+  "tpl": true,
+  "plural": []
+ },
+ "Exam format · entries": {
+  "ctx": "f3_views VIEWS.mcq",
+  "tpl": false,
+  "plural": []
+ },
+ "20 questions like the real MCQ: the debit or credit of one account in one transaction": {
+  "ctx": "f3_views VIEWS.mcq",
+  "tpl": false,
+  "plural": []
+ },
+ "Exam format": {
+  "ctx": "f3_views VIEWS.mcq",
+  "tpl": false,
+  "plural": []
+ },
+ "Quick practice": {
+  "ctx": "f3_views VIEWS.mcq",
+  "tpl": false,
+  "plural": []
+ },
+ "15 questions, all topics, right / wrong after each answer": {
+  "ctx": "f3_views VIEWS.mcq",
+  "tpl": false,
+  "plural": []
+ },
+ "Long practice": {
+  "ctx": "f3_views VIEWS.mcq",
+  "tpl": false,
+  "plural": []
+ },
+ "30 questions, all topics, right / wrong after each answer": {
+  "ctx": "f3_views VIEWS.mcq",
+  "tpl": false,
+  "plural": []
+ },
+ "Exam mode": {
+  "ctx": "f3_views VIEWS.mcq",
+  "tpl": false,
+  "plural": []
+ },
+ "30 questions · 40 minutes · answers at the end": {
+  "ctx": "f3_views VIEWS.mcq",
+  "tpl": false,
+  "plural": []
+ },
+ "One topic · 10 questions": {
+  "ctx": "f3_views VIEWS.mcq",
+  "tpl": false,
+  "plural": []
+ },
+ "Exam format (entries)": {
+  "ctx": "f3_views MT.exam",
+  "tpl": false,
+  "plural": []
+ },
+ "Hide the solution": {
+  "ctx": "f3_views VIEWS.cases",
+  "tpl": false,
+  "plural": []
+ },
+ "Show the solution": {
+  "ctx": "f3_views VIEWS.cases",
+  "tpl": false,
+  "plural": []
+ },
+ "Mini-cases": {
+  "ctx": "f3_views VIEWS.cases",
+  "tpl": false,
+  "plural": []
+ },
+ "The full exam exercise with a new company and new numbers every time. Write the journal entries on paper, then answer the exam-style questions: the entry for one account in one transaction, then the balance-sheet amounts.": {
+  "ctx": "f3_views VIEWS.cases",
+  "tpl": false,
+  "plural": []
+ },
+ "Case · {0}": {
+  "ctx": "f3_views VIEWS.cases",
+  "tpl": true,
+  "plural": []
+ },
+ "Cases finished: {0}": {
+  "ctx": "f3_views VIEWS.cases",
+  "tpl": true,
+  "plural": []
+ },
+ "Answer the questions ({0})": {
+  "ctx": "f3_views VIEWS.cases",
+  "tpl": true,
+  "plural": []
+ },
+ "Exam mode · 40 min": {
+  "ctx": "f3_views VIEWS.cases",
+  "tpl": false,
+  "plural": []
+ },
+ "New case": {
+  "ctx": "f3_views VIEWS.cases",
+  "tpl": false,
+  "plural": []
+ },
+ "Mini-case · {0}": {
+  "ctx": "f3_views VIEWS.cases",
+  "tpl": true,
+  "plural": []
+ },
+ "Warm-up": {
+  "ctx": "f4_cases FX_LEVELS",
+  "tpl": false,
+  "plural": []
+ },
+ "Standard": {
+  "ctx": "f4_cases FX_LEVELS",
+  "tpl": false,
+  "plural": []
+ },
+ "Advanced": {
+  "ctx": "f4_cases FX_LEVELS",
+  "tpl": false,
+  "plural": []
+ },
+ "Exam level": {
+  "ctx": "f4_cases FX_LEVELS",
+  "tpl": false,
+  "plural": []
+ },
+ "Completed · {0}%": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": true,
+  "plural": []
+ },
+ " · best {0}%": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": true,
+  "plural": []
+ },
+ "In progress · {0}/{1} parts · {2}%": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": true,
+  "plural": []
+ },
+ "Best score {0}%": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": true,
+  "plural": []
+ },
+ "Not started": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "≈ {0} min": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": true,
+  "plural": []
+ },
+ "{0} transactions, then the income statement and the balance sheet": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": true,
+  "plural": []
+ },
+ "Continue": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Open": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Full cases": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Ten made-up companies, each written like the IT-4U worksheet: a start-up, its first months of transactions and the year-end work. Each case takes about an hour at most, and the cases get harder as you go.": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Open a case and press Start. The case sheet sits on one side and your answer sheet on the other (on a phone, you switch between the two). Write each journal entry and submit it: you see the correction straight away and your score out of 100% builds up as you go. Finish with the income statement and the balance sheet. Your progress is saved on this device.": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Completed: {0} of {1}": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": true,
+  "plural": []
+ },
+ "Erase your answers for this case?": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Erase and start again": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Start again from zero": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "← All cases": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Transactions": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Figures to find": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Points": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Suggested time": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "What you will do": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Write the journal entry for each of the {0} transactions and submit it. You get the correction at once. Careful: an event can need no entry at all.": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": true,
+  "plural": []
+ },
+ "Fill in the income statement: {0} figures.": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": true,
+  "plural": []
+ },
+ "Fill in the balance sheet at 31 December 2026: {0} figures.": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": true,
+  "plural": []
+ },
+ "Scoring: 1 point for each correct journal line, minus 1 for each line that should not be there (an entry never goes below 0), and 1 point for each correct figure. Your score is out of 100%. Amounts can be typed as 1600, 1,600 or 666.67.": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "In progress: {0} of {1} parts submitted, {2}% so far, {3} spent.": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": true,
+  "plural": []
+ },
+ "Completed: {0}%": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": true,
+  "plural": []
+ },
+ " (best {0}%)": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": true,
+  "plural": []
+ },
+ "Review my answers": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Start": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "⏱ {0} · aim ≈ {1} min": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": true,
+  "plural": []
+ },
+ " · Case {0} · {1}": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": true,
+  "plural": []
+ },
+ "Case info": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Case sheet": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Answer sheet": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Go to the answer for {0}": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": true,
+  "plural": []
+ },
+ "Rules for this case": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "See your result ↓": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Next: transaction {0} →": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": true,
+  "plural": []
+ },
+ "Next: income statement →": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Next: balance sheet →": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "{0} of {1} points · {2} of {3} parts submitted": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": true,
+  "plural": []
+ },
+ " · {0}% right so far": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": true,
+  "plural": []
+ },
+ "Answer sheet · {0}/{1}": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": true,
+  "plural": []
+ },
+ "Skipped: 0 points.": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Your answer: no entry needed {0}": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": true,
+  "plural": []
+ },
+ "Your entry": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Correct answer: no journal entry.": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Why: ": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "See the explanation": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Correct entry": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Remove this line": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "No entry needed": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Each line needs an account and one amount, in the debit or the credit column.": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Write the entry first, or choose “No entry needed”. You can also skip it to see the answer (0 points).": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Debits ({0}) and credits ({1}) don't balance. Check your entry, or press Submit again to hand it in as it is.": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": true,
+  "plural": []
+ },
+ "Your answer: this event needs no journal entry.": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Skip · show answer": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Submit": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "From your journal: total revenue, the total of all expenses except income tax, then profit before tax, income tax and net income.": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Account balances after all the entries, including the year-end ones. Type accumulated depreciation as a positive number. Net income (from the income statement) is part of equity but is not asked again here.": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Assets": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "You": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "See the full income statement": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "See the full balance sheet": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Empty boxes: {0}. Fill them in, or press Submit again (empty boxes score 0).": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": true,
+  "plural": []
+ },
+ "Excellent: you are ready for this kind of case.": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Good work. Go through the red and orange cards, then try the next case.": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Halfway there. Re-read the Learn chapters on the topics below, then start this case again.": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Keep going: read each correction, then start this case again from zero.": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Case complete": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Journal entries": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Statements": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Best score": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Topics to review: ": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Next case: {0} →": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": true,
+  "plural": []
+ },
+ "Start this case again": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "All cases": {
+  "ctx": "f6_full VIEWS.full",
+  "tpl": false,
+  "plural": []
+ },
+ "Full cases · your progress": {
+  "ctx": "f6_full fn:fxHomeCard",
+  "tpl": false,
+  "plural": []
+ },
+ "Case {0}, {1}": {
+  "ctx": "f6_full fn:fxHomeCard",
+  "tpl": true,
+  "plural": []
+ },
+ ", best score {0}%": {
+  "ctx": "f6_full fn:fxHomeCard",
+  "tpl": true,
+  "plural": []
+ },
+ "{0} of {1} cases completed · average best score {2}%.": {
+  "ctx": "f6_full fn:fxHomeCard",
+  "tpl": true,
+  "plural": []
+ },
+ "{0} cases, from warm-up to exam level. Each takes about an hour and is scored out of 100%.": {
+  "ctx": "f6_full fn:fxHomeCard",
+  "tpl": true,
+  "plural": []
+ },
+ "Next up": {
+  "ctx": "f6_full fn:fxHomeCard",
+  "tpl": false,
+  "plural": []
+ },
+ "Ask the AI a question about {0}": {
+  "ctx": "ask_client () => {\n  /* Ask AI panel: tex",
+  "tpl": true,
+  "plural": []
+ },
+ "Ask AI": {
+  "ctx": "ask_client () => {\n  /* Ask AI panel: tex",
+  "tpl": false,
+  "plural": []
+ },
+ "Type your question…": {
+  "ctx": "ask_client () => {\n  /* Ask AI panel: tex",
+  "tpl": false,
+  "plural": []
+ },
+ "Your question": {
+  "ctx": "ask_client () => {\n  /* Ask AI panel: tex",
+  "tpl": false,
+  "plural": []
+ },
+ "Send": {
+  "ctx": "ask_client () => {\n  /* Ask AI panel: tex",
+  "tpl": false,
+  "plural": []
+ },
+ "New chat": {
+  "ctx": "ask_client () => {\n  /* Ask AI panel: tex",
+  "tpl": false,
+  "plural": []
+ },
+ "Ask about {0}": {
+  "ctx": "ask_client () => {\n  /* Ask AI panel: tex",
+  "tpl": true,
+  "plural": []
+ },
+ "Answers based on this site's course notes · AI can make mistakes": {
+  "ctx": "ask_client () => {\n  /* Ask AI panel: tex",
+  "tpl": false,
+  "plural": []
+ },
+ "Ask in any language": {
+  "ctx": "ask_client () => {\n  /* Ask AI panel: tex",
+  "tpl": false,
+  "plural": []
+ },
+ "{0} question{1} left today": {
+  "ctx": "ask_client () => {\n  /* Ask AI panel: tex",
+  "tpl": true,
+  "plural": [
+   1
+  ]
+ },
+ "Hi! Ask me anything about {0}: a definition, a method, an exercise you are stuck on. I answer from the course notes on this site, in the language you write in. Don't share personal information.": {
+  "ctx": "ask_client () => {\n  /* Ask AI panel: tex",
+  "tpl": true,
+  "plural": []
+ },
+ "You have used your {0} questions for today. Come back tomorrow!": {
+  "ctx": "ask_client () => {\n  /* Ask AI panel: tex",
+  "tpl": true,
+  "plural": []
+ },
+ "Too many questions in a short time. Wait a minute and try again.": {
+  "ctx": "ask_client () => {\n  /* Ask AI panel: tex",
+  "tpl": false,
+  "plural": []
+ },
+ "The assistant is not available on this copy of the site. Open the website version to use it.": {
+  "ctx": "ask_client () => {\n  /* Ask AI panel: tex",
+  "tpl": false,
+  "plural": []
+ },
+ "Something went wrong. Try again in a moment.": {
+  "ctx": "ask_client () => {\n  /* Ask AI panel: tex",
+  "tpl": false,
+  "plural": []
+ },
+ "The answer took too long. Try again.": {
+  "ctx": "ask_client () => {\n  /* Ask AI panel: tex",
+  "tpl": false,
+  "plural": []
+ },
+ "No connection. Check your internet and try again.": {
+  "ctx": "ask_client () => {\n  /* Ask AI panel: tex",
+  "tpl": false,
+  "plural": []
+ },
+ "Try again": {
+  "ctx": "ask_client () => {\n  /* Ask AI panel: tex",
+  "tpl": false,
+  "plural": []
+ },
+ "More than €10": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "No rating yet": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "{0} out of 5 stars": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": true,
+  "plural": []
+ },
+ "{0} days ago": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": true,
+  "plural": []
+ },
+ "Poor": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Could be better": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Good": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Very good": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Excellent": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Tap a star": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "{0} star{1}": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": true,
+  "plural": [
+   1
+  ]
+ },
+ "Your rating": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "What do you like? What could be better?": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "e.g. Léa (or leave empty)": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "The whole hub": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Post review": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Which site?": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Comment (optional)": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "First name (optional, shown publicly)": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Your review is shown publicly on the site straight away. Don't include personal information. Reviews are only removed if they are spam or insults.": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Posting…": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Too many requests. Wait a minute and try again.": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Could not post your review. Try again.": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "No connection. Try again.": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Leave a review": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Rate {0}": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": true,
+  "plural": []
+ },
+ "Thank you! Your review is now on the site.": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Reviews: loading…": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Thanks for your review ✓": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "· {0} review{1}": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": true,
+  "plural": [
+   1
+  ]
+ },
+ "Reviews unavailable right now": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "No reviews yet": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "See all reviews": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "What students say": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Loading reviews…": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Reviews are unavailable right now. Try again later.": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "{0} review{1}": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": true,
+  "plural": [
+   1
+  ]
+ },
+ "No reviews yet. Be the first!": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "No reviews for this site yet.": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Anonymous": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Show more reviews": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Reviews are posted by visitors and shown as they were written. They are only removed if they are spam or insults.": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Quick question": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "What would make it worth paying for? (optional)": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Sending…": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Could not send. Check your connection and try again.": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Thank you for answering!": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Thank you!": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Would you also rate {0}?": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": true,
+  "plural": []
+ },
+ "No thanks": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Quick question · anonymous": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "How much would you pay per month for a revision site like this?": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Price per month": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Not now": {
+  "ctx": "feedback () => {\n  /* Reviews (public, ",
+  "tpl": false,
+  "plural": []
+ },
+ "Depreciation and interest": {
+  "ctx": "f3_views drill menu",
+  "tpl": false,
+  "plural": []
+ },
+ "What does each transaction do to the accounting equation?": {
+  "ctx": "f3_views drill menu",
+  "tpl": false,
+  "plural": []
+ },
+ "Which side records the change?": {
+  "ctx": "f3_views drill menu",
+  "tpl": false,
+  "plural": []
+ },
+ "Asset, liability, equity, revenue, expense — or contra-asset.": {
+  "ctx": "f3_views drill menu",
+  "tpl": false,
+  "plural": []
+ },
+ "Debit or credit?": {
+  "ctx": "f3_views drill menu",
+  "tpl": false,
+  "plural": []
+ },
+ "What type of account?": {
+  "ctx": "f3_views drill menu",
+  "tpl": false,
+  "plural": []
+ },
+ "VAT maths (20%)": {
+  "ctx": "f3_views drill menu",
+  "tpl": false,
+  "plural": []
+ },
+ "Where does it appear at year-end?": {
+  "ctx": "f3_views drill menu",
+  "tpl": false,
+  "plural": []
+ },
+ "Expense or not?": {
+  "ctx": "f3_views drill menu",
+  "tpl": false,
+  "plural": []
+ },
+ "Annual ÷ 12 × months; principal × rate × months/12.": {
+  "ctx": "f3_views drill menu",
+  "tpl": false,
+  "plural": []
+ },
+ "Balance sheet, income statement, or closed?": {
+  "ctx": "f3_views drill menu",
+  "tpl": false,
+  "plural": []
+ },
+ "The classic trap: paying cash is not always an expense.": {
+  "ctx": "f3_views drill menu",
+  "tpl": false,
+  "plural": []
+ },
+ "× 1.2, ÷ 1.2 or ÷ 6?": {
+  "ctx": "f3_views drill menu",
+  "tpl": false,
+  "plural": []
+ },
+ "Effect on A = L + E": {
+  "ctx": "f3_views drill menu",
+  "tpl": false,
+  "plural": []
+ },
+ "Share this site": {
+  "ctx": "page site",
+  "tpl": false,
+  "plural": []
+ },
+ "Share": {
+  "ctx": "page site",
+  "tpl": false,
+  "plural": []
+ },
+ "Theme: system": {
+  "ctx": "page site",
+  "tpl": false,
+  "plural": []
+ },
+ "Created by Zadig Colin": {
+  "ctx": "page site",
+  "tpl": false,
+  "plural": []
+ },
+ "Questions, a mistake spotted or an idea? Contact me.": {
+  "ctx": "page site",
+  "tpl": false,
+  "plural": []
+ },
+ "Contact the creator": {
+  "ctx": "page site",
+  "tpl": false,
+  "plural": []
+ },
+ "Overview": {
+  "ctx": "page sgc",
+  "tpl": false,
+  "plural": []
+ },
+ "Learn": {
+  "ctx": "page fa",
+  "tpl": false,
+  "plural": []
+ },
+ "Revise smarter,": {
+  "ctx": "page hub_template.html",
+  "tpl": false,
+  "plural": []
+ },
+ "three courses in one place.": {
+  "ctx": "page hub_template.html",
+  "tpl": false,
+  "plural": []
+ },
+ "Interactive revision sites built from the course material: learn the key ideas, practise with exercises and flashcards, then test yourself with mock MCQs.": {
+  "ctx": "page hub_template.html",
+  "tpl": false,
+  "plural": []
+ },
+ "Share with classmates": {
+  "ctx": "page hub_template.html",
+  "tpl": false,
+  "plural": []
+ },
+ "Writing as thinking: claims and thesis statements, PIE paragraphs, testing claims with objections, plus grammar, connectors and punctuation.": {
+  "ctx": "page hub_template.html",
+  "tpl": false,
+  "plural": []
+ },
+ "450+ quiz questions": {
+  "ctx": "page hub_template.html",
+  "tpl": false,
+  "plural": []
+ },
+ "Mock MCQ · 50 Q": {
+  "ctx": "page hub_template.html",
+  "tpl": false,
+  "plural": []
+ },
+ "Open CCS Revision Desk": {
+  "ctx": "page hub_template.html",
+  "tpl": false,
+  "plural": []
+ },
+ "Systems thinking: causal diagrams and feedback loops, sustainable development, ecology, planetary boundaries, poverty and inequality.": {
+  "ctx": "page hub_template.html",
+  "tpl": false,
+  "plural": []
+ },
+ "230+ quiz questions": {
+  "ctx": "page hub_template.html",
+  "tpl": false,
+  "plural": []
+ },
+ "Guided tours": {
+  "ctx": "page hub_template.html",
+  "tpl": false,
+  "plural": []
+ },
+ "Open SGC Loop Lab": {
+  "ctx": "page hub_template.html",
+  "tpl": false,
+  "plural": []
+ },
+ "Double entry, VAT, depreciation, loans and year-end: ten full cases written like the IT-4U worksheet and scored out of 100%, plus mini-cases with a new company every time and exam-format MCQs.": {
+  "ctx": "page hub_template.html",
+  "tpl": false,
+  "plural": []
+ },
+ "10 full cases": {
+  "ctx": "page hub_template.html",
+  "tpl": false,
+  "plural": []
+ },
+ "Endless new exercises": {
+  "ctx": "page hub_template.html",
+  "tpl": false,
+  "plural": []
+ },
+ "Exam-format MCQ": {
+  "ctx": "page hub_template.html",
+  "tpl": false,
+  "plural": []
+ },
+ "Open IT-4U Ledger Lab": {
+  "ctx": "page hub_template.html",
+  "tpl": false,
+  "plural": []
+ },
+ "Coming soon": {
+  "ctx": "page hub_template.html",
+  "tpl": false,
+  "plural": []
+ },
+ "· a new revision site is on its way.": {
+  "ctx": "page hub_template.html",
+  "tpl": false,
+  "plural": []
+ },
+ "Always up to date": {
+  "ctx": "page hub_template.html",
+  "tpl": false,
+  "plural": []
+ },
+ "Open the sites from this page: every update reaches you automatically.": {
+  "ctx": "page hub_template.html",
+  "tpl": false,
+  "plural": []
+ },
+ "Your progress stays with you": {
+  "ctx": "page hub_template.html",
+  "tpl": false,
+  "plural": []
+ },
+ "Scores and flashcards are saved in your browser on this device. No account needed.": {
+  "ctx": "page hub_template.html",
+  "tpl": false,
+  "plural": []
+ },
+ "Like an app on your phone": {
+  "ctx": "page hub_template.html",
+  "tpl": false,
+  "plural": []
+ },
+ "Use your browser's \"Add to Home Screen\" to open the hub in one tap.": {
+  "ctx": "page hub_template.html",
+  "tpl": false,
+  "plural": []
+ },
+ "A student project to help with revision. Not an official EDHEC website.": {
+  "ctx": "page hub_template.html",
+  "tpl": false,
+  "plural": []
+ },
+ "Link to the website": {
+  "ctx": "page share",
+  "tpl": false,
+  "plural": []
+ },
+ "Copy link": {
+  "ctx": "page share",
+  "tpl": false,
+  "plural": []
+ },
+ "Link copied. Paste it in a message.": {
+  "ctx": "page share",
+  "tpl": false,
+  "plural": []
+ },
+ "Send link…": {
+  "ctx": "page share",
+  "tpl": false,
+  "plural": []
+ },
+ "Link copied: paste it in a message.": {
+  "ctx": "page hubscript",
+  "tpl": false,
+  "plural": []
+ },
+ "Copy this link: ": {
+  "ctx": "page hubscript",
+  "tpl": false,
+  "plural": []
+ },
+ "Your progress: ": {
+  "ctx": "page hubscript",
+  "tpl": false,
+  "plural": []
+ },
+ "You have already opened this site on this device.": {
+  "ctx": "page hubscript",
+  "tpl": false,
+  "plural": []
+ },
+ "Theme: light": {
+  "ctx": "theme button",
+  "tpl": false,
+  "plural": []
+ },
+ "Theme: dark": {
+  "ctx": "theme button",
+  "tpl": false,
+  "plural": []
+ },
+ "All courses": {
+  "ctx": "header button to the hub",
+  "tpl": false,
+  "plural": []
+ },
+ "Share the revision sites": {
+  "ctx": "share dialog title",
+  "tpl": false,
+  "plural": []
+ },
+ "Send this link to your classmates. It opens all the revision sites, and everyone always gets the latest version.": {
+  "ctx": "share dialog",
+  "tpl": false,
+  "plural": []
+ },
+ "only if free": {
+  "ctx": "price option sub-label (€0 only if free)",
+  "tpl": false,
+  "plural": []
+ },
+ "per month": {
+  "ctx": "price option sub-label",
+  "tpl": false,
+  "plural": []
+ },
+ "Arrows": {
+  "ctx": "label above the arrow legend of a causal diagram",
+  "tpl": false,
+  "plural": []
+ },
+ "same direction": {
+  "ctx": "legend text after a + sign (the two variables move the same way)",
+  "tpl": false,
+  "plural": []
+ },
+ "opposite direction": {
+  "ctx": "legend text after a − sign (the two variables move opposite ways)",
+  "tpl": false,
+  "plural": []
+ },
+ "Train on loops": {
+  "ctx": "button",
+  "tpl": false,
+  "plural": []
+ },
+ "Loop": {
+  "ctx": "aria-label",
+  "tpl": false,
+  "plural": []
+ },
+ "trend": {
+  "ctx": "aria-label of a small up/down trend arrow",
+  "tpl": false,
+  "plural": []
+ },
+ " flips, ": {
+  "ctx": "keyboard hint fragment, full sentence: \"[Space] flips, [1] [2] [3] grade.\" (keys stay as they are)",
+  "tpl": false,
+  "plural": []
+ },
+ "Total": {
+  "ctx": "total row of a journal-entry table",
+  "tpl": false,
+  "plural": []
+ },
+ "Green = right, red = wrong. Tap a number to see that question.": {
+  "ctx": "result grid legend",
+  "tpl": false,
+  "plural": []
+ },
+ "Green = right, red = wrong, grey = not answered. Tap a number to see that question.": {
+  "ctx": "result grid legend",
+  "tpl": false,
+  "plural": []
+ },
+ "last mock {0}": {
+  "ctx": "hub progress line, {0} = score like 8/50",
+  "tpl": true,
+  "plural": []
+ },
+ "best MCQ {0}": {
+  "ctx": "hub progress line, {0} = percentage",
+  "tpl": true,
+  "plural": []
+ },
+ "best quiz {0}": {
+  "ctx": "hub progress line, {0} = percentage",
+  "tpl": true,
+  "plural": []
+ },
+ "{0} flashcards known": {
+  "ctx": "hub progress line",
+  "tpl": true,
+  "plural": []
+ },
+ "Next up: {0} →": {
+  "ctx": "button, {0} = case name",
+  "tpl": true,
+  "plural": []
+ },
+ "Continue: {0} →": {
+  "ctx": "button, {0} = case name",
+  "tpl": true,
+  "plural": []
+ },
+ "Account: {0}": {
+  "ctx": "MCQ prompt line, {0} = account name (stays English)",
+  "tpl": true,
+  "plural": []
+ },
+ "{0} · result": {
+  "ctx": "label at the end of a quiz, {0} = activity name (translated separately)",
+  "tpl": true,
+  "plural": []
+ },
+ "today": {
+  "ctx": "review date",
+  "tpl": false,
+  "plural": []
+ },
+ "yesterday": {
+  "ctx": "review date",
+  "tpl": false,
+  "plural": []
+ },
+ "Last updated {0}": {
+  "ctx": "hub footer date",
+  "tpl": true,
+  "plural": []
+ },
+ "Ask about this course": {
+  "ctx": "chat",
+  "tpl": false,
+  "plural": []
+ }
+}

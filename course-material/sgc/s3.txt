@@ -1,0 +1,377 @@
+Societal and Global Challenges
+
+Session 3: Introduction to Ecology
+
+
+                                     September 2026
+Learning objectives for this session
+
+
+
+
+By the end of today’s session, you should be able to:
+
+■ Define the concept of “ecology” and know its origins;
+■ Master key concepts in ecology: “ecosystem”, “resilience” and “tipping point”.
+■ Define key concepts in global ecology: the “Great Acceleration” and the
+  “Anthropocene”.
+
+
+
+
+                                                                                   2
+Agenda
+
+
+
+
+1. Basic concepts in ecology
+
+2. Fundamental ecological mechanisms: resilience and tipping point
+
+3. Lessons from global ecology (1/2): the Great Acceleration and the Anthropocene
+
+4. Preview of the next session
+
+
+
+
+                                                                                    3
+Basic concepts in
+ecology
+Discussion
+
+
+
+
+                   How would you define the concepts of
+               “ecology”, “biosphere”, and “ecosystem”? Can
+             ?
+               you formulate a sentence that links these three
+                                 concepts?
+
+
+
+
+                                                                 5
+Basic concepts in ecology (1/6)
+
+
+
+Ecology
+■ Term formed from the Ancient Greek words oikos
+  (house, habitat) and logos (science, study).
+■ Branch of biology that studies the interactions
+  among living beings as well as between living
+  beings and their environment.
+■ Term coined by zoologist Ernst Haeckel (1866): “By
+  ecology we mean the entirety of the science of the
+  relationships of the organism to the external world”.
+■ It is important to distinguish “scientific ecology” from
+  “political ecology”. This course will focus on the
+  former.                                                     E. Haeckel
+                                                             (1834 – 1919)
+
+
+
+                                                                             6
+Basic concepts in ecology (2/6)
+
+
+
+Biosphere
+■ Thin envelope around the Earth (~20 km thick)
+  where all life has developed.
+■ Includes the upper layers of the lithosphere, the
+  hydrosphere/the cryosphere, and the lower
+  atmosphere.
+■ Term coined in 1875 by the geologist Eduard
+  Suess.
+■ The entirety of all ecosystems present on Earth.
+
+
+                                                        E. Suess
+                                                      (1831 – 1914)
+
+
+                                                                      7
+Basic concepts in ecology (3/6)
+
+
+
+Ecosystem
+■ Term derived from the contraction of the phrase
+  “ecological system” (ecological system)
+■ Includes a biocenosis (= a set of living beings that
+  coexist and interact) and a biotope (= the
+  environment that hosts them).
+■ Term created in 1935 by the botanist Arthur
+  George Tansley.
+
+
+
+
+                                                         A. G. Tansley
+                                                         (1871 – 1955)
+
+
+                                                                         8
+Basic concepts in ecology (4/6)
+
+
+
+
+            Ecosystem                                Biotope                             Biocenosis
+ •   Set of living organisms (plants,   •   Geographic area subject to         •   Group of living beings in
+     animals, and bacteria) and             relatively homogeneous                 reciprocal dependence,
+     non-living elements (air, water,       conditions that contains               complex and balanced enough
+     geology, meteorology,                  sufficient resources to sustain        to have a degree of autonomy.
+     sunlight) that interact with one       life.
+     another.                           •   Characterized in particular by a
+                                            certain atmospheric pressure,
+                                            light, rainfall, humidity,
+                                            temperature, soil, and
+                                            topography.
+
+                                                                                                                   9
+Basic concepts in ecology (5/6)
+
+
+
+Global ecology
+■ Because the concept of ecosystem is multiscalar,
+  it is possible to view the biosphere as an
+  ecosystem in its own right.
+■ Global ecology is the science that studies, at the
+  planetary scale, the functioning of the biosphere
+  as a whole.
+■ Vladimir Vernadsky is considered the “father” of
+  global ecology and biogeochemistry. He laid its
+  foundations in his book “The Biosphere (Biosfera),
+  published in 1926, and initiated the “Vernadskian
+  revolution”.                                         V. Vernadsky
+                                                       (1863 – 1945)
+
+
+                                                                       10
+Basic concepts in ecology (6/6)
+
+The “Vernadskian revolution”
+■ A radical shift in how we understand the Earth:
+  living matter is not simply embedded in the
+  non-living world, but constitutes a geological
+  force comparable to certain natural forces (e.g.,
+  the Great Oxidation Event).
+■ There are biogeochemical cycles, that is,
+  circulations and transformations of chemical
+  elements between the living (bio) and the non-
+  living (geo) through chemical reactions.
+■ As we will see later, some of these cycles are now   Example of climate modification caused
+                                                          by life: the Great Oxidation Event
+  strongly disrupted by humanity, which has
+  become a major geological force.
+
+
+
+                                                                                            11
+Fundamental ecological
+mechanisms: resilience
+and tipping point
+Discussion
+
+
+
+
+                 What is “resilience”? And what is a “tipping
+             ?
+                                   point”?
+
+
+
+
+                                                                13
+Resilience and tipping point (1/2)
+
+                   Resilience                                Tipping point
+            High resilience
+
+
+
+
+                              Pressure
+           Low resilience
+
+
+
+
+ Resilience refers to the capacity of an       A tipping point (tipping point) is a level
+ (eco)system to absorb a                       of pressure/disturbance beyond which
+ pressure/disturbance without a major          the (eco)system reorganizes, often in a
+ change in its structure, and to return to     non-linear and rapid way, without
+ its initial state once that disturbance has   returning to its initial state even if the
+ disappeared.                                  factors that caused the disturbance are
+                                               reduced.
+
+                                                                                            14
+Resilience and tipping point (2/2)
+
+How can we explain, intuitively, the resilience of an (eco)system and the
+existence of tipping points?
+■ The resilience of an (eco)system depends on a set of feedback loops that tend
+  to stabilize its key variables.
+■ Beyond a critical disturbance threshold, the balance between amplifying and
+  regulating mechanisms for certain variables can be disrupted (some
+  feedback loops may even disappear).
+■ This causes a rapid transformation of the system and its shift to a new
+  equilibrium state.
+
+
+
+
+                                                                                  15
+ Example: the climate system (1/2)
+
+
+  ■ The “climate system” refers to all the components (the atmosphere, the hydrosphere/cryosphere,
+    the lithosphere, and the biosphere) and their interactions that determine the planet’s climate.
+  ■ The global warming induced by human activity places pressure on this system.
+  ■ The climate system is resilient to this warming... but only up to a certain point!
+  ■ There are critical thresholds, the “climate tipping points”, beyond which this warming may
+    abruptly and irreversibly alter important elements of this system: the “climate tipping elements”.
+  ■ These éléments are of different kinds: ecosystems (such as the Greenland ice sheet or the Amazon
+    rainforest) or climate phenomena (such as thermohaline circulation in the Atlantic Ocean and the
+    Indian summer monsoon).
+  ■ They were identified by a team of environmental science specialists in 2008.1
+
+
+
+
+1 Lenton et al. (2008). Tipping elements in the Earth’s climate system. Proceedings of the national Academy of Sciences, 105(6), 1786-1793.
+
+
+
+
+                                                                                                                                              16
+ Example: the climate system (2/2)
+
+
+                                                                                                                                     ■ It is difficult to locate climate tipping
+                                                                                                                                       points precisely, but they are very likely
+                                                                                                                                       to fall within the ranges shown on the
+                                                                                                                                       figure on the left.
+                                                                                                                                     ■ A domino effect, or “climate tipping
+                                                                                                                                       cascade”, cannot be ruled out from 1.5 to
+                                                                                                                                       2.0°C of warming. The greater the
+                                                                                                                                       warming, the higher the risk of tipping
+                                                                                                                                       events occuring in quick succession.
+                                                                                                                                     ■ Example: melting of the Greenland ice
+                                                                                                                                       sheet  massive inflow of freshwater
+                                                                                                                                       into the North Atlantic  slowdown of
+                                                                                                                                       thermohaline circulation in the Atlantic
+                                                                                                                                       Ocean.
+
+
+
+Source: Wunderling et al. (2024). Climate tipping point interactions and cascades: a review. Earth System Dynamics, 15(1), 41-74..
+
+
+
+                                                                                                                                                                                    17
+Lessons from global
+ecology (1/2): the Great
+Acceleration and the
+Anthropocene
+The Great Acceleration
+
+
+
+
+                         19
+ The Great Acceleration and the Anthropocene
+
+
+ ■ The term Great Acceleration refers to the sharp amplification of human-driven
+   processes leading to global environmental changes in the industrial age, especially since
+   the mid-20th century.
+ ■ The recognition of the growing impact of human activities on the biosphere has led to
+   the hypothesis that we have already entered, or are about to enter, the Anthropocene.
+ ■ Coined in the 1980s by biologist Eugene Stoermer and popularized in 2000 by chemist
+   Paul Crutzen, this term refers to a new geological epoch in which the processes and
+   conditions of life on Earth would be profoundly changed by human activities.
+ ■ While the Anthropocene is not currently formally recognized as an “official stratigraphic
+   unit” by the International Commission on Stratigraphy, it is nevertheless a widely
+   accepted and commonly used concept among climate scientists and geologists.
+
+
+
+
+Source: https://www.iugs.org/wp-content/uploads/2024/03/Anthropocene_short_IUGS-ICS_Statement-1.pdf?utm_source=chatgpt.com.
+
+
+
+                                                                                                                              20
+ The Holocene
+
+
+  ■ The Anthropocene would follow the Holocene:
+    a long geological epoch of relative climatic
+    stability that has lasted ~11,700 years.
+  ■ Without the disturbances caused by human
+    activities, the Holocene would have continued
+    for at least several thousand more years.
+  ■ The Holocene enabled the spread of
+    agriculture and the development of great
+    civilizations. Environmental stability is indeed
+    a key factor in human development.
+
+                                                                                                                                    Plowing scene in ancient Egypt,
+                                                                                                                                           13th century BCE
+
+
+Source: Steffen et al. (2015). Planetary boundaries: Guiding human development on a changing planet. Science, 347(6223), 1259855.
+
+
+
+                                                                                                                                                                      21
+ This finding led scientists to ask which limits must not be crossed to
+ remain in a state close to the Holocene
+
+
+
+
+         What “level of human-driven
+        change” could take us out of “a
+                                                                                                                             The “planetary boundaries”
+        Holocene-like state of the Earth
+                   system”?1
+
+
+
+
+1Steffen et al. (2015). Planetary boundaries: Guiding human development on a changing planet. Science, 347(6223), 1259855.
+
+
+
+
+                                                                                                                                                          22
+Preview of the next
+session
+Planetary boundaries
+
+
+
+
+During session 4:
+ We will define the concept of “planetary boundaries” and examine two of them in
+  particular: global warming and biodiversity erosion.
+ We will reflect collectively on the economic implications of these boundaries.
+
+
+
+
+                                                                                    24
+Thank you for your
+    attention!
+
+                     25
+

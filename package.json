@@ -1,0 +1,13 @@
+{
+  "name": "revision-hub-project",
+  "private": true,
+  "description": "Source of the EDHEC revision sites (CCS, SGC, Financial Accounting + hub). Build output goes to website/revision-hub/.",
+  "scripts": {
+    "build": "python build_site.py",
+    "dev": "node dev/devserver.mjs",
+    "test": "python tests/run_all.py"
+  },
+  "devDependencies": {
+    "@netlify/blobs": "11.1.2"
+  }
+}

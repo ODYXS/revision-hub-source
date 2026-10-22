@@ -1,0 +1,672 @@
+Societal and global challenges
+
+Session 2: Sustainable development and the
+difficulties of implementing it
+
+                                       September 2026
+Learning objectives for this session
+
+
+
+
+By the end of today's session, you should be able to:
+
+■ understand the principles of sustainability-oriented thinking;
+■ master key concepts associated with this thinking: “maximum sustainable yield”
+  and “carrying capacity”;
+■ define “sustainable development” and understand its origins;
+■ Have thought critically about why our societies struggle to become more
+  sustainable, despite the prominence of the term “sustainable development” in
+  public discourse.
+
+
+
+
+                                                                                   2
+Agenda
+
+
+
+
+1. Reflection and activation of prior knowledge
+
+2. The history of the concept of “sustainable development”
+
+3. Reflecting on the difficulties of steering our societies toward a more sustainable
+   model
+
+4. Preview of upcoming sessions
+
+
+
+
+                                                                                        3
+Reflection and
+activation of prior
+knowledge
+Group reflection
+
+
+             Work with your neighbor to determine whether the practices below
+           ? seem “sustainable” to you or not, and explain your reasoning.
+
+
+
+Practice                                           Sustainable   Un-         Not that
+                                                                 sustainable simple
+Every year, a household drops off unwanted
+clothes at collection points instead of throwing
+them away.
+A major beverage company sells its products in
+fully recyclable packaging.
+The city government of a major city decides to
+ban older vehicles in certain areas.
+
+                                                                                        5
+ “Sustainability”: an overused term?
+
+
+
+
+ ■ The term “sustainable” is now widely—
+   and often uncritically—used as a
+   positive label for practices and initiatives
+   that appear environmentally beneficial.
+   This broad use risks diluting its
+   meaning.
+ ■ This usage can obscure the fact that the
+   term “sustainability” is rooted in a
+   rigorous tradition of thought.
+
+
+
+
+Source: Feix, Gruban & de Fauconberg. (2026). When Corporate Actions Do Not Lead to Purported Impact: Type II Greenwashing as a Barrier to Sustainability Mainstreaming. Organization & Environment.
+
+
+                                                                                                                                                                                                       6
+Activating prior knowledge
+
+
+
+
+                              How would you define “sustainable
+                      ?      development”? When was the concept
+                                         invented?
+
+
+
+
+                                                                  7
+The history of the
+concept of
+“sustainable
+development”
+The history of the concept of “sustainable development”
+
+
+
+■ The first documented use of the term “sustainable development” dates to 1980. It was
+  popularized in 1987 by the famous “Brundtland Report,” which provides its best-known
+  definition.
+■ The concept of “sustainability,” however, is older. The first use of the term “sustainable”
+  in its modern sense, and the emergence of sustainability-oriented thinking, date back to
+  forest management in the early 18th century.
+■ This thinking gained momentum in the 1960s and 1970s with growing environmental
+  awareness.
+■ The term “sustainable development” became institutionalized from the 1980s onward:
+  it became the subject of supranational conferences and agreements, entered school and
+  higher-education curricula, and became part of everyday language.
+
+
+
+
+                                                                                                9
+In this section:
+
+
+
+
+a
+1. We will discuss the origins of the concept of “sustainability” and what they reveal
+   about the principles underlying sustainability-oriented thinking.
+
+2. We will present the methodology, conclusions, and contributions of a landmark work in
+b
+   the history of sustainability-oriented thinking: the “Meadows Report” (1972).
+
+c
+3. We will examine the definition of “sustainable development” proposed by the
+   Brundtland Report (1986) and provide an overview of its institutionalization.
+
+
+
+
+                                                                                           10
+                                                                                            a
+Von Carlowitz: the “father” of modern forestry and the concept of
+sustainability
+
+■ After the Thirty Years' War (1618–1648), Saxony
+  experienced a period of relative calm during which
+  logging intensified to support its silver mines.
+■ By the early 18th century, this led to a timber
+  shortage. This posed a twofold problem: for the
+  mining industry, as timber prices rose, and for the
+  population, for whom wood was an essential
+  commodity.
+■ Von Carlowitz then wrote a forestry treatise
+  (Sylvicultura oeconomica) recommending that
+  logging remain below a certain threshold so that
+  sufficient timber would remain available over the
+  long term: “sustainable yield” (nachhaltige Nutzung),    Hans Carl von    “Sylvicultura
+  now known as maximum sustainable yield (MSY).              Carlowitz     oeconomica”
+                                                            (1645–1714)        (1713)
+
+
+
+
+                                                                                            11
+                                                                                                                 a
+ When timber harvesting exceeds a forest's MSY, the forest is
+ “overexploited”
+
+
+                          Overexploited forest                           Restored forest managed in a way that
+                                (1925)                                    preserves its regenerative capacity
+                                                                                        ( 2000)
+
+
+
+
+Photos from the Forestry Office of the Canton of Lucerne, Switzerland.
+
+
+
+                                                                                                                 12
+                                                                                                               a
+Let us translate von Carlowitz's observations into a causal diagram.
+
+
+
+
+                                                                           -        Profitability of
+                                                                                     the forestry
+                                                                                       industry
+
+       Quantity of       -   Timber available    -
+                                                     Timber price
+    timber harvested          for harvesting
+
+
+                                                                                 Population's
+                                                                       -        ability to meet
+                                                                                essential needs
+
+
+
+
+                                                                           Legend
+
+ BUT… this dynamic is only observed beyond a certain harvesting                      Environmental variables
+
+ threshold: the forest's MSY.                                                        Social variables
+
+                                                                                     Economic variables
+
+
+
+
+                                                                                                               13
+                                                                                                                                                      a
+ The contemporary conceptulaization of MSY
+
+
+  Maximum Sustainable Yield
+  = the largest quantity of a specific
+  renewable natural resource that can be
+  extracted from an ecosystem1 on a lasting
+  basis.
+
+
+
+  MSY has become a key concept in many
+  economic sectors that involve the
+  harvesting of living natural resources:
+  forestry, hunting, fishing, aquaculture, and
+  others.
+
+
+
+
+1 The concept of an “ecosystem” (= ecological system) will be defined in session 3. For now, it is enough to note that an ecosystem includes both a
+
+physical environment and the living organisms that inhabit it. Examples include a forest, a river, or a meadow.
+
+
+
+                                                                                                                                                      14
+                                                                                          a
+The treatise Sylvicultura oeconomica laid the foundations of
+sustainability-oriented thinking
+
+
+
+Sustainability-oriented thinking:
+
+1. Takes a long-term perspective;
+2. Adopts a systems approach integrating environmental, social, and economic factors
+   (see session 1);
+3. Recognizes the existence of limits that must not be exceeded in order to preserve an
+   ecosystem's regenerative capacity.
+
+
+
+
+                                                                                          15
+                                                                                                                                     b
+ The 1972 report “The Limits to Growth” (commonly known as the
+ “Meadows Report”), commissioned by the Club of Rome
+
+
+       The book is based on a study commissioned by the Club of Rome and conducted by four MIT
+        scientists (Dennis and Donella Meadows, Jørgen Randers, and William Behrens).
+       It warns of a risk of collapse if demographic and economic growth continue unchanged.
+       It was the first study to use simulations based on a causal diagram—similar to the one we
+        discussed in session 1—to project future global conditions.
+       Its publication had a major impact (millions of copies sold and undergoing several re-editions in
+        1992, 2004, and 2022), notably because of:
+                its contribution to awareness of the potential overshoot of what are now commonly called
+                 “planetary boundaries,” and the resulting risks;
+                the renewed debate over whether infinite economic growth is possible and sustainable.
+       The following slides illustrate the study's approach and main conclusions using excerpts from the
+        original 1972 report.
+
+
+
+Note: The report can be downloaded free of charge at: https://www.library.dartmouth.edu/digital/digital-collections/limits-growth.
+
+
+
+                                                                                                                                     16
+                                                                                           b
+The main objective of the study is to evaluate the long-term global
+evolution of five key variables
+
+    Time and geographic horizon              Study objective
+
+                                              Assess the evolution of five key variables
+                                              (that are interdependent!):
+
+
+                                               1   Population
+
+                                               2   Agricultural production
+                                               3   Industrial production
+                                               4   Non-renewable resources
+                                               5   Pollution
+
+
+
+
+                                                                                           17
+                                                                                         b
+A central question concerns the evolution of the world's population
+
+
+Population trends and short-term                     Possible developments in the more
+forecasts at the time of the study                   distant future
+
+
+
+
+                                       ?
+
+
+
+                                                                                         18
+                                                                                                             b
+Carrying capacity
+
+
+
+
+Carrying capacity
+= the maximum number of individuals in a population of a given species that an ecosystem can
+sustain over time.
+
+
+    The species of interest to the MIT researchers is humankind.
+    The ecosystem of interest is the largest of all: the “Earth system” (that is, the entire biosphere1).
+
+
+
+
+1 The concept of the “biosphere” will be defined in session 3.
+
+
+
+
+                                                                                                             19
+                                                                                 b
+The evolution of the “population” variable depends on the relative strength of
+two feedback loops: one positive and one negative.
+
+
+
+
+                                               ?       If (+) >> (−)
+
+
+
+
+                                                       If (+) ≈ (−)
+
+
+
+
+                                                       If (−) >> (+)
+
+
+
+
+                                                                                 20
+                                                                                       b
+First, the MIT researchers developed a causal loop diagram of the factors
+influencing these two feedback loops
+            Partial causal diagram                  Complete causal diagram (World3)
+
+
+
+
+                                                                                       21
+                                                                                          b
+… then, they “parameterized” the causal diagram using historical data and scientific
+knowledge, which enabled them to simulate the future evolution of the five variables
+
+              Causal diagram                     Forecast under the “standard” scenario
+
+
+
+
+             Parameterization
+  Form of causal relationships (linear,
+   nonlinear, with or without thresholds…)
+  Strength of relationships (magnitude of
+   the effect)
+  Causal delays (time required for a cause
+   to produce its effect)
+
+                                                                                          22
+                                                                                                     b
+The report's recommendations
+
+
+
+
+To avoid the sudden collapse forecasted by their model, the report's authors recommend two main
+measures:
+
+
+1.   Stabilize the global population (equalize births and deaths).
+2. Halt economic growth (equalize investment and capital depreciation).
+
+Ideally, these two interventions would be accompanied by additional measures: prioritize services over
+goods, promote more environmentally responsible agriculture, among others.
+
+
+
+
+                                                                                                     23
+                                                                                                         b
+Why the Meadows Report was a milestone in sustainability-oriented thinking
+
+
+
+The report has been criticized by some:
+   Some assumptions proved inaccurate (for example, the depletion of non-renewable natural
+    resources was overestimated, while climate change was scarcely anticipated…).
+   Some consider its recommendations too radical.
+
+Nevertheless:
+   The study (updated at regular intervals) paved the way for increasingly sophisticated modelling of
+    the impact of human activity on the environment;
+   Its methodology (causal loop diagram → parameterization → simulations) and basic premises
+    (feedback loops, causal delays, carrying capacity, etc.) continue to guide research in this field;
+   The scenario it outlined—an “unsustainable” trajectory leading to collapse after exceeding what are
+    now called “planetary boundaries”—is, unfortunately, still considered plausible.
+
+
+
+
+                                                                                                         24
+                                                                                                  c
+ The emergence of the concept of “sustainable development”
+
+
+
+  First used in 1980,1 the concept of “sustainable development” marked a shift away from the
+   Meadows Report's conclusions. Rather than recommending an end to economic growth, it
+   advocated for economic “development” that respects the environment and ensures intra- and
+   intergenerational social justice.
+  The concept was popularized in 1987 by the World Commission on Environment and Development
+   (WCED) in its report “Our Common Future” (commonly known as the “Brundtland Report”), which
+   defines it as follows:
+
+
+
+
+  Sustainable development
+  = “development that meets the needs of the present without compromising the ability of future
+  generations to meet their own needs”
+
+
+
+1 IUCN, UNEP, WWF, FAO, UNESCO (1980), “World Conservation Strategy.”
+
+
+
+
+                                                                                                  25
+                                                                                                                                                       c
+The most common graphic representation of “sustainable development”
+
+
+
+ Over the years, the idea that sustainable development rests on three “pillars” (environmental, social,
+  and economic) has become widely accepted.1
+ These pillars are commonly represented as three overlapping circles.
+
+
+                                                                                                  Environment
+
+
+
+
+                                                                                       Bearable                     Viable
+
+
+                                                                                                     Sustain
+                                                                                                      able
+                                                                               Social                                    Economic
+                                                                                                   Equitable
+
+
+
+
+1 Purvis, B., Mao, Y., & Robinson, D. (2019). Three pillars of sustainability: in search of conceptual origins. Sustainability science, 14, 681-695.
+
+
+
+
+                                                                                                                                                       26
+                                                                                                c
+Milestones in the institutionalization of sustainable development
+                                              Agenda 21                 Agenda 2030
+
+       1980              1990                 2000         2010              2020
+
+
+      1980 First documented use of the term “sustainable development”
+      1987 Publication of the “Brundtland Report”
+      1988 Establishment of the Intergovernmental Panel on Climate Change (IPCC)
+      1992 United Nations Conference on Environment and Development in Rio de Janeiro
+      1999 Speech launching the Global Compact
+      2000 Millennium Development Goals (MDGs)
+      2002 World Summit on Sustainable Development in Johannesburg (“Rio+10”)
+      2005 Kyoto Protocol enters into force
+      2006 Publication of the Stern Review
+      2007 Nobel Peace Prize awarded to the IPCC and Al Gore (documentary “An Inconvenient Truth”)
+      2012 United Nations Conference on Sustainable Development (“Rio+20”)
+      2015 Paris Agreement and adoption of the Sustainable Development Goals (SDGs)
+
+
+                                                                                                27
+                                                                                                                     c
+The Sustainable Development Goals (SDGs) are at the heart of the 2030 Agenda
+
+
+
+17 SDGs                                      169 “targets”
+
+
+
+                                              1.1 By 2030, eradicate extreme poverty for all people everywhere,
+                                              currently measured as people living on less than $2.15 a day
+
+                                              1.2 By 2030, reduce at least by half the proportion of men, women and
+                                              children of all ages living in poverty in all its dimensions according to
+                                              national definitions
+
+                                              1.3 Implement nationally appropriate social protection systems and
+                                              measures for all, including floors, and by 2030 achieve substantial
+                                              coverage of the poor and the vulnerable
+
+                                              1.4 By 2030, ensure that all men and women, in particular the poor and
+                                              the vulnerable, have equal rights to economic resources, as well as
+                                              access to basic services, ownership and control over land and other
+                                              forms of property, inheritance, natural resources, appropriate new
+                                              technology and financial services, including microfinance
+
+                                              …
+
+
+
+
+                                                                                                                     28
+Conclusion
+
+
+
+■ Sustainability-oriented thinking, which emerged in the 18th century, takes a long-term,
+  systems approach. It recognizes environmental limits that must be respected.
+■ The Meadows Report pioneered the modeling of relationships among population, the
+  economy, and the environment. It concluded that continuing on the current trajectory
+  would lead to collapse and recommended ending demographic and economic growth.
+■ The Brundtland Report proposed a less radical approach based on what it called
+  “sustainable development.” Now widely used in political and economic spheres, this
+  concept is embodied in particular by the 17 SDGs adopted by the 193 UN Member States.
+
+
+
+
+                                                                                          29
+Reflecting on the
+difficulties of steering
+our societies toward a
+more sustainable
+model
+Of the 139 targets with sufficient data to assess the likelihood of achievement,
+only 15% appear on track to be met by 2030
+
+
+
+
+Source: United Nations (2026), The Sustainable Development Goals Report 2026. See also https://earth.org/none-of-17-un-sdgs-on-track-to-be-achieved-by-2030-report-finds-2/.
+
+
+
+                                                                                                                                                                               31
+Group exercise
+
+
+         Why has sustainable development not yet become a reality?
+
+
+
+
+                                                                     32
+Group work
+
+                 Form groups of 4–5 students with those seated near
+                 you and identify at least three obstacles:
+                 -   If your group is seated to the instructor's left,
+                     identify at least three “macro”-level obstacles
+                     (related to the functioning of states and interstate
+                     cooperation).
+             ?
+                 -   If your group is seated in the middle of the room,
+                     identify at least three “meso”-level obstacles
+                     (related to the functioning of businesses).
+                 -   If your group is seated to the instructor's right,
+                     identify at least three “micro”-level obstacles
+                     (individual behavior).
+
+
+
+                                                                            33
+Possible answers
+
+
+Examples of macro-   ■ International competition (e.g., a country applying demanding
+level obstacles:       environmental standards may become less attractive than other
+                       countries)
+                     ■ Weak international commitments because they lack effective
+                       enforcement mechanisms
+
+Examples of meso-    ■ Business models dependent on sales volumes
+level obstacles:
+                     ■ Choosing communication over action ("greenwashing")
+
+
+
+Examples of micro-   ■ Budgetary and social constraints
+level obstacles:
+                     ■ Lack of accessible alternatives (e.g., transport)
+
+
+
+                                                                                    34
+Preview of upcoming
+sessions
+In the upcoming sessions, we will discuss each pillar of sustainable
+development
+
+                                                             Sessions 3 & 4
+
+
+                                         Environment
+
+
+                                                                                Session 8 will be
+                                    Bearable        Viable
+                                                                                  devoted to a
+                                                                                conclusion and
+                                          Sustain                              exam preparation.
+                                           able
+                                Social                Economic
+                                          Equitable
+
+
+
+
+          Sessions 5 & 6                                           Session 7
+
+
+
+                                                                                                    36
+Thank you for your
+    attention!
+
+                     37
+

@@ -1,0 +1,116 @@
+"""Build the hostable website folder: index.html (hub) + ccs.html + sgc.html + accounting.html
+
+Usage: python build_site.py   (needs Python 3.10+ and Node.js on PATH)
+Output: website/revision-hub/  = exactly what goes to the GitHub repo that Netlify deploys.
+        website/revision-hub.zip = the same folder zipped (for drag-and-drop uploads).
+A .git folder inside website/revision-hub/ is kept, so that folder can be a clone of the GitHub repo.
+"""
+import datetime, html, json, pathlib, shutil, subprocess, zipfile
+ROOT = pathlib.Path(__file__).parent
+# ---- settings: fill these in, then rebuild ----
+WEBSITE_URL = 'https://midterms-revison.netlify.app/'   # e.g. 'https://zadig-revision.netlify.app/'  (used by copies opened outside the website)
+GOATCOUNTER = ''   # your GoatCounter code, e.g. 'zadig-revision'  (turns on the private visitor dashboard)
+def analytics():
+    if not GOATCOUNTER: return ''
+    return ('<script>window.trackEvent=function(p,t){var n=0,i=setInterval(function(){if(window.goatcounter&&window.goatcounter.count){clearInterval(i);'
+            'window.goatcounter.count({path:p,title:t||p,event:true})}else if(++n>50)clearInterval(i)},100)};</script>'
+            f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>')
+OUT = ROOT / 'website' / 'revision-hub'
+HUB_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>'
+SITES = [
+  ('ccs.html', 'ccs/site/p1_head.html', ['ccs/site/p2_data1.js','ccs/site/p2_data2.js','ccs/site/p2_data3.js','ccs/site/p2_data4.js','ccs/site/p2_data5.js','ccs/site/p3_app.js'],
+   'Composition & Communication Skills: key cards, flashcards, drills, paragraph lab, mock MCQ and essay trainer.', '%232453d4', 'C'),
+  ('sgc.html', 'sgc/site/h_head.html', ['sgc/site/' + x for x in ['d1_diagrams.js','d2_content.js','d3_practice.js','d4_more.js','e1_engine.js','e2_causal.js','e3_views.js']],
+   'Societal and Global Challenges: causal diagrams with guided tours, key cards, flashcards, drills, quiz, timeline and poverty lab.', '%237a1f48', 'S'),
+  ('accounting.html', 'fa/site/h_head.html', ['fa/site/' + x for x in ['f1_data.js','f2_engine.js','f3_views.js','f4_cases.js','f5_casedata.js','f6_full.js']],
+   'Financial Accounting: ten full exam-style cases scored out of 100%, mini-cases, spot the error, journal trainer, drills, MCQ and flashcards.', '%231f6b45', 'A'),
+]
+ASK = {  # course id, display name, example questions for the Ask AI panel
+  'ccs.html': ('ccs', 'Composition & Communication Skills', ['What makes a strong thesis statement?', 'When do I use "which" or "that"?', 'Comment structurer un bon paragraphe ?']),
+  'sgc.html': ('sgc', 'Societal and Global Challenges', ['What is the difference between a reinforcing and a balancing loop?', 'Explain the Doughnut model simply.', "C'est quoi les limites planétaires ?"]),
+  'accounting.html': ('fa', 'Financial Accounting', ['How do I record a sale on credit with VAT?', 'Quelle est la différence entre Input VAT et Output VAT ?', 'How do I calculate monthly depreciation?']),
+}
+NETLIFY_TOML = '''# Netlify settings for the revision sites
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+'''
+PACKAGE_JSON = '''{
+  "name": "revision-hub",
+  "private": true,
+  "description": "Revision sites: Netlify Functions for Ask AI and reviews",
+  "dependencies": {
+    "@netlify/blobs": "11.1.2"
+  }
+}
+'''
+SURVEY_FORM = ('<form name="willingness-to-pay" data-netlify="true" netlify-honeypot="bot-field" hidden>'
+               '<input type="hidden" name="form-name" value="willingness-to-pay"><input name="price"><textarea name="why"></textarea>'
+               '<input name="course"><input name="test"><input name="score"><input name="page"><input name="bot-field"></form>\n')
+I18N_LANGS = ['fr']   # dictionaries in i18n/out/ (also ready: es it ko zh nl tr ar)
+I18N_VER = datetime.datetime.now().strftime('%Y%m%d%H%M')
+I18N_ON = False  # interface translation switched off (English only)
+def i18n_block():
+    if not I18N_ON: return ''
+    css = (ROOT / 'i18n' / 'i18n.css').read_text(encoding='utf-8'); js = (ROOT / 'i18n' / 'i18n.js').read_text(encoding='utf-8')
+    return f'<style data-i18n>\n{css}</style>\n<script data-i18n data-ver="{I18N_VER}">\n{js}</script>\n'
+def fb_block(mode, course):
+    css = (ROOT / 'fb' / 'feedback.css').read_text(encoding='utf-8'); js = (ROOT / 'fb' / 'feedback.js').read_text(encoding='utf-8')
+    return f'<style data-fb>\n{css}</style>\n<script data-fb data-mode="{mode}" data-course="{course}">\n{js}</script>\n'
+def ask_block(out):
+    cid, name, ex = ASK[out]
+    css = (ROOT / 'ask' / 'ask.css').read_text(encoding='utf-8'); js = (ROOT / 'ask' / 'ask_client.js').read_text(encoding='utf-8')
+    return (f'<style data-ask>\n{css}</style>\n<script data-ask data-course="{cid}" data-name="{html.escape(name)}" data-examples="{html.escape(json.dumps(ex, ensure_ascii=False))}">\n{js}</script>\n')
+def icon(color, letter):
+    return ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='" + color +
+            "'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3E" + letter + "%3C/text%3E%3C/svg%3E")
+def BUILT(f):  # files produced by this build (skips .git, node_modules, .netlify)
+    top = f.relative_to(OUT).parts[0]
+    return top in ('public', 'netlify', 'netlify.toml', 'package.json')
+def build():
+    # clear only what the build owns, so a git clone in OUT (its .git folder) survives
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name in ['public', 'netlify']:
+        if (OUT / name).exists(): shutil.rmtree(OUT / name)
+    for name in ['netlify.toml', 'package.json']:
+        if (OUT / name).exists(): (OUT / name).unlink()
+    PUB = OUT / 'public'; FN = OUT / 'netlify' / 'functions' / 'ask'
+    PUB.mkdir(parents=True); FN.mkdir(parents=True)
+    (OUT / 'netlify.toml').write_text(NETLIFY_TOML, encoding='utf-8', newline='\n')
+    if I18N_ON:
+        (PUB / 'i18n').mkdir()
+        for lg in I18N_LANGS:
+            f = ROOT / 'i18n' / 'out' / f'{lg}.json'
+            if f.exists(): shutil.copy(f, PUB / 'i18n' / f'{lg}.json')
+    shutil.copy(ROOT / 'ask' / 'ask.mjs', FN / 'ask.mjs')
+    RV = OUT / 'netlify' / 'functions' / 'reviews'; RV.mkdir(parents=True)
+    shutil.copy(ROOT / 'fb' / 'reviews.mjs', RV / 'reviews.mjs')
+    (OUT / 'package.json').write_text(PACKAGE_JSON, encoding='utf-8', newline='\n')
+    shutil.copy(ROOT / 'fb' / 'reviews-admin.html', PUB / 'reviews-admin.html')
+    subprocess.run(['node', str(ROOT / 'ask' / 'kb_build.js'), str(FN / 'kb.mjs')], check=True)
+    for out, head, js, desc, color, letter in SITES:
+        h = (ROOT / head).read_text(encoding='utf-8'); code = ''.join((ROOT / f).read_text(encoding='utf-8') for f in js)
+        cut = h.index('<header class="top">')
+        headpart, body = h[:cut], h[cut:]
+        title = headpart.split('<title>')[1].split('</title>')[0]
+        o = '<span class="topbtns">'; assert body.count(o) == 1
+        body = body.replace(o, o + f'<a class="themebtn hubbtn" href="./" data-hub aria-label="All courses">{HUB_ICON}<span class="sb-t">All courses</span></a>')
+        meta = ('<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+                f'<meta name="description" content="{desc}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">'
+                f'<link rel="icon" href="{icon(color, letter)}">'
+                '<style>@media (max-width:400px){#themeBtn{font-size:0!important;padding:5px 9px!important;line-height:1}#themeBtn::before{content:"\\25D0";font-size:.95rem}}</style>')
+        if WEBSITE_URL: body = body.replace('<footer class="site-foot"', f'<footer class="site-foot" data-site-url="{WEBSITE_URL}"', 1)
+        page = '<!doctype html>\n<html lang="en">\n<head>\n' + meta + analytics() + '\n' + headpart + i18n_block() + '</head>\n<body>\n' + body + '<script data-site>\n' + code + '</script>\n' + ask_block(out) + SURVEY_FORM + fb_block('site', ASK[out][0]) + '</body>\n</html>\n'
+        (PUB / out).write_text(page, encoding='utf-8', newline='\n')
+    today = datetime.date.today()
+    (PUB / 'index.html').write_text((ROOT / 'hub_template.html').read_text(encoding='utf-8').replace('{{UPDATED}}', f'{today.day} {today.strftime("%B %Y")}').replace('</head>', analytics() + i18n_block() + '</head>').replace('</body>', fb_block('hub', 'all') + '</body>'), encoding='utf-8', newline='\n')
+    z = ROOT / 'website' / 'revision-hub.zip'
+    with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
+        for f in sorted(OUT.rglob('*')):
+            if f.is_file() and not BUILT(f): continue
+            if f.is_file(): zf.write(f, 'revision-hub/' + f.relative_to(OUT).as_posix())
+    print('built', sorted(f.relative_to(OUT).as_posix() for f in OUT.rglob('*') if f.is_file() and BUILT(f)), z.stat().st_size, 'bytes zip')
+build()
