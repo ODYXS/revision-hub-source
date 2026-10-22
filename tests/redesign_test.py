@@ -26,14 +26,41 @@ async def theme_api(b, errs):
     ok(await p.evaluate("RH.theme.get()") == 'night', 'preference shared across pages')
     await ctx.close()
 
-CHECKS = [base_inlined, theme_api]
+async def hub_page(b, errs):
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page(); p.on('pageerror', lambda e: errs.append(str(e)))
+    await p.goto(BASE); await p.wait_for_timeout(900)
+    ok(await p.locator('html.rh canvas#gl').count() == 1 and await p.locator('h1', has_text='Revision Hub').count() == 1, 'hub: room and title')
+    ok(await p.locator('#track .dot').count() == 4, 'hub: four dots')
+    ok(await p.get_attribute('#enterBtn', 'aria-label') == 'Enter Financial Accounting', 'hub starts on Financial Accounting')
+    await p.click('#next'); await p.wait_for_timeout(1300)
+    ok('Societal and Global Challenges' in await p.inner_text('#live'), 'next turns to SGC')
+    await p.click('.seg [data-mood=day]'); await p.wait_for_timeout(100)
+    ok(await p.evaluate("localStorage.getItem('rh-theme-v1')") == 'day', 'Day saved for the whole site')
+    ok(await p.locator('.pricing').count() == 1, 'Pricing on the hub')
+    await p.evaluate("localStorage.setItem('rh-hub-v1', JSON.stringify({last:'ccs'}))"); await p.reload(); await p.wait_for_timeout(900)
+    ok(await p.get_attribute('#enterBtn', 'aria-label') == 'Enter Composition & Communication Skills', 'hub reopens on the last course')
+    await p.click('#enterBtn'); await p.wait_for_url('**/ccs.html', timeout=3000)
+    ok(p.url.endswith('ccs.html'), 'Enter course opens the course')
+    await ctx.close()
+
+async def hub_without_webgl(errs):
+    async with async_playwright() as pw:
+        b2 = await pw.chromium.launch(args=['--disable-webgl', '--disable-3d-apis'])
+        p = await b2.new_page(); p.on('pageerror', lambda e: errs.append('no-gl ' + str(e)))
+        await p.goto(BASE); await p.wait_for_timeout(600)
+        ok(await p.locator('html.no-gl .hub-flat .pill').count() >= 4, 'no WebGL: flat cards with their buttons')
+        ok(await p.locator('#down').is_visible(), 'no WebGL: Review & Contact still there')
+        await b2.close()
+
+CHECKS = [base_inlined, theme_api, hub_page]
 
 async def main():
     async with async_playwright() as pw:
         b = await pw.chromium.launch(); errs = []
         for check in CHECKS:
             await check(b, errs)
-        ok(not errs, f'no JavaScript errors {errs[:3] or ""}')
         await b.close()
+    await hub_without_webgl(errs)
+    ok(not errs, f'no JavaScript errors {errs[:3] or ""}')
 
 asyncio.run(main())

@@ -64,7 +64,7 @@ def ask_block(out):
     cid, name, ex = ASK[out]
     css = (ROOT / 'ask' / 'ask.css').read_text(encoding='utf-8'); js = (ROOT / 'ask' / 'ask_client.js').read_text(encoding='utf-8')
     return (f'<style data-ask>\n{css}</style>\n<script data-ask data-course="{cid}" data-name="{html.escape(name)}" data-examples="{html.escape(json.dumps(ex, ensure_ascii=False))}">\n{js}</script>\n')
-RH_PAGES = set()   # pages already on the liquid-glass base (<html class="rh">); the others keep their old look until migrated
+RH_PAGES = {'index.html'}   # pages already on the liquid-glass base (<html class="rh">); the others keep their old look until migrated
 RH_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600'
             '&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400;1,700&display=swap">\n')
@@ -118,6 +118,9 @@ def build():
     hub = (ROOT / 'hub_template.html').read_text(encoding='utf-8')
     assert hub.count('<html lang="en">') == 1 and hub.count('<meta charset="utf-8">') == 1
     hub = hub.replace('<html lang="en">', html_tag('index.html')).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + base_block('index.html'))
+    for part in ('css', 'js'):   # the room's own styles and script (hub/hub.css, hub/hub.js)
+        key = '{{HUB_' + part.upper() + '}}'; assert hub.count(key) == 1
+        hub = hub.replace(key, (ROOT / 'hub' / f'hub.{part}').read_text(encoding='utf-8'))
     (PUB / 'index.html').write_text(hub.replace('{{UPDATED}}', f'{today.day} {today.strftime("%B %Y")}').replace('</head>', analytics() + i18n_block() + '</head>').replace('</body>', fb_block('hub', 'all') + '</body>'), encoding='utf-8', newline='\n')
     z = ROOT / 'website' / 'revision-hub.zip'
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:

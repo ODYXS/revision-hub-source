@@ -64,9 +64,9 @@ async def main():
         await p.goto(B+'sgc.html'); await p.wait_for_timeout(300); await p.locator('.ask-fab').click()
         await p.locator('.ask-chips button').nth(0).click(); await p.wait_for_selector('.ask-msg.bot strong', timeout=8000)
         await p.screenshot(path=SH+'ask_sgc_dark.png'); await ctx.close()
-        # hub page has no button, tags updated
+        # hub page has no button (its cards show the course name only)
         ctx=await b.new_context(); p=await ctx.new_page(); await p.goto(B); await p.wait_for_timeout(200)
-        ok(await p.locator('.ask-fab').count()==0 and await p.locator('li', has_text='Ask AI').count()==3, 'hub: no panel, Ask AI tags on cards')
+        ok(await p.locator('.ask-fab').count()==0, 'hub: no Ask AI panel')
         await b.close()
     print('ERRORS', errs or 'none')
 asyncio.run(main())
