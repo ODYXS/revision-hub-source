@@ -101,31 +101,40 @@
 
   /* ---------- hub section ---------- */
   function hub() {
-    const anchor = document.querySelector('.notes') || document.querySelector('main'); if (!anchor) return;
+    // the redesigned hub keeps a slot for the reviews in its Review & Contact view
+    const slot = document.querySelector('[data-reviews-slot]');
+    const anchor = slot || document.querySelector('.notes') || document.querySelector('main'); if (!anchor) return;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let filter = 'all', shown = 12;
     const sec = el('section', { class: 'fb-hub', id: 'reviews', 'aria-labelledby': 'fbTitle' });
-    if (anchor.classList.contains('notes')) anchor.parentNode.insertBefore(sec, anchor); else anchor.append(sec);
+    if (slot) slot.append(sec); else if (anchor.classList.contains('notes')) anchor.parentNode.insertBefore(sec, anchor); else anchor.append(sec);
+    const card = (r, cls) => el('article', { class: cls, 'aria-hidden': cls === 'fb-rev-copy' ? 'true' : null },
+      el('div', { class: 'fb-rev-top' }, starsView(r.stars), el('b', { text: r.name || 'Anonymous' }), el('span', { class: 'fb-tag', text: SHORT[r.course] || 'Hub' }), el('span', { text: when(r.t) })),
+      r.text ? el('p', { text: r.text, dir: 'auto' }) : null);
     const draw = () => {
       const st = DATA && DATA.stats, s = st && st[filter];
       const list = DATA ? DATA.reviews.filter(r => filter === 'all' || r.course === filter) : [];
       const max = s ? Math.max(1, ...s.dist) : 1;
       const done = (load().reviewed || {}).all;
-      put(sec, 
-        el('div', { class: 'fb-row' }, el('h2', { id: 'fbTitle', text: 'What students say' }), done ? el('span', { class: 'fb-small', text: 'Thanks for your review ✓' }) : el('button', { class: 'fb-btn main', type: 'button', text: 'Leave a review', onclick: () => dialog('all') })),
+      // In the hub's slot, four reviews or more drift by on their own. A second, hidden copy (not .fb-rev)
+      // follows the first so the loop has no seam. Fewer reviews, or reduced motion, sit still.
+      const drift = !!slot && !still && list.length >= 4;
+      const rows = el('div', { class: 'fb-list' + (drift ? ' fb-drift' : ''), style: drift ? `--fb-dur:${Math.max(26, list.length * 6.5)}s` : null },
+        (drift ? list : list.slice(0, shown)).map(r => card(r, 'fb-rev')), drift ? list.map(r => card(r, 'fb-rev-copy')) : null);
+      put(sec,
+        el('div', { class: 'fb-row' }, el('h2', { id: 'fbTitle', text: 'What students say' }), done ? el('span', { class: 'fb-small', text: 'Thanks for your review ✓' }) : el('button', { class: 'fb-btn main' + (slot ? ' pill lg' : ''), type: 'button', text: 'Leave a review', onclick: () => dialog('all') })),
         !DATA ? el('p', { class: 'fb-empty', text: 'Loading reviews…' }) : DATA.error ? el('p', { class: 'fb-empty', text: 'Reviews are unavailable right now. Try again later.' }) : null,
         DATA && !DATA.error ? el('div', { class: 'fb-sum' },
           el('div', { class: 'fb-avg' }, el('b', { text: s && s.n ? s.avg.toFixed(1) : '–' }), starsView(s && s.n ? s.avg : null), el('span', { text: s && s.n ? `${s.n} review${s.n > 1 ? 's' : ''}` : 'No reviews yet' })),
           el('div', { class: 'fb-bars' }, [5, 4, 3, 2, 1].map(k => { const n = s ? s.dist[k - 1] : 0; return el('div', { class: 'fb-bar' }, el('span', { text: `${k} ★` }), el('div', { class: 'fb-track' }, el('i', { style: `width:${n / max * 100}%` })), el('span', { text: String(n) })); }))) : null,
         el('div', { class: 'fb-chips' }, [['all', 'All'], ['ccs', 'CCS'], ['sgc', 'SGC'], ['fa', 'Accounting']].map(([k, l]) => el('button', { class: 'fb-chip', type: 'button', 'aria-pressed': String(filter === k), text: l + (st && st[k] ? ` (${st[k].n})` : ''), onclick: () => { filter = k; shown = 12; draw(); } }))),
         DATA && !DATA.error && !list.length ? el('p', { class: 'fb-empty', text: filter === 'all' ? 'No reviews yet. Be the first!' : 'No reviews for this site yet.' }) : null,
-        el('div', { class: 'fb-list' }, list.slice(0, shown).map(r => el('article', { class: 'fb-rev' },
-          el('div', { class: 'fb-rev-top' }, starsView(r.stars), el('b', { text: r.name || 'Anonymous' }), el('span', { class: 'fb-tag', text: SHORT[r.course] || 'Hub' }), el('span', { text: when(r.t) })),
-          r.text ? el('p', { text: r.text, dir: 'auto' }) : null))),
-        list.length > shown ? el('div', null, el('button', { class: 'fb-btn', type: 'button', text: 'Show more reviews', onclick: () => { shown += 12; draw(); } })) : null,
+        slot ? el('div', { class: 'fb-lane' + (drift ? ' fb-drifting' : '') }, rows) : rows,
+        !drift && list.length > shown ? el('div', null, el('button', { class: 'fb-btn' + (slot ? ' pill lg' : ''), type: 'button', text: 'Show more reviews', onclick: () => { shown += 12; draw(); } })) : null,
         el('p', { class: 'fb-small', text: 'Reviews are posted by visitors and shown as they were written. They are only removed if they are spam or insults.' }));
     };
     subs.push(draw); draw();
-    if (location.hash === '#reviews') { let once = false; subs.push(() => { if (!once) { once = true; sec.scrollIntoView({ block: 'start' }); } }); }
+    if (!slot && location.hash === '#reviews') { let once = false; subs.push(() => { if (!once) { once = true; sec.scrollIntoView({ block: 'start' }); } }); }
   }
 
   /* ---------- price survey after a finished quiz ---------- */

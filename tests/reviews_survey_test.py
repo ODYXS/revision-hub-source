@@ -15,8 +15,8 @@ async def main():
         b=await pw.chromium.launch()
         ctx=await b.new_context(viewport={'width':1280,'height':900}); p=await ctx.new_page()
         p.on('pageerror',lambda e: errs.append('pageerror '+str(e)))
-        # hub, empty
-        await p.goto(B); await p.wait_for_timeout(600)
+        # hub, empty (the reviews live in the Review & Contact view, opened by #reviews)
+        await p.goto(B + '#reviews'); await p.wait_for_timeout(1400)
         ok(await p.locator('#reviews').is_visible(), 'hub: reviews section visible')
         ok('No reviews yet' in await p.locator('#reviews').inner_text(), 'hub: empty state, no invented reviews')
         await p.locator('#reviews button', has_text='Leave a review').click(); await p.wait_for_timeout(200)

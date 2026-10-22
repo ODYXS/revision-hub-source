@@ -412,18 +412,18 @@ void main(){
   document.querySelector('.pricing').addEventListener('click', e => e.preventDefault());
 
   // ---------- views: the room melts, the reviews surface on top (no page scroll in between) ----------
-  function showView(v) {
+  function showView(v, instant) {
     if (root.dataset.view === v) return;
     root.dataset.view = v;
     const toMore = v === 'more';
     stage.inert = toMore; more.inert = !toMore;
     // going down: the room pushes in and melts while the reviews wait; coming back: the reviews sink away first
-    melt = { t0: performance.now() + (toMore ? 0 : 250), dur: toMore ? 1000 : 1200, from: dis, to: toMore ? 1 : 0 };
+    if (instant) { dis = toMore ? 1 : 0; melt = null; }
+    else melt = { t0: performance.now() + (toMore ? 0 : 250), dur: toMore ? 1000 : 1200, from: dis, to: toMore ? 1 : 0 };
     if (toMore) more.scrollTop = 0;
     wake();
-    setTimeout(() => (toMore ? $('backUp') : $('down')).focus({ preventScroll: true }), reduce ? 0 : toMore ? 900 : 1400);
+    if (!instant) setTimeout(() => (toMore ? $('backUp') : $('down')).focus({ preventScroll: true }), reduce ? 0 : toMore ? 900 : 1400);
   }
-  window.hubShowView = showView;
   // cascade order for the reviews view: in from the top, out from the bottom
   const anim = [...more.querySelectorAll('[data-anim]')];
   anim.forEach((el, i) => { el.style.setProperty('--i', i); el.style.setProperty('--k', anim.length - 1 - i); });
@@ -455,9 +455,25 @@ void main(){
     popT = performance.now(); popC = [r.left + x - G.W / 2, r.top + y - G.cy]; wake();
     setTimeout(() => { location.href = k.href; }, 260);
   };
-  $('down').onclick = () => showView('more');
-  $('backUp').onclick = () => showView('hub');
-  addEventListener('keydown', e => { if (e.key === 'Escape' && root.dataset.view === 'more') showView('hub'); });
+  // #reviews is the Review & Contact view: a link or a reload opens it, and the browser Back button closes it
+  let pushed = false;
+  addEventListener('hashchange', () => showView(location.hash === '#reviews' ? 'more' : 'hub'));
+  $('down').onclick = () => { pushed = true; location.hash = 'reviews'; };
+  const backToRoom = () => {
+    if (pushed) { pushed = false; history.back(); return; }
+    history.replaceState(null, '', location.pathname + location.search); showView('hub');
+  };
+  $('backUp').onclick = backToRoom;
+  addEventListener('keydown', e => { if (e.key === 'Escape' && root.dataset.view === 'more') backToRoom(); });
+
+  const shareBtn = $('hubShare'), shareMsg = $('hubMsg');
+  shareBtn.addEventListener('click', async () => {
+    const url = location.origin + location.pathname.replace(/[^/]*$/, '');
+    try { window.trackEvent && window.trackEvent('share-hub', 'Share: hub button'); } catch (e) {}
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: 'Revision sites', url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(url); shareMsg.textContent = 'Link copied: paste it in a message.'; }
+    catch (e) { shareMsg.textContent = 'Copy this link: ' + url; }
+  });
 
   // ---------- theme: CSS colours glide (base), the canvas cross-fades between its two atlases ----------
   const themeMeta = document.querySelector('meta[name=theme-color]');
@@ -517,6 +533,7 @@ void main(){
   // ---------- start: positions at once, the room as soon as WebGL is up, the cards once the fonts are in ----------
   place();
   setActive(mod(START));
+  if (location.hash === '#reviews') showView('more', true);
   try { initGL(); sizeGL(); } catch (e) { gl = null; goFlat(); }
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); ready = false; goFlat(); });
   cv.addEventListener('webglcontextrestored', () => {

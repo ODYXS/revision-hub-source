@@ -105,9 +105,23 @@ button,a{font:inherit;color:inherit}
 [data-view="more"] .more [data-anim]{opacity:1;translate:0 0;scale:1;
   transition:opacity .6s var(--ease) calc(.5s + var(--i,0) * 70ms), translate 1s var(--spring) calc(.5s + var(--i,0) * 70ms), scale 1s var(--spring) calc(.5s + var(--i,0) * 70ms)}
 .reviews-slot{width:100%;display:flex;flex-direction:column;align-items:center}
+/* the old hub's three notes: one quiet row, no glass of its own */
+.hub-notes{list-style:none;margin:0;padding:0;width:min(980px,100%);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.hub-notes li{display:flex;flex-direction:column;gap:4px;text-align:center}
+.hub-notes b{font-family:var(--f-display);font-weight:600;letter-spacing:-.02em;font-size:1rem}
+.hub-notes span{color:var(--muted);font-size:.9rem;line-height:1.45}
 .contact{width:min(760px,100%);border-radius:30px;padding:26px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
 .contact>*{position:relative;z-index:3}
-.official{margin:0;color:var(--muted);font-size:.84rem;text-align:center}
+.who-made{display:flex;flex-direction:column;align-items:center;gap:2px}
+.who-made b{font-family:var(--f-display);font-weight:600;letter-spacing:-.035em;font-size:1.6rem;line-height:1.1}
+.who-made span{color:var(--muted);font-size:.93rem}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.share-row{display:flex;flex-direction:column;align-items:center;gap:6px}
+.hubmsg{font-size:.86rem;color:var(--muted)}
+.hubmsg:empty{display:none}
+.updated,.official{margin:0;color:var(--muted);font-size:.84rem;text-align:center}
+@media (max-width:700px){.hub-notes{grid-template-columns:minmax(0,1fr);gap:12px}}
+@media (max-width:600px){.links{flex-direction:column;width:100%}.links .pill{width:100%}}
 
 @media (prefers-reduced-motion:reduce){
   #gl,.more,.more [data-anim],[data-view="more"] .more [data-anim],.stage>*,[data-view="more"] .stage>*,.enter-btn{transition:none!important}

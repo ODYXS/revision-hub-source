@@ -52,7 +52,34 @@ async def hub_without_webgl(errs):
         ok(await p.locator('#down').is_visible(), 'no WebGL: Review & Contact still there')
         await b2.close()
 
-CHECKS = [base_inlined, theme_api, hub_page]
+async def reviews_view(b, errs):
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page(); p.on('pageerror', lambda e: errs.append(str(e)))
+    await p.goto(BASE); await p.wait_for_timeout(800)
+    ok(not await p.locator('#reviews').is_visible(), 'reviews hidden on the room')
+    await p.click('#down'); await p.wait_for_timeout(1500)
+    ok(await p.evaluate('location.hash') == '#reviews' and await p.locator('#reviews').is_visible(), 'Review & Contact opens #reviews')
+    t = await p.inner_text('#more')
+    ok('Created by Zadig Colin' in t and 'Not an official EDHEC website' in t and 'No account needed' in t, 'contact, notes and disclaimer present')
+    await p.go_back(); await p.wait_for_timeout(1600)
+    ok(not await p.locator('#reviews').is_visible() and await p.locator('#enterBtn').is_visible(), 'reviews_back_button: Back returns to the room')
+    await ctx.close()
+
+async def reviews_error_state(b, errs):
+    ctx = await b.new_context(); p = await ctx.new_page()
+    await p.route('**/api/reviews', lambda r: r.fulfill(status=500, body='{}'))
+    await p.goto(BASE + '#reviews'); await p.wait_for_timeout(1500)
+    ok('Reviews are unavailable right now' in await p.inner_text('#reviews') and await p.locator('.fb-drift').count() == 0, 'reviews_error_state')
+    await ctx.close()
+
+async def reviews_open_at_top(b, errs):
+    ctx = await b.new_context(viewport={'width': 390, 'height': 800}, is_mobile=True, has_touch=True); p = await ctx.new_page()
+    await p.goto(BASE + '#reviews'); await p.wait_for_timeout(1600)
+    ok(await p.evaluate("document.getElementById('more').scrollTop") == 0, 'link to #reviews opens the view at its top')
+    await p.goto(BASE); await p.wait_for_timeout(700); await p.click('#down'); await p.wait_for_timeout(1500)
+    ok(await p.evaluate("document.getElementById('backUp').getBoundingClientRect().top") > 0, 'Review & Contact keeps Back to Course in sight')
+    await ctx.close()
+
+CHECKS = [base_inlined, theme_api, hub_page, reviews_view, reviews_error_state, reviews_open_at_top]
 
 async def main():
     async with async_playwright() as pw:
