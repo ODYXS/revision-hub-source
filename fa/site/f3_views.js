@@ -71,7 +71,7 @@ VIEWS.home = function () {
     ['Post and report', 'Post to the ledger, build the income statement and the balance sheet, check Assets = Liabilities + Equity.']];
   return h('section', null,
     h('div', { class: 'hero' },
-      h('div', { class: 'sheet stack' },
+      h('div', { class: 'rh-hero stack', id: 'hero' },
         h('span', { class: 'label', text: 'Financial accounting · the IT-4U course' }),
         h('h1', null, 'Every ', h('em', { text: 'debit' }), ' has a ', h('b', { text: 'credit' }), '.'),
         h('p', { text: 'Learn the rules, then practise on ten full cases written like the IT-4U worksheet, each with a score out of 100%. Keep training on endless new material: mini-cases with a new company every time, exam-format MCQs, journal entries and spot-the-error cases.' }),

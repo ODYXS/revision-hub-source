@@ -1,4 +1,5 @@
 <title>IT-4U Ledger Lab</title>
+<link rel="expect" href="#rh-end" blocking="render">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style data-site>
 /* IT-4U Ledger Lab on the liquid-glass base: the room with a soft green glow at the top, content glass for the
@@ -9,14 +10,14 @@ html.rh[data-mood="night"]{
   --accent:#3fcf96; --accent-ink:#06140d; --accent-soft:rgba(63,207,150,.14); --accent-fill:#0b7d55;
   --dr:#8ab8f5; --dr-soft:rgba(138,184,245,.13); --cr:#eab06a; --cr-soft:rgba(234,176,106,.13);
   --good:#5ad394; --good-soft:rgba(90,211,148,.14); --bad:#ff8a80; --bad-soft:rgba(255,138,128,.14);
-  --glow:rgba(15,157,107,.3);
+  --glow:rgba(15,157,107,.3); --tint:40%;
   --shadow:var(--card-shadow)}
 html.rh[data-mood="day"]{
   --paper:var(--room); --sheet:#f6f7fa; --rule:rgba(16,21,42,.1); --rule-strong:rgba(16,21,42,.24); --line:var(--rule);
   --accent:#08704b; --accent-ink:#ffffff; --accent-soft:rgba(8,112,75,.1); --accent-fill:#0b7d55;
   --dr:#1d5fa8; --dr-soft:rgba(29,95,168,.1); --cr:#8f520e; --cr-soft:rgba(143,82,14,.1);
   --good:#157a42; --good-soft:rgba(21,122,66,.1); --bad:#b42318; --bad-soft:rgba(180,35,24,.09);
-  --glow:rgba(15,157,107,.2);
+  --glow:rgba(15,157,107,.2); --tint:24%;
   --shadow:var(--card-shadow)}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.62;
@@ -105,14 +106,20 @@ select,input[type=text]{background:var(--sheet);border:1px solid var(--rule-stro
 .eqn .lab{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);min-width:0}
 .eqn .v{font-family:var(--f-mono);font-weight:600;font-size:clamp(1.05rem,2.4vw,1.35rem);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .eqn .op{font-family:var(--f-display);font-size:1.35rem;color:var(--muted);text-align:center}
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px}
-.hero h1{font-size:clamp(2.1rem,5.8vw,3.4rem);font-weight:800;letter-spacing:-.01em}
-.hero h1 em{font-style:normal;color:var(--dr)} .hero h1 b{color:var(--cr)}
+/* Overview: the hero is the card the hub's Enter course turns into, tinted in the course green like the hub cards */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px}
+.rh-hero{min-width:0;border-radius:28px;padding:28px 28px 26px;gap:16px;box-shadow:var(--card-shadow);
+  background:radial-gradient(120% 90% at 8% -10%, color-mix(in oklab, #0f9d6b var(--tint), transparent), transparent 60%),
+    radial-gradient(90% 80% at 105% 110%, color-mix(in oklab, #0f9d6b calc(var(--tint) * .85), transparent), transparent 62%), var(--card)}
+.rh-hero h1{font-family:var(--f-display);font-weight:600;letter-spacing:-.045em;font-size:clamp(2.6rem,6.4vw,4rem);line-height:1}
+.rh-hero h1 em{font-style:normal;color:var(--dr)} .rh-hero h1 b{font-weight:inherit;color:var(--cr)}
+.rh-hero p{max-width:56ch}
+.rh-hero .row{gap:8px}
 .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .tile{background:var(--card);border:0;box-shadow:var(--shadow);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:6px}
-.tile .v{font-family:var(--f-display);font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums}
+.tile .v{font-family:var(--f-display);font-size:1.8rem;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:st}
-.steps>div{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:14px 16px}
+.steps>div{background:var(--card);border:0;box-shadow:var(--card-shadow);border-radius:var(--r);padding:16px 18px}
 .steps>div b::before{counter-increment:st;content:counter(st) ". ";color:var(--accent);font-family:var(--f-mono)}
 .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:14px}
 .kcard{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -193,7 +200,7 @@ kbd{font-family:var(--f-mono);font-size:.75rem;border:1px solid var(--rule-stron
   .jt.reason td:nth-child(2){grid-column:1;grid-row:3;font-size:.85rem;color:var(--muted)}
   .dctable th,.dctable td{padding:8px 4px;font-size:.86rem}
 }
-@media (max-width:480px){.hero h1{font-size:2rem}.score{font-size:2.4rem}.jt{font-size:.88rem}.jt tr.crline td.acct{padding-left:18px}}
+@media (max-width:480px){.rh-hero{padding:22px 20px}.score{font-size:2.4rem}.jt{font-size:.88rem}.jt tr.crline td.acct{padding-left:18px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* ---- clearer right / wrong ---- */

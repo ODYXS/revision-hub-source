@@ -119,7 +119,15 @@ async def ask_fab_clear_of_controls(b, errs):
         ok(not hit, f'{w}px: Ask AI button clear of the top bar and tabs')
         await ctx.close()
 
-CHECKS = [base_inlined, theme_api, hub_page, reviews_view, reviews_error_state, reviews_open_at_top, fa_shell, seed_from_legacy, widgets_on_base, ask_fab_clear_of_controls]
+async def fa_overview(b, errs):
+    ctx = await b.new_context(viewport={'width': 390, 'height': 800}, is_mobile=True, has_touch=True); p = await ctx.new_page()
+    await p.goto(BASE + 'accounting.html'); await p.wait_for_timeout(500)
+    ok(await p.locator('#hero.rh-hero h1').count() == 1 and await p.locator('#hero .btn.primary', has_text='Start a full case').count() == 1, 'FA Overview hero')
+    ok(await p.evaluate("!!document.querySelector('link[rel=expect][href=\"#rh-end\"]') && !!document.getElementById('rh-end')"), 'render waits for the hero')
+    ok(await p.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 0, '390px Overview: no horizontal scroll')
+    await ctx.close()
+
+CHECKS = [base_inlined, theme_api, hub_page, reviews_view, reviews_error_state, reviews_open_at_top, fa_shell, seed_from_legacy, widgets_on_base, ask_fab_clear_of_controls, fa_overview]
 
 async def main():
     async with async_playwright() as pw:
