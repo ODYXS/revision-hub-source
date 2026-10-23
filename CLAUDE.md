@@ -34,7 +34,10 @@ You need Python 3.10+ and Node.js 22+ on PATH. On Windows, use `python` or `py`.
 
 ```
 build_site.py          the build: concatenates each site's head + JS files into one page, adds shared blocks
-hub_template.html      the hub page ({{UPDATED}} = build date)
+base/                  the shared look of all four pages: base.css (tokens, liquid glass, pills, docks, Night/Day, right/wrong
+                       feedback, motion) and base.js (window.RH: theme, Night/Day control, dock bubble, RH.shell, page transitions)
+hub_template.html      the hub page ({{UPDATED}} = build date; {{HUB_CSS}} / {{HUB_JS}} = hub/hub.css and hub/hub.js)
+hub/                   the hub room: WebGL carousel of the course cards (flat glass cards without WebGL), Review & Contact view
 ccs/site/              CCS: p1_head.html (HTML+CSS), p2_data1-5.js (content), p3_app.js (app)
 sgc/site/              SGC: h_head.html, d1_diagrams d2_content d3_practice d4_more (content), e1_engine e2_causal e3_views (app)
 fa/site/               Accounting: h_head.html, f1_data (accounts, IT-4U case, flashcards), f2_engine (helpers, router, runner),
@@ -64,12 +67,27 @@ The build owns `website/revision-hub/{public, netlify, netlify.toml, package.jso
 - **State:**
   - The object `S` is saved with `save()` to localStorage under a versioned key: `ccs-revision-desk-v1`, `sgc-loop-lab-v1`, `it4u-ledger-lab-v1`.
   - **Never rename these keys**, or students lose their progress. Add new fields with defaults instead.
-  - Other keys: `fb-v1` (survey/review state) and `ask-ai-v1` (daily AI count). The hub reads the site keys to show "Your progress".
-- **Theme:** `S.theme` is system, light or dark, applied through `data-theme` on `<html>`. Colors are CSS variables, so keep both themes working.
+  - Other keys: `fb-v1` (survey/review state), `ask-ai-v1` (daily AI count), `rh-theme-v1` (Night/Day), `rh-hub-v1` (the course last entered,
+    the hub opens on it); in sessionStorage `rh-enter-v1` and `rh-morph-v1` (page transitions).
+- **Theme:** one Night/Day choice for the whole site, `rh-theme-v1` = `night` or `day` (none: follow the system), applied as `data-mood` on `<html>`.
+  On a first visit, a course's old `S.theme` (`light`/`dark`) seeds it; `S.theme` stays saved untouched. Keep both moods working.
+- **Shared base:** `build_site.py` inlines `base/base.css` and `base/base.js` at the top of every page. The pages in `RH_PAGES` (all four) get
+  `<html class="rh">`, the fonts (Geist, Geist Mono, Atkinson Hyperlegible Next) and the `#rh-end` first-paint mark.
+  - Base rules are written under `:where(.rh)`, so a site's own CSS wins at equal specificity.
+  - Each site head keeps only its own component CSS, on the base tokens (`--room`, `--ink`, `--muted`, `--glass`, `--edge`, `--card`,
+    `--card-shadow`, `--accent`, `--accent-fill`) plus its own per-mood tokens under `html.rh[data-mood]` (`--sheet`, `--rule`, `--good`, `--bad`, ...).
+  - `--edge` is the glass rim. SGC's diagram colour is `--cld-edge`.
+  - Study surfaces are content glass (`--card`, no backdrop blur); ledgers, diagrams and inputs sit on the opaque `--sheet`.
+- **Course shell:** each engine calls `RH.shell({ course, color, legacyTheme: S.theme, hero: '#hero' })` once, and `render()` ends with
+  `shell.show(view, node)`: it marks the active tab, moves the dock bubble and lets the new view rise in when the tab changed
+  (never inside a view, so nothing moves during a quiz). The header markup is the same on the three sites.
+- **Page transitions:** Enter course (hub) and All courses (courses) go through `RH.go()`. Where the browser supports cross-document view
+  transitions, the hub card morphs into the course's `#hero` and back. Elsewhere, or with `window.RH_FORCE_FALLBACK = true`, a cover in the
+  course colour hands over through `rh-enter-v1` (ignored after 5 s). Reduced motion: plain navigation.
 - **Quiz-finish events:** the code calls `window.trackEvent(id, 'Finished: ' + id)` with these ids: `ccs-mock-mcq`, `ccs-practice-quiz`, `sgc-practice-quiz`, `sgc-mixed-test`, `fa-mcq`, `fa-mini-case`, `fa-full-case`.
   - `fb/feedback.js` wraps `trackEvent` to show the price survey, so keep these ids.
   - If `GOATCOUNTER` is set in `build_site.py`, the same events go to GoatCounter analytics. It is off now.
-- **No external scripts:** no CDNs and no extra libraries. Only Google Fonts (already in the heads).
+- **No external scripts:** no CDNs and no extra libraries. Only Google Fonts (the build adds them).
 - **Style:**
   - Short, plain UI copy.
   - Real `<button>`s, aria labels and visible focus.

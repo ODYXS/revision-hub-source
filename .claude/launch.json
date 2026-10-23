@@ -2,6 +2,12 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "dev-site",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["dev/devserver.mjs", "website/revision-hub", "8800"],
+      "port": 8800
+    },
+    {
       "name": "static-build",
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "8770", "--directory", "website/revision-hub/public"],

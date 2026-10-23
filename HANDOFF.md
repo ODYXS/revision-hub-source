@@ -16,7 +16,7 @@ This folder is the whole project:
 
 | Site | What's in it |
 |---|---|
-| **Revision Hub** (home page) | Cards for the three courses with each student's progress. Reviews section ("What students say") with average stars, a breakdown by star, course filters and "Show more". Share button. Light and dark theme. "Coming soon" card. |
+| **Revision Hub** (home page) | A liquid-glass room with the course cards in a carousel (Enter course on each; Macroeconomics "Coming soon"). It opens on the course last entered. Night/Day for the whole site and a Pricing button (a placeholder that leads nowhere yet). "Review & Contact" opens the reviews (average stars, breakdown by star, course filters, drifting cards, "Show all"), the three notes, the share button and the contact. Progress is shown inside each course, not on the hub. |
 | **CCS Revision Desk** | Today plan, key cards, flashcards, drills, paragraph lab (PIE), quiz and a 50-question mock MCQ, essay trainer with thesis builder and timer. |
 | **SGC Loop Lab** | Overview, interactive causal diagrams with guided tours, a diagram builder and a loop trainer. Also key cards, flashcards, drills, quiz and mixed test, a timeline and the poverty lab. |
 | **IT-4U Ledger Lab** (Accounting) | Learn chapters (13) and **10 full cases**. Each case opens to a cover, then Start, then a split screen: case sheet on one side, answer sheet on the other, scored out of 100%. Also mini-cases, spot the error, journal trainer, drills, MCQ, flashcards and calculators. |
@@ -26,6 +26,8 @@ On every course site:
 - **Ask AI** button (bottom left): text only, free Groq AI, 30 questions a day per device. It answers in the student's language.
 - **Reviews:** star rating and comment, published instantly.
 - **Price survey:** "How much would you pay per month?" appears once per device after a finished quiz.
+
+All four pages share one liquid-glass look (October 2026 redesign): Night/Day, glass pills and docks, and a seamless Enter course transition.
 
 Everything is in English. A French/multi-language interface was built and then switched off at your request. It's kept in `i18n/` in case you want it back.
 
