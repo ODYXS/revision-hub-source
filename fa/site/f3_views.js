@@ -55,6 +55,7 @@ const entryText = lines => lines.map(([a, d, c]) => (d ? 'Dr ' : 'Cr ') + a + ' 
 /* ================= OVERVIEW ================= */
 VIEWS.home = function () {
   const known = FC.filter(f => (S.fc[f.id] ?? -1) >= 2).length;
+  const cases = FCASES.filter(C => S.fx && S.fx[C.id] && S.fx[C.id].best != null).length;
   let confirmBox = null;
   const resetBtn = h('button', { class: 'btn ghost small', type: 'button', onclick: () => {
     if (confirmBox) return;
@@ -63,26 +64,21 @@ VIEWS.home = function () {
       h('button', { class: 'btn small ghost', type: 'button', onclick: () => { confirmBox.remove(); confirmBox = null; } }, 'Cancel'));
     resetBtn.after(confirmBox);
   } }, 'Reset progress');
-  const steps = [['Read', 'What happened? Which resources moved in or out, and was there an exchange with a customer, supplier, lender, owner or the State?'],
-    ['Name the accounts', 'Pick each account and its type: asset, liability, equity, revenue or expense.'],
-    ['Up or down → Dr or Cr', 'Assets and expenses increase on the debit side; liabilities, equity and revenue on the credit side.'],
-    ['Check VAT', 'Is the amount VAT excl. or incl.? Does VAT apply at all (not on salaries, loans, interest, capital)?'],
-    ['Compute and balance', 'Work out each amount, then check total debits = total credits.'],
-    ['Post and report', 'Post to the ledger, build the income statement and the balance sheet, check Assets = Liabilities + Equity.']];
+  const stat = (v, l) => h('span', null, h('b', { text: v }), ' ' + l);
   return h('section', null,
-    h('div', { class: 'hero' },
-      h('div', { class: 'rh-hero stack', id: 'hero' },
-        h('span', { class: 'label', text: 'Financial accounting · the IT-4U course' }),
-        h('h1', null, 'Every ', h('em', { text: 'debit' }), ' has a ', h('b', { text: 'credit' }), '.'),
-        h('p', { text: 'Learn the rules, then practise on ten full cases written like the IT-4U worksheet, each with a score out of 100%. Keep training on endless new material: mini-cases with a new company every time, exam-format MCQs, journal entries and spot-the-error cases.' }),
-        h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => go('full') }, 'Start a full case'), h('button', { class: 'btn', type: 'button', onclick: () => go('cases') }, 'Try a mini-case'), h('button', { class: 'btn', type: 'button', onclick: () => go('trainer') }, 'Practise journal entries'))),
-      fxHomeCard()),
-    h('div', { class: 'tiles' },
-      tile('Full cases completed', `${FCASES.filter(C => S.fx && S.fx[C.id] && S.fx[C.id].best != null).length} / ${FCASES.length}`), tile('Journal entries solved', String(S.trained || 0)),
-      tile('Spot the error · best', S.spotBest10 != null ? `${S.spotBest10} / 10` : '—'), tile('MCQ · best', S.mcqBestPct != null ? `${S.mcqBestPct}%` : '—'), tile('Mini-cases finished', String(S.casesDone || 0))),
-    h('div', { class: 'stack' }, h('h2', { text: 'Method for any transaction' }), h('div', { class: 'steps' }, steps.map(([t, d]) => h('div', null, h('b', { text: t }), h('p', { class: 'muted', text: d }))))),
-    h('div', { class: 'row' }, h('span', { class: 'muted', text: `Flashcards known: ${known} / ${FC.length}` }), h('span', { class: 'grow' }), resetBtn));
+    h('div', { class: 'rh-hero wide stack', id: 'hero' },
+      h('span', { class: 'label', text: 'EDHEC BBA1 · Financial Accounting' }),
+      h('h1', null, 'Every ', h('em', { text: 'debit' }), ' has a ', h('b', { text: 'credit' }), '.'),
+      h('p', { text: 'Learn the rules chapter by chapter, then practise on ten full cases and on the exam-format MCQ. Every exercise is scored, and your progress stays in this browser.' }),
+      h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => go('full') }, 'Start a full case'),
+        h('button', { class: 'btn', type: 'button', onclick: () => go('learn') }, 'Learn the rules'))),
+    h('div', { class: 'progress' },
+      stat(`${cases} / ${FCASES.length}`, 'full cases completed'),
+      stat(S.mcqBestPct != null ? `${S.mcqBestPct}%` : '—', 'best MCQ'),
+      stat(`${known} / ${FC.length}`, 'flashcards known'),
+      resetBtn));
 };
+
 function tile(l, v) { return h('div', { class: 'tile' }, h('span', { class: 'label', text: l }), h('span', { class: 'v', text: v })); }
 
 /* ================= LEARN (chapters you open one at a time) ================= */

@@ -115,8 +115,14 @@ select:focus-visible,input[type=text]:focus-visible{border-color:var(--ink)}
 .rh-hero h1 em{font-style:normal;color:var(--dr)} .rh-hero h1 b{font-weight:inherit;color:var(--cr)}
 .rh-hero p{max-width:56ch}
 .rh-hero .row{gap:8px}
-/* phones: the actions come right under the headline, well clear of the Ask AI button in the bottom corner */
-@media (max-width:600px){.rh-hero>p{order:1}}
+/* Overview: the hero alone, large and centred, then one line of progress */
+.rh-hero.wide{align-items:center;text-align:center;padding:clamp(36px,7vw,72px) clamp(20px,5vw,56px) clamp(32px,6vw,60px);gap:18px}
+.rh-hero.wide h1{font-size:clamp(2.7rem,7.4vw,5.2rem)}
+.rh-hero.wide p{max-width:54ch;font-size:1.06rem}
+.rh-hero.wide .row{justify-content:center}
+.progress{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 22px;color:var(--muted);font-size:.95rem;text-align:center}
+.progress b{font-family:var(--f-mono);font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.progress .confirm{flex-basis:100%;justify-content:center}
 .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .tile{background:var(--card);border:0;box-shadow:var(--shadow);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:6px}
 .tile .v{font-family:var(--f-display);font-size:1.8rem;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}

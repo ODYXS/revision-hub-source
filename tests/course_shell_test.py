@@ -200,7 +200,7 @@ async def ccs_state_survives(b, errs):
     p = await page(b, 1280)
     await p.add_init_script("localStorage.setItem('ccs-revision-desk-v1', " + json.dumps(json.dumps(CCS_SAVED)) + ")")
     await p.goto(BASE + 'ccs.html'); await p.wait_for_timeout(500)
-    ok('41 / 50' in await p.inner_text('.tiles'), 'CCS: Today keeps the best mock score')
+    ok('41 / 50' in await p.inner_text('#app .progress'), 'CCS: Today keeps the best mock score')
     await p.goto(BASE + 'ccs.html#quiz'); await p.wait_for_timeout(400)
     t = await p.inner_text('#app')
     ok(CCS_MOCKS in t, 'CCS: the mock history is listed as before')
@@ -220,7 +220,7 @@ async def hero_clear_of_ask(b, site, name, sel):
         await p.context.close()
 
 async def ccs_hero_clear_of_ask(b, errs):
-    await hero_clear_of_ask(b, 'ccs.html', 'CCS', '.hero a, .hero button')
+    await hero_clear_of_ask(b, 'ccs.html', 'CCS', '#hero a, #hero button')
 
 async def enter_morph(b, course, url, name):
     p = await page(b, 1280); await p.goto(BASE)
@@ -443,13 +443,29 @@ async def ccs_original_questions_only(b, errs):
     ok(await p.evaluate("q => QUIZ_NEW.some(x => x[1] === q)", q), 'CCS practice quiz: a question from the original bank')
     await p.context.close()
 
+async def overview_hero_and_progress(b, errs):
+    for site, saved, key, expect in (('accounting.html', {'mcqBestPct': 80, 'fc': {'f0': 2, 'f1': 3}}, 'it4u-ledger-lab-v1', ['80%', '2 / 53']),
+                                     ('ccs.html', {'quizBest': 64, 'mock': [{'score': 41, 'at': '2026-10-12'}]}, 'ccs-revision-desk-v1', ['64%', '41 / 50'])):
+        for w in (1280, 390):
+            p = await page(b, w, 844)
+            await p.add_init_script("localStorage.setItem('" + key + "', " + json.dumps(json.dumps(saved)) + ")")
+            await p.goto(BASE + site); await p.wait_for_timeout(500)
+            r = await p.evaluate("""(() => { const a = document.querySelector('#app > .view').getBoundingClientRect(), h = document.getElementById('hero'), hr = h.getBoundingClientRect();
+                return [hr.width / a.width, getComputedStyle(h).textAlign, [...document.querySelectorAll('#app > .view > *')].length,
+                        ['.tiles', '.steps', '.plan', '.count', '.verbs', '.arc', '.tile', '.step'].filter(s => document.querySelector('#app ' + s))]; })()""")
+            ok(r[0] >= .9 and r[1] == 'center' and r[2] == 2 and not r[3], f'{site} {w} px: the first view is the hero, large and centred, then one progress line {r}')
+            prog = await p.inner_text('#app .progress')
+            ok(all(x in prog for x in expect), f'{site} {w} px: the progress line shows the saved results ({prog})')
+            await p.context.close()
+
 CHECKS = [shell_api, no_view_motion_inside_a_quiz, active_tab_fully_visible, scrolled_dock_rim, short_screen_header,
           fa_views_on_base, fa_calc_docks_opaque, fa_state_survives, full_case_sheet_jump,
           ccs_shell, ccs_seed_from_legacy, ccs_state_survives, ccs_hero_clear_of_ask, ccs_enter_morph,
           sgc_shell, sgc_seed_from_legacy, sgc_state_survives, sgc_diagram_legible, sgc_hero_clear_of_ask, sgc_enter_morph,
           picked_answer_stays_marked_on_hover, right_wrong_pills_readable, theme_control_same_everywhere,
           generic_names, fa_tabs, fa_mcq_exam, fa_mcq_survives_reload, fa_mcq_phone,
-          ccs_tabs, ccs_learn_chapters, ccs_original_questions_only]
+          ccs_tabs, ccs_learn_chapters, ccs_original_questions_only,
+          overview_hero_and_progress]
 
 async def main():
     async with async_playwright() as pw:

@@ -74,8 +74,6 @@ function fcStats() {
   return c;
 }
 function viewToday() {
-  const d = daysUntil(MCQ_DATE);
-  const when = d > 1 ? `in ${d} days` : d === 1 ? 'Tomorrow' : d === 0 ? 'Today' : 'Done';
   const verbs = ['reveals', 'develops', 'directs', 'organizes', 'tests'];
   const ins = h('span', { class: 'ins', text: verbs[0] });
   let vi = 0;
@@ -84,49 +82,30 @@ function viewToday() {
     cleanup.push(() => clearInterval(iv));
   }
   const st = fcStats();
-  const drillsDone = Object.keys(S.drills).length;
-  const drillAcc = (() => { let c = 0, n = 0; Object.values(S.drills).forEach(r => { c += r.best; n += r.n; }); return n ? pct(c, n) + '%' : '—'; })();
   const mockBest = S.mock.length ? Math.max(...S.mock.map(m => m.score)) + ' / 50' : '—';
-  const steps = [
-    ['cards', 'Read the key cards', 'One card per session and grammar sheet. 10 minutes.'],
-    ['flash', 'Flashcards until everything is "Got it"', `${FC.length} cards, weakest first.`],
-    ['drills', 'Run the drills', `${DRILLS.length} drills, ${TOTAL_DRILL_ITEMS} items with explanations.`],
-    ['quiz', 'Sit a mock MCQ', '50 questions, 30 minutes, like Session 6.'],
-    ['lab', 'Paragraph lab', 'Label Point / Illustration / Explanation and fix the order.'],
-    ['essay', 'Essay trainer (final exam)', '250–300 words with a thesis builder and timer.']
-  ];
   let confirmBox = null;
-  const resetBtn = h('button', { class: 'btn ghost', type: 'button', onclick: () => {
+  const resetBtn = h('button', { class: 'btn ghost small', type: 'button', onclick: () => {
     if (confirmBox) return;
     confirmBox = h('div', { class: 'confirm' }, 'Erase all your progress on this device?',
       h('button', { class: 'btn', type: 'button', onclick: () => { S = { fc: {}, drills: {}, quizBest: null, mock: [], essay: {}, theme: S.theme }; save(); render(); } }, 'Erase'),
       h('button', { class: 'btn ghost', type: 'button', onclick: () => { confirmBox.remove(); confirmBox = null; } }, 'Cancel'));
     resetBtn.after(confirmBox);
   } }, 'Reset progress');
+  const stat = (v, l) => h('span', null, h('b', { text: v }), ' ' + l);
   return h('section', null,
-    h('div', { class: 'hero' },
-      h('div', { class: 'rh-hero stack', id: 'hero' },
-        h('div', { class: 'label', text: 'EDHEC BBA1 · CCS #8606 · Sessions 1–5' }),
-        h('h1', null, 'Writing ', ins, ' thought.'),
-        h('p', { class: 'muted' }, 'Everything from the slides, e-learning and homework: key cards, flashcards, drills, a paragraph lab, a timed mock MCQ and an essay trainer. Progress is saved in this browser.'),
-        h('div', { class: 'verbs' }, ['Reveals', 'Develops', 'Directs', 'Organizes', 'Tests'].map((v, i) => h('span', null, `S${i + 1} `, h('b', { text: v }))))),
-      h('div', { class: 'sheet count' },
-        h('div', { class: 'label', text: 'Session 6 · MCQ · 20 Oct 2026' }),
-        h('div', { class: 'big', text: when }),
-        h('p', { class: 'muted' }, '50 questions · 30 minutes · 20% of the grade. Covers E-learning 1–2 and homework S1–5.'),
-        h('button', { class: 'btn primary', type: 'button', onclick: () => { pendingMock = true; go('quiz'); } }, 'Start a mock MCQ'))),
-    h('div', { class: 'tiles' },
-      tile('Flashcards known', `${st.k + st.m} / ${FC.length}`),
-      tile('Drills completed', `${drillsDone} / ${DRILLS.length}`),
-      tile('Drill accuracy (best)', drillAcc),
-      tile('Best mock MCQ', mockBest)),
-    h('div', { class: 'stack' },
-      h('h2', { text: 'Revision plan for tonight' }),
-      h('div', { class: 'plan' }, steps.map((s, i) => h('button', { class: 'step', type: 'button', onclick: () => go(s[0]) },
-        h('span', { class: 'n', text: String(i + 1).padStart(2, '0') }),
-        h('span', { class: 'stack', style: 'gap:2px' }, h('b', { text: s[1] }), h('span', { class: 'muted', text: s[2] })))))),
-    h('div', { class: 'row' }, resetBtn));
+    h('div', { class: 'rh-hero wide stack', id: 'hero' },
+      h('span', { class: 'label', text: 'EDHEC BBA1 · Composition & Communication Skills' }),
+      h('h1', null, 'Writing ', ins, ' thought.'),
+      h('p', { text: 'Learn the sessions and the grammar sheets, check yourself with flashcards and a 50-question mock MCQ, and train for the final essay. Your progress stays in this browser.' }),
+      h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { pendingMock = true; go('quiz'); } }, 'Start a mock MCQ'),
+        h('button', { class: 'btn', type: 'button', onclick: () => go('learn') }, 'Learn the sessions'))),
+    h('div', { class: 'progress' },
+      stat(`${st.k + st.m} / ${FC.length}`, 'flashcards known'),
+      stat(mockBest, 'best mock MCQ'),
+      stat(S.quizBest != null ? `${S.quizBest}%` : '—', 'best practice quiz'),
+      resetBtn));
 }
+
 function tile(l, v) { return h('div', { class: 'tile' }, h('span', { class: 'label', text: l }), h('span', { class: 'v', text: v })); }
 
 /* ================= LEARN (the key cards as chapters you open one at a time) ================= */
