@@ -17,9 +17,9 @@ This folder is the whole project:
 | Site | What's in it |
 |---|---|
 | **Revision Hub** (home page) | A liquid-glass room with the course cards in a carousel (Enter course on each; Macroeconomics "Coming soon"). It opens on the course last entered. Night/Day for the whole site and a Pricing button (a placeholder that leads nowhere yet). "Review & Contact" opens the reviews (average stars, breakdown by star, course filters, drifting cards, "Show all"), the three notes, the share button and the contact. Progress is shown inside each course, not on the hub. |
-| **CCS Revision Desk** | Today plan, key cards, flashcards, drills, paragraph lab (PIE), quiz and a 50-question mock MCQ, essay trainer with thesis builder and timer. |
-| **SGC Loop Lab** | Overview, interactive causal diagrams with guided tours, a diagram builder and a loop trainer. Also key cards, flashcards, drills, quiz and mixed test, a timeline and the poverty lab. |
-| **IT-4U Ledger Lab** (Accounting) | Learn chapters (13) and **10 full cases**. Each case opens to a cover, then Start, then a split screen: case sheet on one side, answer sheet on the other, scored out of 100%. Also mini-cases, spot the error, journal trainer, drills, MCQ, flashcards and calculators. |
+| **Composition & Communication Skills** | Today, Learn (the key cards as chapters), flashcards, quiz and a 50-question mock MCQ (only the practice questions written for the site, none taken from the PDFs), essay trainer with thesis builder and timer. |
+| **SGC Loop Lab** (hidden for now) | Still built and online by link; the hub shows "Not available at the moment". Overview, causal diagrams with guided tours, a diagram builder and a loop trainer, key cards, flashcards, drills, quiz and mixed test, a timeline and the poverty lab. |
+| **Financial Accounting** | Learn chapters (13) and **10 full cases**. Each case opens to a cover, then Start, then a split screen: case sheet on one side, answer sheet on the other, scored out of 100%. The MCQ is the exam exercise laid out the same way (a new company each time, its questions beside the case sheet, marked after Submit). Also spot the error with its calculator, and flashcards. |
 
 On every course site:
 

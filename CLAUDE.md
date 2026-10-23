@@ -9,10 +9,10 @@ These are free revision websites for the EDHEC BBA1 courses, made by Zadig Colin
 
 | Page | Site | Course |
 |---|---|---|
-| `index.html` | Revision Hub | Landing page with links to the 3 sites, reviews section, share button |
-| `ccs.html` | CCS Revision Desk | Composition & Communication Skills (academic writing, grammar) |
-| `sgc.html` | SGC Loop Lab | Societal and Global Challenges (systems thinking, causal loop diagrams) |
-| `accounting.html` | IT-4U Ledger Lab | Financial Accounting (journal entries, VAT, statements; IT-4U = the course case company) |
+| `index.html` | Revision Hub | Landing page: the course carousel, Review & Contact (reviews, notes, share, contact) |
+| `ccs.html` | Composition & Communication Skills | Academic writing and grammar: Today, Learn, Flashcards, Quiz & mock MCQ, Essay trainer |
+| `sgc.html` | (hidden for now) | Societal and Global Challenges: still built and online by link, but the hub shows "Not available at the moment" |
+| `accounting.html` | Financial Accounting | Journal entries, VAT, statements (IT-4U = the course case company): Overview, Learn, Full cases, Spot the error, MCQ, Flashcards |
 
 ## Commands
 
@@ -41,7 +41,8 @@ hub/                   the hub room: WebGL carousel of the course cards (flat gl
 ccs/site/              CCS: p1_head.html (HTML+CSS), p2_data1-5.js (content), p3_app.js (app)
 sgc/site/              SGC: h_head.html, d1_diagrams d2_content d3_practice d4_more (content), e1_engine e2_causal e3_views (app)
 fa/site/               Accounting: h_head.html, f1_data (accounts, IT-4U case, flashcards), f2_engine (helpers, router, runner),
-                       f3_views (Learn, trainer, spot the error, mini-cases, MCQ, drills, calculators),
+                       f3_views (Overview, Learn, spot the error, calculator, the case generator and the MCQ built on it;
+                       the old trainer/drills/MCQ generators are still in the file but no tab uses them),
                        f4_cases (full-case builder fxCase + rules), f5_casedata (the 10 full cases), f6_full (full-case UI + grading)
 ask/                   Ask AI: ask.mjs (Netlify Function), ask_client.js + ask.css (chat panel), kb_build.js (builds course notes kb.mjs)
 fb/                    feedback.js + feedback.css (reviews strip/section + price survey), reviews.mjs (Function), reviews-admin.html
@@ -82,10 +83,11 @@ The build owns `website/revision-hub/{public, netlify, netlify.toml, package.jso
 - **Course shell:** each engine calls `RH.shell({ course, color, legacyTheme: S.theme, hero: '#hero' })` once, and `render()` ends with
   `shell.show(view, node)`: it marks the active tab, moves the dock bubble and lets the new view rise in when the tab changed
   (never inside a view, so nothing moves during a quiz). The header markup is the same on the three sites.
-- **Page transitions:** Enter course (hub) and All courses (courses) go through `RH.go()`. Where the browser supports cross-document view
-  transitions, the hub card morphs into the course's `#hero` and back. Elsewhere, or with `window.RH_FORCE_FALLBACK = true`, a cover in the
-  course colour hands over through `rh-enter-v1` (ignored after 5 s). Reduced motion: plain navigation.
-- **Quiz-finish events:** the code calls `window.trackEvent(id, 'Finished: ' + id)` with these ids: `ccs-mock-mcq`, `ccs-practice-quiz`, `sgc-practice-quiz`, `sgc-mixed-test`, `fa-mcq`, `fa-mini-case`, `fa-full-case`.
+- **Page transitions:** Enter course (hub) and All courses (courses) go through `RH.go()` and play the movement of the hub's Review & Contact:
+  the hub's controls lift away and its room melts (`html.rh-leaving`), then the course page rises in a cascade (`html.rh-arrive`); All courses
+  lifts the course content away (`html.rh-leave`) and the hub arrives melted and settles (`html.rh-returning`). The handoff is `rh-enter-v1` in
+  sessionStorage (ignored after 5 s). No cross-document view transition. Reduced motion: plain navigation.
+- **Quiz-finish events:** the code calls `window.trackEvent(id, 'Finished: ' + id)` with these ids: `ccs-mock-mcq`, `ccs-practice-quiz`, `sgc-practice-quiz`, `sgc-mixed-test`, `fa-mcq`, `fa-full-case` (`fa-mini-case` went with the Mini-cases tab).
   - `fb/feedback.js` wraps `trackEvent` to show the price survey, so keep these ids.
   - If `GOATCOUNTER` is set in `build_site.py`, the same events go to GoatCounter analytics. It is off now.
 - **No external scripts:** no CDNs and no extra libraries. Only Google Fonts (the build adds them).

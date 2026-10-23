@@ -117,7 +117,7 @@ async def main():
         await p.emulate_media(color_scheme='light')
         # home
         await p.goto(U + '#home'); await p.wait_for_timeout(300)
-        ok(await p.locator('.fx-dot.ok, .fx-dot.part').count() == 1, 'overview shows the completed case')
+        ok('1 / 10' in await p.inner_text('#app .progress'), 'overview counts the completed case')   # the Overview is the hero + one progress line
         await p.screenshot(path=SH + 'home_1280.png')
         # phone
         for w in (390, 360):
