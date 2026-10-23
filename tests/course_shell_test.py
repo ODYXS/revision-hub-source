@@ -62,7 +62,7 @@ async def active_tab_fully_visible(b, errs):
         await p.context.close()
 
 async def scrolled_dock_rim(b, errs):
-    for site, v in (('ccs.html', 'lab'), ('accounting.html', 'mcq')):
+    for site, v in (('ccs.html', 'essay'), ('accounting.html', 'flash')):
         p = await page(b, 390, 844); await p.goto(BASE + site + '#' + v); await p.wait_for_timeout(500)
         r = await p.evaluate("(d => [d.scrollLeft, getComputedStyle(d, '::before').content, getComputedStyle(d).boxShadow.includes('inset')])(document.getElementById('tabs'))")
         ok(r[0] > 0 and r[1] == 'none' and r[2], f'{site} 390 px: the scrolled tabs dock keeps its rim in place (no ring that scrolls with the tabs) {r}')
@@ -175,7 +175,7 @@ async def course_shell(b, site, name, n_tabs, view, course):
     await p.context.close()
 
 async def ccs_shell(b, errs):
-    await course_shell(b, 'ccs.html', 'CCS', 7, 'quiz', 'ccs')
+    await course_shell(b, 'ccs.html', 'CCS', 5, 'quiz', 'ccs')
 
 async def ccs_seed_from_legacy(b, errs):
     p = await page(b, 1280, color_scheme='light'); await p.goto(BASE + 'ccs.html')
@@ -324,7 +324,7 @@ def _over(fg, bg):   # an rgba colour laid over an opaque one
     return 'rgb(%d, %d, %d)' % tuple(round(f[i] * a + g[i] * (1 - a)) for i in range(3))
 
 async def right_wrong_pills_readable(b, errs):
-    for site, steps in (('accounting.html#mcq', ['.mq >> nth=0 >> .opt >> nth=0', '.mq-foot button:has-text("Submit")', 'button:has-text("Submit anyway")']), ('ccs.html#drills', ['.dbtn >> nth=0']), ('sgc.html#drills', ['.dbtn >> nth=0'])):
+    for site, steps in (('accounting.html#mcq', ['.mq >> nth=0 >> .opt >> nth=0', '.mq-foot button:has-text("Submit")', 'button:has-text("Submit anyway")']), ('ccs.html#quiz', ['button:has-text("Start practice")']), ('sgc.html#drills', ['.dbtn >> nth=0'])):
         for mood in ('day', 'night'):
             p = await page(b, 1280, mood=mood); await p.goto(BASE + site); await p.wait_for_timeout(400)
             for s in steps: await p.click(s); await p.wait_for_timeout(300)
@@ -408,12 +408,48 @@ async def fa_mcq_phone(b, errs):
     ok(await p.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0, 'MCQ phone: no horizontal scroll')
     await p.context.close()
 
+async def ccs_tabs(b, errs):
+    p = await page(b, 1280); await p.goto(BASE + 'ccs.html'); await p.wait_for_timeout(400)
+    tabs = await p.evaluate("[...document.querySelectorAll('#tabs .tab[data-view]')].map(t => [t.dataset.view, t.textContent])")
+    ok(tabs == [['today', 'Today'], ['learn', 'Learn'], ['flash', 'Flashcards'], ['quiz', 'Quiz & mock MCQ'], ['essay', 'Essay trainer']], f'CCS tabs {tabs}')
+    await p.goto(BASE + 'ccs.html#cards'); await p.wait_for_timeout(250)
+    ok(await p.get_attribute('.tab[data-view=learn]', 'aria-selected') == 'true', 'an old link to Key cards opens Learn')
+    for gone in ('drills', 'lab'):
+        await p.goto(BASE + 'ccs.html#' + gone); await p.wait_for_timeout(250)
+        ok(await p.get_attribute('.tab[data-view=today]', 'aria-selected') == 'true', f'#{gone} (removed) opens Today')
+    await p.context.close()
+
+async def ccs_learn_chapters(b, errs):
+    p = await page(b, 1280); await p.goto(BASE + 'ccs.html#learn'); await p.wait_for_timeout(400)
+    r = await p.evaluate("""[KEYCARDS.length, document.querySelectorAll('#app details.chap').length,
+        [...document.querySelectorAll('#app details.chap')].every((d, i) => d.querySelector('summary .ckey').textContent === KEYCARDS[i].must && d.querySelector('summary .ctitle').textContent === KEYCARDS[i].title)]""")
+    ok(r[0] == r[1] and r[2], f'CCS Learn: one chapter per key card, its title and "must know" line in the summary {r}')
+    await p.click('#app details.chap >> nth=1 >> summary'); await p.wait_for_timeout(150)
+    box = await p.inner_text('#app details.chap >> nth=1 >> .ckeybox')
+    must = await p.evaluate('KEYCARDS[1].must')
+    ok(must in box and await p.locator('#app details.chap >> nth=1 >> .ll li').count() > 0, 'CCS Learn: an open chapter starts with the rule, then the details')
+    ok(await p.locator('#app .kcard').count() == 0, 'CCS Learn: no key cards left')
+    await p.context.close()
+
+async def ccs_original_questions_only(b, errs):
+    p = await page(b, 1280); await p.goto(BASE + 'ccs.html#quiz'); await p.wait_for_timeout(400)
+    ok(await p.locator('.seg.src').count() == 0, 'CCS quiz: no choice of question source any more')
+    # a question taken from the PDFs = same stem and same right answer as one in QUIZ (generic stems like "Choose the correct sentence." recur)
+    r = await p.evaluate("""(() => { const pdf = new Set(QUIZ.map(q => q[1] + '|' + q[2])), mine = new Set(QUIZ_NEW.map(q => q[1] + '|' + q[2])), mock = buildMock();
+        return [mock.length, mock.filter(q => pdf.has(q.prompt + '|' + q.a)).length, mock.filter(q => !mine.has(q.prompt + '|' + q.a)).length]; })()""")
+    ok(r[1] == 0 and r[2] == 0 and r[0] >= 50, f'CCS mock MCQ: only the original practice questions [count, from PDFs, other] = {r}')
+    await p.click('button:has-text("Start practice")'); await p.wait_for_timeout(300)
+    q = await p.inner_text('.qcard .prompt')
+    ok(await p.evaluate("q => QUIZ_NEW.some(x => x[1] === q)", q), 'CCS practice quiz: a question from the original bank')
+    await p.context.close()
+
 CHECKS = [shell_api, no_view_motion_inside_a_quiz, active_tab_fully_visible, scrolled_dock_rim, short_screen_header,
           fa_views_on_base, fa_calc_docks_opaque, fa_state_survives, full_case_sheet_jump,
           ccs_shell, ccs_seed_from_legacy, ccs_state_survives, ccs_hero_clear_of_ask, ccs_enter_morph,
           sgc_shell, sgc_seed_from_legacy, sgc_state_survives, sgc_diagram_legible, sgc_hero_clear_of_ask, sgc_enter_morph,
           picked_answer_stays_marked_on_hover, right_wrong_pills_readable, theme_control_same_everywhere,
-          generic_names, fa_tabs, fa_mcq_exam, fa_mcq_survives_reload, fa_mcq_phone]
+          generic_names, fa_tabs, fa_mcq_exam, fa_mcq_survives_reload, fa_mcq_phone,
+          ccs_tabs, ccs_learn_chapters, ccs_original_questions_only]
 
 async def main():
     async with async_playwright() as pw:

@@ -41,12 +41,12 @@ const ALL_DRILL_ITEMS = DRILLS.length;
 const TOTAL_DRILL_ITEMS = DRILLS.reduce((n, d) => n + d.items.length, 0);
 
 /* ================= router ================= */
-const VIEWS = { today: viewToday, cards: viewCards, flash: viewFlash, drills: viewDrills, lab: viewLab, quiz: viewQuiz, essay: viewEssay };
+const VIEWS = { today: viewToday, learn: viewLearn, flash: viewFlash, quiz: viewQuiz, essay: viewEssay };
 let cleanup = [];
 function go(v) { if (location.hash.slice(1) === v) render(); else location.hash = v; }
 function render() {
   cleanup.forEach(f => f()); cleanup = [];
-  let v = location.hash.slice(1); if (!VIEWS[v]) v = 'today';
+  let v = location.hash.slice(1); if (v === 'cards') v = 'learn'; if (!VIEWS[v]) v = 'today';   // Key cards became Learn
   const app = $('#app'); app.replaceChildren();
   const node = VIEWS[v](); node.classList.add('view'); app.append(node);
   shell.show(v, node);
@@ -129,25 +129,29 @@ function viewToday() {
 }
 function tile(l, v) { return h('div', { class: 'tile' }, h('span', { class: 'label', text: l }), h('span', { class: 'v', text: v })); }
 
-/* ================= KEY CARDS ================= */
+/* ================= LEARN (the key cards as chapters you open one at a time) ================= */
 let cardFilter = 'all';
-function viewCards() {
-  const grid = h('div', { class: 'kgrid' });
-  const topics = ['all', ...new Set(KEYCARDS.map(k => k.t))];
-  const chips = h('div', { class: 'filters' });
-  function draw() {
-    chips.replaceChildren(...topics.map(t => h('button', { class: 'chip', type: 'button', 'aria-pressed': String(cardFilter === t), onclick: () => { cardFilter = t; draw(); } }, t === 'all' ? 'All' : TOPICS[t])));
-    grid.replaceChildren(...KEYCARDS.filter(k => cardFilter === 'all' || k.t === cardFilter).map(k => h('article', { class: 'kcard' },
-      h('span', { class: 'tag', text: TOPICS[k.t] }),
-      h('h3', { text: k.title }),
-      h('div', { class: 'must', text: k.must }),
-      k.table ? h('div', { style: 'overflow-x:auto' }, h('table', null, h('tbody', null, k.table.map(r => h('tr', null, r.map((c, i) => h(i ? 'td' : 'th', { text: c }))))))) : null,
-      h('ul', null, k.bullets.map(b => h('li', { text: b }))))));
-  }
-  draw();
+function viewLearn() {
+  const open = new Set(Array.isArray(S.learnOpen) ? S.learnOpen : []);
+  const keep = () => { S.learnOpen = [...open]; save(); };
+  const chapters = KEYCARDS.map((k, i) => {
+    const body = h('div', { class: 'cbody' },
+      h('div', { class: 'ckeybox' }, h('span', { class: 'label', text: 'Remember' }), h('p', { text: k.must })),
+      k.table ? h('div', { class: 'tw' }, h('table', { class: 'lt' }, h('tbody', null, k.table.map(r => h('tr', null, r.map((c, j) => h(j ? 'td' : 'th', { text: c }))))))) : null,
+      h('ul', { class: 'll' }, k.bullets.map(x => h('li', { text: x }))));
+    const d = h('details', { class: 'chap', id: 'ch-' + i, open: open.has(i) ? true : null },
+      h('summary', null, h('span', { class: 'cnum', text: String(i + 1) }), h('span', { class: 'ctext' }, h('span', { class: 'ctitle', text: k.title }), h('span', { class: 'ckey', text: k.must })), h('span', { class: 'chev', 'aria-hidden': 'true' })),
+      body);
+    d.addEventListener('toggle', () => { if (d.open) open.add(i); else open.delete(i); keep(); });
+    return d;
+  });
+  const all = v => { chapters.forEach(d => { d.open = v; }); };
   return h('section', null,
-    h('div', { class: 'stack' }, h('h2', { text: 'Key cards' }), h('p', { class: 'muted', text: 'The one-line "must know" in blue is the thing to remember if you remember nothing else.' })),
-    chips, grid);
+    h('div', { class: 'stack' }, h('h2', { text: 'Learn' }),
+      h('p', { class: 'muted', text: 'The course in chapters, one per session and grammar sheet. Open one at a time: each starts with the one thing to remember, then the details.' })),
+    h('div', { class: 'row' }, h('span', { class: 'label grow', text: `${KEYCARDS.length} chapters` }),
+      h('button', { class: 'btn small', type: 'button', onclick: () => all(true) }, 'Open all'), h('button', { class: 'btn small ghost', type: 'button', onclick: () => all(false) }, 'Close all')),
+    h('div', { class: 'chapters' }, chapters));
 }
 
 /* ================= FLASHCARDS ================= */
@@ -353,122 +357,22 @@ function runner(cfg) {
 }
 
 /* ================= DRILLS ================= */
-function viewDrills() {
-  const wrap = h('section', null);
-  function menu() {
-    keyHandler = null;
-    wrap.replaceChildren(
-      h('div', { class: 'stack' }, h('h2', { text: 'Drills' }), h('p', { class: 'muted', text: `${DRILLS.length} drills, ${TOTAL_DRILL_ITEMS} items. Instant feedback with the rule behind each answer. Keys 1–4 answer, Enter goes on.` })),
-      h('div', { class: 'drill-list' }, DRILLS.map(d => {
-        const r = S.drills[d.id];
-        return h('button', { class: 'dbtn', type: 'button', onclick: () => start(d, shuffle(d.items.map(it => drillQ(d, it)))) },
-          h('span', { class: 'tag', text: TOPICS[d.t] }), h('b', { text: d.title }), h('span', { class: 'muted', text: d.desc }),
-          h('span', { class: 'best', text: r ? `Best ${r.best}/${r.n}` : `${d.items.length} items · not tried yet` }));
-      })));
-  }
-  function start(d, qs, isRetry) {
-    wrap.replaceChildren(h('p', { class: 'muted', text: d.desc }), runner({
-      title: d.title, qs, mode: 'practice', hideLabel: true,
-      onFinish: (c, n) => { if (!isRetry) { const r = S.drills[d.id]; if (!r || c > r.best) S.drills[d.id] = { best: c, n }; save(); } },
-      onBack: menu, retry: w => start(d, w, true), restart: () => start(d, shuffle(d.items.map(it => drillQ(d, it))))
-    }));
-  }
-  menu();
-  return wrap;
-}
 
 /* ================= PARAGRAPH LAB ================= */
 let labMode = 'pie', labIdx = 0;
-function viewLab() {
-  const wrap = h('section', null);
-  const LBL = { P: 'Point', I: 'Illustration', E: 'Explanation', C: 'Conclusion' };
-  function draw() {
-    const modeChips = h('div', { class: 'filters' },
-      h('button', { class: 'chip', type: 'button', 'aria-pressed': String(labMode === 'pie'), onclick: () => { labMode = 'pie'; labIdx = 0; draw(); } }, 'Label the functions'),
-      h('button', { class: 'chip', type: 'button', 'aria-pressed': String(labMode === 'order'), onclick: () => { labMode = 'order'; labIdx = 0; draw(); } }, 'Rebuild reader order'));
-    const list = labMode === 'pie' ? PIE_PARAS : ORDER_PARAS;
-    const paraChips = h('div', { class: 'filters' }, list.map((p, k) => h('button', { class: 'chip', type: 'button', 'aria-pressed': String(labIdx === k), onclick: () => { labIdx = k; draw(); } }, p.title)));
-    wrap.replaceChildren(
-      h('div', { class: 'stack' }, h('h2', { text: 'Paragraph lab' }),
-        h('p', { class: 'muted', text: 'Session 4 in practice. PIE describes functions, not a fixed number of sentences, and the Conclusion is optional.' })),
-      modeChips, paraChips,
-      labMode === 'pie' ? pieTask(PIE_PARAS[labIdx]) : orderTask(ORDER_PARAS[labIdx]));
-  }
-  function pieTask(p) {
-    const picks = p.s.map(() => null);
-    const rows = p.s.map((s, k) => {
-      const btns = h('div', { class: 'pie', role: 'group', 'aria-label': 'Function' }, ['P', 'I', 'E', 'C'].map(L => h('button', { type: 'button', title: LBL[L], 'aria-pressed': 'false', onclick: () => { picks[k] = L; btns.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.textContent === L))); row.classList.remove('right', 'wrong'); } }, L)));
-      const row = h('div', { class: 'sent' }, h('span', { text: s[0] }), btns);
-      return row;
-    });
-    const msg = h('div');
-    const check = () => {
-      let ok = 0;
-      rows.forEach((r, k) => { const good = picks[k] === p.s[k][1]; if (good) ok++; r.classList.toggle('right', good); r.classList.toggle('wrong', !good); });
-      msg.replaceChildren(h('div', { class: 'feedback ' + (ok === rows.length ? 'ok' : 'no') },
-        h('b', { text: `${ok} / ${rows.length} correct. ` }), p.note, ' ',
-        ok === rows.length ? '' : h('span', null, 'Answer: ', p.s.map(x => x[1]).join(' – '), '.')));
-    };
-    return h('div', { class: 'sheet stack' },
-      h('div', { class: 'legend' }, Object.entries(LBL).map(([k, v]) => h('span', null, h('b', { text: k }), ' ' + v))),
-      h('div', { class: 'para' }, rows),
-      h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: check }, 'Check'),
-        h('button', { class: 'btn', type: 'button', onclick: () => { labIdx = (labIdx + 1) % PIE_PARAS.length; draw(); } }, 'Next paragraph')),
-      msg);
-  }
-  function orderTask(p) {
-    let pool = shuffle(p.s.map((t, k) => ({ t, k })));
-    if (pool.every((x, k) => x.k === k)) pool.reverse();
-    const built = [];
-    const poolEl = h('div', { class: 'pool' }), builtEl = h('div', { class: 'built' }), msg = h('div');
-    function paint() {
-      poolEl.replaceChildren(...pool.map(x => h('button', { class: 'piece', type: 'button', onclick: () => { pool = pool.filter(y => y !== x); built.push(x); paint(); } }, x.t)));
-      builtEl.replaceChildren(...(built.length ? built.map((x, n) => h('button', { class: 'piece', type: 'button', title: 'Send back', onclick: () => { built.splice(n, 1); pool.push(x); paint(); } }, h('span', { class: 'no', text: String(n + 1) }), x.t)) : [h('span', { class: 'muted', text: 'Tap the sentences in the order a reader needs them.' })]));
-      msg.replaceChildren();
-    }
-    paint();
-    const check = () => {
-      if (pool.length) { msg.replaceChildren(h('div', { class: 'feedback no', text: 'Place every sentence first.' })); return; }
-      const ok = built.every((x, n) => x.k === n);
-      [...builtEl.children].forEach((b, n) => { b.style.borderColor = built[n].k === n ? 'var(--good)' : 'var(--bad)'; });
-      msg.replaceChildren(h('div', { class: 'feedback ' + (ok ? 'ok' : 'no') }, h('b', { text: ok ? 'Reader order. ' : 'Not yet. ' }), p.note,
-        ok ? '' : h('ol', { style: 'margin:8px 0 0;padding-left:20px' }, p.s.map(t => h('li', { text: t })))));
-    };
-    return h('div', { class: 'sheet stack' },
-      h('span', { class: 'label', text: 'Sentences' }), poolEl,
-      h('span', { class: 'label', text: 'Your paragraph' }), builtEl,
-      h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: check }, 'Check'),
-        h('button', { class: 'btn', type: 'button', onclick: draw }, 'Shuffle again'),
-        h('button', { class: 'btn', type: 'button', onclick: () => { labIdx = (labIdx + 1) % ORDER_PARAS.length; draw(); } }, 'Next paragraph')),
-      msg);
-  }
-  draw();
-  return wrap;
-}
 
 /* ================= QUIZ & MOCK ================= */
 let pendingMock = false;
 let quizTopics = new Set(Object.keys(TOPICS)), quizCount = 20;
-const SRC_LABEL = { course: 'From the course', new: 'New practice questions', mix: 'Mix of both' };
-const SRC_DESC = { course: 'Questions on the knowledge from the slides, readings and homework. No questions about the sessions themselves.',
-  new: 'New questions written for practice: the same knowledge, tested with new sentences and examples that are not in the PDFs.',
-  mix: 'Half course questions, half new practice questions.' };
-const qsrc = () => SRC_LABEL[S.qsrc] ? S.qsrc : 'course';
-function quizNewQ(q) { return { ...quizQ(q), label: 'New practice question · not from the PDFs' }; }
-function bankOf(src) { const c = QUIZ.map(q => [q, false]), n = QUIZ_NEW.map(q => [q, true]); return src === 'new' ? n : src === 'mix' ? [...c, ...n] : c; }
-function buildMock() {
-  const src = qsrc();
-  const course = k => { const nd = Math.round(k * 14 / 50); return [...shuffle(QUIZ).slice(0, k - nd).map(quizQ), ...shuffle(DRILLS.flatMap(d => d.items.map(it => drillQ(d, it, true)))).slice(0, nd)]; };
-  const fresh = k => shuffle(QUIZ_NEW).slice(0, k).map(quizNewQ);
-  return shuffle(src === 'new' ? fresh(50) : src === 'mix' ? [...course(25), ...fresh(25)] : course(50));
-}
+// only the practice questions written for this site (QUIZ_NEW): none of the questions taken from the course PDFs
+const bank = () => QUIZ_NEW;
+function buildMock() { return shuffle(bank()).slice(0, 50).map(quizQ); }
 function viewQuiz() {
   const wrap = h('section', null);
   function menu() {
     keyHandler = null;
     const chips = h('div', { class: 'filters' });
-    const src = qsrc(), counts = {}; bankOf(src).forEach(([q]) => counts[q[0]] = (counts[q[0]] || 0) + 1);
-    const segBtn = k => h('button', { class: 'segb' + (src === k ? ' on' : ''), type: 'button', 'aria-pressed': String(src === k), onclick: () => { S.qsrc = k; save(); menu(); } }, SRC_LABEL[k]);
+    const counts = {}; bank().forEach(q => counts[q[0]] = (counts[q[0]] || 0) + 1);
     function paintChips() {
       chips.replaceChildren(
         h('button', { class: 'chip', type: 'button', 'aria-pressed': String(quizTopics.size === Object.keys(TOPICS).length), onclick: () => { quizTopics = new Set(Object.keys(TOPICS)); paintChips(); } }, 'All'),
@@ -481,12 +385,10 @@ function viewQuiz() {
     cnt.value = String(quizCount); cnt.addEventListener('change', () => quizCount = Number(cnt.value));
     const hist = S.mock.slice(-5).reverse();
     wrap.replaceChildren(
-      h('div', { class: 'stack' }, h('h2', { text: 'Quiz & mock MCQ' }), h('p', { class: 'muted', text: `${QUIZ.length} course questions and ${QUIZ_NEW.length} new practice questions. Keys 1–4 answer.` })),
-      h('div', { class: 'sheet stack' }, h('span', { class: 'label', text: 'Questions · applies to the mock and the practice quiz' }),
-        h('div', { class: 'seg src' }, ['course', 'new', 'mix'].map(segBtn)), h('p', { class: 'muted', style: 'margin:0', text: SRC_DESC[src] })),
+      h('div', { class: 'stack' }, h('h2', { text: 'Quiz & mock MCQ' }), h('p', { class: 'muted', text: `${QUIZ_NEW.length} practice questions written for this site, on the knowledge of the course. Keys 1–4 answer.` })),
       h('div', { class: 'sheet stack' },
         h('span', { class: 'label', text: 'Mock MCQ · Session 6 format' }),
-        h('h3', { text: `50 questions in 30 minutes · ${SRC_LABEL[src].toLowerCase()}` }),
+        h('h3', { text: '50 questions in 30 minutes' }),
         h('label', { class: 'switch' }, h('input', { type: 'checkbox', checked: S.mockInstant !== false, onchange: e => { S.mockInstant = e.target.checked; save(); } }),
           h('span', null, 'Show right / wrong after each answer', h('br'), h('span', { class: 'muted', style: 'font-weight:400', text: 'Untick for real test conditions: no feedback until the end, and you can go back with Previous or the arrow keys.' }))),
         hist.length ? h('p', null, h('b', { text: 'Last attempts: ' }), hist.map(m => `${m.score}/50`).join(' · ')) : null,
@@ -499,8 +401,8 @@ function viewQuiz() {
           S.quizBest != null ? h('span', { class: 'muted', text: `Best: ${S.quizBest}%` }) : null)));
   }
   function startPractice(_, qs) {
-    const pool = bankOf(qsrc()).filter(([q]) => quizTopics.has(q[0]));
-    qs = qs || shuffle(pool).slice(0, quizCount).map(([q, isNew]) => isNew ? quizNewQ(q) : quizQ(q));
+    const pool = bank().filter(q => quizTopics.has(q[0]));
+    qs = qs || shuffle(pool).slice(0, quizCount).map(quizQ);
     wrap.replaceChildren(runner({ title: 'Practice quiz', qs, mode: 'practice',
       onFinish: (c, n) => { window.trackEvent && window.trackEvent('ccs-practice-quiz', 'Finished: ccs-practice-quiz'); const p = pct(c, n); if (n >= 10 && (S.quizBest == null || p > S.quizBest)) { S.quizBest = p; save(); } },
       onBack: menu, retry: w => startPractice(null, w), restart: () => startPractice() }));
