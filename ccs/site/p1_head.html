@@ -13,7 +13,7 @@ html.rh[data-mood="night"]{
 html.rh[data-mood="day"]{
   --paper:var(--room); --sheet:#f6f7fb; --line:rgba(16,21,42,.1); --rule:var(--line); --rule-strong:rgba(16,21,42,.24);
   --pencil:#2350d0; --pencil-ink:#ffffff; --pencil-soft:rgba(35,80,208,.1); --accent:var(--pencil); --accent-ink:var(--pencil-ink); --accent-soft:var(--pencil-soft); --accent-fill:#2d47d1;
-  --good:#157a42; --good-soft:rgba(21,122,66,.1); --bad:#b42318; --bad-soft:rgba(180,35,24,.09); --warn:#8a560b; --warn-soft:rgba(138,86,11,.1);
+  --good:#0e6a37; --good-soft:rgba(14,106,55,.1); --bad:#b42318; --bad-soft:rgba(180,35,24,.09); --warn:#8a560b; --warn-soft:rgba(138,86,11,.1);
   --glow:rgba(61,92,255,.2); --tint:24%;
   --shadow:var(--card-shadow)}
 *{box-sizing:border-box}
@@ -122,7 +122,7 @@ textarea{width:100%;resize:vertical;line-height:1.55}
 .opts{display:flex;flex-direction:column;gap:8px}
 .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--glass);border:1.5px solid var(--rule);border-radius:16px;padding:11px 14px;cursor:pointer;
   transition:background-color .45s var(--ease),border-color .45s var(--ease),transform .5s var(--soft-spring)}
-.opt:hover:not(:disabled){background:var(--glass-hi);border-color:transparent;transform:translateY(-1px)}
+.opt:hover:not(:disabled):not(.picked){background:var(--glass-hi);border-color:transparent;transform:translateY(-1px)}
 .opt .k{font-family:var(--f-mono);font-weight:600;color:var(--muted);min-width:1.2em}
 .opt.picked{border-color:var(--pencil);background:var(--pencil-soft)}
 .opt:disabled{cursor:default}

@@ -15,7 +15,7 @@ html.rh[data-mood="day"]{
   --paper:var(--room); --sheet:#f6f7fa; --rule:rgba(16,21,42,.1); --rule-strong:rgba(16,21,42,.24); --line:var(--rule);
   --accent:#08704b; --accent-ink:#ffffff; --accent-soft:rgba(8,112,75,.1); --accent-fill:#0b7d55;
   --dr:#1d5fa8; --dr-soft:rgba(29,95,168,.1); --cr:#8f520e; --cr-soft:rgba(143,82,14,.1);
-  --good:#157a42; --good-soft:rgba(21,122,66,.1); --bad:#b42318; --bad-soft:rgba(180,35,24,.09);
+  --good:#0e6a37; --good-soft:rgba(14,106,55,.1); --bad:#b42318; --bad-soft:rgba(180,35,24,.09);
   --glow:rgba(15,157,107,.2); --tint:24%;
   --shadow:var(--card-shadow)}
 *{box-sizing:border-box}
@@ -161,7 +161,7 @@ select:focus-visible,input[type=text]:focus-visible{border-color:var(--ink)}
 .opts{display:flex;flex-direction:column;gap:8px}
 .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--glass);border:1.5px solid var(--rule);border-radius:16px;padding:11px 14px;cursor:pointer;
   transition:background-color .45s var(--ease),border-color .45s var(--ease),transform .5s var(--soft-spring)}
-.opt:hover:not(:disabled){background:var(--glass-hi);border-color:transparent;transform:translateY(-1px)}
+.opt:hover:not(:disabled):not(.picked){background:var(--glass-hi);border-color:transparent;transform:translateY(-1px)}
 .opt .k{font-family:var(--f-mono);font-weight:600;color:var(--muted);min-width:1.2em}
 .opt.picked{border-color:var(--accent);background:var(--accent-soft)}
 .opt:disabled{cursor:default}

@@ -72,7 +72,8 @@ The build owns `website/revision-hub/{public, netlify, netlify.toml, package.jso
 - **Theme:** one Night/Day choice for the whole site, `rh-theme-v1` = `night` or `day` (none: follow the system), applied as `data-mood` on `<html>`.
   On a first visit, a course's old `S.theme` (`light`/`dark`) seeds it; `S.theme` stays saved untouched. Keep both moods working.
 - **Shared base:** `build_site.py` inlines `base/base.css` and `base/base.js` at the top of every page. The pages in `RH_PAGES` (all four) get
-  `<html class="rh">`, the fonts (Geist, Geist Mono, Atkinson Hyperlegible Next) and the `#rh-end` first-paint mark.
+  `<html class="rh">` and the fonts (Geist, Geist Mono, Atkinson Hyperlegible Next); the three course pages also get the `#rh-end` first-paint
+  mark (a morph arrival holds the first paint until it is parsed; on the hub, until the page is parsed).
   - Base rules are written under `:where(.rh)`, so a site's own CSS wins at equal specificity.
   - Each site head keeps only its own component CSS, on the base tokens (`--room`, `--ink`, `--muted`, `--glass`, `--edge`, `--card`,
     `--card-shadow`, `--accent`, `--accent-fill`) plus its own per-mood tokens under `html.rh[data-mood]` (`--sheet`, `--rule`, `--good`, `--bad`, ...).

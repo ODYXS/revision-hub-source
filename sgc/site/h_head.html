@@ -19,7 +19,7 @@ html.rh[data-mood="day"]{
   --accent:#7a1f48; --accent-ink:#ffffff; --accent-soft:rgba(122,31,72,.09); --accent-fill:#a52d66;
   --env:#22783f; --env-soft:#e2f2e7; --soc:#b5303f; --soc-soft:#fbe6e9; --eco:#22609f; --eco-soft:#e2edf9; --neu:#56606a; --neu-soft:#edf0f2;
   --rein:#a64a08; --rein-soft:#fbeadb; --bal:#0d6d6a; --bal-soft:#dcf2f0;
-  --good:#157a42; --good-soft:rgba(21,122,66,.1); --bad:#b42318; --bad-soft:rgba(180,35,24,.09);
+  --good:#0e6a37; --good-soft:rgba(14,106,55,.1); --bad:#b42318; --bad-soft:rgba(180,35,24,.09);
   --cld-edge:#55606b;
   --glow:rgba(194,58,124,.18); --tint:24%;
   --shadow:var(--card-shadow)}
@@ -220,7 +220,7 @@ details.lists[open]>*:not(summary){margin-top:10px}
 .opts{display:flex;flex-direction:column;gap:8px}
 .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--glass);border:1.5px solid var(--rule);border-radius:16px;padding:11px 14px;cursor:pointer;
   transition:background-color .45s var(--ease),border-color .45s var(--ease),transform .5s var(--soft-spring)}
-.opt:hover:not(:disabled){background:var(--glass-hi);border-color:transparent;transform:translateY(-1px)}
+.opt:hover:not(:disabled):not(.picked){background:var(--glass-hi);border-color:transparent;transform:translateY(-1px)}
 .opt .k{font-family:var(--f-mono);font-weight:600;color:var(--muted);min-width:1.2em}
 .opt.picked{border-color:var(--accent);background:var(--accent-soft)}
 .opt:disabled{cursor:default}

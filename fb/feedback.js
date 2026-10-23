@@ -122,7 +122,7 @@
       // Only the 12 most recent drift; with more, "Show all" turns the row into the still list.
       const drift = !!slot && !still && !all && list.length >= 4;
       const moving = drift ? [...list].sort((a, b) => b.t - a.t).slice(0, 12) : [];
-      const rows = el('div', { class: 'fb-list' + (drift ? ' fb-drift' : ''), style: drift ? `--fb-dur:${Math.max(26, moving.length * 6.5)}s` : null },
+      const rows = el('div', { class: 'fb-list' + (drift ? ' fb-drift' : ''), tabindex: '-1', style: drift ? `--fb-dur:${Math.max(26, moving.length * 6.5)}s` : null },
         (drift ? moving : list.slice(0, shown)).map(r => card(r, 'fb-rev')), drift ? moving.map(r => card(r, 'fb-rev-copy')) : null);
       put(sec,
         el('div', { class: 'fb-row' }, el('h2', { id: 'fbTitle', text: 'What students say' }), done ? el('span', { class: 'fb-small', text: 'Thanks for your review ✓' }) : el('button', { class: 'fb-btn main' + (slot ? ' pill lg' : ''), type: 'button', text: 'Leave a review', onclick: () => dialog('all') })),
@@ -133,10 +133,12 @@
         el('div', { class: 'fb-chips' }, [['all', 'All'], ['ccs', 'CCS'], ['sgc', 'SGC'], ['fa', 'Accounting']].map(([k, l]) => el('button', { class: 'fb-chip', type: 'button', 'aria-pressed': String(filter === k), text: l + (st && st[k] ? ` (${st[k].n})` : ''), onclick: () => { filter = k; shown = 12; draw(); } }))),
         DATA && !DATA.error && !list.length ? el('p', { class: 'fb-empty', text: filter === 'all' ? 'No reviews yet. Be the first!' : 'No reviews for this site yet.' }) : null,
         slot ? el('div', { class: 'fb-lane' + (drift ? ' fb-drifting' : '') }, rows) : rows,
-        drift && list.length > moving.length ? el('div', null, el('button', { class: 'fb-btn pill lg', type: 'button', text: `Show all ${list.length} reviews`, onclick: () => { all = true; draw(); } })) : null,
-        !drift && list.length > shown ? el('div', null, el('button', { class: 'fb-btn' + (slot ? ' pill lg' : ''), type: 'button', text: 'Show more reviews', onclick: () => { shown += 12; draw(); } })) : null,
+        drift && list.length > moving.length ? el('div', null, el('button', { class: 'fb-btn pill lg', type: 'button', text: `Show all ${list.length} reviews`, onclick: () => { all = true; draw(); keepFocus(); } })) : null,
+        !drift && list.length > shown ? el('div', null, el('button', { class: 'fb-btn' + (slot ? ' pill lg' : ''), type: 'button', text: 'Show more reviews', onclick: () => { shown += 12; draw(); keepFocus(); } })) : null,
         el('p', { class: 'fb-small', text: 'Reviews are posted by visitors and shown as they were written. They are only removed if they are spam or insults.' }));
     };
+    // the section is redrawn: keyboard focus goes on to "Show more" (or the list itself) instead of falling back to the page
+    const keepFocus = () => { const more = [...sec.querySelectorAll('button')].find(b => b.textContent === 'Show more reviews'); (more || sec.querySelector('.fb-list')).focus({ preventScroll: true }); };
     subs.push(draw); draw();
     if (!slot && location.hash === '#reviews') { let once = false; subs.push(() => { if (!once) { once = true; sec.scrollIntoView({ block: 'start' }); } }); }
   }

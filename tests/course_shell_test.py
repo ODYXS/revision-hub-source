@@ -296,10 +296,54 @@ async def sgc_hero_clear_of_ask(b, errs):
 async def sgc_enter_morph(b, errs):
     await enter_morph(b, 'sgc', 'sgc.html', 'SGC')
 
+# timed tests in exam mode: answer, go back, rest the pointer on the answer you picked
+EXAMS = [('accounting.html#mcq', None, ['.dbtn:has-text("Exam mode")']),
+         ('ccs.html#quiz', {'mockInstant': False}, ['button:has-text("Start mock MCQ")']),
+         ('sgc.html#quiz', None, ['button:has-text("Start the mixed test")'])]
+
+async def picked_answer_stays_marked_on_hover(b, errs):
+    for url, saved, steps in EXAMS:
+        p = await page(b, 1280)
+        if saved: await p.add_init_script("localStorage.setItem('ccs-revision-desk-v1', " + json.dumps(json.dumps(saved)) + ")")
+        await p.goto(BASE + url); await p.wait_for_timeout(500)
+        for s in steps: await p.click(s); await p.wait_for_timeout(400)
+        await p.click('.opt >> nth=0'); await p.wait_for_timeout(150)
+        if await p.locator('button:has-text("Previous"):not([disabled])').count(): await p.click('button:has-text("Previous")'); await p.wait_for_timeout(150)
+        rest = await p.evaluate("(s => [s.borderTopColor, s.backgroundColor])(getComputedStyle(document.querySelector('.opt.picked')))")
+        await p.hover('.opt.picked'); await p.wait_for_timeout(700)
+        hov = await p.evaluate("(s => [s.borderTopColor, s.backgroundColor])(getComputedStyle(document.querySelector('.opt.picked')))")
+        ok(rest[0] == hov[0] and 'rgba(0, 0, 0, 0)' not in hov[0], f'{url.split(".")[0]}: the picked answer stays marked under the pointer {rest} → {hov}')
+        await p.context.close()
+
+def _over(fg, bg):   # an rgba colour laid over an opaque one
+    f = [float(x) for x in re.findall(r'[\d.]+', fg)]; g = [float(x) for x in re.findall(r'[\d.]+', bg)][:3]
+    a = f[3] if len(f) > 3 else 1
+    return 'rgb(%d, %d, %d)' % tuple(round(f[i] * a + g[i] * (1 - a)) for i in range(3))
+
+async def right_wrong_pills_readable(b, errs):
+    for site, steps in (('accounting.html#drills', ['.dbtn >> nth=0']), ('ccs.html#drills', ['.dbtn >> nth=0']), ('sgc.html#drills', ['.dbtn >> nth=0'])):
+        for mood in ('day', 'night'):
+            p = await page(b, 1280, mood=mood); await p.goto(BASE + site); await p.wait_for_timeout(400)
+            for s in steps: await p.click(s); await p.wait_for_timeout(300)
+            if not await p.locator('.pill-ok').count(): await p.click('.opt >> nth=0'); await p.wait_for_timeout(200)
+            if not await p.locator('.pill-ok').count(): ok(True, f'{site} {mood}: no tally pills on this runner'); await p.context.close(); continue
+            r = await p.evaluate("""(e => { const s = getComputedStyle(e); return [s.color, s.backgroundColor, getComputedStyle(document.documentElement).backgroundColor]; })(document.querySelector('.pill-ok'))""")
+            c = contrast(r[0], _over(r[1], r[2]))
+            ok(c >= 4.5, f'{site} {mood}: the "✓ right" tally is readable ({c:.2f})')
+            await p.context.close()
+
+async def theme_control_same_everywhere(b, errs):
+    for site in ('', 'accounting.html', 'ccs.html', 'sgc.html'):
+        p = await page(b, 1280); await p.goto(BASE + site); await p.wait_for_timeout(400)
+        sh = await p.evaluate("getComputedStyle(document.querySelector('#themeHost .seg[role=radiogroup]')).boxShadow")
+        ok(sh == 'none', f'{site or "hub"}: the Night/Day control carries no extra ring from the site styles ({sh[:40]})')
+        await p.context.close()
+
 CHECKS = [shell_api, no_view_motion_inside_a_quiz, active_tab_fully_visible, scrolled_dock_rim, short_screen_header,
           fa_views_on_base, fa_calc_docks_opaque, fa_state_survives, full_case_sheet_jump,
           ccs_shell, ccs_seed_from_legacy, ccs_state_survives, ccs_hero_clear_of_ask, ccs_enter_morph,
-          sgc_shell, sgc_seed_from_legacy, sgc_state_survives, sgc_diagram_legible, sgc_hero_clear_of_ask, sgc_enter_morph]
+          sgc_shell, sgc_seed_from_legacy, sgc_state_survives, sgc_diagram_legible, sgc_hero_clear_of_ask, sgc_enter_morph,
+          picked_answer_stays_marked_on_hover, right_wrong_pills_readable, theme_control_same_everywhere]
 
 async def main():
     async with async_playwright() as pw:

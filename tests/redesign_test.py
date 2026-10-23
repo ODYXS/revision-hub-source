@@ -350,10 +350,27 @@ async def flat_links_go(errs):
         ok(await p.evaluate("!!document.querySelector('link[rel=expect][href=\"#rh-end\"]')"), 'no WebGL: a flat card\'s Enter course goes through the page transition')
         await b2.close()
 
+async def enter_link_not_draggable(b, errs):
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page()
+    await p.goto(BASE); await p.wait_for_timeout(900)
+    ok(await p.evaluate("document.getElementById('enterBtn').draggable") is False, 'Enter course cannot be dragged away as a link (the carousel keeps the drag)')
+    await ctx.close()
+
+async def show_all_keeps_focus(b, errs):
+    body = fake_reviews({'ccs': 10, 'sgc': 10, 'fa': 10})
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page()
+    await p.route('**/api/reviews', lambda r: r.fulfill(status=200, content_type='application/json', body=body))
+    await p.goto(BASE + '#reviews'); await p.wait_for_timeout(1500)
+    await p.focus('button:has-text("Show all 30 reviews")'); await p.keyboard.press('Enter'); await p.wait_for_timeout(200)
+    ok(await p.evaluate("!!document.activeElement.closest('#reviews')"), 'Show all: keyboard focus stays in the reviews')
+    await p.keyboard.press('Enter'); await p.wait_for_timeout(200)   # focus is on Show more
+    ok(await p.locator('.fb-rev').count() == 24 and await p.evaluate("!!document.activeElement.closest('#reviews')"), 'Show more: 12 more, focus stays in the reviews')
+    await ctx.close()
+
 CHECKS = [base_inlined, theme_api, hub_page, reviews_view, reviews_error_state, reviews_open_at_top, fa_shell, seed_from_legacy, widgets_on_base, ask_fab_clear_of_controls, fa_overview,
           enter_transition, enter_fallback, enter_reduced_motion,
           ccs_widgets_on_base, course_page_idle, first_paint_not_held, hub_seeds_legacy_theme, hub_short_screens, ask_fab_clear_of_hero, reviews_drift, hub_restore_from_history,
-          enter_is_a_link, macro_not_announced, return_morph_has_card, carousel_focus_ring, drift_capped, dialog_closes_on_back, stale_cover_ignored]
+          enter_is_a_link, macro_not_announced, return_morph_has_card, carousel_focus_ring, drift_capped, dialog_closes_on_back, stale_cover_ignored, enter_link_not_draggable, show_all_keeps_focus]
 
 async def main():
     async with async_playwright() as pw:
