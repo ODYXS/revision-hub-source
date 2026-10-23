@@ -187,11 +187,23 @@ html.rh[data-mood="day"]{--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;-
 
 /* tiles and chips of the course sites (answer options, drill tiles, filter chips, case dots): the pills' iridescent
    rim, shown on hover only */
-:where(.rh) :is(.opt,.dbtn,.chip,.fx-dot,.fx-sw){position:relative;isolation:isolate}
-:where(.rh) :is(.opt,.dbtn,.chip,.fx-dot,.fx-sw):not(:disabled)::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;pointer-events:none;opacity:0;
+:where(.rh) :is(.opt,.dbtn,.chip,.fx-dot,.fx-sw,.rh-pick){position:relative;isolation:isolate}
+:where(.rh) :is(.opt,.dbtn,.chip,.fx-dot,.fx-sw,.rh-pick):not(:disabled)::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;pointer-events:none;opacity:0;
   background:conic-gradient(from var(--hue), var(--iris));transition:opacity .6s var(--ease);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-:where(.rh) :is(.opt,.dbtn,.chip,.fx-dot,.fx-sw):not(:disabled):hover::after{opacity:1;animation:rh-spin 6s linear infinite}
+:where(.rh) :is(.opt,.dbtn,.chip,.fx-dot,.fx-sw,.rh-pick):not(:disabled):hover::after{opacity:1;animation:rh-spin 6s linear infinite}
+
+/* a picker (RH.pick): the select as a glass pill, the same iridescent rim on hover, the chevron in a bubble of the course colour */
+:where(.rh) .rh-pick{display:inline-flex;align-items:center;max-width:100%;border-radius:999px;background:var(--glass);
+  box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair), 0 10px 24px -18px rgba(0,0,0,.6)}
+:where(.rh) .rh-pick select{appearance:none;-webkit-appearance:none;min-width:0;max-width:100%;min-height:44px;margin:0;border:0;border-radius:inherit;
+  background:transparent;color:var(--ink);font:inherit;font-weight:600;padding:10px 50px 10px 18px;cursor:pointer;text-overflow:ellipsis}
+:where(.rh) .rh-pick select:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
+:where(.rh) .rh-pick option{background:var(--solid);color:var(--ink)}
+:where(.rh) .rh-chev{position:absolute;right:8px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:999px;pointer-events:none;
+  background:color-mix(in oklab, var(--accent) 16%, transparent);transition:background .2s var(--ease)}
+:where(.rh) .rh-chev svg{position:absolute;inset:0;margin:auto;width:12px;height:12px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:where(.rh) .rh-pick:hover .rh-chev{background:color-mix(in oklab, var(--accent) 26%, transparent)}
 
 /* switching tab: the new view rises into place. Inside a view (a running quiz, a case) nothing replays. */
 :where(.rh) .rh-view-in{animation:rh-view-in .35s var(--ease)}
@@ -264,7 +276,7 @@ html.rh[data-mood="day"]{--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;-
 
 @media (prefers-reduced-motion:reduce){
   html.rh{transition:none}
-  :where(.rh) .rh-view-in,:where(.rh) .anim-pop,:where(.rh) .anim-shake,:where(.rh) .rv2.flash,:where(.rh) :is(.opt,.dbtn,.chip,.fx-dot,.fx-sw)::after{animation:none}
+  :where(.rh) .rh-view-in,:where(.rh) .anim-pop,:where(.rh) .anim-shake,:where(.rh) .rv2.flash,:where(.rh) :is(.opt,.dbtn,.chip,.fx-dot,.fx-sw,.rh-pick)::after{animation:none}
   :where(.rh) .irid::before,:where(.rh) .irid::after,:where(.rh) :is(a,button).pill::after{animation:none}
   :where(.rh) :is(a,button).pill,:where(.rh) .seg[role="radiogroup"] .thumb,:where(.rh) .seg[role="radiogroup"] button{transition:none}
   :where(.rh) :is(a,button).pill:hover{transform:none}

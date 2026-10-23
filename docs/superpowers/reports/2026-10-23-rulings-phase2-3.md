@@ -60,4 +60,28 @@ Copied from the progress logs (`.superpowers/sdd/…/progress.md`).
 - Task 7: Ruling: the melt starts on the click itself (with the button's bounce) and the course opens 0.7 s later; the test allows 1.5 s because headless Chromium draws the WebGL room in software and delays timers — cost if wrong: a slightly longer wait on slow phones.
 - Task 7: Ruling: tests replaced on purpose: enter_transition, enter_fallback, enter_reduced_motion, return_morph_has_card, stale_cover_ignored, hub_restore_from_history, flat_links_go and enter_morph (course_shell) now check the cascade, the reverse, reduced motion, a stale handoff and the history restore.
 
-Phase 3's independent review is still running; its findings will be added here.
+### Final review (opus, 22384dd..aa6a613): ready to merge with fixes
+
+All suites were green on the reviewer's own build; Playwright probes at 360-1280 px, without WebGL and with reduced motion.
+
+- Final: important (fixed): on phones and tablets the MCQ questions never showed their transaction, so students had to switch to the Case sheet pane about 19 times per exam and lost their place each time. The first question on each transaction now repeats its text (`.fx-ctext`, shown below 980 px only).
+- Final: important (fixed): "Write entries yourself" on the Spot the error result went to the removed Journal trainer and landed on the Overview. It is now "Write entries in a full case" and opens Full cases.
+- Final: minor (fixed): a jump from the case sheet on a phone hid the question header under the pane switch; `.mq` gets the full cases' +64 px scroll margin below 980 px.
+- Final: minor (fixed): from 601 to 979 px the Ask AI button covered the MCQ bar's count and its "not answered" message; the bar starts 124 px in at those widths.
+- Final: minor (fixed): MCQ accessibility. Each answer group is named by its number, transaction and question (`aria-labelledby`). After Submit focus goes to the result; after New case, to the MCQ heading.
+- Final: minor (fixed): saved exams depended on the question generator never changing; `S.mcqx.v` (`MCQ_V = 1`) starts a fresh case when it differs. No student has an exam saved yet (phase 3 is not deployed).
+- Final: minor (fixed): the copy named removed features: a Learn tip ("…in the Mini-cases") and the CCS and Accounting link-preview descriptions.
+- Final: minor (fixed): stale docs and comments: `rh-morph-v1` and the `#rh-end` first-paint mark in CLAUDE.md, the `#rh-end` span itself (nothing reads it any more, now removed from the build), the "morph target" and "card morphs into the hero" comments in Accounting and CCS (SGC's are left, as SGC is going away).
+- Final: minor (deferred): a cancelled navigation (Stop pressed during a slow load) leaves the page in its leaving state until a reload. It is rare, and a safety timer would bring the page back during genuinely slow loads.
+- Final: minor (deferred): MCQ options are toggle buttons; radio semantics would fit a single choice better.
+- Final: minor (deferred): CCS dead code: `drillQ`, `ALL_DRILL_ITEMS`, `TOTAL_DRILL_ITEMS`, `daysUntil`, `tile`, `cardFilter`, `labMode` and the empty section headers. CCS's DRILLS and QUIZ data must stay: `ask/kb_build.js` builds the Ask AI notes from them.
+- Final: minor (deferred): `RH.shell`'s `hero` and `color` options are ignored, and `RH.arrival` is exported but unused.
+- Ruling: the MCQ correction cards lose their 5 px inset side stripe (the same pattern the design checker flagged on `.rv2`): the border says right or wrong and a blank question has a dashed one. Cost if wrong: one CSS line.
+- Ruling: the transaction text appears on the first question of each transaction only, not on both: the second question follows straight after it. Cost if wrong: one condition.
+- Ruling: test changed on purpose: `fa_mcq_cards_no_stripe` counts only an inset shadow pushed sideways as a stripe, because the card's own top highlight (`--card-shadow`) is an inset shadow too.
+
+### Requests during the fix pass (the user, in chat)
+
+- **The price survey is removed:** no card after a finished quiz, no hidden Netlify form, and its CSS, the docs and the tests are updated. The `fb-v1` key keeps the review state, and any old survey fields in it stay unused. Answers already collected stay in Netlify Forms.
+- **The CCS headline stays on one line:** "Writing *verb* thought." is sized to fit the longest verb ("organizes", 11.5 em) in the hero (`min(5.2rem, 8.2cqi)`, no wrapping), so the hero no longer grows when the verb changes. Ruling: one line at every width, as asked, so on a 360 px phone the headline is about 24 px. Cost if wrong: a fixed two-line layout on phones instead.
+- **The flashcard deck picker is restyled:** `RH.pick(select)` in the base turns a select into a glass pill with the iridescent hover rim, and the chevron sits in a bubble of the course colour; the native list still opens. Ruling: only the CCS deck picker uses it for now, and the form selects inside exercises stay plain. Cost if wrong: one call per select.

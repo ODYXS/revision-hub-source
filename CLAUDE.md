@@ -45,7 +45,7 @@ fa/site/               Accounting: h_head.html, f1_data (accounts, IT-4U case, f
                        the old trainer/drills/MCQ generators are still in the file but no tab uses them),
                        f4_cases (full-case builder fxCase + rules), f5_casedata (the 10 full cases), f6_full (full-case UI + grading)
 ask/                   Ask AI: ask.mjs (Netlify Function), ask_client.js + ask.css (chat panel), kb_build.js (builds course notes kb.mjs)
-fb/                    feedback.js + feedback.css (reviews strip/section + price survey), reviews.mjs (Function), reviews-admin.html
+fb/                    feedback.js + feedback.css (reviews strip/section; the price survey was removed in October 2026), reviews.mjs (Function), reviews-admin.html
 i18n/                  DORMANT interface translation (see below)
 dev/devserver.mjs      local stand-in for Netlify used by the tests
 tests/                 run_all.py + Playwright suites + fullcase_data_test.js (node)
@@ -68,13 +68,13 @@ The build owns `website/revision-hub/{public, netlify, netlify.toml, package.jso
 - **State:**
   - The object `S` is saved with `save()` to localStorage under a versioned key: `ccs-revision-desk-v1`, `sgc-loop-lab-v1`, `it4u-ledger-lab-v1`.
   - **Never rename these keys**, or students lose their progress. Add new fields with defaults instead.
-  - Other keys: `fb-v1` (survey/review state), `ask-ai-v1` (daily AI count), `rh-theme-v1` (Night/Day), `rh-hub-v1` (the course last entered,
-    the hub opens on it); in sessionStorage `rh-enter-v1` and `rh-morph-v1` (page transitions).
+  - Other keys: `fb-v1` (review state; old survey fields may linger, unused), `ask-ai-v1` (daily AI count), `rh-theme-v1` (Night/Day), `rh-hub-v1` (the course last entered,
+    the hub opens on it); in sessionStorage `rh-enter-v1` (page transitions).
 - **Theme:** one Night/Day choice for the whole site, `rh-theme-v1` = `night` or `day` (none: follow the system), applied as `data-mood` on `<html>`.
   On a first visit, a course's old `S.theme` (`light`/`dark`) seeds it; `S.theme` stays saved untouched. Keep both moods working.
 - **Shared base:** `build_site.py` inlines `base/base.css` and `base/base.js` at the top of every page. The pages in `RH_PAGES` (all four) get
-  `<html class="rh">` and the fonts (Geist, Geist Mono, Atkinson Hyperlegible Next); the three course pages also get the `#rh-end` first-paint
-  mark (a morph arrival holds the first paint until it is parsed; on the hub, until the page is parsed).
+  `<html class="rh">` and the fonts (Geist, Geist Mono, Atkinson Hyperlegible Next); `RH.pick(select)` wraps a select as a glass pill
+  (the CCS flashcard deck picker).
   - Base rules are written under `:where(.rh)`, so a site's own CSS wins at equal specificity.
   - Each site head keeps only its own component CSS, on the base tokens (`--room`, `--ink`, `--muted`, `--glass`, `--edge`, `--card`,
     `--card-shadow`, `--accent`, `--accent-fill`) plus its own per-mood tokens under `html.rh[data-mood]` (`--sheet`, `--rule`, `--good`, `--bad`, ...).
@@ -88,7 +88,6 @@ The build owns `website/revision-hub/{public, netlify, netlify.toml, package.jso
   lifts the course content away (`html.rh-leave`) and the hub arrives melted and settles (`html.rh-returning`). The handoff is `rh-enter-v1` in
   sessionStorage (ignored after 5 s). No cross-document view transition. Reduced motion: plain navigation.
 - **Quiz-finish events:** the code calls `window.trackEvent(id, 'Finished: ' + id)` with these ids: `ccs-mock-mcq`, `ccs-practice-quiz`, `sgc-practice-quiz`, `sgc-mixed-test`, `fa-mcq`, `fa-full-case` (`fa-mini-case` went with the Mini-cases tab).
-  - `fb/feedback.js` wraps `trackEvent` to show the price survey, so keep these ids.
   - If `GOATCOUNTER` is set in `build_site.py`, the same events go to GoatCounter analytics. It is off now.
 - **No external scripts:** no CDNs and no extra libraries. Only Google Fonts (the build adds them).
 - **Style:**
@@ -146,12 +145,6 @@ Questions and cards must stay faithful to `course-material/`. Don't invent cours
 - **DELETE:** needs the header `x-admin-key` equal to the env var `REVIEWS_ADMIN_KEY` (12+ characters).
 - **Policy:** reviews are public and appear instantly. They are removed only if they're spam or insults; this was the user's choice "so it stays truthful".
 - **Admin page:** `/reviews-admin.html` (noindex, not linked).
-
-### Price survey
-- **Form:** Netlify Forms, form `willingness-to-pay`. The fields are price, why, course, test, score and page.
-  - The JS posts it URL-encoded to `/`.
-  - A hidden static copy of the form sits in each page so Netlify detects it. "Enable form detection" must be on in Netlify.
-- **When it shows:** after a finished quiz, **once per device**. "Not now" shows it again 3 quizzes later.
 
 ### Netlify free plan
 - 300 credits/month. **Each production deploy costs 15 credits.** If credits run out, the whole site goes offline until the next month.

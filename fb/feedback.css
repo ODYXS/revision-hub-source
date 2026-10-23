@@ -1,14 +1,14 @@
-/* ===== Reviews + price survey ===== */
-.fb-strip,.fb-ov,.fb-card,.fb-hub{--fb-acc:var(--accent,var(--pencil,var(--ccs,#2453d4)));--fb-acc-ink:var(--accent-ink,var(--pencil-ink,#fff));--fb-soft:var(--accent-soft,var(--pencil-soft,var(--ccs-soft,#e8eef8)));
+/* ===== Reviews ===== */
+.fb-strip,.fb-ov,.fb-hub{--fb-acc:var(--accent,var(--pencil,var(--ccs,#2453d4)));--fb-acc-ink:var(--accent-ink,var(--pencil-ink,#fff));--fb-soft:var(--accent-soft,var(--pencil-soft,var(--ccs-soft,#e8eef8)));
   --fb-line:var(--rule,var(--line,rgba(127,127,127,.3)));--fb-star:#e3a008;--fb-off:var(--fb-line);font-family:var(--f-body,system-ui,sans-serif)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fb-strip,:root:not([data-theme="light"]) .fb-ov,:root:not([data-theme="light"]) .fb-card,:root:not([data-theme="light"]) .fb-hub{--fb-star:#f5b83d}}
-:root[data-theme="dark"] .fb-strip,:root[data-theme="dark"] .fb-ov,:root[data-theme="dark"] .fb-card,:root[data-theme="dark"] .fb-hub{--fb-star:#f5b83d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fb-strip,:root:not([data-theme="light"]) .fb-ov,:root:not([data-theme="light"]) .fb-hub{--fb-star:#f5b83d}}
+:root[data-theme="dark"] .fb-strip,:root[data-theme="dark"] .fb-ov,:root[data-theme="dark"] .fb-hub{--fb-star:#f5b83d}
 .fb-stars{position:relative;display:inline-block;line-height:1;letter-spacing:1px;color:var(--fb-off);white-space:nowrap;font-size:1em}
 .fb-stars>i{position:absolute;inset:0 auto 0 0;overflow:hidden;color:var(--fb-star);font-style:normal;white-space:nowrap}
 .fb-btn{border:1px solid var(--fb-line);background:var(--sheet,#fff);color:var(--ink,#111);border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
 .fb-btn:hover{border-color:var(--fb-acc)} .fb-btn.main{background:var(--fb-acc);border-color:var(--fb-acc);color:var(--fb-acc-ink)} .fb-btn.main:hover{filter:brightness(1.08)}
 .fb-btn:disabled{opacity:.45;cursor:not-allowed} .fb-btn.link{border:none;background:none;padding:4px 2px;color:var(--muted,#666);text-decoration:underline;font-weight:600}
-.fb-btn:focus-visible,.fb-star-in button:focus-visible,.fb-opt:focus-visible{outline:2.5px solid var(--fb-acc);outline-offset:2px}
+.fb-btn:focus-visible,.fb-star-in button:focus-visible{outline:2.5px solid var(--fb-acc);outline-offset:2px}
 /* footer strip on course pages */
 .fb-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px;font-size:.9rem;color:var(--muted,#666)}
 .fb-strip .fb-stars{font-size:1.05rem}
@@ -28,7 +28,7 @@
 .fb-star-in button{border:none;background:none;padding:2px 3px;font-size:2rem;line-height:1;cursor:pointer;color:var(--fb-off);transition:transform .1s}
 .fb-star-in button.on{color:var(--fb-star)} .fb-star-in button:hover{transform:scale(1.12)}
 .fb-star-txt{font-size:.85rem;color:var(--muted,#666);min-height:1.2em}
-.fb-form textarea,.fb-form input[type=text],.fb-form select,.fb-card textarea{width:100%;border:1px solid var(--fb-line);border-radius:10px;padding:9px 11px;font:inherit;font-size:16px;background:var(--paper,#fafafa);color:var(--ink,#111);resize:vertical}
+.fb-form textarea,.fb-form input[type=text],.fb-form select{width:100%;border:1px solid var(--fb-line);border-radius:10px;padding:9px 11px;font:inherit;font-size:16px;background:var(--paper,#fafafa);color:var(--ink,#111);resize:vertical}
 .fb-form textarea{min-height:84px}
 .fb-count{align-self:flex-end;font-size:.75rem;color:var(--muted,#666);margin-top:-8px}
 .fb-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
@@ -37,17 +37,6 @@
 .fb-ok{font-size:.95rem;color:var(--good,#1f7a43);font-weight:700;margin:0}
 .fb-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .fb-row .grow{flex:1}
-/* post-quiz card */
-.fb-card{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:64;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;
-  background:var(--sheet,#fff);color:var(--ink,#111);border:1px solid var(--fb-line);border-top:4px solid var(--fb-acc);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.28);padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;animation:fbup .25s ease-out}
-@keyframes fbup{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
-.fb-card h3{margin:0;font-family:var(--f-display,inherit);font-size:1.08rem;line-height:1.3}
-.fb-kick{font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--fb-acc)}
-.fb-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:6px}
-.fb-opt{border:1.5px solid var(--fb-line);background:var(--paper,#fafafa);color:var(--ink,#111);border-radius:10px;padding:9px 6px;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;line-height:1.25}
-.fb-opt small{display:block;font-weight:400;font-size:.72rem;color:var(--muted,#666)}
-.fb-opt[aria-pressed="true"]{border-color:var(--fb-acc);background:var(--fb-soft);color:var(--ink,#111)}
-.fb-card textarea{min-height:56px}
 /* hub section */
 .fb-hub{margin:8px 0 26px;background:var(--sheet,#fff);border:1px solid var(--fb-line);border-radius:16px;box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;gap:16px;scroll-margin-top:16px}
 .fb-hub h2{font-family:var(--f-display,inherit);font-weight:800;font-size:1.5rem;margin:0;flex:1}
@@ -70,10 +59,10 @@
 .fb-tag{font-size:.72rem;font-weight:700;border:1px solid var(--fb-line);border-radius:999px;padding:1px 8px}
 .fb-rev p{margin:0;font-size:.93rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 .fb-empty{color:var(--muted,#666);margin:0}
-@media (max-width:600px){.fb-sum{grid-template-columns:minmax(0,1fr)}.fb-hub{padding:16px}.fb-card{bottom:0;border-radius:16px 16px 0 0;width:100vw;padding-bottom:max(18px,env(safe-area-inset-bottom,0px))}}
-@media (prefers-reduced-motion:reduce){.fb-card{animation:none}.fb-star-in button{transition:none}}
-/* ===== on the liquid-glass base (html.rh): strip, dialog and survey card ===== */
-html.rh .fb-strip,html.rh .fb-ov,html.rh .fb-card{--fb-star:#f0b23c;--fb-line:var(--hair);--fb-off:color-mix(in oklab, var(--ink) 22%, transparent);--fb-soft:color-mix(in oklab, var(--accent) 16%, transparent)}
+@media (max-width:600px){.fb-sum{grid-template-columns:minmax(0,1fr)}.fb-hub{padding:16px}}
+@media (prefers-reduced-motion:reduce){.fb-star-in button{transition:none}}
+/* ===== on the liquid-glass base (html.rh): strip and dialog ===== */
+html.rh .fb-strip,html.rh .fb-ov{--fb-star:#f0b23c;--fb-line:var(--hair);--fb-off:color-mix(in oklab, var(--ink) 22%, transparent);--fb-soft:color-mix(in oklab, var(--accent) 16%, transparent)}
 html.rh .fb-strip{justify-content:center}
 html.rh .fb-btn:not(.pill){border:0;min-height:38px;padding:8px 16px;border-radius:999px;background:var(--glass);color:var(--ink);font-family:var(--f-display);font-weight:600;
   box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);transition:transform .5s var(--soft-spring), background-color .45s var(--ease)}
@@ -81,18 +70,14 @@ html.rh .fb-btn:not(.pill):hover:not(:disabled){background:var(--glass-hi);trans
 html.rh .fb-btn.main:not(.pill){background:var(--accent-fill);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 10px 24px -14px var(--accent-fill)}
 html.rh .fb-btn.main:not(.pill):hover:not(:disabled){filter:none;background:color-mix(in oklab, var(--accent-fill) 88%, #fff)}
 html.rh .fb-btn.link{min-height:0;padding:4px 2px;background:none;box-shadow:none;color:var(--muted)}
-html.rh .fb-btn:focus-visible,html.rh .fb-star-in button:focus-visible,html.rh .fb-opt:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
+html.rh .fb-btn:focus-visible,html.rh .fb-star-in button:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
 html.rh .fb-ov{background:color-mix(in oklab, var(--room) 55%, transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-html.rh .fb-dlg,html.rh .fb-card{border:0;border-radius:24px;color:var(--ink);
+html.rh .fb-dlg{border:0;border-radius:24px;color:var(--ink);
   background:color-mix(in oklab, var(--solid) 88%, transparent);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);
   box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair), 0 24px 60px -20px rgba(0,0,0,.55)}
-html.rh .fb-dlg-head b,html.rh .fb-card h3{font-family:var(--f-display);font-weight:600;letter-spacing:-.02em}
-html.rh .fb-kick{color:var(--accent);text-transform:none;letter-spacing:0;font-size:.82rem}
+html.rh .fb-dlg-head b{font-family:var(--f-display);font-weight:600;letter-spacing:-.02em}
 html.rh .fb-x{border:0;background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);color:var(--ink)}
-html.rh .fb-form textarea,html.rh .fb-form input[type=text],html.rh .fb-form select,html.rh .fb-card textarea{background:var(--solid);border-color:var(--hair);color:var(--ink)}
-html.rh .fb-opt{border-radius:14px;background:var(--glass);border-color:var(--hair);color:var(--ink)}
-html.rh .fb-opt[aria-pressed="true"]{border-color:var(--accent);background:var(--fb-soft)}
-@media (max-width:600px){html.rh .fb-card{border-radius:24px 24px 0 0}}
+html.rh .fb-form textarea,html.rh .fb-form input[type=text],html.rh .fb-form select{background:var(--solid);border-color:var(--hair);color:var(--ink)}
 /* hub Review & Contact view on the liquid-glass base: title, the note, the summary, filters, then the reviews drifting by */
 /* scroll-margin: the browser's own jump to #reviews lands on the top of the view, Back to Course included */
 html.rh .fb-hub{margin:0;width:100%;background:none;border:0;box-shadow:none;padding:0;align-items:center;gap:22px;scroll-margin-top:100vh;
@@ -133,4 +118,4 @@ html.rh .fb-hub :is(.fb-rev,.fb-rev-copy) p{margin:0;font-size:.98rem;line-heigh
 html.rh .fb-hub .fb-rev-top b{color:var(--ink)}
 html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
 @media (max-width:600px){html.rh .fb-hub .fb-sum{flex-direction:column;gap:12px;width:100%}html.rh .fb-hub .fb-bars{width:100%}}
-@media print{.fb-card,.fb-ov{display:none!important}}
+@media print{.fb-ov{display:none!important}}

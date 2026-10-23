@@ -1,15 +1,13 @@
 (() => {
-  /* Reviews (public, shown straight away) + anonymous price survey after quizzes. */
+  /* Reviews: public, shown straight away. */
   const me = document.currentScript; if (!me || !/^https?:$/.test(location.protocol)) return;
   const MODE = me.dataset.mode || 'site', COURSE = me.dataset.course || 'all';
   const NAMES = { ccs: 'Composition & Communication Skills', sgc: 'Societal and Global Challenges', fa: 'Financial Accounting', all: 'the revision hub' };
   const SHORT = { ccs: 'CCS', sgc: 'SGC', fa: 'Accounting', all: 'Hub' };
-  const FIN = { 'ccs-mock-mcq': 'Mock MCQ', 'ccs-practice-quiz': 'Practice quiz', 'sgc-practice-quiz': 'Practice quiz', 'sgc-mixed-test': 'Mixed test', 'fa-mcq': 'MCQ', 'fa-mini-case': 'Mini-case', 'fa-full-case': 'Full case' };
-  const PRICES = [['€0', 'only if free'], ['€1–2', 'per month'], ['€3–5', 'per month'], ['€6–10', 'per month'], ['More than €10', 'per month']];
   const KEY = 'fb-v1';
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
   const save = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
-  const track = (p, t) => { try { orig && orig(p, t); } catch (e) {} };
+  const track = (p, t) => { try { window.trackEvent && window.trackEvent(p, t); } catch (e) {} };
   const el = (tag, attrs, ...kids) => { const e = document.createElement(tag); for (const k in attrs || {}) { const v = attrs[k]; if (v == null || v === false) continue; if (k === 'text') e.textContent = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v); } kids.flat().forEach(c => c != null && c !== false && e.append(c)); return e; };
   const put = (n, ...k) => n.replaceChildren(...k.flat().filter(x => x != null && x !== false));
   const starsView = v => el('span', { class: 'fb-stars', role: 'img', 'aria-label': v == null ? 'No rating yet' : `${v} out of 5 stars` }, '★★★★★', el('i', { style: `width:${v == null ? 0 : v / 5 * 100}%`, 'aria-hidden': 'true' }, '★★★★★'));
@@ -142,53 +140,6 @@
     subs.push(draw); draw();
     if (!slot && location.hash === '#reviews') { let once = false; subs.push(() => { if (!once) { once = true; sec.scrollIntoView({ block: 'start' }); } }); }
   }
-
-  /* ---------- price survey after a finished quiz ---------- */
-  let cardOpen = false;
-  function onFinish(test) {
-    const s = load(); if (s.survey === 'done' || cardOpen) return;
-    s.finished = (s.finished || 0) + 1; save(s);
-    if (s.snooze && s.finished < s.snooze) return;
-    setTimeout(() => showCard(test), 900);
-  }
-  function showCard(test) {
-    if (cardOpen || load().survey === 'done') return; cardOpen = true;
-    const card = el('section', { class: 'fb-card', role: 'dialog', 'aria-label': 'Quick question' });
-    const close = () => { card.remove(); cardOpen = false; document.removeEventListener('keydown', esc, true); };
-    const esc = e => { if (e.key === 'Escape') { e.stopPropagation(); later(); } };
-    const later = () => { const s = load(); if (s.survey !== 'done') { s.snooze = (s.finished || 0) + 3; save(s); } close(); };
-    let price = null;
-    const opts = PRICES.map(([p, sub]) => el('button', { class: 'fb-opt', type: 'button', 'aria-pressed': 'false', onclick: e => { price = p; opts.forEach(o => o.setAttribute('aria-pressed', String(o === e.currentTarget))); send.disabled = false; } }, p, el('small', { text: sub })));
-    const why = el('textarea', { maxlength: '300', placeholder: 'What would make it worth paying for? (optional)', dir: 'auto' });
-    const err = el('p', { class: 'fb-err', role: 'alert' });
-    const send = el('button', { class: 'fb-btn main', type: 'button', text: 'Send', disabled: true });
-    send.addEventListener('click', async () => {
-      send.disabled = true; send.textContent = 'Sending…'; err.textContent = '';
-      const score = (document.querySelector('#app .score, #app .res-score, #app .fx-sbig b') || {}).textContent || '';
-      const body = new URLSearchParams({ 'form-name': 'willingness-to-pay', price, why: why.value.slice(0, 300), course: SHORT[COURSE], test, score: score.trim().slice(0, 30), page: location.pathname + location.hash, 'bot-field': '' });
-      try {
-        const r = await fetch('/', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: body.toString() });
-        if (!r.ok) throw 0;
-        const s = load(); s.survey = 'done'; save(s); track('survey-answered', 'Survey answered');
-        step2();
-      } catch (e) { err.textContent = 'Could not send. Check your connection and try again.'; send.disabled = false; send.textContent = 'Send'; }
-    });
-    function step2() {
-      if ((load().reviewed || {})[COURSE]) { put(card, el('p', { class: 'fb-ok', text: 'Thank you for answering!' })); setTimeout(close, 2000); return; }
-      put(card, el('span', { class: 'fb-kick', text: 'Thank you!' }), el('h3', { text: `Would you also rate ${NAMES[COURSE]}?` }),
-        reviewForm(COURSE, () => { put(card, el('p', { class: 'fb-ok', text: 'Thank you! Your review is now on the site.' })); setTimeout(close, 1800); },
-          el('button', { class: 'fb-btn link', type: 'button', text: 'No thanks', onclick: close })));
-    }
-    card.append(el('span', { class: 'fb-kick', text: 'Quick question · anonymous' }), el('h3', { text: 'How much would you pay per month for a revision site like this?' }),
-      el('div', { class: 'fb-opts', role: 'group', 'aria-label': 'Price per month' }, opts), why, err,
-      el('div', { class: 'fb-row' }, el('button', { class: 'fb-btn link', type: 'button', text: 'Not now', onclick: later }), el('span', { class: 'grow' }), send));
-    document.addEventListener('keydown', esc, true);
-    document.body.append(card);
-  }
-
-  /* hook the quiz-finish events the sites already send */
-  const orig = window.trackEvent;
-  window.trackEvent = function (p, t) { try { if (MODE === 'site' && FIN[p]) onFinish(FIN[p]); } catch (e) {} if (orig) return orig.apply(this, arguments); };
 
   if (MODE === 'hub') hub(); else strip();
   fetchReviews();

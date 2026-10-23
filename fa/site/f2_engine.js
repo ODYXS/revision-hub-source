@@ -34,7 +34,7 @@ try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
 /* ================= shell: one Night/Day choice for the whole site, tabs dock, last course ================= */
-// the old dark/light choice carries over once (S.theme stays saved); the hub's card morphs into the Overview hero
+// the old dark/light choice carries over once (S.theme stays saved)
 const shell = RH.shell({ course: 'fa', color: '#0f9d6b', legacyTheme: S.theme, hero: '#hero' });
 
 /* ================= router ================= */

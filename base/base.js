@@ -135,9 +135,18 @@
   // back to this page through the history: undo what leaving did
   addEventListener('pageshow', e => { if (!e.persisted) return; clearTimeout(leavingT); root.classList.remove('rh-leave'); });
 
+  // A select as a glass pill: the native list still opens, the chevron sits in a small bubble of the course colour.
+  function pick(select) {
+    const w = document.createElement('span'), chev = document.createElement('span');
+    w.className = 'rh-pick'; chev.className = 'rh-chev'; chev.setAttribute('aria-hidden', 'true');
+    chev.innerHTML = '<svg viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3"/></svg>';
+    w.append(select, chev);
+    return w;
+  }
+
   // ---------- course shell ----------
   // One call wires a course page's header: the shared Night/Day control (seeded once from the site's old choice),
-  // the tabs dock with its bubble and edge fades, the hub's memory of this course, the morph target and All courses.
+  // the tabs dock with its bubble and edge fades, the hub's memory of this course and All courses.
   // show() marks the active tab, keeps it clear of the edge fades, and lets a new view rise in when the tab changes.
   function shell({ course, color, legacyTheme, hero }) {
     theme.seed(legacyTheme);
@@ -170,5 +179,5 @@
     };
   }
 
-  window.RH = { theme, mountThemeControl, bubble, scrollFades, go, arrival, shell, reduced };
+  window.RH = { theme, mountThemeControl, bubble, scrollFades, go, arrival, shell, pick, reduced };
 })();

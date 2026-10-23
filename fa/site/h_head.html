@@ -106,7 +106,7 @@ select:focus-visible,input[type=text]:focus-visible{border-color:var(--ink)}
 .eqn .lab{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);min-width:0}
 .eqn .v{font-family:var(--f-mono);font-weight:600;font-size:clamp(1.05rem,2.4vw,1.35rem);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .eqn .op{font-family:var(--f-display);font-size:1.35rem;color:var(--muted);text-align:center}
-/* Overview: the hero is the card the hub's Enter course turns into, tinted in the course green like the hub cards */
+/* Overview: the hero, tinted in the course green like the hub cards */
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px}
 .rh-hero{min-width:0;border-radius:28px;padding:28px 28px 26px;gap:16px;box-shadow:var(--card-shadow);
   background:radial-gradient(120% 90% at 8% -10%, color-mix(in oklab, #0f9d6b var(--tint), transparent), transparent 60%),
@@ -327,9 +327,10 @@ button.dot{cursor:pointer}
 @media (max-width:400px){.lt{font-size:.82rem}.lt td,.lt th{padding:6px 4px}.lt th{font-size:.64rem;letter-spacing:.02em}}
 @media (max-width:820px){.ideas3{grid-template-columns:minmax(0,1fr)}}
 /* ===== MCQ: the exam exercise beside its case sheet (the split, sheet and switch come from the full cases) ===== */
-.mq{background:var(--card);border:0;box-shadow:var(--card-shadow);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0;
+.mq{background:var(--card);border:1.5px solid transparent;box-shadow:var(--card-shadow);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0;
   scroll-margin-top:calc(var(--toph,110px) + 16px)}
-.mq.ok{box-shadow:inset 5px 0 0 var(--good),var(--card-shadow)} .mq.no{box-shadow:inset 5px 0 0 var(--bad),var(--card-shadow)} .mq.skip{box-shadow:inset 5px 0 0 var(--muted),var(--card-shadow)}
+/* corrections: the card's border says right or wrong; a question left blank has a dashed one */
+.mq.ok{border-color:var(--good)} .mq.no{border-color:var(--bad)} .mq.skip{border-color:var(--muted);border-style:dashed}
 .mq-head{display:flex;align-items:center;gap:10px;min-width:0}
 .mq-n{font-family:var(--f-mono);font-weight:600;font-size:.8rem;min-width:30px;height:30px;padding:0 6px;border-radius:999px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);flex:none}
 .mq-ref{font-size:.88rem;color:var(--muted);font-weight:700}
@@ -344,6 +345,8 @@ button.dot{cursor:pointer}
 .mq-count{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:.88rem;color:var(--muted)}
 .mq-result .score{font-size:2.6rem}
 @media (max-width:600px){.mq-foot{margin-left:56px;padding-left:14px;border-radius:22px}.mq{padding:14px}}
+/* tablets: the Ask AI button still has its label, so the bar starts past it */
+@media (min-width:601px) and (max-width:979px){.mq-foot{margin-left:124px}}
 /* ===== Full cases ===== */
 body.fx-wide .wrap{max-width:1360px}
 .fx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));gap:14px}
@@ -456,7 +459,7 @@ body.fx-wide .wrap{max-width:1360px}
   .fx-sw{flex:1;border:0;box-shadow:inset 0 1px 0 var(--edge),0 0 0 1px var(--rule);background:var(--glass);border-radius:999px;font-family:var(--f-display);padding:8px 10px;font-weight:700;font-size:.9rem;cursor:pointer;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .fx-sw[aria-pressed="true"]{background:var(--ink);color:var(--room);box-shadow:none}
   .fx-mini{font-family:var(--f-display);font-weight:600;font-size:1.1rem;padding:0 4px;font-variant-numeric:tabular-nums}
-  .fx-card{scroll-margin-top:calc(var(--toph,110px) + 64px)}
+  .fx-card,.mq{scroll-margin-top:calc(var(--toph,110px) + 64px)}
   .fx-bt .fx-meta{display:none}
 }
 @media (max-width:480px){.fx-sbig b{font-size:1.7rem}.fx-dots{gap:6px}.fx-clock{font-size:.78rem}.fx-sw{font-size:.84rem;padding:8px 6px}}

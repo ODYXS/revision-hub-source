@@ -26,7 +26,7 @@ try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
 /* ================= shell: one Night/Day choice for the whole site, tabs dock, last course ================= */
-// the old dark/light choice carries over once (S.theme stays saved); the hub's card morphs into the Today hero
+// the old dark/light choice carries over once (S.theme stays saved)
 const shell = RH.shell({ course: 'ccs', color: '#3d5cff', legacyTheme: S.theme, hero: '#hero' });
 
 /* ================= data prep ================= */
@@ -192,7 +192,7 @@ function viewFlash() {
   build();
   return h('section', null,
     h('div', { class: 'stack' }, h('h2', { text: 'Flashcards' }), h('p', { class: 'muted' }, 'Weakest cards come first. ', h('kbd', { text: 'Space' }), ' flips, ', h('kbd', { text: '1' }), ' ', h('kbd', { text: '2' }), ' ', h('kbd', { text: '3' }), ' grade.')),
-    h('div', { class: 'row' }, sel, boxes), area);
+    h('div', { class: 'row' }, RH.pick(sel), boxes), area);
 }
 
 /* ================= RUNNER (drills, quiz, mock) ================= */

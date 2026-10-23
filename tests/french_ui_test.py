@@ -56,14 +56,14 @@ with sync_playwright() as p:
         ta = pg.get_attribute('.fb-ov textarea', 'placeholder'); head = pg.inner_text('.fb-dlg-head')
         ok(f'{page}: review dialog in French', ta.startswith('Qu’est-ce qui te plaît') and head.startswith('Noter'), (ta, head))
         pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
-    # runner title + survey card (accounting MCQ finish event)
+    # runner title; a finished quiz opens no survey card
     pg.goto(B + 'ccs.html#quiz'); pg.wait_for_timeout(700)
     pg.get_by_role('button', name='Lancer le QCM blanc').first.click(); pg.wait_for_timeout(300)
     lab = pg.locator('.label.grow').first.inner_text()
     ok('runner counter: "QCM blanc · 1 / 50"', lab.strip().lower() == 'qcm blanc · 1 / 50', lab)
-    pg.evaluate("window.trackEvent('ccs-mock-mcq','Finished: test')"); pg.wait_for_timeout(1400)
+    pg.evaluate("window.trackEvent && window.trackEvent('ccs-mock-mcq','Finished: test')"); pg.wait_for_timeout(1400)
     card = pg.locator('.fb-card')
-    ok('survey card shows in French', card.count() and 'Combien paierais-tu' in card.inner_text(), card.inner_text()[:80] if card.count() else 'no card')
+    ok('no price survey after a finished quiz', card.count() == 0)
     # switch to English through the menu
     pg.goto(B + 'accounting.html'); pg.wait_for_timeout(800)
     pg.click('.lang-btn'); pg.click('.lang-menu button:has-text("English")'); pg.wait_for_timeout(1200)

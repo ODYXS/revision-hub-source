@@ -19,11 +19,11 @@ OUT = ROOT / 'website' / 'revision-hub'
 HUB_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>'
 SITES = [
   ('ccs.html', 'ccs/site/p1_head.html', ['ccs/site/p2_data1.js','ccs/site/p2_data2.js','ccs/site/p2_data3.js','ccs/site/p2_data4.js','ccs/site/p2_data5.js','ccs/site/p3_app.js'],
-   'Composition & Communication Skills: key cards, flashcards, drills, paragraph lab, mock MCQ and essay trainer.', '%232453d4', 'C'),
+   'Composition & Communication Skills: the course in chapters, flashcards, a 50-question mock MCQ and the essay trainer.', '%232453d4', 'C'),
   ('sgc.html', 'sgc/site/h_head.html', ['sgc/site/' + x for x in ['d1_diagrams.js','d2_content.js','d3_practice.js','d4_more.js','e1_engine.js','e2_causal.js','e3_views.js']],
    'Societal and Global Challenges: causal diagrams with guided tours, key cards, flashcards, drills, quiz, timeline and poverty lab.', '%237a1f48', 'S'),
   ('accounting.html', 'fa/site/h_head.html', ['fa/site/' + x for x in ['f1_data.js','f2_engine.js','f3_views.js','f4_cases.js','f5_casedata.js','f6_full.js']],
-   'Financial Accounting: ten full exam-style cases scored out of 100%, mini-cases, spot the error, journal trainer, drills, MCQ and flashcards.', '%231f6b45', 'A'),
+   'Financial Accounting: the rules chapter by chapter, ten full exam-style cases scored out of 100%, spot the error, an exam-format MCQ and flashcards.', '%231f6b45', 'A'),
 ]
 ASK = {  # course id, display name, example questions for the Ask AI panel
   'ccs.html': ('ccs', 'Composition & Communication Skills', ['What makes a strong thesis statement?', 'When do I use "which" or "that"?', 'Comment structurer un bon paragraphe ?']),
@@ -47,9 +47,6 @@ PACKAGE_JSON = '''{
   }
 }
 '''
-SURVEY_FORM = ('<form name="willingness-to-pay" data-netlify="true" netlify-honeypot="bot-field" hidden>'
-               '<input type="hidden" name="form-name" value="willingness-to-pay"><input name="price"><textarea name="why"></textarea>'
-               '<input name="course"><input name="test"><input name="score"><input name="page"><input name="bot-field"></form>\n')
 I18N_LANGS = ['fr']   # dictionaries in i18n/out/ (also ready: es it ko zh nl tr ar)
 I18N_VER = datetime.datetime.now().strftime('%Y%m%d%H%M')
 I18N_ON = False  # interface translation switched off (English only)
@@ -113,8 +110,7 @@ def build():
                 f'<link rel="icon" href="{icon(color, letter)}">'
                 '<style>@media (max-width:400px){#themeBtn{font-size:0!important;padding:5px 9px!important;line-height:1}#themeBtn::before{content:"\\25D0";font-size:.95rem}}</style>')
         if WEBSITE_URL: body = body.replace('<footer class="site-foot"', f'<footer class="site-foot" data-site-url="{WEBSITE_URL}"', 1)
-        end = '<span id="rh-end" hidden></span>\n' if out in RH_PAGES else ''   # first paint waits for this mark (rel=expect): the first view is drawn by then
-        page = '<!doctype html>\n' + html_tag(out) + '\n<head>\n' + meta + base_block(out) + analytics() + '\n' + headpart + i18n_block() + '</head>\n<body>\n' + body + '<script data-site>\n' + code + '</script>\n' + end + ask_block(out) + SURVEY_FORM + fb_block('site', ASK[out][0]) + '</body>\n</html>\n'
+        page = '<!doctype html>\n' + html_tag(out) + '\n<head>\n' + meta + base_block(out) + analytics() + '\n' + headpart + i18n_block() + '</head>\n<body>\n' + body + '<script data-site>\n' + code + '</script>\n' + ask_block(out) + fb_block('site', ASK[out][0]) + '</body>\n</html>\n'
         (PUB / out).write_text(page, encoding='utf-8', newline='\n')
     today = datetime.date.today()
     hub = (ROOT / 'hub_template.html').read_text(encoding='utf-8')

@@ -151,7 +151,7 @@ const CHAPTERS = [
 { id: 'traps', title: 'The traps to avoid', key: 'Most errors come from VAT and from confusing a payment with an expense.', body: [
   ['p', 'These are the mistakes found in the proposed IT-4U solution. They are also the classic traps of the exam MCQ.'],
   ['table', ['Trap', 'Where in IT-4U'], [['VAT excl. read as incl., or the reverse', 'T4, T15'], ['Input VAT and Output VAT mixed up', 'T8'], ['VAT on salaries, or on only part of the amount', 'T14, T10, T13'], ['Revenue/VAT or expense recorded again when cash is collected or paid', 'T11, T12'], ['Interest charged to the loan', 'T16'], ['One month of depreciation instead of two', 'T19'], ['Tax debt booked in Accounts Payable', 'T21']]],
-  ['tip', 'Train on these traps in Spot the error and in the Mini-cases.']] },
+  ['tip', 'Train on these traps in Spot the error and in the full cases.']] },
 { id: 'tools', title: 'Calculators', key: 'VAT, depreciation and interest, computed for you.', body: [['tools']] },
 { id: 'gloss', title: 'English → French glossary', key: 'Every account of the course with its French name.', body: [['gloss']] }
 ];
@@ -487,7 +487,7 @@ VIEWS.spot = function () {
     host.replaceChildren(h('div', { class: 'runner stack' },
       h('div', { class: 'sheet stack' }, h('span', { class: 'label', text: 'Spot the error · result' }), h('span', { class: 'score', text: `${score} / ${items.length}` }),
         h('p', { class: 'muted', text: `Best round: ${S.spotBest10} / ${ROUND}` }),
-        h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { newRound(); window.scrollTo(0, 0); } }, 'New round'), h('button', { class: 'btn', type: 'button', onclick: () => go('trainer') }, 'Write entries yourself'))),
+        h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { newRound(); window.scrollTo(0, 0); } }, 'New round'), h('button', { class: 'btn', type: 'button', onclick: () => go('full') }, 'Write entries in a full case'))),
       missed.length ? h('h3', { text: 'To review' }) : null,
       h('div', { class: 'review' }, missed.map(t => h('div', { class: 'rv' }, h('b', { text: t.text + ' ' }), t.ok ? 'The entry was correct: ' + t.why : t.why)))));
   }
@@ -873,7 +873,9 @@ function caseSolution(C) {
 /* ================= MCQ: the exam exercise, laid out like a full case ================= */
 // A new company each time: its transactions on the case sheet, every question beside it. No score while answering;
 // Submit gives the mark, the corrections and the full solution. The case and its questions come from one seed, so an
-// exam in progress (S.mcqx: seed, answers, time) survives a reload.
+// exam in progress (S.mcqx: seed, answers, time) survives a reload. MCQ_V marks the generator: raise it whenever makeCase,
+// caseQuestions, examQ or numQ change, or a saved exam would come back with other questions under its answers.
+const MCQ_V = 1;
 function mcqExam(seed) { const C = makeCase(seed); return { C, qs: withSeed(seed + 7, () => caseQuestions(C)) }; }
 VIEWS.mcq = function () {
   const wrap = h('section', null);
@@ -881,8 +883,10 @@ VIEWS.mcq = function () {
   const setTop = () => { const t = $('.top'); document.documentElement.style.setProperty('--toph', (t ? t.offsetHeight : 100) + 'px'); };
   window.addEventListener('resize', setTop);
   cleanup.push(() => { clearInterval(timer); window.removeEventListener('resize', setTop); save(); });
-  const fresh = () => { S.mcqx = { seed: Math.floor(Math.random() * 1e9), ans: {}, sec: 0, done: false }; save(); };
-  if (!S.mcqx || S.mcqx.seed == null) fresh();
+  const fresh = () => { S.mcqx = { v: MCQ_V, seed: Math.floor(Math.random() * 1e9), ans: {}, sec: 0, done: false }; save(); };
+  if (!S.mcqx || S.mcqx.seed == null || S.mcqx.v !== MCQ_V) fresh();
+  // a new case: back to the top, keyboard focus on the exercise's heading
+  const restart = () => { fresh(); draw(); window.scrollTo(0, 0); const t = wrap.querySelector('.fx-bar h2'); if (t) t.focus({ preventScroll: true }); };
 
   function draw() {
     clearInterval(timer);
@@ -897,10 +901,10 @@ VIEWS.mcq = function () {
     }
     let ask = null;
     const newCase = h('button', { class: 'btn ghost small', type: 'button', onclick: () => {
-      if (done || !answered()) { fresh(); draw(); window.scrollTo(0, 0); return; }
+      if (done || !answered()) { restart(); return; }
       if (ask) return;
       ask = h('span', { class: 'confirm' }, 'Start a new case? Your answers will be lost.',
-        h('button', { class: 'btn small', type: 'button', onclick: () => { fresh(); draw(); window.scrollTo(0, 0); } }, 'New case'),
+        h('button', { class: 'btn small', type: 'button', onclick: restart }, 'New case'),
         h('button', { class: 'btn small ghost', type: 'button', onclick: () => { ask.remove(); ask = null; } }, 'Cancel'));
       newCase.after(ask);
     } }, 'New case');
@@ -922,7 +926,7 @@ VIEWS.mcq = function () {
       const bs = q.tn === 'bs', what = bs ? q.item : q.prompt.split('\nAccount: ')[1];
       const head = bs ? 'Balance sheet at 31 December' : `Transaction ${q.tn} · ${C.T[q.tn - 1].m}`;
       const mine = st.ans[k], state = !done ? '' : mine == null ? ' skip' : isRight(k) ? ' ok' : ' no';
-      const opts = h('div', { class: 'opts', role: 'group', 'aria-label': `Question ${k + 1}` }, q.opts.map((o, j) => {
+      const id = 'mq-' + k, opts = h('div', { class: 'opts', role: 'group', 'aria-labelledby': `${id}-n ${id}-r ${id}-q` }, q.opts.map((o, j) => {
         const b = h('button', { class: 'opt', type: 'button', 'aria-pressed': String(mine === o), disabled: done, onclick: () => choose(k, o, opts) },
           h('span', { class: 'k', text: 'ABCDE'[j] }), h('span', { class: 'grow', text: o }));
         if (!done) { if (mine === o) b.classList.add('picked'); }
@@ -931,9 +935,12 @@ VIEWS.mcq = function () {
         else b.classList.add('dim');
         return b;
       }));
-      return h('article', { class: 'mq' + state, id: 'mq-' + k, 'data-tn': q.tn },
-        h('div', { class: 'mq-head' }, h('span', { class: 'mq-n', text: String(k + 1) }), h('span', { class: 'mq-ref', text: head })),
-        h('p', { class: 'mq-q' }, bs ? 'Amount of ' : 'Entry for ', h('b', { text: what }), bs ? '' : ' in this transaction'),
+      // on phones and tablets the case sheet is a separate pane: the first question on a transaction repeats its text
+      const first = !bs && (!k || qs[k - 1].tn !== q.tn);
+      return h('article', { class: 'mq' + state, id, 'data-tn': q.tn },
+        h('div', { class: 'mq-head' }, h('span', { class: 'mq-n', id: id + '-n', text: String(k + 1) }), h('span', { class: 'mq-ref', id: id + '-r', text: head })),
+        first ? h('p', { class: 'fx-ctext', text: C.T[q.tn - 1].text }) : null,
+        h('p', { class: 'mq-q', id: id + '-q' }, bs ? 'Amount of ' : 'Entry for ', h('b', { text: what }), bs ? '' : ' in this transaction'),
         opts,
         done ? h('p', { class: 'mq-ex', text: q.ex }) : null);
     });
@@ -964,6 +971,7 @@ VIEWS.mcq = function () {
       save();
       window.trackEvent && window.trackEvent('fa-mcq', 'Finished: fa-mcq');
       draw(); window.scrollTo(0, 0);
+      const res = wrap.querySelector('.mq-result'); if (res) res.focus({ preventScroll: true });   // the mark is read out first
     }
 
     /* ---- result (after Submit) ---- */
@@ -972,13 +980,13 @@ VIEWS.mcq = function () {
       const correct = qs.filter((q, k) => isRight(k)).length, skipped = N - answered(), wrong = N - correct - skipped;
       const sol = h('div', { class: 'stack' }); let shown = false;
       const solBtn = h('button', { class: 'btn', type: 'button', onclick: () => { shown = !shown; solBtn.textContent = shown ? 'Hide the solution' : 'Show the solution'; sol.replaceChildren(...(shown ? caseSolution(C) : [])); } }, 'Show the solution');
-      result = h('div', { class: 'sheet stack mq-result' },
+      result = h('div', { class: 'sheet stack mq-result', tabindex: '-1' },
         h('span', { class: 'label', text: `MCQ · ${C.name} · result` }),
         h('div', { class: 'row' }, h('span', { class: 'score', text: `${correct} / ${N}` }), h('span', { class: 'muted', text: `${pct(correct, N)}% · ${fxTime(st.sec)}` })),
         h('div', { class: 'row' }, h('span', { class: 'pill-ok big', text: `✓ ${correct} right` }), h('span', { class: 'pill-no big', text: `✗ ${wrong} wrong` }),
           skipped ? h('span', { class: 'pill-skip big', text: `– ${skipped} not answered` }) : null),
         h('p', { class: 'muted', text: `Best: ${S.mcqBestPct}%` }),
-        h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { fresh(); draw(); window.scrollTo(0, 0); } }, 'New case'), solBtn),
+        h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: restart }, 'New case'), solBtn),
         sol);
     }
 
@@ -997,7 +1005,7 @@ VIEWS.mcq = function () {
     if (!done) drawFoot(false);
     wrap.replaceChildren(
       h('div', { class: 'stack' },
-        h('div', { class: 'fx-bar' }, h('h2', { class: 'grow', text: 'MCQ' }), clock, newCase),
+        h('div', { class: 'fx-bar' }, h('h2', { class: 'grow', text: 'MCQ', tabindex: '-1' }), clock, newCase),
         h('p', { class: 'muted', text: `The exam exercise: a new company, its transactions on the case sheet and ${N} questions on the entries and the balance sheet. Answers and score only after Submit, like the exam.` })),
       h('div', { class: 'fx-switch' }, swSheet, swAns),
       split);

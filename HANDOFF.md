@@ -25,7 +25,6 @@ On every course site:
 
 - **Ask AI** button (bottom left): text only, free Groq AI, 30 questions a day per device. It answers in the student's language.
 - **Reviews:** star rating and comment, published instantly.
-- **Price survey:** "How much would you pay per month?" appears once per device after a finished quiz.
 
 All four pages share one liquid-glass look (October 2026 redesign): Night/Day, glass pills and docks, and a seamless Enter course transition.
 
@@ -37,7 +36,7 @@ Everything is in English. A French/multi-language interface was built and then s
 - **Accounts not yet covered in class were removed:** Salaries Payable, Interest Payable, Fees Expense, Supplies Expense, Unearned Revenue, Prepaid Expenses. Insurance Expense was kept.
 - **Ask AI:** voice was dropped for now; text only, on Groq through a Netlify Function. The button sits on the left. Maths show as plain text, not LaTeX.
 - **Reviews:** they appear instantly and are deleted only if they're spam or insults, so the reviews stay truthful.
-- **Price survey:** shows once per device, and answers go to Netlify Forms.
+- **Price survey:** removed in October 2026 (it asked "How much would you pay per month?" after a finished quiz).
 - **Interface translation:** first 11 languages, then French only, then removed.
 - **Money:** a subscription, an "exam pass" and ads were discussed but not built. See the end of `CLAUDE.md` for the conclusions, including the copyright caution about EDHEC material.
 
@@ -47,7 +46,6 @@ Everything is in English. A French/multi-language interface was built and then s
 |---|---|---|
 | `GROQ_API_KEY` (secret) | Site configuration → Environment variables | Set (Ask AI works) |
 | `REVIEWS_ADMIN_KEY` (12+ characters, secret) | same place, then redeploy | Optional. Needed to delete reviews at `/reviews-admin.html` |
-| Form detection | Forms → Enable form detection, then redeploy | **Needed for the survey answers.** Answers show under Forms → `willingness-to-pay`, and you can export them as CSV |
 | Credits | Free plan: 300/month, **15 per deploy** | Group changes into one upload. If credits run out, the site goes offline until next month |
 | GoatCounter (visitor stats) | `GOATCOUNTER` in `build_site.py` | Not set up (optional) |
 
@@ -66,11 +64,10 @@ Everything is in English. A French/multi-language interface was built and then s
 Good first prompts:
 
 - "Add a new full case at level 2 about a coffee roaster, then run the case data test."
-- "Open the live site and check that Ask AI, the reviews and the survey work."
+- "Open the live site and check that Ask AI and the reviews work."
 - "Build, run all tests, and show me what changed in website/revision-hub before I push."
 
 ## 5. Still open
 
-- Turn on **form detection** in Netlify, or the survey answers won't be collected.
 - Optionally set `REVIEWS_ADMIN_KEY` and bookmark `/reviews-admin.html`.
-- Read the survey answers before deciding on any paid tier.
+- Answers already collected by the old price survey stay under Netlify → Forms → `willingness-to-pay`.

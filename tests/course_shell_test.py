@@ -460,6 +460,125 @@ async def overview_hero_and_progress(b, errs):
             ok(all(x in prog for x in expect), f'{site} {w} px: the progress line shows the saved results ({prog})')
             await p.context.close()
 
+# ---- phase 3 review fixes ----
+async def fa_mcq_phone_context(b, errs):
+    # on a phone the questions pane shows each transaction's text, so the student never has to switch back to the sheet
+    p = await page(b, 390, 844); await p.goto(BASE + 'accounting.html#mcq'); await p.wait_for_timeout(500)
+    tx = await p.evaluate("[...document.querySelectorAll('.fx-sheet .fx-tx')].map(e => [e.dataset.k, e.querySelector('p').textContent])")
+    await p.click('.fx-switch .fx-sw >> nth=1'); await p.wait_for_timeout(200)
+    r = await p.evaluate("""tx => tx.map(([k, text]) => { const c = document.querySelector('.mq[data-tn="' + k + '"] .fx-ctext');
+        return !!c && c.textContent === text && getComputedStyle(c).display !== 'none'; })""", tx)
+    ok(len(tx) >= 15 and all(r), f'MCQ phone: the first question on each transaction shows its text ({sum(r)} / {len(tx)})')
+    ok(await p.locator('.mq[data-tn="bs"] .fx-ctext').count() == 0, 'MCQ phone: the balance-sheet questions carry no transaction text')
+    # tapping a transaction on the sheet lands on its questions with the header in view, below the pane switch
+    await p.click('.fx-switch .fx-sw >> nth=0'); await p.wait_for_timeout(200)
+    await p.click('.fx-tx[data-k="9"]'); await p.wait_for_timeout(400)
+    r = await p.evaluate("""[document.querySelector('.fx-switch').getBoundingClientRect().bottom,
+        document.querySelector('.mq[data-tn="9"] .mq-head').getBoundingClientRect().top]""")
+    ok(r[1] >= r[0], f'MCQ phone: after a jump the question header is clear of the pane switch {r}')
+    await p.context.close()
+    p = await page(b, 1280); await p.goto(BASE + 'accounting.html#mcq'); await p.wait_for_timeout(400)
+    ok(await p.evaluate("[...document.querySelectorAll('.mq .fx-ctext')].every(e => getComputedStyle(e).display === 'none')"),
+       'MCQ desktop: the transaction text stays on the case sheet beside the questions')
+    await p.context.close()
+
+async def fa_mcq_foot_clear_of_ask(b, errs):
+    for w in (390, 601, 768, 820):
+        p = await page(b, w, 844); await p.goto(BASE + 'accounting.html#mcq'); await p.wait_for_timeout(500)
+        if await p.locator('.fx-switch').is_visible(): await p.click('.fx-switch .fx-sw >> nth=1'); await p.wait_for_timeout(200)
+        await p.click('.mq >> nth=0 >> .opt >> nth=0'); await p.click('.mq-foot button:has-text("Submit")'); await p.wait_for_timeout(200)
+        r = await p.evaluate("""(() => { const a = document.querySelector('.ask-fab').getBoundingClientRect();
+            return [...document.querySelectorAll('.mq-foot > *')].filter(e => { const r = e.getBoundingClientRect();
+              return r.width && r.right > a.left && r.left < a.right && r.bottom > a.top && r.top < a.bottom; }).map(e => e.textContent.slice(0, 30)); })()""")
+        ok(not r, f'MCQ {w} px: the Ask AI button covers nothing in the answer bar {r}')
+        await p.context.close()
+
+async def fa_mcq_focus_and_labels(b, errs):
+    p = await page(b, 1280); await p.goto(BASE + 'accounting.html#mcq'); await p.wait_for_timeout(500)
+    name = await p.evaluate("""(() => { const g = document.querySelector('.mq .opts'), ids = (g.getAttribute('aria-labelledby') || '').split(' ').filter(Boolean);
+        return ids.map(i => (document.getElementById(i) || {}).textContent || '').join(' '); })()""")
+    q = await p.inner_text('.mq >> nth=0 >> .mq-q')
+    ok(q in name and 'Transaction 1' in name, f'MCQ: each answer group is named by its question ({name[:60]})')
+    await p.click('.mq >> nth=0 >> .opt >> nth=0')
+    await p.click('.mq-foot button:has-text("Submit")'); await p.click('button:has-text("Submit anyway")'); await p.wait_for_timeout(300)
+    ok(await p.evaluate("!!document.activeElement.closest('.mq-result')"), 'MCQ: after Submit, focus moves to the result')
+    await p.click('.mq-result button:has-text("New case")'); await p.wait_for_timeout(300)
+    ok(await p.evaluate("document.activeElement !== document.body && !!document.activeElement.closest('#app')"), 'MCQ: after New case, focus stays in the exercise')
+    await p.context.close()
+
+async def fa_mcq_generator_version(b, errs):
+    # an exam saved by another version of the question generator would remap the answers: it starts a fresh case instead
+    p = await page(b, 1280)
+    await p.add_init_script("""if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1');
+        localStorage.setItem('it4u-ledger-lab-v1', JSON.stringify({ mcqx: { seed: 12345, ans: { 0: 'x' }, sec: 40, done: false } })); }""")
+    await p.goto(BASE + 'accounting.html#mcq'); await p.wait_for_timeout(500)
+    st = await p.evaluate(MQ_STATE)
+    ok(st['seed'] != 12345 and not st['ans'] and st.get('v') is not None, f'MCQ: an exam saved without a generator version starts afresh {st}')
+    await p.click('.mq >> nth=2 >> .opt >> nth=0'); await p.reload(); await p.wait_for_timeout(500)
+    again = await p.evaluate(MQ_STATE)
+    ok(again['seed'] == st['seed'] and len(again['ans']) == 1, 'MCQ: an exam saved by this version is kept')
+    await p.context.close()
+
+async def fa_mcq_cards_no_stripe(b, errs):
+    p = await page(b, 1280); await p.goto(BASE + 'accounting.html#mcq'); await p.wait_for_timeout(500)
+    await p.click('.mq-foot button:has-text("Submit")'); await p.click('button:has-text("Submit anyway")'); await p.wait_for_timeout(300)
+    # a side stripe = an inset shadow pushed sideways (the card's own top highlight is an inset shadow with no x offset)
+    r = await p.evaluate("""[...document.querySelectorAll('.mq.ok, .mq.no, .mq.skip')].slice(0, 3).map(m => [
+        [...getComputedStyle(m).boxShadow.matchAll(/\\) (-?[\\d.]+)px (-?[\\d.]+)px[^,)]*inset/g)].some(x => parseFloat(x[1]) !== 0), getComputedStyle(m).borderTopStyle])""")
+    ok(r and all(not x[0] for x in r) and all(x[1] == 'dashed' for x in r), f'MCQ corrections: no side stripe, a dashed border on the questions not answered {r}')
+    await p.context.close()
+
+async def fa_spot_result_links(b, errs):
+    p = await page(b, 1280); await p.goto(BASE + 'accounting.html#spot'); await p.wait_for_timeout(400)
+    for _ in range(10):
+        await p.keyboard.press('1'); await p.wait_for_timeout(40); await p.keyboard.press('Enter'); await p.wait_for_timeout(60)
+    btns = await p.evaluate("[...document.querySelectorAll('#app .runner .btn')].map(b => b.textContent)")
+    ok(btns and 'Write entries yourself' not in btns, f'Spot the error result: no button to a removed exercise {btns}')
+    other = [x for x in btns if x != 'New round']
+    if other:
+        await p.click(f'#app .runner .btn:has-text("{other[0]}")'); await p.wait_for_timeout(300)
+        ok(await p.get_attribute('.tab[aria-selected=true]', 'data-view') != 'home', f'Spot the error result: "{other[0]}" opens an exercise')
+    await p.context.close()
+
+async def no_removed_features_in_copy(b, errs):
+    for site, gone in (('accounting.html', ['mini-case', 'journal trainer', 'drills']), ('ccs.html', ['key cards', 'drills', 'paragraph lab'])):
+        p = await page(b, 1280); await p.goto(BASE + site); await p.wait_for_timeout(300)
+        meta = (await p.evaluate("[...document.querySelectorAll('meta[name=description], meta[property=\"og:description\"]')].map(m => m.content).join(' | ')")).lower()
+        ok(meta and not [g for g in gone if g in meta], f'{site}: the link preview names only the exercises still there ({meta[:90]})')
+        await p.context.close()
+    p = await page(b, 1280); await p.goto(BASE + 'accounting.html#learn'); await p.wait_for_timeout(300)
+    ok('mini-case' not in (await p.evaluate("document.querySelector('#app').textContent")).lower(), 'Accounting Learn: no tip points to the Mini-cases')
+    await p.context.close()
+
+VERBS = "['reveals', 'develops', 'directs', 'organizes', 'tests']"
+
+async def ccs_headline_one_line(b, errs):
+    # the verb that changes in the CCS headline never wraps it onto a second line, so the hero keeps its size
+    for w in (1280, 390, 360):
+        p = await page(b, w, 844); await p.goto(BASE + 'ccs.html'); await p.wait_for_timeout(500)
+        r = await p.evaluate("""(() => { const h1 = document.querySelector('#hero h1'), ins = h1.querySelector('.ins'), hero = document.getElementById('hero'), hs = getComputedStyle(hero);
+            const room = hero.clientWidth - parseFloat(hs.paddingLeft) - parseFloat(hs.paddingRight), lh = parseFloat(getComputedStyle(h1).lineHeight);
+            return """ + VERBS + """.map(v => { ins.textContent = v; const r = h1.getBoundingClientRect();
+              return [Math.round(r.height), Math.round(hero.getBoundingClientRect().height), r.width <= room + 1, r.height < lh * 1.5]; }); })()""")
+        ok(len({x[0] for x in r}) == 1 and len({x[1] for x in r}) == 1 and all(x[2] and x[3] for x in r),
+           f'CCS {w} px: every verb keeps the headline on one line and the hero the same size {r}')
+        ok(await p.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0, f'CCS {w} px: the one-line headline causes no sideways scroll')
+        await p.context.close()
+
+async def ccs_deck_picker(b, errs):
+    for w, mood in ((1280, 'night'), (1280, 'day'), (360, 'night')):
+        p = await page(b, w, 844, mood=mood); await p.goto(BASE + 'ccs.html#flash'); await p.wait_for_timeout(500)
+        r = await p.evaluate("""(() => { const s = document.getElementById('fcTopic'), w = s.parentElement;
+            return [w.classList.contains('rh-pick'), getComputedStyle(s).appearance, getComputedStyle(w).borderRadius, !!w.querySelector('.rh-chev'),
+                    Math.round(s.getBoundingClientRect().height), w.getBoundingClientRect().right <= innerWidth]; })()""")
+        ok(r[0] and r[1] == 'none' and r[2] == '999px' and r[3] and r[4] >= 44 and r[5], f'CCS flashcards {w} px {mood}: the deck picker is a glass pill with its own chevron {r}')
+        await p.select_option('#fcTopic', index=1); await p.wait_for_timeout(200)
+        opt = await p.evaluate("document.getElementById('fcTopic').selectedOptions[0].textContent")
+        lab = await p.inner_text('.flash-area .label')
+        ok(lab.endswith(opt.rsplit('(', 1)[1].rstrip(')')), f'CCS flashcards {w} px: choosing a deck still changes the cards ({opt} / {lab})')
+        ok(await p.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0, f'CCS flashcards {w} px: no sideways scroll')
+        await p.context.close()
+
 CHECKS = [shell_api, no_view_motion_inside_a_quiz, active_tab_fully_visible, scrolled_dock_rim, short_screen_header,
           fa_views_on_base, fa_calc_docks_opaque, fa_state_survives, full_case_sheet_jump,
           ccs_shell, ccs_seed_from_legacy, ccs_state_survives, ccs_hero_clear_of_ask, ccs_enter_morph,
@@ -467,7 +586,11 @@ CHECKS = [shell_api, no_view_motion_inside_a_quiz, active_tab_fully_visible, scr
           picked_answer_stays_marked_on_hover, right_wrong_pills_readable, theme_control_same_everywhere,
           generic_names, fa_tabs, fa_mcq_exam, fa_mcq_survives_reload, fa_mcq_phone,
           ccs_tabs, ccs_learn_chapters, ccs_original_questions_only,
-          overview_hero_and_progress]
+          overview_hero_and_progress,
+          fa_mcq_phone_context, fa_mcq_foot_clear_of_ask, fa_mcq_focus_and_labels, fa_mcq_generator_version, fa_mcq_cards_no_stripe,
+          fa_spot_result_links, no_removed_features_in_copy, ccs_headline_one_line, ccs_deck_picker]
+
+if os.environ.get('ONLY'): CHECKS = [c for c in CHECKS if c.__name__ in os.environ['ONLY'].split(',')]   # ONLY=name,name runs just those checks
 
 async def main():
     async with async_playwright() as pw:

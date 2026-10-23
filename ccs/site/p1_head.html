@@ -57,7 +57,7 @@ textarea{width:100%;resize:vertical;line-height:1.55}
 .bar{height:6px;background:var(--rule);border-radius:99px;overflow:hidden}
 .bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s var(--ease)}
 
-/* today: the hero is the card the hub's Enter course turns into, tinted in the course blue like the hub cards */
+/* today: the hero, tinted in the course blue like the hub cards */
 .hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:stretch}
 .rh-hero{min-width:0;border-radius:28px;padding:28px 28px 26px;gap:16px;box-shadow:var(--card-shadow);
   background:radial-gradient(120% 90% at 8% -10%, color-mix(in oklab, #3d5cff var(--tint), transparent), transparent 60%),
@@ -70,6 +70,9 @@ textarea{width:100%;resize:vertical;line-height:1.55}
 /* Overview: the hero alone, large and centred, then one line of progress */
 .rh-hero.wide{align-items:center;text-align:center;padding:clamp(36px,7vw,72px) clamp(20px,5vw,56px) clamp(32px,6vw,60px);gap:18px}
 .rh-hero.wide h1{font-size:clamp(2.7rem,7.4vw,5.2rem)}
+/* the verb that changes never wraps the headline: one line, sized so the longest ("Writing organizes thought.", 11.5 em) fits */
+.rh-hero.wide{container-type:inline-size}
+#hero h1{white-space:nowrap;font-size:min(5.2rem,8.2cqi)}
 .rh-hero.wide p{max-width:54ch;font-size:1.06rem}
 .rh-hero.wide .row{justify-content:center}
 .progress{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 22px;color:var(--muted);font-size:.95rem;text-align:center}
