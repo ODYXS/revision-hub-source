@@ -25,14 +25,9 @@ let S = { fc: {}, drills: {}, quizBest: null, mock: [], essay: {}, theme: 'syste
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
-/* ================= theme ================= */
-function applyTheme() {
-  const r = document.documentElement;
-  if (S.theme === 'system') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', S.theme);
-  $('#themeBtn').textContent = 'Theme: ' + S.theme;
-}
-$('#themeBtn').addEventListener('click', () => { S.theme = { system: 'light', light: 'dark', dark: 'system' }[S.theme]; save(); applyTheme(); });
-applyTheme();
+/* ================= shell: one Night/Day choice for the whole site, tabs dock, last course ================= */
+// the old dark/light choice carries over once (S.theme stays saved); the hub's card morphs into the Today hero
+const shell = RH.shell({ course: 'ccs', color: '#3d5cff', legacyTheme: S.theme, hero: '#hero' });
 
 /* ================= data prep ================= */
 const FC = FLASH.map((c, i) => ({ id: c[0] + ':' + i, t: c[0], q: c[1], a: c[2] }));
@@ -52,10 +47,9 @@ function go(v) { if (location.hash.slice(1) === v) render(); else location.hash 
 function render() {
   cleanup.forEach(f => f()); cleanup = [];
   let v = location.hash.slice(1); if (!VIEWS[v]) v = 'today';
-  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.view === v)));
   const app = $('#app'); app.replaceChildren();
   const node = VIEWS[v](); node.classList.add('view'); app.append(node);
-  const tab = document.querySelector(`.tab[data-view="${v}"]`); if (tab) tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  shell.show(v, node);
 }
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => go(t.dataset.view)));
 window.addEventListener('hashchange', render);
@@ -111,7 +105,7 @@ function viewToday() {
   } }, 'Reset progress');
   return h('section', null,
     h('div', { class: 'hero' },
-      h('div', { class: 'sheet stack' },
+      h('div', { class: 'rh-hero stack', id: 'hero' },
         h('div', { class: 'label', text: 'EDHEC BBA1 · CCS #8606 · Sessions 1–5' }),
         h('h1', null, 'Writing ', ins, ' thought.'),
         h('p', { class: 'muted' }, 'Everything from the slides, e-learning and homework: key cards, flashcards, drills, a paragraph lab, a timed mock MCQ and an essay trainer. Progress is saved in this browser.'),

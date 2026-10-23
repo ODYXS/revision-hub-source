@@ -12,8 +12,8 @@ async def base_inlined(b, errs):
     for page in ('', 'ccs.html', 'sgc.html', 'accounting.html'):
         await p.goto(BASE + page); await p.wait_for_timeout(300)
         ok(await p.evaluate("!!document.querySelector('style[data-base]') && typeof RH === 'object' && typeof RH.theme.set === 'function'"), f'{page or "hub"}: base inlined')
-    await p.goto(BASE + 'ccs.html'); await p.wait_for_timeout(200)
-    ok(await p.evaluate("!document.documentElement.classList.contains('rh') && !document.documentElement.dataset.mood"), 'ccs not migrated: no rh class, no data-mood')
+    await p.goto(BASE + 'sgc.html'); await p.wait_for_timeout(200)
+    ok(await p.evaluate("!document.documentElement.classList.contains('rh') && !document.documentElement.dataset.mood"), 'sgc not migrated: no rh class, no data-mood')
     await ctx.close()
 
 async def theme_api(b, errs):
@@ -161,11 +161,12 @@ async def enter_reduced_motion(b, errs):
     ok(await p.locator('.rh-cover').count() == 0, 'reduced motion: plain navigation')
     await ctx.close()
 
-async def ccs_untouched(b, errs):
-    ctx = await b.new_context(color_scheme='light'); p = await ctx.new_page()
-    await p.goto(BASE + 'ccs.html'); await p.wait_for_timeout(400)
-    bg = await p.evaluate("getComputedStyle(document.querySelector('.ask-fab')).backgroundColor")
-    ok(bg == 'rgb(36, 83, 212)', f'CCS (not migrated yet) keeps its blue Ask AI button ({bg})')
+async def ccs_widgets_on_base(b, errs):
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page()
+    await p.goto(BASE + 'ccs.html'); await p.wait_for_timeout(500)
+    ok('Geist' in await p.evaluate("getComputedStyle(document.querySelector('.ask-fab')).fontFamily")
+       and await p.evaluate("getComputedStyle(document.querySelector('.ask-fab')).backdropFilter") != 'none', 'CCS: Ask AI button on the base (Geist, glass)')
+    ok(await p.evaluate("getComputedStyle(document.querySelector('.site-foot .foot-in')).borderRadius") == '30px', 'CCS: footer is the base contact block')
     await ctx.close()
 
 async def course_page_idle(b, errs):
@@ -252,7 +253,7 @@ async def hub_restore_from_history(b, errs):
 
 CHECKS = [base_inlined, theme_api, hub_page, reviews_view, reviews_error_state, reviews_open_at_top, fa_shell, seed_from_legacy, widgets_on_base, ask_fab_clear_of_controls, fa_overview,
           enter_transition, enter_fallback, enter_reduced_motion,
-          ccs_untouched, course_page_idle, first_paint_not_held, hub_seeds_legacy_theme, hub_short_screens, ask_fab_clear_of_hero, reviews_drift, hub_restore_from_history]
+          ccs_widgets_on_base, course_page_idle, first_paint_not_held, hub_seeds_legacy_theme, hub_short_screens, ask_fab_clear_of_hero, reviews_drift, hub_restore_from_history]
 
 async def main():
     async with async_playwright() as pw:

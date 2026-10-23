@@ -62,6 +62,13 @@ async def active_tab_fully_visible(b, errs):
         ok(min(r) >= 0, f'360 px #{v}: the active tab is clear of the edge fades {r}')
         await p.context.close()
 
+async def scrolled_dock_rim(b, errs):
+    for site, v in (('ccs.html', 'lab'), ('accounting.html', 'mcq')):
+        p = await page(b, 390, 844); await p.goto(BASE + site + '#' + v); await p.wait_for_timeout(500)
+        r = await p.evaluate("(d => [d.scrollLeft, getComputedStyle(d, '::before').content, getComputedStyle(d).boxShadow.includes('inset')])(document.getElementById('tabs'))")
+        ok(r[0] > 0 and r[1] == 'none' and r[2], f'{site} 390 px: the scrolled tabs dock keeps its rim in place (no ring that scrolls with the tabs) {r}')
+        await p.context.close()
+
 async def short_screen_header(b, errs):
     for w, h in ((740, 360), (915, 412)):
         p = await page(b, w, h, is_mobile=True, has_touch=True); await p.goto(BASE + 'accounting.html#learn'); await p.wait_for_timeout(500)
@@ -151,8 +158,86 @@ async def full_case_sheet_jump(b, errs):
         ok(len(lit) == 1 and 'transaction 10' in lit[0], f'{w}×{h}: only the chosen item lights up in the case sheet {lit[:4]}')
         await p.context.close()
 
-CHECKS = [shell_api, no_view_motion_inside_a_quiz, active_tab_fully_visible, short_screen_header,
-          fa_views_on_base, fa_calc_docks_opaque, fa_state_survives, full_case_sheet_jump]
+async def bubble_under(p, view):
+    return await p.evaluate(f"""(() => {{ const b = document.querySelector('#tabs .dock-bubble').getBoundingClientRect(), t = document.querySelector('.tab[data-view={view}]').getBoundingClientRect();
+      return Math.abs((b.left + b.right) / 2 - (t.left + t.right) / 2); }})()""")
+
+async def course_shell(b, site, name, n_tabs, view, course):
+    p = await page(b, 1280); await p.goto(BASE + site); await p.wait_for_timeout(700)
+    ok(await p.locator('html.rh').count() == 1 and await p.locator('.rh-top .rh-back[href="./"]').count() == 1 and await p.locator('#tabs.dock .tab[data-view]').count() == n_tabs,
+       f'{name}: on the base, with the top bar and the tabs dock')
+    ok(await p.locator('#themeBtn').count() == 0 and await p.locator('#themeHost .seg[role=radiogroup]').count() == 1, f'{name}: Night/Day control replaces the old theme button')
+    await p.evaluate(f"location.hash='{view}'"); await p.wait_for_timeout(900)
+    d = await bubble_under(p, view)
+    ok(d <= 4, f'{name}: bubble sits under the active tab ({d:.1f}px)')
+    await p.click('#themeHost [data-mood=day]'); ok(await p.evaluate("document.documentElement.dataset.mood") == 'day', f'{name}: Night/Day control')
+    ok(await p.evaluate("JSON.parse(localStorage.getItem('rh-hub-v1')).last") == course, f'{name} remembered as last course')
+    fonts = await p.evaluate("[...document.querySelectorAll('link[rel=stylesheet]')].map(l => l.href).join(' ')")
+    ok('Geist' in fonts and not any(f in fonts for f in ('Bricolage', 'JetBrains', 'Archivo', 'IBM+Plex')), f'{name}: only the base fonts are requested')
+    await p.context.close()
+
+async def ccs_shell(b, errs):
+    await course_shell(b, 'ccs.html', 'CCS', 7, 'quiz', 'ccs')
+
+async def ccs_seed_from_legacy(b, errs):
+    p = await page(b, 1280, color_scheme='light'); await p.goto(BASE + 'ccs.html')
+    await p.evaluate("localStorage.clear(); localStorage.setItem('ccs-revision-desk-v1', JSON.stringify({theme:'dark', quizBest: 72}))")
+    await p.reload(); await p.wait_for_timeout(600)
+    ok(await p.evaluate("document.documentElement.dataset.mood") == 'night', 'CCS: old dark theme carries over')
+    s = await p.evaluate("JSON.parse(localStorage.getItem('ccs-revision-desk-v1'))")
+    ok(s['theme'] == 'dark' and s['quizBest'] == 72, 'CCS: saved progress untouched')
+    await p.evaluate("location.hash='quiz'"); await p.wait_for_timeout(400)
+    ok('Best: 72%' in await p.inner_text('#app'), 'CCS: the quiz shows the saved best')
+    await p.context.close()
+
+CCS_SAVED = {'theme': 'system', 'fc': {}, 'drills': {}, 'quizBest': None, 'mockInstant': False,
+             'mock': [{'score': 41, 'at': '2026-10-12'}, {'score': 37, 'at': '2026-10-15'}],
+             'essay': {'claim': 'Remote work helps focus', 'sup1': 'fewer interruptions', 'essayText': 'One two three four five six seven.'}}
+# hand-derived: the last attempts newest first, a 7-word draft, the thesis built from claim + reason
+CCS_MOCKS = 'Last attempts: 37/50 · 41/50'
+CCS_WC = '7 words'
+CCS_THESIS = 'Remote work helps focus because fewer interruptions.'
+
+async def ccs_state_survives(b, errs):
+    p = await page(b, 1280)
+    await p.add_init_script("localStorage.setItem('ccs-revision-desk-v1', " + json.dumps(json.dumps(CCS_SAVED)) + ")")
+    await p.goto(BASE + 'ccs.html'); await p.wait_for_timeout(500)
+    ok('41 / 50' in await p.inner_text('.tiles'), 'CCS: Today keeps the best mock score')
+    await p.goto(BASE + 'ccs.html#quiz'); await p.wait_for_timeout(400)
+    t = await p.inner_text('#app')
+    ok(CCS_MOCKS in t, 'CCS: the mock history is listed as before')
+    await p.goto(BASE + 'ccs.html#essay'); await p.wait_for_timeout(400)
+    ok(await p.evaluate("[...document.querySelectorAll('#app textarea')].some(t => t.value === 'One two three four five six seven.')"), 'CCS: the essay draft is still there')
+    ok(CCS_WC in await p.inner_text('.wc'), 'CCS: the word count reads the saved draft')
+    ok(await p.inner_text('.thesis-out') == CCS_THESIS, 'CCS: the thesis is rebuilt from the saved claims')
+    await p.context.close()
+
+async def hero_clear_of_ask(b, site, name, sel):
+    for w, hgt in ((360, 640), (360, 740), (390, 844)):
+        p = await page(b, w, hgt); await p.goto(BASE + site); await p.wait_for_timeout(600)
+        hit = await p.evaluate("""sel => { const f = document.querySelector('.ask-fab').getBoundingClientRect();
+          return [...document.querySelectorAll(sel)].filter(e => { const r = e.getBoundingClientRect();
+          return r.width && r.top < innerHeight && !(r.right <= f.left || r.left >= f.right || r.bottom <= f.top || r.top >= f.bottom); }).map(e => e.textContent.trim().slice(0, 24)); }""", sel)
+        ok(not hit, f'{name} {w}x{hgt}: Ask AI button clear of the first view\'s buttons {hit or ""}')
+        await p.context.close()
+
+async def ccs_hero_clear_of_ask(b, errs):
+    await hero_clear_of_ask(b, 'ccs.html', 'CCS', '.hero a, .hero button')
+
+async def enter_morph(b, course, url, name):
+    p = await page(b, 1280); await p.goto(BASE)
+    await p.evaluate(f"localStorage.setItem('rh-hub-v1', JSON.stringify({{last:'{course}'}}))"); await p.reload(); await p.wait_for_timeout(900)
+    await p.click('#enterBtn'); await p.wait_for_url('**/' + url, timeout=3000)
+    ok(await p.locator('#hero.rh-hero').count() == 1, f'{name}: Enter course lands on the first view, its hero the morph target')
+    ok(await p.evaluate("!!document.querySelector('link[rel=expect][href=\"#rh-end\"]') && !!document.getElementById('rh-end')"), f'{name}: arriving by the morph, the first paint waits for the hero')
+    await p.context.close()
+
+async def ccs_enter_morph(b, errs):
+    await enter_morph(b, 'ccs', 'ccs.html', 'CCS')
+
+CHECKS = [shell_api, no_view_motion_inside_a_quiz, active_tab_fully_visible, scrolled_dock_rim, short_screen_header,
+          fa_views_on_base, fa_calc_docks_opaque, fa_state_survives, full_case_sheet_jump,
+          ccs_shell, ccs_seed_from_legacy, ccs_state_survives, ccs_hero_clear_of_ask, ccs_enter_morph]
 
 async def main():
     async with async_playwright() as pw:
