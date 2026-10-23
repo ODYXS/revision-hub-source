@@ -116,7 +116,7 @@ button,a{font:inherit;color:inherit}
 .who-made b{font-family:var(--f-display);font-weight:600;letter-spacing:-.035em;font-size:1.6rem;line-height:1.1}
 .who-made span{color:var(--muted);font-size:.93rem}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.share-row{display:flex;flex-direction:column;align-items:center;gap:6px}
+.hub-share{display:flex;flex-direction:column;align-items:center;gap:6px}
 .hubmsg{font-size:.86rem;color:var(--muted)}
 .hubmsg:empty{display:none}
 .updated,.official{margin:0;color:var(--muted);font-size:.84rem;text-align:center}

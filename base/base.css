@@ -23,11 +23,16 @@ html.rh{
   --glide:cubic-bezier(.65,0,.35,1);
   --iris:#ffb3e1, #9fe8ff, #c4ffb0, #ffe9a3, #cdb4ff, #ffb3e1;
   --accent:#0f9d6b;
+  --accent-fill:color-mix(in oklab, var(--accent) 72%, #000);   /* filled buttons: white text keeps 4.5:1 */
   background:var(--room);
   transition:--room .7s var(--ease),--ink .7s var(--ease),--muted .7s var(--ease),--glass .7s var(--ease),--glass-hi .7s var(--ease),--edge .7s var(--ease),--accent .8s var(--ease);
 }
-html.rh[data-mood="night"]{--room:#0a0d1a;--ink:#f1f3fb;--muted:#a3abc6;--glass:rgba(255,255,255,.08);--glass-hi:rgba(255,255,255,.15);--edge:rgba(255,255,255,.34);color-scheme:dark}
-html.rh[data-mood="day"]{--room:#e6e9f1;--ink:#10152a;--muted:#4f5873;--glass:rgba(255,255,255,.5);--glass-hi:rgba(255,255,255,.75);--edge:rgba(255,255,255,.95);color-scheme:light}
+html.rh[data-mood="night"]{--room:#0a0d1a;--ink:#f1f3fb;--muted:#a3abc6;--glass:rgba(255,255,255,.08);--glass-hi:rgba(255,255,255,.15);--edge:rgba(255,255,255,.34);
+  --solid:#161a28;--hair:rgba(255,255,255,.12);--card:rgba(255,255,255,.055);
+  --card-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 0 0 1px rgba(255,255,255,.07), 0 14px 32px -20px rgba(0,0,0,.8);color-scheme:dark}
+html.rh[data-mood="day"]{--room:#e6e9f1;--ink:#10152a;--muted:#4f5873;--glass:rgba(255,255,255,.5);--glass-hi:rgba(255,255,255,.75);--edge:rgba(255,255,255,.95);
+  --solid:#f7f8fb;--hair:rgba(16,21,42,.12);--card:rgba(255,255,255,.62);
+  --card-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 1px rgba(16,21,42,.07), 0 14px 32px -20px rgba(16,21,42,.3);color-scheme:light}
 :where(.rh) *,:where(.rh) *::before,:where(.rh) *::after{box-sizing:border-box}
 :where(.rh) body{margin:0;background:var(--room);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5}
 :where(.rh) :focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
@@ -112,6 +117,42 @@ html.rh[data-mood="day"]{--room:#e6e9f1;--ink:#10152a;--muted:#4f5873;--glass:rg
   :where(.rh) .rh-top .rh-t,:where(.rh) .rh-top .sb-t,:where(.rh) .rh-top .seg-t{display:none}
   :where(.rh) .rh-top .seg[role="radiogroup"] button{padding:7px 10px}
 }
+/* dialogs (floating glass, nearly opaque so text stays easy to read) and the share dialog of the course sites */
+:where(.rh) .share-ov{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;
+  background:color-mix(in oklab, var(--room) 55%, transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+:where(.rh) .share-ov[hidden]{display:none}
+:where(.rh) .share-box{width:min(460px,100%);padding:20px;display:flex;flex-direction:column;gap:12px;color:var(--ink);border-radius:24px;
+  background:color-mix(in oklab, var(--solid) 88%, transparent);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);
+  box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair), 0 24px 60px -20px rgba(0,0,0,.55)}
+:where(.rh) .share-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+:where(.rh) .share-head b{font-family:var(--f-display);font-weight:600;letter-spacing:-.02em;font-size:1.15rem}
+:where(.rh) .share-x{width:36px;height:36px;flex:none;border:0;border-radius:999px;background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer}
+:where(.rh) .share-box p{margin:0;color:var(--muted);font-size:.93rem}
+:where(.rh) .share-row{display:flex;gap:8px;min-width:0}
+:where(.rh) .share-row input{flex:1 1 auto;min-width:0;font-family:var(--f-mono);font-size:16px;border:1px solid var(--hair);border-radius:12px;padding:8px 10px;background:var(--solid);color:var(--ink)}
+:where(.rh) .share-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:9px 16px;border:0;border-radius:999px;white-space:nowrap;cursor:pointer;text-decoration:none;
+  font-family:var(--f-display);font-weight:600;color:var(--ink);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);transition:background-color .45s var(--ease), transform .5s var(--soft-spring)}
+:where(.rh) .share-btn:hover{background:var(--glass-hi);transform:translateY(-1px)}
+:where(.rh) .share-btn.main{background:var(--accent-fill);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+:where(.rh) .share-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:8px}
+:where(.rh) .share-msg{min-height:1.2em;font-size:.88rem;font-weight:600;color:var(--good,var(--ink))}
+@media (max-width:480px){:where(.rh) .share-row{flex-direction:column}}
+
+/* creator footer of the course sites: a centred block of content glass, like the hub's contact */
+:where(.rh) .site-foot{margin-top:56px;padding:0 0 calc(8px + env(safe-area-inset-bottom,0px));color:var(--muted)}
+:where(.rh) .site-foot .foot-in{max-width:760px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;border-radius:30px;padding:26px 24px;background:var(--card);box-shadow:var(--card-shadow)}
+:where(.rh) .foot-who{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+:where(.rh) .foot-who b{color:var(--ink);font-family:var(--f-display);font-weight:600;letter-spacing:-.035em;font-size:1.45rem;line-height:1.15}
+:where(.rh) .foot-who span{font-size:.93rem}
+:where(.rh) .foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-width:0}
+:where(.rh) .foot-links a,:where(.rh) .foot-links .share-go{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 18px;border:0;border-radius:999px;cursor:pointer;
+  font-family:var(--f-display);font-weight:600;font-size:.92rem;text-decoration:none;max-width:100%;overflow-wrap:anywhere;
+  color:var(--ink);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);transition:transform .5s var(--soft-spring), background-color .45s var(--ease)}
+:where(.rh) .foot-links a:hover{background:var(--glass-hi);transform:translateY(-1px)}
+:where(.rh) .foot-links .share-go{color:#fff;background:var(--accent-fill);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+:where(.rh) .foot-links .share-go:hover{background:color-mix(in oklab, var(--accent-fill) 88%, #fff);transform:translateY(-1px)}
+:where(.rh) .foot-links svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:600px){:where(.rh) .foot-links{flex-direction:column;width:100%}:where(.rh) .foot-links a,:where(.rh) .foot-links .share-go{width:100%}}
 @media (prefers-reduced-motion:reduce){
   html.rh{transition:none}
   :where(.rh) .irid::before,:where(.rh) .irid::after,:where(.rh) :is(a,button).pill::after{animation:none}

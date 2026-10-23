@@ -102,7 +102,24 @@ async def seed_from_legacy(b, errs):
     ok('80%' in await p.inner_text('#app'), 'Overview shows the saved MCQ best')
     await ctx.close()
 
-CHECKS = [base_inlined, theme_api, hub_page, reviews_view, reviews_error_state, reviews_open_at_top, fa_shell, seed_from_legacy]
+async def widgets_on_base(b, errs):
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page()
+    await p.goto(BASE + 'accounting.html'); await p.wait_for_timeout(500)
+    ok('Geist' in await p.evaluate("getComputedStyle(document.querySelector('.ask-fab')).fontFamily"), 'Ask AI button uses the base type')
+    ok(await p.evaluate("getComputedStyle(document.querySelector('.ask-fab')).backdropFilter") != 'none', 'Ask AI button is glass')
+    await ctx.close()
+
+async def ask_fab_clear_of_controls(b, errs):
+    for w in (360, 390):
+        ctx = await b.new_context(viewport={'width': w, 'height': 780}, is_mobile=True, has_touch=True); p = await ctx.new_page()
+        await p.goto(BASE + 'accounting.html'); await p.wait_for_timeout(500)
+        hit = await p.evaluate("""(() => { const f = document.querySelector('.ask-fab').getBoundingClientRect();
+          return [...document.querySelectorAll('.rh-top a, .rh-top button, #tabs .tab')].some(e => { const r = e.getBoundingClientRect();
+          return r.width && !(r.right < f.left || r.left > f.right || r.bottom < f.top || r.top > f.bottom); }); })()""")
+        ok(not hit, f'{w}px: Ask AI button clear of the top bar and tabs')
+        await ctx.close()
+
+CHECKS = [base_inlined, theme_api, hub_page, reviews_view, reviews_error_state, reviews_open_at_top, fa_shell, seed_from_legacy, widgets_on_base, ask_fab_clear_of_controls]
 
 async def main():
     async with async_playwright() as pw:
