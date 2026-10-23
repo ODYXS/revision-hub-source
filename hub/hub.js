@@ -295,6 +295,19 @@ void main(){
     return snap;
   };
 
+  // Back from a course: its hero morphs into the middle card. The room may not have drawn yet (WebGL, fonts),
+  // so the card is drawn here in 2D, in the current mood, and shown until the morph is over.
+  RH.arrive('.hit', (el, vt) => {
+    const dpr = Math.min(devicePixelRatio || 1, 2), md = MOODS[RH.theme.mood()];
+    snap.width = Math.round(G.Wb * dpr); snap.height = Math.round(G.Hb * dpr);
+    const c = snap.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, G.Wb, G.Hb);
+    rr(c, 0, 0, G.Wb, G.Hb, G.R); c.clip();
+    drawCard(c, COURSES[active], G.Wb, G.Hb, titleSize(c, G.Wb, G.Hb, G.bp), md, G.bp);
+    snap.style.visibility = 'visible';
+    vt.finished.finally(() => { if (!leaving) snap.style.visibility = ''; });
+  });
+
   // ---------- no WebGL: flat glass cards ----------
   let flat = false;
   function goFlat() {
@@ -305,7 +318,13 @@ void main(){
       card.className = 'flat-card lg'; card.setAttribute('role', 'listitem'); card.style.setProperty('--c', k.color);
       const h = document.createElement('h2'); h.textContent = k.course;
       let b;
-      if (k.href) { b = document.createElement('a'); b.href = k.href; b.className = 'pill lg irid'; b.textContent = 'Enter course'; b.setAttribute('aria-label', 'Enter ' + k.course); b.onclick = () => remember(k.id); }
+      if (k.href) {
+        b = document.createElement('a'); b.href = k.href; b.className = 'pill lg irid'; b.textContent = 'Enter course'; b.setAttribute('aria-label', 'Enter ' + k.course);
+        b.onclick = e => {
+          if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { remember(k.id); return; }
+          e.preventDefault(); RH.go(k.href, { course: k.id, color: k.color, from: card });
+        };
+      }
       else { b = document.createElement('button'); b.type = 'button'; b.className = 'pill lg'; b.disabled = true; b.textContent = 'Coming soon'; b.setAttribute('aria-label', k.course + ', coming soon'); }
       card.append(h, b); card.dataset.i = i; return card;
     }));
@@ -335,8 +354,8 @@ void main(){
     active = a;
     const k = COURSES[a];
     dots.forEach((d, i) => d.setAttribute('aria-current', i === a ? 'true' : 'false'));
-    enterBtn.classList.toggle('off', !k.href);
-    enterBtn.tabIndex = k.href ? 0 : -1;
+    enterBtn.hidden = !k.href;   // Macroeconomics: the card's own "Coming soon" shows, nothing to enter
+    if (k.href) enterBtn.href = k.href;
     enterBtn.setAttribute('aria-label', 'Enter ' + k.course);
     root.style.setProperty('--rh-accent', k.color);
     live.textContent = k.course + (k.href ? '' : ', coming soon') + '. ' + (a + 1) + ' of ' + N + '.';
@@ -438,6 +457,8 @@ void main(){
   let popT = -1e9, popC = [0, 0];
   enterBtn.onclick = e => {
     const k = COURSES[active]; if (!k.href) return;
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // new tab or window: a plain link
+    e.preventDefault();
     const r = enterBtn.getBoundingClientRect();
     const x = e.clientX ? e.clientX - r.left : r.width / 2, y = e.clientY ? e.clientY - r.top : r.height / 2;
     enterBtn.classList.remove('pop'); void enterBtn.offsetWidth; enterBtn.classList.add('pop');

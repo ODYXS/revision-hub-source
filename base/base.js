@@ -127,7 +127,7 @@
       try { sessionStorage.setItem(MORPH, '1'); } catch (e) {}
       location.href = href; return;
     }
-    try { sessionStorage.setItem(ENTER, JSON.stringify({ course: o.course, color: o.color })); } catch (e) {}
+    try { sessionStorage.setItem(ENTER, JSON.stringify({ course: o.course, color: o.color, t: Date.now() })); } catch (e) {}
     skipSwap = true;
     const r = from ? from.getBoundingClientRect() : { left: innerWidth / 2 - 40, top: innerHeight / 2 - 40, width: 80, height: 80 };
     const c = document.createElement('div');
@@ -140,10 +140,12 @@
   }
   // the page swapped out with the cover: the browser's own cross-fade would only repeat it
   addEventListener('pageswap', e => { if (skipSwap && e.viewTransition) e.viewTransition.skipTransition(); });
-  function arrive(selector) {
+  // onMorph(el, transition) runs when a morph lands on el: the page can draw what el should show before the first frame
+  function arrive(selector, onMorph) {
     addEventListener('pagereveal', e => {
       const el = e.viewTransition && document.querySelector(selector); if (!el) return;
       el.style.viewTransitionName = 'course-card';
+      if (onMorph) onMorph(el, e.viewTransition);
       e.viewTransition.finished.finally(() => { el.style.viewTransitionName = ''; });
     });
   }
@@ -152,10 +154,11 @@
   let morphing = false;
   try { morphing = !!sessionStorage.getItem(MORPH); sessionStorage.removeItem(MORPH); } catch (e) {}
   if (morphing && isRh && document.readyState === 'loading') document.write('<link rel="expect" href="#rh-end" blocking="render">');
-  // arriving under a cover: start covered in the course colour, dissolve after the first frames
+  // arriving under a cover: start covered in the course colour, dissolve after the first frames.
+  // A handoff older than 5 s is a leftover (the navigation never happened, or it was undone): ignored.
   let handoff = null;
   try { handoff = JSON.parse(sessionStorage.getItem(ENTER)); sessionStorage.removeItem(ENTER); } catch (e) {}
-  if (handoff && handoff.color && !reduced) {
+  if (handoff && handoff.color && !reduced && Date.now() - (handoff.t || 0) < 5000) {
     root.classList.add('rh-covering'); root.style.setProperty('--rh-cover', handoff.color);
     const uncover = () => requestAnimationFrame(() => requestAnimationFrame(() => {
       root.classList.add('rh-uncover');

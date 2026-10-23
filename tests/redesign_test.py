@@ -252,9 +252,108 @@ async def hub_restore_from_history(b, errs):
         ok(r == ['', '', 0], f'{"fallback" if fallback else "morph"}: back from the course, the hub is itself again {r}')
         await ctx.close()
 
+async def enter_is_a_link(b, errs):
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page(); p.on('pageerror', lambda e: errs.append(str(e)))
+    await p.goto(BASE); await p.wait_for_timeout(900)
+    ok(await p.evaluate("(e => e.tagName === 'A' && e.getAttribute('href') === 'accounting.html')(document.getElementById('enterBtn'))"), 'Enter course is a link to the middle course')
+    try:
+        async with ctx.expect_page(timeout=4000) as pi:
+            await p.click('#enterBtn', modifiers=['Control'])
+        np = await pi.value; await np.wait_for_load_state()
+        ok(np.url.endswith('accounting.html') and not p.url.endswith('accounting.html'), 'Ctrl+click opens the course in a new tab, the hub stays')
+        await np.close()
+    except Exception:
+        ok(False, 'Ctrl+click opens the course in a new tab, the hub stays (no new tab)')
+        if 'accounting' in p.url: await p.goto(BASE); await p.wait_for_timeout(900)   # the click navigated this tab instead
+    await p.click('#next'); await p.wait_for_timeout(1300)
+    ok(await p.get_attribute('#enterBtn', 'href') == 'sgc.html', 'the link follows the middle card')
+    await ctx.close()
+
+async def macro_not_announced(b, errs):
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page()
+    await p.goto(BASE); await p.wait_for_timeout(900)
+    await p.click('#next'); await p.wait_for_timeout(700); await p.click('#next'); await p.wait_for_timeout(1300)   # FA → SGC → Macroeconomics
+    ok('Macroeconomics, coming soon' in await p.inner_text('#live'), 'Macroeconomics announced as coming soon')
+    ok(await p.evaluate("(e => e.hidden && getComputedStyle(e).display === 'none')(document.getElementById('enterBtn'))"), 'no Enter course link on Macroeconomics')
+    await ctx.close()
+
+async def return_morph_has_card(b, errs):
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 860})
+    # the course's hero morphs back into the hub card: a page reveal that carries a view transition, before the room has drawn
+    await ctx.add_init_script("""addEventListener('DOMContentLoaded', () => {
+        const vt = { finished: new Promise(r => setTimeout(r, 400)) }, e = new Event('pagereveal'); e.viewTransition = vt; dispatchEvent(e);
+        const s = document.querySelector('.hit .snap');
+        window.__morph = [s.width ? s.getContext('2d').getImageData(s.width >> 1, s.height >> 1, 1, 1).data[3] : 0, document.querySelector('.hit').style.viewTransitionName, s.style.visibility];
+      })""")
+    p = await ctx.new_page(); await p.goto(BASE); await p.wait_for_timeout(1200)
+    r = await p.evaluate("[...window.__morph, document.querySelector('.hit .snap').style.visibility, document.querySelector('.hit').style.viewTransitionName]")
+    ok(r[0] > 0 and r[1] == 'course-card' and r[2] == 'visible', f'back from a course: the morph lands on the drawn card {r[:3]}')
+    ok(r[3] == '' and r[4] == '', f'once the morph is over, the room takes over {r[3:]}')
+    await ctx.close()
+
+async def carousel_focus_ring(b, errs):
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page()
+    await p.goto(BASE); await p.wait_for_timeout(900)
+    for _ in range(8):
+        await p.keyboard.press('Tab')
+        if await p.evaluate("document.activeElement.id") == 'stage': break
+    ok(await p.evaluate("document.activeElement.id") == 'stage', 'Tab reaches the carousel')
+    ring = await p.evaluate("(s => [s.outlineStyle, s.outlineWidth, s.outlineColor])(getComputedStyle(document.querySelector('.hit')))")
+    # the same ring as every focused control (2.5px in CSS; Chromium reports outline widths snapped, so compare with one)
+    await p.keyboard.press('Shift+Tab')
+    ref = await p.evaluate("(s => [s.outlineStyle, s.outlineWidth, s.outlineColor])(getComputedStyle(document.activeElement))")
+    ok(ring[0] == 'solid' and ring == ref, f'keyboard focus on the carousel rings the middle card like any focused control {ring} vs {ref}')
+    await ctx.close()
+
+async def drift_capped(b, errs):
+    body = fake_reviews({'ccs': 10, 'sgc': 10, 'fa': 10})
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page()
+    await p.route('**/api/reviews', lambda r: r.fulfill(status=200, content_type='application/json', body=body))
+    await p.goto(BASE + '#reviews'); await p.wait_for_timeout(1500)
+    ok(await p.locator('.fb-drift .fb-rev').count() == 12, 'thirty reviews: 12 drift')
+    newest = await p.evaluate("[...document.querySelectorAll('.fb-drift .fb-rev p')].map(e => e.textContent)")
+    ok(sorted(newest) == sorted([f'{c} review {i}' for c in ('ccs', 'sgc', 'fa') for i in range(4)]), 'the 12 that drift are the most recent')
+    ok(await p.locator('button', has_text='Show all 30 reviews').count() == 1, '"Show all 30 reviews" is offered')
+    if await p.locator('button', has_text='Show all 30 reviews').count(): await p.click('button:has-text("Show all 30 reviews")'); await p.wait_for_timeout(200)
+    ok(await p.locator('.fb-drift').count() == 0 and await p.locator('.fb-rev').count() == 12 and await p.locator('button', has_text='Show more').count() == 1,
+       'Show all: the reviews sit still, 12 at a time, with Show more')
+    await ctx.close()
+
+async def dialog_closes_on_back(b, errs):
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page()
+    await p.route('**/api/reviews', lambda r: r.fulfill(status=200, content_type='application/json', body=fake_reviews({'fa': 2})))
+    await p.goto(BASE); await p.wait_for_timeout(800); await p.click('#down'); await p.wait_for_timeout(1500)
+    await p.click('#reviews button:has-text("Leave a review")'); await p.wait_for_timeout(200)
+    ok(await p.locator('.fb-ov').count() == 1, 'the review dialog opens')
+    await p.go_back(); await p.wait_for_timeout(1500)
+    ok(await p.locator('.fb-ov').count() == 0 and await p.locator('#enterBtn').is_visible(), 'Back to the room closes the review dialog')
+    await ctx.close()
+
+async def stale_cover_ignored(b, errs):
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 860})
+    await ctx.add_init_script("addEventListener('DOMContentLoaded', () => { window.__cov = document.documentElement.classList.contains('rh-covering'); })")
+    p = await ctx.new_page(); await p.goto(BASE + 'accounting.html'); await p.wait_for_timeout(300)
+    await p.evaluate("sessionStorage.setItem('rh-enter-v1', JSON.stringify({ course: 'fa', color: '#0f9d6b', t: Date.now() - 10000 }))")
+    await p.reload(); await p.wait_for_timeout(100)
+    ok(await p.evaluate('window.__cov') is False, 'a handoff left over from 10 s ago does not cover the page')
+    await p.evaluate("sessionStorage.setItem('rh-enter-v1', JSON.stringify({ course: 'fa', color: '#0f9d6b', t: Date.now() }))")
+    await p.reload(); await p.wait_for_timeout(100)
+    ok(await p.evaluate('window.__cov') is True, 'a fresh handoff still covers the arrival')
+    await ctx.close()
+
+async def flat_links_go(errs):
+    async with async_playwright() as pw:
+        b2 = await pw.chromium.launch(args=['--disable-webgl', '--disable-3d-apis'])
+        p = await b2.new_page(); p.on('pageerror', lambda e: errs.append('no-gl ' + str(e)))
+        await p.goto(BASE); await p.wait_for_timeout(600)
+        await p.click('.hub-flat .pill[href="accounting.html"]'); await p.wait_for_url('**/accounting.html', timeout=3000)
+        ok(await p.evaluate("!!document.querySelector('link[rel=expect][href=\"#rh-end\"]')"), 'no WebGL: a flat card\'s Enter course goes through the page transition')
+        await b2.close()
+
 CHECKS = [base_inlined, theme_api, hub_page, reviews_view, reviews_error_state, reviews_open_at_top, fa_shell, seed_from_legacy, widgets_on_base, ask_fab_clear_of_controls, fa_overview,
           enter_transition, enter_fallback, enter_reduced_motion,
-          ccs_widgets_on_base, course_page_idle, first_paint_not_held, hub_seeds_legacy_theme, hub_short_screens, ask_fab_clear_of_hero, reviews_drift, hub_restore_from_history]
+          ccs_widgets_on_base, course_page_idle, first_paint_not_held, hub_seeds_legacy_theme, hub_short_screens, ask_fab_clear_of_hero, reviews_drift, hub_restore_from_history,
+          enter_is_a_link, macro_not_announced, return_morph_has_card, carousel_focus_ring, drift_capped, dialog_closes_on_back, stale_cover_ignored]
 
 async def main():
     async with async_playwright() as pw:
@@ -263,6 +362,7 @@ async def main():
             await check(b, errs)
         await b.close()
     await hub_without_webgl(errs)
+    await flat_links_go(errs)
     ok(not errs, f'no JavaScript errors {errs[:3] or ""}')
 
 asyncio.run(main())

@@ -74,7 +74,7 @@
   /* ---------- dialog ---------- */
   function dialog(course) {
     const back = document.activeElement;
-    const close = () => { ov.remove(); document.removeEventListener('keydown', esc, true); back && back.focus && back.focus(); };
+    const close = () => { ov.remove(); document.removeEventListener('keydown', esc, true); removeEventListener('hashchange', close); back && back.focus && back.focus(); };
     const esc = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
     const body = el('div');
     const ov = el('div', { class: 'fb-ov', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Leave a review' },
@@ -82,6 +82,7 @@
     body.append(reviewForm(course, () => { put(body, el('p', { class: 'fb-ok', text: 'Thank you! Your review is now on the site.' })); setTimeout(close, 1600); }));
     ov.addEventListener('click', e => { if (e.target === ov) close(); });
     document.addEventListener('keydown', esc, true);
+    addEventListener('hashchange', close);   // the browser's Back (out of the hub's reviews view, to another course tab) closes it too
     document.body.append(ov);
   }
 
@@ -105,7 +106,7 @@
     const slot = document.querySelector('[data-reviews-slot]');
     const anchor = slot || document.querySelector('.notes') || document.querySelector('main'); if (!anchor) return;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let filter = 'all', shown = 12;
+    let filter = 'all', shown = 12, all = false;   // all: every review in a still list instead of the drifting row
     const sec = el('section', { class: 'fb-hub', id: 'reviews', 'aria-labelledby': 'fbTitle' });
     if (slot) slot.append(sec); else if (anchor.classList.contains('notes')) anchor.parentNode.insertBefore(sec, anchor); else anchor.append(sec);
     const card = (r, cls) => el('article', { class: cls, 'aria-hidden': cls === 'fb-rev-copy' ? 'true' : null },
@@ -118,9 +119,11 @@
       const done = (load().reviewed || {}).all;
       // In the hub's slot, four reviews or more drift by on their own. A second, hidden copy (not .fb-rev)
       // follows the first so the loop has no seam. Fewer reviews, or reduced motion, sit still.
-      const drift = !!slot && !still && list.length >= 4;
-      const rows = el('div', { class: 'fb-list' + (drift ? ' fb-drift' : ''), style: drift ? `--fb-dur:${Math.max(26, list.length * 6.5)}s` : null },
-        (drift ? list : list.slice(0, shown)).map(r => card(r, 'fb-rev')), drift ? list.map(r => card(r, 'fb-rev-copy')) : null);
+      // Only the 12 most recent drift; with more, "Show all" turns the row into the still list.
+      const drift = !!slot && !still && !all && list.length >= 4;
+      const moving = drift ? [...list].sort((a, b) => b.t - a.t).slice(0, 12) : [];
+      const rows = el('div', { class: 'fb-list' + (drift ? ' fb-drift' : ''), style: drift ? `--fb-dur:${Math.max(26, moving.length * 6.5)}s` : null },
+        (drift ? moving : list.slice(0, shown)).map(r => card(r, 'fb-rev')), drift ? moving.map(r => card(r, 'fb-rev-copy')) : null);
       put(sec,
         el('div', { class: 'fb-row' }, el('h2', { id: 'fbTitle', text: 'What students say' }), done ? el('span', { class: 'fb-small', text: 'Thanks for your review ✓' }) : el('button', { class: 'fb-btn main' + (slot ? ' pill lg' : ''), type: 'button', text: 'Leave a review', onclick: () => dialog('all') })),
         !DATA ? el('p', { class: 'fb-empty', text: 'Loading reviews…' }) : DATA.error ? el('p', { class: 'fb-empty', text: 'Reviews are unavailable right now. Try again later.' }) : null,
@@ -130,6 +133,7 @@
         el('div', { class: 'fb-chips' }, [['all', 'All'], ['ccs', 'CCS'], ['sgc', 'SGC'], ['fa', 'Accounting']].map(([k, l]) => el('button', { class: 'fb-chip', type: 'button', 'aria-pressed': String(filter === k), text: l + (st && st[k] ? ` (${st[k].n})` : ''), onclick: () => { filter = k; shown = 12; draw(); } }))),
         DATA && !DATA.error && !list.length ? el('p', { class: 'fb-empty', text: filter === 'all' ? 'No reviews yet. Be the first!' : 'No reviews for this site yet.' }) : null,
         slot ? el('div', { class: 'fb-lane' + (drift ? ' fb-drifting' : '') }, rows) : rows,
+        drift && list.length > moving.length ? el('div', null, el('button', { class: 'fb-btn pill lg', type: 'button', text: `Show all ${list.length} reviews`, onclick: () => { all = true; draw(); } })) : null,
         !drift && list.length > shown ? el('div', null, el('button', { class: 'fb-btn' + (slot ? ' pill lg' : ''), type: 'button', text: 'Show more reviews', onclick: () => { shown += 12; draw(); } })) : null,
         el('p', { class: 'fb-small', text: 'Reviews are posted by visitors and shown as they were written. They are only removed if they are spam or insults.' }));
     };

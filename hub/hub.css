@@ -35,7 +35,10 @@ button,a{font:inherit;color:inherit}
   box-shadow:0 8px 26px -10px color-mix(in oklab, var(--accent) 70%, transparent)}
 .hit .enter-btn.lg::after{opacity:.1}
 .hit .enter-btn.lg:hover::after{opacity:.3}
-.stage.moving .enter-btn,.enter-btn.off{opacity:0;pointer-events:none;transition-duration:.25s}
+.stage.moving .enter-btn{opacity:0;pointer-events:none;transition-duration:.25s}
+.hit .enter-btn[hidden]{display:none}
+/* keyboard focus on the carousel rings the middle card */
+.stage:focus-visible>.hit{outline:2.5px solid var(--ink);outline-offset:4px;border-radius:var(--r,30px)}
 /* click: squash, bounce back past full size, settle; an iridescent ring and a few droplets fly off */
 .enter-btn.pop{animation:pop .8s linear}
 @keyframes pop{
