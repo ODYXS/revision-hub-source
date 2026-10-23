@@ -242,9 +242,9 @@ html.rh[data-mood="day"]{--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;-
 :where(.rh) .acell{height:38px;border-radius:10px;border:0;font-family:var(--f-mono);font-weight:600;font-size:.85rem;cursor:pointer;color:var(--sheet);padding:0;transition:filter .3s var(--ease)}
 :where(.rh) .acell.ok{background:var(--good)} :where(.rh) .acell.no{background:var(--bad)} :where(.rh) .acell.skip{background:var(--rule);color:var(--muted)}
 :where(.rh) .acell:hover{filter:brightness(1.12)}
-:where(.rh) .rv2{background:var(--sheet);border:1px solid var(--rule);border-left:6px solid var(--bad);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+:where(.rh) .rv2{background:var(--sheet);border:1.5px solid var(--rule-strong);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
 :where(.rh) .rv2.ok{background:var(--good-soft);border-color:var(--good)} :where(.rh) .rv2.no{background:var(--bad-soft);border-color:var(--bad)}
-:where(.rh) .rv2.skip{border-left-color:var(--muted)}
+:where(.rh) .rv2.skip{border-style:dashed}   /* right and wrong: tint and border colour; not answered: a dashed border */
 :where(.rh) .rv2.flash{animation:rh-flash 1.4s var(--ease)}
 @keyframes rh-flash{0%{box-shadow:0 0 0 4px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
 :where(.rh) .rvhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
