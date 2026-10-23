@@ -44,18 +44,17 @@ async def shell_api(b, errs):
 async def no_view_motion_inside_a_quiz(b, errs):
     for mood in ('night', 'day'):
         p = await page(b, 1280, mood=mood); await p.goto(BASE + 'accounting.html#mcq'); await p.wait_for_timeout(500)
-        await p.click('.dbtn:has-text("Exam mode")'); await p.wait_for_timeout(500)
-        await p.evaluate("window.__v = document.querySelector('#app > .view')")
-        await p.click('.opt >> nth=0'); await p.wait_for_timeout(60)
-        ok('2 / 30' in await p.inner_text('.label.grow'), f'{mood}: exam mode moves to the next question')
+        await p.evaluate("window.__v = document.querySelector('#app > .view')")   # the MCQ is an exam: every question on one page
+        await p.click('.mq >> nth=0 >> .opt >> nth=0'); await p.click('.mq >> nth=1 >> .opt >> nth=0'); await p.wait_for_timeout(60)
+        ok(await p.locator('.mq .opt.picked').count() == 2, f'{mood}: answers are taken')
         ok(await p.evaluate("document.querySelector('#app > .view') === window.__v && window.__v.getAnimations().length === 0"),
            f'{mood}: answering in a timed test keeps the view still')
-        t = await p.evaluate("getComputedStyle(document.querySelector('.timer')).color"); sh = await p.evaluate(TOKEN + "('--sheet')")
-        ok(contrast(t, sh) >= 4.5, f'{mood}: the timer stays legible ({contrast(t, sh):.2f})')
+        t = await p.evaluate("getComputedStyle(document.querySelector('.fx-clock')).color"); sh = await p.evaluate(TOKEN + "('--sheet')")
+        ok(contrast(t, sh) >= 4.5, f'{mood}: the clock stays legible ({contrast(t, sh):.2f})')
         await p.context.close()
 
 async def active_tab_fully_visible(b, errs):
-    for v in ('trainer', 'flash', 'drills'):
+    for v in ('spot', 'mcq', 'flash'):
         p = await page(b, 360, 740); await p.goto(BASE + 'accounting.html#' + v); await p.wait_for_timeout(500)
         r = await p.evaluate("""() => { const d = document.getElementById('tabs'), t = d.querySelector('[aria-selected=true]'), a = d.getBoundingClientRect(), b = t.getBoundingClientRect(),
             f = d.dataset.fade || ''; return [b.left - (a.left + (f.includes('l') ? 36 : 0)), (a.right - (f.includes('r') ? 36 : 0)) - b.right]; }""")
@@ -78,9 +77,8 @@ async def short_screen_header(b, errs):
         await p.context.close()
 
 # every view of Accounting, opened as far as its study surfaces: (hash, steps to click)
-FA_VIEWS = [('learn', []), ('full', ['.fx-tile .btn >> nth=0', '.btn.primary']), ('cases', ['#app .btn.primary >> nth=0']), ('spot', []),
-            ('trainer', []), ('drills', ['.dbtn >> nth=0']), ('mcq', ['.dbtn >> nth=1']), ('flash', [])]
-CARDS = '.kcard,.chap,.idea,.fx-tile,.fx-sheet,.fx-card,.tacc,.dbtn,.qcard,.face,.kcalc,.sheet'
+FA_VIEWS = [('learn', []), ('full', ['.fx-tile .btn >> nth=0', '.btn.primary']), ('spot', []), ('mcq', []), ('flash', [])]
+CARDS = '.kcard,.chap,.idea,.fx-tile,.fx-sheet,.fx-card,.mq,.tacc,.dbtn,.qcard,.face,.kcalc,.sheet'
 OLD_FACES = ('bitter', 'source sans', 'ibm plex', 'jetbrains', 'archivo', 'bricolage', 'mona sans')
 SURFACES = """card => [...document.querySelectorAll('#app :is(""" + CARDS + """)')].filter(e => e.offsetParent).map(e => { const s = getComputedStyle(e);
     return { c: e.className, bg: s.backgroundColor, sh: s.boxShadow, bf: s.backdropFilter }; })"""
@@ -301,7 +299,7 @@ async def sgc_enter_morph(b, errs):   # SGC is hidden for now: the hub cannot en
     await p.context.close()
 
 # timed tests in exam mode: answer, go back, rest the pointer on the answer you picked
-EXAMS = [('accounting.html#mcq', None, ['.dbtn:has-text("Exam mode")']),
+EXAMS = [('accounting.html#mcq', None, []),
          ('ccs.html#quiz', {'mockInstant': False}, ['button:has-text("Start mock MCQ")']),
          ('sgc.html#quiz', None, ['button:has-text("Start the mixed test")'])]
 
@@ -313,6 +311,7 @@ async def picked_answer_stays_marked_on_hover(b, errs):
         for s in steps: await p.click(s); await p.wait_for_timeout(400)
         await p.click('.opt >> nth=0'); await p.wait_for_timeout(150)
         if await p.locator('button:has-text("Previous"):not([disabled])').count(): await p.click('button:has-text("Previous")'); await p.wait_for_timeout(150)
+        await p.mouse.move(5, 5); await p.wait_for_timeout(700)   # pointer away, transitions over: the picked answer at rest
         rest = await p.evaluate("(s => [s.borderTopColor, s.backgroundColor])(getComputedStyle(document.querySelector('.opt.picked')))")
         await p.hover('.opt.picked'); await p.wait_for_timeout(700)
         hov = await p.evaluate("(s => [s.borderTopColor, s.backgroundColor])(getComputedStyle(document.querySelector('.opt.picked')))")
@@ -325,7 +324,7 @@ def _over(fg, bg):   # an rgba colour laid over an opaque one
     return 'rgb(%d, %d, %d)' % tuple(round(f[i] * a + g[i] * (1 - a)) for i in range(3))
 
 async def right_wrong_pills_readable(b, errs):
-    for site, steps in (('accounting.html#drills', ['.dbtn >> nth=0']), ('ccs.html#drills', ['.dbtn >> nth=0']), ('sgc.html#drills', ['.dbtn >> nth=0'])):
+    for site, steps in (('accounting.html#mcq', ['.mq >> nth=0 >> .opt >> nth=0', '.mq-foot button:has-text("Submit")', 'button:has-text("Submit anyway")']), ('ccs.html#drills', ['.dbtn >> nth=0']), ('sgc.html#drills', ['.dbtn >> nth=0'])):
         for mood in ('day', 'night'):
             p = await page(b, 1280, mood=mood); await p.goto(BASE + site); await p.wait_for_timeout(400)
             for s in steps: await p.click(s); await p.wait_for_timeout(300)
@@ -355,12 +354,66 @@ async def generic_names(b, errs):
             ok(fit[0] <= 1 and fit[1] <= 1, f'{site} {w} px: the full name shows in the top bar, not cut off {fit}')
             await p.context.close()
 
+async def fa_tabs(b, errs):
+    p = await page(b, 1280); await p.goto(BASE + 'accounting.html'); await p.wait_for_timeout(400)
+    tabs = await p.evaluate("[...document.querySelectorAll('#tabs .tab[data-view]')].map(t => [t.dataset.view, t.textContent])")
+    ok(tabs == [['home', 'Overview'], ['learn', 'Learn'], ['full', 'Full cases'], ['spot', 'Spot the error'], ['mcq', 'MCQ'], ['flash', 'Flashcards']], f'Accounting tabs {tabs}')
+    for gone in ('cases', 'trainer', 'drills'):
+        await p.goto(BASE + 'accounting.html#' + gone); await p.wait_for_timeout(250)
+        ok(await p.get_attribute('.tab[data-view=home]', 'aria-selected') == 'true', f'#{gone} (removed) opens the Overview')
+    await p.context.close()
+
+MQ_STATE = "(() => { const s = JSON.parse(localStorage.getItem('it4u-ledger-lab-v1') || '{}'); return s.mcqx || null; })()"
+
+async def fa_mcq_exam(b, errs):
+    p = await page(b, 1280); await p.goto(BASE + 'accounting.html#mcq'); await p.wait_for_timeout(500)
+    await p.evaluate("window.__ev = []; { const t = window.trackEvent; window.trackEvent = (id, ...a) => { window.__ev.push(id); return t && t(id, ...a); }; }")
+    n_tx = await p.locator('.fx-sheet .fx-tx').count(); n_q = await p.locator('.mq').count()
+    ok(n_tx >= 15 and n_q == n_tx * 2 + 10, f'MCQ: the case sheet lists every transaction ({n_tx}) and every question is on the page ({n_q})')
+    before = await p.evaluate("['.bar', '.split', '.pill-ok', '.verdict', '.opt.right', '.opt.wrong', '.score'].filter(s => document.querySelector('#app ' + s))")
+    ok(not before, f'MCQ: no score, bar or correction while answering {before}')
+    await p.click('.mq >> nth=0 >> .opt >> nth=0'); await p.click('.mq >> nth=0 >> .opt >> nth=1'); await p.wait_for_timeout(100)
+    ok(await p.locator('.mq >> nth=0 >> .opt.picked').count() == 1 and await p.locator('.mq .opt.picked').count() == 1, 'MCQ: one answer per question, it can be changed')
+    ok(f'1 / {n_q}' in await p.inner_text('.mq-foot'), 'MCQ: the bar counts the answered questions')
+    await p.click('.fx-tx[data-k="5"]'); await p.wait_for_timeout(250)
+    r = await p.evaluate("[document.querySelector('.mq[data-tn=\"5\"]').getBoundingClientRect().top, parseInt(getComputedStyle(document.documentElement).getPropertyValue('--toph')) || 0]")
+    ok(r[1] <= r[0] < 400, f'MCQ: a transaction in the case sheet leads to its questions {r}')
+    await p.click('.mq-foot button:has-text("Submit")'); await p.wait_for_timeout(150)
+    ok(await p.locator('.mq-foot', has_text='not answered').count() == 1 and not await p.locator('#app .score').count(), 'MCQ: submitting with blanks asks first')
+    await p.click('button:has-text("Submit anyway")'); await p.wait_for_timeout(300)
+    sc = await p.inner_text('#app .score')
+    ok(sc.endswith(f'/ {n_q}'), f'MCQ: the score shows after Submit ({sc})')
+    ok(await p.locator('.mq .opt.right').count() == n_q, 'MCQ: every question shows its right answer')
+    ok(await p.locator('button:has-text("Show the solution")').count() == 1, 'MCQ: the full solution is offered')
+    best = await p.evaluate("JSON.parse(localStorage.getItem('it4u-ledger-lab-v1')).mcqBestPct")
+    ok(best is not None and f'{best}%' in await p.inner_text('#app .mq-result'), f'MCQ: the best % is saved ({best})')
+    ok('fa-mcq' in await p.evaluate('window.__ev'), 'MCQ: finishing is tracked as fa-mcq')
+    await p.context.close()
+
+async def fa_mcq_survives_reload(b, errs):
+    p = await page(b, 1280); await p.goto(BASE + 'accounting.html#mcq'); await p.wait_for_timeout(500)
+    name = await p.inner_text('.fx-sheet .fx-sname')
+    for k in (0, 3, 7): await p.click(f'.mq >> nth={k} >> .opt >> nth=1')
+    picked = await p.evaluate("[...document.querySelectorAll('.mq')].map(m => (m.querySelector('.opt.picked') || {}).textContent || '')")
+    await p.reload(); await p.wait_for_timeout(500)
+    again = await p.evaluate("[...document.querySelectorAll('.mq')].map(m => (m.querySelector('.opt.picked') || {}).textContent || '')")
+    ok(await p.inner_text('.fx-sheet .fx-sname') == name and again == picked and sum(1 for x in again if x) == 3, 'MCQ: a reload keeps the same case and the answers given')
+    await p.context.close()
+
+async def fa_mcq_phone(b, errs):
+    p = await page(b, 390, 844); await p.goto(BASE + 'accounting.html#mcq'); await p.wait_for_timeout(500)
+    ok(await p.locator('.fx-switch .fx-sw').count() == 2 and await p.locator('.fx-sheet').is_visible(), 'MCQ phone: the case sheet first, a switch to the questions')
+    await p.click('.fx-switch .fx-sw >> nth=1'); await p.wait_for_timeout(200)
+    ok(await p.locator('.mq >> nth=0').is_visible() and not await p.locator('.fx-sheet').is_visible(), 'MCQ phone: the questions pane')
+    ok(await p.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0, 'MCQ phone: no horizontal scroll')
+    await p.context.close()
+
 CHECKS = [shell_api, no_view_motion_inside_a_quiz, active_tab_fully_visible, scrolled_dock_rim, short_screen_header,
           fa_views_on_base, fa_calc_docks_opaque, fa_state_survives, full_case_sheet_jump,
           ccs_shell, ccs_seed_from_legacy, ccs_state_survives, ccs_hero_clear_of_ask, ccs_enter_morph,
           sgc_shell, sgc_seed_from_legacy, sgc_state_survives, sgc_diagram_legible, sgc_hero_clear_of_ask, sgc_enter_morph,
           picked_answer_stays_marked_on_hover, right_wrong_pills_readable, theme_control_same_everywhere,
-          generic_names]
+          generic_names, fa_tabs, fa_mcq_exam, fa_mcq_survives_reload, fa_mcq_phone]
 
 async def main():
     async with async_playwright() as pw:

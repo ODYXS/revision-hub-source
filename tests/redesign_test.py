@@ -83,7 +83,7 @@ async def reviews_open_at_top(b, errs):
 async def fa_shell(b, errs):
     ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page(); p.on('pageerror', lambda e: errs.append(str(e)))
     await p.goto(BASE + 'accounting.html'); await p.wait_for_timeout(700)
-    ok(await p.locator('.rh-top .rh-back[href="./"]').count() == 1 and await p.locator('#tabs.dock .tab[data-view]').count() == 9, 'FA: top bar and tabs dock')
+    ok(await p.locator('.rh-top .rh-back[href="./"]').count() == 1 and await p.locator('#tabs.dock .tab[data-view]').count() == 6, 'FA: top bar and tabs dock')
     await p.evaluate("location.hash='mcq'"); await p.wait_for_timeout(900)
     d = await p.evaluate("""(() => { const b = document.querySelector('#tabs .dock-bubble').getBoundingClientRect(), t = document.querySelector('.tab[data-view=mcq]').getBoundingClientRect();
       return Math.abs((b.left + b.right) / 2 - (t.left + t.right) / 2); })()""")
