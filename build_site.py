@@ -64,7 +64,7 @@ def ask_block(out):
     cid, name, ex = ASK[out]
     css = (ROOT / 'ask' / 'ask.css').read_text(encoding='utf-8'); js = (ROOT / 'ask' / 'ask_client.js').read_text(encoding='utf-8')
     return (f'<style data-ask>\n{css}</style>\n<script data-ask data-course="{cid}" data-name="{html.escape(name)}" data-examples="{html.escape(json.dumps(ex, ensure_ascii=False))}">\n{js}</script>\n')
-RH_PAGES = {'index.html'}   # pages already on the liquid-glass base (<html class="rh">); the others keep their old look until migrated
+RH_PAGES = {'index.html', 'accounting.html'}   # pages already on the liquid-glass base (<html class="rh">); the others keep their old look until migrated
 RH_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600'
             '&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400;1,700&display=swap">\n')
@@ -102,11 +102,12 @@ def build():
     subprocess.run(['node', str(ROOT / 'ask' / 'kb_build.js'), str(FN / 'kb.mjs')], check=True)
     for out, head, js, desc, color, letter in SITES:
         h = (ROOT / head).read_text(encoding='utf-8'); code = ''.join((ROOT / f).read_text(encoding='utf-8') for f in js)
-        cut = h.index('<header class="top">')
+        cut = h.index('<header class="top')
         headpart, body = h[:cut], h[cut:]
         title = headpart.split('<title>')[1].split('</title>')[0]
-        o = '<span class="topbtns">'; assert body.count(o) == 1
-        body = body.replace(o, o + f'<a class="themebtn hubbtn" href="./" data-hub aria-label="All courses">{HUB_ICON}<span class="sb-t">All courses</span></a>')
+        if out not in RH_PAGES:   # pages on the base have their own "All courses" pill in the top bar
+            o = '<span class="topbtns">'; assert body.count(o) == 1
+            body = body.replace(o, o + f'<a class="themebtn hubbtn" href="./" data-hub aria-label="All courses">{HUB_ICON}<span class="sb-t">All courses</span></a>')
         meta = ('<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
                 f'<meta name="description" content="{desc}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">'
                 f'<link rel="icon" href="{icon(color, letter)}">'

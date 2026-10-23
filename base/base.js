@@ -34,8 +34,8 @@
     const seg = document.createElement('div');
     seg.className = 'seg'; seg.setAttribute('role', 'radiogroup'); seg.setAttribute('aria-label', 'Theme');
     seg.innerHTML = '<span class="thumb" aria-hidden="true"></span>' +
-      `<button type="button" role="radio" data-mood="night">${MOON}Night</button>` +
-      `<button type="button" role="radio" data-mood="day">${SUN}Day</button>`;
+      `<button type="button" role="radio" data-mood="night" aria-label="Night">${MOON}<span class="seg-t">Night</span></button>` +
+      `<button type="button" role="radio" data-mood="day" aria-label="Day">${SUN}<span class="seg-t">Day</span></button>`;
     const btns = [...seg.querySelectorAll('button')];
     const sync = () => {
       const m = mood();
@@ -92,5 +92,16 @@
     };
   }
 
-  window.RH = { theme, mountThemeControl, bubble, reduced };
+  // A row that scrolls sideways (a tabs dock on a phone) fades at the edge that still has more to show.
+  function scrollFades(el) {
+    const set = () => {
+      const l = el.scrollLeft > 2, r = el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
+      if (l || r) el.dataset.fade = [l && 'l', r && 'r'].filter(Boolean).join(' '); else delete el.dataset.fade;
+    };
+    el.addEventListener('scroll', set, { passive: true });
+    new ResizeObserver(set).observe(el);
+    set();
+  }
+
+  window.RH = { theme, mountThemeControl, bubble, scrollFades, reduced };
 })();

@@ -79,7 +79,30 @@ async def reviews_open_at_top(b, errs):
     ok(await p.evaluate("document.getElementById('backUp').getBoundingClientRect().top") > 0, 'Review & Contact keeps Back to Course in sight')
     await ctx.close()
 
-CHECKS = [base_inlined, theme_api, hub_page, reviews_view, reviews_error_state, reviews_open_at_top]
+async def fa_shell(b, errs):
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page(); p.on('pageerror', lambda e: errs.append(str(e)))
+    await p.goto(BASE + 'accounting.html'); await p.wait_for_timeout(700)
+    ok(await p.locator('.rh-top .rh-back[href="./"]').count() == 1 and await p.locator('#tabs.dock .tab[data-view]').count() == 9, 'FA: top bar and tabs dock')
+    await p.evaluate("location.hash='mcq'"); await p.wait_for_timeout(900)
+    d = await p.evaluate("""(() => { const b = document.querySelector('#tabs .dock-bubble').getBoundingClientRect(), t = document.querySelector('.tab[data-view=mcq]').getBoundingClientRect();
+      return Math.abs((b.left + b.right) / 2 - (t.left + t.right) / 2); })()""")
+    ok(d <= 4, f'FA: bubble sits under the active tab ({d:.1f}px)')
+    await p.click('#themeHost [data-mood=day]'); ok(await p.evaluate("document.documentElement.dataset.mood") == 'day', 'FA: Night/Day control')
+    ok(await p.evaluate("JSON.parse(localStorage.getItem('rh-hub-v1')).last") == 'fa', 'FA remembered as last course')
+    await ctx.close()
+
+async def seed_from_legacy(b, errs):
+    ctx = await b.new_context(color_scheme='light'); p = await ctx.new_page()
+    await p.goto(BASE + 'accounting.html')
+    await p.evaluate("localStorage.clear(); localStorage.setItem('it4u-ledger-lab-v1', JSON.stringify({theme:'dark', trained: 7, mcqBestPct: 80}))")
+    await p.reload(); await p.wait_for_timeout(600)
+    ok(await p.evaluate("document.documentElement.dataset.mood") == 'night', 'old dark theme carries over')
+    s = await p.evaluate("JSON.parse(localStorage.getItem('it4u-ledger-lab-v1'))")
+    ok(s['theme'] == 'dark' and s['trained'] == 7 and s['mcqBestPct'] == 80, 'saved progress untouched')
+    ok('80%' in await p.inner_text('#app'), 'Overview shows the saved MCQ best')
+    await ctx.close()
+
+CHECKS = [base_inlined, theme_api, hub_page, reviews_view, reviews_error_state, reviews_open_at_top, fa_shell, seed_from_legacy]
 
 async def main():
     async with async_playwright() as pw:

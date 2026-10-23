@@ -33,14 +33,12 @@ let S = { fc: {}, drills: {}, mcqBestPct: null, spotBest10: null, trained: 0, st
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
-/* ================= theme ================= */
-function applyTheme() {
-  const r = document.documentElement;
-  if (S.theme === 'system') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', S.theme);
-  $('#themeBtn').textContent = 'Theme: ' + S.theme;
-}
-$('#themeBtn').addEventListener('click', () => { S.theme = { system: 'light', light: 'dark', dark: 'system' }[S.theme]; save(); applyTheme(); });
-applyTheme();
+/* ================= shell: one Night/Day choice for the whole site, tabs dock, last course ================= */
+RH.theme.seed(S.theme);   // first visit on the new design: this site's old dark/light choice carries over (S.theme stays saved)
+RH.mountThemeControl($('#themeHost'));
+const tabsBubble = RH.bubble($('#tabs'));
+RH.scrollFades($('#tabs'));
+try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: 'fa' })); } catch (e) {}
 
 /* ================= router ================= */
 const VIEWS = {};
@@ -52,7 +50,7 @@ function render() {
   document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.view === v)));
   const app = $('#app'); app.replaceChildren();
   const node = VIEWS[v](); node.classList.add('view'); app.append(node);
-  const tab = document.querySelector(`.tab[data-view="${v}"]`); if (tab) tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  const tab = document.querySelector(`.tab[data-view="${v}"]`); if (tab) { tab.scrollIntoView({ block: 'nearest', inline: 'nearest' }); tabsBubble.to(tab); }
 }
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => go(t.dataset.view)));
 window.addEventListener('hashchange', render);
