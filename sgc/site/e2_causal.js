@@ -68,7 +68,7 @@ function renderCLD(d, opt = {}) {
   const state = { cycle: null, shock: null, edge: null, node: null, focus: null };
   const mk = (id, color, user) => s('marker', { id: `${uid}-${id}`, viewBox: '0 0 10 10', refX: '8.5', refY: '5', markerWidth: user ? '9' : '6', markerHeight: user ? '9' : '6', markerUnits: user ? 'userSpaceOnUse' : null, orient: 'auto-start-reverse' },
     s('path', { d: 'M0,0.5 L10,5 L0,9.5 L2.5,5 z', style: `fill:var(--${color})` }));
-  const defs = s('defs', null, mk('def', 'edge'), mk('acc', 'accent'), mk('R', 'rein'), mk('B', 'bal'), mk('lR', 'rein', 1), mk('lB', 'bal', 1));
+  const defs = s('defs', null, mk('def', 'cld-edge'), mk('acc', 'accent'), mk('R', 'rein'), mk('B', 'bal'), mk('lR', 'rein', 1), mk('lB', 'bal', 1));
   const edgeLayer = s('g'), loopLayer = s('g'), nodeLayer = s('g'), shockLayer = s('g', { class: 'shock' });
   svg.append(defs, edgeLayer, loopLayer, nodeLayer, shockLayer);
   const byId = () => Object.fromEntries(d.nodes.map(n => [n[0], n]));

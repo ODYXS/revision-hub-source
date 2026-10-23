@@ -12,8 +12,9 @@ async def base_inlined(b, errs):
     for page in ('', 'ccs.html', 'sgc.html', 'accounting.html'):
         await p.goto(BASE + page); await p.wait_for_timeout(300)
         ok(await p.evaluate("!!document.querySelector('style[data-base]') && typeof RH === 'object' && typeof RH.theme.set === 'function'"), f'{page or "hub"}: base inlined')
-    await p.goto(BASE + 'sgc.html'); await p.wait_for_timeout(200)
-    ok(await p.evaluate("!document.documentElement.classList.contains('rh') && !document.documentElement.dataset.mood"), 'sgc not migrated: no rh class, no data-mood')
+    for page in ('', 'ccs.html', 'sgc.html', 'accounting.html'):
+        await p.goto(BASE + page); await p.wait_for_timeout(200)
+        ok(await p.evaluate("document.documentElement.classList.contains('rh') && !!document.documentElement.dataset.mood"), f'{page or "hub"}: on the base (html.rh, a mood)')
     await ctx.close()
 
 async def theme_api(b, errs):

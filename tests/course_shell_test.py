@@ -235,9 +235,71 @@ async def enter_morph(b, course, url, name):
 async def ccs_enter_morph(b, errs):
     await enter_morph(b, 'ccs', 'ccs.html', 'CCS')
 
+async def sgc_shell(b, errs):
+    await course_shell(b, 'sgc.html', 'SGC', 8, 'loops', 'sgc')
+    p = await page(b, 1280); await p.goto(BASE + 'sgc.html'); await p.wait_for_timeout(500)
+    ok(await p.locator('#tabs .tab.star[data-view=loops]').count() == 1, 'SGC: the Causal diagrams tab keeps its dot')
+    await p.context.close()
+
+async def sgc_seed_from_legacy(b, errs):
+    p = await page(b, 1280, color_scheme='dark'); await p.goto(BASE + 'sgc.html')
+    await p.evaluate("localStorage.clear(); localStorage.setItem('sgc-loop-lab-v1', JSON.stringify({theme:'light', loopBest: 9}))")
+    await p.reload(); await p.wait_for_timeout(600)
+    ok(await p.evaluate("document.documentElement.dataset.mood") == 'day', 'SGC: old light theme carries over')
+    s = await p.evaluate("JSON.parse(localStorage.getItem('sgc-loop-lab-v1'))")
+    ok(s['theme'] == 'light' and s['loopBest'] == 9, 'SGC: saved progress untouched')
+    ok('9' in await p.inner_text('.tiles .tile:nth-child(4) .v'), 'SGC: Overview shows the saved loop streak')
+    await p.context.close()
+
+# a builder the student extended: the course seed plus one variable and one link of their own
+SGC_SAVED = {'theme': 'system', 'loopBest': 4, 'builder': {
+    'nodes': [['n1', 'Global average temperature', 'env', 150, 70], ['n2', 'Indoor temperatures', 'soc', 430, 70], ['n3', 'Air-conditioning use', 'soc', 430, 230],
+              ['n4', 'CO₂ emissions', 'env', 150, 230], ['n5', 'Urban greening', 'env', 700, 150]],
+    'edges': [['n1', 'n2', 1], ['n2', 'n3', 1, {'bend': 26}], ['n3', 'n2', -1, {'bend': 26}], ['n3', 'n4', 1], ['n4', 'n1', 1], ['n5', 'n1', -1]]}}
+SGC_TO_BUILDER = ['.subtabs .chip:has-text("Build your own")']
+SGC_NODE, SGC_EDGES = 'Urban greening', 6
+
+async def sgc_state_survives(b, errs):
+    p = await page(b, 1280)
+    await p.add_init_script("localStorage.setItem('sgc-loop-lab-v1', " + json.dumps(json.dumps(SGC_SAVED)) + ")")
+    await p.goto(BASE + 'sgc.html#loops'); await p.wait_for_timeout(400)
+    for s in SGC_TO_BUILDER:
+        await p.click(s); await p.wait_for_timeout(300)
+    labels = await p.evaluate("[...document.querySelectorAll('.canvas .cld-node text')].map(t => t.textContent).join('|')")
+    ok(SGC_NODE in labels, f'SGC: the saved builder reloads with its own variable ({labels[:80]})')
+    ok(await p.locator('.canvas .cld-edge').count() == SGC_EDGES, 'SGC: and with its links')
+    await p.context.close()
+
+async def sgc_diagram_legible(b, errs):
+    for mood in ('night', 'day'):
+        p = await page(b, 1280, mood=mood); await p.goto(BASE + 'sgc.html#loops'); await p.wait_for_timeout(400)
+        await p.click('.subtabs .chip:has-text("Explore the course diagrams")'); await p.wait_for_timeout(500)
+        canvas = await p.evaluate("getComputedStyle(document.querySelector('.canvas')).backgroundColor")
+        ok(canvas.startswith('rgb(') or canvas.endswith(', 1)'), f'{mood}: the diagram sits on an opaque panel ({canvas})')
+        stroke = await p.evaluate("getComputedStyle(document.querySelector('.cld-edge path.vis')).stroke")
+        ok(stroke.startswith('rgb(') and contrast(stroke, canvas) >= 3, f'{mood}: links are solid and visible ({stroke}, {contrast(stroke, canvas):.2f})')
+        head = await p.evaluate("getComputedStyle(document.querySelector('.canvas marker[id$=\"-def\"] path')).fill")
+        ok(head.startswith('rgb(') and contrast(head, canvas) >= 3, f'{mood}: arrowheads are solid and visible ({head}, {contrast(head, canvas):.2f})')
+        strips = await p.evaluate("['env','soc','eco'].map(k => { const r = document.querySelector('.cld-node.' + k + ' rect.strip'); return r && getComputedStyle(r).fill; })")
+        ok(all(strips) and len(set(strips)) == 3, f'{mood}: environmental, social and economic strips keep three colours {strips}')
+        badges = await p.evaluate("""[...document.querySelectorAll('.loopbadge')].map(g => [getComputedStyle(g.querySelector('text')).fill, getComputedStyle(g.querySelector('.lbg')).fill])""")
+        low = [round(contrast(t, f), 2) for t, f in badges if contrast(t, f) < 4.5]
+        ok(badges and not low, f'{mood}: loop badges readable ({len(badges)} badges, low {low})')
+        signs = await p.evaluate("""[...document.querySelectorAll('.cld-edge')].slice(0, 6).map(e => [getComputedStyle(e.querySelector('text.sgn')).fill, getComputedStyle(e.querySelector('.sbg')).fill])""")
+        low = [round(contrast(t, f), 2) for t, f in signs if contrast(t, f) < 4.5]
+        ok(signs and not low, f'{mood}: link signs readable (low {low})')
+        await p.context.close()
+
+async def sgc_hero_clear_of_ask(b, errs):
+    await hero_clear_of_ask(b, 'sgc.html', 'SGC', '#hero a, #hero button')
+
+async def sgc_enter_morph(b, errs):
+    await enter_morph(b, 'sgc', 'sgc.html', 'SGC')
+
 CHECKS = [shell_api, no_view_motion_inside_a_quiz, active_tab_fully_visible, scrolled_dock_rim, short_screen_header,
           fa_views_on_base, fa_calc_docks_opaque, fa_state_survives, full_case_sheet_jump,
-          ccs_shell, ccs_seed_from_legacy, ccs_state_survives, ccs_hero_clear_of_ask, ccs_enter_morph]
+          ccs_shell, ccs_seed_from_legacy, ccs_state_survives, ccs_hero_clear_of_ask, ccs_enter_morph,
+          sgc_shell, sgc_seed_from_legacy, sgc_state_survives, sgc_diagram_legible, sgc_hero_clear_of_ask, sgc_enter_morph]
 
 async def main():
     async with async_playwright() as pw:

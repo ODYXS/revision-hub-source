@@ -33,14 +33,9 @@ let S = { fc: {}, drills: {}, quizBest: null, tests: [], builder: null, loopStre
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
-/* ================= theme ================= */
-function applyTheme() {
-  const r = document.documentElement;
-  if (S.theme === 'system') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', S.theme);
-  $('#themeBtn').textContent = 'Theme: ' + S.theme;
-}
-$('#themeBtn').addEventListener('click', () => { S.theme = { system: 'light', light: 'dark', dark: 'system' }[S.theme]; save(); applyTheme(); });
-applyTheme();
+/* ================= shell: one Night/Day choice for the whole site, tabs dock, last course ================= */
+// the old dark/light choice carries over once (S.theme stays saved); the hub's card morphs into the Overview hero
+const shell = RH.shell({ course: 'sgc', color: '#c23a7c', legacyTheme: S.theme, hero: '#hero' });
 
 /* ================= router ================= */
 const VIEWS = {};
@@ -49,10 +44,9 @@ function go(v) { if (location.hash.slice(1) === v) render(); else location.hash 
 function render() {
   cleanup.forEach(f => f()); cleanup = []; keyHandler = null;
   let v = location.hash.slice(1); if (!VIEWS[v]) v = 'home';
-  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.view === v)));
   const app = $('#app'); app.replaceChildren();
   const node = VIEWS[v](); node.classList.add('view'); app.append(node);
-  const tab = document.querySelector(`.tab[data-view="${v}"]`); if (tab) tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  shell.show(v, node);
 }
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => go(t.dataset.view)));
 window.addEventListener('hashchange', render);
