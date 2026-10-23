@@ -343,11 +343,24 @@ async def theme_control_same_everywhere(b, errs):
         ok(sh == 'none', f'{site or "hub"}: the Night/Day control carries no extra ring from the site styles ({sh[:40]})')
         await p.context.close()
 
+async def generic_names(b, errs):
+    for site, name in (('accounting.html', 'Financial Accounting'), ('ccs.html', 'Composition & Communication Skills')):
+        p = await page(b, 1280); await p.goto(BASE + site); await p.wait_for_timeout(400)
+        r = await p.evaluate("[document.title, document.querySelector('.rh-brand b').textContent, document.querySelectorAll('.rh-brand span').length, document.querySelector('.site-foot').dataset.shareTitle]")
+        ok(r == [name, name, 0, name], f'{site}: named "{name}" everywhere a student sees the site name {r}')
+        await p.context.close()
+        for w in (360, 390):
+            p = await page(b, w, 740); await p.goto(BASE + site); await p.wait_for_timeout(400)
+            fit = await p.evaluate("(e => [e.scrollWidth - e.clientWidth, e.scrollHeight - e.clientHeight, e.getBoundingClientRect().height])(document.querySelector('.rh-brand b'))")
+            ok(fit[0] <= 1 and fit[1] <= 1, f'{site} {w} px: the full name shows in the top bar, not cut off {fit}')
+            await p.context.close()
+
 CHECKS = [shell_api, no_view_motion_inside_a_quiz, active_tab_fully_visible, scrolled_dock_rim, short_screen_header,
           fa_views_on_base, fa_calc_docks_opaque, fa_state_survives, full_case_sheet_jump,
           ccs_shell, ccs_seed_from_legacy, ccs_state_survives, ccs_hero_clear_of_ask, ccs_enter_morph,
           sgc_shell, sgc_seed_from_legacy, sgc_state_survives, sgc_diagram_legible, sgc_hero_clear_of_ask, sgc_enter_morph,
-          picked_answer_stays_marked_on_hover, right_wrong_pills_readable, theme_control_same_everywhere]
+          picked_answer_stays_marked_on_hover, right_wrong_pills_readable, theme_control_same_everywhere,
+          generic_names]
 
 async def main():
     async with async_playwright() as pw:

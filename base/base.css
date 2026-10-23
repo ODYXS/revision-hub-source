@@ -143,6 +143,9 @@ html.rh[data-mood="day"]{--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;-
   :where(.rh) .rh-top .pill{padding:8px 11px}
   :where(.rh) .rh-top .rh-t,:where(.rh) .rh-top .sb-t,:where(.rh) .rh-top .seg-t{display:none}
   :where(.rh) .rh-top .seg[role="radiogroup"] button{padding:7px 10px}
+  /* the course name takes two short lines rather than being cut off */
+  :where(.rh) .rh-brand{white-space:normal;align-self:center}
+  :where(.rh) .rh-brand b{font-size:.84rem;line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
 }
 /* dialogs (floating glass, nearly opaque so text stays easy to read) and the share dialog of the course sites */
 :where(.rh) .share-ov{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;
