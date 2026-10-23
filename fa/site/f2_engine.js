@@ -34,16 +34,8 @@ try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
 /* ================= shell: one Night/Day choice for the whole site, tabs dock, last course ================= */
-RH.theme.seed(S.theme);   // first visit on the new design: this site's old dark/light choice carries over (S.theme stays saved)
-RH.mountThemeControl($('#themeHost'));
-const tabsBubble = RH.bubble($('#tabs'));
-RH.scrollFades($('#tabs'));
-try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: 'fa' })); } catch (e) {}
-RH.arrive('#hero');   // from the hub's Enter course, its card morphs into the Overview hero
-$('.rh-back').addEventListener('click', e => {
-  if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // new tab or window: a plain link
-  e.preventDefault(); RH.go('./', { course: 'fa', color: '#0f9d6b', from: document.getElementById('hero') });
-});
+// the old dark/light choice carries over once (S.theme stays saved); the hub's card morphs into the Overview hero
+const shell = RH.shell({ course: 'fa', color: '#0f9d6b', legacyTheme: S.theme, hero: '#hero' });
 
 /* ================= router ================= */
 const VIEWS = {};
@@ -52,10 +44,9 @@ function go(v) { if (location.hash.slice(1) === v) render(); else location.hash 
 function render() {
   cleanup.forEach(f => f()); cleanup = []; keyHandler = null;
   let v = location.hash.slice(1); if (v === 'case') v = 'full'; if (!VIEWS[v]) v = 'home'; window.scrollTo(0, 0);
-  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.view === v)));
   const app = $('#app'); app.replaceChildren();
   const node = VIEWS[v](); node.classList.add('view'); app.append(node);
-  const tab = document.querySelector(`.tab[data-view="${v}"]`); if (tab) { tab.scrollIntoView({ block: 'nearest', inline: 'nearest' }); tabsBubble.to(tab); }
+  shell.show(v, node);
 }
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => go(t.dataset.view)));
 window.addEventListener('hashchange', render);

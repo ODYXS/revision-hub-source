@@ -171,5 +171,41 @@
     document.querySelectorAll('.rh-cover').forEach(c => c.remove());
   });
 
-  window.RH = { theme, mountThemeControl, bubble, scrollFades, go, arrive, reduced };
+  // ---------- course shell ----------
+  // One call wires a course page's header: the shared Night/Day control (seeded once from the site's old choice),
+  // the tabs dock with its bubble and edge fades, the hub's memory of this course, the morph target and All courses.
+  // show() marks the active tab, keeps it clear of the edge fades, and lets a new view rise in when the tab changes.
+  function shell({ course, color, legacyTheme, hero }) {
+    theme.seed(legacyTheme);
+    const tabs = document.getElementById('tabs'), host = document.getElementById('themeHost');
+    if (host) mountThemeControl(host);
+    const jelly = tabs && bubble(tabs);
+    if (tabs) scrollFades(tabs);
+    try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: course })); } catch (e) {}
+    arrive(hero);
+    const back = document.querySelector('.rh-back');
+    if (back) back.addEventListener('click', e => {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // new tab or window: a plain link
+      e.preventDefault(); go('./', { course, color, from: document.querySelector(hero) });
+    });
+    let shown = null, cur = null;
+    const reveal = () => {   // the active tab in full, past the 36 px fade on a dock that scrolls
+      if (!cur || !tabs) return;
+      const a = tabs.getBoundingClientRect(), r = cur.getBoundingClientRect(), pad = 40;
+      if (r.left < a.left + pad) tabs.scrollLeft -= a.left + pad - r.left;
+      else if (r.right > a.right - pad) tabs.scrollLeft += r.right - (a.right - pad);
+    };
+    if (document.fonts) document.fonts.ready.then(reveal);   // the web fonts widen the tabs once they arrive
+    return {
+      show(view, node) {
+        cur = null;
+        document.querySelectorAll('.tab[data-view]').forEach(t => { const on = t.dataset.view === view; t.setAttribute('aria-selected', String(on)); if (on) cur = t; });
+        if (cur) { reveal(); jelly.to(cur); }
+        if (node && shown !== null && view !== shown) node.classList.add('rh-view-in');
+        shown = view;
+      },
+    };
+  }
+
+  window.RH = { theme, mountThemeControl, bubble, scrollFades, go, arrive, shell, reduced };
 })();
