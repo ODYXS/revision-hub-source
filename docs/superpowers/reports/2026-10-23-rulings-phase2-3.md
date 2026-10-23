@@ -1,0 +1,63 @@
+# Decisions taken during phases 2 and 3 (liquid-glass redesign)
+
+Every call made on your behalf while building, with what it costs if it was the wrong call, and the small findings left for later.
+Copied from the progress logs (`.superpowers/sdd/…/progress.md`).
+
+## Phase 2
+
+### Rulings
+
+- Task 1: Ruling: show() keeps the active tab clear of the fades by setting the dock's scrollLeft itself (40 px pad) and again once web fonts load, instead of tab.scrollIntoView({inline:'nearest'}) — scrollIntoView ran before Geist arrived, the tabs then widened and the MCQ/Drills tab ended 70 px under the right fade (test showed it) — cost if wrong: none visible, scroll-padding-inline:40px is still set for keyboard focus.
+- Task 1: Ruling: short screens (max-height 500px) put the top bar and the tabs dock in one row (labels hidden, icons kept) rather than two shrunk rows — the plan fixes only "≤ 100 px"; one row leaves ~56 px of a 360 px-tall phone to the header instead of ~96 — cost if wrong: a CSS block in base.css.
+- Task 1: Ruling: .tally, .track, .dot, .seg/.segb and .switch stay in the site heads (not moved to the base) — the hub has #track and .dot of its own and the plan's list leaves them out — cost if wrong: a few duplicated lines per site.
+- Task 1: Ruling: the base's .qcard is content glass (--card + --card-shadow) from now on — Task 2 lists .qcard as content glass and the block lives in the base after Task 1 — cost if wrong: one rule.
+- Task 2: Ruling: added a content-glass check (study cards use --card + --card-shadow, no backdrop blur, no glass card inside a glass card) to fa_views_on_base, plus fa_calc_docks_opaque — the plan's font/ledger checks already passed on the phase-1 head, so they could not show RED; the glass check is what the restyle changes — cost if wrong: a stricter test.
+- Task 2: Ruling: the iridescent hover rim for option tiles, drill tiles, chips, case dots and pane switches is one base rule over .opt/.dbtn/.chip/.fx-dot/.fx-sw (CCS/SGC reuse the same class names) — cost if wrong: a selector list in base.css.
+- Task 2: Ruling: the full-case score bar and phone pane switch became floating glass (78% room + blur) instead of the opaque room colour, so the green glow does not show a hard band behind them — one extra backdrop blur on that view only — cost if wrong: two declarations.
+- Task 3: Ruling: added full_case_sheet_jump to course_shell_test.py (card in view 250 ms after the click, below the score bar; only the chosen sheet item lights up) at 1280×900 and 1440×760 — the existing full_cases check fails only on timing, so it could not show RED/GREEN deterministically — cost if wrong: one extra check.
+- Task 4: Ruling: ccs_seed_from_legacy checks the saved best on the Quiz tab ("Best: 72%"), not on Today — CCS's Today has no quizBest tile (it shows the best mock), so the plan's "Today shows 72%" could not hold — cost if wrong: none, same saved value checked where the app shows it.
+- Task 4: Ruling: ccs_hero_clear_of_ask checks '.hero a, .hero button' (the hero and the countdown card beside it) — the CCS hero card itself has no buttons, so '#hero …' would test nothing; "Start a mock MCQ" collided at 390×844 and, once reordered, at 360×740, so on phones it sits on the right of its card (the phone Ask AI button is a small circle bottom-left) — cost if wrong: one alignment rule.
+- Task 4: Ruling: fixed a phase-1 base defect found in the CCS sweep — on a scrolled tabs dock the .lg::before rim scrolled with the tabs and drew an arc mid-dock (CCS #lab at 390); the tabs dock now draws its rim as an inset shadow ring; test scrolled_dock_rim (CCS + Accounting) RED→GREEN — cost if wrong: the dock's rim is a plain ring, not the conic sheen.
+- Task 4: Ruling: the CCS caret sits lower (bottom −.78em, line-height 1) so it reads as an insertion mark under the verb instead of touching the "e" — cost if wrong: one value.
+- Task 5: Ruling: e2_causal.js changed after all — the default arrowhead marker is built as `fill:var(--${color})` with 'edge', so after joining the base it read the glass rim (white 95% in Day: invisible); now 'cld-edge'. sgc_diagram_legible gained an arrowhead check (Night 17.13 → solid, Day 1.07 → solid), RED→GREEN — cost if wrong: none, one argument.
+- Task 5: Ruling: the SGC brand keeps its loop logo (two arcs in plum and green) inside .rh-brand — cost if wrong: one svg.
+- Task 5: Ruling: SGC Day legend shades darkened so loop badges and signs reach 4.5:1 on their tints (rein #a64a08, bal #0d6d6a, env #22783f, soc #b5303f, eco #22609f); Night keeps the old dark values — cost if wrong: slightly deeper orange/teal than the old light theme.
+- Task 6: Ruling: RH.arrive('.hit', onMorph) is called from hub.js instead of the template's head script — the callback needs the hub's drawing code; on a morph arrival the first paint is held until the document is parsed (rel=expect), so hub.js has run before pagereveal — cost if wrong: the morph back lands on the bare frame as before.
+- Task 6: Ruling: carousel_focus_ring compares the middle card's ring with the ring of any focused control instead of the literal "2.5px" — Chromium reports every 2.5px outline (the base focus ring included) as 2px, at 1× and 2× — cost if wrong: none, same CSS value.
+- Task 6: Ruling: "the flat-card fallback adds its scroll listener once" already held (goFlat returns early once flat), so no change there; flat links now go through RH.go (test flat_links_go) — cost if wrong: none.
+- Task 6: Ruling: the new hub tests fail cleanly instead of aborting the suite (expect_page with a 4 s timeout; the Show-all click only when the button exists) so every RED could be seen — cost if wrong: none.
+- Final: Ruling: reviewer's "declined to judge" — rim spinning under a resting pointer (plan requires hover rim; stands), Space on the Enter link (standard link; stands), quiz in progress not saved across reloads (pre-existing; stands), dormant i18n mount point (spec keeps i18n off; stands), 5 s handoff on slow connections (graceful; stands), two blurs on the full case (earlier ruling), SGC Day legend (earlier ruling), Show all kept across filters (stands), one-row header at ≤500 px tall (layout viewport, keyboard does not trigger it; stands), hero order on phones (phase-1 pattern; stands), no carousel ring without WebGL (flat links are focusable; stands), color-mix on iOS ≤16.1 (phase-1; stands), legacy data-theme star rules (deferred minor) — cost if wrong: small polish items.
+
+### Deferred minors
+
+- Final: minor (deferred): conflicting old themes on two sites — the pre-paint seed checks FA, CCS, SGC in that order instead of the current page's own key first.
+- Final: minor (deferred): the view entrance's transform makes the view the containing block of the docked calculator for 0.35 s (#spot at 390 px, calculator open).
+- Final: minor (deferred): CCS flashcard faces lost overflow:auto (no card overflows today).
+- Final: minor (deferred): dead CSS in fa/site/h_head.html @media (hover:none) .tab padding.
+- Final: minor (deferred): test gaps — no_view_motion_inside_a_quiz, active_tab_fully_visible and short_screen_header cover Accounting only (checked by hand on CCS/SGC by the reviewer).
+- Final: minor (deferred): fb/feedback.css lines 4-5 — legacy data-theme dark rules are dead now every page is html.rh; under a dark system they still set --fb-star #f5b83d instead of #f0b23c (same gold to the eye).
+- Final: minor (deferred): when the browser skips a cross-document view transition (hidden tab or pane), Chrome logs 'Uncaught (in promise) AbortError: Transition was skipped' once per navigation; navigation itself works. A ready.catch(() => {}) in RH.arrive and on pageswap would silence it.
+
+## Phase 3
+
+### Rulings
+
+- Task 1: Ruling: a returning student whose last course was SGC lands on Financial Accounting (the hub only reopens on a course that can be entered — existing rule); sgc_enter_morph now pins that instead of "SGC hidden on the hub" (covered by sgc_not_available) — cost if wrong: one test line.
+- Task 1: Ruling: the drawn card's label shrinks to fit a narrow card ("Not available at the moment" at 360 px) — cost if wrong: one measureText.
+- Task 2: Ruling: on phones (≤ 560 px) the course name wraps onto two smaller lines instead of being cut off ("Composition & C…") — the user asked for these full names; cost if wrong: one CSS block.
+- Task 3: Ruling: the removed views' generators and data (GEN, MCQ_GEN, DRILLS, the trainer's helpers) stay in the source for now; only their views and tabs go — less risk of breaking a shared helper; cost if wrong: dead code in the page (deferred cleanup).
+- Task 3: Ruling: the MCQ questions are the mini-case set (2 per transaction + 10 balance-sheet amounts, 40-48 questions), seeded with the case (seed+7) so answers can be restored — cost if wrong: question count.
+- Task 3: Ruling: tests updated on purpose: fa_shell 9→6 tabs; fa_views_on_base, active_tab_fully_visible, no_view_motion_inside_a_quiz (now answers in the new MCQ, the clock checked instead of the timer), picked_answer_stays_marked_on_hover (pointer moved away before reading the resting state), right_wrong_pills_readable (FA pills read on the MCQ result).
+- Task 4: Ruling: "a question from the PDFs" = same stem AND same right answer as an entry of QUIZ — 24 original questions share a generic stem ("Choose the correct sentence.") with a PDF question but none shares the answer — cost if wrong: if the user meant to drop those stems too, 24 questions to remove.
+- Task 4: Ruling: the CCS Learn chapters keep the key-card content word for word (title, "must know" as the rule, table, bullets); no new course content written — cost if wrong: chapters are shorter than Accounting's.
+- Task 4: Ruling: tests updated on purpose: ccs_shell 7→5 tabs; right_wrong_pills (CCS pills read in the practice quiz); scrolled_dock_rim (CCS #essay, FA #flash, since #lab and the old FA mcq menu are gone).
+- Task 5: Ruling: SGC's Overview is left as it is — SGC is hidden for now (the user's choice), so it is not reworked — cost if wrong: one more Overview to redo when SGC comes back.
+- Task 5: Ruling: "Reset progress" stays, as a small button at the end of the progress line — it is the only way to erase a device's progress — cost if wrong: one button.
+- Task 5: Ruling: tests updated on purpose: ccs_state_survives reads the best mock in .progress; ccs_hero_clear_of_ask checks #hero (no .hero grid any more).
+- Task 6: Ruling: closing animates too (shrinks back, 0.22 s) — the reverse of the requested opening; reduced motion: instant both ways — cost if wrong: 0.22 s before the panel is gone.
+- Task 6: Ruling: ask_ai_test given the animation's time on purpose (Escape check after 450 ms, phone full-screen check after 700 ms).
+- Task 7: Ruling: the card morph, its render hold (rel=expect) and the colour-cover fallback are removed — one movement for every browser, and the "Transition was skipped" console errors go with them — cost if wrong: the morph would have to come back.
+- Task 7: Ruling: the melt starts on the click itself (with the button's bounce) and the course opens 0.7 s later; the test allows 1.5 s because headless Chromium draws the WebGL room in software and delays timers — cost if wrong: a slightly longer wait on slow phones.
+- Task 7: Ruling: tests replaced on purpose: enter_transition, enter_fallback, enter_reduced_motion, return_morph_has_card, stale_cover_ignored, hub_restore_from_history, flat_links_go and enter_morph (course_shell) now check the cascade, the reverse, reduced motion, a stale handoff and the history restore.
+
+Phase 3's independent review is still running; its findings will be added here.
