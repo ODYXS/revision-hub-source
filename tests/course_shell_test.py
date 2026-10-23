@@ -293,8 +293,12 @@ async def sgc_diagram_legible(b, errs):
 async def sgc_hero_clear_of_ask(b, errs):
     await hero_clear_of_ask(b, 'sgc.html', 'SGC', '#hero a, #hero button')
 
-async def sgc_enter_morph(b, errs):
-    await enter_morph(b, 'sgc', 'sgc.html', 'SGC')
+async def sgc_enter_morph(b, errs):   # SGC is hidden for now: the hub cannot enter it, even when it was the last course
+    p = await page(b, 1280); await p.goto(BASE)
+    await p.evaluate("localStorage.setItem('rh-hub-v1', JSON.stringify({last:'sgc'}))"); await p.reload(); await p.wait_for_timeout(900)
+    ok(await p.get_attribute('#enterBtn', 'aria-label') == 'Enter Financial Accounting' and await p.locator('#enterBtn').is_visible(),
+       'SGC last entered: the hub reopens on a course that can be entered (Financial Accounting)')
+    await p.context.close()
 
 # timed tests in exam mode: answer, go back, rest the pointer on the answer you picked
 EXAMS = [('accounting.html#mcq', None, ['.dbtn:has-text("Exam mode")']),

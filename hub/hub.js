@@ -6,8 +6,8 @@
   const COURSES = [
     { id: 'ccs', course: 'Composition & Communication Skills', color: '#3d5cff', href: 'ccs.html' },
     { id: 'fa', course: 'Financial Accounting', color: '#0f9d6b', href: 'accounting.html' },
-    { id: 'sgc', course: 'Societal and Global Challenges', color: '#c23a7c', href: 'sgc.html' },
-    { id: 'macro', course: 'Macroeconomics', color: '#d99a1e', href: null },
+    { id: 'sgc', course: 'Societal and Global Challenges', color: '#c23a7c', href: null, soon: 'Not available at the moment' },   // hidden for now: sgc.html stays online
+    { id: 'macro', course: 'Macroeconomics', color: '#d99a1e', href: null, soon: 'Coming soon' },
   ];
   const MOODS = {
     night: { room: '#0a0d1a', ink: '#f1f3fb', muted: '#a3abc6', day: 0 },
@@ -100,6 +100,8 @@
     c.lineWidth = 1.2; rr(c, x + 0.6, y + 0.6, w - 1.2, h - 1.2, r - 0.6); c.stroke();
     if ('letterSpacing' in c) c.letterSpacing = '-0.16px';
     c.font = '600 16px "Geist"'; c.fillStyle = open ? md.ink : md.muted;
+    const tw = c.measureText(label).width;   // a long label ("Not available at the moment") shrinks to fit a narrow card
+    if (tw > w - 28) c.font = `600 ${Math.floor(16 * (w - 28) / tw)}px "Geist"`;
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(label, x + w / 2, y + h / 2 + 1);
     plainFont(c);
   }
@@ -121,7 +123,7 @@
     c.textAlign = 'center'; c.textBaseline = 'top'; c.fillStyle = md.ink;
     for (const l of lines) { c.fillText(l, w / 2, y); y += lh; }
     plainFont(c);
-    drawPill(c, bp, h - bp - BTN_H, w - 2 * bp, BTN_H, k.href ? 'Enter course' : 'Coming soon', md, !!k.href);
+    drawPill(c, bp, h - bp - BTN_H, w - 2 * bp, BTN_H, k.href ? 'Enter course' : k.soon, md, !!k.href);
     c.textAlign = 'left';
   }
 
@@ -325,7 +327,7 @@ void main(){
           e.preventDefault(); RH.go(k.href, { course: k.id, color: k.color, from: card });
         };
       }
-      else { b = document.createElement('button'); b.type = 'button'; b.className = 'pill lg'; b.disabled = true; b.textContent = 'Coming soon'; b.setAttribute('aria-label', k.course + ', coming soon'); }
+      else { b = document.createElement('button'); b.type = 'button'; b.className = 'pill lg'; b.disabled = true; b.textContent = k.soon; b.setAttribute('aria-label', k.course + ', ' + k.soon.toLowerCase()); }
       card.append(h, b); card.dataset.i = i; return card;
     }));
     requestAnimationFrame(() => flatRow.children[active] && flatRow.children[active].scrollIntoView({ inline: 'center', block: 'nearest' }));
@@ -354,11 +356,11 @@ void main(){
     active = a;
     const k = COURSES[a];
     dots.forEach((d, i) => d.setAttribute('aria-current', i === a ? 'true' : 'false'));
-    enterBtn.hidden = !k.href;   // Macroeconomics: the card's own "Coming soon" shows, nothing to enter
+    enterBtn.hidden = !k.href;   // Macroeconomics and SGC: the card's own label shows (Coming soon / Not available), nothing to enter
     if (k.href) enterBtn.href = k.href;
     enterBtn.setAttribute('aria-label', 'Enter ' + k.course);
     root.style.setProperty('--rh-accent', k.color);
-    live.textContent = k.course + (k.href ? '' : ', coming soon') + '. ' + (a + 1) + ' of ' + N + '.';
+    live.textContent = k.course + (k.href ? '' : ', ' + k.soon.toLowerCase()) + '. ' + (a + 1) + ' of ' + N + '.';
     if (flat) {
       const c = flatRow.children[a], mid = flatRow.scrollLeft + flatRow.clientWidth / 2;
       if (c && Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid) > 4) c.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
@@ -384,7 +386,8 @@ void main(){
     ind.style.setProperty('--c2', css(c.map(v => Math.round(v + (255 - v) * 0.45))));
     return Math.abs(tx - indX) < 0.05 && Math.abs(indV) < 1;
   }
-  const goTo = i => { const base = Math.round(target); target = base + Math.round(wrap(i - base)); wake(); };
+  // a dot goes straight to its course, in the dots' own order (the arrows are the ones that loop round)
+  const goTo = i => { const base = Math.round(target); target = base + (i - mod(base)); wake(); };
   const step = d => { target = Math.round(target) + d; wake(); };
   $('prev').onclick = () => step(-1);
   $('next').onclick = () => step(1);

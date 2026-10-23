@@ -265,8 +265,8 @@ async def enter_is_a_link(b, errs):
     except Exception:
         ok(False, 'Ctrl+click opens the course in a new tab, the hub stays (no new tab)')
         if 'accounting' in p.url: await p.goto(BASE); await p.wait_for_timeout(900)   # the click navigated this tab instead
-    await p.click('#next'); await p.wait_for_timeout(1300)
-    ok(await p.get_attribute('#enterBtn', 'href') == 'sgc.html', 'the link follows the middle card')
+    await p.click('#prev'); await p.wait_for_timeout(1300)
+    ok(await p.get_attribute('#enterBtn', 'href') == 'ccs.html', 'the link follows the middle card')
     await ctx.close()
 
 async def macro_not_announced(b, errs):
@@ -367,10 +367,53 @@ async def show_all_keeps_focus(b, errs):
     ok(await p.locator('.fb-rev').count() == 24 and await p.evaluate("!!document.activeElement.closest('#reviews')"), 'Show more: 12 more, focus stays in the reviews')
     await ctx.close()
 
+async def dot_hover_stays_in_bubble(b, errs):
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page()
+    await p.goto(BASE); await p.wait_for_timeout(1200)
+    bub = await p.evaluate("document.getElementById('ind').getBoundingClientRect().height")
+    await p.hover('#track .dot >> nth=0'); await p.wait_for_timeout(700)   # a course that is not in the middle
+    other = await p.evaluate("document.querySelector('#track .dot:nth-of-type(1) i, #track .dot i').getBoundingClientRect().height")
+    ok(other <= bub, f'a hovered dot stays smaller than the course bubble ({other:.1f} ≤ {bub:.1f} px)')
+    await p.hover('#track .dot[aria-current=true]'); await p.wait_for_timeout(700)
+    act = await p.evaluate("(i => [getComputedStyle(i).opacity, i.getBoundingClientRect().height])(document.querySelector('#track .dot[aria-current=true] i'))")
+    ok(act[0] == '0', f'the middle course\'s own dot does not show over its bubble, even hovered {act}')
+    await ctx.close()
+
+async def dot_click_goes_straight(b, errs):
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page()
+    await p.goto(BASE); await p.wait_for_timeout(1200)   # starts on Financial Accounting, the 2nd dot
+    await p.evaluate("""window.__xs = []; (function f() { const m = /translateX\\(([-\\d.]+)px/.exec(document.getElementById('ind').style.transform);
+        if (m) window.__xs.push(+m[1]); if (window.__xs.length < 90) requestAnimationFrame(f); })()""")
+    await p.click('#track .dot >> nth=3'); await p.wait_for_timeout(2500)   # Macroeconomics, the 4th dot
+    xs = await p.evaluate('window.__xs')
+    back = max([xs[i] - xs[i + 1] for i in range(len(xs) - 1)] or [0])
+    ok(xs and back <= 6 and xs[-1] > xs[0], f'clicking a dot: the bubble travels straight to it (largest step back {back:.1f} px)')
+    ok('Macroeconomics' in await p.inner_text('#live'), 'and the carousel lands on that course')
+    await ctx.close()
+
+async def sgc_not_available(b, errs):
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page()
+    await p.goto(BASE); await p.wait_for_timeout(900)
+    await p.click('#next'); await p.wait_for_timeout(1300)
+    live = await p.inner_text('#live')
+    ok('Societal and Global Challenges' in live and 'not available at the moment' in live.lower(), f'SGC is announced as not available ({live})')
+    ok(await p.evaluate("(e => e.hidden && getComputedStyle(e).display === 'none')(document.getElementById('enterBtn'))"), 'no Enter course on SGC')
+    await ctx.close()
+
+async def sgc_flat_not_available(errs):
+    async with async_playwright() as pw:
+        b2 = await pw.chromium.launch(args=['--disable-webgl', '--disable-3d-apis'])
+        p = await b2.new_page(); await p.goto(BASE); await p.wait_for_timeout(600)
+        r = await p.evaluate("[...document.querySelectorAll('.hub-flat .flat-card')].map(c => [c.querySelector('h2').textContent, c.querySelector('.pill').textContent, c.querySelector('.pill').disabled === true])")
+        sgc = [x for x in r if x[0].startswith('Societal')]
+        ok(sgc and sgc[0][1] == 'Not available at the moment' and sgc[0][2], f'no WebGL: the SGC card says it is not available {sgc}')
+        await b2.close()
+
 CHECKS = [base_inlined, theme_api, hub_page, reviews_view, reviews_error_state, reviews_open_at_top, fa_shell, seed_from_legacy, widgets_on_base, ask_fab_clear_of_controls, fa_overview,
           enter_transition, enter_fallback, enter_reduced_motion,
           ccs_widgets_on_base, course_page_idle, first_paint_not_held, hub_seeds_legacy_theme, hub_short_screens, ask_fab_clear_of_hero, reviews_drift, hub_restore_from_history,
-          enter_is_a_link, macro_not_announced, return_morph_has_card, carousel_focus_ring, drift_capped, dialog_closes_on_back, stale_cover_ignored, enter_link_not_draggable, show_all_keeps_focus]
+          enter_is_a_link, macro_not_announced, return_morph_has_card, carousel_focus_ring, drift_capped, dialog_closes_on_back, stale_cover_ignored, enter_link_not_draggable, show_all_keeps_focus,
+          dot_hover_stays_in_bubble, dot_click_goes_straight, sgc_not_available]
 
 async def main():
     async with async_playwright() as pw:
@@ -380,6 +423,7 @@ async def main():
         await b.close()
     await hub_without_webgl(errs)
     await flat_links_go(errs)
+    await sgc_flat_not_available(errs)
     ok(not errs, f'no JavaScript errors {errs[:3] or ""}')
 
 asyncio.run(main())
