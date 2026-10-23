@@ -111,68 +111,29 @@
   }
 
   // ---------- page transitions between the hub and the courses ----------
-  // Where the browser supports cross-document view transitions, the element passed as `from` (the hub card, or a
-  // course's hero) is named course-card and morphs into the element the next page names in RH.arrive().
-  // Elsewhere, or when forced, a cover in the course colour grows from that element, the next page starts covered
-  // in the same colour (sessionStorage handoff) and dissolves. Navigation is never held back more than 0.45 s.
-  const ENTER = 'rh-enter-v1', MORPH = 'rh-morph-v1';
-  let named = null, skipSwap = false;
-  const canMorph = () => 'onpagereveal' in window && window.CSS && CSS.supports('view-transition-name: a') && !window.RH_FORCE_FALLBACK;
+  // The same movement as the hub's Review & Contact: the page you leave lifts its content away (the hub also melts its
+  // room), then the next page rises in a cascade; going back to the hub, its room arrives melted and settles. A
+  // sessionStorage handoff (rh-enter-v1: course, where to, time) tells the next page what to play; one older than 5 s is a
+  // leftover and plays nothing. Reduced motion: plain navigation.
+  const ENTER = 'rh-enter-v1';
+  let leavingT = 0;
   function go(href, o = {}) {
     if (o.course) try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: o.course })); } catch (e) {}
     if (reduced) { location.href = href; return; }
-    const from = o.from || null;
-    if (canMorph()) {
-      if (from) { from.style.viewTransitionName = 'course-card'; named = from; }
-      try { sessionStorage.setItem(MORPH, '1'); } catch (e) {}
-      location.href = href; return;
-    }
-    try { sessionStorage.setItem(ENTER, JSON.stringify({ course: o.course, color: o.color, t: Date.now() })); } catch (e) {}
-    skipSwap = true;
-    const r = from ? from.getBoundingClientRect() : { left: innerWidth / 2 - 40, top: innerHeight / 2 - 40, width: 80, height: 80 };
-    const c = document.createElement('div');
-    c.className = 'rh-cover'; c.style.setProperty('--rh-cover', o.color || '#0f9d6b');
-    document.body.append(c);
-    const clip = `inset(${r.top}px ${innerWidth - r.left - r.width}px ${innerHeight - r.top - r.height}px ${r.left}px round 30px)`;
-    c.animate([{ clipPath: clip, opacity: 0.6 }, { clipPath: 'inset(0px 0px 0px 0px round 0px)', opacity: 1 }],
-      { duration: 420, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
-    setTimeout(() => { location.href = href; }, 430);
+    try { sessionStorage.setItem(ENTER, JSON.stringify({ course: o.course, to: o.to || 'course', t: Date.now() })); } catch (e) {}
+    if (o.delay == null) root.classList.add('rh-leave');   // a course page: its content lifts away (the hub plays its own melt)
+    clearTimeout(leavingT); leavingT = setTimeout(() => { location.href = href; }, o.delay != null ? o.delay : 420);
   }
-  // the page swapped out with the cover: the browser's own cross-fade would only repeat it
-  addEventListener('pageswap', e => { if (skipSwap && e.viewTransition) e.viewTransition.skipTransition(); });
-  // onMorph(el, transition) runs when a morph lands on el: the page can draw what el should show before the first frame
-  function arrive(selector, onMorph) {
-    addEventListener('pagereveal', e => {
-      const el = e.viewTransition && document.querySelector(selector); if (!el) return;
-      el.style.viewTransitionName = 'course-card';
-      if (onMorph) onMorph(el, e.viewTransition);
-      e.viewTransition.finished.finally(() => { el.style.viewTransitionName = ''; });
-    });
-  }
-  // arriving by the morph: the first paint waits until the page marks its first view as drawn (#rh-end after the site
-  // script), so the hero is there to morph into. Any other visit paints as early as it can.
-  let morphing = false;
-  try { morphing = !!sessionStorage.getItem(MORPH); sessionStorage.removeItem(MORPH); } catch (e) {}
-  if (morphing && isRh && document.readyState === 'loading') document.write('<link rel="expect" href="#rh-end" blocking="render">');
-  // arriving under a cover: start covered in the course colour, dissolve after the first frames.
-  // A handoff older than 5 s is a leftover (the navigation never happened, or it was undone): ignored.
-  let handoff = null;
-  try { handoff = JSON.parse(sessionStorage.getItem(ENTER)); sessionStorage.removeItem(ENTER); } catch (e) {}
-  if (handoff && handoff.color && !reduced && Date.now() - (handoff.t || 0) < 5000) {
-    root.classList.add('rh-covering'); root.style.setProperty('--rh-cover', handoff.color);
-    const uncover = () => requestAnimationFrame(() => requestAnimationFrame(() => {
-      root.classList.add('rh-uncover');
-      setTimeout(() => root.classList.remove('rh-covering', 'rh-uncover'), 500);
-    }));
-    if (document.readyState === 'loading') addEventListener('DOMContentLoaded', uncover, { once: true }); else uncover();
+  let arrival = null;
+  try { arrival = JSON.parse(sessionStorage.getItem(ENTER)); sessionStorage.removeItem(ENTER); } catch (e) {}
+  if (!arrival || reduced || !isRh || !(Date.now() - (arrival.t || 0) < 5000)) arrival = null;
+  if (arrival) {
+    // classes set while the head is parsed, so the first paint already starts the movement
+    root.classList.add(arrival.to === 'hub' ? 'rh-returning' : 'rh-arrive');
+    if (arrival.to !== 'hub') setTimeout(() => root.classList.remove('rh-arrive'), 1700);
   }
   // back to this page through the history: undo what leaving did
-  addEventListener('pageshow', e => {
-    if (!e.persisted) return;
-    if (named) { named.style.viewTransitionName = ''; named = null; }
-    skipSwap = false;
-    document.querySelectorAll('.rh-cover').forEach(c => c.remove());
-  });
+  addEventListener('pageshow', e => { if (!e.persisted) return; clearTimeout(leavingT); root.classList.remove('rh-leave'); });
 
   // ---------- course shell ----------
   // One call wires a course page's header: the shared Night/Day control (seeded once from the site's old choice),
@@ -185,11 +146,10 @@
     const jelly = tabs && bubble(tabs);
     if (tabs) scrollFades(tabs);
     try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: course })); } catch (e) {}
-    arrive(hero);
     const back = document.querySelector('.rh-back');
     if (back) back.addEventListener('click', e => {
       if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // new tab or window: a plain link
-      e.preventDefault(); go('./', { course, color, from: document.querySelector(hero) });
+      e.preventDefault(); go('./', { course, to: 'hub' });
     });
     let shown = null, cur = null;
     const reveal = () => {   // the active tab in full, past the 36 px fade on a dock that scrolls
@@ -210,5 +170,5 @@
     };
   }
 
-  window.RH = { theme, mountThemeControl, bubble, scrollFades, go, arrive, shell, reduced };
+  window.RH = { theme, mountThemeControl, bubble, scrollFades, go, arrival, shell, reduced };
 })();

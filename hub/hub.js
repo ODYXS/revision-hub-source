@@ -283,33 +283,6 @@ void main(){
     gl.uniform1f(U.uSMax, G.sMax); gl.uniform1f(U.uPitch, G.pitch); gl.uniform1f(U.uN, N);
   }
 
-  // A still copy of the middle card as it looks now: the page transition morphs it into the course page.
-  const snap = document.createElement('canvas'); snap.className = 'snap'; snap.setAttribute('aria-hidden', 'true');
-  $('hit').prepend(snap);
-  window.hubSnapshot = () => {
-    if (!ready) return null;
-    const ts = atlasTs, src = atlases[mixT > 0.5 ? 'day' : 'night'], cw = G.Wb + 2 * PAD;
-    snap.width = Math.round(G.Wb * ts); snap.height = Math.round(G.Hb * ts);
-    const c = snap.getContext('2d');
-    c.clearRect(0, 0, snap.width, snap.height);
-    rr(c, 0, 0, snap.width, snap.height, G.R * ts); c.clip();
-    c.drawImage(src, (active * cw + PAD) * ts, PAD * ts, G.Wb * ts, G.Hb * ts, 0, 0, snap.width, snap.height);
-    return snap;
-  };
-
-  // Back from a course: its hero morphs into the middle card. The room may not have drawn yet (WebGL, fonts),
-  // so the card is drawn here in 2D, in the current mood, and shown until the morph is over.
-  RH.arrive('.hit', (el, vt) => {
-    const dpr = Math.min(devicePixelRatio || 1, 2), md = MOODS[RH.theme.mood()];
-    snap.width = Math.round(G.Wb * dpr); snap.height = Math.round(G.Hb * dpr);
-    const c = snap.getContext('2d');
-    c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, G.Wb, G.Hb);
-    rr(c, 0, 0, G.Wb, G.Hb, G.R); c.clip();
-    drawCard(c, COURSES[active], G.Wb, G.Hb, titleSize(c, G.Wb, G.Hb, G.bp), md, G.bp);
-    snap.style.visibility = 'visible';
-    vt.finished.finally(() => { if (!leaving) snap.style.visibility = ''; });
-  });
-
   // ---------- no WebGL: flat glass cards ----------
   let flat = false;
   function goFlat() {
@@ -324,7 +297,7 @@ void main(){
         b = document.createElement('a'); b.href = k.href; b.className = 'pill lg irid'; b.textContent = 'Enter course'; b.setAttribute('aria-label', 'Enter ' + k.course);
         b.onclick = e => {
           if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { remember(k.id); return; }
-          e.preventDefault(); RH.go(k.href, { course: k.id, color: k.color, from: card });
+          e.preventDefault(); root.classList.add('rh-leaving'); RH.go(k.href, { course: k.id, delay: reduce ? 0 : 500 });
         };
       }
       else { b = document.createElement('button'); b.type = 'button'; b.className = 'pill lg'; b.disabled = true; b.textContent = k.soon; b.setAttribute('aria-label', k.course + ', ' + k.soon.toLowerCase()); }
@@ -480,17 +453,30 @@ void main(){
       ], { duration: 620 + Math.random() * 260, easing: 'cubic-bezier(.2,.85,.3,1)' }).onfinish = () => d.remove();
     }
     popT = performance.now(); popC = [r.left + x - G.W / 2, r.top + y - G.cy]; wake();
-    setTimeout(() => leave(k), 200);
+    leave(k);   // the room melts while the button bounces
   };
-  // the room stops drawing and a still copy of the card takes its place: it morphs into the course page
+  // Enter course: as for Review & Contact, the controls lift away and the room melts; then the course opens
   let leaving = false;
   function leave(k) {
-    const card = window.hubSnapshot();
-    if (card) card.style.visibility = 'visible';
-    leaving = true;
-    RH.go(k.href, { course: k.id, color: k.color, from: card });
+    leaving = true; stage.inert = true; root.classList.add('rh-leaving');
+    melt = { t0: performance.now(), dur: 900, from: dis, to: 1 }; wake();
+    RH.go(k.href, { course: k.id, delay: reduce ? 0 : 700 });
   }
-  addEventListener('pageshow', e => { if (!e.persisted) return; leaving = false; snap.style.visibility = ''; enterBtn.classList.remove('pop'); wake(); });
+  // back through the history after leaving: the hub as it was, at once
+  addEventListener('pageshow', e => {
+    if (!e.persisted) return;
+    leaving = false; stage.inert = false; enterBtn.classList.remove('pop');
+    root.classList.add('rh-instant'); root.classList.remove('rh-leaving'); dis = 0; melt = null;
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('rh-instant'))); wake();
+  });
+  // arriving from a course (All courses): the room starts melted with the controls away, then settles like Back to Course
+  if (root.classList.contains('rh-returning')) {
+    dis = 1;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      root.classList.remove('rh-returning');
+      melt = { t0: performance.now() + 250, dur: 1200, from: 1, to: 0 }; wake();
+    }));
+  }
   // #reviews is the Review & Contact view: a link or a reload opens it, and the browser Back button closes it
   let pushed = false;
   addEventListener('hashchange', () => showView(location.hash === '#reviews' ? 'more' : 'hub'));
@@ -525,10 +511,9 @@ void main(){
   // ---------- render loop: follows the screen's refresh rate; sleeps once the room is still or melted ----------
   const K = 46, C = 2 * Math.sqrt(K), NROOM = unit(MOODS.night.room), DROOM = unit(MOODS.day.room);
   let last = performance.now(), t0 = last, raf = 0;
-  function wake() { if (!raf && !leaving) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function wake() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
   function frame(now) {
     raf = 0;
-    if (leaving) return;
     const dt = Math.min((now - last) / 1000, 0.05); last = now;
     if (reduce) { offset = target; spd = 0; }
     else for (let left = dt; left > 0; left -= 1 / 240) {

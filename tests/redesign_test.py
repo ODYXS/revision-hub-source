@@ -127,40 +127,8 @@ async def fa_overview(b, errs):
     ok(await p.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 0, '390px Overview: no horizontal scroll')
     await ctx.close()
 
-async def enter_transition(b, errs):
-    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page(); p.on('pageerror', lambda e: errs.append(str(e)))
-    await p.goto(BASE); await p.wait_for_timeout(900)
-    await p.click('#enterBtn'); await p.wait_for_url('**/accounting.html', timeout=3000)
-    ok(await p.locator('#hero').count() == 1, 'Enter course lands on the Accounting Overview')
-    ok(await p.evaluate("!!document.querySelector('link[rel=expect][href=\"#rh-end\"]') && !!document.getElementById('rh-end')"), 'arriving by the morph, the first paint waits for the hero')
-    ok(await p.evaluate("[...document.styleSheets].some(s => { try { return [...s.cssRules].some(r => r.cssText.startsWith('@view-transition')); } catch (e) { return false; } })"), 'course page opts into view transitions')
-    await p.go_back(); await p.wait_for_timeout(900)
-    ok(await p.get_attribute('#enterBtn', 'aria-label') == 'Enter Financial Accounting' and await p.locator('#enterBtn').is_visible(), 'back_to_hub_via_history: hub drawn again on FA')
-    await ctx.close()
 
-async def enter_fallback(b, errs):
-    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); await ctx.add_init_script('window.RH_FORCE_FALLBACK = true')
-    p = await ctx.new_page(); p.on('pageerror', lambda e: errs.append(str(e)))
-    await p.goto(BASE); await p.wait_for_timeout(900)
-    # time from the click itself to leaving the page (Playwright's own wait before clicking is slow with software WebGL)
-    await p.evaluate("""(() => { let t = 0; document.getElementById('enterBtn').addEventListener('click', () => t = Date.now(), true);
-      addEventListener('pagehide', () => { sessionStorage.setItem('t-leave', String(Date.now() - t)); sessionStorage.setItem('had-cover', String(!!document.querySelector('.rh-cover'))); }); })()""")
-    await p.click('#enterBtn'); await p.wait_for_url('**/accounting.html', timeout=4000)
-    ms = int(await p.evaluate("sessionStorage.getItem('t-leave')") or 99999)
-    ok(ms < 1000, f'fallback navigates promptly ({ms} ms from the click)')
-    ok(await p.evaluate("sessionStorage.getItem('had-cover')") == 'true', 'fallback: the course colour covers the hub before leaving')
-    await p.wait_for_timeout(1200)
-    ok(await p.locator('.rh-cover').count() == 0 and not await p.evaluate("document.documentElement.classList.contains('rh-covering')"), 'cover dissolves on arrival')
-    ok(await p.evaluate("sessionStorage.getItem('rh-enter-v1')") is None, 'handoff flag cleared')
-    await p.click('.rh-back'); await p.wait_for_url(BASE, timeout=3000); await p.wait_for_timeout(900)
-    ok(await p.get_attribute('#enterBtn', 'aria-label') == 'Enter Financial Accounting', 'All courses returns with Accounting in the middle')
-    await ctx.close()
 
-async def enter_reduced_motion(b, errs):
-    ctx = await b.new_context(reduced_motion='reduce'); p = await ctx.new_page(); await p.goto(BASE); await p.wait_for_timeout(900)
-    await p.click('#enterBtn'); await p.wait_for_url('**/accounting.html', timeout=2000)
-    ok(await p.locator('.rh-cover').count() == 0, 'reduced motion: plain navigation')
-    await ctx.close()
 
 async def ccs_widgets_on_base(b, errs):
     ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page()
@@ -239,18 +207,6 @@ async def reviews_drift(b, errs):
                'reduced motion: the reviews sit still in a scrollable row')
         await ctx.close()
 
-async def hub_restore_from_history(b, errs):
-    for fallback in (False, True):
-        ctx = await b.new_context(viewport={'width': 1280, 'height': 860})
-        if fallback: await ctx.add_init_script('window.RH_FORCE_FALLBACK = true')
-        p = await ctx.new_page(); p.on('pageerror', lambda e: errs.append(str(e)))
-        await p.route('**/accounting.html', lambda r: r.fulfill(status=204, body=''))   # the navigation never happens: we stay on the hub as it left
-        await p.goto(BASE); await p.wait_for_timeout(900)
-        await p.click('#enterBtn'); await p.wait_for_timeout(1200)
-        await p.evaluate("dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }))"); await p.wait_for_timeout(200)
-        r = await p.evaluate("""(() => { const s = document.querySelector('.hit .snap'); return [s.style.visibility, s.style.viewTransitionName, document.querySelectorAll('.rh-cover').length]; })()""")
-        ok(r == ['', '', 0], f'{"fallback" if fallback else "morph"}: back from the course, the hub is itself again {r}')
-        await ctx.close()
 
 async def enter_is_a_link(b, errs):
     ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page(); p.on('pageerror', lambda e: errs.append(str(e)))
@@ -277,19 +233,6 @@ async def macro_not_announced(b, errs):
     ok(await p.evaluate("(e => e.hidden && getComputedStyle(e).display === 'none')(document.getElementById('enterBtn'))"), 'no Enter course link on Macroeconomics')
     await ctx.close()
 
-async def return_morph_has_card(b, errs):
-    ctx = await b.new_context(viewport={'width': 1280, 'height': 860})
-    # the course's hero morphs back into the hub card: a page reveal that carries a view transition, before the room has drawn
-    await ctx.add_init_script("""addEventListener('DOMContentLoaded', () => {
-        const vt = { finished: new Promise(r => setTimeout(r, 400)) }, e = new Event('pagereveal'); e.viewTransition = vt; dispatchEvent(e);
-        const s = document.querySelector('.hit .snap');
-        window.__morph = [s.width ? s.getContext('2d').getImageData(s.width >> 1, s.height >> 1, 1, 1).data[3] : 0, document.querySelector('.hit').style.viewTransitionName, s.style.visibility];
-      })""")
-    p = await ctx.new_page(); await p.goto(BASE); await p.wait_for_timeout(1200)
-    r = await p.evaluate("[...window.__morph, document.querySelector('.hit .snap').style.visibility, document.querySelector('.hit').style.viewTransitionName]")
-    ok(r[0] > 0 and r[1] == 'course-card' and r[2] == 'visible', f'back from a course: the morph lands on the drawn card {r[:3]}')
-    ok(r[3] == '' and r[4] == '', f'once the morph is over, the room takes over {r[3:]}')
-    await ctx.close()
 
 async def carousel_focus_ring(b, errs):
     ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page()
@@ -329,26 +272,7 @@ async def dialog_closes_on_back(b, errs):
     ok(await p.locator('.fb-ov').count() == 0 and await p.locator('#enterBtn').is_visible(), 'Back to the room closes the review dialog')
     await ctx.close()
 
-async def stale_cover_ignored(b, errs):
-    ctx = await b.new_context(viewport={'width': 1280, 'height': 860})
-    await ctx.add_init_script("addEventListener('DOMContentLoaded', () => { window.__cov = document.documentElement.classList.contains('rh-covering'); })")
-    p = await ctx.new_page(); await p.goto(BASE + 'accounting.html'); await p.wait_for_timeout(300)
-    await p.evaluate("sessionStorage.setItem('rh-enter-v1', JSON.stringify({ course: 'fa', color: '#0f9d6b', t: Date.now() - 10000 }))")
-    await p.reload(); await p.wait_for_timeout(100)
-    ok(await p.evaluate('window.__cov') is False, 'a handoff left over from 10 s ago does not cover the page')
-    await p.evaluate("sessionStorage.setItem('rh-enter-v1', JSON.stringify({ course: 'fa', color: '#0f9d6b', t: Date.now() }))")
-    await p.reload(); await p.wait_for_timeout(100)
-    ok(await p.evaluate('window.__cov') is True, 'a fresh handoff still covers the arrival')
-    await ctx.close()
 
-async def flat_links_go(errs):
-    async with async_playwright() as pw:
-        b2 = await pw.chromium.launch(args=['--disable-webgl', '--disable-3d-apis'])
-        p = await b2.new_page(); p.on('pageerror', lambda e: errs.append('no-gl ' + str(e)))
-        await p.goto(BASE); await p.wait_for_timeout(600)
-        await p.click('.hub-flat .pill[href="accounting.html"]'); await p.wait_for_url('**/accounting.html', timeout=3000)
-        ok(await p.evaluate("!!document.querySelector('link[rel=expect][href=\"#rh-end\"]')"), 'no WebGL: a flat card\'s Enter course goes through the page transition')
-        await b2.close()
 
 async def enter_link_not_draggable(b, errs):
     ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page()
@@ -425,10 +349,92 @@ async def ask_panel_grows_from_button(b, errs):
         ok(await p.evaluate("document.querySelector('.ask-panel').hidden && document.activeElement === document.querySelector('.ask-fab')"), 'Ask AI: Escape closes it and gives the focus back to the button')
         await ctx.close()
 
+# Enter course and All courses play the Review & Contact kind of transition: the hub melts and its controls lift away,
+# then the course page rises in a cascade; All courses does the reverse. ARRIVAL records, at DOMContentLoaded, what the
+# arriving page was set to play.
+ARRIVAL = """addEventListener('DOMContentLoaded', () => { const r = document.documentElement;
+  sessionStorage.setItem('arrival:' + location.pathname, JSON.stringify([r.classList.contains('rh-arrive'), r.classList.contains('rh-returning')])); })"""
+LEAVE_CLOCK = """(() => { let t = 0; document.addEventListener('click', e => { if (e.target.closest('#enterBtn, .rh-back, .hub-flat .pill')) t = Date.now(); }, true);
+  addEventListener('pagehide', () => { sessionStorage.setItem('t-leave', String(Date.now() - t)); sessionStorage.setItem('left-as', document.documentElement.className); }); })()"""
+
+async def enter_melts_then_cascades(b, errs):
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); await ctx.add_init_script(ARRIVAL)
+    p = await ctx.new_page(); p.on('pageerror', lambda e: errs.append(str(e)))
+    await p.goto(BASE); await p.wait_for_timeout(900); await p.evaluate(LEAVE_CLOCK)
+    await p.click('#enterBtn'); await p.wait_for_timeout(250)
+    ok(await p.evaluate("document.documentElement.classList.contains('rh-leaving') && getComputedStyle(document.querySelector('.stage > .title')).opacity < 1"),
+       'Enter course: the hub controls lift away, like going to Review & Contact')
+    await p.wait_for_url('**/accounting.html', timeout=3000)
+    ms = int(await p.evaluate("sessionStorage.getItem('t-leave')") or 99999)
+    # 0.7 s planned; headless Chromium draws the WebGL room in software, which delays timers by a few frames
+    ok(ms < 1500, f'Enter course: the course opens promptly ({ms} ms from the click)')
+    ok(await p.evaluate("JSON.parse(sessionStorage.getItem('arrival:/accounting.html'))[0]") is True, 'the course page arrives with the cascade')
+    names = await p.evaluate("[...document.querySelector('.top').getAnimations(), ...document.querySelector('#app > .view > *').getAnimations()].map(a => a.animationName)")
+    ok('rh-rise' in names, f'its header and first view rise in ({names})')
+    await p.wait_for_timeout(1800)
+    ok(not await p.evaluate("document.documentElement.classList.contains('rh-arrive')") and await p.evaluate("sessionStorage.getItem('rh-enter-v1')") is None,
+       'the cascade is over: class and handoff cleared')
+    ok(await p.locator('link[rel=expect]').count() == 0 and not await p.evaluate("[...document.styleSheets].some(s => { try { return [...s.cssRules].some(r => r.cssText.startsWith('@view-transition')); } catch (e) { return false; } })"),
+       'no card morph any more (no view transition, no held first paint)')
+    await ctx.close()
+
+async def all_courses_reverse(b, errs):
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); await ctx.add_init_script(ARRIVAL)
+    p = await ctx.new_page(); p.on('pageerror', lambda e: errs.append(str(e)))
+    await p.goto(BASE + 'accounting.html'); await p.wait_for_timeout(700); await p.evaluate(LEAVE_CLOCK)
+    await p.click('.rh-back'); await p.wait_for_timeout(150)
+    ok(await p.evaluate("document.documentElement.classList.contains('rh-leave')"), 'All courses: the course content leaves first')
+    await p.wait_for_url(BASE, timeout=3000)
+    ms = int(await p.evaluate("sessionStorage.getItem('t-leave')") or 99999)
+    ok(ms < 800, f'All courses: the hub opens promptly ({ms} ms)')
+    ok(await p.evaluate("JSON.parse(sessionStorage.getItem('arrival:/'))[1]") is True, 'the hub arrives melted and settles back, like Back to Course')
+    await p.wait_for_timeout(2600)
+    ok(not await p.evaluate("document.documentElement.classList.contains('rh-returning')") and await p.locator('#enterBtn').is_visible()
+       and await p.get_attribute('#enterBtn', 'aria-label') == 'Enter Financial Accounting', 'the hub is itself again, Accounting in the middle')
+    await ctx.close()
+
+async def transitions_reduced_motion(b, errs):
+    ctx = await b.new_context(reduced_motion='reduce'); await ctx.add_init_script(ARRIVAL); p = await ctx.new_page()
+    await p.goto(BASE); await p.wait_for_timeout(900); await p.evaluate(LEAVE_CLOCK)
+    await p.click('#enterBtn'); await p.wait_for_url('**/accounting.html', timeout=2000)
+    ok(int(await p.evaluate("sessionStorage.getItem('t-leave')") or 99999) < 400 and await p.evaluate("JSON.parse(sessionStorage.getItem('arrival:/accounting.html'))") == [False, False],
+       'reduced motion: plain navigation, no cascade')
+    await ctx.close()
+
+async def stale_handoff_ignored(b, errs):
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); await ctx.add_init_script(ARRIVAL)
+    p = await ctx.new_page(); await p.goto(BASE + 'accounting.html'); await p.wait_for_timeout(300)
+    await p.evaluate("sessionStorage.setItem('rh-enter-v1', JSON.stringify({ course: 'fa', to: 'course', t: Date.now() - 10000 }))")
+    await p.reload(); await p.wait_for_timeout(100)
+    ok(await p.evaluate("JSON.parse(sessionStorage.getItem('arrival:/accounting.html'))[0]") is False, 'a handoff left over from 10 s ago plays nothing')
+    await p.evaluate("sessionStorage.setItem('rh-enter-v1', JSON.stringify({ course: 'fa', to: 'course', t: Date.now() }))")
+    await p.reload(); await p.wait_for_timeout(100)
+    ok(await p.evaluate("JSON.parse(sessionStorage.getItem('arrival:/accounting.html'))[0]") is True, 'a fresh handoff plays the cascade')
+    await ctx.close()
+
+async def hub_restore_from_history(b, errs):
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page(); p.on('pageerror', lambda e: errs.append(str(e)))
+    await p.route('**/accounting.html', lambda r: r.fulfill(status=204, body=''))   # the navigation never happens: we stay on the hub as it left
+    await p.goto(BASE); await p.wait_for_timeout(900)
+    await p.click('#enterBtn'); await p.wait_for_timeout(1300)
+    await p.evaluate("dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }))"); await p.wait_for_timeout(1600)
+    r = await p.evaluate("[document.documentElement.className.includes('rh-leaving'), getComputedStyle(document.querySelector('.stage > .title')).opacity]")
+    ok(r == [False, '1'], f'back to the hub through the history: the hub is itself again {r}')
+    await ctx.close()
+
+async def flat_links_go(errs):
+    async with async_playwright() as pw:
+        b2 = await pw.chromium.launch(args=['--disable-webgl', '--disable-3d-apis'])
+        c = await b2.new_context(); await c.add_init_script(ARRIVAL); p = await c.new_page(); p.on('pageerror', lambda e: errs.append('no-gl ' + str(e)))
+        await p.goto(BASE); await p.wait_for_timeout(600)
+        await p.click('.hub-flat .pill[href="accounting.html"]'); await p.wait_for_url('**/accounting.html', timeout=3000)
+        ok(await p.evaluate("JSON.parse(sessionStorage.getItem('arrival:/accounting.html'))[0]") is True, 'no WebGL: a flat card\'s Enter course plays the same transition')
+        await b2.close()
+
 CHECKS = [base_inlined, theme_api, hub_page, reviews_view, reviews_error_state, reviews_open_at_top, fa_shell, seed_from_legacy, widgets_on_base, ask_fab_clear_of_controls, fa_overview,
-          enter_transition, enter_fallback, enter_reduced_motion,
+          enter_melts_then_cascades, all_courses_reverse, transitions_reduced_motion, stale_handoff_ignored,
           ccs_widgets_on_base, course_page_idle, first_paint_not_held, hub_seeds_legacy_theme, hub_short_screens, ask_fab_clear_of_hero, reviews_drift, hub_restore_from_history,
-          enter_is_a_link, macro_not_announced, return_morph_has_card, carousel_focus_ring, drift_capped, dialog_closes_on_back, stale_cover_ignored, enter_link_not_draggable, show_all_keeps_focus,
+          enter_is_a_link, macro_not_announced, carousel_focus_ring, drift_capped, dialog_closes_on_back, enter_link_not_draggable, show_all_keeps_focus,
           dot_hover_stays_in_bubble, dot_click_goes_straight, sgc_not_available,
           ask_panel_grows_from_button]
 

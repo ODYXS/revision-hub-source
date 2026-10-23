@@ -12,16 +12,17 @@
 @property --hue{syntax:'<angle>';inherits:false;initial-value:0deg}
 @property --rh-accent{syntax:'<color>';inherits:true;initial-value:#0f9d6b}
 
-@view-transition{navigation:auto}
-@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
-/* Enter course / All courses: the card morphs into the next page's hero while the rest cross-fades */
-::view-transition-group(course-card){animation-duration:.55s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
-/* fallback: a cover in the course colour (mixed into the room) grows over the page, and the next page starts under it */
-.rh-cover{position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:color-mix(in oklab, var(--rh-cover) 55%, var(--room, var(--paper, #0a0d1a)))}
-html.rh-covering::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:1;
-  background:color-mix(in oklab, var(--rh-cover) 55%, var(--room, var(--paper, #0a0d1a)));transition:opacity .45s cubic-bezier(.22,1,.36,1)}
-html.rh-covering.rh-uncover::after{opacity:0}
+/* page transitions (base.js go / arrival), the movement of the hub's Review & Contact.
+   Leaving a course page: its content lifts away and fades. Arriving on one: the header, then the blocks of the first
+   view, then the footer rise in a cascade. */
+@keyframes rh-rise{from{opacity:0;translate:0 26px;scale:.97}}
+html.rh-arrive .top{animation:rh-rise .9s var(--spring) both}
+html.rh-arrive #app>.view>*{animation:rh-rise 1s var(--spring) both}
+html.rh-arrive #app>.view>:nth-child(1){animation-delay:.12s} html.rh-arrive #app>.view>:nth-child(2){animation-delay:.19s}
+html.rh-arrive #app>.view>:nth-child(3){animation-delay:.26s} html.rh-arrive #app>.view>:nth-child(n+4){animation-delay:.33s}
+html.rh-arrive .site-foot{animation:rh-rise 1s var(--spring) .4s both}
+html.rh-leave :is(.top,#app,.site-foot,.ask-fab){opacity:0;pointer-events:none;transition:opacity .38s var(--ease),translate .5s var(--ease)}
+html.rh-leave .top{translate:0 -36px} html.rh-leave #app{translate:0 -18px;transition-delay:.04s} html.rh-leave .site-foot{translate:0 24px}
 
 html.rh{
   --f-display:'Geist','Segoe UI',system-ui,sans-serif;

@@ -223,11 +223,13 @@ async def ccs_hero_clear_of_ask(b, errs):
     await hero_clear_of_ask(b, 'ccs.html', 'CCS', '#hero a, #hero button')
 
 async def enter_morph(b, course, url, name):
-    p = await page(b, 1280); await p.goto(BASE)
+    p = await page(b, 1280)
+    await p.context.add_init_script("addEventListener('DOMContentLoaded', () => sessionStorage.setItem('arrived', String(document.documentElement.classList.contains('rh-arrive'))))")
+    await p.goto(BASE)
     await p.evaluate(f"localStorage.setItem('rh-hub-v1', JSON.stringify({{last:'{course}'}}))"); await p.reload(); await p.wait_for_timeout(900)
     await p.click('#enterBtn'); await p.wait_for_url('**/' + url, timeout=3000)
-    ok(await p.locator('#hero.rh-hero').count() == 1, f'{name}: Enter course lands on the first view, its hero the morph target')
-    ok(await p.evaluate("!!document.querySelector('link[rel=expect][href=\"#rh-end\"]') && !!document.getElementById('rh-end')"), f'{name}: arriving by the morph, the first paint waits for the hero')
+    ok(await p.locator('#hero.rh-hero').count() == 1, f'{name}: Enter course lands on the first view')
+    ok(await p.evaluate("sessionStorage.getItem('arrived')") == 'true', f'{name}: and the page rises in with the cascade')
     await p.context.close()
 
 async def ccs_enter_morph(b, errs):

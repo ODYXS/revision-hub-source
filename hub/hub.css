@@ -27,7 +27,6 @@ button,a{font:inherit;color:inherit}
 /* Every card carries its button in the canvas artwork (so the side walls bend it too).
    On the middle card a real button sits exactly on top: it adds the live rim, hover and keyboard focus. */
 .hit{position:absolute;z-index:4;pointer-events:none}
-.hit .snap{position:absolute;inset:0;width:100%;height:100%;border-radius:var(--r,30px);visibility:hidden}
 .hit .enter-btn.lg{position:absolute;left:var(--bp,20px);right:var(--bp,20px);bottom:var(--bp,20px);height:48px;min-height:48px;padding:0;margin:0;
   pointer-events:auto;color:transparent;background-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
   transition:opacity .45s var(--ease), background-color .6s var(--ease), background-position 1.1s var(--ease), box-shadow .7s var(--ease)}
@@ -96,12 +95,15 @@ button,a{font:inherit;color:inherit}
 .stage>.title,.stage>.dock,.stage>.down,.stage>.hit,.stage>.hub-flat{
   transition:opacity .8s var(--ease) var(--back,0s), translate 1.1s var(--ease) var(--back,0s), filter .8s var(--ease) var(--back,0s)}
 .stage>.title{--back:.7s} .stage>.hit,.stage>.hub-flat{--back:.78s} .stage>.dock{--back:.86s} .stage>.down{--back:.92s}
-[data-view="more"] .stage>.title,[data-view="more"] .stage>.dock,[data-view="more"] .stage>.down,[data-view="more"] .stage>.hit,[data-view="more"] .stage>.hub-flat{
+/* Enter course (.rh-leaving) and the arrival from a course (.rh-returning, then settling back) use the same movement */
+:is([data-view="more"],.rh-leaving,.rh-returning) .stage>:is(.title,.dock,.down,.hit,.hub-flat){
   opacity:0;filter:blur(6px);pointer-events:none;transition-duration:.42s,.55s,.42s}
-[data-view="more"] .stage>.title{translate:0 -42px;transition-delay:0s}
-[data-view="more"] .stage>.hit,[data-view="more"] .stage>.hub-flat{translate:0 -18px;transition-delay:.04s}
-[data-view="more"] .stage>.dock{translate:0 26px;transition-delay:.08s}
-[data-view="more"] .stage>.down{translate:0 40px;transition-delay:.12s}
+:is([data-view="more"],.rh-leaving,.rh-returning) .stage>.title{translate:0 -42px;transition-delay:0s}
+:is([data-view="more"],.rh-leaving,.rh-returning) .stage>:is(.hit,.hub-flat){translate:0 -18px;transition-delay:.04s}
+:is([data-view="more"],.rh-leaving,.rh-returning) .stage>.dock{translate:0 26px;transition-delay:.08s}
+:is([data-view="more"],.rh-leaving,.rh-returning) .stage>.down{translate:0 40px;transition-delay:.12s}
+/* arriving already melted, and restoring from the history: no transition */
+:is(.rh-returning,.rh-instant) .stage>*{transition:none!important}
 
 /* ---------- view 2: reviews and contact, laid over the melted room ---------- */
 .more{position:fixed;inset:0;z-index:20;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;visibility:hidden;
