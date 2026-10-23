@@ -127,7 +127,42 @@ async def fa_overview(b, errs):
     ok(await p.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 0, '390px Overview: no horizontal scroll')
     await ctx.close()
 
-CHECKS = [base_inlined, theme_api, hub_page, reviews_view, reviews_error_state, reviews_open_at_top, fa_shell, seed_from_legacy, widgets_on_base, ask_fab_clear_of_controls, fa_overview]
+async def enter_transition(b, errs):
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page(); p.on('pageerror', lambda e: errs.append(str(e)))
+    await p.goto(BASE); await p.wait_for_timeout(900)
+    await p.click('#enterBtn'); await p.wait_for_url('**/accounting.html', timeout=3000)
+    ok(await p.locator('#hero').count() == 1, 'Enter course lands on the Accounting Overview')
+    ok(await p.evaluate("[...document.styleSheets].some(s => { try { return [...s.cssRules].some(r => r.cssText.startsWith('@view-transition')); } catch (e) { return false; } })"), 'course page opts into view transitions')
+    await p.go_back(); await p.wait_for_timeout(900)
+    ok(await p.get_attribute('#enterBtn', 'aria-label') == 'Enter Financial Accounting' and await p.locator('#enterBtn').is_visible(), 'back_to_hub_via_history: hub drawn again on FA')
+    await ctx.close()
+
+async def enter_fallback(b, errs):
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); await ctx.add_init_script('window.RH_FORCE_FALLBACK = true')
+    p = await ctx.new_page(); p.on('pageerror', lambda e: errs.append(str(e)))
+    await p.goto(BASE); await p.wait_for_timeout(900)
+    # time from the click itself to leaving the page (Playwright's own wait before clicking is slow with software WebGL)
+    await p.evaluate("""(() => { let t = 0; document.getElementById('enterBtn').addEventListener('click', () => t = Date.now(), true);
+      addEventListener('pagehide', () => { sessionStorage.setItem('t-leave', String(Date.now() - t)); sessionStorage.setItem('had-cover', String(!!document.querySelector('.rh-cover'))); }); })()""")
+    await p.click('#enterBtn'); await p.wait_for_url('**/accounting.html', timeout=4000)
+    ms = int(await p.evaluate("sessionStorage.getItem('t-leave')") or 99999)
+    ok(ms < 1000, f'fallback navigates promptly ({ms} ms from the click)')
+    ok(await p.evaluate("sessionStorage.getItem('had-cover')") == 'true', 'fallback: the course colour covers the hub before leaving')
+    await p.wait_for_timeout(1200)
+    ok(await p.locator('.rh-cover').count() == 0 and not await p.evaluate("document.documentElement.classList.contains('rh-covering')"), 'cover dissolves on arrival')
+    ok(await p.evaluate("sessionStorage.getItem('rh-enter-v1')") is None, 'handoff flag cleared')
+    await p.click('.rh-back'); await p.wait_for_url(BASE, timeout=3000); await p.wait_for_timeout(900)
+    ok(await p.get_attribute('#enterBtn', 'aria-label') == 'Enter Financial Accounting', 'All courses returns with Accounting in the middle')
+    await ctx.close()
+
+async def enter_reduced_motion(b, errs):
+    ctx = await b.new_context(reduced_motion='reduce'); p = await ctx.new_page(); await p.goto(BASE); await p.wait_for_timeout(900)
+    await p.click('#enterBtn'); await p.wait_for_url('**/accounting.html', timeout=2000)
+    ok(await p.locator('.rh-cover').count() == 0, 'reduced motion: plain navigation')
+    await ctx.close()
+
+CHECKS = [base_inlined, theme_api, hub_page, reviews_view, reviews_error_state, reviews_open_at_top, fa_shell, seed_from_legacy, widgets_on_base, ask_fab_clear_of_controls, fa_overview,
+          enter_transition, enter_fallback, enter_reduced_motion]
 
 async def main():
     async with async_playwright() as pw:

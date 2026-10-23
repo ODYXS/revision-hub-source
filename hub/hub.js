@@ -437,8 +437,7 @@ void main(){
     const r = enterBtn.getBoundingClientRect();
     const x = e.clientX ? e.clientX - r.left : r.width / 2, y = e.clientY ? e.clientY - r.top : r.height / 2;
     enterBtn.classList.remove('pop'); void enterBtn.offsetWidth; enterBtn.classList.add('pop');
-    remember(k.id);
-    if (reduce) { location.href = k.href; return; }
+    if (reduce) { leave(k); return; }
     const ring = document.createElement('span'); ring.className = 'ring'; enterBtn.append(ring);
     ring.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.12, 1.9)' }],
       { duration: 750, easing: 'cubic-bezier(.22,1,.36,1)' }).onfinish = () => ring.remove();
@@ -453,8 +452,17 @@ void main(){
       ], { duration: 620 + Math.random() * 260, easing: 'cubic-bezier(.2,.85,.3,1)' }).onfinish = () => d.remove();
     }
     popT = performance.now(); popC = [r.left + x - G.W / 2, r.top + y - G.cy]; wake();
-    setTimeout(() => { location.href = k.href; }, 260);
+    setTimeout(() => leave(k), 200);
   };
+  // the room stops drawing and a still copy of the card takes its place: it morphs into the course page
+  let leaving = false;
+  function leave(k) {
+    const card = window.hubSnapshot();
+    if (card) card.style.visibility = 'visible';
+    leaving = true;
+    RH.go(k.href, { course: k.id, color: k.color, from: card });
+  }
+  addEventListener('pageshow', e => { if (!e.persisted) return; leaving = false; snap.style.visibility = ''; enterBtn.classList.remove('pop'); wake(); });
   // #reviews is the Review & Contact view: a link or a reload opens it, and the browser Back button closes it
   let pushed = false;
   addEventListener('hashchange', () => showView(location.hash === '#reviews' ? 'more' : 'hub'));
@@ -489,9 +497,10 @@ void main(){
   // ---------- render loop: follows the screen's refresh rate; sleeps once the room is still or melted ----------
   const K = 46, C = 2 * Math.sqrt(K), NROOM = unit(MOODS.night.room), DROOM = unit(MOODS.day.room);
   let last = performance.now(), t0 = last, raf = 0;
-  function wake() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function wake() { if (!raf && !leaving) { last = performance.now(); raf = requestAnimationFrame(frame); } }
   function frame(now) {
     raf = 0;
+    if (leaving) return;
     const dt = Math.min((now - last) / 1000, 0.05); last = now;
     if (reduce) { offset = target; spd = 0; }
     else for (let left = dt; left > 0; left -= 1 / 240) {

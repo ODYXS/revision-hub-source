@@ -103,5 +103,60 @@
     set();
   }
 
-  window.RH = { theme, mountThemeControl, bubble, scrollFades, reduced };
+  // ---------- page transitions between the hub and the courses ----------
+  // Where the browser supports cross-document view transitions, the element passed as `from` (the hub card, or a
+  // course's hero) is named course-card and morphs into the element the next page names in RH.arrive().
+  // Elsewhere, or when forced, a cover in the course colour grows from that element, the next page starts covered
+  // in the same colour (sessionStorage handoff) and dissolves. Navigation is never held back more than 0.45 s.
+  const ENTER = 'rh-enter-v1';
+  let named = null, skipSwap = false;
+  const canMorph = () => 'onpagereveal' in window && window.CSS && CSS.supports('view-transition-name: a') && !window.RH_FORCE_FALLBACK;
+  function go(href, o = {}) {
+    if (o.course) try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: o.course })); } catch (e) {}
+    if (reduced) { location.href = href; return; }
+    const from = o.from || null;
+    if (canMorph()) {
+      if (from) { from.style.viewTransitionName = 'course-card'; named = from; }
+      location.href = href; return;
+    }
+    try { sessionStorage.setItem(ENTER, JSON.stringify({ course: o.course, color: o.color })); } catch (e) {}
+    skipSwap = true;
+    const r = from ? from.getBoundingClientRect() : { left: innerWidth / 2 - 40, top: innerHeight / 2 - 40, width: 80, height: 80 };
+    const c = document.createElement('div');
+    c.className = 'rh-cover'; c.style.setProperty('--rh-cover', o.color || '#0f9d6b');
+    document.body.append(c);
+    const clip = `inset(${r.top}px ${innerWidth - r.left - r.width}px ${innerHeight - r.top - r.height}px ${r.left}px round 30px)`;
+    c.animate([{ clipPath: clip, opacity: 0.6 }, { clipPath: 'inset(0px 0px 0px 0px round 0px)', opacity: 1 }],
+      { duration: 420, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
+    setTimeout(() => { location.href = href; }, 430);
+  }
+  // the page swapped out with the cover: the browser's own cross-fade would only repeat it
+  addEventListener('pageswap', e => { if (skipSwap && e.viewTransition) e.viewTransition.skipTransition(); });
+  function arrive(selector) {
+    addEventListener('pagereveal', e => {
+      const el = e.viewTransition && document.querySelector(selector); if (!el) return;
+      el.style.viewTransitionName = 'course-card';
+      e.viewTransition.finished.finally(() => { el.style.viewTransitionName = ''; });
+    });
+  }
+  // arriving under a cover: start covered in the course colour, dissolve after the first frames
+  let handoff = null;
+  try { handoff = JSON.parse(sessionStorage.getItem(ENTER)); sessionStorage.removeItem(ENTER); } catch (e) {}
+  if (handoff && handoff.color && !reduced) {
+    root.classList.add('rh-covering'); root.style.setProperty('--rh-cover', handoff.color);
+    const uncover = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+      root.classList.add('rh-uncover');
+      setTimeout(() => root.classList.remove('rh-covering', 'rh-uncover'), 500);
+    }));
+    if (document.readyState === 'loading') addEventListener('DOMContentLoaded', uncover, { once: true }); else uncover();
+  }
+  // back to this page through the history: undo what leaving did
+  addEventListener('pageshow', e => {
+    if (!e.persisted) return;
+    if (named) { named.style.viewTransitionName = ''; named = null; }
+    skipSwap = false;
+    document.querySelectorAll('.rh-cover').forEach(c => c.remove());
+  });
+
+  window.RH = { theme, mountThemeControl, bubble, scrollFades, go, arrive, reduced };
 })();

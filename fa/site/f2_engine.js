@@ -39,6 +39,11 @@ RH.mountThemeControl($('#themeHost'));
 const tabsBubble = RH.bubble($('#tabs'));
 RH.scrollFades($('#tabs'));
 try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: 'fa' })); } catch (e) {}
+RH.arrive('#hero');   // from the hub's Enter course, its card morphs into the Overview hero
+$('.rh-back').addEventListener('click', e => {
+  if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // new tab or window: a plain link
+  e.preventDefault(); RH.go('./', { course: 'fa', color: '#0f9d6b', from: document.getElementById('hero') });
+});
 
 /* ================= router ================= */
 const VIEWS = {};

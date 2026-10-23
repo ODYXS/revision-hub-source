@@ -12,6 +12,14 @@
 
 @view-transition{navigation:auto}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* Enter course / All courses: the card morphs into the next page's hero while the rest cross-fades */
+::view-transition-group(course-card){animation-duration:.55s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
+/* fallback: a cover in the course colour (mixed into the room) grows over the page, and the next page starts under it */
+.rh-cover{position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:color-mix(in oklab, var(--rh-cover) 55%, var(--room))}
+html.rh-covering::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:1;
+  background:color-mix(in oklab, var(--rh-cover) 55%, var(--room));transition:opacity .45s cubic-bezier(.22,1,.36,1)}
+html.rh-covering.rh-uncover::after{opacity:0}
 
 html.rh{
   --f-display:'Geist','Segoe UI',system-ui,sans-serif;
