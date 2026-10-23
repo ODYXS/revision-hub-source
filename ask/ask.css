@@ -84,4 +84,10 @@ html.rh .ask-form textarea{background:var(--solid);border-color:var(--hair)}
 html.rh .ask-form textarea:focus{outline-color:var(--ink)}
 html.rh .ask-send{border-radius:999px;padding:10px 16px;background:var(--accent-fill);color:#fff;font-family:var(--f-display);font-weight:600}
 @media (max-width:600px){html.rh .ask-fab{padding:13px}html.rh .ask-panel{border-radius:0;box-shadow:none;background:var(--room);-webkit-backdrop-filter:none;backdrop-filter:none}}
-@media (prefers-reduced-motion:reduce){html.rh .ask-fab::before{animation:none}html.rh .ask-fab{transition:none}}
+/* opening: the panel grows out of the button in the bottom-left corner; closing shrinks it back */
+html.rh .ask-panel{transform-origin:28px calc(100% - 24px)}
+html.rh .ask-panel:not([hidden]){animation:ask-grow .5s var(--soft-spring)}
+html.rh .ask-panel.ask-closing{animation:ask-shrink .22s var(--ease) forwards}
+@keyframes ask-grow{from{opacity:0;transform:translateY(18px) scale(.3)}60%{opacity:1}}
+@keyframes ask-shrink{to{opacity:0;transform:translateY(14px) scale(.4)}}
+@media (prefers-reduced-motion:reduce){html.rh .ask-fab::before{animation:none}html.rh .ask-fab{transition:none}html.rh .ask-panel:not([hidden]),html.rh .ask-panel.ask-closing{animation:none}}

@@ -96,7 +96,14 @@
   }
   function bubble(cls, html, text) { const b = el('div', { class: 'ask-msg ' + cls, dir: 'auto' }); if (html != null) b.innerHTML = html; else b.textContent = text; log.append(b); scroll(); return b; }
   function open() { back = document.activeElement; panel.hidden = false; fab.hidden = true; document.documentElement.classList.add('ask-lock'); if (!log.childElementCount) intro(); showLeft(); setTimeout(() => ta.focus(), 30); track('ask-open', 'Ask AI: opened'); }
-  function shut() { panel.hidden = true; fab.hidden = false; document.documentElement.classList.remove('ask-lock'); (back && back.focus ? back : fab).focus(); }
+  function shut() {
+    const done = () => { panel.classList.remove('ask-closing'); panel.hidden = true; fab.hidden = false; document.documentElement.classList.remove('ask-lock'); (back && back.focus ? back : fab).focus(); };
+    // the panel shrinks back into the button first, where an animation runs (the redesigned pages); otherwise it just closes
+    if (panel.classList.contains('ask-closing')) return;
+    panel.classList.add('ask-closing');
+    const a = panel.getAnimations().find(x => x.animationName === 'ask-shrink');
+    if (a) a.finished.then(done, done); else done();
+  }
   fab.addEventListener('click', open); close.addEventListener('click', shut);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden && !document.querySelector('.share-ov:not([hidden])')) { e.stopPropagation(); shut(); } });
   const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(120, ta.scrollHeight + 2) + 'px'; };

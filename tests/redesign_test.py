@@ -409,11 +409,28 @@ async def sgc_flat_not_available(errs):
         ok(sgc and sgc[0][1] == 'Not available at the moment' and sgc[0][2], f'no WebGL: the SGC card says it is not available {sgc}')
         await b2.close()
 
+async def ask_panel_grows_from_button(b, errs):
+    for reduced in (False, True):
+        ctx = await b.new_context(viewport={'width': 1280, 'height': 860}, reduced_motion='reduce' if reduced else 'no-preference'); p = await ctx.new_page()
+        await p.goto(BASE + 'accounting.html'); await p.wait_for_timeout(500)
+        await p.click('.ask-fab')
+        r = await p.evaluate("""(e => { const s = getComputedStyle(e); return [e.getAnimations().length, parseFloat(s.transformOrigin), parseFloat(s.transformOrigin.split(' ')[1]) - e.offsetHeight]; })(document.querySelector('.ask-panel'))""")
+        if not reduced:
+            ok(r[0] >= 1 and r[1] <= 60 and abs(r[2]) <= 60, f'Ask AI: the panel grows out of the button, bottom-left {r}')
+        else:
+            ok(r[0] == 0, f'Ask AI, reduced motion: the panel just appears {r}')
+        await p.wait_for_timeout(700)
+        ok(await p.locator('.ask-panel').is_visible(), 'Ask AI: the panel is open')
+        await p.keyboard.press('Escape'); await p.wait_for_timeout(450)
+        ok(await p.evaluate("document.querySelector('.ask-panel').hidden && document.activeElement === document.querySelector('.ask-fab')"), 'Ask AI: Escape closes it and gives the focus back to the button')
+        await ctx.close()
+
 CHECKS = [base_inlined, theme_api, hub_page, reviews_view, reviews_error_state, reviews_open_at_top, fa_shell, seed_from_legacy, widgets_on_base, ask_fab_clear_of_controls, fa_overview,
           enter_transition, enter_fallback, enter_reduced_motion,
           ccs_widgets_on_base, course_page_idle, first_paint_not_held, hub_seeds_legacy_theme, hub_short_screens, ask_fab_clear_of_hero, reviews_drift, hub_restore_from_history,
           enter_is_a_link, macro_not_announced, return_morph_has_card, carousel_focus_ring, drift_capped, dialog_closes_on_back, stale_cover_ignored, enter_link_not_draggable, show_all_keeps_focus,
-          dot_hover_stays_in_bubble, dot_click_goes_straight, sgc_not_available]
+          dot_hover_stays_in_bubble, dot_click_goes_straight, sgc_not_available,
+          ask_panel_grows_from_button]
 
 async def main():
     async with async_playwright() as pw:

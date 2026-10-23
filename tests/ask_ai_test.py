@@ -35,7 +35,7 @@ async def main():
             errtxt=await p.locator('.ask-msg.err').last.inner_text()
             ok('free limit' in errtxt and 'Try again' in errtxt, f'{course}: busy error with retry')
             await p.screenshot(path=SH+f'ask_{course}_1280.png')
-            await p.keyboard.press('Escape'); await p.wait_for_timeout(150)
+            await p.keyboard.press('Escape'); await p.wait_for_timeout(450)   # the panel shrinks back into the button first
             ok(not await p.locator('.ask-panel').is_visible() and await fab.is_visible(), f'{course}: Escape closes')
             await ctx.close()
         # phone
@@ -45,7 +45,7 @@ async def main():
             await p.goto(B+'accounting.html#full'); await p.wait_for_timeout(400)
             bb=await p.locator('.ask-fab').bounding_box(); ok(bb['width']<60, f'phone {w}: compact round button')
             await p.screenshot(path=SH+f'ask_fab_{w}.png')
-            await p.locator('.ask-fab').click(); await p.wait_for_timeout(200)
+            await p.locator('.ask-fab').click(); await p.wait_for_timeout(700)   # once the panel has grown open
             pb=await p.locator('.ask-panel').bounding_box(); ok(pb['width']>=w-1 and pb['height']>=770, f'phone {w}: full-screen panel')
             await p.locator('.ask-chips button').nth(2).click(); await p.wait_for_selector('.ask-msg.bot strong', timeout=8000)
             ov=await p.evaluate("document.querySelector('.ask-log').scrollWidth - document.querySelector('.ask-log').clientWidth")
