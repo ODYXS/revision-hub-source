@@ -70,7 +70,72 @@ async def short_screen_header(b, errs):
         ok(await p.evaluate("document.documentElement.scrollWidth <= innerWidth"), f'{w}×{h}: no horizontal scroll')
         await p.context.close()
 
-CHECKS = [shell_api, no_view_motion_inside_a_quiz, active_tab_fully_visible, short_screen_header]
+# every view of Accounting, opened as far as its study surfaces: (hash, steps to click)
+FA_VIEWS = [('learn', []), ('full', ['.fx-tile .btn >> nth=0', '.btn.primary']), ('cases', ['#app .btn.primary >> nth=0']), ('spot', []),
+            ('trainer', []), ('drills', ['.dbtn >> nth=0']), ('mcq', ['.dbtn >> nth=1']), ('flash', [])]
+CARDS = '.kcard,.chap,.idea,.fx-tile,.fx-sheet,.fx-card,.tacc,.dbtn,.qcard,.face,.kcalc,.sheet'
+OLD_FACES = ('bitter', 'source sans', 'ibm plex', 'jetbrains', 'archivo', 'bricolage', 'mona sans')
+SURFACES = """card => [...document.querySelectorAll('#app :is(""" + CARDS + """)')].filter(e => e.offsetParent).map(e => { const s = getComputedStyle(e);
+    return { c: e.className, bg: s.backgroundColor, sh: s.boxShadow, bf: s.backdropFilter }; })"""
+NESTED = """card => [...document.querySelectorAll('#app *')].filter(e => getComputedStyle(e).backgroundColor === card && e.parentElement.closest('#app') &&
+    (() => { for (let a = e.parentElement; a && a.id !== 'app'; a = a.parentElement) if (getComputedStyle(a).backgroundColor === card) return true; return false; })()).map(e => e.className)"""
+
+async def fa_views_on_base(b, errs):
+    for mood in ('night', 'day'):
+        p = await page(b, 1280, mood=mood)
+        for v, steps in FA_VIEWS:
+            await p.goto(BASE + 'accounting.html#' + v); await p.wait_for_timeout(400)
+            for s in steps: await p.click(s); await p.wait_for_timeout(300)
+            card = await p.evaluate(TOKEN + "('--card')")
+            sheet = await p.evaluate(TOKEN + "('--sheet')")
+            faces = await p.evaluate("[...new Set([...document.querySelectorAll('#app *')].map(e => getComputedStyle(e).fontFamily.toLowerCase()))]")
+            ok(not [f for f in faces if any(o in f for o in OLD_FACES)], f'{mood} #{v}: only the base typefaces')
+            surf = await p.evaluate(SURFACES, card)
+            bad = [x['c'] for x in surf if x['bg'] != card or x['sh'] == 'none' or x['bf'] != 'none']
+            ok(surf and not bad, f'{mood} #{v}: study cards are content glass (no blur) {bad[:3]}')
+            nested = await p.evaluate(NESTED, card)
+            ok(not nested, f'{mood} #{v}: no glass card inside a glass card {nested[:3]}')
+            if await p.locator('.jt td.n').count():
+                f = await p.evaluate("(() => { const s = getComputedStyle(document.querySelector('.jt td.n')); return [s.fontFamily, s.fontVariantNumeric, s.textAlign]; })()")
+                ok('Geist Mono' in f[0] and 'tabular-nums' in f[1] and f[2] == 'right', f'{mood} #{v}: amounts in Geist Mono, tabular, right-aligned {f}')
+                for k in ('d', 'c'):
+                    if await p.locator(f'.jt td.n.{k}').count():
+                        col = await p.evaluate(f"getComputedStyle(document.querySelector('.jt td.n.{k}')).color")
+                        ok(contrast(col, sheet) >= 4.5, f'{mood} #{v}: {"debit" if k == "d" else "credit"} ink readable ({contrast(col, sheet):.2f})')
+            if await p.locator('.jt tr.tot td').count():
+                ok(await p.evaluate("getComputedStyle(document.querySelector('.jt tr.tot td')).borderBottomStyle") == 'double', f'{mood} #{v}: double rule under totals')
+        await p.context.close()
+
+async def fa_calc_docks_opaque(b, errs):
+    p = await page(b, 390, 844); await p.goto(BASE + 'accounting.html#spot'); await p.wait_for_timeout(400)
+    if not await p.locator('.kcalc:not([hidden])').count(): await p.click('.calcbtn'); await p.wait_for_timeout(200)
+    a = await p.evaluate("getComputedStyle(document.querySelector('.kcalc')).backgroundColor")
+    ok(a.startswith('rgb(') or a.endswith(', 1)'), f'phone: the docked calculator is opaque ({a})')
+    await p.context.close()
+
+FA_SAVED = {'fxVer': 2, 'theme': 'system', 'fc': {'f0': 2, 'f1': 0, 'f2': 4},
+            'fx': {'brightpixel': {'sec': 754, 'st': {}, 'ans': {
+                '1': {'rows': [['Cash', '30000', ''], ['Capital', '', '30000']], 'none': False, 'done': True, 'pts': 2, 'skip': False},
+                '2': {'rows': [['Rent Expense', '1500', ''], ['Cash', '', '1500']], 'none': False, 'done': True, 'pts': 1, 'skip': False},
+                '3': {'rows': [], 'none': True, 'done': True, 'pts': 0, 'skip': False}}}},
+            'fxLast': None}
+
+# read from the build before the restyle: 2 + 1 + 0 of 64 points = 5%, 754 s = 12:34; 53 cards, one per box
+FA_COVER = 'In progress: 3 of 21 parts submitted, 5% so far, 12:34 spent.'
+FA_BOXES = 'New 50\nLearning 1\nKnown 1\nMastered 1'
+
+async def fa_state_survives(b, errs):
+    p = await page(b, 1280)
+    await p.add_init_script("localStorage.setItem('it4u-ledger-lab-v1', " + json.dumps(json.dumps(FA_SAVED)) + ")")
+    await p.goto(BASE + 'accounting.html#full'); await p.wait_for_timeout(400)
+    await p.click('.fx-tile .btn >> nth=0'); await p.wait_for_timeout(300)
+    ok(FA_COVER in await p.inner_text('.fx-status'), 'a half-done full case keeps its parts, score and time')
+    await p.goto(BASE + 'accounting.html#flash'); await p.wait_for_timeout(300)
+    ok(await p.inner_text('.boxes') == FA_BOXES, 'flashcard boxes carry over')
+    await p.context.close()
+
+CHECKS = [shell_api, no_view_motion_inside_a_quiz, active_tab_fully_visible, short_screen_header,
+          fa_views_on_base, fa_calc_docks_opaque, fa_state_survives]
 
 async def main():
     async with async_playwright() as pw:

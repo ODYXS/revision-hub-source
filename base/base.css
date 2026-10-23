@@ -178,6 +178,14 @@ html.rh[data-mood="day"]{--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;-
 :where(.rh) .foot-links svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:600px){:where(.rh) .foot-links{flex-direction:column;width:100%}:where(.rh) .foot-links a,:where(.rh) .foot-links .share-go{width:100%}}
 
+/* tiles and chips of the course sites (answer options, drill tiles, filter chips, case dots): the pills' iridescent
+   rim, shown on hover only */
+:where(.rh) :is(.opt,.dbtn,.chip,.fx-dot,.fx-sw){position:relative;isolation:isolate}
+:where(.rh) :is(.opt,.dbtn,.chip,.fx-dot,.fx-sw):not(:disabled)::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;pointer-events:none;opacity:0;
+  background:conic-gradient(from var(--hue), var(--iris));transition:opacity .6s var(--ease);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+:where(.rh) :is(.opt,.dbtn,.chip,.fx-dot,.fx-sw):not(:disabled):hover::after{opacity:1;animation:rh-spin 6s linear infinite}
+
 /* switching tab: the new view rises into place. Inside a view (a running quiz, a case) nothing replays. */
 :where(.rh) .rh-view-in{animation:rh-view-in .35s var(--ease)}
 @keyframes rh-view-in{from{opacity:0;transform:translateY(10px)}}
@@ -249,7 +257,7 @@ html.rh[data-mood="day"]{--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;-
 
 @media (prefers-reduced-motion:reduce){
   html.rh{transition:none}
-  :where(.rh) .rh-view-in,:where(.rh) .anim-pop,:where(.rh) .anim-shake,:where(.rh) .rv2.flash{animation:none}
+  :where(.rh) .rh-view-in,:where(.rh) .anim-pop,:where(.rh) .anim-shake,:where(.rh) .rv2.flash,:where(.rh) :is(.opt,.dbtn,.chip,.fx-dot,.fx-sw)::after{animation:none}
   :where(.rh) .irid::before,:where(.rh) .irid::after,:where(.rh) :is(a,button).pill::after{animation:none}
   :where(.rh) :is(a,button).pill,:where(.rh) .seg[role="radiogroup"] .thumb,:where(.rh) .seg[role="radiogroup"] button{transition:none}
   :where(.rh) :is(a,button).pill:hover{transform:none}
