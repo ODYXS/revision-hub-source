@@ -134,8 +134,25 @@ async def fa_state_survives(b, errs):
     ok(await p.inner_text('.boxes') == FA_BOXES, 'flashcard boxes carry over')
     await p.context.close()
 
+async def full_case_sheet_jump(b, errs):
+    for w, h in ((1280, 900), (1440, 760)):
+        p = await page(b, w, h); await p.goto(BASE + 'accounting.html#full'); await p.wait_for_timeout(400)
+        await p.click('.fx-tile .btn >> nth=0'); await p.wait_for_timeout(200); await p.click('.btn.primary'); await p.wait_for_timeout(500)
+        await p.evaluate('window.scrollTo(0, document.documentElement.scrollHeight)'); await p.wait_for_timeout(500)
+        # every case-sheet item that lights up while the page travels to the card
+        await p.evaluate("""window.__lit = []; new MutationObserver(ms => ms.forEach(m => { const t = m.target;
+            if (t.matches('.fx-tx.on') && !window.__lit.includes(t.getAttribute('aria-label'))) window.__lit.push(t.getAttribute('aria-label')); }))
+            .observe(document.querySelector('.fx-sheet'), { subtree: true, attributes: true, attributeFilter: ['class'] })""")
+        await p.locator('.fx-tx[aria-label*="transaction 10"]').click(); await p.wait_for_timeout(250)
+        r = await p.evaluate("[document.getElementById('fxc-10').getBoundingClientRect().top, document.querySelector('.fx-score').getBoundingClientRect().bottom]")
+        ok(r[1] <= r[0] < 400, f'{w}×{h}: a far card is in view at once, below the score bar (top {r[0]:.0f}, bar {r[1]:.0f})')
+        await p.wait_for_timeout(1000)
+        lit = await p.evaluate('window.__lit')
+        ok(len(lit) == 1 and 'transaction 10' in lit[0], f'{w}×{h}: only the chosen item lights up in the case sheet {lit[:4]}')
+        await p.context.close()
+
 CHECKS = [shell_api, no_view_motion_inside_a_quiz, active_tab_fully_visible, short_screen_header,
-          fa_views_on_base, fa_calc_docks_opaque, fa_state_survives]
+          fa_views_on_base, fa_calc_docks_opaque, fa_state_survives, full_case_sheet_jump]
 
 async def main():
     async with async_playwright() as pw:

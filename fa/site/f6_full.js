@@ -200,11 +200,15 @@ VIEWS.full = function () {
       on = key; sheetTx[key] && sheetTx[key].classList.add('on'); cards[key] && cards[key].classList.add('on');
       if (follow && !fxPhone()) { const el = sheetTx[key]; if (el) sheet.scrollTo({ top: Math.max(0, el.offsetTop - sheet.clientHeight / 3), behavior: 'smooth' }); }
     }
+    let jumping = 0;   // while the page travels to a chosen card, the observer leaves the case sheet alone
     function goCard(key) {
       if (fxPhone()) setPane('ans');
       const c = cards[key]; if (!c) return;
       setOn(key, true);
-      c.scrollIntoView({ block: 'start', behavior: fxPhone() ? 'auto' : 'smooth' });
+      // a card far away is reached at once: a long smooth scroll takes a second and lights up every card it passes
+      const far = Math.abs(c.getBoundingClientRect().top) > window.innerHeight * 1.5;
+      clearTimeout(jumping); jumping = setTimeout(() => { jumping = 0; }, far ? 150 : 900);
+      c.scrollIntoView({ block: 'start', behavior: fxPhone() || far ? 'auto' : 'smooth' });
       const f = c.querySelector('select,input:not([disabled])'); if (f) f.focus({ preventScroll: true });
     }
     function nextOpen(after) {
@@ -391,7 +395,7 @@ VIEWS.full = function () {
     cleanup.push(() => save());
     /* follow the answer you are looking at in the case sheet */
     if ('IntersectionObserver' in window) {
-      io = new IntersectionObserver(es => { if (fxPhone()) return; const e = es.filter(x => x.isIntersecting).sort((p, q) => p.boundingClientRect.top - q.boundingClientRect.top)[0]; if (e) setOn(e.target.dataset.key === 'is' || e.target.dataset.key === 'bs' ? e.target.dataset.key : +e.target.dataset.key, window.scrollY > 200); },
+      io = new IntersectionObserver(es => { if (fxPhone() || jumping) return; const e = es.filter(x => x.isIntersecting).sort((p, q) => p.boundingClientRect.top - q.boundingClientRect.top)[0]; if (e) setOn(e.target.dataset.key === 'is' || e.target.dataset.key === 'bs' ? e.target.dataset.key : +e.target.dataset.key, window.scrollY > 200); },
         { rootMargin: '-30% 0px -60% 0px' });
       requestAnimationFrame(() => Object.values(cards).forEach(c => io && io.observe(c)));
     }
