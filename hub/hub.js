@@ -38,22 +38,26 @@
 
   // ---------- geometry ----------
   // Top to bottom: theme dock, title, the course in the middle, carousel dock, Review & Contact.
+  // A short screen (a phone turned sideways) gets a smaller card, a smaller title, and the dock and
+  // Review & Contact side by side on one row under the card.
   function geom() {
-    const W = innerWidth, H = innerHeight, narrow = W < 700;
-    const top = 14 + 44, T = Math.min(Math.max(H * 0.15, 76), 160);
-    const Wb = narrow ? Math.min(W * 0.64, 290) : Math.max(300, Math.min(W * 0.25, 400));
-    const below = 22 + 50 + 16 + 48 + 16;
-    const Hb = Math.max(220, Math.min(Wb * (narrow ? 1.34 : 1.12), H - top - T - below - 8, H * 0.56));
-    const group = T + 4 + Hb + 22 + 50, shift = Math.max(0, (H - top - 80 - group) * 0.4);
+    const W = innerWidth, H = innerHeight, narrow = W < 700, short = H < 540 && W > H;
+    const top = 14 + 44, T = short ? Math.max(40, Math.min(H * 0.12, 56)) : Math.min(Math.max(H * 0.15, 76), 160);
+    let Wb = narrow ? Math.min(W * 0.64, 290) : Math.max(300, Math.min(W * 0.25, 400));
+    const below = short ? 14 + 50 + 12 : 22 + 50 + 16 + 48 + 16, under = short ? 14 : 22;
+    const Hb = short ? Math.max(150, H - top - T - below - 4) : Math.max(220, Math.min(Wb * (narrow ? 1.34 : 1.12), H - top - T - below - 8, H * 0.56));
+    if (short) Wb = Math.min(Wb, Hb * 1.15);
+    const group = T + 4 + Hb + under + 50, shift = short ? 0 : Math.max(0, (H - top - 80 - group) * 0.4);
     const cy = top + shift + T + 4 + Hb / 2, gap = narrow ? 10 : Math.max(22, W * 0.02);
     const x0 = Wb / 2 + gap, sMax = Math.max(cy, H - cy) * 1.12 / (Hb / 2);
-    const titleFs = Math.round(Math.min(Math.max(Math.min(W * (narrow ? 0.135 : 0.085), T * 0.66), 34), 104));
-    return { W, H, Wb, Hb, cy, gap, x0, sMax, R: Math.min(30, Wb * 0.1), pitch: Wb + gap, bp: Math.round(Math.max(14, Math.min(Wb * 0.06, 22))),
-             titleY: top + shift + T * 0.48, titleFs, dockY: cy + Hb / 2 + 22 + 25 };
+    const titleFs = Math.round(Math.min(Math.max(Math.min(W * (narrow ? 0.135 : 0.085), T * 0.66), short ? 30 : 34), 104));
+    return { W, H, Wb, Hb, cy, gap, x0, sMax, short, R: Math.min(30, Wb * 0.1), pitch: Wb + gap, bp: Math.round(Math.max(14, Math.min(Wb * 0.06, 22))),
+             titleY: top + shift + T * 0.48, titleFs, dockY: cy + Hb / 2 + under + 25 };
   }
   // DOM positions only: runs at once, before fonts and WebGL are ready
   function place() {
     G = geom();
+    stage.classList.toggle('short', G.short);
     const st = stage.style;
     st.setProperty('--title-y', G.titleY + 'px'); st.setProperty('--title-fs', G.titleFs + 'px');
     st.setProperty('--dock-y', G.dockY + 'px'); st.setProperty('--cy', G.cy + 'px'); st.setProperty('--bp', G.bp + 'px');
@@ -334,7 +338,7 @@ void main(){
     enterBtn.classList.toggle('off', !k.href);
     enterBtn.tabIndex = k.href ? 0 : -1;
     enterBtn.setAttribute('aria-label', 'Enter ' + k.course);
-    root.style.setProperty('--accent', k.color);
+    root.style.setProperty('--rh-accent', k.color);
     live.textContent = k.course + (k.href ? '' : ', coming soon') + '. ' + (a + 1) + ' of ' + N + '.';
     if (flat) {
       const c = flatRow.children[a], mid = flatRow.scrollLeft + flatRow.clientWidth / 2;

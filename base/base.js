@@ -21,6 +21,13 @@
       if (isRh && root.dataset.mood !== mood()) apply(mood());
     },
   };
+  // first visit on the new design: a course's old dark/light choice becomes the site-wide one, before the first paint
+  // (the course keeps its own S.theme saved as it was)
+  if (isRh && !read()) for (const k of ['it4u-ledger-lab-v1', 'ccs-revision-desk-v1', 'sgc-loop-lab-v1']) {
+    let t = null;
+    try { t = (JSON.parse(localStorage.getItem(k)) || {}).theme; } catch (e) {}
+    if (t === 'dark' || t === 'light') { write(t === 'dark' ? 'night' : 'day'); break; }
+  }
   if (isRh) {
     root.dataset.mood = mood();
     dark.addEventListener('change', () => { if (!read()) apply(mood()); });
@@ -108,7 +115,7 @@
   // course's hero) is named course-card and morphs into the element the next page names in RH.arrive().
   // Elsewhere, or when forced, a cover in the course colour grows from that element, the next page starts covered
   // in the same colour (sessionStorage handoff) and dissolves. Navigation is never held back more than 0.45 s.
-  const ENTER = 'rh-enter-v1';
+  const ENTER = 'rh-enter-v1', MORPH = 'rh-morph-v1';
   let named = null, skipSwap = false;
   const canMorph = () => 'onpagereveal' in window && window.CSS && CSS.supports('view-transition-name: a') && !window.RH_FORCE_FALLBACK;
   function go(href, o = {}) {
@@ -117,6 +124,7 @@
     const from = o.from || null;
     if (canMorph()) {
       if (from) { from.style.viewTransitionName = 'course-card'; named = from; }
+      try { sessionStorage.setItem(MORPH, '1'); } catch (e) {}
       location.href = href; return;
     }
     try { sessionStorage.setItem(ENTER, JSON.stringify({ course: o.course, color: o.color })); } catch (e) {}
@@ -139,6 +147,11 @@
       e.viewTransition.finished.finally(() => { el.style.viewTransitionName = ''; });
     });
   }
+  // arriving by the morph: the first paint waits until the page marks its first view as drawn (#rh-end after the site
+  // script), so the hero is there to morph into. Any other visit paints as early as it can.
+  let morphing = false;
+  try { morphing = !!sessionStorage.getItem(MORPH); sessionStorage.removeItem(MORPH); } catch (e) {}
+  if (morphing && isRh && document.readyState === 'loading') document.write('<link rel="expect" href="#rh-end" blocking="render">');
   // arriving under a cover: start covered in the course colour, dissolve after the first frames
   let handoff = null;
   try { handoff = JSON.parse(sessionStorage.getItem(ENTER)); sessionStorage.removeItem(ENTER); } catch (e) {}

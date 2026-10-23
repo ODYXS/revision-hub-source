@@ -1,5 +1,4 @@
 <title>IT-4U Ledger Lab</title>
-<link rel="expect" href="#rh-end" blocking="render">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style data-site>
 /* IT-4U Ledger Lab on the liquid-glass base: the room with a soft green glow at the top, content glass for the
@@ -115,6 +114,8 @@ select,input[type=text]{background:var(--sheet);border:1px solid var(--rule-stro
 .rh-hero h1 em{font-style:normal;color:var(--dr)} .rh-hero h1 b{font-weight:inherit;color:var(--cr)}
 .rh-hero p{max-width:56ch}
 .rh-hero .row{gap:8px}
+/* phones: the actions come right under the headline, well clear of the Ask AI button in the bottom corner */
+@media (max-width:600px){.rh-hero>p{order:1}}
 .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .tile{background:var(--card);border:0;box-shadow:var(--shadow);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:6px}
 .tile .v{font-family:var(--f-display);font-size:1.8rem;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}

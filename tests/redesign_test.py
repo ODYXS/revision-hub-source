@@ -1,5 +1,5 @@
 """Liquid-glass redesign: shared base, hub room, Accounting shell, widgets and the Enter course transition."""
-import os, sys
+import os, sys, json
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 BASE = os.environ.get('BASE', 'http://localhost:8766/')   # the dev server (python tests/run_all.py starts it)
 import asyncio
@@ -123,7 +123,6 @@ async def fa_overview(b, errs):
     ctx = await b.new_context(viewport={'width': 390, 'height': 800}, is_mobile=True, has_touch=True); p = await ctx.new_page()
     await p.goto(BASE + 'accounting.html'); await p.wait_for_timeout(500)
     ok(await p.locator('#hero.rh-hero h1').count() == 1 and await p.locator('#hero .btn.primary', has_text='Start a full case').count() == 1, 'FA Overview hero')
-    ok(await p.evaluate("!!document.querySelector('link[rel=expect][href=\"#rh-end\"]') && !!document.getElementById('rh-end')"), 'render waits for the hero')
     ok(await p.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 0, '390px Overview: no horizontal scroll')
     await ctx.close()
 
@@ -132,6 +131,7 @@ async def enter_transition(b, errs):
     await p.goto(BASE); await p.wait_for_timeout(900)
     await p.click('#enterBtn'); await p.wait_for_url('**/accounting.html', timeout=3000)
     ok(await p.locator('#hero').count() == 1, 'Enter course lands on the Accounting Overview')
+    ok(await p.evaluate("!!document.querySelector('link[rel=expect][href=\"#rh-end\"]') && !!document.getElementById('rh-end')"), 'arriving by the morph, the first paint waits for the hero')
     ok(await p.evaluate("[...document.styleSheets].some(s => { try { return [...s.cssRules].some(r => r.cssText.startsWith('@view-transition')); } catch (e) { return false; } })"), 'course page opts into view transitions')
     await p.go_back(); await p.wait_for_timeout(900)
     ok(await p.get_attribute('#enterBtn', 'aria-label') == 'Enter Financial Accounting' and await p.locator('#enterBtn').is_visible(), 'back_to_hub_via_history: hub drawn again on FA')
@@ -161,8 +161,98 @@ async def enter_reduced_motion(b, errs):
     ok(await p.locator('.rh-cover').count() == 0, 'reduced motion: plain navigation')
     await ctx.close()
 
+async def ccs_untouched(b, errs):
+    ctx = await b.new_context(color_scheme='light'); p = await ctx.new_page()
+    await p.goto(BASE + 'ccs.html'); await p.wait_for_timeout(400)
+    bg = await p.evaluate("getComputedStyle(document.querySelector('.ask-fab')).backgroundColor")
+    ok(bg == 'rgb(36, 83, 212)', f'CCS (not migrated yet) keeps its blue Ask AI button ({bg})')
+    await ctx.close()
+
+async def course_page_idle(b, errs):
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page()
+    await p.goto(BASE + 'accounting.html'); await p.wait_for_timeout(1500)
+    n = await p.evaluate("document.getAnimations().filter(a => a.playState === 'running').length")
+    ok(n == 0, f'Accounting at rest runs no endless animation ({n} running)')
+    await ctx.close()
+
+async def first_paint_not_held(b, errs):
+    ctx = await b.new_context(); p = await ctx.new_page()
+    await p.goto(BASE + 'accounting.html'); await p.wait_for_timeout(300)
+    ok(await p.locator('link[rel=expect]').count() == 0, 'a plain visit to Accounting does not hold its first paint')
+    await ctx.close()
+
+async def hub_seeds_legacy_theme(b, errs):
+    ctx = await b.new_context(color_scheme='light'); p = await ctx.new_page()
+    await p.goto(BASE + 'ccs.html')
+    await p.evaluate("localStorage.clear(); localStorage.setItem('it4u-ledger-lab-v1', JSON.stringify({theme: 'dark'}))")
+    await p.goto(BASE); await p.wait_for_timeout(400)
+    ok(await p.evaluate("document.documentElement.dataset.mood") == 'night', 'the hub carries over an old course theme')
+    await ctx.close()
+
+async def hub_short_screens(b, errs):
+    for w, hgt in ((740, 360), (667, 375), (915, 412)):
+        ctx = await b.new_context(viewport={'width': w, 'height': hgt}, has_touch=True); p = await ctx.new_page()
+        await p.goto(BASE); await p.wait_for_timeout(900)
+        r = await p.evaluate("""(() => { const R = s => document.querySelector(s).getBoundingClientRect(), e = R('#enterBtn'), d = R('.stage>.dock'), dn = R('#down');
+          const at = document.elementFromPoint(e.left + e.width / 2, e.top + e.height / 2);
+          const over = (a, b) => !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
+          return { dockIn: d.top >= 0 && d.bottom <= innerHeight, downIn: dn.top >= 0 && dn.bottom <= innerHeight,
+                   enterFree: !!at && !!at.closest('#enterBtn'), apart: !over(dn, d) && !over(dn, e) && !over(d, e) }; })()""")
+        ok(all(r.values()), f'{w}x{hgt} hub: card, dock and Review & Contact all fit {r}')
+        await ctx.close()
+
+async def ask_fab_clear_of_hero(b, errs):
+    for w, hgt in ((360, 640), (360, 740), (390, 844)):
+        ctx = await b.new_context(viewport={'width': w, 'height': hgt}, is_mobile=True, has_touch=True); p = await ctx.new_page()
+        await p.goto(BASE + 'accounting.html'); await p.wait_for_timeout(600)
+        hit = await p.evaluate("""(() => { const f = document.querySelector('.ask-fab').getBoundingClientRect();
+          return [...document.querySelectorAll('#hero a, #hero button')].filter(e => { const r = e.getBoundingClientRect();
+          return r.width && r.top < innerHeight && !(r.right <= f.left || r.left >= f.right || r.bottom <= f.top || r.top >= f.bottom); }).map(e => e.textContent.trim().slice(0, 24)); })()""")
+        ok(not hit, f'{w}x{hgt}: Ask AI button clear of the Overview hero buttons {hit or ""}')
+        await ctx.close()
+
+def fake_reviews(n_by_course):
+    import time
+    revs, now = [], int(time.time() * 1000)
+    for course, n in n_by_course.items():
+        revs += [{'stars': 5, 'text': f'{course} review {i}', 'name': f'S{i}', 'course': course, 't': now - i * 3600_000} for i in range(n)]
+    def st(rs): return {'n': len(rs), 'avg': 5 if rs else None, 'dist': [0, 0, 0, 0, len(rs)]}
+    stats = {'all': st(revs), **{c: st([r for r in revs if r['course'] == c]) for c in ('ccs', 'sgc', 'fa')}}
+    return json.dumps({'reviews': revs, 'stats': stats})
+
+async def reviews_drift(b, errs):
+    body = fake_reviews({'ccs': 2, 'sgc': 2, 'fa': 2})
+    for reduced in (False, True):
+        ctx = await b.new_context(viewport={'width': 1280, 'height': 860}, reduced_motion='reduce' if reduced else 'no-preference'); p = await ctx.new_page()
+        await p.route('**/api/reviews', lambda r: r.fulfill(status=200, content_type='application/json', body=body))
+        await p.goto(BASE + '#reviews'); await p.wait_for_timeout(1500)
+        if not reduced:
+            r = await p.evaluate("""[document.querySelectorAll('.fb-drift').length, document.querySelectorAll('.fb-rev').length,
+              document.querySelectorAll('.fb-rev-copy').length, [...document.querySelectorAll('.fb-rev-copy')].every(c => c.getAttribute('aria-hidden') === 'true')]""")
+            ok(r == [1, 6, 6, True], f'six reviews drift, with hidden copies that are not .fb-rev {r}')
+            await p.locator('.fb-chip', has_text='Accounting').click(); await p.wait_for_timeout(150)
+            ok(await p.locator('.fb-rev').count() == 2 and await p.locator('.fb-drift').count() == 0, 'filter by course with drift on: two still reviews')
+        else:
+            ok(await p.locator('.fb-drift').count() == 0 and await p.evaluate("getComputedStyle(document.querySelector('.fb-lane')).overflowX") == 'auto',
+               'reduced motion: the reviews sit still in a scrollable row')
+        await ctx.close()
+
+async def hub_restore_from_history(b, errs):
+    for fallback in (False, True):
+        ctx = await b.new_context(viewport={'width': 1280, 'height': 860})
+        if fallback: await ctx.add_init_script('window.RH_FORCE_FALLBACK = true')
+        p = await ctx.new_page(); p.on('pageerror', lambda e: errs.append(str(e)))
+        await p.route('**/accounting.html', lambda r: r.fulfill(status=204, body=''))   # the navigation never happens: we stay on the hub as it left
+        await p.goto(BASE); await p.wait_for_timeout(900)
+        await p.click('#enterBtn'); await p.wait_for_timeout(1200)
+        await p.evaluate("dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }))"); await p.wait_for_timeout(200)
+        r = await p.evaluate("""(() => { const s = document.querySelector('.hit .snap'); return [s.style.visibility, s.style.viewTransitionName, document.querySelectorAll('.rh-cover').length]; })()""")
+        ok(r == ['', '', 0], f'{"fallback" if fallback else "morph"}: back from the course, the hub is itself again {r}')
+        await ctx.close()
+
 CHECKS = [base_inlined, theme_api, hub_page, reviews_view, reviews_error_state, reviews_open_at_top, fa_shell, seed_from_legacy, widgets_on_base, ask_fab_clear_of_controls, fa_overview,
-          enter_transition, enter_fallback, enter_reduced_motion]
+          enter_transition, enter_fallback, enter_reduced_motion,
+          ccs_untouched, course_page_idle, first_paint_not_held, hub_seeds_legacy_theme, hub_short_screens, ask_fab_clear_of_hero, reviews_drift, hub_restore_from_history]
 
 async def main():
     async with async_playwright() as pw:

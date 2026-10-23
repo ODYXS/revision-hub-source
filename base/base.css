@@ -1,14 +1,16 @@
 /* Revision Hub shared base: tokens, liquid glass, pills, docks, Night/Day control, focus and motion.
    Inlined into every page by build_site.py. Only pages with <html class="rh"> take the new look;
-   the others keep their own styles until they are migrated. */
-@property --room{syntax:'<color>';inherits:true;initial-value:#0a0d1a}
-@property --ink{syntax:'<color>';inherits:true;initial-value:#f1f3fb}
-@property --muted{syntax:'<color>';inherits:true;initial-value:#a3abc6}
-@property --glass{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.08)}
-@property --glass-hi{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.15)}
-@property --edge{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.34)}
+   the others keep their own styles until they are migrated.
+   The colours that glide between Night and Day are registered under private names (--rh-*), so a page that is not
+   migrated yet never picks up their values; html.rh maps them onto the public tokens (--room, --ink, ...). */
+@property --rh-room{syntax:'<color>';inherits:true;initial-value:#0a0d1a}
+@property --rh-ink{syntax:'<color>';inherits:true;initial-value:#f1f3fb}
+@property --rh-muted{syntax:'<color>';inherits:true;initial-value:#a3abc6}
+@property --rh-glass{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.08)}
+@property --rh-glass-hi{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.15)}
+@property --rh-edge{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.34)}
 @property --hue{syntax:'<angle>';inherits:false;initial-value:0deg}
-@property --accent{syntax:'<color>';inherits:true;initial-value:#0f9d6b}
+@property --rh-accent{syntax:'<color>';inherits:true;initial-value:#0f9d6b}
 
 @view-transition{navigation:auto}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
@@ -16,9 +18,9 @@
 ::view-transition-group(course-card){animation-duration:.55s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
 /* fallback: a cover in the course colour (mixed into the room) grows over the page, and the next page starts under it */
-.rh-cover{position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:color-mix(in oklab, var(--rh-cover) 55%, var(--room))}
+.rh-cover{position:fixed;inset:0;z-index:2147483000;pointer-events:none;background:color-mix(in oklab, var(--rh-cover) 55%, var(--room, var(--paper, #0a0d1a)))}
 html.rh-covering::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:1;
-  background:color-mix(in oklab, var(--rh-cover) 55%, var(--room));transition:opacity .45s cubic-bezier(.22,1,.36,1)}
+  background:color-mix(in oklab, var(--rh-cover) 55%, var(--room, var(--paper, #0a0d1a)));transition:opacity .45s cubic-bezier(.22,1,.36,1)}
 html.rh-covering.rh-uncover::after{opacity:0}
 
 html.rh{
@@ -30,15 +32,16 @@ html.rh{
   --soft-spring:cubic-bezier(.3,1.2,.55,1);
   --glide:cubic-bezier(.65,0,.35,1);
   --iris:#ffb3e1, #9fe8ff, #c4ffb0, #ffe9a3, #cdb4ff, #ffb3e1;
-  --accent:#0f9d6b;
+  --rh-accent:#0f9d6b;
+  --room:var(--rh-room);--ink:var(--rh-ink);--muted:var(--rh-muted);--glass:var(--rh-glass);--glass-hi:var(--rh-glass-hi);--edge:var(--rh-edge);--accent:var(--rh-accent);
   --accent-fill:color-mix(in oklab, var(--accent) 72%, #000);   /* filled buttons: white text keeps 4.5:1 */
   background:var(--room);
-  transition:--room .7s var(--ease),--ink .7s var(--ease),--muted .7s var(--ease),--glass .7s var(--ease),--glass-hi .7s var(--ease),--edge .7s var(--ease),--accent .8s var(--ease);
+  transition:--rh-room .7s var(--ease),--rh-ink .7s var(--ease),--rh-muted .7s var(--ease),--rh-glass .7s var(--ease),--rh-glass-hi .7s var(--ease),--rh-edge .7s var(--ease),--rh-accent .8s var(--ease);
 }
-html.rh[data-mood="night"]{--room:#0a0d1a;--ink:#f1f3fb;--muted:#a3abc6;--glass:rgba(255,255,255,.08);--glass-hi:rgba(255,255,255,.15);--edge:rgba(255,255,255,.34);
+html.rh[data-mood="night"]{--rh-room:#0a0d1a;--rh-ink:#f1f3fb;--rh-muted:#a3abc6;--rh-glass:rgba(255,255,255,.08);--rh-glass-hi:rgba(255,255,255,.15);--rh-edge:rgba(255,255,255,.34);
   --solid:#161a28;--hair:rgba(255,255,255,.12);--card:rgba(255,255,255,.055);
   --card-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 0 0 1px rgba(255,255,255,.07), 0 14px 32px -20px rgba(0,0,0,.8);color-scheme:dark}
-html.rh[data-mood="day"]{--room:#e6e9f1;--ink:#10152a;--muted:#4f5873;--glass:rgba(255,255,255,.5);--glass-hi:rgba(255,255,255,.75);--edge:rgba(255,255,255,.95);
+html.rh[data-mood="day"]{--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;--rh-glass:rgba(255,255,255,.5);--rh-glass-hi:rgba(255,255,255,.75);--rh-edge:rgba(255,255,255,.95);
   --solid:#f7f8fb;--hair:rgba(16,21,42,.12);--card:rgba(255,255,255,.62);
   --card-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 1px rgba(16,21,42,.07), 0 14px 32px -20px rgba(16,21,42,.3);color-scheme:light}
 :where(.rh) *,:where(.rh) *::before,:where(.rh) *::after{box-sizing:border-box}
@@ -75,9 +78,10 @@ html.rh[data-mood="day"]{--room:#e6e9f1;--ink:#10152a;--muted:#4f5873;--glass:rg
 :where(.rh) :is(a,button).pill:hover::before{opacity:1;filter:saturate(1.7) brightness(1.15)}
 :where(.rh) .irid:hover::after{opacity:.45}
 :where(.rh) :is(a,button).pill:not(.irid)::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;pointer-events:none;z-index:2;opacity:0;
-  background:conic-gradient(from var(--hue), var(--iris));animation:rh-spin 6s linear infinite;transition:opacity .6s var(--ease);
+  background:conic-gradient(from var(--hue), var(--iris));transition:opacity .6s var(--ease);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-:where(.rh) :is(a,button).pill:not(.irid):hover::after{opacity:1}
+/* the rim only turns while it shows: a page at rest runs no animation */
+:where(.rh) :is(a,button).pill:not(.irid):hover::after{opacity:1;animation:rh-spin 6s linear infinite}
 :where(.rh) :is(a,button).pill:active{transform:translateY(0) scale(.97);transition-duration:.15s}
 :where(.rh) :is(a,button).pill svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 

@@ -67,6 +67,9 @@ button,a{font:inherit;color:inherit}
   background:linear-gradient(90deg, var(--c1,#0f9d6b), var(--c2,#7fe0bd));
   box-shadow:0 0 16px -1px var(--c1,#0f9d6b), 0 0 4px var(--c2,#7fe0bd), inset 0 1px 1px rgba(255,255,255,.7), inset 0 -1px 2px rgba(0,0,0,.15)}
 .stage>.down{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));margin:0 auto;width:max-content;z-index:6}
+/* short screens (a phone turned sideways): the dock and Review & Contact share one centred row under the card */
+.stage.short>.dock{left:calc(50% - 92px)}
+.stage.short>.down{left:calc(50% + 39px);right:auto;top:var(--dock-y);bottom:auto;margin:-23px 0 0}
 
 /* no WebGL: the same room with flat glass cards side by side, each with its own button */
 .hub-flat{display:none}
