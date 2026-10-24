@@ -9,9 +9,11 @@ These are free revision websites for the EDHEC BBA1 courses, made by Zadig Colin
 
 | Page | Site | Course |
 |---|---|---|
-| `index.html` | Revision Hub | Landing page: the course carousel (Political Science, Financial Accounting, Business Software, Macroeconomics), Review & Contact (reviews, notes, share, contact), Pricing (Free / Premium Plan), Account (log in / register: accounts are not open yet, nothing is sent), Back to Main (not active yet), English / French |
+| `index.html` | Revision Hub | Landing page: the course carousel (Political Science, Financial Accounting, Business Software, Macroeconomics; Business Software's Enter course opens the Word / Excel view, `#software`), Review & Contact (reviews, notes, share, contact), Pricing (Free / Premium Plan), Account (log in / register: accounts are not open yet, nothing is sent), Back to Main (not active yet), English / French |
 | `ccs.html` | (hidden for now) | Composition & Communication Skills: still built and online by link; its hub card is now Political Science ("Work in progress for now"). Tabs: Overview, Learn, Flashcards, Quiz & mock MCQ, Essay trainer |
-| `sgc.html` | (hidden for now) | Societal and Global Challenges: still built and online by link; its hub card is now Business Software ("Work in progress for now") |
+| `sgc.html` | (hidden for now) | Societal and Global Challenges: still built and online by link; its hub card is now Business Software |
+| `word.html` | Word | Business Software, TOSA training for Word: Overview, Cases, MCQ, Exam (Cases, MCQ and Exam are placeholders for now) |
+| `excel.html` | Excel | The same page for Excel (one source, `bs/site/`, built twice) |
 | `accounting.html` | Financial Accounting | Journal entries, VAT, statements (IT-4U = the course case company): Overview, Learn, Full cases, Spot the error, MCQ, Flashcards |
 
 ## Commands
@@ -40,6 +42,8 @@ hub_template.html      the hub page ({{UPDATED}} = build date; {{HUB_CSS}} / {{H
 hub/                   the hub room: WebGL carousel of the course cards (flat glass cards without WebGL), Review & Contact view
 ccs/site/              CCS: p1_head.html (HTML+CSS), p2_data1-5.js (content), p3_app.js (app)
 sgc/site/              SGC: h_head.html, d1_diagrams d2_content d3_practice d4_more (content), e1_engine e2_causal e3_views (app)
+bs/site/               Business Software (word.html, excel.html): b_head.html (HTML+CSS), b1_data.js (content), b2_app.js (app);
+                       the build fills {{APP}} {{NAME}} {{COLOR}} for each page. Saved progress: bs-word-v1, bs-excel-v1
 fa/site/               Accounting: h_head.html, f1_data (accounts, IT-4U case, flashcards), f2_engine (helpers, router, runner),
                        f3_views (Overview, Learn, spot the error, calculator, the case generator and the MCQ built on it;
                        the old trainer/drills/MCQ generators are still in the file but no tab uses them),
@@ -174,9 +178,10 @@ Settings at the top of `build_site.py`:
 ## English / French
 
 The English / French pill (`RH.mountLangControl`, beside Night / Day on courses, top right on the hub) saves `ui-lang` (`en` / `fr`)
-and reloads the page. English is the default; French only when chosen (or `?lang=fr`). The change is animated like Review & Contact:
-the page lifts away (the hub melts its room) while the dictionary loads (`window.i18nLoad`), then rises back in the new language
-(the `rh-enter-v1` handoff with `lang: true`; reduced motion: a plain reload).
+and reloads the page. English is the default; French only when chosen (or `?lang=fr`). The change is a blur, with no movement (the
+user's choice): the page blurs under a light veil while the dictionary loads (`window.i18nLoad`), reloads under the blur, and the blur holds
+until the new page is drawn (load and fonts, at most 1.5 s) before it clears (a backdrop blur on `html::after`, `.rh-lang-out`,
+`.rh-lang-in` then `.rh-lang-go`; the `rh-enter-v1` handoff with `lang: true`; reduced motion: a plain reload).
 
 - **What is translated:** in French, *everything* the student sees on the hub and in Financial Accounting: interface, Learn,
   flashcards, the ten full cases, Spot the error, the generated MCQ cases and their corrections, Pricing, reviews and Ask AI's own

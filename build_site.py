@@ -1,4 +1,4 @@
-"""Build the hostable website folder: index.html (hub) + ccs.html + sgc.html + accounting.html
+"""Build the hostable website folder: index.html (hub) + ccs.html + sgc.html + accounting.html + word.html + excel.html
 
 Usage: python build_site.py   (needs Python 3.10+ and Node.js on PATH)
 Output: website/revision-hub/  = exactly what goes to the GitHub repo that Netlify deploys.
@@ -24,6 +24,13 @@ SITES = [
    'Societal and Global Challenges: causal diagrams with guided tours, key cards, flashcards, drills, quiz, timeline and poverty lab.', '%237a1f48', 'S'),
   ('accounting.html', 'fa/site/h_head.html', ['fa/site/' + x for x in ['f1_data.js','f2_engine.js','f3_views.js','f4_cases.js','f5_casedata.js','f6_full.js']],
    'Financial Accounting: the rules chapter by chapter, ten full exam-style cases scored out of 100%, spot the error, an exam-format MCQ and flashcards.', '%231f6b45', 'A'),
+  # Business Software: Word and Excel are one page built twice; {{APP}} {{NAME}} {{COLOR}} are filled in for each
+  ('word.html', 'bs/site/b_head.html', ['bs/site/b1_data.js', 'bs/site/b2_app.js'],
+   'Word for the TOSA: questions and tasks in a Word that runs in the browser, in the format of the exam (35 questions, 1 hour).', '%232b5fc4', 'W',
+   {'APP': 'word', 'NAME': 'Word', 'COLOR': '#2b5fc4'}),
+  ('excel.html', 'bs/site/b_head.html', ['bs/site/b1_data.js', 'bs/site/b2_app.js'],
+   'Excel for the TOSA: questions and tasks in an Excel that runs in the browser, in the format of the exam (35 questions, 1 hour).', '%23107c41', 'X',
+   {'APP': 'excel', 'NAME': 'Excel', 'COLOR': '#107c41'}),
 ]
 ASK = {  # course id, display name, example questions for the Ask AI panel
   'ccs.html': ('ccs', 'Composition & Communication Skills', ['What makes a strong thesis statement?', 'When do I use "which" or "that"?', 'Comment structurer un bon paragraphe ?']),
@@ -61,7 +68,7 @@ def ask_block(out):
     cid, name, ex = ASK[out]
     css = (ROOT / 'ask' / 'ask.css').read_text(encoding='utf-8'); js = (ROOT / 'ask' / 'ask_client.js').read_text(encoding='utf-8')
     return (f'<style data-ask>\n{css}</style>\n<script data-ask data-course="{cid}" data-name="{html.escape(name)}" data-examples="{html.escape(json.dumps(ex, ensure_ascii=False))}">\n{js}</script>\n')
-RH_PAGES = {'index.html', 'accounting.html', 'ccs.html', 'sgc.html'}   # pages already on the liquid-glass base (<html class="rh">); the others keep their old look until migrated
+RH_PAGES = {'index.html', 'accounting.html', 'ccs.html', 'sgc.html', 'word.html', 'excel.html'}   # pages already on the liquid-glass base (<html class="rh">); the others keep their old look until migrated
 RH_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600'
             '&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400;1,700&display=swap">\n')
@@ -106,8 +113,9 @@ def build():
     (OUT / 'package.json').write_text(PACKAGE_JSON, encoding='utf-8', newline='\n')
     shutil.copy(ROOT / 'fb' / 'reviews-admin.html', PUB / 'reviews-admin.html')
     subprocess.run(['node', str(ROOT / 'ask' / 'kb_build.js'), str(FN / 'kb.mjs')], check=True)
-    for out, head, js, desc, color, letter in SITES:
+    for out, head, js, desc, color, letter, *fill in SITES:
         h = (ROOT / head).read_text(encoding='utf-8'); code = ''.join((ROOT / f).read_text(encoding='utf-8') for f in js)
+        for k, v in (fill[0] if fill else {}).items(): h = h.replace('{{' + k + '}}', v); code = code.replace('{{' + k + '}}', v)
         cut = h.index('<header class="top')
         headpart, body = h[:cut], h[cut:]
         title = headpart.split('<title>')[1].split('</title>')[0]
@@ -119,7 +127,7 @@ def build():
                 f'<link rel="icon" href="{icon(color, letter)}">'
                 '<style>@media (max-width:400px){#themeBtn{font-size:0!important;padding:5px 9px!important;line-height:1}#themeBtn::before{content:"\\25D0";font-size:.95rem}}</style>')
         if WEBSITE_URL: body = body.replace('<footer class="site-foot"', f'<footer class="site-foot" data-site-url="{WEBSITE_URL}"', 1)
-        page = '<!doctype html>\n' + html_tag(out) + '\n<head>\n' + meta + base_block(out) + analytics() + '\n' + headpart + i18n_block() + '</head>\n<body>\n' + body + '<script data-site>\n' + code + '</script>\n' + ask_block(out) + fb_block('site', ASK[out][0]) + '</body>\n</html>\n'
+        page = '<!doctype html>\n' + html_tag(out) + '\n<head>\n' + meta + base_block(out) + analytics() + '\n' + headpart + i18n_block() + '</head>\n<body>\n' + body + '<script data-site>\n' + code + '</script>\n' + (ask_block(out) + fb_block('site', ASK[out][0]) if out in ASK else '') + '</body>\n</html>\n'
         (PUB / out).write_text(page, encoding='utf-8', newline='\n')
     today = datetime.date.today()
     hub = (ROOT / 'hub_template.html').read_text(encoding='utf-8')

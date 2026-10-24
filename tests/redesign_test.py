@@ -322,8 +322,8 @@ async def sgc_not_available(b, errs):
     await p.goto(BASE); await p.wait_for_timeout(900)
     await p.click('#next'); await p.wait_for_timeout(1300)
     live = await p.inner_text('#live')
-    ok('Business Software' in live and 'work in progress for now' in live.lower(), f'Business Software is announced as a work in progress ({live})')
-    ok(await p.evaluate("(e => e.hidden && getComputedStyle(e).display === 'none')(document.getElementById('enterBtn'))"), 'no Enter course on Business Software')
+    ok('Business Software' in live and 'work in progress' not in live.lower(), f'Business Software is announced as open ({live})')
+    ok(await p.evaluate("(e => !e.hidden && e.getAttribute('href') === '#software')(document.getElementById('enterBtn'))"), 'Enter course on Business Software opens Word / Excel')
     await ctx.close()
 
 async def sgc_flat_not_available(errs):
@@ -332,7 +332,9 @@ async def sgc_flat_not_available(errs):
         p = await b2.new_page(); await p.goto(BASE); await p.wait_for_timeout(600)
         r = await p.evaluate("[...document.querySelectorAll('.hub-flat .flat-card')].map(c => [c.querySelector('h2').textContent, c.querySelector('.pill').textContent, c.querySelector('.pill').disabled === true])")
         bs = [x for x in r if x[0] == 'Business Software']
-        ok(bs and bs[0][1] == 'Work in progress for now' and bs[0][2], f'no WebGL: the Business Software card says it is a work in progress {bs}')
+        ok(bs and bs[0][1] == 'Enter course' and not bs[0][2], f'no WebGL: the Business Software card has Enter course {bs}')
+        await p.click('.hub-flat .flat-card:nth-child(3) .pill'); await p.wait_for_timeout(400)
+        ok(await p.evaluate("[location.hash, document.documentElement.dataset.view]") == ['#software', 'software'], 'no WebGL: it opens Word / Excel')
         await b2.close()
 
 async def ask_panel_grows_from_button(b, errs):

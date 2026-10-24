@@ -5,10 +5,11 @@
 (() => {
   const $ = id => document.getElementById(id);
   const COURSES = [
-    // Political Science and Business Software take the places of CCS and SGC; ccs.html and sgc.html stay online, unlinked
+    // Political Science and Business Software take the places of CCS and SGC; ccs.html and sgc.html stay online, unlinked.
+    // An href starting with # opens a view of the hub (Business Software: Word or Excel) instead of a page.
     { id: 'pol', course: 'Political Science', color: '#3d5cff', href: null, soon: 'Work in progress for now' },
     { id: 'fa', course: 'Financial Accounting', color: '#0f9d6b', href: 'accounting.html' },
-    { id: 'bs', course: 'Business Software', color: '#c23a7c', href: null, soon: 'Work in progress for now' },
+    { id: 'bs', course: 'Business Software', color: '#c23a7c', href: '#software' },
     { id: 'macro', course: 'Macroeconomics', color: '#d99a1e', href: null, soon: 'Coming soon' },
   ];
   // the cards are painted, out of reach of the page translation: they ask for the visitor's language (i18n/i18n.js)
@@ -19,7 +20,7 @@
   };
   const LAST = 'rh-hub-v1';
   const N = COURSES.length, PAD = 48, BTN_H = 48;
-  const root = document.documentElement, stage = $('stage'), more = $('more'), pricing = $('pricing'), account = $('account'), cv = $('gl'), enterBtn = $('enterBtn'), live = $('live'), flatRow = $('flat');
+  const root = document.documentElement, stage = $('stage'), more = $('more'), pricing = $('pricing'), account = $('account'), software = $('software'), cv = $('gl'), enterBtn = $('enterBtn'), live = $('live'), flatRow = $('flat');
   const reduce = RH.reduced;
   root.dataset.view = 'hub';
   if (navigator.userAgentData && navigator.userAgentData.brands.some(b => /Chromium/.test(b.brand))) root.classList.add('refract');
@@ -301,7 +302,9 @@ void main(){
         b = document.createElement('a'); b.href = k.href; b.className = 'pill lg irid'; b.textContent = 'Enter course'; b.setAttribute('aria-label', 'Enter ' + k.course);
         b.onclick = e => {
           if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { remember(k.id); return; }
-          e.preventDefault(); root.classList.add('rh-leaving'); RH.go(k.href, { course: k.id, delay: reduce ? 0 : 500 });
+          e.preventDefault();
+          if (k.href[0] === '#') { openView(k.href.slice(1)); return; }
+          root.classList.add('rh-leaving'); RH.go(k.href, { course: k.id, delay: reduce ? 0 : 500 });
         };
       }
       else { b = document.createElement('button'); b.type = 'button'; b.className = 'pill lg'; b.disabled = true; b.textContent = k.soon; b.setAttribute('aria-label', k.course + ', ' + k.soon.toLowerCase()); }
@@ -414,8 +417,8 @@ void main(){
   }, true);
 
   // ---------- views: the room melts, Review & Contact, Pricing or Account surfaces on top (no page scroll in between) ----------
-  const PANES = { more, pricing, account }, BACK = { more: 'backUp', pricing: 'priceBack', account: 'acctBack' };
-  const OPENER = { more: 'down', pricing: 'pricingLink', account: 'accountLink' };   // where focus goes back to
+  const PANES = { more, pricing, account, software }, BACK = { more: 'backUp', pricing: 'priceBack', account: 'acctBack', software: 'swBack' };
+  const OPENER = { more: 'down', pricing: 'pricingLink', account: 'accountLink', software: 'enterBtn' };   // where focus goes back to
   function showView(v, instant) {
     const was = root.dataset.view;
     if (was === v) return;
@@ -441,21 +444,19 @@ void main(){
   // ring runs through the room from the click point; then the course opens.
   const IRIS = ['#ff9fd8', '#8fe3ff', '#b9ffa8', '#ffe39a', '#c6a8ff'];
   let popT = -1e9, popC = [0, 0];
-  enterBtn.onclick = e => {
-    const k = COURSES[active]; if (!k.href) return;
-    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // new tab or window: a plain link
-    e.preventDefault();
-    const r = enterBtn.getBoundingClientRect();
+  // pop() plays that click on a button: Enter course, and Enter Training in Word / Excel
+  function pop(btn, e) {
+    const r = btn.getBoundingClientRect();
     const x = e.clientX ? e.clientX - r.left : r.width / 2, y = e.clientY ? e.clientY - r.top : r.height / 2;
-    enterBtn.classList.remove('pop'); void enterBtn.offsetWidth; enterBtn.classList.add('pop');
-    if (reduce) { leave(k); return; }
-    const ring = document.createElement('span'); ring.className = 'ring'; enterBtn.append(ring);
+    btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop');
+    if (reduce) return;
+    const ring = document.createElement('span'); ring.className = 'ring'; btn.append(ring);
     ring.animate([{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.12, 1.9)' }],
       { duration: 750, easing: 'cubic-bezier(.22,1,.36,1)' }).onfinish = () => ring.remove();
     for (let i = 0; i < 12; i++) {
       const d = document.createElement('span'), col = IRIS[i % IRIS.length];
       d.className = 'drop'; d.style.background = col; d.style.boxShadow = `0 0 10px ${col}`;
-      enterBtn.append(d);
+      btn.append(d);
       const a = (i / 12) * Math.PI * 2 + Math.random() * 0.4, far = 38 + Math.random() * 46, size = 0.55 + Math.random() * 0.75;
       d.animate([
         { transform: `translate(${x}px,${y}px) scale(${size})`, opacity: 1 },
@@ -463,7 +464,12 @@ void main(){
       ], { duration: 620 + Math.random() * 260, easing: 'cubic-bezier(.2,.85,.3,1)' }).onfinish = () => d.remove();
     }
     popT = performance.now(); popC = [r.left + x - G.W / 2, r.top + y - G.cy]; wake();
-    leave(k);   // the room melts while the button bounces
+  }
+  enterBtn.onclick = e => {
+    const k = COURSES[active]; if (!k.href) return;
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // new tab or window: a plain link
+    e.preventDefault(); pop(enterBtn, e);
+    if (k.href[0] === '#') openView(k.href.slice(1)); else leave(k);   // the room melts while the button bounces (Business Software: its Word / Excel view)
   };
   // Enter course: as for Review & Contact, the controls lift away and the room melts; then the course opens
   let leaving = false;
@@ -475,8 +481,9 @@ void main(){
   // back through the history after leaving: the hub as it was, at once
   addEventListener('pageshow', e => {
     if (!e.persisted) return;
-    leaving = false; stage.inert = false; enterBtn.classList.remove('pop');
-    root.classList.add('rh-instant'); root.classList.remove('rh-leaving'); dis = 0; melt = null;
+    leaving = false; stage.inert = root.dataset.view !== 'hub'; enterBtn.classList.remove('pop'); software.inert = root.dataset.view !== 'software';
+    root.classList.add('rh-instant'); root.classList.remove('rh-leaving', 'rh-view-out');
+    if (root.dataset.view === 'hub') { dis = 0; melt = null; }
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('rh-instant'))); wake();
   });
   // arriving from a course (All courses) or after a change of language: the room starts melted with the controls away,
@@ -491,23 +498,22 @@ void main(){
       else { melt = { t0: performance.now() + 250, dur: 1200, from: 1, to: 0 }; wake(); }
     }));
   }
-  // English / French: the hub leaves as for a course (the controls lift away and the room melts), or, from a view, the
-  // view sinks away over the melted room; the docks fade with it. Returns how long it takes.
-  const langLeave = () => {
-    root.classList.add('rh-lang-out');
-    if (root.dataset.view !== 'hub') return 650;
-    leaving = true; stage.inert = true; root.classList.add('rh-leaving');
-    melt = { t0: performance.now(), dur: 900, from: dis, to: 1 }; wake();
-    return 700;
-  };
-  // #reviews is the Review & Contact view, #pricing the Pricing view, #account the Account view: a link or a reload opens
-  // them, and the browser Back button closes them
+  // #reviews is the Review & Contact view, #pricing the Pricing view, #account the Account view, #software Business
+  // Software's Word / Excel: a link or a reload opens them, and the browser Back button closes them
   let pushed = false;
-  const viewOf = h => ({ '#reviews': 'more', '#pricing': 'pricing', '#account': 'account' })[h] || 'hub';
+  const viewOf = h => ({ '#reviews': 'more', '#pricing': 'pricing', '#account': 'account', '#software': 'software' })[h] || 'hub';
+  function openView(v) { if (root.dataset.view !== v) { pushed = true; location.hash = v; } }
   addEventListener('hashchange', () => showView(viewOf(location.hash)));
   $('down').onclick = () => { pushed = true; location.hash = 'reviews'; };
   for (const [id, v] of [['pricingLink', 'pricing'], ['accountLink', 'account']])
-    $(id).addEventListener('click', e => { e.preventDefault(); if (root.dataset.view !== v) { pushed = true; location.hash = v; } });
+    $(id).addEventListener('click', e => { e.preventDefault(); openView(v); });
+  // Enter Training (Word or Excel): as Enter course, the button bounces with its ring and droplets while the view lifts
+  // away, then the training opens
+  software.querySelectorAll('.sw-go').forEach(a => a.addEventListener('click', e => {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { remember('bs'); return; }   // new tab or window: a plain link
+    e.preventDefault(); pop(a, e); software.inert = true; root.classList.add('rh-view-out');
+    RH.go(a.getAttribute('href'), { course: 'bs', delay: reduce ? 0 : 700 });
+  }));
   const backToRoom = () => {
     if (pushed) { pushed = false; history.back(); return; }
     history.replaceState(null, '', location.pathname + location.search); showView('hub');
@@ -554,7 +560,7 @@ void main(){
     fade = { t0: performance.now(), from: mixT, to }; wake();
   });
   RH.mountThemeControl($('themeHost'));
-  RH.mountLangControl($('langHost'), { leave: langLeave });
+  RH.mountLangControl($('langHost'));
 
   // ---------- render loop: follows the screen's refresh rate; sleeps once the room is still or melted ----------
   const K = 46, C = 2 * Math.sqrt(K), NROOM = unit(MOODS.night.room), DROOM = unit(MOODS.day.room);

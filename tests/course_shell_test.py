@@ -587,16 +587,19 @@ async def hub_wip_courses(b, errs):
     for btn, name in (('#prev', 'Political Science'), ('#next', 'Financial Accounting'), ('#next', 'Business Software')):
         await p.click(btn); await p.wait_for_timeout(1300)
         live = await p.inner_text('#live')
-        if name == 'Financial Accounting': continue
-        ok(name in live and 'work in progress for now' in live.lower() and await p.evaluate("document.getElementById('enterBtn').hidden"),
-           f'hub: {name} says "Work in progress for now", with no Enter course ({live})')
+        if name == 'Political Science':
+            ok(name in live and 'work in progress for now' in live.lower() and await p.evaluate("document.getElementById('enterBtn').hidden"),
+               f'hub: {name} says "Work in progress for now", with no Enter course ({live})')
+        if name == 'Business Software':
+            ok(await p.evaluate("[document.getElementById('enterBtn').hidden, document.getElementById('enterBtn').getAttribute('href')]") == [False, '#software'],
+               'hub: Business Software has Enter course, which opens Word / Excel')
     ok(not await p.evaluate("/Composition|Societal/.test(document.body.innerText + [...document.querySelectorAll('[aria-label]')].map(e => e.getAttribute('aria-label')).join(' '))"),
        'hub: the old course names are gone from the hub')
     await p.context.close()
     b2 = await b.browser_type.launch(args=['--disable-webgl', '--disable-3d-apis'])
     p = await b2.new_page(); await p.goto(BASE); await p.wait_for_timeout(600)
     r = await p.evaluate("[...document.querySelectorAll('.hub-flat .flat-card')].map(c => [c.querySelector('h2').textContent, c.querySelector('.pill').textContent, c.querySelector('.pill').disabled === true])")
-    ok(r == [['Political Science', 'Work in progress for now', True], ['Financial Accounting', 'Enter course', False], ['Business Software', 'Work in progress for now', True], ['Macroeconomics', 'Coming soon', True]],
+    ok(r == [['Political Science', 'Work in progress for now', True], ['Financial Accounting', 'Enter course', False], ['Business Software', 'Enter course', False], ['Macroeconomics', 'Coming soon', True]],
        f'no WebGL: the four cards and their buttons {r}')
     await b2.close()
 
@@ -707,36 +710,40 @@ async def hub_account_view(b, errs):
         ok(d['clear'] and d['over'] <= 0 and all(fit), f'Account {w} px: the docks do not overlap, the card fits below them {d} {fit}')
         await p.context.close()
 
-async def lang_switch_animated(b, errs):
-    # the hub: the room melts and the docks fade, the French page arrives melted and settles
+BLUR = "(m => m && m !== 'none' ? parseFloat(m.replace(/[^0-9.]/g, '')) : 0)(getComputedStyle(document.documentElement, '::after').backdropFilter)"
+
+async def lang_switch_blur(b, errs):
+    # the hub: the page blurs where it is (nothing moves), then comes back sharp in French
     p = await page(b, 1280); await p.goto(BASE); await p.wait_for_timeout(1200)
-    async with p.expect_event('load'):   # the reload, once the page has lifted away
+    async with p.expect_event('load'):   # the reload, once the page has blurred
         await p.click('.seg.lang [data-lang=fr]'); await p.wait_for_timeout(450)
-        r = await p.evaluate("[document.documentElement.className, +getComputedStyle(document.querySelector('.topdock')).opacity, +getComputedStyle(document.querySelector('.stage > .title')).opacity, document.documentElement.lang]")
-    ok('rh-lang-out' in r[0] and 'rh-leaving' in r[0] and r[1] < 1 and r[2] < 1 and r[3] == 'en', f'language change, hub: the page lifts away before it reloads {r}')
-    await p.wait_for_timeout(150)
-    a = await p.evaluate("[document.documentElement.lang, document.documentElement.className, +getComputedStyle(document.querySelector('.stage > .title')).opacity]")
-    ok(a[0] == 'fr' and 'rh-lang-in' in a[1] and a[2] < 1, f'language change, hub: the page comes back in French and rises in {a}')
-    await p.wait_for_timeout(2200)
-    s = await p.evaluate("[document.documentElement.className, +getComputedStyle(document.querySelector('.stage > .title')).opacity, +getComputedStyle(document.querySelector('.topdock')).opacity, document.documentElement.dataset.view]")
-    ok(not any(c in s[0] for c in ('rh-lang', 'rh-leav', 'rh-return')) and s[1] > .99 and s[2] > .99 and s[3] == 'hub', f'language change, hub: everything settles {s}')
-    # from a view: the view sinks away and comes back, still open
+        r = await p.evaluate(f"[document.documentElement.className, {BLUR}, +getComputedStyle(document.querySelector('.stage > .title')).opacity, getComputedStyle(document.querySelector('.topdock')).translate, document.documentElement.lang]")
+    ok('rh-lang-out' in r[0] and 'rh-leaving' not in r[0] and 3 < r[1] < 20 and r[2] == 1 and r[3] == 'none' and r[4] == 'en', f'language change, hub: the page blurs gradually, nothing moves {r}')
+    await p.wait_for_timeout(60)
+    a = await p.evaluate(f"[document.documentElement.lang, document.documentElement.className, {BLUR}]")
+    ok(a[0] == 'fr' and 'rh-lang-in' in a[1] and 'rh-returning' not in a[1] and a[2] > 15, f'language change, hub: the page comes back in French under the full blur {a}')
+    await p.wait_for_timeout(2600)
+    s = await p.evaluate(f"[document.documentElement.className, {BLUR}, +getComputedStyle(document.querySelector('.stage > .title')).opacity, document.documentElement.dataset.view]")
+    ok(not any(c in s[0] for c in ('rh-lang', 'rh-leav', 'rh-return')) and s[1] == 0 and s[2] > .99 and s[3] == 'hub', f'language change, hub: then sharp {s}')
+    # from a view: it stays where it is, blurs, and comes back open
     await p.goto(BASE + '#pricing'); await p.wait_for_timeout(1500)
     async with p.expect_event('load'):
         await p.click('.seg.lang [data-lang=en]'); await p.wait_for_timeout(400)
         o = await p.evaluate("+getComputedStyle(document.querySelector('#pricing .plan')).opacity")
-    await p.wait_for_timeout(2200)
-    v = await p.evaluate("[document.documentElement.lang, document.documentElement.dataset.view, +getComputedStyle(document.querySelector('#pricing .plan')).opacity, +getComputedStyle(document.querySelector('.stage > .title')).opacity]")
-    ok(o < 1 and v[:2] == ['en', 'pricing'] and v[2] > .99 and v[3] == 0, f'language change from Pricing: the plans sink away, then Pricing comes back in English over the melted room ({o}, {v})')
+    await p.wait_for_timeout(1800)
+    v = await p.evaluate("[document.documentElement.lang, document.documentElement.dataset.view, +getComputedStyle(document.querySelector('#pricing .plan')).opacity]")
+    ok(o == 1 and v[:2] == ['en', 'pricing'] and v[2] > .99, f'language change from Pricing: the plans stay put, Pricing comes back in English ({o}, {v})')
     await p.context.close()
-    # a course: the content lifts away, then rises in French on the same tab
+    # a course: the content stays put and blurs, then comes back sharp in French on the same tab
     p = await page(b, 1280); await p.goto(BASE + 'accounting.html#learn'); await p.wait_for_timeout(900)
     async with p.expect_event('load'):
         await p.click('.seg.lang [data-lang=fr]'); await p.wait_for_timeout(350)
-        c = await p.evaluate("[document.documentElement.classList.contains('rh-leave'), +getComputedStyle(document.querySelector('.top')).opacity]")
+        c = await p.evaluate(f"[document.documentElement.classList.contains('rh-leave'), +getComputedStyle(document.querySelector('.top')).opacity, {BLUR}]")
     await p.wait_for_timeout(100)
-    d = await p.evaluate("[document.documentElement.lang, document.documentElement.classList.contains('rh-arrive'), location.hash]")
-    ok(c[0] and c[1] < 1 and d == ['fr', True, '#learn'], f'language change, course: the content lifts away and rises back in French on the same tab {c} {d}')
+    d = await p.evaluate("[document.documentElement.lang, document.documentElement.classList.contains('rh-arrive'), document.documentElement.classList.contains('rh-lang-in'), location.hash]")
+    ok(not c[0] and c[1] == 1 and c[2] > 3 and d == ['fr', False, True, '#learn'], f'language change, course: a blur, no movement, back in French on the same tab {c} {d}')
+    await p.wait_for_timeout(2600)
+    ok(await p.evaluate(f"[{BLUR}, /rh-lang/.test(document.documentElement.className)]") == [0, False], 'language change, course: then sharp')
     await p.context.close()
     # reduced motion: a plain reload
     p = await page(b, 1280, reduced_motion='reduce'); await p.goto(BASE); await p.wait_for_timeout(900)
@@ -744,6 +751,49 @@ async def lang_switch_animated(b, errs):
     await p.wait_for_timeout(300)
     ok(await p.evaluate("[document.documentElement.lang, /rh-(lang|return)/.test(document.documentElement.className)]") == ['fr', False], 'language change, reduced motion: a plain reload')
     await p.context.close()
+
+async def bs_training(b, errs):
+    # the hub: Business Software opens Word and Excel, like Pricing
+    p = await page(b, 1280); await p.goto(BASE); await p.wait_for_timeout(900)
+    await p.click('#next'); await p.wait_for_timeout(1300)
+    await p.click('#enterBtn'); await p.wait_for_timeout(300)
+    r = await p.evaluate("[document.documentElement.dataset.view, location.hash, +getComputedStyle(document.querySelector('.stage > .title')).opacity, +getComputedStyle(document.querySelector('#software .plan')).opacity]")
+    ok(r[:2] == ['software', '#software'] and r[2] < 1 and r[3] < 1, f'Business Software: Enter course opens Word / Excel with the Review & Contact movement {r}')
+    await p.wait_for_timeout(1500)
+    cards = await p.evaluate("""[...document.querySelectorAll('#software .plan')].map(c => { const r = c.getBoundingClientRect(), n = c.querySelector('h3'), sub = c.querySelector('.sw-sub'), go = c.querySelector('.sw-go');
+        return [n.textContent.trim(), !c.querySelector('svg, img'), sub && +getComputedStyle(sub).fontSize.slice(0, -2) < 14, c.querySelectorAll('li').length, go.textContent.trim(), go.getAttribute('href'), go.classList.contains('irid'), Math.round(r.top), +getComputedStyle(c).opacity]; })""")
+    ok([c[0] for c in cards] == ['Word', 'Excel'] and all(c[1] and c[2] and c[3] >= 3 and c[4] == 'Enter Training' and c[6] and c[8] == 1 for c in cards)
+       and [c[5] for c in cards] == ['word.html', 'excel.html'] and cards[0][7] == cards[1][7],
+       f'Word / Excel: two cards like Pricing, each with its name (no Microsoft logo), a small line, what it covers and Enter Training {cards}')
+    ok(await p.evaluate("document.activeElement.id") == 'swBack', 'Word / Excel: focus on the way back')
+    async with p.expect_navigation():
+        await p.click('.sw-word .sw-go'); await p.wait_for_timeout(350)
+        out = await p.evaluate("""(b => [b.classList.contains('pop'), b.querySelectorAll('.drop').length, !!b.querySelector('.ring'), document.documentElement.classList.contains('rh-view-out'),
+            +getComputedStyle(document.querySelector('#software .plan')).opacity, getComputedStyle(document.querySelector('#software .plan')).filter])(document.querySelector('.sw-word .sw-go'))""")
+    ok(out[0] and out[1] >= 8 and out[2] and out[3] and out[4] < 1 and 'blur' in out[5], f'Enter Training: the Enter course click (bounce, ring, droplets) while the view lifts away {out}')
+    await p.wait_for_timeout(200)
+    w = await p.evaluate("[location.pathname, document.documentElement.classList.contains('rh-arrive'), [...document.querySelectorAll('#tabs .tab')].map(t => t.textContent), document.querySelector('.rh-brand b').textContent, JSON.parse(localStorage.getItem('rh-hub-v1')).last]")
+    ok(w == ['/word.html', True, ['Overview', 'Cases', 'MCQ', 'Exam'], 'Word', 'bs'], f'Word: a course page that rises in, with Overview, Cases, MCQ and Exam {w}')
+    await p.wait_for_timeout(1500)
+    for v in ('cases', 'mcq', 'exam', 'home'):
+        await p.click(f'#tabs [data-view={v}]'); await p.wait_for_timeout(250)
+        ok(await p.evaluate("[location.hash.slice(1), document.querySelector('#tabs [aria-selected=true]').dataset.view, !!document.querySelector('#app .view h1, #app .view h2')]") == [v, v, True], f'Word: the {v} tab opens its view')
+    async with p.expect_navigation(): await p.click('.rh-back')
+    await p.wait_for_timeout(2200)
+    ok(await p.evaluate("[location.hash, document.documentElement.dataset.view, +getComputedStyle(document.querySelector('#software .plan')).opacity]") == ['#software', 'software', 1],
+       'Word: All courses comes back to Word / Excel on the hub')
+    await p.keyboard.press('Escape'); await p.wait_for_timeout(1600)
+    ok(await p.evaluate("[document.documentElement.dataset.view, document.getElementById('enterBtn').getAttribute('aria-label')]") == ['hub', 'Enter Business Software'], 'the hub is back on Business Software')
+    await p.context.close()
+    for w in (390, 360):
+        p = await page(b, w, 800); await p.goto(BASE + '#software'); await p.wait_for_timeout(1500)
+        r = await p.evaluate("(c => [c[1].top >= c[0].bottom - 1, c.every(x => x.left >= 0 && x.right <= innerWidth), document.documentElement.scrollWidth - innerWidth])([...document.querySelectorAll('#software .plan')].map(e => e.getBoundingClientRect()))")
+        ok(r[0] and r[1] and r[2] <= 0, f'Word / Excel {w} px: the cards stack and fit the screen {r}')
+        for site in ('word.html', 'excel.html'):
+            await p.goto(BASE + site); await p.wait_for_timeout(700)
+            r = await p.evaluate("[document.documentElement.scrollWidth - innerWidth, (e => e.scrollWidth - e.clientWidth)(document.querySelector('.rh-brand b'))]")
+            ok(r[0] <= 0 and r[1] <= 1, f'{site} {w} px: no sideways scroll, the name fits {r}')
+        await p.context.close()
 
 async def courses_without_footer(b, errs):
     for site in ('accounting.html', 'ccs.html', 'sgc.html'):
@@ -791,7 +841,7 @@ CHECKS = [shell_api, no_view_motion_inside_a_quiz, active_tab_fully_visible, scr
           fa_mcq_phone_context, fa_mcq_foot_clear_of_ask, fa_mcq_focus_and_labels, fa_mcq_generator_version, fa_mcq_cards_no_stripe,
           fa_spot_result_links, no_removed_features_in_copy, ccs_headline_one_line, ccs_deck_picker,
           hub_wip_courses, hub_pricing_view, hub_back_to_main, lang_switch_everywhere, courses_without_footer, ask_icon_centred, ask_close_smooth,
-          hub_account_view, lang_switch_animated]
+          hub_account_view, lang_switch_blur, bs_training]
 
 if os.environ.get('ONLY'): CHECKS = [c for c in CHECKS if c.__name__ in os.environ['ONLY'].split(',')]   # ONLY=name,name runs just those checks
 

@@ -22,6 +22,19 @@ html.rh-arrive #app>.view>:nth-child(1){animation-delay:.12s} html.rh-arrive #ap
 html.rh-arrive #app>.view>:nth-child(3){animation-delay:.26s} html.rh-arrive #app>.view>:nth-child(n+4){animation-delay:.33s}
 html.rh-leave :is(.top,#app,.ask-fab){opacity:0;pointer-events:none;transition:opacity .38s var(--ease),translate .5s var(--ease)}
 html.rh-leave .top{translate:0 -36px} html.rh-leave #app{translate:0 -18px;transition-delay:.04s}
+/* English / French: no movement. One layer over everything slowly blurs the page under a light veil of the room colour;
+   the page reloads in the new language under it, the blur holds until the new page is drawn (.rh-lang-go), then clears */
+@keyframes rh-blur-out{
+  from{-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);background-color:transparent}
+  to{-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);background-color:var(--rh-veil)}}
+@keyframes rh-blur-in{
+  from{-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);background-color:var(--rh-veil)}
+  to{-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);background-color:transparent}}
+html:is(.rh-lang-out,.rh-lang-in)::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;
+  --rh-veil:color-mix(in oklab, var(--room, #888) 22%, transparent)}
+html.rh-lang-out::after{animation:rh-blur-out .65s cubic-bezier(.45,0,.3,1) both}
+html.rh-lang-in::after{animation:rh-blur-in 1.1s cubic-bezier(.25,.1,.25,1) both;animation-play-state:paused}
+html.rh-lang-in.rh-lang-go::after{animation-play-state:running}
 
 html.rh{
   --f-display:'Geist','Segoe UI',system-ui,sans-serif;

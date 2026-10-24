@@ -53,8 +53,15 @@ async def main():
         await p.goto(BASE + '#reviews'); await p.wait_for_timeout(1500); await left(p, 'hub reviews', seen)
         await p.locator('#reviews .fb-btn').first.click(); await p.wait_for_timeout(300); await left(p, 'review dialog', seen)
         await p.keyboard.press('Escape'); await p.goto(BASE + '#pricing'); await p.wait_for_timeout(1500); await left(p, 'pricing', seen)
+        await p.goto(BASE + '#software'); await p.wait_for_timeout(1500); await left(p, 'word / excel', seen)
         await p.goto(BASE + '#account'); await p.wait_for_timeout(1500); await left(p, 'account', seen)
         await p.click('#acctMode [data-mode=register]'); await p.click('#acctForm .acct-go'); await p.wait_for_timeout(300); await left(p, 'account register', seen)
+        await p.context.close()
+        # ---------- Word and Excel ----------
+        p = await page(b)
+        for site in ('word.html', 'excel.html'):
+            for v in ('', '#cases', '#mcq', '#exam'):
+                await p.goto(BASE + site + v); await p.wait_for_timeout(700); await left(p, site + v, seen)
         await p.context.close()
         # ---------- Financial Accounting ----------
         p = await page(b)
@@ -115,7 +122,7 @@ async def main():
         await p.context.close()
         # ---------- phones: the French texts are longer ----------
         for w in (390, 360):
-            for url in (BASE, BASE + '#pricing', BASE + '#account', F, F + '#learn', F + '#full', F + '#mcq', F + '#spot', F + '#flash'):
+            for url in (BASE, BASE + '#pricing', BASE + '#account', BASE + '#software', BASE + 'word.html', BASE + 'excel.html', F, F + '#learn', F + '#full', F + '#mcq', F + '#spot', F + '#flash'):
                 p = await page(b, w, 800); await p.goto(url); await p.wait_for_timeout(900)
                 over = await p.evaluate("document.documentElement.scrollWidth - innerWidth")
                 brand = await p.evaluate("(e => e ? e.scrollWidth - e.clientWidth : 0)(document.querySelector('.rh-brand b'))")

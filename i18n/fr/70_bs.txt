@@ -1,0 +1,63 @@
+# French dictionary, part 7: Business Software (the hub's Word / Excel view, word.html and excel.html).
+# Word, Excel and TOSA stay as they are.
+
+# ---------- the hub's Word / Excel view ----------
+Train for the TOSA certification in Word and Excel, with questions and tasks in the software, as in the real exam.||Prépare la certification TOSA sur Word et Excel, avec des questions et des manipulations dans le logiciel, comme à l'examen.
+Documents, styles, tables and page layout||Documents, styles, tableaux et mise en page
+Formatting text and paragraphs||Mise en forme du texte et des paragraphes
+Styles, lists and tabs||Styles, listes et tabulations
+Page layout, headers and footers||Mise en page, en-têtes et pieds de page
+Tables, pictures and shapes||Tableaux, images et formes
+Formulas, functions, tables and charts||Formules, fonctions, tableaux et graphiques
+Formulas and functions||Formules et fonctions
+Number formats and conditional formatting||Formats de nombre et mise en forme conditionnelle
+Sorting, filters and tables||Tris, filtres et tableaux
+Charts and pivot tables||Graphiques et tableaux croisés dynamiques
+Enter Training||Commencer l'entraînement
+TOSA is a certification by Isograd. This is independent practice, not an official TOSA test.||Le TOSA est une certification d'Isograd. Cet entraînement est indépendant : ce n'est pas un test TOSA officiel.
+
+# ---------- the training pages ----------
+TOSA training||Entraînement TOSA
+Cases||Cas
+Exam||Examen
+Get ready for the TOSA Word.||Prépare le TOSA Word.
+Get ready for the TOSA Excel.||Prépare le TOSA Excel.
+Questions and tasks in a Word that runs in your browser, in the format of the real exam: 35 questions, 1 hour, a score out of 1000.||Des questions et des manipulations dans un Word qui tourne dans ton navigateur, au format de l'examen : 35 questions, 1 heure, un score sur 1000.
+Questions and tasks in an Excel that runs in your browser, in the format of the real exam: 35 questions, 1 hour, a score out of 1000.||Des questions et des manipulations dans un Excel qui tourne dans ton navigateur, au format de l'examen : 35 questions, 1 heure, un score sur 1000.
+Take the exam||Passer l'examen
+Practise without a timer||S'entraîner sans chrono
+best exam||meilleur examen
+best exam ({0})||meilleur examen ({0})
+best MCQ||meilleur QCM
+cases done||cas faits
+Your score, your level||Ton score, ton niveau
+The TOSA gives a score from 1 to 1000. The score places you on one of five levels, the one written on your certificate.||Le TOSA donne un score de 1 à 1000. Ce score te place sur l'un des cinq niveaux, celui qui figure sur ton certificat.
+Initial||Initial
+Basic||Basique
+Operational||Opérationnel
+Expert||Expert
+What the exam covers||Ce que couvre l'examen
+Environment and methods||Environnement et méthodes
+Formatting||Mise en forme
+Page layout||Mise en page
+Graphic objects and tables||Objets graphiques et tableaux
+Calculations||Calculs
+Data management||Gestion des données
+The ribbon, views and navigation, saving, file formats and printing.||Le ruban, les affichages et la navigation, l'enregistrement, les formats de fichier et l'impression.
+Characters and paragraphs, styles, lists, tabs and the format painter.||Caractères et paragraphes, styles, listes, tabulations et reproduction de la mise en forme.
+Margins, orientation, sections, columns, headers, footers and page numbers.||Marges, orientation, sections, colonnes, en-têtes, pieds de page et numéros de page.
+Tables, pictures, shapes and SmartArt: inserting, laying out and formatting them.||Tableaux, images, formes et SmartArt : les insérer, les placer et les mettre en forme.
+Workbooks and sheets, the ribbon, views, selecting, printing and saving.||Classeurs et feuilles, le ruban, les affichages, la sélection, l'impression et l'enregistrement.
+Formulas, relative and absolute references, and functions from SUM to IF and VLOOKUP.||Formules, références relatives et absolues, et fonctions, de SOMME à SI et RECHERCHEV.
+Number formats, alignment, borders, cell styles and conditional formatting.||Formats de nombre, alignement, bordures, styles de cellule et mise en forme conditionnelle.
+Tables, sorting and filters, charts and pivot tables.||Tableaux, tris et filtres, graphiques et tableaux croisés dynamiques.
+How the training works||Comment fonctionne l'entraînement
+Real tasks in {0}, step by step.||Des tâches réelles dans {0}, pas à pas.
+The exam format without a timer: 35 questions, some of them tasks in the software.||Le format de l'examen sans chrono : 35 questions, dont certaines sont des manipulations dans le logiciel.
+The full mock exam: 35 questions in 1 hour, then your score out of 1000 and your level.||L'examen blanc complet : 35 questions en 1 heure, puis ton score sur 1000 et ton niveau.
+Cases are on the way||Les cas arrivent bientôt
+Real tasks in {0}, step by step. They arrive soon.||Des tâches réelles dans {0}, pas à pas. Elles arrivent bientôt.
+The MCQ is on the way||Le QCM arrive bientôt
+35 questions in the TOSA format, without a timer, some of them tasks in {0}. It arrives in the next update.||35 questions au format TOSA, sans chrono, dont certaines sont des manipulations dans {0}. Il arrive dans la prochaine mise à jour.
+The exam is on the way||L'examen arrive bientôt
+The full mock exam: 35 questions in 1 hour, some of them tasks in {0}, then your score out of 1000. It arrives in the next update.||L'examen blanc complet : 35 questions en 1 heure, dont certaines sont des manipulations dans {0}, puis ton score sur 1000. Il arrive dans la prochaine mise à jour.

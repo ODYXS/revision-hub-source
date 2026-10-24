@@ -62,15 +62,14 @@
 
   // English / French: the same pill as Night / Day. The choice is saved (ui-lang) and the page reloads in that language
   // (i18n/i18n.js translates it). The default is English.
-  // The change plays the movement of Review & Contact: the thumb slides over, the page lifts away while the dictionary
-  // loads, and the page rises back already in the new language. o.leave plays the page's own way out (the hub melts its
-  // room) and returns how long it takes; a course page lifts its content away.
+  // The change is a blur, with no movement: the thumb slides over, the page blurs while the dictionary loads, and the
+  // page comes back sharp, already in the new language (html.rh-lang-out / .rh-lang-in, base.css).
   const LANG_KEY = 'ui-lang';
   const lang = () => {
     if (window.UI_LANG === 'fr' || window.UI_LANG === 'en') return window.UI_LANG;
     try { return localStorage.getItem(LANG_KEY) === 'fr' ? 'fr' : 'en'; } catch (e) { return 'en'; }
   };
-  function mountLangControl(host, o = {}) {
+  function mountLangControl(host) {
     const seg = document.createElement('div'), cur = lang();
     seg.className = 'seg lang' + (cur === 'fr' ? ' is-2' : ''); seg.setAttribute('role', 'radiogroup'); seg.setAttribute('aria-label', 'Language');
     seg.innerHTML = '<span class="thumb" aria-hidden="true"></span>' +
@@ -90,11 +89,10 @@
       if (reduced) { reload(); return; }
       const loaded = window.i18nLoad ? window.i18nLoad(c) : Promise.resolve();
       setTimeout(() => {
-        const out = o.leave ? o.leave() : (root.classList.add('rh-leave'), 420);
-        handoff({ to: o.leave ? 'hub' : 'course', lang: true });
+        root.classList.add('rh-lang-out'); handoff({ lang: true });
         // a dictionary that is slow to come does not hold the page: it then loads after the reload
-        Promise.race([Promise.all([new Promise(r => setTimeout(r, out)), loaded]), new Promise(r => setTimeout(r, 2500))]).then(reload);
-      }, 180);
+        Promise.race([Promise.all([new Promise(r => setTimeout(r, 660)), loaded]), new Promise(r => setTimeout(r, 2500))]).then(reload);
+      }, 120);
     };
     seg.addEventListener('click', e => { const b = e.target.closest('button[data-lang]'); if (b) choose(b.dataset.lang); });
     seg.addEventListener('keydown', e => {
@@ -175,12 +173,22 @@
   if (!arrival || reduced || !isRh || !(Date.now() - (arrival.t || 0) < 5000)) arrival = null;
   if (arrival) {
     // classes set while the head is parsed, so the first paint already starts the movement
-    root.classList.add(arrival.to === 'hub' ? 'rh-returning' : 'rh-arrive');
-    if (arrival.lang) root.classList.add('rh-lang-in');   // after a language change the docks come back too
-    setTimeout(() => root.classList.remove('rh-arrive', 'rh-lang-in'), 1700);   // the hub settles from .rh-returning itself
+    if (arrival.lang) {
+      // after a change of language the page only comes back sharp: the blur holds until the new page is drawn (its styles,
+      // fonts and first frame, at most 1.5 s), then clears
+      root.classList.add('rh-lang-in');
+      const drawn = [new Promise(r => addEventListener('load', r, { once: true }))];
+      if (document.fonts) drawn.push(document.fonts.ready);
+      Promise.race([Promise.all(drawn), new Promise(r => setTimeout(r, 1500))]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+        root.classList.add('rh-lang-go'); setTimeout(() => root.classList.remove('rh-lang-in', 'rh-lang-go'), 1200);
+      })));
+    } else {
+      root.classList.add(arrival.to === 'hub' ? 'rh-returning' : 'rh-arrive');
+      if (arrival.to !== 'hub') setTimeout(() => root.classList.remove('rh-arrive'), 1700);   // the hub settles from .rh-returning itself
+    }
   }
   // back to this page through the history: undo what leaving did
-  addEventListener('pageshow', e => { if (!e.persisted) return; clearTimeout(leavingT); root.classList.remove('rh-leave'); });
+  addEventListener('pageshow', e => { if (!e.persisted) return; clearTimeout(leavingT); root.classList.remove('rh-leave', 'rh-lang-out'); });
 
   // A select as a glass pill: the native list still opens, the chevron sits in a small bubble of the course colour.
   function pick(select) {
@@ -195,17 +203,19 @@
   // One call wires a course page's header: the shared Night/Day control (seeded once from the site's old choice),
   // English / French, the tabs dock with its bubble and edge fades, the hub's memory of this course and All courses.
   // show() marks the active tab, keeps it clear of the edge fades, and lets a new view rise in when the tab changes.
-  function shell({ course, color, legacyTheme, hero }) {
+  // hub: the hub card this page belongs to when it is not the course itself (Word and Excel: Business Software); All
+  // courses goes to the link's own address (Word and Excel: the hub's Word / Excel view).
+  function shell({ course, hub, color, legacyTheme, hero }) {
     theme.seed(legacyTheme);
     const tabs = document.getElementById('tabs'), host = document.getElementById('themeHost');
     if (host) { mountLangControl(host); mountThemeControl(host); }
     const jelly = tabs && bubble(tabs);
     if (tabs) scrollFades(tabs);
-    try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: course })); } catch (e) {}
+    try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: hub || course })); } catch (e) {}
     const back = document.querySelector('.rh-back');
     if (back) back.addEventListener('click', e => {
       if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // new tab or window: a plain link
-      e.preventDefault(); go('./', { course, to: 'hub' });
+      e.preventDefault(); go(back.getAttribute('href') || './', { course: hub || course, to: 'hub' });
     });
     let shown = null, cur = null;
     const reveal = () => {   // the active tab in full, past the 36 px fade on a dock that scrolls

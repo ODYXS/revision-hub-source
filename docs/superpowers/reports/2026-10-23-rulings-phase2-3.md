@@ -147,3 +147,36 @@ All suites were green on the reviewer's own build; Playwright probes at 360-1280
   button only says so, nothing is sent or saved, and the fields ask browsers not to fill or save them (`autocomplete="off"`).
 - Up to 840 px wide, Account and English / French sit on a second row under the top bar (between 601 and 840 px the three docks
   overlapped; English / French already overlapped the top bar there before).
+
+## October 24 (evening): Business Software opens, the language change is a blur
+
+### Decided with the user
+
+- Business Software is open: its Enter course opens a view like Pricing with two cards, Word and Excel, each with its logo, a
+  small line underneath and Enter Training. Enter Training opens a course page with the same movement as the other courses,
+  and the tabs Overview, Cases, MCQ and Exam.
+- The courses train for the TOSA certification. MCQ and Exam both run the full TOSA format; the Exam is timed (1 hour), the MCQ
+  is not. Cases: the user will send what they want.
+- Word and Excel themselves follow the site's language (English Excel: SUM, Home; French Excel: SOMME, Accueil); typed
+  formulas are accepted in both.
+- The language change is only a blur, with no movement.
+
+### Rulings
+
+- The cards show the names only. The user asked for the real logos unless copyright applies: Microsoft's Word and Excel logos
+  are its copyrighted artwork and trademarks, and its brand guidelines do not let other sites use them, so there is no logo
+  (the drawn W / X tiles of the first version were removed too).
+- Word and Excel are one page built twice (`bs/site/`, `{{APP}}`); the hub remembers Business Software (`hub: 'bs'` in
+  `RH.shell`), and All courses goes back to the hub's Word / Excel view (`./#software`), which rises in over the melted room.
+- The cards list what each exam covers (the TOSA domains); the footnote says TOSA is Isograd's certification and this is
+  independent practice.
+- Overview: the hero, best exam / best MCQ / cases done, the five TOSA levels with their score ranges, the four domains, and
+  how the training works. Cases, MCQ and Exam show "on the way" until they are built.
+- No Ask AI on Word and Excel yet: it needs course notes for its answers; it comes with the MCQ and the Exam.
+- The language change: a backdrop blur over the whole page (`html::after`) with a light veil of the room colour; nothing
+  lifts, melts or rises, and a view that is open stays open. After the user found the first version abrupt: 0.65 s to blur
+  (ease in and out), the reload happens under the full blur, the blur holds until the new page is drawn (load and fonts, at
+  most 1.5 s), then clears in 1.1 s.
+- Enter Training plays Enter course's click: the button squashes and bounces, the iridescent ring and the droplets fly off, the
+  liquid ring runs through the room; the view lifts away fading and blurring (as the hub's controls do), then the training
+  rises in.
