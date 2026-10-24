@@ -1,0 +1,131 @@
+# French dictionary, part 5: Financial Accounting, Spot the error and the calculator.
+
+Short cases with a journal entry. Is it right? Think of the correct entry first, then decide. New cases every round.||De courts cas avec une écriture. Est-elle juste ? Pense d'abord à l'écriture correcte, puis décide. De nouveaux cas à chaque série.
+Case {0} of {1}||Cas {0} sur {1}
+Score {0} / {1}||Score {0} / {1}
+Proposed entry||Écriture proposée
+Proposed entry (red = wrong lines)||Écriture proposée (en rouge, les lignes fausses)
+Contains an error||Contient une erreur
+Right.||Juste.
+Not quite.||Pas tout à fait.
+The entry is correct:||L'écriture est juste :
+The error:||L'erreur :
+Correct entry (green = fixed lines)||Écriture correcte (en vert, les lignes corrigées)
+Next case||Cas suivant
+See results||Voir les résultats
+result||résultat
+Best round: {0} / {1}||Meilleure série : {0} / {1}
+Write entries in a full case||M'exercer sur un cas complet
+To review||À revoir
+The entry was correct: {0}||L'écriture était juste : {0}
+
+# ---------- calculator ----------
+Calculator||Calculatrice
+Hide calculator||Masquer la calculatrice
+Close calculator||Fermer la calculatrice
+Calculation (you can type it)||Calcul (tu peux le taper)
+Calculate (Enter)||Calculer (Entrée)
+Clear||Effacer
+Del||Suppr
+Delete last character||Supprimer le dernier caractère
+Error||Erreur
+Recent · tap to reuse||Récents · touche pour réutiliser
+Reuse this result||Réutiliser ce résultat
+Add {0}% VAT (VAT excl. → VAT incl.)||Ajouter {0}% de TVA (HT → TTC)
+Remove VAT (VAT incl. → VAT excl.)||Retirer la TVA (TTC → HT)
+The VAT inside a VAT-incl. amount||La TVA contenue dans un montant TTC
+One month of a yearly amount||Un mois d'un montant annuel
++VAT ·||+TVA ·
+−VAT ·||−TVA ·
+VAT part ·||Part de TVA ·
+one month||un mois
+add VAT ·||ajouter la TVA ·
+remove VAT ·||retirer la TVA ·
+VAT inside an incl. price ·||TVA dans un prix TTC ·
+Percent: {0}% = {1}||Pourcentage : {0}% = {1}
+1 month||1 mois
+
+# ---------- the cases ----------
+Services sold for €{0} (VAT excl.), paid in cash.||Prestations vendues {0} € HT, payées comptant.
+VAT excl.: revenue {0}, Output VAT 20% = {1}, cash received = {2}.||HT : chiffre d'affaires {0}, TVA collectée 20% = {1}, encaissement = {2}.
+The price is VAT EXCLUDED, but VAT was taken out of it as if it were included.||Le prix est HORS TAXES, mais on en a retiré la TVA comme s'il était TTC.
+VAT on a sale is OUTPUT VAT (owed to the State), not Input VAT.||La TVA sur une vente est de la TVA COLLECTÉE (due à l'État), pas de la TVA déductible.
+VAT is missing: the customer pays 20% on top, recorded in Output VAT.||La TVA manque : le client paie 20% en plus, enregistrés en TVA collectée.
+A project of €{0} (VAT excl.) is invoiced; the customer will pay next month.||Un projet de {0} € HT est facturé ; le client paiera le mois prochain.
+Revenue is recorded when the work is done; the customer owes the VAT-inclusive amount.||Le produit s'enregistre quand le travail est fait ; le client doit le montant TTC.
+The customer has not paid yet: debit Accounts Receivable, not Cash.||Le client n'a pas encore payé : débite les créances clients, pas la trésorerie.
+Revenue must exclude VAT; the 20% is Output VAT.||Le chiffre d'affaires s'entend hors taxes ; les 20% sont de la TVA collectée.
+An advertising service of €{0} (VAT incl.) is paid in cash.||Une prestation de publicité de {0} € TTC est payée comptant.
+VAT incl.: expense = {0} ÷ 1.2 = {1}, Input VAT = {2}.||TTC : charge = {0} ÷ 1.2 = {1}, TVA déductible = {2}.
+The amount already INCLUDES VAT: divide by 1.2 instead of adding 20%.||Le montant INCLUT déjà la TVA : divise par 1.2 au lieu d'ajouter 20%.
+VAT paid on a purchase is INPUT VAT (recoverable), not Output VAT.||La TVA payée sur un achat est de la TVA DÉDUCTIBLE (récupérable), pas de la TVA collectée.
+The VAT part (÷ 6) is recoverable Input VAT, not part of the expense.||La part de TVA (÷ 6) est de la TVA déductible récupérable, pas une partie de la charge.
+The electricity bill of €{0} (VAT incl.) is received; it will be paid next month.||La facture d'électricité de {0} € TTC est reçue ; elle sera payée le mois prochain.
+Expense excl. VAT + Input VAT, owed to the supplier (Accounts Payable).||Charge HT + TVA déductible, dues au fournisseur (dettes fournisseurs).
+Nothing is paid yet: credit Accounts Payable, not Cash.||Rien n'est encore payé : crédite les dettes fournisseurs, pas la trésorerie.
+The company OWES the supplier: that is Accounts Payable, not Receivable.||L'entreprise DOIT de l'argent au fournisseur : ce sont des dettes fournisseurs, pas des créances.
+The company pays a supplier the €{0} it owed from last month.||L'entreprise paie à un fournisseur les {0} € qu'elle lui devait depuis le mois dernier.
+Paying a debt clears Accounts Payable. The expense was recorded last month.||Payer une dette solde les dettes fournisseurs. La charge a été enregistrée le mois dernier.
+The expense was already recorded when the service was received; paying only clears Accounts Payable.||La charge a déjà été enregistrée à la réception du service ; payer ne fait que solder les dettes fournisseurs.
+Debit and credit are reversed: cash goes DOWN (credit) and the debt goes DOWN (debit).||Débit et crédit sont inversés : la trésorerie BAISSE (crédit) et la dette BAISSE (débit).
+A customer pays the €{0} it owed from last month's invoice.||Un client paie les {0} € qu'il devait sur la facture du mois dernier.
+A collection only swaps one asset (receivable) for another (cash).||Un encaissement ne fait qu'échanger un actif (la créance) contre un autre (la trésorerie).
+Revenue and VAT were recorded when the invoice was issued; now you only clear the receivable.||Le produit et la TVA ont été enregistrés à l'émission de la facture ; maintenant, on solde seulement la créance.
+VAT is not collected a second time: credit Accounts Receivable for the full amount.||La TVA n'est pas collectée une deuxième fois : crédite les créances clients du montant total.
+Monthly salaries of €{0} are paid.||Les salaires du mois, {0} €, sont payés.
+Salaries carry no VAT: the whole amount is an expense.||Les salaires ne portent pas de TVA : tout le montant est une charge.
+Salaries are not subject to VAT.||Les salaires ne sont pas soumis à la TVA.
+Debit and credit are reversed: an expense is a debit, cash paid out is a credit.||Débit et crédit sont inversés : une charge est un débit, l'argent qui sort est un crédit.
+A €{0} bank loan is received.||Un emprunt bancaire de {0} € est reçu.
+Cash goes up and so does a debt to the bank.||La trésorerie augmente, et une dette envers la banque aussi.
+A loan must be repaid: it is a liability, not revenue.||Un emprunt doit être remboursé : c'est une dette, pas un produit.
+The bank is a lender, not an owner: credit Bank Loan, not Capital.||La banque est un prêteur, pas un propriétaire : crédite l'emprunt bancaire, pas le capital social.
+Interest is paid on a €{0} loan at {1}% per year, for {2} months.||Des intérêts sont payés sur un emprunt de {0} € à {1}% par an, pour {2} mois.
+{0} × {1}% × {2}/12 = {3}, an expense.||{0} × {1}% × {2}/12 = {3}, une charge.
+Interest is the cost of borrowing (Interest Expense); it does not reduce the loan.||Les intérêts sont le coût de l'emprunt (charges d'intérêts) ; ils ne réduisent pas l'emprunt.
+The annual rate must be prorated: × {0}/12.||Le taux annuel doit être proratisé : × {0}/12.
+The first of {0} equal annual repayments on a €{1} loan is paid.||La première de {0} annuités égales d'un emprunt de {1} € est payée.
+{0} ÷ {1} = {2} reduces the debt.||{0} ÷ {1} = {2} réduit la dette.
+Repaying principal reduces the loan; it is not an expense.||Rembourser le capital réduit l'emprunt ; ce n'est pas une charge.
+Only one instalment is paid: {0} ÷ {1}.||Une seule échéance est payée : {0} ÷ {1}.
+Land is bought for €{0} and paid immediately.||Un terrain est acheté {0} € et payé tout de suite.
+One asset (cash) is exchanged for another (land).||Un actif (la trésorerie) est échangé contre un autre (le terrain).
+The company paid for it: credit Cash. Capital only changes when owners contribute.||L'entreprise l'a payé : crédite la trésorerie. Le capital ne change que lorsque les propriétaires apportent.
+It was paid immediately: credit Cash, not Accounts Payable.||Il a été payé tout de suite : crédite la trésorerie, pas les dettes fournisseurs.
+Computers costing €{0} (VAT excl.) are bought on account.||Des ordinateurs à {0} € HT sont achetés à crédit.
+An asset at cost excl. VAT, recoverable VAT, and a debt for the total.||Un actif à son coût HT, de la TVA récupérable, et une dette pour le total.
+Recoverable VAT is not part of the asset's cost: put it in Input VAT.||La TVA récupérable ne fait pas partie du coût de l'actif : mets-la en TVA déductible.
+Computers used for several years are an asset (PPE), not an expense.||Des ordinateurs utilisés plusieurs années sont un actif (immobilisation), pas une charge.
+Equipment costing €{0}, life {1} years: record {2} months of straight-line depreciation.||Équipement de {0} €, durée {1} ans : enregistre {2} mois d'amortissement linéaire.
+Only one month was recorded; it should be {0}.||Un seul mois a été enregistré ; il en faut {0}.
+That is a full year: prorate with ÷ 12 × {0}.||C'est une année entière : proratise avec ÷ 12 × {0}.
+Year-end: Output VAT €{0}, Input VAT €{1}. Record the VAT position.||Clôture : TVA collectée {0} €, TVA déductible {1} €. Enregistre la liquidation de la TVA.
+Close both accounts; {0} − {1} = {2} is owed to the State.||Solde les deux comptes ; {0} − {1} = {2} est dû à l'État.
+Input VAT is recoverable: it is SUBTRACTED. The payable is the difference.||La TVA déductible est récupérable : elle se SOUSTRAIT. La dette est la différence.
+Reversed: Output VAT has a credit balance, so you DEBIT it to close it, and the payable is a credit.||Inversé : la TVA collectée a un solde créditeur, donc on la DÉBITE pour la solder, et la dette est au crédit.
+Profit before tax is €{0}; income tax (25%) is due next year.||Le résultat avant impôt est de {0} € ; l'impôt sur les sociétés (25%) est dû l'année prochaine.
+25% × {0} = {1}, owed to the tax authority.||25% × {0} = {1}, dus à l'administration fiscale.
+A tax debt is Income Tax Payable; Accounts Payable is for suppliers.||Une dette d'impôt va en impôt à payer ; les dettes fournisseurs sont pour les fournisseurs.
+The tax rate is 25% (20% is VAT).||Le taux d'impôt est de 25% (20%, c'est la TVA).
+Two partners found the company: €{0} in cash and land worth €{1}.||Deux associés fondent l'entreprise : {0} € en trésorerie et un terrain d'une valeur de {1} €.
+Both contributions are assets; Capital is their total.||Les deux apports sont des actifs ; le capital social est leur total.
+A contribution by an owner is Capital, never revenue.||L'apport d'un propriétaire est du capital, jamais un produit.
+The land is missing: it is an asset contributed by a partner.||Le terrain manque : c'est un actif apporté par un associé.
+Rent for {0} months at €{1} per month (VAT excl.) is paid.||Le loyer de {0} mois à {1} € HT par mois est payé.
+{0} × {1} = {2} + VAT {3}.||{0} × {1} = {2} + TVA {3}.
+VAT was computed on one month only.||La TVA n'a été calculée que sur un mois.
+The expense excludes VAT; the 20% is recoverable Input VAT.||La charge s'entend hors taxes ; les 20% sont de la TVA déductible récupérable.
+The company pays the €{0} of VAT Payable to the State.||L'entreprise paie à l'État les {0} € de TVA à décaisser.
+Paying a debt to the State.||Payer une dette envers l'État.
+VAT is not an expense: the company only passes it on to the State.||La TVA n'est pas une charge : l'entreprise ne fait que la reverser à l'État.
+Reversed: cash goes down (credit) and the debt goes down (debit).||Inversé : la trésorerie baisse (crédit) et la dette baisse (débit).
+The company pays the €{0} of income tax recorded at the last year-end.||L'entreprise paie les {0} € d'impôt sur les sociétés enregistrés à la dernière clôture.
+The expense was recorded at year-end; paying clears Income Tax Payable.||La charge a été enregistrée à la clôture ; payer solde l'impôt à payer.
+The tax expense was already recorded at year-end: recording it again counts it twice.||La charge d'impôt a déjà été enregistrée à la clôture : l'enregistrer à nouveau la compte deux fois.
+Services are invoiced for €{0} (VAT incl.); the customer will pay next month.||Des prestations sont facturées {0} € TTC ; le client paiera le mois prochain.
+Revenue {0} + Output VAT {1}; the customer owes {2}.||Chiffre d'affaires {0} + TVA collectée {1} ; le client doit {2}.
+The price already includes VAT: divide by 1.2 instead of adding 20%.||Le prix inclut déjà la TVA : divise par 1.2 au lieu d'ajouter 20%.
+Revenue excludes VAT: the VAT part (÷ 6) is Output VAT.||Le chiffre d'affaires s'entend hors taxes : la part de TVA (÷ 6) est de la TVA collectée.
+A partner contributes equipment worth €{0} to the company (no VAT).||Un associé apporte à l'entreprise un équipement d'une valeur de {0} € (sans TVA).
+An owner's contribution increases Capital.||L'apport d'un propriétaire augmente le capital social.
+The partner is an owner, not a lender: credit Capital.||L'associé est un propriétaire, pas un prêteur : crédite le capital social.

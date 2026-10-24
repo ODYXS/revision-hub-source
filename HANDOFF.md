@@ -28,7 +28,7 @@ On every course site:
 
 All four pages share one liquid-glass look (October 2026 redesign): Night/Day, glass pills and docks, and a seamless Enter course transition.
 
-Everything is in English. A French/multi-language interface was built and then switched off at your request. It's kept in `i18n/` in case you want it back.
+The site is in English, with an English / French switch at the top right: in French, the hub and Financial Accounting are fully translated (interface and course content).
 
 ## 2. What was decided along the way
 
@@ -37,7 +37,7 @@ Everything is in English. A French/multi-language interface was built and then s
 - **Ask AI:** voice was dropped for now; text only, on Groq through a Netlify Function. The button sits on the left. Maths show as plain text, not LaTeX.
 - **Reviews:** they appear instantly and are deleted only if they're spam or insults, so the reviews stay truthful.
 - **Price survey:** removed in October 2026 (it asked "How much would you pay per month?" after a finished quiz).
-- **Interface translation:** first 11 languages, then French only, then removed.
+- **Translation:** first 11 interface languages, then French only, then removed; in October 2026 brought back as a complete French version of the hub and Financial Accounting.
 - **Money:** a subscription, an "exam pass" and ads were discussed but not built. See the end of `CLAUDE.md` for the conclusions, including the copyright caution about EDHEC material.
 
 ## 3. Accounts and settings (on Netlify)

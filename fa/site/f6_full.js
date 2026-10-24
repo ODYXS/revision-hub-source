@@ -377,7 +377,7 @@ VIEWS.full = function () {
         h('div', { class: 'fx-facts' }, h('div', { class: 'fx-fact' }, h('span', { class: 'label', text: 'Journal entries' }), h('b', { text: `${sc.jp} / ${C.lineCount}` })),
           h('div', { class: 'fx-fact' }, h('span', { class: 'label', text: 'Statements' }), h('b', { text: `${sc.sp} / ${C.st.items.length}` })),
           h('div', { class: 'fx-fact' }, h('span', { class: 'label', text: 'Best score' }), h('b', { text: `${st.best ?? sc.pct}%` }))),
-        lost.length ? h('p', null, h('b', { text: 'Topics to review: ' }), lost.join(', ') + '.') : null,
+        lost.length ? h('p', null, h('b', { text: 'Topics to review: ' }), ...lost.flatMap((t, k) => [k ? ', ' : '', h('span', { text: t })]), '.') : null,
         h('div', { class: 'row' },
           i + 1 < FCASES.length ? h('button', { class: 'btn primary', type: 'button', onclick: () => cover(i + 1) }, `Next case: ${FCASES[i + 1].name} →`) : null,
           h('button', { class: 'btn', type: 'button', onclick: () => { const best = st.best; S.fx[C.id] = { ans: {}, st: {}, sec: 0, best }; save(); run(i); } }, 'Start this case again'),

@@ -1,7 +1,7 @@
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
-     Text written by visitors (reviews, Ask AI answers, typed answers) is never touched. */
+     Text written by visitors or by the AI (reviews, Ask AI answers, typed answers) is never touched; Ask AI's own messages are. */
   const LANGS = [['en', 'English'], ['fr', 'Français']];
   const VER = document.currentScript && document.currentScript.dataset.ver || '1';
   const KEY = 'ui-lang', root = document.documentElement;
@@ -42,33 +42,46 @@
     TPL.push({ re: /^(.+?) · (\d+ \/ \d+)$/, order: [0, 1], plural: new Set(), tr: '{0} · {1}', len: 0 });
     TPL.sort((a, b) => b.len - a.len);
   }
+  // pieces joined by sep, one by one: all = every piece with words must be known; otherwise at least one
+  function pieces(n, sep, depth, all) {
+    if (!n.includes(sep)) return null;
+    const ps = n.split(sep), out = ps.map(p => tr(p, depth + 1));
+    const ok = all ? ps.every((p, i) => out[i] != null || !/[A-Za-z]/.test(p)) : out.some(x => x != null);
+    return ok ? ps.map((p, i) => out[i] ?? p).join(sep) : null;
+  }
   // a value caught by a pattern is itself translated (an account name, a month, a nested sentence)
   function tr(text, depth = 0) {
     const n = norm(text); if (!n || n.length > 1200) return null;
     const hit = EXACT.get(n); if (hit != null) return hit;
-    if (!/[A-Za-z]/.test(n) || depth > 3) return null;
+    if (!/[A-Za-z]/.test(n) || depth > 6) return null;
+    // the lines of an entry ("Dr Cash €100 / Cr Revenue €100") one by one, before a pattern swallows them whole;
+    // labels joined with " · " (a case's kind and period, a score line) piece by piece when every piece is known
+    if (/^(Dr|Cr) /.test(n)) { const l = pieces(n, ' / ', depth, false); if (l != null) return l; }
+    const lab = pieces(n, ' · ', depth, true); if (lab != null) return lab;
     for (const t of TPL) {
       const m = n.match(t.re); if (!m) continue;
       const vals = {}; t.order.forEach((k, i) => { vals[k] = m[i + 1]; });
       return t.tr.replace(/\{(\d)\}/g, (_, k) => vals[k] != null ? (t.plural.has(+k) ? '' : (tr(vals[k], depth + 1) ?? vals[k])) : '');
     }
-    // labels joined with " · " (a case's kind and period, a tag line): each piece on its own
-    if (n.includes(' · ')) {
-      const ps = n.split(' · '), out = ps.map(p => tr(p, depth + 1));
-      if (out.some(x => x != null)) return ps.map((p, i) => out[i] ?? p).join(' · ');
-    }
-    return null;
+    return pieces(n, ' · ', depth, false);
   }
   /* ---------- applying it to the page ---------- */
   const SKIP = 'script,style,textarea,code,pre,[contenteditable],[data-noi18n],.fb-rev p,.fb-rev-top b';
   const done = new WeakMap();
-  const skipEl = el => !el || (el.closest && (el.closest(SKIP) || (el.closest('.ask-msg') && !el.closest('.ask-intro'))));
+  const skipEl = el => !el || (el.closest && (el.closest(SKIP) || (el.closest('.ask-msg') && !el.closest('.ask-intro,.ask-msg.err'))));
+  /* French amounts: 1,234.50 → 1 234,50 · €80 → 80 € · 25% → 25 % (thin no-break spaces). The answer boxes accept both forms. */
+  const NB = ' ';
+  const num = s => s.replace(/,/g, NB).replace(/\.(\d)/, ',$1');
+  const frNum = s => s.replace(/€\s?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)/g, (_, n) => num(n) + NB + '€')
+    .replace(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+/g, num).replace(/(\d)%/g, '$1' + NB + '%');
   function textNode(node) {
-    const v = node.nodeValue; if (!v || !/[A-Za-z]/.test(v)) return;
+    const v = node.nodeValue; if (!v || !/[A-Za-z\d]/.test(v)) return;
     const prev = done.get(node); if (prev && prev === v) return;
     if (skipEl(node.parentElement)) return;
-    const t = tr(v); if (t == null) return;
-    const out = v.match(/^\s*/)[0] + t + v.match(/\s*$/)[0];
+    let out = v;
+    if (/[A-Za-z]/.test(v)) { const t = tr(v); if (t != null) out = v.match(/^\s*/)[0] + t + v.match(/\s*$/)[0]; }
+    if (LANG === 'fr') out = frNum(out);
+    if (out === v) return;
     done.set(node, out); node.nodeValue = out;
     if (LANG === 'ar' && node.parentElement && !node.parentElement.hasAttribute('dir')) node.parentElement.setAttribute('dir', 'auto');
   }
@@ -77,7 +90,7 @@
   /* attributes: textareas and inputs keep their typed text, but their placeholder / label are interface */
   const ASKIP = 'script,style,[data-noi18n],.fb-rev';
   function attrs(el) {
-    if (!el.closest || el.closest(ASKIP) || (el.closest('.ask-msg') && !el.closest('.ask-intro'))) return;
+    if (!el.closest || el.closest(ASKIP) || (el.closest('.ask-msg') && !el.closest('.ask-intro,.ask-msg.err'))) return;
     for (const a of ATTRS) {
       const v = el.getAttribute(a); if (!v) continue;
       const rec = doneAttr.get(el) || {}; if (rec[a] === v) continue;

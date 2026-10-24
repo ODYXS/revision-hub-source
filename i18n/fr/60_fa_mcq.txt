@@ -1,0 +1,76 @@
+# French dictionary, part 6: Financial Accounting, the MCQ (exam format): interface, generated companies, corrections.
+
+# ---------- interface ----------
+The exam exercise: a new company, its transactions on the case sheet and {0} questions on the entries and the balance sheet. Answers and score only after Submit, like the exam.||L'exercice de l'examen : une nouvelle entreprise, ses opérations sur le sujet et {0} questions sur les écritures et le bilan. Réponses et score seulement après Valider, comme à l'examen.
+New case||Nouveau cas
+Start a new case? Your answers will be lost.||Commencer un nouveau cas ? Tes réponses seront perdues.
+Questions ({0})||Questions ({0})
+Corrections||Corrections
+{0} / {1} answered||{0} / {1} répondues
+1 question is not answered.||1 question est sans réponse.
+{0} questions are not answered.||{0} questions sont sans réponse.
+Keep answering||Continuer à répondre
+Submit anyway||Valider quand même
+Go to the questions on transaction {0}||Aller aux questions de l'opération {0}
+Transaction {0}||Opération {0}
+Balance sheet at 31 December||Bilan au 31 décembre
+Entry for||Écriture pour
+in this transaction||dans cette opération
+Amount of||Montant de
+No entry for this account||Aucune écriture pour ce compte
+None of the given answers||Aucune des réponses proposées
+✓ Your answer||✓ Ta réponse
+✓ Right answer||✓ Bonne réponse
+✗ Your answer||✗ Ta réponse
+✓ {0} right||✓ {0} justes
+✗ {0} wrong||✗ {0} fausses
+– {0} not answered||– {0} sans réponse
+Best: {0}%||Meilleur : {0}%
+Show the solution||Voir la correction
+Hide the solution||Masquer la correction
+Solution||Correction
+Balance sheet · 31 December||Bilan · 31 décembre
+Check: total assets {0} = total liabilities and equity {1}.||Vérification : total de l'actif {0} = total du passif et des capitaux propres {1}.
+
+# ---------- the case sheet ----------
+{0} starts its activity on 1 July. VAT rate: 20%. The year ends on 31 December. Corporate income tax: 25% of profit before tax.||{0} commence son activité le 1er juillet. Taux de TVA : 20%. L'exercice se clôt le 31 décembre. Impôt sur les sociétés : 25% du résultat avant impôt.
+{0} starts its activity on 1 August. VAT rate: 20%. The year ends on 31 December. Corporate income tax: 25% of profit before tax.||{0} commence son activité le 1er août. Taux de TVA : 20%. L'exercice se clôt le 31 décembre. Impôt sur les sociétés : 25% du résultat avant impôt.
+{0} starts its activity on 1 September. VAT rate: 20%. The year ends on 31 December. Corporate income tax: 25% of profit before tax.||{0} commence son activité le 1er septembre. Taux de TVA : 20%. L'exercice se clôt le 31 décembre. Impôt sur les sociétés : 25% du résultat avant impôt.
+{0} starts its activity on 1 October. VAT rate: 20%. The year ends on 31 December. Corporate income tax: 25% of profit before tax.||{0} commence son activité le 1er octobre. Taux de TVA : 20%. L'exercice se clôt le 31 décembre. Impôt sur les sociétés : 25% du résultat avant impôt.
+Two partners create {0}, an IT services company. One contributes €{1} in cash (deposited in the bank), the other a plot of land valued at €{2}.||Deux associés créent {0}, une entreprise de services informatiques. L'un apporte {1} € en numéraire (déposés à la banque), l'autre un terrain évalué à {2} €.
+{0} obtains a €{1} bank loan at {2}% per year on the 1st of the month. Interest is paid on 31 December; the principal is repaid in {3} equal annual instalments, the first on 31 December.||{0} obtient le 1er du mois un emprunt bancaire de {1} € à {2}% par an. Les intérêts sont payés le 31 décembre ; le capital est remboursé en {3} annuités égales, la première le 31 décembre.
+{0} buys an adjoining plot of land for €{1}, paid immediately (no VAT).||{0} achète un terrain voisin {1} €, payé tout de suite (sans TVA).
+{0} provides IT services for €{1} (VAT excl.), paid immediately by the customers.||{0} réalise des prestations informatiques pour {1} € HT, payées tout de suite par les clients.
+{0} pays an online advertising campaign: €{1} (VAT incl.).||{0} paie une campagne de publicité en ligne : {1} € TTC.
+{0} completes a project for €{1} (VAT excl.). The customer will pay next month.||{0} termine un projet de {1} € HT. Le client paiera le mois prochain.
+On the 1st, {0} buys computer equipment for €{1} (VAT excl.), payable in {2} equal monthly instalments. It will be depreciated straight-line over {3} years.||Le 1er, {0} achète du matériel informatique pour {1} € HT, payable en {2} mensualités égales. Il sera amorti linéairement sur {3} ans.
+The customer from transaction {0} pays half of its invoice ({1}).||Le client de l'opération {0} paie la moitié de sa facture ({1}).
+The customer from transaction {0} pays its invoice in full ({1}).||Le client de l'opération {0} paie sa facture en totalité ({1}).
+{0} pays the first instalment for the equipment of transaction {1}.||{0} paie la première échéance du matériel de l'opération {1}.
+The electricity bill arrives: €{0} (VAT incl.), to be paid next month.||La facture d'électricité arrive : {0} € TTC, à payer le mois prochain.
+{0} invoices a new project for €{1} (VAT excl.). Payment is due in January.||{0} facture un nouveau projet de {1} € HT. Le paiement est dû en janvier.
+{0} pays salaries of €{1}.||{0} paie des salaires de {1} €.
+{0} pays the office rent for its {1} months of activity at €{2} per month (VAT excl.).||{0} paie le loyer du bureau pour ses {1} mois d'activité, à {2} € HT par mois.
+{0} pays the loan interest for {1} months.||{0} paie les intérêts de l'emprunt pour {1} mois.
+{0} repays the first loan instalment.||{0} rembourse la première échéance de l'emprunt.
+Record this year's depreciation of the equipment of transaction {0}.||Enregistre l'amortissement de l'année du matériel de l'opération {0}.
+Record the VAT position: Output VAT against Input VAT.||Enregistre la liquidation de la TVA : TVA collectée contre TVA déductible.
+Record corporate income tax: 25% of profit before tax, payable next year.||Enregistre l'impôt sur les sociétés : 25% du résultat avant impôt, payable l'année prochaine.
+
+# ---------- corrections ----------
+{0}: debit {1}. Full entry: {2}.||{0} : débit {1}. Écriture complète : {2}.
+{0}: credit {1}. Full entry: {2}.||{0} : crédit {1}. Écriture complète : {2}.
+{0} does not appear in this entry. Full entry: {1}.||{0} n'apparaît pas dans cette écriture. Écriture complète : {1}.
+The right answer, {0}, is not in the list. {1}||La bonne réponse, {0}, n'est pas dans la liste. {1}
+The right amount, {0}, is not in the list. {1}||Le bon montant, {0}, n'est pas dans la liste. {1}
+Sum of every cash movement (see the cash lines of the solution): {0}.||Somme de tous les mouvements de trésorerie (voir les lignes de trésorerie de la correction) : {0}.
+Invoices still unpaid, VAT included: {0}.||Factures encore impayées, TTC : {0}.
+Land {0} + equipment {1} (VAT excl.) = {2}.||Terrain {0} + matériel {1} (HT) = {2}.
+Land {0} + land {1} + equipment {2} (VAT excl.) = {3}.||Terrain {0} + terrain {1} + matériel {2} (HT) = {3}.
+{0} ÷ {1} ÷ 12 × {2} months = {3} (land is not depreciated).||{0} ÷ {1} ÷ 12 × {2} mois = {3} (un terrain ne s'amortit pas).
+Output VAT {0} − Input VAT {1}.||TVA collectée {0} − TVA déductible {1}.
+Equipment {0} − instalment paid {1} + electricity bill {2} = {3}.||Matériel {0} − échéance payée {1} + facture d'électricité {2} = {3}.
+{0} − {1} repaid. Interest does not change the loan.||{0} − {1} remboursés. Les intérêts ne changent pas l'emprunt.
+Cash {0} + land {1} contributed by the partners.||Trésorerie {0} + terrain {1} apportés par les associés.
+Cash {0} + land {1} contributed by the partners; the land bought later does not change Capital.||Trésorerie {0} + terrain {1} apportés par les associés ; le terrain acheté ensuite ne change pas le capital social.
+Revenue {0} − expenses {1} = profit before tax {2}; minus 25% tax = {3}.||Produits {0} − charges {1} = résultat avant impôt {2} ; moins 25% d'impôt = {3}.

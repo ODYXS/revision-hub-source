@@ -85,3 +85,51 @@ All suites were green on the reviewer's own build; Playwright probes at 360-1280
 - **The price survey is removed:** no card after a finished quiz, no hidden Netlify form, and its CSS, the docs and the tests are updated. The `fb-v1` key keeps the review state, and any old survey fields in it stay unused. Answers already collected stay in Netlify Forms.
 - **The CCS headline stays on one line:** "Writing *verb* thought." is sized to fit the longest verb ("organizes", 11.5 em) in the hero (`min(5.2rem, 8.2cqi)`, no wrapping), so the hero no longer grows when the verb changes. Ruling: one line at every width, as asked, so on a 360 px phone the headline is about 24 px. Cost if wrong: a fixed two-line layout on phones instead.
 - **The flashcard deck picker is restyled:** `RH.pick(select)` in the base turns a select into a glass pill with the iridescent hover rim, and the chevron sits in a bubble of the course colour; the native list still opens. Ruling: only the CCS deck picker uses it for now, and the form selects inside exercises stay plain. Cost if wrong: one call per select.
+
+## October 24: hub, Pricing, English / French (the user's batch of requests)
+
+### Decided with the user
+
+- Political Science replaces Composition & Communication Skills as a new course, shown as "Work in progress for now" like
+  Business Software (which replaces SGC). ccs.html and sgc.html stay online, unlinked.
+- The English / French switch translates the whole website ("in All"), course content included.
+
+### Rulings
+
+- The hub's course ids become `pol` and `bs`; a student whose last course was CCS or SGC lands on Financial Accounting.
+  Macroeconomics keeps "Coming soon".
+- Pricing is a third hub view (`#pricing`) with the Review & Contact movement. The two plans use the flat course-card look, and the
+  Premium card gets the iridescent rim. The plan contents are placeholders, as the user asked ("write whatever"): Free = the site as
+  it is; Premium = unlimited Ask AI, timed exam simulations, progress on all devices, new courses first; the price is "Soon".
+- "Back to Main" is a button styled like Pricing, `aria-disabled`, and does nothing for now.
+- English / French: a pill like Night / Day ("English | French", "EN | FR" on phones). On the hub it sits in the top-right corner
+  (on phones, under the top bar on the right); on courses, beside Night / Day. English is the default: the browser's language no
+  longer picks French on its own. Choosing reloads the page.
+- Small phones (≤ 400 px): the course top bar tightens (6 px gaps, 7 px seg padding, .8 rem course name) so the name still fits
+  next to Share, English / French and Night / Day.
+- Course footers are removed with everything in them (creator block, reviews strip, Share this site, LinkedIn, e-mail,
+  Instagram); the top bar's Share keeps the share dialog (its title and fallback link moved to `header.top`). Reviews are left
+  from the hub only.
+- The "EDHEC BBA1 · …" line is removed from every course hero (Accounting, CCS, SGC).
+- Ask AI: the icon is redrawn (round bubble centred at 12, 11.5, the "?" centred in it); closing takes 0.38 s and accelerates into
+  the button, which eases back in from 55% of the way.
+- Translation engine: the old 2025 dictionary (`i18n/out/fr.json`, 718 interface strings) is no longer merged: some of its loose
+  patterns ("{0} of {1}") grabbed course sentences. The new dictionary lives in `i18n/fr/*.txt` (`english||français`).
+- In French, numbers show the French way (thin no-break spaces, decimal comma, "80 €", "25 %"); the dictionary keeps English
+  number formats and the page converts them. Typed answers accept both (`parseAmt` already did).
+- Account names in French follow the course's own glossary (`FR` in f3_views.js), shortened for tables: Trésorerie, Créances
+  clients, Immobilisations corporelles, Amortissements cumulés, TVA déductible / collectée / à décaisser, Crédit de TVA, Dettes
+  fournisseurs, Emprunt bancaire, Impôt à payer, Capital social, Chiffre d'affaires…; Dr / Cr become D / C; MCQ becomes QCM.
+- "Correct" is "Juste" both as the full-case column (the right value) and as the Spot the error answer (the entry is right).
+- The glossary's English column stays in English (`data-noi18n`); in the entry-reasoning tables the small French hint under each
+  account is hidden in French (the name above is already French).
+- MCQ options are matched by `data-o` and "Show more reviews" by a class, never by their (translatable) text; entry text now
+  carries "€" ("Dr Cash €1,200.00") so a pattern can find where the account name ends.
+- The hub's spoken course line says "Course 2 of 4" (was "2 of 4"), so its French pattern cannot catch other sentences.
+- Ask AI's example chips send the question as shown (French in French); Ask AI's own error messages are translated, its answers
+  are not.
+- CCS and SGC are not translated beyond the shared interface (unlinked pages).
+- Tests changed on purpose: the hub tests (SGC → Business Software, CCS → Political Science, the reopen test on Financial
+  Accounting), the footer and strip checks (now: none on course pages; reviews posted from the hub), CCS's tab "Overview", the
+  theme-control count (`:not(.lang)`), and `tests/french_ui_test.py`, rewritten for the new switch and the full translation.
+- Design checker: `flat-type-hierarchy` on hub_template.html recorded as an exception (markup only; its CSS is injected at build).

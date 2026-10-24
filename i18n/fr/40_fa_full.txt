@@ -1,0 +1,193 @@
+# French dictionary, part 4: Financial Accounting, full cases (interface and the explanation patterns of f4_cases.js).
+
+# ---------- list, cover, levels, tags ----------
+Ten made-up companies, each written like the IT-4U worksheet: a start-up, its first months of transactions and the year-end work. Each case takes about an hour at most, and the cases get harder as you go.||Dix entreprises imaginaires, chacune rédigée comme le sujet IT-4U : une jeune entreprise, ses premiers mois d'opérations et les travaux de clôture. Chaque cas prend au plus une heure environ, et la difficulté augmente au fil des cas.
+Open a case and press Start. The case sheet sits on one side and your answer sheet on the other (on a phone, you switch between the two). Write each journal entry and submit it: you see the correction straight away and your score out of 100% builds up as you go. Finish with the income statement and the balance sheet. Your progress is saved on this device.||Ouvre un cas et appuie sur Commencer. Le sujet est d'un côté et ta copie de l'autre (sur téléphone, tu passes de l'un à l'autre). Écris chaque écriture de journal et valide-la : tu vois la correction tout de suite et ton score sur 100% se construit au fur et à mesure. Termine par le compte de résultat et le bilan. Ta progression est enregistrée sur cet appareil.
+Completed: {0} of {1}||Terminés : {0} sur {1}
+{0} transactions, then the income statement and the balance sheet||{0} opérations, puis le compte de résultat et le bilan
+Completed||Terminé
+best {0}%||meilleur {0}%
+In progress||En cours
+{0}/{1} parts||{0}/{1} parties
+Best score {0}%||Meilleur score {0}%
+Not started||Pas commencé
+Open||Ouvrir
+Continue||Continuer
+← All cases||← Tous les cas
+All cases||Tous les cas
+Warm-up||Échauffement
+Standard||Intermédiaire
+Advanced||Avancé
+Exam level||Niveau examen
+Loan & interest||Emprunt et intérêts
+Fixed assets & depreciation||Immobilisations et amortissements
+Sales & VAT||Ventes et TVA
+Receivables||Créances
+Payables||Dettes fournisseurs
+Expenses & VAT||Charges et TVA
+"No entry" events||Événements « sans écriture »
+VAT receivable||Crédit de TVA
+Transactions||Opérations
+Figures to find||Montants à trouver
+Points||Points
+Suggested time||Temps conseillé
+What you will do||Ce que tu vas faire
+Write the journal entry for each of the {0} transactions and submit it. You get the correction at once. Careful: an event can need no entry at all.||Écris l'écriture de journal de chacune des {0} opérations et valide-la. Tu as la correction tout de suite. Attention : un événement peut ne demander aucune écriture.
+Fill in the income statement: {0} figures.||Remplis le compte de résultat : {0} montants.
+Fill in the balance sheet at 31 December 2026: {0} figures.||Remplis le bilan au 31 décembre 2026 : {0} montants.
+Scoring: 1 point for each correct journal line, minus 1 for each line that should not be there (an entry never goes below 0), and 1 point for each correct figure. Your score is out of 100%. Amounts can be typed as 1600, 1,600 or 666.67.||Barème : 1 point par ligne d'écriture juste, moins 1 par ligne en trop (une écriture ne descend jamais sous 0), et 1 point par montant juste. Ton score est sur 100%. Tu peux taper les montants sous la forme 1600, 1 600 ou 666,67.
+In progress: {0} of {1} parts submitted, {2}% so far, {3} spent.||En cours : {0} parties rendues sur {1}, {2}% pour l'instant, {3} passées.
+Completed: {0}% in {1}.||Terminé : {0}% en {1}.
+Completed: {0}% (best {1}%) in {2}.||Terminé : {0}% (meilleur {1}%) en {2}.
+Review my answers||Revoir mes réponses
+Start||Commencer
+Start again from zero||Recommencer de zéro
+Erase your answers for this case?||Effacer tes réponses pour ce cas ?
+Erase and start again||Effacer et recommencer
+
+# ---------- the split screen ----------
+Case info||Infos du cas
+· Case {0} · {1}||· Cas {0} · {1}
+Case {0}||Cas {0}
+aim ≈ {0} min||objectif ≈ {0} min
+Case sheet||Sujet
+Answer sheet||Copie
+Rules for this case||Règles de ce cas
+VAT rate: 20%. Each amount says whether it is VAT excl. or VAT incl.||Taux de TVA : 20%. Chaque montant indique s'il est HT ou TTC.
+No VAT on capital contributions, loans, loan repayments, interest, salaries, insurance or land.||Pas de TVA sur les apports en capital, les emprunts, les remboursements d'emprunt, les intérêts, les salaires, les assurances ni les terrains.
+Fixed assets are recorded at cost excluding recoverable VAT.||Les immobilisations sont enregistrées à leur coût hors TVA récupérable.
+Depreciation: straight-line, calculated by month; the month an asset starts being used counts as a full month. Land is never depreciated.||Amortissement : linéaire, calculé au mois ; le mois de mise en service compte comme un mois entier. Un terrain ne s'amortit jamais.
+Interest = principal × annual rate × number of months ÷ 12.||Intérêts = capital × taux annuel × nombre de mois ÷ 12.
+On 31 December, close Output VAT and Input VAT into VAT Payable (or VAT Receivable).||Le 31 décembre, solde la TVA collectée et la TVA déductible dans la TVA à décaisser (ou le crédit de TVA).
+Corporate income tax: 25% of profit before tax, recorded on 31 December and paid next year.||Impôt sur les sociétés : 25% du résultat avant impôt, enregistré le 31 décembre et payé l'année suivante.
+Which expense account? Rent: renting offices, venues or equipment. Advertising: ads, campaigns, flyers and fair stands. Utilities: electricity, heating, water and internet.||Quel compte de charge ? Loyers : location de bureaux, de salles ou de matériel. Publicité : annonces, campagnes, flyers et stands de salon. Énergie et fluides : électricité, chauffage, eau et internet.
+{0} VAT rate: 20%. The first accounting period closes on 31 December 2026. Corporate income tax: 25% of profit before tax.||{0} Taux de TVA : 20%. Le premier exercice se clôt le 31 décembre 2026. Impôt sur les sociétés : 25% du résultat avant impôt.
+Financial statements||États financiers
+IS||CR
+BS||B
+Prepare the income statement for the period {0}.||Établis le compte de résultat de la période {0}.
+Prepare the balance sheet at 31 December 2026.||Établis le bilan au 31 décembre 2026.
+Go to the answer for transaction {0}||Aller à la réponse de l'opération {0}
+Go to the answer for {0}||Aller à la réponse : {0}
+of 100%||sur 100%
+{0} of {1} points||{0} sur {1} points
+{0} of {1} parts submitted||{0} sur {1} parties rendues
+{0}% right so far||{0}% de justes pour l'instant
+Your entry||Ton écriture
+Skipped: 0 points.||Passée : 0 point.
+Your answer: no entry needed ✓||Ta réponse : aucune écriture ✓
+Your answer: no entry needed ✗||Ta réponse : aucune écriture ✗
+Correct answer: no journal entry.||Bonne réponse : aucune écriture.
+Why:||Pourquoi :
+See the explanation||Voir l'explication
+Correct entry||Écriture correcte
+Next: transaction {0} →||Suivant : opération {0} →
+Next: income statement →||Suivant : compte de résultat →
+Next: balance sheet →||Suivant : bilan →
+See your result ↓||Voir ton résultat ↓
+Remove this line||Supprimer cette ligne
+Totals||Totaux
+No entry needed||Aucune écriture
+Your answer: this event needs no journal entry.||Ta réponse : cet événement ne demande aucune écriture.
++ Add a line||+ Ajouter une ligne
+Skip||Passer
+show answer||voir la réponse
+Submit||Valider
+Each line needs an account and one amount, in the debit or the credit column.||Chaque ligne a besoin d'un compte et d'un montant, dans la colonne débit ou crédit.
+Write the entry first, or choose “No entry needed”. You can also skip it to see the answer (0 points).||Écris d'abord l'écriture, ou choisis « Aucune écriture ». Tu peux aussi passer pour voir la réponse (0 point).
+Debits ({0}) and credits ({1}) don't balance. Check your entry, or press Submit again to hand it in as it is.||Les débits ({0}) et les crédits ({1}) ne s'équilibrent pas. Vérifie ton écriture, ou appuie à nouveau sur Valider pour la rendre telle quelle.
+Empty boxes: {0}. Fill them in, or press Submit again (empty boxes score 0).||Cases vides : {0}. Remplis-les, ou appuie à nouveau sur Valider (une case vide vaut 0).
+Balance sheet at 31 December 2026||Bilan au 31 décembre 2026
+From your journal: total revenue, the total of all expenses except income tax, then profit before tax, income tax and net income.||D'après ton journal : le total des produits, le total des charges hors impôt sur les sociétés, puis le résultat avant impôt, l'impôt et le résultat net.
+Account balances after all the entries, including the year-end ones. Type accumulated depreciation as a positive number. Net income (from the income statement) is part of equity but is not asked again here.||Les soldes des comptes après toutes les écritures, y compris celles de clôture. Tape les amortissements cumulés en nombre positif. Le résultat net (du compte de résultat) fait partie des capitaux propres mais n'est pas redemandé ici.
+You||Toi
+Correct||Juste
+See the full income statement||Voir le compte de résultat complet
+See the full balance sheet||Voir le bilan complet
+Not expenses: VAT (recoverable), loan repayments, purchases of fixed assets, and payments of amounts already owed.||Ne sont pas des charges : la TVA (récupérable), les remboursements d'emprunt, les achats d'immobilisations et les paiements de montants déjà dus.
+Check: total assets {0} = liabilities and equity {1}. Input VAT and Output VAT are closed (0) after the VAT entry.||Vérification : total de l'actif {0} = passif et capitaux propres {1}. La TVA déductible et la TVA collectée sont soldées (0) après l'écriture de TVA.
+Case complete||Cas terminé
+in {0}||en {0}
+Excellent: you are ready for this kind of case.||Excellent : tu es prêt pour ce type de cas.
+Good work. Go through the red and orange cards, then try the next case.||Bon travail. Reprends les cartes rouges et orange, puis essaie le cas suivant.
+Halfway there. Re-read the Learn chapters on the topics below, then start this case again.||À mi-chemin. Relis les chapitres d'Apprendre sur les sujets ci-dessous, puis recommence ce cas.
+Keep going: read each correction, then start this case again from zero.||Continue : lis chaque correction, puis recommence ce cas de zéro.
+Journal entries||Écritures
+Best score||Meilleur score
+Topics to review:||Points à revoir :
+Next case: {0} →||Cas suivant : {0} →
+Start this case again||Recommencer ce cas
+
+# ---------- periods ----------
+1 June – 31 December||1er juin – 31 décembre
+1 July – 31 December||1er juillet – 31 décembre
+1 August – 31 December||1er août – 31 décembre
+1 September – 31 December||1er septembre – 31 décembre
+1 October – 31 December||1er octobre – 31 décembre
+1 June – 31 December 2026||1er juin – 31 décembre 2026
+1 July – 31 December 2026||1er juillet – 31 décembre 2026
+1 August – 31 December 2026||1er août – 31 décembre 2026
+1 September – 31 December 2026||1er septembre – 31 décembre 2026
+1 October – 31 December 2026||1er octobre – 31 décembre 2026
+
+# ---------- the explanation patterns (f4_cases.js) ----------
+Paid now: Cash falls by {0}.||Payé tout de suite : la trésorerie baisse de {0}.
+Not paid yet: the company owes {0} to the supplier (Accounts Payable).||Pas encore payé : l'entreprise doit {0} au fournisseur (dettes fournisseurs).
+{0} is paid now (Cash); the remaining {1} is owed to the supplier (Accounts Payable).||{0} est payé tout de suite (trésorerie) ; le reste, {1}, est dû au fournisseur (dettes fournisseurs).
+Everything the partners bring becomes an asset of the company ({0}), recorded at its agreed value. Equity (Capital) rises by the total value contributed. There is no VAT on a capital contribution.||Tout ce qu'apportent les associés devient un actif de l'entreprise ({0}), enregistré à sa valeur convenue. Les capitaux propres (capital social) augmentent de la valeur totale apportée. Il n'y a pas de TVA sur un apport en capital.
+cash||trésorerie
+cash and land||trésorerie et terrain
+cash and a van||trésorerie et une camionnette
+cash and a vehicle||trésorerie et un véhicule
+cash and camera equipment||trésorerie et matériel de tournage
+cash and equipment||trésorerie et équipement
+cash and land and building||trésorerie, terrain et bâtiment
+{0} = {1} of capital||{0} = {1} de capital
+{0} partners × {1}||{0} associés × {1}
+Nothing to compute: {0} is received and {1} is owed.||Rien à calculer : {0} est reçu et {1} est dû.
+Borrowing brings cash in (asset ↑) and creates a debt to the bank (liability ↑). A loan is never revenue, and there is no VAT on it. Interest and repayments are recorded later, when they happen.||Emprunter fait entrer de l'argent (actif ↑) et crée une dette envers la banque (dette ↑). Un emprunt n'est jamais un produit, et il n'y a pas de TVA dessus. Les intérêts et les remboursements s'enregistrent plus tard, quand ils ont lieu.
+This purchase is a fixed asset (PPE), recorded at its cost excluding recoverable VAT: {0}. The VAT ({1}) is recoverable from the State, so it goes to Input VAT. {2}||Cet achat est une immobilisation, enregistrée à son coût hors TVA récupérable : {0}. La TVA ({1}) est récupérable auprès de l'État : elle va en TVA déductible. {2}
+This purchase is a fixed asset (PPE), recorded at its cost excluding recoverable VAT: {0}. There is no VAT on this purchase. {1}||Cet achat est une immobilisation, enregistrée à son coût hors TVA récupérable : {0}. Il n'y a pas de TVA sur cet achat. {1}
+VAT = {0} × 20% = {1} → total {2}||TVA = {0} × 20% = {1} → total {2}
+VAT = {0} × 20% = {1} → total {2} → still owed {3} − {4} = {5}||TVA = {0} × 20% = {1} → total {2} → reste dû {3} − {4} = {5}
+VAT = {0} × 20% = {1} → total {2} → 50% now = {3} → still owed {4}||TVA = {0} × 20% = {1} → total {2} → 50% tout de suite = {3} → reste dû {4}
+VAT = {0} × 20% = {1} → total {2} → half paid now = {3} → still owed {4}||TVA = {0} × 20% = {1} → total {2} → moitié payée tout de suite = {3} → reste dû {4}
+VAT = {0} × 20% = {1} → total {2} → half now = {3} → still owed {4}||TVA = {0} × 20% = {1} → total {2} → moitié tout de suite = {3} → reste dû {4}
+No VAT: {0}||Pas de TVA : {0}
+{0} months × {1} = {2} → VAT = {3} × 20% = {4} → total {5}||{0} mois × {1} = {2} → TVA = {3} × 20% = {4} → total {5}
+{0} months × {1} = {2} → No VAT: {3}||{0} mois × {1} = {2} → Pas de TVA : {3}
+The service is done, so it is revenue now (accrual basis): {0} excluding VAT. The VAT charged to the customer ({1}) is owed to the State: Output VAT. {2}||La prestation est réalisée, c'est donc un produit dès maintenant (comptabilité d'engagement) : {0} HT. La TVA facturée au client ({1}) est due à l'État : TVA collectée. {2}
+The customer pays the full {0} now.||Le client paie tout de suite la totalité : {0}.
+Not paid yet: the customer owes {0}, VAT included (Accounts Receivable).||Pas encore payé : le client doit {0} TTC (créances clients).
+{0} is received now; the customer still owes {1} − {2} = {3} (Accounts Receivable).||{0} est encaissé tout de suite ; le client doit encore {1} − {2} = {3} (créances clients).
+VAT incl.: revenue = {0} ÷ 1.2 = {1} → VAT = {2} − {3} = {4}||TTC : chiffre d'affaires = {0} ÷ 1.2 = {1} → TVA = {2} − {3} = {4}
+VAT incl.: expense = {0} ÷ 1.2 = {1} → VAT = {2} − {3} = {4}||TTC : charge = {0} ÷ 1.2 = {1} → TVA = {2} − {3} = {4}
+This cost is used up in this period, so it is an expense ({0}) of {1} excluding VAT. The VAT paid ({2}) is recoverable: Input VAT. {3}||Ce coût est consommé sur la période : c'est donc une charge ({0}) de {1} HT. La TVA payée ({2}) est récupérable : TVA déductible. {3}
+Salaries are an expense with no VAT: the whole {0} goes to Salary Expense. {1}||Les salaires sont une charge sans TVA : la totalité, {0}, va en salaires. {1}
+This cost is an expense ({0}) with no VAT: the whole {1}. {2}||Ce coût est une charge ({0}) sans TVA : la totalité, {1}. {2}
+The customer settles what it owed: Cash ↑ and Accounts Receivable ↓ by {0}. Revenue and VAT were already recorded at invoicing (transaction {1}), so they are not recorded again.||Le client règle ce qu'il devait : trésorerie ↑ et créances clients ↓ de {0}. Le produit et la TVA ont déjà été enregistrés à la facturation (opération {1}) : on ne les enregistre pas une deuxième fois.
+Amount owed from transaction {0}: {1} (VAT included)||Montant dû depuis l'opération {0} : {1} (TTC)
+Paying a supplier only clears the debt: Accounts Payable ↓ and Cash ↓ by {0}. The cost was already recorded in transaction {1}; paying it is not a new expense.||Payer un fournisseur ne fait que solder la dette : dettes fournisseurs ↓ et trésorerie ↓ de {0}. Le coût a déjà été enregistré à l'opération {1} ; le payer n'est pas une nouvelle charge.
+{0} invoiced − {1} paid = {2}||{0} facturés − {1} payés = {2}
+{0} − {1} already paid = {2}||{0} − {1} déjà payés = {2}
+Van total {0} − {1} paid = {2}||Total de la camionnette {0} − {1} payés = {2}
+Owed: {0} × 1.2 = {1} → paid {2} → still owed {3}||Dû : {0} × 1.2 = {1} → payé {2} → reste dû {3}
+{0} ÷ {1} instalments = {2}||{0} ÷ {1} échéances = {2}
+{0} ÷ {1} instalments = {2} → nothing left to pay||{0} ÷ {1} échéances = {2} → plus rien à payer
+Interest is the cost of borrowing: an expense. It does not reduce the loan, and there is no VAT on it.||Les intérêts sont le coût de l'emprunt : une charge. Ils ne réduisent pas l'emprunt, et il n'y a pas de TVA dessus.
+Repaying principal reduces the debt (liability ↓) and cash. It is not an expense: only interest is. Loan still owed after this payment: {0}.||Rembourser le capital réduit la dette (dette ↓) et la trésorerie. Ce n'est pas une charge : seuls les intérêts en sont une. Emprunt restant dû après ce paiement : {0}.
+Depreciation spreads the cost of an asset over its useful life. This year's share is an expense, credited to Accumulated Depreciation (a contra-asset that reduces PPE on the balance sheet), never to PPE itself. Land is not depreciated.||L'amortissement répartit le coût d'un actif sur sa durée d'utilisation. La part de l'année est une charge, créditée aux amortissements cumulés (un compte de correction qui réduit les immobilisations au bilan), jamais aux immobilisations elles-mêmes. Un terrain ne s'amortit pas.
+{0}: {1} ÷ {2} years ÷ 12 × {3} months = {4}||{0} : {1} ÷ {2} ans ÷ 12 × {3} mois = {4}
+{0}: {1} ÷ {2} years ÷ 12 × 1 month = {3}||{0} : {1} ÷ {2} ans ÷ 12 × 1 mois = {3}
+{0}: {1} ÷ {2} years ÷ 12 × {3} months = {4} → total {5}||{0} : {1} ÷ {2} ans ÷ 12 × {3} mois = {4} → total {5}
+{0}: {1} ÷ {2} years ÷ 12 × 1 month = {3} → total {4}||{0} : {1} ÷ {2} ans ÷ 12 × 1 mois = {3} → total {4}
+Both VAT accounts are closed. Output VAT (collected on sales) is more than Input VAT (paid on purchases), so the company owes the difference to the State: VAT Payable, a liability.||Les deux comptes de TVA sont soldés. La TVA collectée (sur les ventes) dépasse la TVA déductible (payée sur les achats) : l'entreprise doit la différence à l'État, la TVA à décaisser, une dette.
+Both VAT accounts are closed. This time Input VAT (paid on purchases) is more than Output VAT (collected on sales), so the State owes the company the difference: VAT Receivable, an asset.||Les deux comptes de TVA sont soldés. Cette fois, la TVA déductible (payée sur les achats) dépasse la TVA collectée (sur les ventes) : l'État doit la différence à l'entreprise, le crédit de TVA, un actif.
+Output VAT: {0} = {1}||TVA collectée : {0} = {1}
+Input VAT: {0} = {1}||TVA déductible : {0} = {1}
+VAT Payable = {0} − {1} = {2}||TVA à décaisser = {0} − {1} = {2}
+VAT Receivable = {0} − {1} = {2}||Crédit de TVA = {0} − {1} = {2}
+Tax is 25% of profit before tax. It is an expense of this year, owed to the tax authority and paid next year: Income Tax Payable (not Accounts Payable, which is for suppliers).||L'impôt représente 25% du résultat avant impôt. C'est une charge de l'année, due à l'administration fiscale et payée l'année suivante : impôt à payer (et non dettes fournisseurs, réservé aux fournisseurs).
+Profit before tax = revenue {0} − expenses {1} = {2} → tax = 25% × {3} = {4}||Résultat avant impôt = produits {0} − charges {1} = {2} → impôt = 25% × {3} = {4}
+No entry: nothing has been exchanged yet.||Aucune écriture : rien n'a encore été échangé.
+No entry: the first repayment is in 2027.||Aucune écriture : le premier remboursement a lieu en 2027.

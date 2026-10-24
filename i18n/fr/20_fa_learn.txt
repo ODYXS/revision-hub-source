@@ -1,0 +1,249 @@
+# French dictionary, part 2: Financial Accounting, Learn (chapters, glossary, calculators).
+
+{0} chapters||{0} chapitres
+Everything the course relies on, in chapters. Open one at a time: each starts with the rule in one sentence, then explains it with the IT-4U numbers, the entries and the common mistakes.||Tout ce sur quoi repose le cours, en chapitres. Ouvre-les un par un : chacun commence par la règle en une phrase, puis l'explique avec les chiffres d'IT-4U, les écritures et les erreurs fréquentes.
+Open all||Tout ouvrir
+Close all||Tout fermer
+In one sentence||En une phrase
+Good to know ·||Bon à savoir ·
+Example||Exemple
+Example ·||Exemple ·
+Examples||Exemples
+Common mistakes||Erreurs fréquentes
+Do this||À faire
+Trap||Piège
+Learn the framework||Les bases du cadre comptable
+
+# --- the accounting equation ---
+The accounting equation||L'équation comptable
+What the company has (assets) is financed by what it owes (liabilities) or by its owners (equity).||Ce que l'entreprise possède (l'actif) est financé par ce qu'elle doit (les dettes) ou par ses propriétaires (les capitaux propres).
+The balance sheet is a photo of the company at one date. On one side, what the company controls: its assets. On the other side, where the money for those assets came from: what it owes to others (liabilities) and what belongs to its owners (equity).||Le bilan est une photo de l'entreprise à une date donnée. D'un côté, ce que l'entreprise contrôle : son actif. De l'autre, d'où vient l'argent de cet actif : ce qu'elle doit à d'autres (les dettes) et ce qui appartient à ses propriétaires (les capitaux propres).
+Assets = Liabilities + Equity, after every single transaction.||Actif = Dettes + Capitaux propres, après chaque opération.
+Every transaction changes at least two items, so both sides always stay equal. You can check your entries with this table:||Chaque opération modifie au moins deux postes, donc les deux côtés restent toujours égaux. Tu peux vérifier tes écritures avec ce tableau :
+What the company controls and will use||Ce que l'entreprise contrôle et va utiliser
+What it owes to others||Ce qu'elle doit à d'autres
+What belongs to the owners||Ce qui appartient aux propriétaires
+Cash, receivables, land, equipment, recoverable VAT||Trésorerie, créances, terrains, équipements, TVA récupérable
+Bank loan, suppliers, VAT due, income tax due||Emprunt bancaire, fournisseurs, TVA due, impôt dû
+Capital contributed + net income of the year||Capital apporté + résultat net de l'exercice
+Equity (capital)||Capitaux propres (capital)
+Revenue and expenses are parts of equity: revenue increases it, expenses decrease it. At year-end their difference, the net income, is added to equity.||Les produits et les charges font partie des capitaux propres : les produits les augmentent, les charges les diminuent. En fin d'exercice, leur différence, le résultat net, s'ajoute aux capitaux propres.
+Event||Événement
+Situation||Situation
+It…||Elle…
+Partners contribute cash||Les associés apportent de la trésorerie
+The company takes a bank loan||L'entreprise contracte un emprunt bancaire
+It buys land for cash||Elle achète un terrain comptant
+It earns revenue||Elle réalise un chiffre d'affaires
+It pays an expense||Elle paie une charge
+It pays a supplier it owed||Elle paie un fournisseur qu'elle devait
+Everything balances||Tout s'équilibre
+Increase||Augmentation
+Decrease||Diminution
+↑ and ↓||↑ et ↓
+↑ increases||↑ augmente
+↓ decreases||↓ diminue
+
+# --- debit and credit ---
+Debit and credit||Débit et crédit
+Two sides to every entry||Deux côtés à chaque écriture
+Every account has two columns: debit on the left, credit on the right. The words have no "good" or "bad" meaning: they only say on which side the amount goes. Whether a debit means "up" or "down" depends on the type of account.||Chaque compte a deux colonnes : le débit à gauche, le crédit à droite. Ces mots n'ont pas de sens « bon » ou « mauvais » : ils disent seulement de quel côté va le montant. Qu'un débit signifie « hausse » ou « baisse » dépend du type de compte.
+Assets and expenses go up on the debit side; liabilities, equity and revenue on the credit side.||L'actif et les charges augmentent au débit ; les dettes, les capitaux propres et les produits augmentent au crédit.
+DEA–LER: debits increase Expenses and Assets; credits increase Liabilities, Equity and Revenue.||DEA–LER : le débit augmente les charges (Expenses) et l'actif (Assets) ; le crédit augmente les dettes (Liabilities), les capitaux propres (Equity) et les produits (Revenue).
+Why is an expense a debit? Because an expense reduces equity, and equity decreases on the debit side. Why is revenue a credit? Because it increases equity, which increases on the credit side.||Pourquoi une charge est-elle un débit ? Parce qu'une charge réduit les capitaux propres, et les capitaux propres diminuent au débit. Pourquoi un produit est-il un crédit ? Parce qu'il augmente les capitaux propres, qui augmentent au crédit.
+Money comes from somewhere and goes somewhere: one debit, one credit, same total.||L'argent vient de quelque part et va quelque part : un débit, un crédit, même total.
+In every entry, total debits = total credits.||Dans chaque écriture, total des débits = total des crédits.
+A balance on the "wrong" side is a sign of an error (for example, a credit balance on Cash).||Un solde du « mauvais » côté signale une erreur (par exemple, un solde créditeur en trésorerie).
+The side depends on the account||Le côté dépend du compte
+Account type||Type de compte
+Debit / Credit||Débit / Crédit
+Debit or credit||Débit ou crédit
+Asset||Actif
+Liability||Dette
+Expense||Charge
+Contra-asset (accum. depreciation)||Correction d'actif (amort. cumulés)
+Cash comes in → debit Cash. Cash goes out → credit Cash.||L'argent entre → débit Trésorerie. L'argent sort → crédit Trésorerie.
+Thinking that "credit" means money received: receiving money is a debit to Cash.||Croire que « crédit » veut dire argent reçu : recevoir de l'argent, c'est un débit en trésorerie.
+Forgetting that the two sides of an entry must balance.||Oublier que les deux côtés d'une écriture doivent s'équilibrer.
+
+# --- writing an entry ---
+Writing a journal entry, step by step||Écrire une écriture de journal, pas à pas
+Read → name the accounts → up or down → debit or credit → check VAT → compute → balance.||Lire → nommer les comptes → hausse ou baisse → débit ou crédit → vérifier la TVA → calculer → équilibrer.
+Read||Lire
+What happened? What came in, what went out, and with whom: a customer, a supplier, a lender, an owner or the State?||Que s'est-il passé ? Qu'est-ce qui est entré, qu'est-ce qui est sorti, et avec qui : un client, un fournisseur, un prêteur, un propriétaire ou l'État ?
+Name the accounts||Nommer les comptes
+Choose each account and its type: asset, liability, equity, revenue or expense.||Choisis chaque compte et son type : actif, dette, capitaux propres, produit ou charge.
+Up or down||Hausse ou baisse
+Does each account increase or decrease?||Chaque compte augmente-t-il ou diminue-t-il ?
+Apply DEA–LER to turn "up/down" into "debit/credit".||Applique DEA–LER pour transformer « hausse/baisse » en « débit/crédit ».
+Check VAT||Vérifier la TVA
+Is the amount VAT excl. or incl.? Does VAT apply at all?||Le montant est-il HT ou TTC ? La TVA s'applique-t-elle seulement ?
+Compute and balance||Calculer et équilibrer
+Work out each amount, then check that total debits = total credits.||Calcule chaque montant, puis vérifie que total des débits = total des crédits.
+So we write||Donc on écrit
+Journal entry||Écriture de journal
+Entry||Écriture
+
+# --- VAT ---
+VAT at 20%||La TVA à 20%
+VAT 20%||TVA 20%
+The company collects VAT on its sales on behalf of the State (Output VAT, a liability) and recovers the VAT it pays on its purchases (Input VAT, an asset). VAT never belongs to the company: it is never revenue and never an expense.||L'entreprise collecte la TVA sur ses ventes pour le compte de l'État (TVA collectée, une dette) et récupère la TVA qu'elle paie sur ses achats (TVA déductible, un actif). La TVA n'appartient jamais à l'entreprise : ce n'est jamais un produit ni une charge.
+Revenue and expenses are always recorded excluding VAT.||Les produits et les charges sont toujours enregistrés hors taxes.
+Excl. → incl.: × 1.2 · Incl. → excl.: ÷ 1.2 · VAT inside an incl. amount: ÷ 6.||HT → TTC : × 1.2 · TTC → HT : ÷ 1.2 · TVA contenue dans un montant TTC : ÷ 6.
+No VAT on salaries, loans, interest, loan repayments or capital contributions.||Pas de TVA sur les salaires, les emprunts, les intérêts, les remboursements d'emprunt ni les apports en capital.
+Example · A sale, VAT excluded (T4)||Exemple · Une vente HT (T4)
+Example · A purchase, VAT included (T5)||Exemple · Un achat TTC (T5)
+IT-4U does €8,000 of IT work (VAT excluded) and the customer pays at once.||IT-4U réalise 8,000 € de prestations informatiques (HT) et le client paie tout de suite.
+Services €8,000 excl. VAT, paid at once: the customer pays 9,600.||Prestations de 8,000 € HT, payées tout de suite : le client paie 9,600.
+VAT = 8,000 × 20% = 1,600 → cash received = 8,000 + 1,600 = 9,600||TVA = 8,000 × 20% = 1,600 → encaissement = 8,000 + 1,600 = 9,600
+Online marketing €2,400 incl. VAT, paid at once: 2,400 ÷ 1.2 = 2,000 expense, 2,400 ÷ 6 = 400 recoverable VAT.||Marketing en ligne 2,400 € TTC, payé tout de suite : 2,400 ÷ 1.2 = 2,000 de charge, 2,400 ÷ 6 = 400 de TVA récupérable.
+Final check: the equation still holds. Assets +9,600 (cash) = liabilities +1,600 (VAT owed to the State) + equity +8,000 (revenue).||Vérification finale : l'équation tient toujours. Actif +9,600 (trésorerie) = dettes +1,600 (TVA due à l'État) + capitaux propres +8,000 (produit).
+Example · Year-end VAT position (T20)||Exemple · Liquidation de la TVA en fin d'exercice (T20)
+Output VAT 11,600 − Input VAT 5,533.33 = 6,066.67 owed to the State. Both VAT accounts are closed; only VAT Payable remains on the balance sheet.||TVA collectée 11,600 − TVA déductible 5,533.33 = 6,066.67 dus à l'État. Les deux comptes de TVA sont soldés ; seule la TVA à décaisser reste au bilan.
+If Input VAT is bigger than Output VAT, the difference is a VAT receivable (the State owes the company).||Si la TVA déductible dépasse la TVA collectée, la différence est un crédit de TVA (l'État doit de l'argent à l'entreprise).
+Input and Output VAT are closed at year-end: only the net VAT Payable (or Receivable) appears.||La TVA déductible et la TVA collectée sont soldées en fin d'exercice : seul le solde net (TVA à décaisser ou crédit de TVA) apparaît.
+Receivables and payables include VAT: they are the full amount owed.||Les créances et les dettes incluent la TVA : c'est le montant total dû.
+VAT excl. read as incl., or the reverse||Un montant HT lu comme TTC, ou l'inverse
+Reading a VAT-incl. amount as VAT excl. (adding 20% again), or the reverse.||Lire un montant TTC comme un montant HT (en rajoutant 20%), ou l'inverse.
+Input VAT and Output VAT mixed up||TVA déductible et TVA collectée confondues
+Swapping Input VAT and Output VAT.||Inverser TVA déductible et TVA collectée.
+VAT on salaries, or on only part of the amount||De la TVA sur les salaires, ou sur une partie seulement du montant
+Adding VAT to salaries.||Ajouter de la TVA aux salaires.
+Computing VAT on only part of the amount (one month of rent instead of all of them).||Calculer la TVA sur une partie seulement du montant (un mois de loyer au lieu de tous).
+VAT excl.||HT
+VAT incl.||TTC
+VAT excl. / VAT incl.||HT / TTC
+Amount VAT excl.||Montant HT
+Amount VAT incl.||Montant TTC
+The VAT||La TVA
+The VAT inside it||La TVA qu'il contient
+You have…||Tu as…
+You want…||Tu veux…
+Amount||Montant
+Amount type||Type de montant
+Excl. {0} + VAT {1} = Incl. {2}||HT {0} + TVA {1} = TTC {2}
+
+# --- accrual ---
+Accrual basis: when to record||Comptabilité d'engagement : quand enregistrer
+Record revenue when the work is done and expenses when they are incurred, not when cash moves.||On enregistre un produit quand le travail est fait et une charge quand elle est engagée, pas quand l'argent circule.
+The date of the payment does not decide when something is recorded. Revenue belongs to the period in which the work is done; an expense belongs to the period in which the service is received or used. The cash can come later: it is then a receivable (the customer owes the company) or a payable (the company owes its supplier).||La date du paiement ne décide pas du moment de l'enregistrement. Un produit appartient à la période où le travail est fait ; une charge à la période où le service est reçu ou utilisé. L'argent peut arriver plus tard : c'est alors une créance (le client doit à l'entreprise) ou une dette (l'entreprise doit à son fournisseur).
+Work done, customer pays later||Travail fait, le client paie plus tard
+Later, the customer pays||Plus tard, le client paie
+Bill received, paid later||Facture reçue, payée plus tard
+Later, the supplier is paid||Plus tard, le fournisseur est payé
+What you record||Ce que tu enregistres
+Dr Accounts Receivable (incl. VAT) / Cr Revenue / Cr Output VAT||D Créances clients (TTC) / C Chiffre d'affaires / C TVA collectée
+Dr Cash / Cr Accounts Receivable: no new revenue, no new VAT||D Trésorerie / C Créances clients : ni nouveau produit, ni nouvelle TVA
+Dr Expense + Dr Input VAT / Cr Accounts Payable (incl. VAT)||D Charge + D TVA déductible / C Dettes fournisseurs (TTC)
+Dr Accounts Payable / Cr Cash: no new expense||D Dettes fournisseurs / C Trésorerie : pas de nouvelle charge
+Every sale and purchase of the year is recorded, paid or not (accrual basis).||Toutes les ventes et tous les achats de l'année sont enregistrés, payés ou non (comptabilité d'engagement).
+Waiting for the payment to record revenue or an expense.||Attendre le paiement pour enregistrer un produit ou une charge.
+Recording revenue (and VAT) again when the customer pays.||Enregistrer à nouveau le produit (et la TVA) quand le client paie.
+Recording the expense again when the supplier is paid.||Enregistrer à nouveau la charge quand le fournisseur est payé.
+Revenue/VAT or expense recorded again when cash is collected or paid||Produit/TVA ou charge enregistrés une deuxième fois à l'encaissement ou au paiement
+Debiting revenue when a customer pays: revenue is always credited.||Débiter le chiffre d'affaires quand un client paie : un produit se crédite toujours.
+The IT-4U case simplifies the rent: it is recorded only when it is paid on 31 December.||Le cas IT-4U simplifie le loyer : il n'est enregistré qu'au moment de son paiement, le 31 décembre.
+
+# --- fixed assets and depreciation ---
+Fixed assets and depreciation||Immobilisations et amortissements
+Land, buildings and equipment that the company uses for several years are assets (Property, Plant and Equipment). They are recorded at cost, excluding recoverable VAT. Depreciation spreads that cost over the years of use: each year, part of the cost becomes an expense.||Les terrains, bâtiments et équipements que l'entreprise utilise plusieurs années sont des actifs (immobilisations corporelles). On les enregistre à leur coût, hors TVA récupérable. L'amortissement répartit ce coût sur les années d'utilisation : chaque année, une partie du coût devient une charge.
+Annual depreciation = (cost − residual value) ÷ useful life. Monthly = annual ÷ 12.||Amortissement annuel = (coût − valeur résiduelle) ÷ durée d'utilisation. Mensuel = annuel ÷ 12.
+Straight-line depreciation||Amortissement linéaire
+Accumulated depreciation is a contra-asset: it grows on the credit side and is deducted from PPE.||Les amortissements cumulés corrigent l'actif : ils augmentent au crédit et se déduisent des immobilisations.
+Accumulated depreciation is a contra-asset: it is deducted from PPE, so it increases on the credit side.||Les amortissements cumulés corrigent l'actif : ils se déduisent des immobilisations, donc ils augmentent au crédit.
+Net book value = cost − accumulated depreciation.||Valeur nette comptable = coût − amortissements cumulés.
+Net book value||Valeur nette comptable
+Land is not depreciated: it does not wear out.||Un terrain ne s'amortit pas : il ne s'use pas.
+Example · IT-4U transaction 19||Exemple · IT-4U, opération 19
+Equipment bought for 12,000 (excl. VAT) on 1 November, useful life 3 years, no residual value: 12,000 ÷ 3 = 4,000 per year = 333.33 per month. November and December = 2 months = 666.67.||Équipement acheté 12,000 (HT) le 1er novembre, durée d'utilisation 3 ans, sans valeur résiduelle : 12,000 ÷ 3 = 4,000 par an = 333.33 par mois. Novembre et décembre = 2 mois = 666.67.
+Count the months from the purchase date to the year-end.||Compte les mois de la date d'achat à la clôture.
+Including the VAT in the cost of the asset.||Inclure la TVA dans le coût de l'actif.
+Depreciating land.||Amortir un terrain.
+Crediting PPE directly instead of Accumulated Depreciation.||Créditer directement les immobilisations au lieu des amortissements cumulés.
+One month of depreciation instead of the number of months used.||Un seul mois d'amortissement au lieu du nombre de mois d'utilisation.
+One month of depreciation instead of two||Un mois d'amortissement au lieu de deux
+Cost||Coût
+Life (years)||Durée (années)
+Months||Mois
+{0} per year||{0} par an
+{0} per month||{0} par mois
+{0} for 1 month||{0} pour 1 mois
+{0} for {1} months||{0} pour {1} mois
+
+# --- loans ---
+Loans: principal and interest||Emprunts : capital et intérêts
+Borrowing brings cash in and creates a liability: a loan is never revenue. Afterwards there are two different flows. Interest is the cost of borrowing: it is an expense. Repaying the principal only gives back what was borrowed: it reduces the Bank Loan and is not an expense.||Emprunter fait entrer de l'argent et crée une dette : un emprunt n'est jamais un produit. Ensuite, il y a deux flux différents. Les intérêts sont le coût de l'emprunt : c'est une charge. Rembourser le capital ne fait que rendre ce qui a été emprunté : cela réduit l'emprunt bancaire et ce n'est pas une charge.
+Interest = principal × annual rate × months ÷ 12 → an expense. Repaying principal → reduces the debt.||Intérêts = capital × taux annuel × mois ÷ 12 → une charge. Rembourser le capital → réduit la dette.
+Receive the loan||Recevoir l'emprunt
+Pay interest||Payer les intérêts
+Repay an instalment of principal||Rembourser une échéance de capital
+Dr Cash / Cr Bank Loan||D Trésorerie / C Emprunt bancaire
+Dr Interest Expense / Cr Cash||D Charges d'intérêts / C Trésorerie
+Dr Bank Loan / Cr Cash||D Emprunt bancaire / C Trésorerie
+Example · IT-4U transactions 16 and 17||Exemple · IT-4U, opérations 16 et 17
+Loan 50,000 at 6% per year since 1 September: 50,000 × 6% × 4/12 = 1,000 of interest. First of 5 equal annual instalments: 50,000 ÷ 5 = 10,000, so 40,000 remains.||Emprunt de 50,000 à 6% par an depuis le 1er septembre : 50,000 × 6% × 4/12 = 1,000 d'intérêts. Première de 5 annuités égales : 50,000 ÷ 5 = 10,000, il reste donc 40,000.
+After a repayment, interest is computed on the remaining principal.||Après un remboursement, les intérêts se calculent sur le capital restant.
+A stricter balance sheet splits the loan: the part due within 12 months (10,000) is current, the rest (30,000) non-current.||Un bilan plus strict sépare l'emprunt : la part due à moins de 12 mois (10,000) est à court terme, le reste (30,000) à long terme.
+Treating the principal repayment as an expense.||Traiter le remboursement du capital comme une charge.
+Debiting interest to the Bank Loan account.||Débiter les intérêts au compte d'emprunt bancaire.
+Forgetting to prorate the annual rate (× months ÷ 12).||Oublier de proratiser le taux annuel (× mois ÷ 12).
+Interest charged to the loan||Intérêts imputés à l'emprunt
+Principal||Capital emprunté
+Interest||Intérêts
+Rate %||Taux %
+Loan instalment||Échéance d'emprunt
+Part||Part
+
+# --- profit and income tax ---
+Profit and income tax||Résultat et impôt sur les sociétés
+Income tax is computed last, once every other expense of the year is recorded, because it depends on the profit. It is usually paid the following year, so it is a liability: Income Tax Payable.||L'impôt sur les sociétés se calcule en dernier, une fois toutes les autres charges de l'année enregistrées, car il dépend du résultat. Il est en général payé l'année suivante : c'est donc une dette, l'impôt à payer.
+Profit before tax = revenue − expenses · tax = 25% × profit before tax · net income = profit − tax.||Résultat avant impôt = produits − charges · impôt = 25% × résultat avant impôt · résultat net = résultat − impôt.
+Net income = 75% of profit before tax when the rate is 25%.||Résultat net = 75% du résultat avant impôt quand le taux est de 25%.
+Giving profit before tax as the net income.||Donner le résultat avant impôt comme résultat net.
+Booking the tax debt in Accounts Payable (that account is for suppliers).||Enregistrer la dette d'impôt en dettes fournisseurs (ce compte est réservé aux fournisseurs).
+Tax debt booked in Accounts Payable||Dette d'impôt enregistrée en dettes fournisseurs
+25% of profit before tax, recorded last.||25% du résultat avant impôt, enregistré en dernier.
+
+# --- the financial statements ---
+The financial statements||Les états financiers
+Income statement = performance over the period. Balance sheet = position at one date.||Compte de résultat = performance sur la période. Bilan = situation à une date.
+The income statement adds up the revenue and expenses of the period and gives the net income. The balance sheet lists, at the closing date, what the company has and how it is financed. The net income is the link between the two: it appears at the bottom of the income statement and in the equity of the balance sheet.||Le compte de résultat additionne les produits et les charges de la période et donne le résultat net. Le bilan liste, à la date de clôture, ce que l'entreprise possède et comment c'est financé. Le résultat net fait le lien entre les deux : il apparaît en bas du compte de résultat et dans les capitaux propres du bilan.
+IT-4U income statement||Compte de résultat d'IT-4U
+IT-4U balance sheet at 31 December 2026||Bilan d'IT-4U au 31 décembre 2026
+Example · IT-4U at 31 December 2026||Exemple · IT-4U au 31 décembre 2026
+Assets 215,533.33 = liabilities 66,533.33 + equity 149,000 (capital 120,000 + net income 29,000).||Actif 215,533.33 = dettes 66,533.33 + capitaux propres 149,000 (capital 120,000 + résultat net 29,000).
+Assets are listed from the least to the most liquid: PPE first, cash last.||L'actif se lit du moins liquide au plus liquide : les immobilisations d'abord, la trésorerie en dernier.
+Liabilities and equity go from the longest to the shortest term: equity, then the bank loan, then short-term debts.||Le passif va du plus long au plus court terme : capitaux propres, puis emprunt bancaire, puis dettes à court terme.
+Total assets must equal total liabilities and equity.||Le total de l'actif doit égaler le total du passif et des capitaux propres.
+Build the income statement and the balance sheet, then check Assets = Liabilities + Equity.||Établis le compte de résultat et le bilan, puis vérifie Actif = Dettes + Capitaux propres.
+If the balance sheet does not balance, look first for an entry whose debits and credits differ, then for VAT recorded twice or a payment recorded as an expense.||Si le bilan ne s'équilibre pas, cherche d'abord une écriture dont les débits et les crédits diffèrent, puis une TVA enregistrée deux fois ou un paiement enregistré comme une charge.
+Not expenses: VAT, loan principal repayments, purchases of PPE (only their depreciation is), and payments of amounts already recorded.||Ne sont pas des charges : la TVA, les remboursements du capital d'un emprunt, les achats d'immobilisations (seul leur amortissement en est une) et les paiements de montants déjà enregistrés.
+On the balance sheet||Au bilan
+
+# --- year-end checklist ---
+Year-end checklist||Liste de clôture
+Record everything of the year, then interest, repayment, depreciation, VAT position, and income tax last.||Enregistre tout ce qui s'est passé dans l'année, puis les intérêts, le remboursement, l'amortissement, la liquidation de la TVA et, en dernier, l'impôt.
+All invoices and bills||Toutes les factures, émises et reçues
+For each asset, the months used this year. No depreciation on land.||Pour chaque actif, les mois d'utilisation de l'année. Pas d'amortissement sur un terrain.
+Interest for the months elapsed.||Les intérêts des mois écoulés.
+Principal repaid during the year reduces the Bank Loan.||Le capital remboursé dans l'année réduit l'emprunt bancaire.
+Output VAT − Input VAT → VAT Payable (or Receivable).||TVA collectée − TVA déductible → TVA à décaisser (ou crédit de TVA).
+Where in IT-4U||Où dans IT-4U
+T11, T12||T11, T12
+T14, T10, T13||T14, T10, T13
+T4, T15||T4, T15
+
+# --- the traps ---
+The traps to avoid||Les pièges à éviter
+These are the mistakes found in the proposed IT-4U solution. They are also the classic traps of the exam MCQ.||Ce sont les erreurs relevées dans la correction proposée d'IT-4U. Ce sont aussi les pièges classiques du QCM d'examen.
+Most errors come from VAT and from confusing a payment with an expense.||La plupart des erreurs viennent de la TVA et de la confusion entre un paiement et une charge.
+Train on these traps in Spot the error and in the full cases.||Entraîne-toi sur ces pièges dans Trouve l'erreur et dans les cas complets.
+
+# --- glossary and calculators ---
+English → French glossary||Glossaire anglais → français
+Every account of the course with its French name.||Chaque compte du cours avec son nom français.
+English (course)||Anglais (cours)
+Calculators||Calculatrices
+VAT, depreciation and interest, computed for you.||TVA, amortissement et intérêts, calculés pour toi.
+Type an amount.||Saisis un montant.
+Fill in all three.||Remplis les trois.

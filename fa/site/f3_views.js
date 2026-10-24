@@ -50,7 +50,7 @@ const TOTEXP = EXPS.reduce((s, a) => s + BAL[a], 0), PBT = REV - TOTEXP, TAX = B
 const ASSETS = [['Property, Plant and Equipment', BAL['Property, Plant and Equipment']], ['Less: Accumulated Depreciation', BAL['Accumulated Depreciation']], ['Accounts Receivable', BAL['Accounts Receivable']], ['Cash', BAL['Cash']]];
 const LIABEQ = [['Capital', -BAL['Capital']], ['Net Income', NI], ['Bank Loan', -BAL['Bank Loan']], ['Accounts Payable', -BAL['Accounts Payable']], ['VAT Payable', -BAL['VAT Payable']], ['Income Tax Payable', -BAL['Income Tax Payable']]];
 const TOTA = ASSETS.reduce((s, x) => s + x[1], 0), EQUITY = -BAL['Capital'] + NI, LIAB = TOTA - EQUITY;
-const entryText = lines => lines.map(([a, d, c]) => (d ? 'Dr ' : 'Cr ') + a + ' ' + fmt(d || c)).join(' / ');
+const entryText = lines => lines.map(([a, d, c]) => (d ? 'Dr ' : 'Cr ') + a + ' €' + fmt(d || c)).join(' / ');
 
 /* ================= OVERVIEW ================= */
 VIEWS.home = function () {
@@ -180,7 +180,7 @@ VIEWS.learn = function () {
   }
   const gloss = () => h('div', { class: 'tw' }, h('table', { class: 'jt' }, h('thead', null, h('tr', null, h('th', { text: 'English (course)' }), h('th', { text: 'Français' }))),
     h('tbody', null, [...Object.entries(FR), ['Debit / Credit', 'Débit / Crédit'], ['VAT excl. / VAT incl.', 'HT / TTC'], ['Journal entry', 'Écriture comptable'], ['Ledger (T-accounts)', 'Grand livre (comptes en T)'],
-      ['Balance sheet', 'Bilan'], ['Income statement', 'Compte de résultat'], ['Net income', 'Résultat net'], ['Profit before tax', 'Résultat avant impôt']].map(([e, f]) => h('tr', null, h('td', { text: e }), h('td', { text: f }))))));
+      ['Balance sheet', 'Bilan'], ['Income statement', 'Compte de résultat'], ['Net income', 'Résultat net'], ['Profit before tax', 'Résultat avant impôt']].map(([e, f]) => h('tr', null, h('td', { text: e, lang: 'en', 'data-noi18n': '' }), h('td', { text: f }))))));
   const table = (head, body) => h('div', { class: 'tw' }, h('table', { class: 'lt' }, h('thead', null, h('tr', null, head.map((x, i) => h('th', { class: i && head.length === 2 && /€/.test(head[1]) ? 'n' : i && head.length === 4 ? 'c' : null, text: x })))),
     h('tbody', null, body.map(r => h('tr', { class: /^Total|^Net income|^Profit before tax|^Net book value/.test(r[0]) ? 'em' : null }, r.map((x, i) => h('td', { class: i && head.length === 2 && /€/.test(head[1]) ? 'n' : i && head.length === 4 ? 'c' : null, text: x })))))));
   function block(b) {

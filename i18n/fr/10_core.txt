@@ -1,0 +1,282 @@
+# French dictionary, part 1: the hub, Pricing, reviews, sharing, Ask AI, the course top bar, accounts and months.
+# One "english||français" pair per line. {0} {1}… stand for numbers or names; a name caught there is translated too.
+# The build merges every i18n/fr/*.txt (in name order) into the dictionary the pages load.
+
+# ---------- course names and the hub ----------
+Revision Hub||Revision Hub
+Financial Accounting||Comptabilité financière
+Political Science||Science politique
+Business Software||Logiciels bureautiques
+Macroeconomics||Macroéconomie
+Composition & Communication Skills||Expression écrite et communication
+Societal and Global Challenges||Enjeux sociétaux et mondiaux
+Enter course||Entrer dans le cours
+Work in progress for now||En préparation pour l'instant
+work in progress for now||en préparation pour l'instant
+Coming soon||Bientôt disponible
+coming soon||bientôt disponible
+Enter {0}||Entrer dans {0}
+Show {0}||Afficher {0}
+{0}, work in progress for now. Course {1} of {2}.||{0}, en préparation pour l'instant. Cours {1} sur {2}.
+{0}, coming soon. Course {1} of {2}.||{0}, bientôt disponible. Cours {1} sur {2}.
+{0}. Course {1} of {2}.||{0}. Cours {1} sur {2}.
+Courses||Cours
+Previous course||Cours précédent
+Next course||Cours suivant
+Review & Contact||Avis et contact
+Reviews and contact||Avis et contact
+Back to Course||Retour aux cours
+Back to Main||Retour à l'accueil
+Site menu||Menu du site
+Pricing||Tarifs
+Always up to date||Toujours à jour
+Open the sites from this page: every update reaches you automatically.||Ouvre les sites depuis cette page : chaque mise à jour t'arrive automatiquement.
+Your progress stays with you||Ta progression te suit
+Scores and flashcards are saved in your browser on this device. No account needed.||Les scores et les fiches sont enregistrés dans ton navigateur, sur cet appareil. Aucun compte n'est nécessaire.
+Like an app on your phone||Comme une appli sur ton téléphone
+Use your browser's "Add to Home Screen" to open the hub in one tap.||Utilise « Ajouter à l'écran d'accueil » dans ton navigateur pour ouvrir le hub en un geste.
+Created by Zadig Colin||Créé par Zadig Colin
+Questions, a mistake spotted or an idea? Contact me.||Une question, une erreur repérée ou une idée ? Écris-moi.
+Contact the creator||Contacter le créateur
+Share with classmates||Partager avec ta classe
+Link copied: paste it in a message.||Lien copié : colle-le dans un message.
+Copy this link: {0}||Copie ce lien : {0}
+A student project to help with revision. Not an official EDHEC website.||Un projet étudiant pour aider à réviser. Ce n'est pas un site officiel de l'EDHEC.
+Last updated {0} January {1}||Mis à jour le {0} janvier {1}
+Last updated {0} February {1}||Mis à jour le {0} février {1}
+Last updated {0} March {1}||Mis à jour le {0} mars {1}
+Last updated {0} April {1}||Mis à jour le {0} avril {1}
+Last updated {0} May {1}||Mis à jour le {0} mai {1}
+Last updated {0} June {1}||Mis à jour le {0} juin {1}
+Last updated {0} July {1}||Mis à jour le {0} juillet {1}
+Last updated {0} August {1}||Mis à jour le {0} août {1}
+Last updated {0} September {1}||Mis à jour le {0} septembre {1}
+Last updated {0} October {1}||Mis à jour le {0} octobre {1}
+Last updated {0} November {1}||Mis à jour le {0} novembre {1}
+Last updated {0} December {1}||Mis à jour le {0} décembre {1}
+
+# ---------- Pricing ----------
+Everything on the hub is free today. A Premium Plan is on the way.||Tout le hub est gratuit aujourd'hui. Une offre Premium est en préparation.
+Free Plan||Offre gratuite
+Premium Plan||Offre Premium
+free for every student||gratuit pour tous les étudiants
+Soon||Bientôt
+price to be announced||prix bientôt annoncé
+Every course on the hub||Tous les cours du hub
+Full cases, MCQs, flashcards and quizzes||Cas complets, QCM, fiches et quiz
+Ask AI: 30 questions a day||Demander à l'IA : 30 questions par jour
+Your progress saved on this device||Ta progression enregistrée sur cet appareil
+Your current plan||Ton offre actuelle
+Everything in the Free Plan||Tout ce que contient l'offre gratuite
+Unlimited Ask AI questions||Questions à l'IA illimitées
+Timed exam simulations with a full report||Examens blancs chronométrés avec un bilan complet
+Your progress on all your devices||Ta progression sur tous tes appareils
+New courses before everyone else||Les nouveaux cours avant tout le monde
+Nothing is charged today. Plans and prices may change.||Rien n'est facturé aujourd'hui. Les offres et les prix peuvent changer.
+
+# ---------- Night / Day, English / French ----------
+Theme||Thème
+Night||Nuit
+Day||Jour
+Language||Langue
+English||Anglais
+French||Français
+
+# ---------- reviews ----------
+What students say||Ce qu'en disent les étudiants
+Leave a review||Laisser un avis
+Rate {0}||Noter {0}
+Rate the revision hub||Noter le hub de révision
+Your rating||Ta note
+Tap a star||Touche une étoile
+Poor||Médiocre
+Could be better||Peut mieux faire
+Good||Bien
+Very good||Très bien
+Excellent||Excellent
+1 star||1 étoile
+{0} stars||{0} étoiles
+{0} out of 5 stars||{0} étoiles sur 5
+No rating yet||Pas encore de note
+Which site?||Quel site ?
+The whole hub||Tout le hub
+Comment (optional)||Commentaire (facultatif)
+What do you like? What could be better?||Qu'est-ce qui te plaît ? Qu'est-ce qui pourrait être mieux ?
+First name (optional, shown publicly)||Prénom (facultatif, affiché publiquement)
+e.g. Léa (or leave empty)||ex. Léa (ou laisse vide)
+Your review is shown publicly on the site straight away. Don't include personal information. Reviews are only removed if they are spam or insults.||Ton avis s'affiche publiquement sur le site tout de suite. N'y mets pas d'informations personnelles. Les avis ne sont retirés que s'ils sont du spam ou des insultes.
+Post review||Publier l'avis
+Posting…||Publication…
+Thank you! Your review is now on the site.||Merci ! Ton avis est maintenant sur le site.
+Thanks for your review ✓||Merci pour ton avis ✓
+Too many requests. Wait a minute and try again.||Trop de demandes. Attends une minute et réessaie.
+Could not post your review. Try again.||Impossible de publier ton avis. Réessaie.
+No connection. Try again.||Pas de connexion. Réessaie.
+Leave a review of this site||Laisser un avis sur ce site
+Close||Fermer
+No reviews yet||Pas encore d'avis
+No reviews yet. Be the first!||Pas encore d'avis. Sois le premier !
+No reviews for this site yet.||Pas encore d'avis pour ce site.
+Loading reviews…||Chargement des avis…
+Reviews: loading…||Avis : chargement…
+Reviews unavailable right now||Avis indisponibles pour le moment
+Reviews are unavailable right now. Try again later.||Les avis sont indisponibles pour le moment. Réessaie plus tard.
+Reviews are posted by visitors and shown as they were written. They are only removed if they are spam or insults.||Les avis sont publiés par les visiteurs et affichés tels qu'ils ont été écrits. Ils ne sont retirés que s'ils sont du spam ou des insultes.
+See all reviews||Voir tous les avis
+Show more reviews||Voir plus d'avis
+Show all {0} reviews||Voir les {0} avis
+1 review||1 avis
+{0} reviews||{0} avis
+· 1 review||· 1 avis
+· {0} reviews||· {0} avis
+Anonymous||Anonyme
+Hub||Hub
+All||Tous
+All ({0})||Tous ({0})
+Accounting||Comptabilité
+Accounting ({0})||Comptabilité ({0})
+today||aujourd'hui
+yesterday||hier
+{0} days ago||il y a {0} jours
+
+# ---------- sharing ----------
+Share||Partager
+Share this site||Partager ce site
+Share the revision sites||Partager les sites de révision
+Send this link to your classmates. It opens all the revision sites, and everyone always gets the latest version.||Envoie ce lien à ta classe. Il ouvre tous les sites de révision, et chacun a toujours la dernière version.
+Link to the website||Lien vers le site
+Copy link||Copier le lien
+Send link…||Envoyer le lien…
+Email||E-mail
+Link copied. Paste it in a message.||Lien copié. Colle-le dans un message.
+The link is selected: copy it with Ctrl+C (or long-press on a phone).||Le lien est sélectionné : copie-le avec Ctrl+C (ou un appui long sur téléphone).
+
+# ---------- Ask AI ----------
+Ask AI||Demander à l'IA
+Ask about {0}||Questions sur {0}
+Ask the AI a question about {0}||Poser une question à l'IA sur {0}
+Answers based on this site's course notes · AI can make mistakes||Réponses tirées des notes de cours du site · l'IA peut se tromper
+Hi! Ask me anything about {0}: a definition, a method, an exercise you are stuck on. I answer from the course notes on this site, in the language you write in. Don't share personal information.||Salut ! Pose-moi n'importe quelle question sur {0} : une définition, une méthode, un exercice qui te bloque. Je réponds à partir des notes de cours du site, dans la langue dans laquelle tu écris. Ne partage pas d'informations personnelles.
+Ask in any language||Pose ta question dans n'importe quelle langue
+New chat||Nouvelle discussion
+Type your question…||Écris ta question…
+Your question||Ta question
+Send||Envoyer
+Try again||Réessayer
+1 question left today||Plus qu'1 question aujourd'hui
+{0} questions left today||Encore {0} questions aujourd'hui
+You have used your {0} questions for today. Come back tomorrow!||Tu as utilisé tes {0} questions du jour. Reviens demain !
+No connection. Check your internet and try again.||Pas de connexion. Vérifie ton internet et réessaie.
+Something went wrong. Try again in a moment.||Un problème est survenu. Réessaie dans un instant.
+The answer took too long. Try again.||La réponse a pris trop de temps. Réessaie.
+Too many questions in a short time. Wait a minute and try again.||Trop de questions en peu de temps. Attends une minute et réessaie.
+The assistant is not available on this copy of the site. Open the website version to use it.||L'assistant n'est pas disponible sur cette copie du site. Ouvre la version en ligne pour l'utiliser.
+What is the difference between Input VAT and Output VAT?||Quelle est la différence entre la TVA déductible et la TVA collectée ?
+Quelle est la différence entre Input VAT et Output VAT ?||Quelle est la différence entre la TVA déductible et la TVA collectée ?
+How do I calculate monthly depreciation?||Comment calculer l'amortissement mensuel ?
+How do I record a sale on credit with VAT?||Comment enregistrer une vente à crédit avec TVA ?
+
+# ---------- course top bar and tabs ----------
+All courses||Tous les cours
+Sections||Sections
+Overview||Vue d'ensemble
+Learn||Apprendre
+Full cases||Cas complets
+Spot the error||Trouve l'erreur
+MCQ||QCM
+Flashcards||Fiches
+Reset progress||Réinitialiser la progression
+Erase your progress on this device?||Effacer ta progression sur cet appareil ?
+Erase||Effacer
+Cancel||Annuler
+Start a full case||Commencer un cas complet
+Learn the rules||Apprendre les règles
+Every||Chaque
+has a||a son
+debit||débit
+credit||crédit
+Learn the rules chapter by chapter, then practise on ten full cases and on the exam-format MCQ. Every exercise is scored, and your progress stays in this browser.||Apprends les règles chapitre par chapitre, puis entraîne-toi sur dix cas complets et sur le QCM au format de l'examen. Chaque exercice est noté, et ta progression reste dans ce navigateur.
+full cases completed||cas complets réussis
+best MCQ||meilleur QCM
+flashcards known||fiches connues
+
+# ---------- accounts ----------
+Cash||Trésorerie
+Accounts Receivable||Créances clients
+Property, Plant and Equipment||Immobilisations corporelles
+Property, Plant and Equipment (gross)||Immobilisations corporelles (brut)
+Property, Plant and Equipment (cost)||Immobilisations corporelles (coût)
+Accumulated Depreciation||Amortissements cumulés
+Less: Accumulated Depreciation||Moins : amortissements cumulés
+Less: accumulated depreciation||Moins : amortissements cumulés
+Input VAT||TVA déductible
+VAT Receivable||Crédit de TVA
+Output VAT||TVA collectée
+VAT Payable||TVA à décaisser
+Accounts Payable||Dettes fournisseurs
+Bank Loan||Emprunt bancaire
+Income Tax Payable||Impôt à payer
+Capital||Capital social
+Revenue||Chiffre d'affaires
+Advertising Expense||Publicité
+Rent Expense||Loyers
+Salary Expense||Salaires
+Utilities Expense||Énergie et fluides
+Insurance Expense||Assurances
+Interest Expense||Charges d'intérêts
+Depreciation Expense||Dotations aux amortissements
+Income Tax Expense||Impôt sur les sociétés
+Net income||Résultat net
+Net Income||Résultat net
+Account||Compte
+Account…||Compte…
+Assets||Actif
+Liabilities||Dettes
+Equity||Capitaux propres
+Expenses||Charges
+Contra-asset||Compte de correction d'actif
+Liabilities and equity||Passif et capitaux propres
+Balance sheet||Bilan
+Income statement||Compte de résultat
+Statements||États financiers
+Debit||Débit
+Credit||Crédit
+Debit (€)||Débit (€)
+Credit (€)||Crédit (€)
+Debit amount||Montant au débit
+Credit amount||Montant au crédit
+Total||Total
+Total assets||Total de l'actif
+Total liabilities and equity||Total du passif et des capitaux propres
+Total expenses||Total des charges
+Total expenses (before income tax)||Total des charges (hors impôt sur les sociétés)
+Profit before tax||Résultat avant impôt
+Income tax||Impôt sur les sociétés
+Income tax expense||Impôt sur les sociétés
+Income tax expense (25%)||Impôt sur les sociétés (25 %)
+Income tax (25%)||Impôt sur les sociétés (25 %)
+Corporate income tax||Impôt sur les sociétés
+Item||Poste
+Depreciation||Amortissement
+Loan interest||Intérêts d'emprunt
+VAT position||Liquidation de la TVA
+Dr {0} €{1}||D {0} {1} €
+Cr {0} €{1}||C {0} {1} €
+Debit €{0}||Débit {0} €
+Credit €{0}||Crédit {0} €
+
+# ---------- months ----------
+January||Janvier
+February||Février
+March||Mars
+April||Avril
+May||Mai
+June||Juin
+July||Juillet
+August||Août
+September||Septembre
+October||Octobre
+November||Novembre
+December||Décembre
+31 December||31 décembre
+· {0}||· {0}

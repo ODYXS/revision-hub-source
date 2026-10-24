@@ -1,0 +1,409 @@
+# French dictionary, part 4b: Financial Accounting, the content of the ten full cases (f5_casedata.js).
+# Amounts stay in the English format here: the page shows them the French way (1 234,50 €).
+
+# ---------- what each company does, and its first day ----------
+Architecture firm||Cabinet d'architecture
+Coding school for companies||École de programmation pour entreprises
+Drone surveying company||Entreprise de relevés par drone
+Event planning agency||Agence événementielle
+Fitness coaching studio||Studio de coaching sportif
+Management consulting||Conseil en management
+Office cleaning company||Entreprise de nettoyage de bureaux
+Translation agency||Agence de traduction
+Video production||Production vidéo
+Web design agency||Agence de création web
+On 1 July 2026, two architects create Atelier Nova, an architecture firm that designs houses, offices and public buildings.||Le 1er juillet 2026, deux architectes créent Atelier Nova, un cabinet d'architecture qui conçoit des maisons, des bureaux et des bâtiments publics.
+On 1 September 2026, two web designers create BrightPixel Studio to build websites and brand identities for small businesses.||Le 1er septembre 2026, deux webdesigners créent BrightPixel Studio pour concevoir des sites web et des identités de marque pour les petites entreprises.
+On 1 September 2026, two entrepreneurs create CleanSpark Services, a company that cleans offices and shops under monthly contracts.||Le 1er septembre 2026, deux entrepreneurs créent CleanSpark Services, une entreprise qui nettoie des bureaux et des commerces sous contrat mensuel.
+On 1 September 2026, two software engineers create CodeCamp Academy to run intensive coding courses for companies.||Le 1er septembre 2026, deux ingénieurs logiciel créent CodeCamp Academy pour donner des formations intensives de programmation aux entreprises.
+On 1 September 2026, two event planners create EventHorizon to organise corporate events, conferences and weddings.||Le 1er septembre 2026, deux organisateurs d'événements créent EventHorizon pour organiser des événements d'entreprise, des conférences et des mariages.
+On 1 August 2026, two sports coaches create FitLab Coaching, a studio offering personal training and wellness programmes for companies.||Le 1er août 2026, deux coachs sportifs créent FitLab Coaching, un studio qui propose du coaching individuel et des programmes bien-être pour les entreprises.
+On 1 October 2026, two translators create LinguaLink, a translation and interpreting agency for companies.||Le 1er octobre 2026, deux traducteurs créent LinguaLink, une agence de traduction et d'interprétariat pour les entreprises.
+On 1 July 2026, two former bank managers create Northwind Consulting to advise small and medium-sized companies.||Le 1er juillet 2026, deux anciens directeurs d'agence bancaire créent Northwind Consulting pour conseiller les petites et moyennes entreprises.
+On 1 September 2026, two film-makers create PixelPulse Media to produce videos for companies and events.||Le 1er septembre 2026, deux réalisateurs créent PixelPulse Media pour produire des vidéos pour des entreprises et des événements.
+On 1 June 2026, two engineers create SkyLens Drones, a company that surveys roofs, farmland and building sites with drones.||Le 1er juin 2026, deux ingénieurs créent SkyLens Drones, une entreprise qui inspecte des toitures, des terres agricoles et des chantiers par drone.
+
+# ---------- depreciation labels ----------
+Building (not the land)||Bâtiment (pas le terrain)
+Building||Bâtiment
+Computers and printer||Ordinateurs et imprimante
+Computers||Ordinateurs
+Furniture||Mobilier
+Camera equipment||Matériel de tournage
+Van||Camionnette
+Contributed equipment||Équipement apporté
+Laptop||Ordinateur portable
+Laptops||Ordinateurs portables
+First equipment||Premier équipement
+Second set||Deuxième ensemble
+Fitness machines||Appareils de fitness
+Rowing machine and weights||Rameur et poids
+Machines||Machines
+Robot||Robot
+Vehicle||Véhicule
+Drone equipment||Équipement de drones
+25,000 + 15,000 = 40,000 of cash + 9,000 of equipment = 49,000 of capital||25,000 + 15,000 = 40,000 de trésorerie + 9,000 d'équipement = 49,000 de capital
+
+# ---------- Atelier Nova ----------
+Partner 1 contributes €50,000 in cash. Partner 2 contributes a small office building valued at €80,000: €30,000 for the land and €50,000 for the building. The building is used from 1 July and depreciated straight-line over 20 years.||L'associé 1 apporte 50,000 € en numéraire. L'associé 2 apporte un petit immeuble de bureaux évalué à 80,000 € : 30,000 € pour le terrain et 50,000 € pour le bâtiment. Le bâtiment est utilisé à partir du 1er juillet et amorti linéairement sur 20 ans.
+On 1 July, Atelier Nova borrows €100,000 at 4% per year to buy its offices. Interest is paid every six months, on 31 December and 30 June. The principal is repaid in ten equal annual instalments, the first on 30 June 2027.||Le 1er juillet, Atelier Nova emprunte 100,000 € à 4% par an pour acheter ses bureaux. Les intérêts sont payés tous les six mois, le 31 décembre et le 30 juin. Le capital est remboursé en dix annuités égales, la première le 30 juin 2027.
+On 1 July, Atelier Nova buys an office building for €120,000: €40,000 for the land and €80,000 for the building. There is no VAT on this purchase, which is paid immediately. The building is used from 1 July and depreciated straight-line over 20 years.||Le 1er juillet, Atelier Nova achète un immeuble de bureaux 120,000 € : 40,000 € pour le terrain et 80,000 € pour le bâtiment. Il n'y a pas de TVA sur cet achat, payé tout de suite. Le bâtiment est utilisé à partir du 1er juillet et amorti linéairement sur 20 ans.
+Atelier Nova designs the plans for a villa for €18,000 (VAT excl.). The client pays 50% of the amount due immediately; the rest is due in September.||Atelier Nova dessine les plans d'une villa pour 18,000 € HT. Le client paie tout de suite 50% du montant dû ; le reste est dû en septembre.
+Atelier Nova rents a 3D printer for model-making in August: €3,000 (VAT excl.). The rental company will be paid in September.||Atelier Nova loue une imprimante 3D pour ses maquettes en août : 3,000 € HT. Le loueur sera payé en septembre.
+Atelier Nova pays for an advertisement in an architecture magazine: €1,560 (VAT incl.).||Atelier Nova paie une annonce dans un magazine d'architecture : 1,560 € TTC.
+On 1 September, Atelier Nova buys computers and a large-format printer for €7,200 (VAT excl.), paid immediately. They are used from 1 September and depreciated straight-line over 3 years.||Le 1er septembre, Atelier Nova achète des ordinateurs et une imprimante grand format pour 7,200 € HT, payés tout de suite. Ils sont utilisés à partir du 1er septembre et amortis linéairement sur 3 ans.
+Atelier Nova pays the 3D printer rental (transaction 5).||Atelier Nova paie la location de l'imprimante 3D (opération 5).
+The villa client pays the balance from transaction 4.||Le client de la villa paie le solde de l'opération 4.
+Atelier Nova designs a school extension for €30,000 (VAT excl.). The town pays €24,000 now; the rest is due in March 2027.||Atelier Nova conçoit l'extension d'une école pour 30,000 € HT. La commune paie 24,000 € tout de suite ; le reste est dû en mars 2027.
+Atelier Nova pays for a stand at a property fair: €2,400 (VAT excl.).||Atelier Nova paie un stand à un salon de l'immobilier : 2,400 € HT.
+Atelier Nova designs an office renovation for €26,000 (VAT excl.). The client will pay in January 2027.||Atelier Nova conçoit la rénovation de bureaux pour 26,000 € HT. Le client paiera en janvier 2027.
+The partners hire a junior architect who will start on 1 February 2027 at €3,200 per month. Nothing is paid yet.||Les associés embauchent un architecte junior qui commencera le 1er février 2027 à 3,200 € par mois. Rien n'est encore payé.
+Hiring someone is not a transaction yet: no work has been done and nothing is owed. Salaries will be recorded from February 2027, month by month, as the work is done.||Embaucher quelqu'un n'est pas encore une opération : aucun travail n'a été fait et rien n'est dû. Les salaires seront enregistrés à partir de février 2027, mois par mois, au fil du travail.
+Atelier Nova pays its assistant's salaries for July to December: €2,500 per month.||Atelier Nova paie les salaires de son assistant de juillet à décembre : 2,500 € par mois.
+Atelier Nova pays the electricity and heating bills for July to December: €1,440 (VAT incl.).||Atelier Nova paie les factures d'électricité et de chauffage de juillet à décembre : 1,440 € TTC.
+Atelier Nova pays the interest on the loan for July to December.||Atelier Nova paie les intérêts de l'emprunt de juillet à décembre.
+Atelier Nova determines and records its VAT position at year-end.||Atelier Nova détermine et enregistre sa liquidation de TVA en fin d'exercice.
+Record depreciation for the year on the building (used since 1 July) and on the computers and printer (used since 1 September).||Enregistre l'amortissement de l'année sur le bâtiment (utilisé depuis le 1er juillet) et sur les ordinateurs et l'imprimante (utilisés depuis le 1er septembre).
+Office building||Immeuble de bureaux
+Plans for a villa||Plans d'une villa
+3D printer rental||Location d'une imprimante 3D
+Magazine advertisement||Annonce dans un magazine
+Computers and printer||Ordinateurs et imprimante
+Paying the rental||Paiement de la location
+The villa client pays||Le client de la villa paie
+School extension||Extension d'école
+Property fair||Salon de l'immobilier
+Office renovation||Rénovation de bureaux
+Hiring for 2027||Embauche pour 2027
+Assistant's salaries||Salaires de l'assistant
+Electricity and heating||Électricité et chauffage
+Interest, first payment||Intérêts, premier paiement
+
+# ---------- BrightPixel Studio ----------
+Each of the two partners contributes €25,000 in cash, deposited in the company's bank account. Each receives 50% of the company.||Chacun des deux associés apporte 25,000 € en numéraire, déposés sur le compte bancaire de l'entreprise. Chacun reçoit 50% de l'entreprise.
+On 1 September, BrightPixel obtains a €30,000 bank loan at 5% per year. Interest for September to December is paid on 31 December. The principal is repaid in three equal annual instalments, the first on 31 December 2026.||Le 1er septembre, BrightPixel obtient un emprunt bancaire de 30,000 € à 5% par an. Les intérêts de septembre à décembre sont payés le 31 décembre. Le capital est remboursé en trois annuités égales, la première le 31 décembre 2026.
+BrightPixel buys computers and screens for €9,000 (VAT excl.), paid immediately. They are used from 1 September and depreciated straight-line over 3 years.||BrightPixel achète des ordinateurs et des écrans pour 9,000 € HT, payés tout de suite. Ils sont utilisés à partir du 1er septembre et amortis linéairement sur 3 ans.
+BrightPixel designs a website for a bakery for €4,500 (VAT excl.). The customer pays immediately.||BrightPixel conçoit le site web d'une boulangerie pour 4,500 € HT. Le client paie tout de suite.
+BrightPixel pays for a social-media advertising campaign: €1,200 (VAT incl.).||BrightPixel paie une campagne publicitaire sur les réseaux sociaux : 1,200 € TTC.
+BrightPixel completes a website for a law firm for €7,000 (VAT excl.). The law firm will pay in November.||BrightPixel livre le site web d'un cabinet d'avocats pour 7,000 € HT. Le cabinet paiera en novembre.
+The law firm pays the invoice from transaction 6.||Le cabinet d'avocats paie la facture de l'opération 6.
+BrightPixel designs a logo and brand guide for a start-up for €2,500 (VAT excl.), paid immediately.||BrightPixel crée un logo et une charte graphique pour une start-up pour 2,500 € HT, payés tout de suite.
+BrightPixel pays for printed flyers to promote the studio: €360 (VAT incl.).||BrightPixel paie des flyers imprimés pour faire connaître le studio : 360 € TTC.
+BrightPixel delivers an online shop for €12,000 (VAT excl.). The customer pays €6,000 immediately; the rest is due in January 2027.||BrightPixel livre une boutique en ligne pour 12,000 € HT. Le client paie 6,000 € tout de suite ; le reste est dû en janvier 2027.
+The electricity and internet bill for September to November arrives: €480 (VAT incl.), to be paid on 15 December.||La facture d'électricité et d'internet de septembre à novembre arrive : 480 € TTC, à payer le 15 décembre.
+BrightPixel pays the bill from transaction 10.||BrightPixel paie la facture de l'opération 10.
+BrightPixel pays the December salary of its intern: €1,800.||BrightPixel paie le salaire de décembre de son stagiaire : 1,800 €.
+BrightPixel pays the office rent for September to December: €1,000 per month (VAT excl.).||BrightPixel paie le loyer du bureau de septembre à décembre : 1,000 € HT par mois.
+BrightPixel pays the interest on the bank loan for September to December.||BrightPixel paie les intérêts de l'emprunt bancaire de septembre à décembre.
+BrightPixel repays the first loan instalment.||BrightPixel rembourse la première échéance de l'emprunt.
+BrightPixel determines and records its VAT position at year-end.||BrightPixel détermine et enregistre sa liquidation de TVA en fin d'exercice.
+Record the depreciation of the computer equipment for September to December.||Enregistre l'amortissement du matériel informatique de septembre à décembre.
+Computers and screens||Ordinateurs et écrans
+Website for a bakery||Site web d'une boulangerie
+Advertising campaign||Campagne publicitaire
+Website for a law firm||Site web d'un cabinet d'avocats
+The law firm pays||Le cabinet d'avocats paie
+Logo and brand guide||Logo et charte graphique
+Flyers||Flyers
+Online shop, partly paid||Boutique en ligne, payée en partie
+Electricity and internet bill||Facture d'électricité et d'internet
+Paying the bill||Paiement de la facture
+Intern's salary||Salaire du stagiaire
+Office rent||Loyer du bureau
+Four months of rent||Quatre mois de loyer
+
+# ---------- CleanSpark Services ----------
+Partner 1 contributes €15,000 in cash. Partner 2 contributes a utility van valued at €16,000, used from 1 September and depreciated straight-line over 4 years.||L'associé 1 apporte 15,000 € en numéraire. L'associé 2 apporte une camionnette utilitaire évaluée à 16,000 €, utilisée à partir du 1er septembre et amortie linéairement sur 4 ans.
+On 1 September, CleanSpark borrows €24,000 at 5% per year. Interest is paid every two months (31 October, 31 December, and so on). The principal is repaid in four equal annual instalments starting on 31 August 2027.||Le 1er septembre, CleanSpark emprunte 24,000 € à 5% par an. Les intérêts sont payés tous les deux mois (31 octobre, 31 décembre, etc.). Le capital est remboursé en quatre annuités égales à partir du 31 août 2027.
+CleanSpark buys professional cleaning machines for €8,400 (VAT excl.), payable on 31 October. They are used from 1 September and depreciated straight-line over 4 years.||CleanSpark achète des machines de nettoyage professionnelles pour 8,400 € HT, payables le 31 octobre. Elles sont utilisées à partir du 1er septembre et amorties linéairement sur 4 ans.
+CleanSpark pays for a small website and flyers to find its first customers: €1,200 (VAT incl.).||CleanSpark paie un petit site web et des flyers pour trouver ses premiers clients : 1,200 € TTC.
+CleanSpark invoices its September cleaning contracts: €9,000 (VAT excl.). Customers will pay within 30 days.||CleanSpark facture ses contrats de nettoyage de septembre : 9,000 € HT. Les clients paieront sous 30 jours.
+CleanSpark pays the rent of its storage unit for September to December: €400 per month (VAT excl.).||CleanSpark paie le loyer de son local de stockage de septembre à décembre : 400 € HT par mois.
+On 1 October, CleanSpark buys a floor-scrubbing robot for €3,600 (VAT excl.), paid immediately. It is used from 1 October and depreciated straight-line over 3 years.||Le 1er octobre, CleanSpark achète un robot autolaveur pour 3,600 € HT, payé tout de suite. Il est utilisé à partir du 1er octobre et amorti linéairement sur 3 ans.
+Customers pay the September invoices (transaction 5).||Les clients paient les factures de septembre (opération 5).
+CleanSpark pays the September and October salaries of its cleaning staff: €7,000 in total.||CleanSpark paie les salaires de septembre et d'octobre de son personnel de nettoyage : 7,000 € au total.
+On 31 October, CleanSpark pays for the machines (transaction 3).||Le 31 octobre, CleanSpark paie les machines (opération 3).
+On 31 October, CleanSpark pays the loan interest for September and October.||Le 31 octobre, CleanSpark paie les intérêts de l'emprunt de septembre et d'octobre.
+CleanSpark invoices its October contracts: €11,500 (VAT excl.). Customers pay €9,000 immediately; the rest in December.||CleanSpark facture ses contrats d'octobre : 11,500 € HT. Les clients paient 9,000 € tout de suite ; le reste en décembre.
+CleanSpark pays the November salaries: €4,000.||CleanSpark paie les salaires de novembre : 4,000 €.
+Customers pay the balance from transaction 11.||Les clients paient le solde de l'opération 11.
+CleanSpark invoices its November and December contracts: €24,000 (VAT excl.), payable in January 2027.||CleanSpark facture ses contrats de novembre et de décembre : 24,000 € HT, payables en janvier 2027.
+CleanSpark pays the December salaries: €4,500.||CleanSpark paie les salaires de décembre : 4,500 €.
+CleanSpark receives the electricity and water bills of its storage unit: €360 (VAT incl.), payable in January 2027.||CleanSpark reçoit les factures d'électricité et d'eau de son local de stockage : 360 € TTC, payables en janvier 2027.
+CleanSpark pays the loan interest for November and December.||CleanSpark paie les intérêts de l'emprunt de novembre et de décembre.
+CleanSpark determines and records its VAT position at year-end.||CleanSpark détermine et enregistre sa liquidation de TVA en fin d'exercice.
+Record depreciation for the year on the van and the machines (both used since 1 September) and on the robot (used since 1 October).||Enregistre l'amortissement de l'année sur la camionnette et les machines (toutes deux utilisées depuis le 1er septembre) et sur le robot (utilisé depuis le 1er octobre).
+The first loan instalment is due on 31 August 2027. Record what is needed for the loan principal on 31 December 2026.||La première échéance de l'emprunt tombe le 31 août 2027. Enregistre ce qu'il faut pour le capital de l'emprunt au 31 décembre 2026.
+Cleaning machines on credit||Machines de nettoyage à crédit
+Website and flyers||Site web et flyers
+September contracts invoiced||Contrats de septembre facturés
+Storage unit rent||Loyer du local de stockage
+Floor-scrubbing robot||Robot autolaveur
+Customers pay||Les clients paient
+September–October salaries||Salaires de septembre-octobre
+Paying the machines||Paiement des machines
+October contracts invoiced||Contrats d'octobre facturés
+November salaries||Salaires de novembre
+Balance of October||Solde d'octobre
+November–December contracts||Contrats de novembre-décembre
+December salaries||Salaires de décembre
+Storage unit bills||Factures du local de stockage
+Interest, second payment||Intérêts, deuxième paiement
+Loan principal?||Capital de l'emprunt ?
+
+# ---------- CodeCamp Academy ----------
+On 1 September, CodeCamp borrows €36,000 at 5% per year. Interest is paid every four months (31 December, 30 April, 31 August). The principal is repaid in three equal annual instalments starting on 31 August 2027.||Le 1er septembre, CodeCamp emprunte 36,000 € à 5% par an. Les intérêts sont payés tous les quatre mois (31 décembre, 30 avril, 31 août). Le capital est remboursé en trois annuités égales à partir du 31 août 2027.
+CodeCamp buys 20 laptops for its students for €24,000 (VAT excl.). It pays half of the total amount due immediately and the other half on 15 November. The laptops are used from 1 September and depreciated straight-line over 3 years.||CodeCamp achète 20 ordinateurs portables pour ses élèves pour 24,000 € HT. Il paie tout de suite la moitié du montant total dû et l'autre moitié le 15 novembre. Les ordinateurs sont utilisés à partir du 1er septembre et amortis linéairement sur 3 ans.
+On 1 September, CodeCamp pays the rent for September to December in one go: €1,500 per month (VAT excl.).||Le 1er septembre, CodeCamp paie en une fois le loyer de septembre à décembre : 1,500 € HT par mois.
+CodeCamp runs a one-week Python course for a bank: €7,500 (VAT excl.), paid immediately.||CodeCamp donne une formation Python d'une semaine pour une banque : 7,500 € HT, payés tout de suite.
+CodeCamp pays for a stand at a tech job fair: €1,200 (VAT incl.).||CodeCamp paie un stand à un salon de recrutement tech : 1,200 € TTC.
+CodeCamp runs a web-development bootcamp for a retailer: €16,000 (VAT excl.). The retailer pays €9,600 now and the rest in December.||CodeCamp anime un bootcamp de développement web pour un distributeur : 16,000 € HT. Le distributeur paie 9,600 € tout de suite et le reste en décembre.
+CodeCamp rents a training room in a coworking space for the bootcamp: €3,500 (VAT excl.), paid immediately.||CodeCamp loue une salle de formation dans un espace de coworking pour le bootcamp : 3,500 € HT, payés tout de suite.
+CodeCamp runs a data-science course for an insurance company. The client pays €9,000 (VAT incl.) immediately.||CodeCamp donne une formation en data science pour une compagnie d'assurance. Le client paie tout de suite 9,000 € TTC.
+On 15 November, CodeCamp pays the second half of the laptop price (transaction 3).||Le 15 novembre, CodeCamp paie la seconde moitié du prix des ordinateurs (opération 3).
+The retailer pays the balance from transaction 6.||Le distributeur paie le solde de l'opération 6.
+The insurance company signs up for a second course that CodeCamp will run in March 2027 for €12,000 (VAT excl.). Nothing is invoiced or paid yet.||La compagnie d'assurance s'inscrit à une seconde formation que CodeCamp donnera en mars 2027 pour 12,000 € HT. Rien n'est encore facturé ni payé.
+A signed order is not a transaction yet: the course has not been taught, nothing is invoiced and no cash has moved. The revenue will be recorded in March 2027.||Une commande signée n'est pas encore une opération : la formation n'a pas eu lieu, rien n'est facturé et aucun argent n'a circulé. Le produit sera enregistré en mars 2027.
+CodeCamp runs a cybersecurity workshop for a hospital: €5,000 (VAT excl.), payable in January 2027.||CodeCamp anime un atelier de cybersécurité pour un hôpital : 5,000 € HT, payables en janvier 2027.
+CodeCamp pays the staff salaries for September to December: €14,000 in total.||CodeCamp paie les salaires du personnel de septembre à décembre : 14,000 € au total.
+CodeCamp pays the electricity and internet bills for September to December: €1,200 (VAT incl.).||CodeCamp paie les factures d'électricité et d'internet de septembre à décembre : 1,200 € TTC.
+CodeCamp pays the interest on the loan for September to December.||CodeCamp paie les intérêts de l'emprunt de septembre à décembre.
+CodeCamp determines and records its VAT position at year-end.||CodeCamp détermine et enregistre sa liquidation de TVA en fin d'exercice.
+Record the depreciation of the laptops for September to December.||Enregistre l'amortissement des ordinateurs portables de septembre à décembre.
+Laptops, half paid||Ordinateurs portables, payés à moitié
+Python course||Formation Python
+Job fair stand||Stand au salon de recrutement
+Web-development bootcamp||Bootcamp de développement web
+Training room||Salle de formation
+Data-science course||Formation en data science
+Second half of the laptops||Seconde moitié des ordinateurs
+The retailer pays||Le distributeur paie
+Course signed for 2027||Formation signée pour 2027
+Cybersecurity workshop||Atelier de cybersécurité
+Staff salaries||Salaires du personnel
+Electricity and internet||Électricité et internet
+
+# ---------- EventHorizon ----------
+Partner 1 contributes €25,000 in cash. Partner 2 contributes €15,000 in cash and sound and lighting equipment valued at €9,000, used from 1 September and depreciated straight-line over 3 years.||L'associé 1 apporte 25,000 € en numéraire. L'associé 2 apporte 15,000 € en numéraire et du matériel son et lumière évalué à 9,000 €, utilisé à partir du 1er septembre et amorti linéairement sur 3 ans.
+On 1 September, EventHorizon borrows €30,000 at 6% per year. Interest for September to December is paid on 31 December. The principal is repaid in five equal annual instalments, the first on 31 December 2026.||Le 1er septembre, EventHorizon emprunte 30,000 € à 6% par an. Les intérêts de septembre à décembre sont payés le 31 décembre. Le capital est remboursé en cinq annuités égales, la première le 31 décembre 2026.
+EventHorizon organises a product launch for a cosmetics brand for €12,000 (VAT excl.). The client pays immediately.||EventHorizon organise le lancement d'un produit pour une marque de cosmétiques pour 12,000 € HT. Le client paie tout de suite.
+For the product launch, EventHorizon pays the venue rental, €2,500 (VAT excl.), and a social-media campaign promoting the event, €3,500 (VAT excl.).||Pour ce lancement, EventHorizon paie la location de la salle, 2,500 € HT, et une campagne sur les réseaux sociaux pour l'événement, 3,500 € HT.
+Both costs are used up for the launch: the venue is Rent Expense (2,500) and the campaign is Advertising Expense (3,500). VAT on both, 20% × 6,000 = 1,200, is recoverable: Input VAT. Paid now: Cash falls by 7,200.||Les deux coûts sont consommés pour le lancement : la salle va en loyers (2,500) et la campagne en publicité (3,500). La TVA sur les deux, 20% × 6,000 = 1,200, est récupérable : TVA déductible. Payé tout de suite : la trésorerie baisse de 7,200.
+A company books its Christmas party with EventHorizon for 15 December, for a total price of €14,000 (VAT excl.). Nothing is invoiced or paid yet.||Une entreprise réserve sa fête de Noël auprès d'EventHorizon pour le 15 décembre, pour un prix total de 14,000 € HT. Rien n'est encore facturé ni payé.
+A booking is a promise, not a transaction: the party has not taken place, nothing is invoiced and no cash has moved. Revenue will be recorded on 15 December, when the party is organised.||Une réservation est une promesse, pas une opération : la fête n'a pas eu lieu, rien n'est facturé et aucun argent n'a circulé. Le produit sera enregistré le 15 décembre, quand la fête sera organisée.
+EventHorizon organises a conference for a pharmaceutical group for €20,000 (VAT excl.). The client will pay in November.||EventHorizon organise une conférence pour un groupe pharmaceutique pour 20,000 € HT. Le client paiera en novembre.
+EventHorizon rents stage lighting and screens for the conference: €4,000 (VAT excl.), paid immediately.||EventHorizon loue des éclairages de scène et des écrans pour la conférence : 4,000 € HT, payés tout de suite.
+EventHorizon pays for online advertising: €1,800 (VAT incl.).||EventHorizon paie de la publicité en ligne : 1,800 € TTC.
+The pharmaceutical group pays the invoice from transaction 7.||Le groupe pharmaceutique paie la facture de l'opération 7.
+On 1 November, EventHorizon buys a second set of sound equipment for €6,000 (VAT excl.), payable in January 2027. It is used from 1 November and depreciated straight-line over 3 years.||Le 1er novembre, EventHorizon achète un deuxième ensemble de matériel son pour 6,000 € HT, payable en janvier 2027. Il est utilisé à partir du 1er novembre et amorti linéairement sur 3 ans.
+On 15 December, EventHorizon organises the Christmas party booked in transaction 5 (€14,000, VAT excl.). The client pays €8,000 immediately; the rest, VAT included, is due in January 2027.||Le 15 décembre, EventHorizon organise la fête de Noël réservée à l'opération 5 (14,000 € HT). Le client paie 8,000 € tout de suite ; le reste, TVA comprise, est dû en janvier 2027.
+EventHorizon receives the invoice for the party venue: €5,000 (VAT excl.), payable in January 2027.||EventHorizon reçoit la facture de la salle de la fête : 5,000 € HT, payable en janvier 2027.
+EventHorizon pays its employees' salaries for September to December: €10,000 in total.||EventHorizon paie les salaires de ses employés de septembre à décembre : 10,000 € au total.
+EventHorizon pays its event insurance for September to December: €1,200.||EventHorizon paie son assurance événementielle de septembre à décembre : 1,200 €.
+EventHorizon pays the office rent for September to December: €1,200 per month (VAT excl.).||EventHorizon paie le loyer du bureau de septembre à décembre : 1,200 € HT par mois.
+EventHorizon pays the loan interest for September to December.||EventHorizon paie les intérêts de l'emprunt de septembre à décembre.
+EventHorizon repays the first loan instalment.||EventHorizon rembourse la première échéance de l'emprunt.
+EventHorizon determines and records its VAT position at year-end.||EventHorizon détermine et enregistre sa liquidation de TVA en fin d'exercice.
+Record depreciation for the year on the first sound and lighting equipment (used since 1 September) and on the second set (used since 1 November).||Enregistre l'amortissement de l'année sur le premier matériel son et lumière (utilisé depuis le 1er septembre) et sur le deuxième ensemble (utilisé depuis le 1er novembre).
+Product launch||Lancement de produit
+Venue and promotion||Salle et promotion
+Christmas party booked||Fête de Noël réservée
+Conference||Conférence
+Stage lighting and screens||Éclairages de scène et écrans
+Online advertising||Publicité en ligne
+The pharmaceutical group pays||Le groupe pharmaceutique paie
+More sound equipment||Matériel son supplémentaire
+The Christmas party||La fête de Noël
+Party venue||Salle de la fête
+Event insurance||Assurance événementielle
+First loan instalment||Première échéance d'emprunt
+
+# ---------- FitLab Coaching ----------
+Each of the two partners contributes €20,000 in cash.||Chacun des deux associés apporte 20,000 € en numéraire.
+On 1 August, FitLab buys fitness machines for €15,000 (VAT excl.), payable in three equal monthly instalments on 31 August, 30 September and 31 October. The machines are used from 1 August and depreciated straight-line over 5 years.||Le 1er août, FitLab achète des appareils de fitness pour 15,000 € HT, payables en trois mensualités égales le 31 août, le 30 septembre et le 31 octobre. Les appareils sont utilisés à partir du 1er août et amortis linéairement sur 5 ans.
+FitLab pays the studio rent for August to December: €1,500 per month (VAT excl.).||FitLab paie le loyer du studio d'août à décembre : 1,500 € HT par mois.
+Personal-training sessions in August: €4,000 (VAT excl.), paid immediately by the clients.||Séances de coaching individuel en août : 4,000 € HT, payés tout de suite par les clients.
+FitLab pays for flyers and online ads: €900 (VAT incl.).||FitLab paie des flyers et des annonces en ligne : 900 € TTC.
+On 31 August, FitLab pays the first machine instalment.||Le 31 août, FitLab paie la première échéance des appareils.
+Personal-training sessions in September and October: €9,000 (VAT excl.), paid immediately.||Séances de coaching individuel en septembre et octobre : 9,000 € HT, payés tout de suite.
+FitLab runs a wellness programme for a software company: €6,500 (VAT excl.), payable in October.||FitLab anime un programme bien-être pour un éditeur de logiciels : 6,500 € HT, payables en octobre.
+On 30 September, FitLab pays the second machine instalment.||Le 30 septembre, FitLab paie la deuxième échéance des appareils.
+The software company pays the invoice from transaction 6.||L'éditeur de logiciels paie la facture de l'opération 6.
+On 31 October, FitLab pays the third machine instalment.||Le 31 octobre, FitLab paie la troisième échéance des appareils.
+On 1 November, FitLab buys a rowing machine and weights for €2,400 (VAT excl.), paid immediately. They are used from 1 November and depreciated straight-line over 4 years.||Le 1er novembre, FitLab achète un rameur et des poids pour 2,400 € HT, payés tout de suite. Ils sont utilisés à partir du 1er novembre et amortis linéairement sur 4 ans.
+Personal-training sessions in November: €5,200 (VAT excl.). Clients pay €4,000 now; the rest is due in December.||Séances de coaching individuel en novembre : 5,200 € HT. Les clients paient 4,000 € tout de suite ; le reste est dû en décembre.
+A bank books a wellness programme that FitLab will run in February 2027. It will be invoiced then; nothing is paid yet.||Une banque réserve un programme bien-être que FitLab animera en février 2027. Il sera facturé à ce moment-là ; rien n'est encore payé.
+Booking a future service is not a transaction yet: the work is not done, nothing is invoiced and no cash has moved. The revenue will be recorded in February 2027.||Réserver une prestation future n'est pas encore une opération : le travail n'est pas fait, rien n'est facturé et aucun argent n'a circulé. Le produit sera enregistré en février 2027.
+Clients pay the €2,240 still owed from transaction 12.||Les clients paient les 2,240 € encore dus de l'opération 12.
+Personal-training sessions in December: €4,500 (VAT excl.), paid immediately.||Séances de coaching individuel en décembre : 4,500 € HT, payés tout de suite.
+FitLab pays the coaches' December salaries: €3,000 in total.||FitLab paie les salaires de décembre des coachs : 3,000 € au total.
+FitLab pays its liability insurance for August to December: €750.||FitLab paie son assurance responsabilité civile d'août à décembre : 750 €.
+FitLab determines and records its VAT position at year-end.||FitLab détermine et enregistre sa liquidation de TVA en fin d'exercice.
+Record depreciation for the year on the fitness machines (used since 1 August) and on the rowing machine and weights (used since 1 November).||Enregistre l'amortissement de l'année sur les appareils de fitness (utilisés depuis le 1er août) et sur le rameur et les poids (utilisés depuis le 1er novembre).
+Fitness machines on credit||Appareils de fitness à crédit
+Studio rent||Loyer du studio
+August sessions||Séances d'août
+Flyers and online ads||Flyers et annonces en ligne
+First machine instalment||Première échéance des appareils
+September–October sessions||Séances de septembre-octobre
+Company wellness programme||Programme bien-être en entreprise
+Second machine instalment||Deuxième échéance des appareils
+The software company pays||L'éditeur de logiciels paie
+Third machine instalment||Troisième échéance des appareils
+November sessions||Séances de novembre
+Programme booked for 2027||Programme réservé pour 2027
+Balance of November||Solde de novembre
+December sessions||Séances de décembre
+Salaries||Salaires
+Liability insurance||Assurance responsabilité civile
+
+# ---------- LinguaLink ----------
+Partner 1 contributes €20,000 in cash (deposited in the bank). Partner 2 contributes computer equipment valued at €6,000. The equipment is used from 1 October and depreciated straight-line over 3 years.||L'associé 1 apporte 20,000 € en numéraire (déposés à la banque). L'associé 2 apporte du matériel informatique évalué à 6,000 €. Le matériel est utilisé à partir du 1er octobre et amorti linéairement sur 3 ans.
+On 1 October, LinguaLink borrows €18,000 from its bank at 4% per year. Interest for the first three months is paid on 31 December 2026. The principal is repaid in six equal annual instalments starting on 31 December 2027.||Le 1er octobre, LinguaLink emprunte 18,000 € à sa banque à 4% par an. Les intérêts des trois premiers mois sont payés le 31 décembre 2026. Le capital est remboursé en six annuités égales à partir du 31 décembre 2027.
+LinguaLink pays the office rent for October, November and December in one go: €900 per month (VAT excl.).||LinguaLink paie en une fois le loyer du bureau d'octobre, novembre et décembre : 900 € HT par mois.
+LinguaLink translates a technical manual for €3,200 (VAT excl.). The customer pays immediately.||LinguaLink traduit un manuel technique pour 3,200 € HT. Le client paie tout de suite.
+LinguaLink rents interpreting booths and headsets for a trade show: €1,500 (VAT excl.), paid immediately.||LinguaLink loue des cabines d'interprétation et des casques pour un salon : 1,500 € HT, payés tout de suite.
+LinguaLink provides interpreters at a car maker's trade show for €5,000 (VAT excl.). The car maker will pay in December.||LinguaLink fournit des interprètes au salon d'un constructeur automobile pour 5,000 € HT. Le constructeur paiera en décembre.
+LinguaLink translates a hotel chain's website. The customer pays €4,800 (VAT incl.) immediately.||LinguaLink traduit le site web d'une chaîne d'hôtels. Le client paie tout de suite 4,800 € TTC.
+LinguaLink places an advertisement in a trade magazine for €600 (VAT excl.). The magazine will be paid in January 2027.||LinguaLink passe une annonce dans un magazine professionnel pour 600 € HT. Le magazine sera payé en janvier 2027.
+On 1 November, LinguaLink buys a laptop for €1,500 (VAT excl.), paid immediately. It is used from 1 November and depreciated straight-line over 3 years.||Le 1er novembre, LinguaLink achète un ordinateur portable pour 1,500 € HT, payé tout de suite. Il est utilisé à partir du 1er novembre et amorti linéairement sur 3 ans.
+LinguaLink buys a laptop for €1,500 (VAT excl.), paid immediately. It is used from 1 November and depreciated straight-line over 3 years.||LinguaLink achète un ordinateur portable pour 1,500 € HT, payé tout de suite. Il est utilisé à partir du 1er novembre et amorti linéairement sur 3 ans.
+LinguaLink completes sworn translations for €2,500 (VAT excl.). The customer pays half of the amount due now and the other half in January 2027.||LinguaLink réalise des traductions assermentées pour 2,500 € HT. Le client paie la moitié du montant dû tout de suite et l'autre moitié en janvier 2027.
+The car maker pays the invoice from transaction 6.||Le constructeur automobile paie la facture de l'opération 6.
+LinguaLink pays its assistant's December salary: €2,200.||LinguaLink paie le salaire de décembre de son assistant : 2,200 €.
+LinguaLink pays the electricity bill for October to December: €360 (VAT incl.).||LinguaLink paie la facture d'électricité d'octobre à décembre : 360 € TTC.
+LinguaLink pays the loan interest for October to December.||LinguaLink paie les intérêts de l'emprunt d'octobre à décembre.
+The first loan instalment is due on 31 December 2027. Record what is needed for the loan principal on 31 December 2026.||La première échéance de l'emprunt tombe le 31 décembre 2027. Enregistre ce qu'il faut pour le capital de l'emprunt au 31 décembre 2026.
+No repayment is due this year, so there is nothing to record for the principal. The loan stays at 18,000 on the balance sheet. (The interest was recorded in transaction 14.)||Aucun remboursement n'est dû cette année : il n'y a rien à enregistrer pour le capital. L'emprunt reste à 18,000 au bilan. (Les intérêts ont été enregistrés à l'opération 14.)
+LinguaLink determines and records its VAT position at year-end.||LinguaLink détermine et enregistre sa liquidation de TVA en fin d'exercice.
+Record depreciation for the year on the contributed equipment (used since 1 October) and on the laptop (used since 1 November).||Enregistre l'amortissement de l'année sur l'équipement apporté (utilisé depuis le 1er octobre) et sur l'ordinateur portable (utilisé depuis le 1er novembre).
+Three months of rent||Trois mois de loyer
+Technical manual||Manuel technique
+Interpreting booths||Cabines d'interprétation
+Interpreters at a trade show||Interprètes sur un salon
+Hotel website||Site web d'hôtels
+Magazine advertising||Publicité dans un magazine
+Laptop||Ordinateur portable
+Sworn translations||Traductions assermentées
+The car maker pays||Le constructeur automobile paie
+Assistant's salary||Salaire de l'assistant
+Electricity bill||Facture d'électricité
+Bank loan||Emprunt bancaire
+
+# ---------- Northwind Consulting ----------
+Each of the two partners contributes €30,000 in cash.||Chacun des deux associés apporte 30,000 € en numéraire.
+On 1 July, Northwind borrows €40,000 at 6% per year. Interest for July to December is paid on 31 December. The principal is repaid in four equal annual instalments, the first on 31 December 2026.||Le 1er juillet, Northwind emprunte 40,000 € à 6% par an. Les intérêts de juillet à décembre sont payés le 31 décembre. Le capital est remboursé en quatre annuités égales, la première le 31 décembre 2026.
+On 1 August, Northwind buys office furniture for €6,000 (VAT excl.), payable in three equal monthly instalments starting on 31 October. It is used from 1 August and depreciated straight-line over 5 years.||Le 1er août, Northwind achète du mobilier de bureau pour 6,000 € HT, payable en trois mensualités égales à partir du 31 octobre. Il est utilisé à partir du 1er août et amorti linéairement sur 5 ans.
+Northwind completes a cost-reduction study for a retailer for €15,000 (VAT excl.). The retailer will pay in September.||Northwind termine une étude de réduction des coûts pour un distributeur pour 15,000 € HT. Le distributeur paiera en septembre.
+Northwind pays for a LinkedIn advertising campaign: €1,440 (VAT incl.).||Northwind paie une campagne publicitaire sur LinkedIn : 1,440 € TTC.
+The retailer pays the invoice from transaction 3.||Le distributeur paie la facture de l'opération 3.
+Northwind runs a two-day management workshop for €8,000 (VAT excl.), paid immediately.||Northwind anime un atelier de management de deux jours pour 8,000 € HT, payés tout de suite.
+Northwind pays the first furniture instalment.||Northwind paie la première échéance du mobilier.
+Northwind completes a strategy review for €22,000 (VAT excl.). The client pays €14,400 now; the rest is due in February 2027.||Northwind réalise une revue stratégique pour 22,000 € HT. Le client paie 14,400 € tout de suite ; le reste est dû en février 2027.
+Northwind pays for a stand at a business fair: €1,800 (VAT incl.).||Northwind paie un stand à un salon professionnel : 1,800 € TTC.
+Northwind pays the second furniture instalment.||Northwind paie la deuxième échéance du mobilier.
+Northwind signs a €30,000 contract with a bank for a mission that will start in January 2027. Nothing is invoiced or paid yet.||Northwind signe avec une banque un contrat de 30,000 € pour une mission qui commencera en janvier 2027. Rien n'est encore facturé ni payé.
+Signing a contract is a promise, not a transaction: no service has been provided, nothing is invoiced and no cash has moved. The revenue will be recorded in 2027 when the work is done.||Signer un contrat est une promesse, pas une opération : aucune prestation n'a été fournie, rien n'est facturé et aucun argent n'a circulé. Le produit sera enregistré en 2027, quand le travail sera fait.
+Northwind pays the third furniture instalment.||Northwind paie la troisième échéance du mobilier.
+Northwind pays its assistant's salaries for July to December: €2,000 per month.||Northwind paie les salaires de son assistant de juillet à décembre : 2,000 € par mois.
+Northwind pays its office insurance for July to December: €1,200.||Northwind paie l'assurance de ses bureaux de juillet à décembre : 1,200 €.
+Northwind pays the electricity bills for July to December: €1,080 (VAT incl.).||Northwind paie les factures d'électricité de juillet à décembre : 1,080 € TTC.
+Northwind pays the interest on the loan for July to December.||Northwind paie les intérêts de l'emprunt de juillet à décembre.
+Northwind repays the first loan instalment.||Northwind rembourse la première échéance de l'emprunt.
+Northwind determines and records its VAT position at year-end.||Northwind détermine et enregistre sa liquidation de TVA en fin d'exercice.
+Record depreciation for the year on the building (used since 1 July) and the furniture (used since 1 August).||Enregistre l'amortissement de l'année sur le bâtiment (utilisé depuis le 1er juillet) et le mobilier (utilisé depuis le 1er août).
+Office furniture on credit||Mobilier de bureau à crédit
+Cost-reduction study||Étude de réduction des coûts
+LinkedIn campaign||Campagne LinkedIn
+Management workshop||Atelier de management
+First furniture instalment||Première échéance du mobilier
+Strategy review||Revue stratégique
+Business fair||Salon professionnel
+Second furniture instalment||Deuxième échéance du mobilier
+Contract signed||Contrat signé
+Third furniture instalment||Troisième échéance du mobilier
+Office insurance||Assurance des bureaux
+Electricity bills||Factures d'électricité
+
+# ---------- PixelPulse Media ----------
+Partner 1 contributes €30,000 in cash. Partner 2 contributes professional camera equipment valued at €12,000, used from 1 September and depreciated straight-line over 4 years.||L'associé 1 apporte 30,000 € en numéraire. L'associé 2 apporte du matériel de tournage professionnel évalué à 12,000 €, utilisé à partir du 1er septembre et amorti linéairement sur 4 ans.
+PixelPulse buys a delivery van for €18,000 (VAT excl.; the VAT on this van is recoverable). It pays €6,000 immediately and the rest on 31 December. The van is used from 1 October and depreciated straight-line over 5 years.||PixelPulse achète une camionnette de livraison pour 18,000 € HT (la TVA sur cette camionnette est récupérable). Il paie 6,000 € tout de suite et le reste le 31 décembre. La camionnette est utilisée à partir du 1er octobre et amortie linéairement sur 5 ans.
+PixelPulse pays the studio rent for September to December: €800 per month (VAT excl.).||PixelPulse paie le loyer du studio de septembre à décembre : 800 € HT par mois.
+PixelPulse films a wedding. The couple pays €2,880 (VAT incl.) immediately.||PixelPulse filme un mariage. Le couple paie tout de suite 2,880 € TTC.
+PixelPulse rents time in a post-production studio to edit the film: €2,000 (VAT excl.), paid immediately.||PixelPulse loue du temps dans un studio de post-production pour monter le film : 2,000 € HT, payés tout de suite.
+PixelPulse produces a corporate film for an insurance company for €9,500 (VAT excl.). The client will pay in November.||PixelPulse réalise un film d'entreprise pour une compagnie d'assurance pour 9,500 € HT. Le client paiera en novembre.
+PixelPulse pays for online advertising: €720 (VAT incl.).||PixelPulse paie de la publicité en ligne : 720 € TTC.
+On 1 October, PixelPulse borrows €20,000 at 3% per year. Interest for October to December is paid on 31 December. The principal is repaid in four equal annual instalments starting on 30 September 2027.||Le 1er octobre, PixelPulse emprunte 20,000 € à 3% par an. Les intérêts d'octobre à décembre sont payés le 31 décembre. Le capital est remboursé en quatre annuités égales à partir du 30 septembre 2027.
+PixelPulse films a music festival for €14,000 (VAT excl.), paid immediately.||PixelPulse filme un festival de musique pour 14,000 € HT, payés tout de suite.
+PixelPulse rents extra lighting equipment for the festival: €1,500 (VAT excl.), to be paid in December.||PixelPulse loue de l'éclairage supplémentaire pour le festival : 1,500 € HT, à payer en décembre.
+The insurance company pays only €6,000 of the amount it owes (transaction 5); it promises to pay the rest in January 2027.||La compagnie d'assurance ne paie que 6,000 € du montant qu'elle doit (opération 5) ; elle promet de payer le reste en janvier 2027.
+PixelPulse produces three product videos for an online shop for €6,600 (VAT incl.). The shop will pay in January 2027.||PixelPulse réalise trois vidéos produit pour une boutique en ligne pour 6,600 € TTC. La boutique paiera en janvier 2027.
+PixelPulse pays the lighting rental from transaction 10.||PixelPulse paie la location d'éclairage de l'opération 10.
+PixelPulse pays its two employees' December salaries: €3,600 in total.||PixelPulse paie les salaires de décembre de ses deux employés : 3,600 € au total.
+PixelPulse pays the interest on the loan for October to December.||PixelPulse paie les intérêts de l'emprunt d'octobre à décembre.
+PixelPulse pays the balance due on the van (transaction 2).||PixelPulse paie le solde dû sur la camionnette (opération 2).
+PixelPulse determines and records its VAT position at year-end.||PixelPulse détermine et enregistre sa liquidation de TVA en fin d'exercice.
+Record depreciation for the year on the camera equipment (used since 1 September) and the van (used since 1 October).||Enregistre l'amortissement de l'année sur le matériel de tournage (utilisé depuis le 1er septembre) et la camionnette (utilisée depuis le 1er octobre).
+The first loan instalment is due on 30 September 2027. Record what is needed for the loan principal on 31 December 2026.||La première échéance de l'emprunt tombe le 30 septembre 2027. Enregistre ce qu'il faut pour le capital de l'emprunt au 31 décembre 2026.
+No repayment is due this year, so there is nothing to record for the principal. The loan stays at 20,000 on the balance sheet.||Aucun remboursement n'est dû cette année : il n'y a rien à enregistrer pour le capital. L'emprunt reste à 20,000 au bilan.
+Delivery van, partly paid||Camionnette de livraison, payée en partie
+Wedding film||Film de mariage
+Editing studio||Studio de montage
+Corporate film||Film d'entreprise
+Music festival||Festival de musique
+Lighting rental||Location d'éclairage
+Part payment||Paiement partiel
+Product videos||Vidéos produit
+Balance on the van||Solde de la camionnette
+
+# ---------- SkyLens Drones ----------
+Partner 1 contributes €40,000 in cash. Partner 2 contributes a 4×4 vehicle valued at €20,000, used from 1 June and depreciated straight-line over 5 years.||L'associé 1 apporte 40,000 € en numéraire. L'associé 2 apporte un véhicule 4×4 évalué à 20,000 €, utilisé à partir du 1er juin et amorti linéairement sur 5 ans.
+On 1 June, SkyLens borrows €60,000 at 4% per year. Interest is paid every 31 December. The principal is repaid in five equal annual instalments, the first on 31 May 2027.||Le 1er juin, SkyLens emprunte 60,000 € à 4% par an. Les intérêts sont payés chaque 31 décembre. Le capital est remboursé en cinq annuités égales, la première le 31 mai 2027.
+On 1 June, SkyLens buys two survey drones and their sensors for €48,000 (VAT excl.). It pays €27,600 immediately; the rest is payable on 30 September. The equipment is used from 1 June and depreciated straight-line over 4 years.||Le 1er juin, SkyLens achète deux drones de relevé et leurs capteurs pour 48,000 € HT. Il paie 27,600 € tout de suite ; le reste est payable le 30 septembre. L'équipement est utilisé à partir du 1er juin et amorti linéairement sur 4 ans.
+SkyLens pays the office rent for June to December: €700 per month (VAT excl.).||SkyLens paie le loyer du bureau de juin à décembre : 700 € HT par mois.
+SkyLens surveys the roofs of a housing estate for €9,000 (VAT excl.), paid immediately.||SkyLens inspecte les toitures d'un lotissement pour 9,000 € HT, payés tout de suite.
+SkyLens maps farmland for an agricultural cooperative for €12,500 (VAT excl.). The cooperative will pay in October.||SkyLens cartographie des terres agricoles pour une coopérative pour 12,500 € HT. La coopérative paiera en octobre.
+SkyLens pays its drone insurance for June to December: €1,400.||SkyLens paie l'assurance de ses drones de juin à décembre : 1,400 €.
+SkyLens advertises in farming magazines: €1,920 (VAT incl.).||SkyLens fait de la publicité dans des magazines agricoles : 1,920 € TTC.
+On 30 September, SkyLens pays the balance due on the drones (transaction 3).||Le 30 septembre, SkyLens paie le solde dû sur les drones (opération 3).
+The cooperative pays the invoice from transaction 6.||La coopérative paie la facture de l'opération 6.
+SkyLens monitors a building site for a construction group for €16,000 (VAT excl.). The group pays €9,600 now; the rest is due in January 2027.||SkyLens surveille un chantier pour un groupe de construction pour 16,000 € HT. Le groupe paie 9,600 € tout de suite ; le reste est dû en janvier 2027.
+SkyLens rents a thermal camera for a month: €1,500 (VAT excl.), paid immediately.||SkyLens loue une caméra thermique pour un mois : 1,500 € HT, payés tout de suite.
+SkyLens signs a framework contract with a motorway operator for surveys in 2027. Nothing is invoiced or paid yet.||SkyLens signe un contrat-cadre avec un exploitant d'autoroute pour des relevés en 2027. Rien n'est encore facturé ni payé.
+A signed contract is not a transaction: no survey has been done, nothing is invoiced and no cash has moved. Revenue will be recorded in 2027, survey by survey.||Un contrat signé n'est pas une opération : aucun relevé n'a été fait, rien n'est facturé et aucun argent n'a circulé. Le produit sera enregistré en 2027, relevé par relevé.
+SkyLens inspects a wind farm for €11,000 (VAT excl.), paid immediately.||SkyLens inspecte un parc éolien pour 11,000 € HT, payés tout de suite.
+A solar-panel installer orders inspections that SkyLens will carry out in March 2027 for €7,200 (VAT excl.). Nothing is invoiced or paid yet.||Un installateur de panneaux solaires commande des inspections que SkyLens réalisera en mars 2027 pour 7,200 € HT. Rien n'est encore facturé ni payé.
+An order for future work is not a transaction yet: nothing has been done, invoiced or paid. The revenue will be recorded in March 2027, when the inspections are carried out.||Une commande de travaux futurs n'est pas encore une opération : rien n'a été fait, facturé ni payé. Le produit sera enregistré en mars 2027, quand les inspections seront réalisées.
+SkyLens pays the salaries for June to December: €14,500 in total.||SkyLens paie les salaires de juin à décembre : 14,500 € au total.
+SkyLens pays the interest on the loan for June to December.||SkyLens paie les intérêts de l'emprunt de juin à décembre.
+SkyLens determines and records its VAT position at year-end.||SkyLens détermine et enregistre sa liquidation de TVA en fin d'exercice.
+Record depreciation for the year on the vehicle and on the drone equipment (both used since 1 June).||Enregistre l'amortissement de l'année sur le véhicule et sur l'équipement de drones (tous deux utilisés depuis le 1er juin).
+No repayment is due this year, so there is nothing to record for the principal. The loan stays at 36,000 on the balance sheet.||Aucun remboursement n'est dû cette année : il n'y a rien à enregistrer pour le capital. L'emprunt reste à 36,000 au bilan.
+Drones and sensors||Drones et capteurs
+Roof survey||Relevé de toitures
+Farmland mapping||Cartographie de terres agricoles
+Drone insurance||Assurance des drones
+Magazine advertising||Publicité dans un magazine
+Balance on the drones||Solde des drones
+The cooperative pays||La coopérative paie
+Building-site monitoring||Surveillance de chantier
+Thermal camera rental||Location d'une caméra thermique
+Framework contract||Contrat-cadre
+Wind-farm inspection||Inspection d'un parc éolien
+Inspections ordered for 2027||Inspections commandées pour 2027
+
+# ---------- custom explanations shared by several cases ----------
+All four months belong to this accounting period, so the whole rent is an expense of the year (Rent Expense, 6,000 excl. VAT). The VAT paid (1,200) is recoverable: Input VAT. Paid now: Cash falls by 7,200.||Les quatre mois appartiennent à cet exercice : tout le loyer est une charge de l'année (loyers, 6,000 HT). La TVA payée (1,200) est récupérable : TVA déductible. Payé tout de suite : la trésorerie baisse de 7,200.
+All three months belong to this accounting period, so the whole rent is an expense of the year (Rent Expense, 2,700 excl. VAT). The VAT paid (540) is recoverable: Input VAT. Paid now: Cash falls by 3,240.||Les trois mois appartiennent à cet exercice : tout le loyer est une charge de l'année (loyers, 2,700 HT). La TVA payée (540) est récupérable : TVA déductible. Payé tout de suite : la trésorerie baisse de 3,240.
+Record corporate income tax: 25% of profit before tax, to be paid in 2027.||Enregistre l'impôt sur les sociétés : 25% du résultat avant impôt, à payer en 2027.
+Partners' contributions||Apports des associés
+Electricity and internet bill||Facture d'électricité et d'internet
+
+# ---------- Learn leftovers ----------
+Transaction||Opération
+Type||Type
+What it is||Ce que c'est
+IT-4U transaction 4||IT-4U, opération 4
+IT-4U transaction 19||IT-4U, opération 19
+At what amount is equipment recorded?||À quel montant enregistre-t-on un équipement ?
+Partner 1 contributes €60,000 in cash. Partner 2 contributes a plot of land valued at €40,000, on which the firm may build later.||L'associé 1 apporte 60,000 € en numéraire. L'associé 2 apporte un terrain évalué à 40,000 €, sur lequel le cabinet pourra construire plus tard.

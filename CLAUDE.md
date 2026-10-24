@@ -5,13 +5,13 @@ These are free revision websites for the EDHEC BBA1 courses, made by Zadig Colin
 - **Live site:** https://midterms-revison.netlify.app/. The address really is spelled "revison".
 - **Deploy:** Netlify deploys the site from the private GitHub repo `ODYXS/revision-hub`. That repo contains **only the build output**, which is `website/revision-hub/` here.
 - **Tech:** plain HTML/CSS/vanilla JS. There is no framework and no bundler, and each page ships as one self-contained HTML file.
-- **Language:** the interface text and course content are in English. The user talks to you in English or French.
+- **Language:** the site is written in English; an English / French switch (top right) translates the hub and Financial Accounting completely into French (see "English / French" below). The user talks to you in English or French.
 
 | Page | Site | Course |
 |---|---|---|
-| `index.html` | Revision Hub | Landing page: the course carousel, Review & Contact (reviews, notes, share, contact) |
-| `ccs.html` | Composition & Communication Skills | Academic writing and grammar: Today, Learn, Flashcards, Quiz & mock MCQ, Essay trainer |
-| `sgc.html` | (hidden for now) | Societal and Global Challenges: still built and online by link, but the hub shows "Not available at the moment" |
+| `index.html` | Revision Hub | Landing page: the course carousel (Political Science, Financial Accounting, Business Software, Macroeconomics), Review & Contact (reviews, notes, share, contact), Pricing (Free / Premium Plan), Back to Main (not active yet), English / French |
+| `ccs.html` | (hidden for now) | Composition & Communication Skills: still built and online by link; its hub card is now Political Science ("Work in progress for now"). Tabs: Overview, Learn, Flashcards, Quiz & mock MCQ, Essay trainer |
+| `sgc.html` | (hidden for now) | Societal and Global Challenges: still built and online by link; its hub card is now Business Software ("Work in progress for now") |
 | `accounting.html` | Financial Accounting | Journal entries, VAT, statements (IT-4U = the course case company): Overview, Learn, Full cases, Spot the error, MCQ, Flashcards |
 
 ## Commands
@@ -45,8 +45,8 @@ fa/site/               Accounting: h_head.html, f1_data (accounts, IT-4U case, f
                        the old trainer/drills/MCQ generators are still in the file but no tab uses them),
                        f4_cases (full-case builder fxCase + rules), f5_casedata (the 10 full cases), f6_full (full-case UI + grading)
 ask/                   Ask AI: ask.mjs (Netlify Function), ask_client.js + ask.css (chat panel), kb_build.js (builds course notes kb.mjs)
-fb/                    feedback.js + feedback.css (reviews strip/section; the price survey was removed in October 2026), reviews.mjs (Function), reviews-admin.html
-i18n/                  DORMANT interface translation (see below)
+fb/                    feedback.js + feedback.css (the hub's reviews section and dialog; the course footers with their strip and the price survey were removed in October 2026), reviews.mjs (Function), reviews-admin.html
+i18n/                  English / French: i18n.js (the translator), fr/*.txt (the French dictionary), out/ (old 2025 dictionaries, unused)
 dev/devserver.mjs      local stand-in for Netlify used by the tests
 tests/                 run_all.py + Playwright suites + fullcase_data_test.js (node)
 course-material/       text extracted from the course slides/PDFs (ccs: sessions 1-5 + grammar sheets; sgc: sessions 1-6)
@@ -171,20 +171,30 @@ Settings at the top of `build_site.py`:
 - `ASK` (example questions per course)
 - `I18N_ON` / `I18N_LANGS`
 
-## Dormant: interface translation
+## English / French
 
-`i18n/` holds a runtime translator, `i18n.js`. It swaps interface strings in the DOM with a MutationObserver and adds a globe language menu; course content never translates.
+The English / French pill (`RH.mountLangControl`, beside Night / Day on courses, top right on the hub) saves `ui-lang` (`en` / `fr`)
+and reloads the page. English is the default; French only when chosen (or `?lang=fr`).
 
-- **Status:** it was built, then **switched off at the user's request** (`I18N_ON = False`). Don't turn it on unless asked.
-- **Dictionaries:** they are in `i18n/out/<lang>.json`.
-  - `fr` was reviewed.
-  - `es`, `it`, `ko`, `zh`, `nl`, `tr` and `ar` are machine translations that haven't been reviewed.
-  - `ui_strings.json` is the English source list (718 strings, with context).
-- **Turning it back on:**
-  1. Set `I18N_ON = True` and list the languages in `I18N_LANGS`.
-  2. Run `node i18n/validate.cjs fr` to check a dictionary.
-  3. Run `tests/french_ui_test.py`, which tests the French version.
-  - New interface strings must be added to `ui_strings.json` and every dictionary.
+- **What is translated:** in French, *everything* the student sees on the hub and in Financial Accounting: interface, Learn,
+  flashcards, the ten full cases, Spot the error, the generated MCQ cases and their corrections, Pricing, reviews and Ask AI's own
+  messages (not the AI's answers, not visitors' reviews, not what students type). The user asked for the whole site in French.
+  CCS and SGC (unlinked) are only partly translated.
+- **How:** `i18n/i18n.js` swaps the page's text for the dictionary's (a MutationObserver follows every redraw): exact sentences,
+  then patterns with `{0} {1}…` for text built from numbers and names (the values are translated too: account names, months).
+  Text joined by " · " is translated piece by piece, and entry lines ("Dr Cash €100 / Cr …") line by line. In French, amounts
+  show the French way (1 234,50 €, 25 %); the answer boxes accept both forms (`parseAmt`).
+  - Code must never read a translated text back: compare values (`data-o` on MCQ options, `select.value`), not `textContent`.
+  - Text drawn outside the DOM uses `window.uiT(english)` (the hub's WebGL cards; they repaint on `i18n:ready`).
+  - CSS `content:` text needs its own `html[lang="fr"]` rule (the ✗ wrong / ✓ corrected markers).
+  - `[data-noi18n]` keeps an element in English (the glossary's English column).
+- **Dictionary:** `i18n/fr/*.txt`, one `english||français` pair per line, merged in name order by the build into
+  `public/i18n/fr.json` (10 core, 20 Learn, 30 flashcards, 40 full cases, 45 the cases' content, 50 Spot the error, 60 MCQ).
+  Keep amounts in the English format there (the page reformats them). Avoid loose patterns such as "{0} of {1}": a pattern matches
+  whole texts, so a short one can grab an unrelated sentence.
+- **Adding or changing English text:** add its French line. `tests/french_ui_test.py` opens every hub and Accounting screen in
+  French and lists any English left.
+- `I18N_ON = True` in `build_site.py`; `I18N_LANGS = ['fr']`.
 
 ## Ideas discussed, not built (don't build without being asked)
 

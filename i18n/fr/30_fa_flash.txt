@@ -1,0 +1,123 @@
+# French dictionary, part 3: Financial Accounting, flashcards.
+
+Weakest cards first.||Les cartes les moins sues d'abord.
+Weakest cards come first.||Les cartes les moins sues passent d'abord.
+flips,||retourne la carte,
+grade.||note ta réponse.
+Space||Espace
+Card {0} of {1}||Carte {0} sur {1}
+New {0}||Nouvelles {0}
+Learning {0}||En cours {0}
+Known {0}||Connues {0}
+Mastered {0}||Maîtrisées {0}
+Flip card||Retourner la carte
+click or Space to flip||clique ou appuie sur Espace pour retourner
+Answer||Réponse
+1 Again · 2 Hard · 3 Got it||1 À revoir · 2 Difficile · 3 Je sais
+Again||À revoir
+Hard||Difficile
+Got it||Je sais
+Round complete||Série terminée
+{0} cards reviewed. Cards marked "Again" come back first next round.||{0} cartes revues. Les cartes marquées « À revoir » reviennent en premier à la prochaine série.
+New round||Nouvelle série
+Financial accounting||Comptabilité financière
+
+Accrual principle?||Principe de la comptabilité d'engagement ?
+Revenue is recognised when the service is performed; expenses when incurred — whatever the cash timing.||Un produit est comptabilisé quand la prestation est réalisée ; une charge quand elle est engagée — quel que soit le moment du paiement.
+The accounting equation?||L'équation comptable ?
+Assets = Liabilities + Equity||Actif = Dettes + Capitaux propres
+Golden rule of every journal entry?||Règle d'or de toute écriture ?
+Total debits = total credits.||Total des débits = total des crédits.
+Which accounts increase with a DEBIT?||Quels comptes augmentent au DÉBIT ?
+Assets and expenses (and contra-liabilities). Mnemonic: DEA (Debit: Expenses, Assets).||L'actif et les charges (et les comptes de correction du passif). Moyen mnémotechnique : DEA (Débit : Expenses, Assets — charges, actif).
+Which accounts increase with a CREDIT?||Quels comptes augmentent au CRÉDIT ?
+Liabilities, equity, revenue — and contra-assets such as accumulated depreciation. Mnemonic: LER.||Les dettes, les capitaux propres, les produits — et les comptes de correction d'actif comme les amortissements cumulés. Moyen mnémotechnique : LER (Liabilities, Equity, Revenue).
+Input VAT?||TVA déductible ?
+VAT paid to suppliers on purchases. Recoverable → an asset. Debited at the purchase.||La TVA payée aux fournisseurs sur les achats. Récupérable → un actif. Débitée à l'achat.
+Output VAT?||TVA collectée ?
+VAT charged to customers on sales. A liability (owed to the State). Credited at the sale.||La TVA facturée aux clients sur les ventes. Une dette (due à l'État). Créditée à la vente.
+Is VAT revenue or an expense?||La TVA est-elle un produit ou une charge ?
+Neither. Revenue and expenses are recorded excluding VAT.||Ni l'un ni l'autre. Les produits et les charges sont enregistrés hors taxes.
+VAT excl. → incl.?||HT → TTC ?
+× 1.2. The VAT = × 20%.||× 1.2. La TVA = × 20%.
+VAT incl. → excl.?||TTC → HT ?
+÷ 1.2. The VAT inside the amount = ÷ 6.||÷ 1.2. La TVA contenue dans le montant = ÷ 6.
+Convert a VAT-excluded amount to VAT-included (20%)?||Passer d'un montant HT à un montant TTC (20 %) ?
+Multiply by 1.2. e.g. 8,000 → 9,600.||Multiplier par 1.2. Ex. 8,000 → 9,600.
+Convert a VAT-included amount to VAT-excluded (20%)?||Passer d'un montant TTC à un montant HT (20 %) ?
+Divide by 1.2. e.g. 2,400 → 2,000.||Diviser par 1.2. Ex. 2,400 → 2,000.
+How much VAT is inside a VAT-included amount (20%)?||Combien de TVA contient un montant TTC (20 %) ?
+Divide by 6 (= 20/120). e.g. 800 → 133.33.||Diviser par 6 (= 20/120). Ex. 800 → 133.33.
+How is VAT settled at year-end?||Comment la TVA est-elle liquidée en fin d'exercice ?
+Dr Output VAT (its balance), Cr Input VAT (its balance), Cr VAT Payable for the difference (or Dr VAT Receivable if input > output).||D TVA collectée (son solde), C TVA déductible (son solde), C TVA à décaisser pour la différence (ou D Crédit de TVA si la déductible > la collectée).
+VAT payable at year-end?||TVA à décaisser en fin d'exercice ?
+Output VAT − Input VAT. If negative: VAT Receivable (the State owes the company).||TVA collectée − TVA déductible. Si c'est négatif : crédit de TVA (l'État doit à l'entreprise).
+IT-4U VAT payable?||TVA à décaisser d'IT-4U ?
+Output 11,600 − Input 5,533.33 = €6,066.67.||Collectée 11,600 − déductible 5,533.33 = €6,066.67.
+Do salaries carry VAT?||Les salaires sont-ils soumis à la TVA ?
+No. Salary Expense = the full amount.||Non. Salaires = le montant total.
+No.||Non.
+Service performed but not paid yet?||Prestation réalisée mais pas encore payée ?
+Dr Accounts Receivable (incl. VAT) / Cr Revenue (excl.) / Cr Output VAT.||D Créances clients (TTC) / C Chiffre d'affaires (HT) / C TVA collectée.
+Customer pays an existing receivable?||Un client règle une créance existante ?
+Dr Cash / Cr Accounts Receivable. No new revenue, no new VAT.||D Trésorerie / C Créances clients. Ni nouveau produit, ni nouvelle TVA.
+Does collecting a receivable change revenue?||Encaisser une créance change-t-il le chiffre d'affaires ?
+No: revenue was recorded at invoicing. Collecting swaps the receivable for cash.||Non : le produit a été enregistré à la facturation. L'encaissement échange la créance contre de la trésorerie.
+Company pays a supplier it already owes?||L'entreprise paie un fournisseur qu'elle doit déjà ?
+Dr Accounts Payable / Cr Cash. The expense was already recorded.||D Dettes fournisseurs / C Trésorerie. La charge était déjà enregistrée.
+Does paying a supplier change profit?||Payer un fournisseur change-t-il le résultat ?
+No: the expense was recorded when the service was received. Paying only clears Accounts Payable.||Non : la charge a été enregistrée à la réception du service. Payer ne fait que solder les dettes fournisseurs.
+Revenue vs cash?||Produit ou encaissement ?
+Revenue = when the work is done (accrual). Cash = when the customer pays. They can fall in different years.||Produit = quand le travail est fait (engagement). Encaissement = quand le client paie. Ils peuvent tomber sur des années différentes.
+Receiving a bank loan?||Recevoir un emprunt bancaire ?
+Dr Cash / Cr Bank Loan. A loan is not revenue.||D Trésorerie / C Emprunt bancaire. Un emprunt n'est pas un produit.
+Repaying loan principal?||Rembourser le capital d'un emprunt ?
+Dr Bank Loan / Cr Cash. Not an expense.||D Emprunt bancaire / C Trésorerie. Ce n'est pas une charge.
+Loan instalment: expense or not?||Une échéance d'emprunt : charge ou pas ?
+Principal: not an expense (reduces Bank Loan). Interest: an expense.||Le capital : pas une charge (il réduit l'emprunt bancaire). Les intérêts : une charge.
+Interest formula?||Formule des intérêts ?
+Principal × annual rate × (months ÷ 12).||Capital × taux annuel × (mois ÷ 12).
+Interest for m months?||Intérêts pour m mois ?
+Principal × annual rate × m/12. After a repayment, interest is on the remaining principal.||Capital × taux annuel × m/12. Après un remboursement, les intérêts portent sur le capital restant.
+Interest on €50,000 at 6% for 4 months?||Intérêts sur 50,000 € à 6% pendant 4 mois ?
+Straight-line depreciation?||Amortissement linéaire ?
+(Cost − residual value) ÷ useful life, spread evenly. Monthly = annual ÷ 12.||(Coût − valeur résiduelle) ÷ durée d'utilisation, réparti de façon égale. Mensuel = annuel ÷ 12.
+Cost excl. VAT ÷ useful life (years). Per month: ÷ 12, × the number of months used.||Coût HT ÷ durée d'utilisation (années). Par mois : ÷ 12, × le nombre de mois d'utilisation.
+Depreciation entry?||Écriture d'amortissement ?
+Dr Depreciation Expense / Cr Accumulated Depreciation.||D Dotations aux amortissements / C Amortissements cumulés.
+Depreciation of €12,000 equipment over 3 years, for 2 months?||Amortissement d'un équipement de 12,000 € sur 3 ans, pour 2 mois ?
+What is accumulated depreciation?||Que sont les amortissements cumulés ?
+A contra-asset account, deducted from PPE on the balance sheet.||Un compte de correction d'actif, déduit des immobilisations au bilan.
+Net book value?||Valeur nette comptable ?
+Cost − accumulated depreciation.||Coût − amortissements cumulés.
+Is land depreciated?||Un terrain s'amortit-il ?
+No: land does not wear out. A building on it is depreciated.||Non : un terrain ne s'use pas. Un bâtiment construit dessus s'amortit.
+At what amount is equipment recorded?||À quel montant enregistre-t-on un équipement ?
+At cost excluding recoverable VAT.||À son coût, hors TVA récupérable.
+Capital contribution in kind (e.g. land)?||Apport en capital en nature (ex. un terrain) ?
+Dr the asset (PPE) at its agreed value / Cr Capital.||D l'actif (immobilisations) à sa valeur convenue / C Capital social.
+Income tax at 25%?||Impôt sur les sociétés à 25 % ?
+Tax = 25% × profit before tax. Net income = 75% of profit before tax.||Impôt = 25% × résultat avant impôt. Résultat net = 75% du résultat avant impôt.
+Income tax entry when not yet paid?||Écriture d'impôt quand il n'est pas encore payé ?
+Dr Income Tax Expense / Cr Income Tax Payable.||D Impôt sur les sociétés / C Impôt à payer.
+Net income?||Résultat net ?
+Revenue − expenses − income tax. IT-4U: €29,000.||Produits − charges − impôt sur les sociétés. IT-4U : €29,000.
+Equity at the end of the first year?||Capitaux propres à la fin de la première année ?
+Capital + net income of the year (when no dividends are paid).||Capital + résultat net de l'exercice (quand aucun dividende n'est versé).
+Buying equipment on credit: effect on the equation?||Achat d'équipement à crédit : effet sur l'équation ?
+Assets ↑ (PPE + Input VAT) and liabilities ↑ (Accounts Payable).||Actif ↑ (immobilisations + TVA déductible) et dettes ↑ (dettes fournisseurs).
+Paying salaries: effect on the equation?||Payer les salaires : effet sur l'équation ?
+Assets ↓ (Cash) and equity ↓ (Salary Expense reduces profit).||Actif ↓ (trésorerie) et capitaux propres ↓ (les salaires réduisent le résultat).
+Order of assets on the IT-4U balance sheet?||Ordre de l'actif au bilan d'IT-4U ?
+Least to most liquid: PPE, less accumulated depreciation, accounts receivable, cash.||Du moins au plus liquide : immobilisations, moins amortissements cumulés, créances clients, trésorerie.
+Order of liabilities and equity?||Ordre du passif et des capitaux propres ?
+Longest to shortest term: capital, net income, bank loan, accounts payable, VAT payable, income tax payable.||Du plus long au plus court terme : capital, résultat net, emprunt bancaire, dettes fournisseurs, TVA à décaisser, impôt à payer.
+IT-4U final cash?||Trésorerie finale d'IT-4U ?
+IT-4U profit before tax?||Résultat avant impôt d'IT-4U ?
+IT-4U total assets at 31 Dec 2026?||Total de l'actif d'IT-4U au 31 déc. 2026 ?
+IT-4U accounts payable at year-end?||Dettes fournisseurs d'IT-4U en fin d'exercice ?
+€10,800: the three remaining equipment instalments.||€10,800 : les trois échéances d'équipement restantes.
+IT-4U accounts receivable at year-end?||Créances clients d'IT-4U en fin d'exercice ?
+€12,000: the unpaid part of the December projects (42,000 − 30,000).||€12,000 : la part impayée des projets de décembre (42,000 − 30,000).
+What does "None of the given answers" usually signal in the MCQ?||Que signale en général « Aucune des réponses proposées » dans le QCM ?
+The right amount or side is missing from the list — compute it yourself first, then compare.||Le bon montant ou le bon côté manque dans la liste — calcule-le d'abord toi-même, puis compare.

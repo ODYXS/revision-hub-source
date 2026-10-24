@@ -92,7 +92,8 @@
   const scroll = () => { log.scrollTop = log.scrollHeight; };
   function intro() {
     log.replaceChildren(el('div', { class: 'ask-msg bot' }, el('div', { class: 'ask-intro', text: `Hi! Ask me anything about ${NAME}: a definition, a method, an exercise you are stuck on. I answer from the course notes on this site, in the language you write in. Don't share personal information.` })),
-      EX.length ? el('div', { class: 'ask-chips' }, EX.map(q => el('button', { type: 'button', text: q, onclick: () => { ta.value = q; ask(); } }))) : null);
+      // a chip sends its question as shown (in French when the page is)
+      EX.length ? el('div', { class: 'ask-chips' }, EX.map(q => el('button', { type: 'button', text: q, onclick: e => { ta.value = e.currentTarget.textContent; ask(); } }))) : null);
     showLeft();
   }
   function bubble(cls, html, text) { const b = el('div', { class: 'ask-msg ' + cls, dir: 'auto' }); if (html != null) b.innerHTML = html; else b.textContent = text; log.append(b); scroll(); return b; }

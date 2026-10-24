@@ -89,12 +89,16 @@ def build():
     if I18N_ON:
         (PUB / 'i18n').mkdir()
         for lg in I18N_LANGS:
-            # the old interface dictionary (i18n/out/<lang>.json), then the current one, split by area in i18n/<lang>/*.json
+            # the dictionary, split by area in i18n/<lang>/*.txt (merged in name order): one "english||translation" pair
+            # per line; {0} {1}… stand for numbers and names; # starts a comment line.
+            # (i18n/out/ holds the 2025 interface-only dictionaries; they are no longer used.)
             d = {}
-            f = ROOT / 'i18n' / 'out' / f'{lg}.json'
-            if f.exists(): d.update(json.loads(f.read_text(encoding='utf-8')))
-            for part in sorted((ROOT / 'i18n' / lg).glob('*.json')) if (ROOT / 'i18n' / lg).is_dir() else []:
-                d.update(json.loads(part.read_text(encoding='utf-8')))
+            for part in sorted((ROOT / 'i18n' / lg).glob('*.txt')) if (ROOT / 'i18n' / lg).is_dir() else []:
+                for k, line in enumerate(part.read_text(encoding='utf-8').splitlines(), 1):
+                    if not line.strip() or line.startswith('#'): continue
+                    en, _, tr = line.partition('||')
+                    if not tr.strip(): raise SystemExit(f'{part.name}:{k}: no || between the English and the translation')
+                    d[en.strip()] = tr.strip()
             (PUB / 'i18n' / f'{lg}.json').write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     shutil.copy(ROOT / 'ask' / 'ask.mjs', FN / 'ask.mjs')
     RV = OUT / 'netlify' / 'functions' / 'reviews'; RV.mkdir(parents=True)

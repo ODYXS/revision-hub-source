@@ -1,113 +1,125 @@
-"""French interface test: every page and view in French, widgets, menu, phone widths, English default."""
-import os, pathlib, sys
+"""French test: with French chosen, the hub and Financial Accounting show no English left (interface and course content),
+the exercises still work (answers are graded on their values, French amounts are accepted), and nothing overflows on a phone."""
+import os, pathlib, sys, re, json, asyncio
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 BASE = os.environ.get('BASE', 'http://localhost:8766/')   # the dev server (python tests/run_all.py starts it)
-SHOTS = str(pathlib.Path(__file__).parent / 'shots') + os.sep; os.makedirs(SHOTS, exist_ok=True)
-import json, re, sys
-from playwright.sync_api import sync_playwright
-B = BASE
-R = str(pathlib.Path(__file__).parent.parent) + os.sep
-FR = json.load(open(R + 'i18n/out/fr.json', encoding='utf-8'))   # only meaningful with I18N_ON = True in build_site.py
-norm = lambda s: re.sub(r'\s+', ' ', s).strip()
-# English keys whose French differs and that are not templates: if one is visible, translation failed
-LEFT = {norm(k) for k, v in FR.items() if '{' not in k and norm(k) != norm(v) and len(norm(k)) > 2}
-res = []; errs = []
-def ok(name, cond, extra=''):
-    res.append((name, bool(cond))); print(('PASS ' if cond else 'FAIL ') + name + (' · ' + str(extra) if extra and not cond else ''))
-VIS = r"""() => { const out = []; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  let n; while ((n = w.nextNode())) { const v = n.nodeValue.replace(/\s+/g,' ').trim(); if (!v) continue; const el = n.parentElement;
-    if (!el || el.closest('script,style,[data-noi18n]')) continue; const r = el.getBoundingClientRect(); if (!r.width && !r.height) continue; out.push(v); }
-  document.querySelectorAll('[placeholder],[aria-label]').forEach(e => { if (e.closest('[data-noi18n]')) return; ['placeholder','aria-label'].forEach(a => { const v = e.getAttribute(a); if (v) out.push(v.replace(/\s+/g,' ').trim()); }); });
-  return out; }"""
-def leftovers(pg):
-    return sorted({t for t in pg.evaluate(VIS) if t in LEFT})
-with sync_playwright() as p:
-    b = p.chromium.launch()
-    # ---------- desktop, French ----------
-    ctx = b.new_context(viewport={'width': 1280, 'height': 900}, locale='fr-FR')
-    pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(pg.url + ' ' + str(e))); pg.route('**/fonts.g*/**', lambda r: r.abort())
-    pg.goto(B); pg.wait_for_timeout(900)
-    ok('hub auto-detects French from the browser', pg.evaluate('document.documentElement.lang') == 'fr')
-    ok('hub hero in French', 'Révise plus malin' in pg.inner_text('body'))
-    ok('hub: no English interface left', not leftovers(pg), leftovers(pg))
-    pg.click('.lang-btn'); items = pg.locator('.lang-menu button').all_inner_texts()
-    ok('language menu has exactly English + Français', items == ['English', 'Français'], items)
-    pg.keyboard.press('Escape')
-    for page in ['ccs.html', 'sgc.html', 'accounting.html']:
-        pg.goto(B + page); pg.wait_for_timeout(900)
-        views = pg.eval_on_selector_all('.tab[data-view]', 'b=>b.map(x=>x.dataset.view)'); bad = {}
-        for v in views:
-            pg.evaluate(f"location.hash='{v}'"); pg.wait_for_timeout(250)
-            l = leftovers(pg)
-            if l: bad[v] = l[:6]
-        ok(f'{page}: all {len(views)} views without English interface', not bad, bad)
-        tabs = pg.locator('.tab[data-view]').all_inner_texts()
-        print('     tabs:', ' | '.join(t.strip() for t in tabs))
-        # Ask AI panel
-        pg.click('.ask-fab'); pg.wait_for_timeout(200)
-        ph = pg.get_attribute('.ask-panel textarea', 'placeholder'); intro = pg.inner_text('.ask-intro')
-        ok(f'{page}: Ask panel placeholder + intro in French', ph == 'Écris ta question…' and intro.startswith('Salut'), (ph, intro[:40]))
-        pg.fill('.ask-panel textarea', 'Explique le PIE'); pg.click('.ask-send'); pg.wait_for_timeout(1500)
-        msgs = pg.locator('.ask-msg.bot').count()
-        ok(f'{page}: Ask answer arrives', msgs >= 2, msgs)
-        pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
-        # review dialog
-        pg.locator('.fb-strip .fb-btn').first.click(); pg.wait_for_timeout(200)
-        ta = pg.get_attribute('.fb-ov textarea', 'placeholder'); head = pg.inner_text('.fb-dlg-head')
-        ok(f'{page}: review dialog in French', ta.startswith('Qu’est-ce qui te plaît') and head.startswith('Noter'), (ta, head))
-        pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
-    # runner title; a finished quiz opens no survey card
-    pg.goto(B + 'ccs.html#quiz'); pg.wait_for_timeout(700)
-    pg.get_by_role('button', name='Lancer le QCM blanc').first.click(); pg.wait_for_timeout(300)
-    lab = pg.locator('.label.grow').first.inner_text()
-    ok('runner counter: "QCM blanc · 1 / 50"', lab.strip().lower() == 'qcm blanc · 1 / 50', lab)
-    pg.evaluate("window.trackEvent && window.trackEvent('ccs-mock-mcq','Finished: test')"); pg.wait_for_timeout(1400)
-    card = pg.locator('.fb-card')
-    ok('no price survey after a finished quiz', card.count() == 0)
-    # switch to English through the menu
-    pg.goto(B + 'accounting.html'); pg.wait_for_timeout(800)
-    pg.click('.lang-btn'); pg.click('.lang-menu button:has-text("English")'); pg.wait_for_timeout(1200)
-    ok('menu switch to English works', pg.evaluate('document.documentElement.lang') == 'en' and 'Full cases' in pg.inner_text('nav, .tabs, body'))
-    ok('choice remembered', pg.evaluate("localStorage.getItem('ui-lang')") == 'en')
-    pg.goto(B); pg.wait_for_timeout(700)
-    ok('English stays after reload on the hub', 'Revise smarter' in pg.inner_text('body'))
-    ctx.close()
-    # ---------- English browser: no dictionary download ----------
-    ctx = b.new_context(viewport={'width': 1280, 'height': 900}, locale='en-GB'); pg = ctx.new_page(); pg.route('**/fonts.g*/**', lambda r: r.abort())
-    reqs = []; pg.on('request', lambda r: reqs.append(r.url))
-    pg.goto(B + 'sgc.html'); pg.wait_for_timeout(800)
-    ok('English browser: English page, no dictionary fetched', pg.evaluate('document.documentElement.lang') == 'en' and not any('i18n/' in u for u in reqs))
-    ok('English browser: page not hidden', not pg.evaluate("document.documentElement.classList.contains('i18n-wait')"))
-    pg.goto(B + 'sgc.html?lang=es'); pg.wait_for_timeout(500)
-    ok('removed language (?lang=es) falls back to English', pg.evaluate('document.documentElement.lang') == 'en')
-    ctx.close()
-    # ---------- phones, French ----------
-    for w in [360, 390]:
-        ctx = b.new_context(viewport={'width': w, 'height': 800}, is_mobile=True, has_touch=True, locale='fr-FR')
-        m = ctx.new_page(); m.on('pageerror', lambda e: errs.append(m.url + ' ' + str(e))); m.route('**/fonts.g*/**', lambda r: r.abort())
-        issues = []
-        for page in ['', 'ccs.html', 'sgc.html', 'accounting.html']:
-            m.goto(B + page); m.wait_for_timeout(800)
-            views = m.eval_on_selector_all('.tab[data-view]', 'b=>b.map(x=>x.dataset.view)') or ['']
-            for v in views:
-                if v: m.evaluate(f"location.hash='{v}'"); m.wait_for_timeout(200)
-                sw = m.evaluate('[document.documentElement.scrollWidth, innerWidth]')
-                if sw[0] > sw[1]: issues.append((page or 'hub', v, sw))
-            tb = m.evaluate("(()=>{const t=document.querySelector('.topbtns,.share-hub');return t?[...t.querySelectorAll('button,a')].map(e=>e.getBoundingClientRect().right):[]})()")
-            if any(r > w + 0.5 for r in tb): issues.append((page, 'top buttons off screen', tb))
-            if page:
-                fab = m.evaluate("(()=>{const r=document.querySelector('.ask-fab').getBoundingClientRect();return [r.left,r.right,innerWidth]})()")
-                if fab[0] < 0 or fab[1] > fab[2]: issues.append((page, 'ask button', fab))
-            if w == 390: m.screenshot(path=SHOTS + f'fr_{page or "hub"}_{w}.png')
-        m.goto(B + 'accounting.html#full'); m.wait_for_timeout(600)
-        m.get_by_role('button', name=re.compile('^(Ouvrir|Continuer)$')).first.click(); m.wait_for_timeout(400)
-        btn = m.get_by_role('button', name='Commencer')
-        if btn.count(): btn.first.click(); m.wait_for_timeout(500)
-        sw = m.evaluate('[document.documentElement.scrollWidth, innerWidth]')
-        if sw[0] > sw[1]: issues.append(('full case run', sw))
-        if w == 390: m.screenshot(path=SHOTS + 'fr_fullcase_390.png')
-        ok(f'phone {w}px: no overflow in French (all pages, all views, full case)', not issues, issues)
-        ctx.close()
-    b.close()
-ok('no page errors', not errs, errs[:5])
-print(sum(r for _, r in res), '/', len(res), 'passed')
+from playwright.async_api import async_playwright
+
+def ok(c, m): print(('PASS ' if c else 'FAIL ') + m)
+ERRS = []
+FR = "try { localStorage.setItem('ui-lang', 'fr') } catch (e) {}"
+
+# Every text the page shows (or holds for later: closed chapters, hidden panels), outside the visitors' own text.
+# A text is "left in English" when it is a key of the dictionary shown as it is, or when it still has English words.
+LEFT = """async () => {
+  const dict = await (await fetch('i18n/fr.json')).json();
+  const exact = new Map(Object.entries(dict).filter(([k]) => !/\\{\\d\\}/.test(k)).map(([k, v]) => [k.replace(/\\s+/g, ' ').trim(), v]));
+  const EN = /(^|[^A-Za-zÀ-ÿ'])(the|and|of|is|are|for|with|from|this|that|will|be|paid|pays|owes|owed|to|at|its|not|now|yet|per|month|months|year|years|invoice|customer|supplier|entry|Submit|Start|Next|Back|Show|Open|Close|Cancel|Score|Learn|Flashcards|Overview)(?=$|[^A-Za-zÀ-ÿ'])/;
+  const KEEP = /^(IT-4U|EDHEC|LinkedIn|WhatsApp|Instagram @zadig\\.cln|zadig\\.colin@edhec\\.com|Revision Hub|CCS|SGC|EN|FR|T\\d+|IS|BS|Score( \\d+ \\/ \\d+)?)$/;
+  const SKIP = 'script,style,textarea,code,pre,[data-noi18n],.fb-rev p,.fb-rev-top b,.ask-msg:not(.err),.kc-hist';
+  const out = new Set(), norm = s => s.replace(/\\s+/g, ' ').trim();
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = w.nextNode())) {
+    const t = norm(n.nodeValue); if (!/[A-Za-z]/.test(t) || KEEP.test(t)) continue;
+    if (n.parentElement.closest(SKIP)) continue;
+    if ((exact.has(t) && exact.get(t) !== t) || EN.test(t)) out.add(t);
+  }
+  for (const el of document.querySelectorAll('[aria-label],[placeholder],[title]')) {
+    if (el.closest('script,style,[data-noi18n],.fb-rev,.ask-msg')) continue;
+    for (const a of ['aria-label', 'placeholder', 'title']) { const v = el.getAttribute(a); if (v && exact.has(norm(v)) && exact.get(norm(v)) !== norm(v)) out.add(a + ': ' + v); }
+  }
+  return [...out];
+}"""
+
+async def page(b, w=1280, h=900):
+    c = await b.new_context(viewport={'width': w, 'height': h}); await c.add_init_script(FR)
+    p = await c.new_page(); p.on('pageerror', lambda e: ERRS.append(str(e))); return p
+
+async def left(p, where, seen):
+    for t in await p.evaluate(LEFT): seen.setdefault(t, where)
+
+async def main():
+    async with async_playwright() as pw:
+        b = await pw.chromium.launch()
+        seen = {}
+        # ---------- hub ----------
+        p = await page(b)
+        await p.goto(BASE); await p.wait_for_timeout(1500)
+        ok(await p.evaluate("document.documentElement.lang") == 'fr', 'French chosen: the page says lang="fr"')
+        ok(await p.evaluate("[uiT('Financial Accounting'), uiT('Enter course'), uiT('Work in progress for now')]") == ['Comptabilité financière', 'Entrer dans le cours', "En préparation pour l'instant"],
+           'the hub\'s painted cards get the French names and labels')
+        for _ in range(4): await p.click('#next'); await p.wait_for_timeout(700); await left(p, 'hub', seen)
+        await p.goto(BASE + '#reviews'); await p.wait_for_timeout(1500); await left(p, 'hub reviews', seen)
+        await p.locator('#reviews .fb-btn').first.click(); await p.wait_for_timeout(300); await left(p, 'review dialog', seen)
+        await p.keyboard.press('Escape'); await p.goto(BASE + '#pricing'); await p.wait_for_timeout(1500); await left(p, 'pricing', seen)
+        await p.context.close()
+        # ---------- Financial Accounting ----------
+        p = await page(b)
+        F = BASE + 'accounting.html'
+        await p.goto(F); await p.wait_for_timeout(1200); await left(p, 'overview', seen)
+        await p.click('.ask-fab'); await p.wait_for_timeout(600); await left(p, 'ask', seen); await p.click('.ask-x'); await p.wait_for_timeout(600)
+        await p.click('.rh-acts [data-share-open]'); await p.wait_for_timeout(200); await left(p, 'share', seen); await p.keyboard.press('Escape')
+        await p.goto(F + '#learn'); await p.wait_for_timeout(800); await left(p, 'learn', seen)
+        await p.goto(F + '#flash'); await p.wait_for_timeout(600)
+        for _ in range(8): await p.keyboard.press('Space'); await p.wait_for_timeout(60); await left(p, 'flashcards', seen); await p.keyboard.press('3'); await p.wait_for_timeout(60)
+        await p.goto(F + '#spot'); await p.wait_for_timeout(600)
+        await p.click('.calcbtn'); await p.wait_for_timeout(200); await left(p, 'calculator', seen)
+        for r in range(3):
+            for k in range(10):
+                await p.keyboard.press('1' if (r + k) % 2 else '2'); await p.wait_for_timeout(50); await left(p, 'spot the error', seen); await p.keyboard.press('Enter'); await p.wait_for_timeout(50)
+            await left(p, 'spot the error result', seen); await p.locator('#app .runner .btn.primary').click(); await p.wait_for_timeout(100)
+        # MCQ: picking an answer still works in French (matched on its value, not its shown text)
+        await p.goto(F + '#mcq'); await p.wait_for_timeout(800)
+        await p.click('.mq >> nth=0 >> .opt >> nth=1'); await p.wait_for_timeout(100)
+        ok(await p.locator('.mq >> nth=0 >> .opt.picked').count() == 1, 'French MCQ: the answer clicked is marked as picked')
+        for r in range(3):
+            await left(p, 'mcq', seen)
+            await p.click('.mq-foot .btn.primary'); await p.wait_for_timeout(100); await left(p, 'mcq confirm', seen)
+            await p.click('.mq-foot .btn.primary'); await p.wait_for_timeout(300)
+            await p.click('.mq-result .row .btn:not(.primary)'); await p.wait_for_timeout(300); await left(p, 'mcq corrections', seen)
+            await p.click('.mq-result .btn.primary'); await p.wait_for_timeout(300)
+        # full cases: a right entry typed with French amounts scores in full; then every case to its corrections
+        await p.goto(F + '#full'); await p.wait_for_timeout(600); await left(p, 'full cases', seen)
+        n = await p.locator('.fx-tile').count()
+        for i in range(n):
+            await p.goto(F + '#full'); await p.wait_for_timeout(300)
+            if await p.locator('.fx-bar .btn.ghost >> nth=0').count(): await p.click('.fx-bar .btn.ghost >> nth=0'); await p.wait_for_timeout(200)
+            await p.click(f'.fx-tile >> nth={i} >> .btn'); await p.wait_for_timeout(200); await left(p, f'case {i + 1} cover', seen)
+            await p.click('.fx-cover .btn.primary'); await p.wait_for_timeout(400); await left(p, f'case {i + 1}', seen)
+            if i == 0:
+                lines = await p.evaluate("FCASES[0].T[0].lines")
+                card = p.locator('.fx-card >> nth=0')
+                while await card.locator('.fx-row:not(.hdr)').count() < len(lines): await card.locator('.fx-add').click()
+                for k, (a, d, c) in enumerate(lines):
+                    row = card.locator('.fx-row:not(.hdr)').nth(k)
+                    await row.locator('select').select_option(a)
+                    fr = lambda v: f'{v:,.2f}'.replace(',', ' ').replace('.', ',')   # 1 600,50
+                    if d: await row.locator('input').nth(0).fill(fr(d))
+                    if c: await row.locator('input').nth(1).fill(fr(c))
+                await card.locator('.btn.primary').click(); await p.wait_for_timeout(300)
+                pill = await p.inner_text('.fx-card >> nth=0 >> .fx-chead .pill')
+                ok(pill.startswith('✓'), f'French full case: a right entry with French amounts (1 600,50) scores in full ({pill})')
+            while await p.locator('.fx-card:not(.done):not(.fx-stmt) .fx-acts .btn.ghost').count():
+                await p.locator('.fx-card:not(.done):not(.fx-stmt) .fx-acts .btn.ghost >> nth=0').click(); await p.wait_for_timeout(30)
+            for g in ('is', 'bs'):
+                btn = p.locator(f'#fxc-{g} .btn.primary')
+                if await btn.count(): await btn.click(); await p.wait_for_timeout(60); await left(p, f'case {i + 1} statements', seen); await btn.click(); await p.wait_for_timeout(120)
+            await p.evaluate("document.querySelectorAll('details').forEach(d => d.open = true)")
+            await left(p, f'case {i + 1} corrections', seen)
+        rest = sorted(seen.items(), key=lambda x: x[1])
+        ok(not rest, f'no English left on the hub and in Financial Accounting ({len(rest)} texts)')
+        for t, where in rest[:40]: print(f'   [{where}] {t[:160]}')
+        await p.context.close()
+        # ---------- phones: the French texts are longer ----------
+        for w in (390, 360):
+            for url in (BASE, BASE + '#pricing', F, F + '#learn', F + '#full', F + '#mcq', F + '#spot', F + '#flash'):
+                p = await page(b, w, 800); await p.goto(url); await p.wait_for_timeout(900)
+                over = await p.evaluate("document.documentElement.scrollWidth - innerWidth")
+                brand = await p.evaluate("(e => e ? e.scrollWidth - e.clientWidth : 0)(document.querySelector('.rh-brand b'))")
+                ok(over <= 0 and brand <= 1, f'French {w} px {url.replace(BASE, "/")}: no sideways scroll, the course name fits ({over}, {brand})')
+                await p.context.close()
+        await b.close()
+    print('ERRORS', ERRS or 'none')
+
+asyncio.run(main())

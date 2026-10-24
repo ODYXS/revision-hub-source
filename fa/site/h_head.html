@@ -71,9 +71,11 @@ select:focus-visible,input[type=text]:focus-visible{border-color:var(--ink)}
 .jt td{border-bottom:1px solid var(--rule);padding:8px 10px;vertical-align:top}
 .jt tr.badrow td{background:var(--bad-soft)} .jt tr.badrow td.acct::after{content:"  ✗ wrong";color:var(--bad);font-weight:700;font-size:.82rem;white-space:nowrap}
 .jt tr.newrow td{background:var(--good-soft)} .jt tr.newrow td.acct::after{content:"  ✓ corrected";color:var(--good);font-weight:700;font-size:.82rem;white-space:nowrap}
+html[lang="fr"] .jt tr.badrow td.acct::after{content:"  ✗ faux"} html[lang="fr"] .jt tr.newrow td.acct::after{content:"  ✓ corrigé"}   /* CSS text: out of reach of the page translation */
 .jt.reason td.up{color:var(--good);font-weight:700;white-space:nowrap} .jt.reason td.down{color:var(--bad);font-weight:700;white-space:nowrap}
 .jt.reason td.dr,.jt.reason td.cr{white-space:nowrap}
 .jt .fr{font-size:.82rem;color:var(--muted);font-style:italic}
+html[lang="fr"] .jt .fr{display:none}   /* in French the account name above is already French */
 .stepblk{display:flex;flex-direction:column;gap:6px}
 .stepblk h4{margin:4px 0 0;font-family:var(--f-body);font-size:1rem;font-weight:700;color:var(--accent)}
 .calc{font-family:var(--f-mono);font-size:.92rem;background:var(--sheet);border:1px dashed var(--rule-strong);border-radius:8px;padding:10px 12px;overflow-wrap:anywhere}

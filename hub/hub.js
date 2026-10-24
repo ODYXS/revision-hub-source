@@ -337,7 +337,7 @@ void main(){
     if (k.href) enterBtn.href = k.href;
     enterBtn.setAttribute('aria-label', 'Enter ' + k.course);
     root.style.setProperty('--rh-accent', k.color);
-    live.textContent = k.course + (k.href ? '' : ', ' + k.soon.toLowerCase()) + '. ' + (a + 1) + ' of ' + N + '.';
+    live.textContent = k.course + (k.href ? '' : ', ' + k.soon.toLowerCase()) + '. Course ' + (a + 1) + ' of ' + N + '.';
     if (flat) {
       const c = flatRow.children[a], mid = flatRow.scrollLeft + flatRow.clientWidth / 2;
       if (c && Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid) > 4) c.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
