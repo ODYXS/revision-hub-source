@@ -19,7 +19,16 @@
   /* for text the page draws itself (the hub's cards are painted in WebGL): uiT(english) gives the shown text */
   window.uiT = s => s;
 
-  /* the English / French switch is RH.mountLangControl (base/base.js) */
+  /* the dictionary, kept in localStorage for this build */
+  const dictKey = l => `ui-dict-${l}-${VER}`;
+  const cachedDict = l => { try { return JSON.parse(localStorage.getItem(dictKey(l))); } catch (e) { return null; } };
+  const fetchDict = l => fetch(`i18n/${l}.json?v=${VER}`).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+    try { Object.keys(localStorage).filter(k => k.startsWith('ui-dict-')).forEach(k => localStorage.removeItem(k)); localStorage.setItem(dictKey(l), JSON.stringify(d)); } catch (e) {}
+    return d;
+  });
+  /* the English / French switch (RH.mountLangControl, base/base.js) fetches the dictionary while the page lifts away,
+     so the page comes back already translated */
+  window.i18nLoad = l => l === 'en' || cachedDict(l) ? Promise.resolve() : fetchDict(l).catch(() => {});
   if (LANG === 'en') return;
 
   /* ---------- dictionary ---------- */
@@ -120,11 +129,7 @@
     };
     if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
   }
-  const cacheKey = `ui-dict-${LANG}-${VER}`;
-  let cached = null; try { cached = JSON.parse(localStorage.getItem(cacheKey)); } catch (e) {}
+  const cached = cachedDict(LANG);
   if (cached) start(cached);
-  else fetch(`i18n/${LANG}.json?v=${VER}`).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
-    try { Object.keys(localStorage).filter(k => k.startsWith('ui-dict-')).forEach(k => localStorage.removeItem(k)); localStorage.setItem(cacheKey, JSON.stringify(d)); } catch (e) {}
-    start(d);
-  }).catch(reveal);
+  else fetchDict(LANG).then(start).catch(reveal);
 })();

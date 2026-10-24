@@ -30,6 +30,7 @@
   <span class="sep" aria-hidden="true"></span>
   <a class="pricing" id="pricingLink" href="#pricing">Pricing</a>
 </nav>
+<div class="acctdock lg"><a class="acct-link" id="accountLink" href="#account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.4" r="3.7"/><path d="M4.8 19.6c1.3-3.4 4.1-5.2 7.2-5.2s5.9 1.8 7.2 5.2"/></svg><span>Account</span></a></div>
 <div class="langdock lg" id="langHost"></div>
 
 <main>
@@ -103,6 +104,31 @@
       </article>
     </div>
     <p class="official" data-anim>Nothing is charged today. Plans and prices may change.</p>
+  </div>
+</section>
+
+<section class="more" id="account" aria-label="Account" inert>
+  <div class="more-in">
+    <button class="pill lg irid" id="acctBack" type="button" data-anim><span>Back to Course</span></button>
+    <article class="acct lg" id="acctCard" data-mode="login" data-anim>
+      <div class="seg acct-mode" id="acctMode" role="radiogroup" aria-label="Log in or register">
+        <span class="thumb" aria-hidden="true"></span>
+        <button type="button" role="radio" data-mode="login" aria-checked="true">Log in</button>
+        <button type="button" role="radio" data-mode="register" aria-checked="false">Register</button>
+      </div>
+      <div class="acct-head">
+        <h2 class="swap"><span class="on-login">Welcome back</span><span class="on-register">Create your account</span></h2>
+        <p class="swap"><span class="on-login">Log in to pick up where you left off.</span><span class="on-register">One account for every course on the hub.</span></p>
+      </div>
+      <form class="acct-form" id="acctForm" novalidate>
+        <div class="acct-grow" id="acctNameRow" inert><label class="acct-f"><span>Name</span><input name="name" type="text" autocomplete="off" maxlength="60"></label></div>
+        <label class="acct-f"><span>E-mail</span><input name="email" type="email" autocomplete="off" maxlength="120"></label>
+        <label class="acct-f"><span>Password</span><input name="password" type="password" autocomplete="off" maxlength="120"></label>
+        <button class="pill lg irid acct-go" type="submit"><span class="swap"><span class="on-login">Log in</span><span class="on-register">Create account</span></span></button>
+        <p class="acct-msg" id="acctMsg" role="status"></p>
+      </form>
+    </article>
+    <p class="official" data-anim>Accounts open soon: nothing you type here is sent or saved yet.</p>
   </div>
 </section>
 </main>

@@ -19,7 +19,7 @@
   };
   const LAST = 'rh-hub-v1';
   const N = COURSES.length, PAD = 48, BTN_H = 48;
-  const root = document.documentElement, stage = $('stage'), more = $('more'), pricing = $('pricing'), cv = $('gl'), enterBtn = $('enterBtn'), live = $('live'), flatRow = $('flat');
+  const root = document.documentElement, stage = $('stage'), more = $('more'), pricing = $('pricing'), account = $('account'), cv = $('gl'), enterBtn = $('enterBtn'), live = $('live'), flatRow = $('flat');
   const reduce = RH.reduced;
   root.dataset.view = 'hub';
   if (navigator.userAgentData && navigator.userAgentData.brands.some(b => /Chromium/.test(b.brand))) root.classList.add('refract');
@@ -413,8 +413,9 @@ void main(){
     if (Math.abs(dx) > G.Wb / 2 + G.gap / 2) step(Math.sign(dx));
   }, true);
 
-  // ---------- views: the room melts, Review & Contact or Pricing surfaces on top (no page scroll in between) ----------
-  const PANES = { more, pricing }, BACK = { more: 'backUp', pricing: 'priceBack' };
+  // ---------- views: the room melts, Review & Contact, Pricing or Account surfaces on top (no page scroll in between) ----------
+  const PANES = { more, pricing, account }, BACK = { more: 'backUp', pricing: 'priceBack', account: 'acctBack' };
+  const OPENER = { more: 'down', pricing: 'pricingLink', account: 'accountLink' };   // where focus goes back to
   function showView(v, instant) {
     const was = root.dataset.view;
     if (was === v) return;
@@ -428,7 +429,7 @@ void main(){
     else if (away !== (was !== 'hub')) melt = { t0: performance.now() + (away ? 0 : 250), dur: away ? 1000 : 1200, from: dis, to: away ? 1 : 0 };
     if (away) PANES[v].scrollTop = 0;
     wake();
-    if (!instant) setTimeout(() => (away ? $(BACK[v]) : was === 'pricing' ? $('pricingLink') : $('down')).focus({ preventScroll: true }), reduce ? 0 : away ? 900 : 1400);
+    if (!instant) setTimeout(() => $(away ? BACK[v] : OPENER[was]).focus({ preventScroll: true }), reduce ? 0 : away ? 900 : 1400);
   }
   // cascade order inside each view: in from the top, out from the bottom
   for (const k in PANES) {
@@ -478,26 +479,40 @@ void main(){
     root.classList.add('rh-instant'); root.classList.remove('rh-leaving'); dis = 0; melt = null;
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('rh-instant'))); wake();
   });
-  // arriving from a course (All courses): the room starts melted with the controls away, then settles like Back to Course
-  if (root.classList.contains('rh-returning')) {
+  // arriving from a course (All courses) or after a change of language: the room starts melted with the controls away,
+  // then settles like Back to Course; on a view's link (#pricing…) the room stays melted and the view rises in
+  const returning = root.classList.contains('rh-returning');
+  if (returning) {
     dis = 1;
     requestAnimationFrame(() => requestAnimationFrame(() => {
       root.classList.remove('rh-returning');
-      melt = { t0: performance.now() + 250, dur: 1200, from: 1, to: 0 }; wake();
+      const v = viewOf(location.hash);
+      if (v !== 'hub') showView(v);
+      else { melt = { t0: performance.now() + 250, dur: 1200, from: 1, to: 0 }; wake(); }
     }));
   }
-  // #reviews is the Review & Contact view, #pricing the Pricing view: a link or a reload opens them, and the browser Back
-  // button closes them
+  // English / French: the hub leaves as for a course (the controls lift away and the room melts), or, from a view, the
+  // view sinks away over the melted room; the docks fade with it. Returns how long it takes.
+  const langLeave = () => {
+    root.classList.add('rh-lang-out');
+    if (root.dataset.view !== 'hub') return 650;
+    leaving = true; stage.inert = true; root.classList.add('rh-leaving');
+    melt = { t0: performance.now(), dur: 900, from: dis, to: 1 }; wake();
+    return 700;
+  };
+  // #reviews is the Review & Contact view, #pricing the Pricing view, #account the Account view: a link or a reload opens
+  // them, and the browser Back button closes them
   let pushed = false;
-  const viewOf = h => h === '#reviews' ? 'more' : h === '#pricing' ? 'pricing' : 'hub';
+  const viewOf = h => ({ '#reviews': 'more', '#pricing': 'pricing', '#account': 'account' })[h] || 'hub';
   addEventListener('hashchange', () => showView(viewOf(location.hash)));
   $('down').onclick = () => { pushed = true; location.hash = 'reviews'; };
-  $('pricingLink').addEventListener('click', e => { e.preventDefault(); if (root.dataset.view !== 'pricing') { pushed = true; location.hash = 'pricing'; } });
+  for (const [id, v] of [['pricingLink', 'pricing'], ['accountLink', 'account']])
+    $(id).addEventListener('click', e => { e.preventDefault(); if (root.dataset.view !== v) { pushed = true; location.hash = v; } });
   const backToRoom = () => {
     if (pushed) { pushed = false; history.back(); return; }
     history.replaceState(null, '', location.pathname + location.search); showView('hub');
   };
-  $('backUp').onclick = backToRoom; $('priceBack').onclick = backToRoom;
+  for (const k in BACK) $(BACK[k]).onclick = backToRoom;
   addEventListener('keydown', e => { if (e.key === 'Escape' && root.dataset.view !== 'hub' && !document.querySelector('.fb-ov')) backToRoom(); });
 
   const shareBtn = $('hubShare'), shareMsg = $('hubMsg');
@@ -507,6 +522,26 @@ void main(){
     if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: 'Revision sites', url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
     try { await navigator.clipboard.writeText(url); shareMsg.textContent = 'Link copied: paste it in a message.'; }
     catch (e) { shareMsg.textContent = 'Copy this link: ' + url; }
+  });
+
+  // ---------- Account: log in or register on one card. Accounts are not open yet: nothing typed is sent or kept ----------
+  const acct = $('acctCard'), acctMode = $('acctMode'), acctMsg = $('acctMsg');
+  const setMode = m => {
+    acct.dataset.mode = m;
+    acctMode.classList.toggle('is-2', m === 'register');
+    acctMode.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.mode === m)));
+    $('acctNameRow').inert = m !== 'register';
+    acctMsg.textContent = '';
+  };
+  acctMode.addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) setMode(b.dataset.mode); });
+  acctMode.addEventListener('keydown', e => {
+    const m = e.key === 'ArrowLeft' ? 'login' : e.key === 'ArrowRight' ? 'register' : null;
+    if (m) { e.preventDefault(); setMode(m); acctMode.querySelector(`[data-mode=${m}]`).focus(); }
+  });
+  $('acctForm').addEventListener('submit', e => {
+    e.preventDefault();
+    acctMsg.textContent = '';   // said again on every try
+    requestAnimationFrame(() => { acctMsg.textContent = 'Accounts open soon. Nothing you typed was sent or saved.'; });
   });
 
   // ---------- theme: CSS colours glide (base), the canvas cross-fades between its two atlases ----------
@@ -519,7 +554,7 @@ void main(){
     fade = { t0: performance.now(), from: mixT, to }; wake();
   });
   RH.mountThemeControl($('themeHost'));
-  RH.mountLangControl($('langHost'));
+  RH.mountLangControl($('langHost'), { leave: langLeave });
 
   // ---------- render loop: follows the screen's refresh rate; sleeps once the room is still or melted ----------
   const K = 46, C = 2 * Math.sqrt(K), NROOM = unit(MOODS.night.room), DROOM = unit(MOODS.day.room);
@@ -568,7 +603,7 @@ void main(){
   // ---------- start: positions at once, the room as soon as WebGL is up, the cards once the fonts are in ----------
   place();
   setActive(mod(START));
-  if (viewOf(location.hash) !== 'hub') showView(viewOf(location.hash), true);
+  if (viewOf(location.hash) !== 'hub' && !returning) showView(viewOf(location.hash), true);
   try { initGL(); sizeGL(); } catch (e) { gl = null; goFlat(); }
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); ready = false; goFlat(); });
   cv.addEventListener('webglcontextrestored', () => {

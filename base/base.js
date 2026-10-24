@@ -62,12 +62,15 @@
 
   // English / French: the same pill as Night / Day. The choice is saved (ui-lang) and the page reloads in that language
   // (i18n/i18n.js translates it). The default is English.
+  // The change plays the movement of Review & Contact: the thumb slides over, the page lifts away while the dictionary
+  // loads, and the page rises back already in the new language. o.leave plays the page's own way out (the hub melts its
+  // room) and returns how long it takes; a course page lifts its content away.
   const LANG_KEY = 'ui-lang';
   const lang = () => {
     if (window.UI_LANG === 'fr' || window.UI_LANG === 'en') return window.UI_LANG;
     try { return localStorage.getItem(LANG_KEY) === 'fr' ? 'fr' : 'en'; } catch (e) { return 'en'; }
   };
-  function mountLangControl(host) {
+  function mountLangControl(host, o = {}) {
     const seg = document.createElement('div'), cur = lang();
     seg.className = 'seg lang' + (cur === 'fr' ? ' is-2' : ''); seg.setAttribute('role', 'radiogroup'); seg.setAttribute('aria-label', 'Language');
     seg.innerHTML = '<span class="thumb" aria-hidden="true"></span>' +
@@ -75,14 +78,23 @@
       '<button type="button" role="radio" data-lang="fr" aria-label="French"><span class="ln-l">French</span><span class="ln-s" aria-hidden="true">FR</span></button>';
     const btns = [...seg.querySelectorAll('button')];
     btns.forEach(b => b.setAttribute('aria-checked', String(b.dataset.lang === cur)));
+    let switching = false;
     const choose = c => {
-      if (c === cur) return;
+      if (c === cur || switching) return;
+      switching = true;
       try { localStorage.setItem(LANG_KEY, c); } catch (e) {}
-      seg.classList.toggle('is-2', c === 'fr');   // the thumb slides over, then the page reloads in the new language
+      seg.classList.toggle('is-2', c === 'fr');
+      btns.forEach(b => b.setAttribute('aria-checked', String(b.dataset.lang === c)));
+      const u = new URL(location.href); u.searchParams.delete('lang');
+      const reload = () => { if (u.href !== location.href) location.replace(u.href); else location.reload(); };
+      if (reduced) { reload(); return; }
+      const loaded = window.i18nLoad ? window.i18nLoad(c) : Promise.resolve();
       setTimeout(() => {
-        const u = new URL(location.href);
-        if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); location.replace(u.href); } else location.reload();
-      }, reduced ? 0 : 280);
+        const out = o.leave ? o.leave() : (root.classList.add('rh-leave'), 420);
+        handoff({ to: o.leave ? 'hub' : 'course', lang: true });
+        // a dictionary that is slow to come does not hold the page: it then loads after the reload
+        Promise.race([Promise.all([new Promise(r => setTimeout(r, out)), loaded]), new Promise(r => setTimeout(r, 2500))]).then(reload);
+      }, 180);
     };
     seg.addEventListener('click', e => { const b = e.target.closest('button[data-lang]'); if (b) choose(b.dataset.lang); });
     seg.addEventListener('keydown', e => {
@@ -149,11 +161,12 @@
   // sessionStorage handoff (rh-enter-v1: course, where to, time) tells the next page what to play; one older than 5 s is a
   // leftover and plays nothing. Reduced motion: plain navigation.
   const ENTER = 'rh-enter-v1';
+  const handoff = o => { try { sessionStorage.setItem(ENTER, JSON.stringify({ course: o.course, to: o.to || 'course', lang: o.lang, t: Date.now() })); } catch (e) {} };
   let leavingT = 0;
   function go(href, o = {}) {
     if (o.course) try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: o.course })); } catch (e) {}
     if (reduced) { location.href = href; return; }
-    try { sessionStorage.setItem(ENTER, JSON.stringify({ course: o.course, to: o.to || 'course', t: Date.now() })); } catch (e) {}
+    handoff(o);
     if (o.delay == null) root.classList.add('rh-leave');   // a course page: its content lifts away (the hub plays its own melt)
     clearTimeout(leavingT); leavingT = setTimeout(() => { location.href = href; }, o.delay != null ? o.delay : 420);
   }
@@ -163,7 +176,8 @@
   if (arrival) {
     // classes set while the head is parsed, so the first paint already starts the movement
     root.classList.add(arrival.to === 'hub' ? 'rh-returning' : 'rh-arrive');
-    if (arrival.to !== 'hub') setTimeout(() => root.classList.remove('rh-arrive'), 1700);
+    if (arrival.lang) root.classList.add('rh-lang-in');   // after a language change the docks come back too
+    setTimeout(() => root.classList.remove('rh-arrive', 'rh-lang-in'), 1700);   // the hub settles from .rh-returning itself
   }
   // back to this page through the history: undo what leaving did
   addEventListener('pageshow', e => { if (!e.persisted) return; clearTimeout(leavingT); root.classList.remove('rh-leave'); });

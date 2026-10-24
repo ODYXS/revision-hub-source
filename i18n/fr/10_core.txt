@@ -74,6 +74,21 @@ Your progress on all your devices||Ta progression sur tous tes appareils
 New courses before everyone else||Les nouveaux cours avant tout le monde
 Nothing is charged today. Plans and prices may change.||Rien n'est facturé aujourd'hui. Les offres et les prix peuvent changer.
 
+# ---------- Account ("Account" itself is with the accounts below) ----------
+Log in||Se connecter
+Register||S'inscrire
+Log in or register||Se connecter ou s'inscrire
+Welcome back||Bon retour
+Create your account||Crée ton compte
+Log in to pick up where you left off.||Connecte-toi pour reprendre là où tu en étais.
+One account for every course on the hub.||Un seul compte pour tous les cours du hub.
+Name||Nom
+E-mail||E-mail
+Password||Mot de passe
+Create account||Créer mon compte
+Accounts open soon. Nothing you typed was sent or saved.||Les comptes ouvrent bientôt. Rien de ce que tu as tapé n'a été envoyé ni enregistré.
+Accounts open soon: nothing you type here is sent or saved yet.||Les comptes ouvrent bientôt : rien de ce que tu tapes ici n'est encore envoyé ni enregistré.
+
 # ---------- Night / Day, English / French ----------
 Theme||Thème
 Night||Nuit

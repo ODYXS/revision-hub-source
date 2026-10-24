@@ -133,3 +133,17 @@ All suites were green on the reviewer's own build; Playwright probes at 360-1280
   Accounting), the footer and strip checks (now: none on course pages; reviews posted from the hub), CCS's tab "Overview", the
   theme-control count (`:not(.lang)`), and `tests/french_ui_test.py`, rewritten for the new switch and the full translation.
 - Design checker: `flat-type-hierarchy` on hub_template.html recorded as an exception (markup only; its CSS is injected at build).
+
+## October 24 (later): language change animated, Account
+
+- Changing language plays the Review & Contact movement instead of a plain reload: the thumb slides, the page lifts away (on the hub
+  the room melts as for Enter course; from a view, the view sinks away; the docks fade), the dictionary is fetched meanwhile, then
+  the page reloads and rises in the new language (the hub arrives melted and settles, or reopens the same view). A slow dictionary
+  holds the page at most 2.5 s. Reduced motion: a plain reload.
+- "Account" sits in the hub's top-left corner (hub only; on courses the top-left is the course name). It opens a fourth view,
+  #account, with the same movement as Pricing.
+- The Account view is one card drawn like the course cards (the site's green, 30 px corners, glass rim, the iridescent pill at the
+  bottom like Enter course): a Log in / Register switch, E-mail and Password (Register adds Name). Accounts are not open yet: the
+  button only says so, nothing is sent or saved, and the fields ask browsers not to fill or save them (`autocomplete="off"`).
+- Up to 840 px wide, Account and English / French sit on a second row under the top bar (between 601 and 840 px the three docks
+  overlapped; English / French already overlapped the top bar there before).

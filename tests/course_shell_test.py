@@ -666,6 +666,85 @@ async def lang_switch_everywhere(b, errs):
     ok(await p.evaluate("[localStorage.getItem('ui-lang'), document.documentElement.lang]") == ['en', 'en'], 'English chosen: back to English')
     await p.context.close()
 
+DOCKS = """(() => { const r = s => { const b = document.querySelector(s).getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; };
+    const hit = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+    const a = r('.acctdock'), t = r('.topdock'), l = r('.langdock');
+    return { acct: a.map(Math.round), clear: !hit(a, t) && !hit(l, t) && !hit(a, l), over: document.documentElement.scrollWidth - innerWidth }; })()"""
+
+async def hub_account_view(b, errs):
+    p = await page(b, 1280); await p.goto(BASE); await p.wait_for_timeout(900)
+    d = await p.evaluate(DOCKS)
+    ok(d['acct'][0] <= 20 and d['acct'][1] <= 20 and d['clear'] and await p.inner_text('#accountLink') == 'Account', f'hub 1280 px: "Account" in the top-left corner, clear of the other docks {d}')
+    sent = []; p.on('request', lambda r: sent.append(r.url) if r.method != 'GET' else None)
+    await p.click('#accountLink'); await p.wait_for_timeout(300)
+    r = await p.evaluate("[document.documentElement.dataset.view, location.hash, +getComputedStyle(document.querySelector('.stage > .title')).opacity, +getComputedStyle(document.querySelector('#acctCard')).opacity]")
+    ok(r[0] == 'account' and r[1] == '#account' and r[2] < 1 and r[3] < 1, f'Account: the hub controls lift away first, like Review & Contact {r}')
+    await p.wait_for_timeout(1500)
+    card = await p.evaluate("""(() => { const c = document.getElementById('acctCard'), s = getComputedStyle(c);
+        return [+s.opacity, c.dataset.mode, [...c.querySelectorAll('input')].filter(i => i.offsetHeight > 30 && !i.closest('[inert]')).map(i => i.name), c.querySelector('.acct-go').classList.contains('irid'), s.borderRadius]; })()""")
+    ok(card[0] == 1 and card[1] == 'login' and card[2] == ['email', 'password'] and card[3] and card[4] == '30px',
+       f'Account: one card like the course cards, Log in first (e-mail, password, an iridescent button) {card}')
+    ok(await p.evaluate("document.activeElement.id") == 'acctBack', 'Account: focus on the way back')
+    await p.click('#acctMode [data-mode=register]'); await p.wait_for_timeout(700)
+    reg = await p.evaluate("""(() => { const c = document.getElementById('acctCard'), vis = e => getComputedStyle(e).visibility === 'visible';
+        return [c.dataset.mode, [...c.querySelectorAll('input')].filter(i => i.offsetHeight > 30 && !i.closest('[inert]')).map(i => i.name),
+                [...c.querySelectorAll('h2 > *')].filter(vis).map(e => e.textContent), [...c.querySelectorAll('.acct-go .swap > *')].filter(vis).map(e => e.textContent),
+                document.querySelector('#acctMode [data-mode=register]').getAttribute('aria-checked')]; })()""")
+    ok(reg == ['register', ['name', 'email', 'password'], ['Create your account'], ['Create account'], 'true'], f'Account: Register adds the name and changes the title and the button {reg}')
+    await p.fill('#acctForm [name=email]', 'student@example.com'); await p.fill('#acctForm [name=password]', 'not-a-real-one')
+    await p.click('#acctForm .acct-go'); await p.wait_for_timeout(300)
+    msg = await p.inner_text('#acctMsg')
+    ok('Nothing you typed was sent' in msg and not sent and await p.evaluate("location.hash") == '#account', f'Account: accounts are not open yet; nothing is sent ({msg!r}, {sent})')
+    await p.focus('#acctMode [data-mode=register]'); await p.keyboard.press('ArrowLeft'); await p.wait_for_timeout(100)
+    ok(await p.evaluate("[document.getElementById('acctCard').dataset.mode, document.getElementById('acctMsg').textContent]") == ['login', ''], 'Account: arrow keys switch back to Log in')
+    await p.click('#acctBack'); await p.wait_for_timeout(1600)
+    ok(await p.evaluate("[document.documentElement.dataset.view, location.hash, document.activeElement.id]") == ['hub', '', 'accountLink'], 'Account: Back to Course returns to the room, focus on Account')
+    await p.context.close()
+    for w in (820, 700, 390, 360):
+        p = await page(b, w, 800); await p.goto(BASE + '#account'); await p.wait_for_timeout(1500)
+        d = await p.evaluate(DOCKS)
+        fit = await p.evaluate("(r => [r.left >= 0 && r.right <= innerWidth, Math.round(r.top) >= 115])(document.getElementById('acctCard').getBoundingClientRect())")
+        ok(d['clear'] and d['over'] <= 0 and all(fit), f'Account {w} px: the docks do not overlap, the card fits below them {d} {fit}')
+        await p.context.close()
+
+async def lang_switch_animated(b, errs):
+    # the hub: the room melts and the docks fade, the French page arrives melted and settles
+    p = await page(b, 1280); await p.goto(BASE); await p.wait_for_timeout(1200)
+    async with p.expect_event('load'):   # the reload, once the page has lifted away
+        await p.click('.seg.lang [data-lang=fr]'); await p.wait_for_timeout(450)
+        r = await p.evaluate("[document.documentElement.className, +getComputedStyle(document.querySelector('.topdock')).opacity, +getComputedStyle(document.querySelector('.stage > .title')).opacity, document.documentElement.lang]")
+    ok('rh-lang-out' in r[0] and 'rh-leaving' in r[0] and r[1] < 1 and r[2] < 1 and r[3] == 'en', f'language change, hub: the page lifts away before it reloads {r}')
+    await p.wait_for_timeout(150)
+    a = await p.evaluate("[document.documentElement.lang, document.documentElement.className, +getComputedStyle(document.querySelector('.stage > .title')).opacity]")
+    ok(a[0] == 'fr' and 'rh-lang-in' in a[1] and a[2] < 1, f'language change, hub: the page comes back in French and rises in {a}')
+    await p.wait_for_timeout(2200)
+    s = await p.evaluate("[document.documentElement.className, +getComputedStyle(document.querySelector('.stage > .title')).opacity, +getComputedStyle(document.querySelector('.topdock')).opacity, document.documentElement.dataset.view]")
+    ok(not any(c in s[0] for c in ('rh-lang', 'rh-leav', 'rh-return')) and s[1] > .99 and s[2] > .99 and s[3] == 'hub', f'language change, hub: everything settles {s}')
+    # from a view: the view sinks away and comes back, still open
+    await p.goto(BASE + '#pricing'); await p.wait_for_timeout(1500)
+    async with p.expect_event('load'):
+        await p.click('.seg.lang [data-lang=en]'); await p.wait_for_timeout(400)
+        o = await p.evaluate("+getComputedStyle(document.querySelector('#pricing .plan')).opacity")
+    await p.wait_for_timeout(2200)
+    v = await p.evaluate("[document.documentElement.lang, document.documentElement.dataset.view, +getComputedStyle(document.querySelector('#pricing .plan')).opacity, +getComputedStyle(document.querySelector('.stage > .title')).opacity]")
+    ok(o < 1 and v[:2] == ['en', 'pricing'] and v[2] > .99 and v[3] == 0, f'language change from Pricing: the plans sink away, then Pricing comes back in English over the melted room ({o}, {v})')
+    await p.context.close()
+    # a course: the content lifts away, then rises in French on the same tab
+    p = await page(b, 1280); await p.goto(BASE + 'accounting.html#learn'); await p.wait_for_timeout(900)
+    async with p.expect_event('load'):
+        await p.click('.seg.lang [data-lang=fr]'); await p.wait_for_timeout(350)
+        c = await p.evaluate("[document.documentElement.classList.contains('rh-leave'), +getComputedStyle(document.querySelector('.top')).opacity]")
+    await p.wait_for_timeout(100)
+    d = await p.evaluate("[document.documentElement.lang, document.documentElement.classList.contains('rh-arrive'), location.hash]")
+    ok(c[0] and c[1] < 1 and d == ['fr', True, '#learn'], f'language change, course: the content lifts away and rises back in French on the same tab {c} {d}')
+    await p.context.close()
+    # reduced motion: a plain reload
+    p = await page(b, 1280, reduced_motion='reduce'); await p.goto(BASE); await p.wait_for_timeout(900)
+    async with p.expect_navigation(): await p.click('.seg.lang [data-lang=fr]')
+    await p.wait_for_timeout(300)
+    ok(await p.evaluate("[document.documentElement.lang, /rh-(lang|return)/.test(document.documentElement.className)]") == ['fr', False], 'language change, reduced motion: a plain reload')
+    await p.context.close()
+
 async def courses_without_footer(b, errs):
     for site in ('accounting.html', 'ccs.html', 'sgc.html'):
         p = await page(b, 1280); await p.goto(BASE + site); await p.wait_for_timeout(500)
@@ -711,7 +790,8 @@ CHECKS = [shell_api, no_view_motion_inside_a_quiz, active_tab_fully_visible, scr
           overview_hero_and_progress,
           fa_mcq_phone_context, fa_mcq_foot_clear_of_ask, fa_mcq_focus_and_labels, fa_mcq_generator_version, fa_mcq_cards_no_stripe,
           fa_spot_result_links, no_removed_features_in_copy, ccs_headline_one_line, ccs_deck_picker,
-          hub_wip_courses, hub_pricing_view, hub_back_to_main, lang_switch_everywhere, courses_without_footer, ask_icon_centred, ask_close_smooth]
+          hub_wip_courses, hub_pricing_view, hub_back_to_main, lang_switch_everywhere, courses_without_footer, ask_icon_centred, ask_close_smooth,
+          hub_account_view, lang_switch_animated]
 
 if os.environ.get('ONLY'): CHECKS = [c for c in CHECKS if c.__name__ in os.environ['ONLY'].split(',')]   # ONLY=name,name runs just those checks
 
