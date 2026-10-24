@@ -34,14 +34,14 @@ async def hub_page(b, errs):
     ok(await p.locator('#track .dot').count() == 4, 'hub: four dots')
     ok(await p.get_attribute('#enterBtn', 'aria-label') == 'Enter Financial Accounting', 'hub starts on Financial Accounting')
     await p.click('#next'); await p.wait_for_timeout(1300)
-    ok('Societal and Global Challenges' in await p.inner_text('#live'), 'next turns to SGC')
+    ok('Business Software' in await p.inner_text('#live'), 'next turns to Business Software')
     await p.click('.seg [data-mood=day]'); await p.wait_for_timeout(100)
     ok(await p.evaluate("localStorage.getItem('rh-theme-v1')") == 'day', 'Day saved for the whole site')
     ok(await p.locator('.pricing').count() == 1, 'Pricing on the hub')
-    await p.evaluate("localStorage.setItem('rh-hub-v1', JSON.stringify({last:'ccs'}))"); await p.reload(); await p.wait_for_timeout(900)
-    ok(await p.get_attribute('#enterBtn', 'aria-label') == 'Enter Composition & Communication Skills', 'hub reopens on the last course')
-    await p.click('#enterBtn'); await p.wait_for_url('**/ccs.html', timeout=3000)
-    ok(p.url.endswith('ccs.html'), 'Enter course opens the course')
+    await p.evaluate("localStorage.setItem('rh-hub-v1', JSON.stringify({last:'fa'}))"); await p.reload(); await p.wait_for_timeout(900)
+    ok(await p.get_attribute('#enterBtn', 'aria-label') == 'Enter Financial Accounting', 'hub reopens on the last course')
+    await p.click('#enterBtn'); await p.wait_for_url('**/accounting.html', timeout=3000)
+    ok(p.url.endswith('accounting.html'), 'Enter course opens the course')
     await ctx.close()
 
 async def hub_without_webgl(errs):
@@ -135,7 +135,7 @@ async def ccs_widgets_on_base(b, errs):
     await p.goto(BASE + 'ccs.html'); await p.wait_for_timeout(500)
     ok('Geist' in await p.evaluate("getComputedStyle(document.querySelector('.ask-fab')).fontFamily")
        and await p.evaluate("getComputedStyle(document.querySelector('.ask-fab')).backdropFilter") != 'none', 'CCS: Ask AI button on the base (Geist, glass)')
-    ok(await p.evaluate("getComputedStyle(document.querySelector('.site-foot .foot-in')).borderRadius") == '30px', 'CCS: footer is the base contact block')
+    ok(await p.locator('.site-foot').count() == 0, 'CCS: no footer block (removed on every course)')
     await ctx.close()
 
 async def course_page_idle(b, errs):
@@ -222,7 +222,9 @@ async def enter_is_a_link(b, errs):
         ok(False, 'Ctrl+click opens the course in a new tab, the hub stays (no new tab)')
         if 'accounting' in p.url: await p.goto(BASE); await p.wait_for_timeout(900)   # the click navigated this tab instead
     await p.click('#prev'); await p.wait_for_timeout(1300)
-    ok(await p.get_attribute('#enterBtn', 'href') == 'ccs.html', 'the link follows the middle card')
+    ok(await p.evaluate("document.getElementById('enterBtn').hidden"), 'no link on a course that is not open yet (Political Science)')
+    await p.click('#next'); await p.wait_for_timeout(1300)
+    ok(await p.get_attribute('#enterBtn', 'href') == 'accounting.html' and not await p.evaluate("document.getElementById('enterBtn').hidden"), 'the link follows the middle card')
     await ctx.close()
 
 async def macro_not_announced(b, errs):
@@ -320,8 +322,8 @@ async def sgc_not_available(b, errs):
     await p.goto(BASE); await p.wait_for_timeout(900)
     await p.click('#next'); await p.wait_for_timeout(1300)
     live = await p.inner_text('#live')
-    ok('Societal and Global Challenges' in live and 'not available at the moment' in live.lower(), f'SGC is announced as not available ({live})')
-    ok(await p.evaluate("(e => e.hidden && getComputedStyle(e).display === 'none')(document.getElementById('enterBtn'))"), 'no Enter course on SGC')
+    ok('Business Software' in live and 'work in progress for now' in live.lower(), f'Business Software is announced as a work in progress ({live})')
+    ok(await p.evaluate("(e => e.hidden && getComputedStyle(e).display === 'none')(document.getElementById('enterBtn'))"), 'no Enter course on Business Software')
     await ctx.close()
 
 async def sgc_flat_not_available(errs):
@@ -329,8 +331,8 @@ async def sgc_flat_not_available(errs):
         b2 = await pw.chromium.launch(args=['--disable-webgl', '--disable-3d-apis'])
         p = await b2.new_page(); await p.goto(BASE); await p.wait_for_timeout(600)
         r = await p.evaluate("[...document.querySelectorAll('.hub-flat .flat-card')].map(c => [c.querySelector('h2').textContent, c.querySelector('.pill').textContent, c.querySelector('.pill').disabled === true])")
-        sgc = [x for x in r if x[0].startswith('Societal')]
-        ok(sgc and sgc[0][1] == 'Not available at the moment' and sgc[0][2], f'no WebGL: the SGC card says it is not available {sgc}')
+        bs = [x for x in r if x[0] == 'Business Software']
+        ok(bs and bs[0][1] == 'Work in progress for now' and bs[0][2], f'no WebGL: the Business Software card says it is a work in progress {bs}')
         await b2.close()
 
 async def ask_panel_grows_from_button(b, errs):

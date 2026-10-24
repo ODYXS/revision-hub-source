@@ -73,7 +73,8 @@
 
   /* ---- UI ---- */
   const icon = () => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true');
-    s.innerHTML = '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.6v.4M12 16.6h.01"/>'; return s; };
+    // a round speech bubble (centre 12, 11.5) and a question mark centred inside it
+    s.innerHTML = '<path d="M12 3a8.5 8.5 0 1 1-3.9 16.06L3.6 20.4l1.3-4.2A8.5 8.5 0 0 1 12 3z"/><path d="M9.9 9.4a2.2 2.2 0 1 1 3 2.05c-.55.27-.9.7-.9 1.3v.35M12 15.6h.01"/>'; return s; };
   const fab = el('button', { class: 'ask-fab', type: 'button', 'aria-haspopup': 'dialog', 'aria-label': `Ask the AI a question about ${NAME}` }, icon(), el('span', { class: 'ask-lbl', text: 'Ask AI' }));
   const log = el('div', { class: 'ask-log', 'aria-live': 'polite' });
   const ta = el('textarea', { rows: '1', maxlength: '500', placeholder: 'Type your question…', 'aria-label': 'Your question', dir: 'auto' });
@@ -98,12 +99,16 @@
   function open() { back = document.activeElement; panel.hidden = false; fab.hidden = true; document.documentElement.classList.add('ask-lock'); if (!log.childElementCount) intro(); showLeft(); setTimeout(() => ta.focus(), 30); track('ask-open', 'Ask AI: opened'); }
   function shut() {
     const done = () => { panel.classList.remove('ask-closing'); panel.hidden = true; fab.hidden = false; document.documentElement.classList.remove('ask-lock'); (back && back.focus ? back : fab).focus(); };
-    // the panel shrinks back into the button first, where an animation runs (the redesigned pages); otherwise it just closes
+    // the panel shrinks back into the button first, where an animation runs (the redesigned pages); otherwise it just closes.
+    // The button eases back in while the panel is still shrinking, so one hands over to the other.
     if (panel.classList.contains('ask-closing')) return;
     panel.classList.add('ask-closing');
     const a = panel.getAnimations().find(x => x.animationName === 'ask-shrink');
-    if (a) a.finished.then(done, done); else done();
+    if (!a) { done(); return; }
+    setTimeout(() => { fab.hidden = false; fab.classList.remove('ask-back'); void fab.offsetWidth; fab.classList.add('ask-back'); }, a.effect.getTiming().duration * 0.55);
+    a.finished.then(done, done);
   }
+  fab.addEventListener('animationend', e => { if (e.animationName === 'ask-fab-in') fab.classList.remove('ask-back'); });
   fab.addEventListener('click', open); close.addEventListener('click', shut);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden && !document.querySelector('.share-ov:not([hidden])')) { e.stopPropagation(); shut(); } });
   const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(120, ta.scrollHeight + 2) + 'px'; };

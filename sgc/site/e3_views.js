@@ -22,7 +22,6 @@ VIEWS.home = function () {
   return h('section', null,
     h('div', { class: 'hero' },
       h('div', { class: 'rh-hero stack', id: 'hero' },
-        h('span', { class: 'label', text: 'EDHEC BBA1 · Societal and Global Challenges · Sessions 1–6' }),
         h('h1', null, 'Think in ', h('em', { text: 'loops' }), ', not lines.'),
         h('p', { text: 'We tend to look for one cause and one fix. This course trains the opposite reflex: map the environmental, social and economic variables, sign the links, and spot the feedback loops before acting.' }),
         h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { loopsSub = 'learn'; go('loops'); } }, 'Open the causal-diagram lab'),

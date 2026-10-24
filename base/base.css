@@ -20,9 +20,8 @@ html.rh-arrive .top{animation:rh-rise .9s var(--spring) both}
 html.rh-arrive #app>.view>*{animation:rh-rise 1s var(--spring) both}
 html.rh-arrive #app>.view>:nth-child(1){animation-delay:.12s} html.rh-arrive #app>.view>:nth-child(2){animation-delay:.19s}
 html.rh-arrive #app>.view>:nth-child(3){animation-delay:.26s} html.rh-arrive #app>.view>:nth-child(n+4){animation-delay:.33s}
-html.rh-arrive .site-foot{animation:rh-rise 1s var(--spring) .4s both}
-html.rh-leave :is(.top,#app,.site-foot,.ask-fab){opacity:0;pointer-events:none;transition:opacity .38s var(--ease),translate .5s var(--ease)}
-html.rh-leave .top{translate:0 -36px} html.rh-leave #app{translate:0 -18px;transition-delay:.04s} html.rh-leave .site-foot{translate:0 24px}
+html.rh-leave :is(.top,#app,.ask-fab){opacity:0;pointer-events:none;transition:opacity .38s var(--ease),translate .5s var(--ease)}
+html.rh-leave .top{translate:0 -36px} html.rh-leave #app{translate:0 -18px;transition-delay:.04s}
 
 html.rh{
   --f-display:'Geist','Segoe UI',system-ui,sans-serif;
@@ -99,7 +98,10 @@ html.rh[data-mood="day"]{--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;-
 /* Night/Day segmented control: the ink thumb slides under the chosen mood */
 :where(.rh) .seg[role="radiogroup"]{position:relative;box-shadow:none;display:grid;grid-template-columns:1fr 1fr;flex-wrap:nowrap;gap:0;padding:0;border:0;border-radius:999px;background:none}
 :where(.rh) .seg[role="radiogroup"] .thumb{position:absolute;inset:0 auto 0 0;width:50%;border-radius:999px;background:var(--ink);transition:transform .6s var(--ease)}
-:where(.rh) .seg[role="radiogroup"].is-day .thumb{transform:translateX(100%)}
+:where(.rh) .seg[role="radiogroup"]:is(.is-day,.is-2) .thumb{transform:translateX(100%)}
+/* English / French: the full names, or EN / FR where room is short */
+:where(.rh) .seg.lang .ln-s{display:none}
+@media (max-width:600px){:where(.rh) .seg.lang .ln-l{display:none}:where(.rh) .seg.lang .ln-s{display:inline}}
 :where(.rh) .seg[role="radiogroup"] button{position:relative;z-index:3;border:0;background:transparent;border-radius:999px;padding:7px 14px;font-family:var(--f-display);font-weight:600;font-size:.88rem;cursor:pointer;
   color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px;transition:color .6s var(--ease)}
 :where(.rh) .seg[role="radiogroup"] button[aria-checked="true"]{color:var(--room)}
@@ -148,6 +150,13 @@ html.rh[data-mood="day"]{--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;-
   :where(.rh) .rh-brand{white-space:normal;align-self:center}
   :where(.rh) .rh-brand b{font-size:.84rem;line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
 }
+/* small phones: English / French joins the bar, so the controls tighten to leave the course name its room */
+@media (max-width:400px){
+  :where(.rh) .rh-top{gap:6px;padding:4px}
+  :where(.rh) .rh-top .pill{padding:8px 9px}
+  :where(.rh) .rh-top .seg[role="radiogroup"] button{padding:7px 7px}
+  :where(.rh) .rh-brand b{font-size:.8rem}
+}
 /* dialogs (floating glass, nearly opaque so text stays easy to read) and the share dialog of the course sites */
 :where(.rh) .share-ov{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;
   background:color-mix(in oklab, var(--room) 55%, transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -170,20 +179,6 @@ html.rh[data-mood="day"]{--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;-
 @media (max-width:480px){:where(.rh) .share-row{flex-direction:column}}
 
 /* creator footer of the course sites: a centred block of content glass, like the hub's contact */
-:where(.rh) .site-foot{margin-top:56px;padding:0 0 calc(8px + env(safe-area-inset-bottom,0px));color:var(--muted)}
-:where(.rh) .site-foot .foot-in{max-width:760px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;border-radius:30px;padding:26px 24px;background:var(--card);box-shadow:var(--card-shadow)}
-:where(.rh) .foot-who{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
-:where(.rh) .foot-who b{color:var(--ink);font-family:var(--f-display);font-weight:600;letter-spacing:-.035em;font-size:1.45rem;line-height:1.15}
-:where(.rh) .foot-who span{font-size:.93rem}
-:where(.rh) .foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-width:0}
-:where(.rh) .foot-links a,:where(.rh) .foot-links .share-go{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 18px;border:0;border-radius:999px;cursor:pointer;
-  font-family:var(--f-display);font-weight:600;font-size:.92rem;text-decoration:none;max-width:100%;overflow-wrap:anywhere;
-  color:var(--ink);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);transition:transform .5s var(--soft-spring), background-color .45s var(--ease)}
-:where(.rh) .foot-links a:hover{background:var(--glass-hi);transform:translateY(-1px)}
-:where(.rh) .foot-links .share-go{color:#fff;background:var(--accent-fill);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
-:where(.rh) .foot-links .share-go:hover{background:color-mix(in oklab, var(--accent-fill) 88%, #fff);transform:translateY(-1px)}
-:where(.rh) .foot-links svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:600px){:where(.rh) .foot-links{flex-direction:column;width:100%}:where(.rh) .foot-links a,:where(.rh) .foot-links .share-go{width:100%}}
 
 /* tiles and chips of the course sites (answer options, drill tiles, filter chips, case dots): the pills' iridescent
    rim, shown on hover only */

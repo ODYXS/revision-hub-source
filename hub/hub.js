@@ -1,21 +1,25 @@
 // Revision Hub room: a WebGL corridor of courses (the middle card faces you, its neighbours melt into the
-// screen corners), the course dock, Night/Day through RH.theme, and the Review & Contact view.
+// screen corners), the course dock, Night/Day through RH.theme, and two views laid over the melted room:
+// Review & Contact (#reviews) and Pricing (#pricing).
 // Without WebGL the same room shows flat glass cards side by side.
 (() => {
   const $ = id => document.getElementById(id);
   const COURSES = [
-    { id: 'ccs', course: 'Composition & Communication Skills', color: '#3d5cff', href: 'ccs.html' },
+    // Political Science and Business Software take the places of CCS and SGC; ccs.html and sgc.html stay online, unlinked
+    { id: 'pol', course: 'Political Science', color: '#3d5cff', href: null, soon: 'Work in progress for now' },
     { id: 'fa', course: 'Financial Accounting', color: '#0f9d6b', href: 'accounting.html' },
-    { id: 'sgc', course: 'Societal and Global Challenges', color: '#c23a7c', href: null, soon: 'Not available at the moment' },   // hidden for now: sgc.html stays online
+    { id: 'bs', course: 'Business Software', color: '#c23a7c', href: null, soon: 'Work in progress for now' },
     { id: 'macro', course: 'Macroeconomics', color: '#d99a1e', href: null, soon: 'Coming soon' },
   ];
+  // the cards are painted, out of reach of the page translation: they ask for the visitor's language (i18n/i18n.js)
+  const shown = s => window.uiT ? window.uiT(s) : s;
   const MOODS = {
     night: { room: '#0a0d1a', ink: '#f1f3fb', muted: '#a3abc6', day: 0 },
     day:   { room: '#e6e9f1', ink: '#10152a', muted: '#4f5873', day: 1 },
   };
   const LAST = 'rh-hub-v1';
   const N = COURSES.length, PAD = 48, BTN_H = 48;
-  const root = document.documentElement, stage = $('stage'), more = $('more'), cv = $('gl'), enterBtn = $('enterBtn'), live = $('live'), flatRow = $('flat');
+  const root = document.documentElement, stage = $('stage'), more = $('more'), pricing = $('pricing'), cv = $('gl'), enterBtn = $('enterBtn'), live = $('live'), flatRow = $('flat');
   const reduce = RH.reduced;
   root.dataset.view = 'hub';
   if (navigator.userAgentData && navigator.userAgentData.brands.some(b => /Chromium/.test(b.brand))) root.classList.add('refract');
@@ -80,7 +84,7 @@
     let fs = Math.round(Math.min(w * 0.15, 56));
     for (; fs > 18; fs--) {
       titleFont(c, fs);
-      if (COURSES.every(k => { const ls = wrapText(c, k.course, inner); return ls.every(l => c.measureText(l).width <= inner) && ls.length * fs * 1.08 <= room * 0.82; })) break;
+      if (COURSES.every(k => { const ls = wrapText(c, shown(k.course), inner); return ls.every(l => c.measureText(l).width <= inner) && ls.length * fs * 1.08 <= room * 0.82; })) break;
     }
     plainFont(c); return fs;
   }
@@ -118,12 +122,12 @@
     c.fillStyle = g; c.fillRect(-ext, -ext, w + 2 * ext, h + 2 * ext);
     // subject name, centred in the space above the button
     titleFont(c, fs);
-    const lines = wrapText(c, k.course, w * 0.84), lh = fs * 1.08;
+    const lines = wrapText(c, shown(k.course), w * 0.84), lh = fs * 1.08;
     let y = bp + (titleRoom(h, bp) - lines.length * lh) / 2;
     c.textAlign = 'center'; c.textBaseline = 'top'; c.fillStyle = md.ink;
     for (const l of lines) { c.fillText(l, w / 2, y); y += lh; }
     plainFont(c);
-    drawPill(c, bp, h - bp - BTN_H, w - 2 * bp, BTN_H, k.href ? 'Enter course' : k.soon, md, !!k.href);
+    drawPill(c, bp, h - bp - BTN_H, w - 2 * bp, BTN_H, shown(k.href ? 'Enter course' : k.soon), md, !!k.href);
     c.textAlign = 'left';
   }
 
@@ -329,7 +333,7 @@ void main(){
     active = a;
     const k = COURSES[a];
     dots.forEach((d, i) => d.setAttribute('aria-current', i === a ? 'true' : 'false'));
-    enterBtn.hidden = !k.href;   // Macroeconomics and SGC: the card's own label shows (Coming soon / Not available), nothing to enter
+    enterBtn.hidden = !k.href;   // the courses not open yet: the card's own label shows (Work in progress / Coming soon), nothing to enter
     if (k.href) enterBtn.href = k.href;
     enterBtn.setAttribute('aria-label', 'Enter ' + k.course);
     root.style.setProperty('--rh-accent', k.color);
@@ -408,24 +412,29 @@ void main(){
     const dx = e.clientX - G.W / 2;
     if (Math.abs(dx) > G.Wb / 2 + G.gap / 2) step(Math.sign(dx));
   }, true);
-  document.querySelector('.pricing').addEventListener('click', e => e.preventDefault());
 
-  // ---------- views: the room melts, the reviews surface on top (no page scroll in between) ----------
+  // ---------- views: the room melts, Review & Contact or Pricing surfaces on top (no page scroll in between) ----------
+  const PANES = { more, pricing }, BACK = { more: 'backUp', pricing: 'priceBack' };
   function showView(v, instant) {
-    if (root.dataset.view === v) return;
+    const was = root.dataset.view;
+    if (was === v) return;
     root.dataset.view = v;
-    const toMore = v === 'more';
-    stage.inert = toMore; more.inert = !toMore;
-    // going down: the room pushes in and melts while the reviews wait; coming back: the reviews sink away first
-    if (instant) { dis = toMore ? 1 : 0; melt = null; }
-    else melt = { t0: performance.now() + (toMore ? 0 : 250), dur: toMore ? 1000 : 1200, from: dis, to: toMore ? 1 : 0 };
-    if (toMore) more.scrollTop = 0;
+    const away = v !== 'hub';
+    stage.inert = away;
+    for (const k in PANES) PANES[k].inert = k !== v;
+    // going to a view: the room pushes in and melts while the view waits; coming back: the view sinks away first.
+    // From one view to the other the room stays melted.
+    if (instant) { dis = away ? 1 : 0; melt = null; }
+    else if (away !== (was !== 'hub')) melt = { t0: performance.now() + (away ? 0 : 250), dur: away ? 1000 : 1200, from: dis, to: away ? 1 : 0 };
+    if (away) PANES[v].scrollTop = 0;
     wake();
-    if (!instant) setTimeout(() => (toMore ? $('backUp') : $('down')).focus({ preventScroll: true }), reduce ? 0 : toMore ? 900 : 1400);
+    if (!instant) setTimeout(() => (away ? $(BACK[v]) : was === 'pricing' ? $('pricingLink') : $('down')).focus({ preventScroll: true }), reduce ? 0 : away ? 900 : 1400);
   }
-  // cascade order for the reviews view: in from the top, out from the bottom
-  const anim = [...more.querySelectorAll('[data-anim]')];
-  anim.forEach((el, i) => { el.style.setProperty('--i', i); el.style.setProperty('--k', anim.length - 1 - i); });
+  // cascade order inside each view: in from the top, out from the bottom
+  for (const k in PANES) {
+    const anim = [...PANES[k].querySelectorAll('[data-anim]')];
+    anim.forEach((el, i) => { el.style.setProperty('--i', i); el.style.setProperty('--k', anim.length - 1 - i); });
+  }
 
   // Enter course: the button squashes and bounces, an iridescent ring and droplets fly off, and a liquid
   // ring runs through the room from the click point; then the course opens.
@@ -477,16 +486,19 @@ void main(){
       melt = { t0: performance.now() + 250, dur: 1200, from: 1, to: 0 }; wake();
     }));
   }
-  // #reviews is the Review & Contact view: a link or a reload opens it, and the browser Back button closes it
+  // #reviews is the Review & Contact view, #pricing the Pricing view: a link or a reload opens them, and the browser Back
+  // button closes them
   let pushed = false;
-  addEventListener('hashchange', () => showView(location.hash === '#reviews' ? 'more' : 'hub'));
+  const viewOf = h => h === '#reviews' ? 'more' : h === '#pricing' ? 'pricing' : 'hub';
+  addEventListener('hashchange', () => showView(viewOf(location.hash)));
   $('down').onclick = () => { pushed = true; location.hash = 'reviews'; };
+  $('pricingLink').addEventListener('click', e => { e.preventDefault(); if (root.dataset.view !== 'pricing') { pushed = true; location.hash = 'pricing'; } });
   const backToRoom = () => {
     if (pushed) { pushed = false; history.back(); return; }
     history.replaceState(null, '', location.pathname + location.search); showView('hub');
   };
-  $('backUp').onclick = backToRoom;
-  addEventListener('keydown', e => { if (e.key === 'Escape' && root.dataset.view === 'more') backToRoom(); });
+  $('backUp').onclick = backToRoom; $('priceBack').onclick = backToRoom;
+  addEventListener('keydown', e => { if (e.key === 'Escape' && root.dataset.view !== 'hub' && !document.querySelector('.fb-ov')) backToRoom(); });
 
   const shareBtn = $('hubShare'), shareMsg = $('hubMsg');
   shareBtn.addEventListener('click', async () => {
@@ -507,6 +519,7 @@ void main(){
     fade = { t0: performance.now(), from: mixT, to }; wake();
   });
   RH.mountThemeControl($('themeHost'));
+  RH.mountLangControl($('langHost'));
 
   // ---------- render loop: follows the screen's refresh rate; sleeps once the room is still or melted ----------
   const K = 46, C = 2 * Math.sqrt(K), NROOM = unit(MOODS.night.room), DROOM = unit(MOODS.day.room);
@@ -555,7 +568,7 @@ void main(){
   // ---------- start: positions at once, the room as soon as WebGL is up, the cards once the fonts are in ----------
   place();
   setActive(mod(START));
-  if (location.hash === '#reviews') showView('more', true);
+  if (viewOf(location.hash) !== 'hub') showView(viewOf(location.hash), true);
   try { initGL(); sizeGL(); } catch (e) { gl = null; goFlat(); }
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); ready = false; goFlat(); });
   cv.addEventListener('webglcontextrestored', () => {
@@ -569,4 +582,6 @@ void main(){
   Promise.race([fontsIn, new Promise(r => setTimeout(r, 2500))]).then(() => { buildAtlases(); wake(); });
   // if the fonts arrive after the time limit, paint the cards again with them
   fontsIn.then(() => { if (ready) { buildAtlases(); wake(); } });
+  // the French dictionary can arrive after the first paint
+  addEventListener('i18n:ready', () => { if (ready) { buildAtlases(); wake(); } });
 })();

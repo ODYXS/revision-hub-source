@@ -49,7 +49,7 @@ PACKAGE_JSON = '''{
 '''
 I18N_LANGS = ['fr']   # dictionaries in i18n/out/ (also ready: es it ko zh nl tr ar)
 I18N_VER = datetime.datetime.now().strftime('%Y%m%d%H%M')
-I18N_ON = False  # interface translation switched off (English only)
+I18N_ON = True   # English / French switch on every page (French dictionary in i18n/out/fr.json)
 def i18n_block():
     if not I18N_ON: return ''
     css = (ROOT / 'i18n' / 'i18n.css').read_text(encoding='utf-8'); js = (ROOT / 'i18n' / 'i18n.js').read_text(encoding='utf-8')
@@ -89,8 +89,13 @@ def build():
     if I18N_ON:
         (PUB / 'i18n').mkdir()
         for lg in I18N_LANGS:
+            # the old interface dictionary (i18n/out/<lang>.json), then the current one, split by area in i18n/<lang>/*.json
+            d = {}
             f = ROOT / 'i18n' / 'out' / f'{lg}.json'
-            if f.exists(): shutil.copy(f, PUB / 'i18n' / f'{lg}.json')
+            if f.exists(): d.update(json.loads(f.read_text(encoding='utf-8')))
+            for part in sorted((ROOT / 'i18n' / lg).glob('*.json')) if (ROOT / 'i18n' / lg).is_dir() else []:
+                d.update(json.loads(part.read_text(encoding='utf-8')))
+            (PUB / 'i18n' / f'{lg}.json').write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     shutil.copy(ROOT / 'ask' / 'ask.mjs', FN / 'ask.mjs')
     RV = OUT / 'netlify' / 'functions' / 'reviews'; RV.mkdir(parents=True)
     shutil.copy(ROOT / 'fb' / 'reviews.mjs', RV / 'reviews.mjs')

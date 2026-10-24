@@ -87,7 +87,10 @@ html.rh .ask-send{border-radius:999px;padding:10px 16px;background:var(--accent-
 /* opening: the panel grows out of the button in the bottom-left corner; closing shrinks it back */
 html.rh .ask-panel{transform-origin:28px calc(100% - 24px)}
 html.rh .ask-panel:not([hidden]){animation:ask-grow .5s var(--soft-spring)}
-html.rh .ask-panel.ask-closing{animation:ask-shrink .22s var(--ease) forwards}
+html.rh .ask-panel.ask-closing{animation:ask-shrink .38s cubic-bezier(.5,0,.75,.35) forwards;pointer-events:none;will-change:transform,opacity}
+html.rh .ask-fab.ask-back{animation:ask-fab-in .45s var(--soft-spring)}
 @keyframes ask-grow{from{opacity:0;transform:translateY(18px) scale(.3)}60%{opacity:1}}
-@keyframes ask-shrink{to{opacity:0;transform:translateY(14px) scale(.4)}}
-@media (prefers-reduced-motion:reduce){html.rh .ask-fab::before{animation:none}html.rh .ask-fab{transition:none}html.rh .ask-panel:not([hidden]),html.rh .ask-panel.ask-closing{animation:none}}
+/* closing: the panel speeds up into the button (the reverse of opening) and fades in its last stretch */
+@keyframes ask-shrink{55%{opacity:1}to{opacity:0;transform:translateY(16px) scale(.24)}}
+@keyframes ask-fab-in{from{opacity:0;transform:scale(.7)}}
+@media (prefers-reduced-motion:reduce){html.rh .ask-fab::before{animation:none}html.rh .ask-fab{transition:none}html.rh .ask-panel:not([hidden]),html.rh .ask-panel.ask-closing,html.rh .ask-fab.ask-back{animation:none}}

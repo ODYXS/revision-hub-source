@@ -60,6 +60,39 @@
     return seg;
   }
 
+  // English / French: the same pill as Night / Day. The choice is saved (ui-lang) and the page reloads in that language
+  // (i18n/i18n.js translates it). The default is English.
+  const LANG_KEY = 'ui-lang';
+  const lang = () => {
+    if (window.UI_LANG === 'fr' || window.UI_LANG === 'en') return window.UI_LANG;
+    try { return localStorage.getItem(LANG_KEY) === 'fr' ? 'fr' : 'en'; } catch (e) { return 'en'; }
+  };
+  function mountLangControl(host) {
+    const seg = document.createElement('div'), cur = lang();
+    seg.className = 'seg lang' + (cur === 'fr' ? ' is-2' : ''); seg.setAttribute('role', 'radiogroup'); seg.setAttribute('aria-label', 'Language');
+    seg.innerHTML = '<span class="thumb" aria-hidden="true"></span>' +
+      '<button type="button" role="radio" data-lang="en" aria-label="English"><span class="ln-l">English</span><span class="ln-s" aria-hidden="true">EN</span></button>' +
+      '<button type="button" role="radio" data-lang="fr" aria-label="French"><span class="ln-l">French</span><span class="ln-s" aria-hidden="true">FR</span></button>';
+    const btns = [...seg.querySelectorAll('button')];
+    btns.forEach(b => b.setAttribute('aria-checked', String(b.dataset.lang === cur)));
+    const choose = c => {
+      if (c === cur) return;
+      try { localStorage.setItem(LANG_KEY, c); } catch (e) {}
+      seg.classList.toggle('is-2', c === 'fr');   // the thumb slides over, then the page reloads in the new language
+      setTimeout(() => {
+        const u = new URL(location.href);
+        if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); location.replace(u.href); } else location.reload();
+      }, reduced ? 0 : 280);
+    };
+    seg.addEventListener('click', e => { const b = e.target.closest('button[data-lang]'); if (b) choose(b.dataset.lang); });
+    seg.addEventListener('keydown', e => {
+      const c = e.key === 'ArrowLeft' ? 'en' : e.key === 'ArrowRight' ? 'fr' : null;
+      if (c) { e.preventDefault(); choose(c); }
+    });
+    host.append(seg);
+    return seg;
+  }
+
   // The course bubble: a jelly of the course colour that springs under the active item,
   // stretches while it travels and wobbles when it lands.
   const lighten = c => {
@@ -146,12 +179,12 @@
 
   // ---------- course shell ----------
   // One call wires a course page's header: the shared Night/Day control (seeded once from the site's old choice),
-  // the tabs dock with its bubble and edge fades, the hub's memory of this course and All courses.
+  // English / French, the tabs dock with its bubble and edge fades, the hub's memory of this course and All courses.
   // show() marks the active tab, keeps it clear of the edge fades, and lets a new view rise in when the tab changes.
   function shell({ course, color, legacyTheme, hero }) {
     theme.seed(legacyTheme);
     const tabs = document.getElementById('tabs'), host = document.getElementById('themeHost');
-    if (host) mountThemeControl(host);
+    if (host) { mountLangControl(host); mountThemeControl(host); }
     const jelly = tabs && bubble(tabs);
     if (tabs) scrollFades(tabs);
     try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: course })); } catch (e) {}
@@ -179,5 +212,5 @@
     };
   }
 
-  window.RH = { theme, mountThemeControl, bubble, scrollFades, go, arrival, shell, pick, reduced };
+  window.RH = { theme, mountThemeControl, mountLangControl, bubble, scrollFades, go, arrival, shell, pick, reduced };
 })();

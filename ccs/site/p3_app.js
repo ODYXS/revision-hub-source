@@ -94,7 +94,6 @@ function viewToday() {
   const stat = (v, l) => h('span', null, h('b', { text: v }), ' ' + l);
   return h('section', null,
     h('div', { class: 'rh-hero wide stack', id: 'hero' },
-      h('span', { class: 'label', text: 'EDHEC BBA1 · Composition & Communication Skills' }),
       h('h1', null, 'Writing ', ins, ' thought.'),
       h('p', { text: 'Learn the sessions and the grammar sheets, check yourself with flashcards and a 50-question mock MCQ, and train for the final essay. Your progress stays in this browser.' }),
       h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { pendingMock = true; go('quiz'); } }, 'Start a mock MCQ'),

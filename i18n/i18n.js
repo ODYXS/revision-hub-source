@@ -1,6 +1,7 @@
 (() => {
-  /* Interface translation: swaps known interface strings for the chosen language.
-     Course content (questions, cards, cases, account names) is never in the dictionary, so it stays in English. */
+  /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
+     the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
+     Text written by visitors (reviews, Ask AI answers, typed answers) is never touched. */
   const LANGS = [['en', 'English'], ['fr', 'Français']];
   const VER = document.currentScript && document.currentScript.dataset.ver || '1';
   const KEY = 'ui-lang', root = document.documentElement;
@@ -10,33 +11,15 @@
   function pick() {
     const q = (location.search.match(/[?&]lang=([a-z]{2})/) || [])[1]; if (q && codes.includes(q)) { set(KEY, q); return q; }
     const s = get(KEY); if (s && codes.includes(s)) return s;
-    for (const l of navigator.languages || [navigator.language || 'en']) { const c = String(l).slice(0, 2).toLowerCase(); if (codes.includes(c)) return c; }
-    return 'en';
+    return 'en';   // English unless the visitor chose French
   }
   const LANG = pick();
   window.UI_LANG = LANG;
   root.lang = LANG === 'xx' ? 'en' : LANG;
+  /* for text the page draws itself (the hub's cards are painted in WebGL): uiT(english) gives the shown text */
+  window.uiT = s => s;
 
-  /* ---------- language menu ---------- */
-  function menuButton() {
-    const host = document.querySelector('.topbtns') || document.querySelector('.share-hub'); if (!host || document.querySelector('.lang-btn')) return;
-    const cur = LANGS.find(l => l[0] === LANG) || ['xx', 'Test'];
-    const wrap = document.createElement('span'); wrap.className = 'lang-wrap';
-    const btn = document.createElement('button'); btn.type = 'button'; btn.className = (host.classList.contains('topbtns') ? 'themebtn ' : 'hubshare ') + 'lang-btn';
-    btn.setAttribute('aria-haspopup', 'menu'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Language: ' + cur[1]); btn.dataset.noi18n = '';
-    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="lang-code"></span>';
-    btn.querySelector('.lang-code').textContent = cur[0].toUpperCase();
-    const menu = document.createElement('div'); menu.className = 'lang-menu'; menu.hidden = true; menu.setAttribute('role', 'menu'); menu.dataset.noi18n = '';
-    LANGS.forEach(([c, n]) => { const it = document.createElement('button'); it.type = 'button'; it.setAttribute('role', 'menuitemradio'); it.setAttribute('aria-checked', String(c === LANG)); it.lang = c; if (c === 'ar') it.dir = 'rtl';
-      it.textContent = n; it.addEventListener('click', () => { set(KEY, c); const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); location.replace(u.pathname + u.search + u.hash); } else location.reload(); }); menu.append(it); });
-    const close = () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
-    btn.addEventListener('click', e => { e.stopPropagation(); menu.hidden = !menu.hidden; btn.setAttribute('aria-expanded', String(!menu.hidden)); if (!menu.hidden) (menu.querySelector('[aria-checked="true"]') || menu.firstChild).focus(); });
-    document.addEventListener('click', e => { if (!wrap.contains(e.target)) close(); });
-    wrap.addEventListener('keydown', e => { if (e.key === 'Escape') { close(); btn.focus(); } if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const it = [...menu.children], i = it.indexOf(document.activeElement); it[(i + (e.key === 'ArrowDown' ? 1 : -1) + it.length) % it.length].focus(); } });
-    wrap.append(btn, menu);
-    const theme = host.querySelector('#themeBtn'); if (theme) host.insertBefore(wrap, theme); else host.append(wrap);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', menuButton); else menuButton();
+  /* the English / French switch is RH.mountLangControl (base/base.js) */
   if (LANG === 'en') return;
 
   /* ---------- dictionary ---------- */
@@ -59,14 +42,20 @@
     TPL.push({ re: /^(.+?) · (\d+ \/ \d+)$/, order: [0, 1], plural: new Set(), tr: '{0} · {1}', len: 0 });
     TPL.sort((a, b) => b.len - a.len);
   }
-  function tr(text) {
-    const n = norm(text); if (!n || n.length > 600) return null;
+  // a value caught by a pattern is itself translated (an account name, a month, a nested sentence)
+  function tr(text, depth = 0) {
+    const n = norm(text); if (!n || n.length > 1200) return null;
     const hit = EXACT.get(n); if (hit != null) return hit;
-    if (!/[A-Za-z]/.test(n)) return null;
+    if (!/[A-Za-z]/.test(n) || depth > 3) return null;
     for (const t of TPL) {
       const m = n.match(t.re); if (!m) continue;
       const vals = {}; t.order.forEach((k, i) => { vals[k] = m[i + 1]; });
-      return t.tr.replace(/\{(\d)\}/g, (_, k) => vals[k] != null ? (t.plural.has(+k) ? '' : (EXACT.get(norm(vals[k])) ?? vals[k])) : '');
+      return t.tr.replace(/\{(\d)\}/g, (_, k) => vals[k] != null ? (t.plural.has(+k) ? '' : (tr(vals[k], depth + 1) ?? vals[k])) : '');
+    }
+    // labels joined with " · " (a case's kind and period, a tag line): each piece on its own
+    if (n.includes(' · ')) {
+      const ps = n.split(' · '), out = ps.map(p => tr(p, depth + 1));
+      if (out.some(x => x != null)) return ps.map((p, i) => out[i] ?? p).join(' · ');
     }
     return null;
   }
@@ -83,7 +72,7 @@
     done.set(node, out); node.nodeValue = out;
     if (LANG === 'ar' && node.parentElement && !node.parentElement.hasAttribute('dir')) node.parentElement.setAttribute('dir', 'auto');
   }
-  const ATTRS = ['placeholder', 'aria-label', 'title'];
+  const ATTRS = ['placeholder', 'aria-label', 'title', 'label'];
   const doneAttr = new WeakMap();
   /* attributes: textareas and inputs keep their typed text, but their placeholder / label are interface */
   const ASKIP = 'script,style,[data-noi18n],.fb-rev';
@@ -105,13 +94,16 @@
   }
   function start(dict) {
     compile(dict);
+    window.uiT = s => tr(s) ?? s;
     const go = () => {
+      if (document.title) document.title = tr(document.title) ?? document.title;
       walk(document.body); reveal();
       new MutationObserver(ms => { for (const m of ms) {
         if (m.type === 'childList') m.addedNodes.forEach(walk);
         else if (m.type === 'characterData') textNode(m.target);
         else if (m.type === 'attributes') attrs(m.target);
       } }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+      dispatchEvent(new Event('i18n:ready'));
     };
     if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
   }

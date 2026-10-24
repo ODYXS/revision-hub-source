@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Revision Hub</title>
-<meta name="description" content="Interactive revision sites for three EDHEC courses: Composition & Communication Skills, Societal and Global Challenges, Financial Accounting.">
+<meta name="description" content="Interactive revision sites for EDHEC courses: Financial Accounting now, Political Science and Business Software on the way.">
 <meta property="og:title" content="Revision Hub">
-<meta property="og:description" content="Flashcards, quizzes, mock MCQs and exercises for three EDHEC courses. Free, works on phone and computer.">
+<meta property="og:description" content="Full cases, MCQs, flashcards and exercises for EDHEC courses. Free, works on phone and computer.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0a0d1a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315203b'/%3E%3Cpath d='M18 44V20h12a8 8 0 0 1 0 16H18m14 0 10 8' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -23,11 +23,14 @@
   </filter>
 </svg>
 
-<nav class="topdock lg" aria-label="Display and pricing">
+<nav class="topdock lg" aria-label="Site menu">
+  <button class="back-main" type="button" aria-disabled="true" title="Coming soon">Back to Main</button>
+  <span class="sep" aria-hidden="true"></span>
   <div class="theme-host" id="themeHost"></div>
   <span class="sep" aria-hidden="true"></span>
-  <a class="pricing" href="#">Pricing</a>
+  <a class="pricing" id="pricingLink" href="#pricing">Pricing</a>
 </nav>
+<div class="langdock lg" id="langHost"></div>
 
 <main>
 <section class="stage" id="stage" tabindex="0" aria-roledescription="carousel" aria-label="Courses">
@@ -64,6 +67,42 @@
       <p class="updated">Last updated {{UPDATED}}</p>
     </footer>
     <p class="official" data-anim>A student project to help with revision. Not an official EDHEC website.</p>
+  </div>
+</section>
+
+<section class="more" id="pricing" aria-label="Pricing" inert>
+  <div class="more-in">
+    <button class="pill lg irid" id="priceBack" type="button" data-anim><span>Back to Course</span></button>
+    <div class="price-head" data-anim>
+      <h2>Pricing</h2>
+      <p>Everything on the hub is free today. A Premium Plan is on the way.</p>
+    </div>
+    <div class="plans">
+      <article class="plan lg" data-anim>
+        <h3>Free Plan</h3>
+        <p class="plan-price"><b>€0</b><span>free for every student</span></p>
+        <ul>
+          <li>Every course on the hub</li>
+          <li>Full cases, MCQs, flashcards and quizzes</li>
+          <li>Ask AI: 30 questions a day</li>
+          <li>Your progress saved on this device</li>
+        </ul>
+        <button class="pill lg plan-cta" type="button" disabled>Your current plan</button>
+      </article>
+      <article class="plan premium lg irid" data-anim>
+        <h3>Premium Plan</h3>
+        <p class="plan-price"><b>Soon</b><span>price to be announced</span></p>
+        <ul>
+          <li>Everything in the Free Plan</li>
+          <li>Unlimited Ask AI questions</li>
+          <li>Timed exam simulations with a full report</li>
+          <li>Your progress on all your devices</li>
+          <li>New courses before everyone else</li>
+        </ul>
+        <button class="pill lg plan-cta" type="button" disabled>Coming soon</button>
+      </article>
+    </div>
+    <p class="official" data-anim>Nothing is charged today. Plans and prices may change.</p>
   </div>
 </section>
 </main>

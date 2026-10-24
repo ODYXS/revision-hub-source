@@ -264,7 +264,7 @@ kbd{font-family:var(--f-mono);font-size:.75rem;border:1px solid var(--rule-stron
 main#app{min-height:62vh}
 </style>
 
-<header class="top">
+<header class="top" data-share-fallback="https://claude.ai/artifact/L8VebSbJrgHqJsZbpG1pY7" data-share-title="SGC Loop Lab">
   <div class="rh-top lg">
     <a class="pill lg rh-back" href="./" data-hub aria-label="All courses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="rh-t">All courses</span></a>
     <div class="rh-brand"><svg class="loopmark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 0 1 12.2-4.7" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><path d="M19 12a7 7 0 0 1-12.2 4.7" fill="none" stroke="var(--env)" stroke-width="2.4" stroke-linecap="round"/><path d="M17.6 3.6l-.2 4.1-4-.6" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.4 20.4l.2-4.1 4 .6" fill="none" stroke="var(--env)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>SGC Loop Lab</b><span>Societal and Global Challenges</span></div>
@@ -282,20 +282,9 @@ main#app{min-height:62vh}
   </nav>
 </header>
 <main class="wrap" id="app"></main>
-<footer class="site-foot" data-share-fallback="https://claude.ai/artifact/L8VebSbJrgHqJsZbpG1pY7" data-share-title="SGC Loop Lab">
-  <div class="wrap foot-in">
-    <div class="foot-who"><b>Created by Zadig Colin</b><span>Questions, a mistake spotted or an idea? Contact me.</span></div>
-    <nav class="foot-links" aria-label="Contact the creator">
-      <button class="share-go" type="button" data-share-open><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.3 10.7l7.4-4M8.3 13.3l7.4 4"/></svg>Share this site</button>
-      <a href="https://www.linkedin.com/in/zadig-colin" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg>LinkedIn</a>
-      <a href="mailto:zadig.colin@edhec.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>zadig.colin@edhec.com</a>
-      <a href="https://www.instagram.com/zadig.cln/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Instagram @zadig.cln</a>
-    </nav>
-  </div>
-</footer>
 <script data-site>
 (() => {
-  const foot = document.querySelector('.site-foot'); if (!foot) return;
+  const foot = document.querySelector('[data-share-title]'); if (!foot) return;   // the share link and title sit on the top bar
   const title = foot.getAttribute('data-share-title') || document.title || 'Revision site';
   const hosted = /^https?:$/.test(location.protocol) && !/claude/i.test(location.hostname) && !!document.querySelector('[data-hub]');
   const url = hosted ? location.origin + location.pathname.replace(/[^/]*$/, '') : (foot.getAttribute('data-site-url') || foot.getAttribute('data-share-fallback') || '');

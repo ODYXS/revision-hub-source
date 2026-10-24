@@ -67,7 +67,6 @@ VIEWS.home = function () {
   const stat = (v, l) => h('span', null, h('b', { text: v }), ' ' + l);
   return h('section', null,
     h('div', { class: 'rh-hero wide stack', id: 'hero' },
-      h('span', { class: 'label', text: 'EDHEC BBA1 · Financial Accounting' }),
       h('h1', null, 'Every ', h('em', { text: 'debit' }), ' has a ', h('b', { text: 'credit' }), '.'),
       h('p', { text: 'Learn the rules chapter by chapter, then practise on ten full cases and on the exam-format MCQ. Every exercise is scored, and your progress stays in this browser.' }),
       h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => go('full') }, 'Start a full case'),
@@ -927,7 +926,7 @@ VIEWS.mcq = function () {
       const head = bs ? 'Balance sheet at 31 December' : `Transaction ${q.tn} · ${C.T[q.tn - 1].m}`;
       const mine = st.ans[k], state = !done ? '' : mine == null ? ' skip' : isRight(k) ? ' ok' : ' no';
       const id = 'mq-' + k, opts = h('div', { class: 'opts', role: 'group', 'aria-labelledby': `${id}-n ${id}-r ${id}-q` }, q.opts.map((o, j) => {
-        const b = h('button', { class: 'opt', type: 'button', 'aria-pressed': String(mine === o), disabled: done, onclick: () => choose(k, o, opts) },
+        const b = h('button', { class: 'opt', type: 'button', 'data-o': o, 'aria-pressed': String(mine === o), disabled: done, onclick: () => choose(k, o, opts) },
           h('span', { class: 'k', text: 'ABCDE'[j] }), h('span', { class: 'grow', text: o }));
         if (!done) { if (mine === o) b.classList.add('picked'); }
         else if (o === q.a) { b.classList.add('right'); b.append(h('span', { class: 'tag-ok', text: mine === o ? '✓ Your answer' : '✓ Right answer' })); }
@@ -949,7 +948,8 @@ VIEWS.mcq = function () {
     function choose(k, o, opts) {
       if (st.done) return;
       st.ans[k] = o; save();
-      opts.querySelectorAll('.opt').forEach(b => { const on = b.querySelector('.grow').textContent === o; b.classList.toggle('picked', on); b.setAttribute('aria-pressed', String(on)); });
+      // the option's own value, not its text (the text may be shown in French)
+      opts.querySelectorAll('.opt').forEach(b => { const on = b.dataset.o === o; b.classList.toggle('picked', on); b.setAttribute('aria-pressed', String(on)); });
       showCount();
     }
     const foot = h('div', { class: 'mq-foot' });

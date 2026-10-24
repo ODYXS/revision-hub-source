@@ -164,7 +164,7 @@ async def course_shell(b, site, name, n_tabs, view, course):
     p = await page(b, 1280); await p.goto(BASE + site); await p.wait_for_timeout(700)
     ok(await p.locator('html.rh').count() == 1 and await p.locator('.rh-top .rh-back[href="./"]').count() == 1 and await p.locator('#tabs.dock .tab[data-view]').count() == n_tabs,
        f'{name}: on the base, with the top bar and the tabs dock')
-    ok(await p.locator('#themeBtn').count() == 0 and await p.locator('#themeHost .seg[role=radiogroup]').count() == 1, f'{name}: Night/Day control replaces the old theme button')
+    ok(await p.locator('#themeBtn').count() == 0 and await p.locator('#themeHost .seg[role=radiogroup]:not(.lang)').count() == 1, f'{name}: Night/Day control replaces the old theme button')
     await p.evaluate(f"location.hash='{view}'"); await p.wait_for_timeout(900)
     d = await bubble_under(p, view)
     ok(d <= 4, f'{name}: bubble sits under the active tab ({d:.1f}px)')
@@ -232,8 +232,8 @@ async def enter_morph(b, course, url, name):
     ok(await p.evaluate("sessionStorage.getItem('arrived')") == 'true', f'{name}: and the page rises in with the cascade')
     await p.context.close()
 
-async def ccs_enter_morph(b, errs):
-    await enter_morph(b, 'ccs', 'ccs.html', 'CCS')
+async def fa_enter_morph(b, errs):
+    await enter_morph(b, 'fa', 'accounting.html', 'Accounting')
 
 async def sgc_shell(b, errs):
     await course_shell(b, 'sgc.html', 'SGC', 8, 'loops', 'sgc')
@@ -293,12 +293,13 @@ async def sgc_diagram_legible(b, errs):
 async def sgc_hero_clear_of_ask(b, errs):
     await hero_clear_of_ask(b, 'sgc.html', 'SGC', '#hero a, #hero button')
 
-async def sgc_enter_morph(b, errs):   # SGC is hidden for now: the hub cannot enter it, even when it was the last course
-    p = await page(b, 1280); await p.goto(BASE)
-    await p.evaluate("localStorage.setItem('rh-hub-v1', JSON.stringify({last:'sgc'}))"); await p.reload(); await p.wait_for_timeout(900)
-    ok(await p.get_attribute('#enterBtn', 'aria-label') == 'Enter Financial Accounting' and await p.locator('#enterBtn').is_visible(),
-       'SGC last entered: the hub reopens on a course that can be entered (Financial Accounting)')
-    await p.context.close()
+async def sgc_enter_morph(b, errs):   # SGC and CCS are hidden for now: the hub cannot enter them, even when one was the last course
+    for last in ('sgc', 'ccs'):
+        p = await page(b, 1280); await p.goto(BASE)
+        await p.evaluate("localStorage.setItem('rh-hub-v1', JSON.stringify({last:'" + last + "'}))"); await p.reload(); await p.wait_for_timeout(900)
+        ok(await p.get_attribute('#enterBtn', 'aria-label') == 'Enter Financial Accounting' and await p.locator('#enterBtn').is_visible(),
+           f'{last} last entered: the hub reopens on a course that can be entered (Financial Accounting)')
+        await p.context.close()
 
 # timed tests in exam mode: answer, go back, rest the pointer on the answer you picked
 EXAMS = [('accounting.html#mcq', None, []),
@@ -347,7 +348,7 @@ async def theme_control_same_everywhere(b, errs):
 async def generic_names(b, errs):
     for site, name in (('accounting.html', 'Financial Accounting'), ('ccs.html', 'Composition & Communication Skills')):
         p = await page(b, 1280); await p.goto(BASE + site); await p.wait_for_timeout(400)
-        r = await p.evaluate("[document.title, document.querySelector('.rh-brand b').textContent, document.querySelectorAll('.rh-brand span').length, document.querySelector('.site-foot').dataset.shareTitle]")
+        r = await p.evaluate("[document.title, document.querySelector('.rh-brand b').textContent, document.querySelectorAll('.rh-brand span').length, document.querySelector('[data-share-title]').dataset.shareTitle]")
         ok(r == [name, name, 0, name], f'{site}: named "{name}" everywhere a student sees the site name {r}')
         await p.context.close()
         for w in (360, 390):
@@ -413,7 +414,7 @@ async def fa_mcq_phone(b, errs):
 async def ccs_tabs(b, errs):
     p = await page(b, 1280); await p.goto(BASE + 'ccs.html'); await p.wait_for_timeout(400)
     tabs = await p.evaluate("[...document.querySelectorAll('#tabs .tab[data-view]')].map(t => [t.dataset.view, t.textContent])")
-    ok(tabs == [['today', 'Today'], ['learn', 'Learn'], ['flash', 'Flashcards'], ['quiz', 'Quiz & mock MCQ'], ['essay', 'Essay trainer']], f'CCS tabs {tabs}')
+    ok(tabs == [['today', 'Overview'], ['learn', 'Learn'], ['flash', 'Flashcards'], ['quiz', 'Quiz & mock MCQ'], ['essay', 'Essay trainer']], f'CCS tabs {tabs}')
     await p.goto(BASE + 'ccs.html#cards'); await p.wait_for_timeout(250)
     ok(await p.get_attribute('.tab[data-view=learn]', 'aria-selected') == 'true', 'an old link to Key cards opens Learn')
     for gone in ('drills', 'lab'):
@@ -579,16 +580,138 @@ async def ccs_deck_picker(b, errs):
         ok(await p.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0, f'CCS flashcards {w} px: no sideways scroll')
         await p.context.close()
 
+# ---- hub and course batch (October 24): work-in-progress courses, Pricing, Back to Main, English / French ----
+async def hub_wip_courses(b, errs):
+    p = await page(b, 1280); await p.goto(BASE); await p.wait_for_timeout(900)
+    ok(await p.locator('#track .dot').count() == 4 and await p.get_attribute('#enterBtn', 'aria-label') == 'Enter Financial Accounting', 'hub: four courses, it opens on Financial Accounting')
+    for btn, name in (('#prev', 'Political Science'), ('#next', 'Financial Accounting'), ('#next', 'Business Software')):
+        await p.click(btn); await p.wait_for_timeout(1300)
+        live = await p.inner_text('#live')
+        if name == 'Financial Accounting': continue
+        ok(name in live and 'work in progress for now' in live.lower() and await p.evaluate("document.getElementById('enterBtn').hidden"),
+           f'hub: {name} says "Work in progress for now", with no Enter course ({live})')
+    ok(not await p.evaluate("/Composition|Societal/.test(document.body.innerText + [...document.querySelectorAll('[aria-label]')].map(e => e.getAttribute('aria-label')).join(' '))"),
+       'hub: the old course names are gone from the hub')
+    await p.context.close()
+    b2 = await b.browser_type.launch(args=['--disable-webgl', '--disable-3d-apis'])
+    p = await b2.new_page(); await p.goto(BASE); await p.wait_for_timeout(600)
+    r = await p.evaluate("[...document.querySelectorAll('.hub-flat .flat-card')].map(c => [c.querySelector('h2').textContent, c.querySelector('.pill').textContent, c.querySelector('.pill').disabled === true])")
+    ok(r == [['Political Science', 'Work in progress for now', True], ['Financial Accounting', 'Enter course', False], ['Business Software', 'Work in progress for now', True], ['Macroeconomics', 'Coming soon', True]],
+       f'no WebGL: the four cards and their buttons {r}')
+    await b2.close()
+
+async def hub_pricing_view(b, errs):
+    p = await page(b, 1280); await p.goto(BASE); await p.wait_for_timeout(900)
+    await p.click('.topdock .pricing'); await p.wait_for_timeout(300)
+    r = await p.evaluate("[document.documentElement.dataset.view, location.hash, +getComputedStyle(document.querySelector('.stage > .title')).opacity, +getComputedStyle(document.querySelector('#pricing .plan')).opacity]")
+    ok(r[0] == 'pricing' and r[1] == '#pricing' and r[2] < 1 and r[3] < 1, f'Pricing: the hub controls lift away first, like Review & Contact {r}')
+    await p.wait_for_timeout(1500)
+    plans = await p.evaluate("""[...document.querySelectorAll('#pricing .plan')].map(c => { const r = c.getBoundingClientRect();
+        return [c.querySelector('h3').textContent, c.querySelectorAll('li').length, !!c.querySelector('.plan-cta'), Math.round(r.top), +getComputedStyle(c).opacity]; })""")
+    ok([x[0] for x in plans] == ['Free Plan', 'Premium Plan'] and all(x[1] >= 3 and x[2] and x[4] == 1 for x in plans), f'Pricing: a Free Plan and a Premium Plan, each with what it includes {plans}')
+    ok(len(plans) == 2 and plans[0][3] == plans[1][3], 'Pricing 1280 px: the two plans side by side')
+    ok(await p.evaluate("document.activeElement.id") == 'priceBack', 'Pricing: focus on the way back')
+    await p.click('#priceBack'); await p.wait_for_timeout(1600)
+    ok(await p.evaluate("[document.documentElement.dataset.view, location.hash]") == ['hub', ''], 'Pricing: Back to Course returns to the room')
+    await p.goto(BASE + '#pricing'); await p.wait_for_timeout(700)
+    ok(await p.evaluate("document.documentElement.dataset.view") == 'pricing', 'Pricing: a link to #pricing opens it')
+    await p.keyboard.press('Escape'); await p.wait_for_timeout(300)
+    ok(await p.evaluate("document.documentElement.dataset.view") == 'hub', 'Pricing: Escape closes it')
+    await p.context.close()
+    for w in (390, 360):
+        p = await page(b, w, 800); await p.goto(BASE + '#pricing'); await p.wait_for_timeout(900)
+        r = await p.evaluate("""(() => { const c = [...document.querySelectorAll('#pricing .plan')].map(e => e.getBoundingClientRect());
+            return [c[1].top >= c[0].bottom - 1, c.every(x => x.left >= 0 && x.right <= innerWidth), document.documentElement.scrollWidth - innerWidth]; })()""")
+        ok(r[0] and r[1] and r[2] <= 0, f'Pricing {w} px: the plans stack and fit the screen {r}')
+        await p.context.close()
+
+async def hub_back_to_main(b, errs):
+    p = await page(b, 1280); await p.goto(BASE); await p.wait_for_timeout(900)
+    r = await p.evaluate("""(() => { const d = document.querySelector('.topdock'), kids = [...d.children].filter(e => !e.classList.contains('sep'));
+        const bm = d.querySelector('.back-main'); return [kids.indexOf(bm), !!bm && !!(bm.compareDocumentPosition(d.querySelector('.seg')) & 4), bm && bm.textContent.trim(), bm && bm.getAttribute('aria-disabled')]; })()""")
+    ok(r[0] == 0 and r[1] and r[2] == 'Back to Main' and r[3] == 'true', f'hub: "Back to Main" sits left of Night / Day, not active for now {r}')
+    await p.click('.topdock .back-main', force=True); await p.wait_for_timeout(400)   # aria-disabled: a click still reaches it
+    ok(await p.evaluate("[location.pathname, location.hash, document.documentElement.dataset.view]") == ['/', '', 'hub'], 'hub: Back to Main does nothing yet')
+    await p.context.close()
+
+LANG = """(() => { const g = document.querySelector('.seg.lang'); if (!g) return null; const r = g.getBoundingClientRect();
+    return { role: g.getAttribute('role'), label: g.getAttribute('aria-label'), opts: [...g.querySelectorAll('[role=radio]')].map(x => [x.getAttribute('aria-label'), x.getAttribute('aria-checked')]),
+             box: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)], w: innerWidth, over: document.documentElement.scrollWidth - innerWidth }; })()"""
+
+async def lang_switch_everywhere(b, errs):
+    for w in (1280, 390, 360):
+        p = await page(b, w, 800); await p.goto(BASE); await p.wait_for_timeout(900)
+        g = await p.evaluate(LANG)
+        ok(g and g['role'] == 'radiogroup' and g['label'] == 'Language' and g['opts'] == [['English', 'true'], ['French', 'false']], f'hub {w} px: an English / French switch {g and g["opts"]}')
+        dock = await p.evaluate("(r => [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)])(document.querySelector('.topdock').getBoundingClientRect())")
+        clear = g and (g['box'][0] >= dock[2] or g['box'][1] >= dock[3])
+        ok(g and g['box'][2] >= w - 40 and g['box'][1] < 120 and clear and g['over'] <= 0 and dock[0] >= 0 and dock[2] <= w,
+           f'hub {w} px: the switch sits in the top-right corner, clear of the top bar {g and g["box"]} {dock}')
+        await p.context.close()
+        for site in ('accounting.html', 'ccs.html'):
+            p = await page(b, w, 800); await p.goto(BASE + site); await p.wait_for_timeout(600)
+            g = await p.evaluate(LANG)
+            inacts = await p.evaluate("!!document.querySelector('.rh-acts .seg.lang') && !!document.querySelector('.rh-acts .seg:not(.lang)')")
+            ok(g and g['opts'] == [['English', 'true'], ['French', 'false']] and inacts and g['over'] <= 0, f'{site} {w} px: the switch sits beside Night / Day {g and g["box"]}')
+            await p.context.close()
+    p = await page(b, 1280); await p.goto(BASE + 'accounting.html'); await p.wait_for_timeout(600)
+    async with p.expect_navigation(): await p.click('.seg.lang [data-lang=fr]')
+    await p.wait_for_timeout(600)
+    ok(await p.evaluate("[localStorage.getItem('ui-lang'), document.documentElement.lang, document.querySelector('.seg.lang [data-lang=fr]').getAttribute('aria-checked')]") == ['fr', 'fr', 'true'],
+       'French chosen: saved, the page in French, the switch shows it')
+    await p.goto(BASE); await p.wait_for_timeout(700)
+    ok(await p.evaluate("document.documentElement.lang") == 'fr', 'the choice holds on the hub too')
+    async with p.expect_navigation(): await p.click('.seg.lang [data-lang=en]')
+    await p.wait_for_timeout(600)
+    ok(await p.evaluate("[localStorage.getItem('ui-lang'), document.documentElement.lang]") == ['en', 'en'], 'English chosen: back to English')
+    await p.context.close()
+
+async def courses_without_footer(b, errs):
+    for site in ('accounting.html', 'ccs.html', 'sgc.html'):
+        p = await page(b, 1280); await p.goto(BASE + site); await p.wait_for_timeout(500)
+        r = await p.evaluate("[document.querySelectorAll('.site-foot, .fb-strip, .foot-who').length, document.querySelectorAll('#hero .label').length, /EDHEC BBA1/.test(document.getElementById('hero').textContent)]")
+        ok(r == [0, 0, False], f'{site}: no footer block (creator, reviews, share, links) and no "EDHEC BBA1" line on the hero {r}')
+        await p.click('.rh-acts [data-share-open]'); await p.wait_for_timeout(200)
+        ok(await p.evaluate("!document.querySelector('.share-ov').hidden && document.querySelector('.share-ov input').value.length > 0"), f'{site}: Share in the top bar still opens the share dialog')
+        await p.context.close()
+
+async def ask_icon_centred(b, errs):
+    p = await page(b, 1280); await p.goto(BASE + 'accounting.html'); await p.wait_for_timeout(500)
+    r = await p.evaluate("""(() => { const [bub, q] = [...document.querySelectorAll('.ask-fab svg path')].map(x => x.getBBox());
+        return [bub.x, bub.y, bub.x + bub.width, bub.y + bub.height, q.x, q.y, q.x + q.width, q.y + q.height].map(v => Math.round(v * 10) / 10); })()""")
+    bx0, by0, bx1, by1, qx0, qy0, qx1, qy1 = r
+    ok(qx0 - bx0 >= 3 and bx1 - qx1 >= 3 and qy0 - by0 >= 2.5 and by1 - qy1 >= 2.5 and abs((qx0 + qx1) / 2 - (bx0 + bx1) / 2) <= 1.2,
+       f'Ask AI icon: the question mark sits inside the bubble with room around it {r}')
+    await p.context.close()
+
+async def ask_close_smooth(b, errs):
+    p = await page(b, 1280); await p.goto(BASE + 'accounting.html'); await p.wait_for_timeout(500)
+    await p.click('.ask-fab'); await p.wait_for_timeout(700)
+    await p.click('.ask-x')
+    r = await p.evaluate("""(() => { const a = document.querySelector('.ask-panel').getAnimations().find(x => x.animationName === 'ask-shrink');
+        return a ? [a.effect.getTiming().duration, a.effect.getComputedTiming().easing || getComputedStyle(document.querySelector('.ask-panel')).animationTimingFunction] : null; })()""")
+    dur = (r or [0])[0]
+    ok(r and dur >= 300, f'Ask AI: the panel takes its time to shrink back ({r})')
+    await p.wait_for_timeout(int(dur * 0.8))
+    mid = await p.evaluate("[document.querySelector('.ask-fab').hidden, document.querySelector('.ask-panel').hidden]")
+    ok(mid == [False, False], f'Ask AI: the button comes back while the panel is still shrinking into it {mid}')
+    names = await p.evaluate("document.querySelector('.ask-fab').getAnimations().map(a => a.animationName)")
+    ok('ask-fab-in' in names, f'Ask AI: the button eases back in instead of popping ({names})')
+    await p.wait_for_timeout(600)
+    ok(await p.evaluate("[document.querySelector('.ask-panel').hidden, document.activeElement === document.querySelector('.ask-fab')]") == [True, True], 'Ask AI: closed, focus back on the button')
+    await p.context.close()
+
 CHECKS = [shell_api, no_view_motion_inside_a_quiz, active_tab_fully_visible, scrolled_dock_rim, short_screen_header,
           fa_views_on_base, fa_calc_docks_opaque, fa_state_survives, full_case_sheet_jump,
-          ccs_shell, ccs_seed_from_legacy, ccs_state_survives, ccs_hero_clear_of_ask, ccs_enter_morph,
+          ccs_shell, ccs_seed_from_legacy, ccs_state_survives, ccs_hero_clear_of_ask, fa_enter_morph,
           sgc_shell, sgc_seed_from_legacy, sgc_state_survives, sgc_diagram_legible, sgc_hero_clear_of_ask, sgc_enter_morph,
           picked_answer_stays_marked_on_hover, right_wrong_pills_readable, theme_control_same_everywhere,
           generic_names, fa_tabs, fa_mcq_exam, fa_mcq_survives_reload, fa_mcq_phone,
           ccs_tabs, ccs_learn_chapters, ccs_original_questions_only,
           overview_hero_and_progress,
           fa_mcq_phone_context, fa_mcq_foot_clear_of_ask, fa_mcq_focus_and_labels, fa_mcq_generator_version, fa_mcq_cards_no_stripe,
-          fa_spot_result_links, no_removed_features_in_copy, ccs_headline_one_line, ccs_deck_picker]
+          fa_spot_result_links, no_removed_features_in_copy, ccs_headline_one_line, ccs_deck_picker,
+          hub_wip_courses, hub_pricing_view, hub_back_to_main, lang_switch_everywhere, courses_without_footer, ask_icon_centred, ask_close_smooth]
 
 if os.environ.get('ONLY'): CHECKS = [c for c in CHECKS if c.__name__ in os.environ['ONLY'].split(',')]   # ONLY=name,name runs just those checks
 
