@@ -59,9 +59,9 @@ Last updated {0} December {1}||Mis à jour le {0} décembre {1}
 Everything on the hub is free today. A Premium Plan is on the way.||Tout le hub est gratuit aujourd'hui. Une offre Premium est en préparation.
 Entry Plan||Offre Découverte
 Premium Plan||Offre Premium
-for every student||pour tous les étudiants
+/ month||/ mois
+All taxes included||Toutes taxes comprises
 Soon||Bientôt
-price to be announced||prix bientôt annoncé
 Every course on the hub||Tous les cours du hub
 Full cases, MCQs, flashcards and quizzes||Cas complets, QCM, fiches et quiz
 Ask AI: 30 questions a day||Demander à l'IA : 30 questions par jour
@@ -80,14 +80,81 @@ Register||S'inscrire
 Log in or register||Se connecter ou s'inscrire
 Welcome back||Bon retour
 Create your account||Crée ton compte
-Log in to pick up where you left off.||Connecte-toi pour reprendre là où tu en étais.
-One account for every course on the hub.||Un seul compte pour tous les cours du hub.
+Log in to see your progress on every course.||Connecte-toi pour voir ta progression dans chaque cours.
+Your results and your time on the site, in one place.||Tes résultats et ton temps sur le site, au même endroit.
+Forgot your password?||Mot de passe oublié ?
+We will e-mail you a link to choose a new one.||Nous t'envoyons par e-mail un lien pour en choisir un nouveau.
+Choose a new password||Choisis un nouveau mot de passe
+Type it twice, then save it.||Tape-le deux fois, puis enregistre-le.
 Name||Nom
 E-mail||E-mail
 Password||Mot de passe
+New password||Nouveau mot de passe
+New password, again||Nouveau mot de passe, encore
 Create account||Créer mon compte
-Accounts open soon. Nothing you typed was sent or saved.||Les comptes ouvrent bientôt. Rien de ce que tu as tapé n'a été envoyé ni enregistré.
-Accounts open soon: nothing you type here is sent or saved yet.||Les comptes ouvrent bientôt : rien de ce que tu tapes ici n'est encore envoyé ni enregistré.
+Send me the link||Envoyer le lien
+Save the new password||Enregistrer le nouveau mot de passe
+Back to log in||Retour à la connexion
+Accounts are handled by Netlify Identity: the hub never stores your password.||Les comptes sont gérés par Netlify Identity : le hub ne garde jamais ton mot de passe.
+Results and time are saved to your account, so they follow you from one device to another.||Les résultats et le temps sont enregistrés dans ton compte : ils te suivent d'un appareil à l'autre.
+Type your name.||Tape ton nom.
+Type your e-mail address.||Tape ton adresse e-mail.
+Type your password.||Tape ton mot de passe.
+Type your new password twice.||Tape ton nouveau mot de passe deux fois.
+Use at least 8 characters for your password.||Utilise au moins 8 caractères pour ton mot de passe.
+The two passwords are not the same.||Les deux mots de passe ne sont pas identiques.
+Working…||Un instant…
+Wrong e-mail or password.||E-mail ou mot de passe incorrect.
+Confirm your e-mail first: open the link we sent you.||Confirme d'abord ton e-mail : ouvre le lien que nous t'avons envoyé.
+This e-mail already has an account. Log in instead.||Cet e-mail a déjà un compte. Connecte-toi plutôt.
+This link has expired or was already used. Ask for a new one.||Ce lien a expiré ou a déjà servi. Demandes-en un nouveau.
+Too many tries. Wait a minute, then try again.||Trop d'essais. Attends une minute, puis réessaie.
+Accounts are not switched on yet. Try again later.||Les comptes ne sont pas encore activés. Réessaie plus tard.
+No connection. Check your internet, then try again.||Pas de connexion. Vérifie ton internet, puis réessaie.
+Something went wrong. Try again.||Un problème est survenu. Réessaie.
+Almost there: open the link we sent to {0} to confirm your account.||Presque fini : ouvre le lien envoyé à {0} pour confirmer ton compte.
+If this e-mail has an account, a link to choose a new password is on its way.||Si cet e-mail a un compte, un lien pour choisir un nouveau mot de passe arrive.
+Your new password is saved.||Ton nouveau mot de passe est enregistré.
+Your account is confirmed. Welcome!||Ton compte est confirmé. Bienvenue !
+
+# ---------- Account: the dashboard ----------
+Your progress||Ta progression
+Log out||Se déconnecter
+This week||Cette semaine
+All time||Depuis le début
+Tests finished||Tests terminés
+Days you studied, the last 30||Jours de révision, sur les 30 derniers
+Time on the site||Temps sur le site
+By course, the last 14 days||Par cours, sur les 14 derniers jours
+Results over time||Résultats au fil du temps
+{0} last week||{0} la semaine dernière
+since {0}||depuis le {0}
+{0} this week||{0} cette semaine
+in 14 days||en 14 jours
+1 result||1 résultat
+{0} results||{0} résultats
+best score {0}||meilleur score : {0}
+Latest: {0}, {1}||Dernier résultat : {0}, {1}
+Compared with the one before||Par rapport au précédent
+Every MCQ, exam and case you finish, course by course||Chaque QCM, examen et cas que tu termines, cours par cours
+No time counted yet: it adds up while you study on the hub.||Aucun temps compté pour l'instant : il s'additionne pendant que tu révises sur le hub.
+No results yet. Finish an MCQ, an exam or a case: it shows here.||Aucun résultat pour l'instant. Termine un QCM, un examen ou un cas : il s'affiche ici.
+Show the results as a table||Afficher les résultats en tableau
+Date||Date
+Test||Test
+Score||Score
+Full case||Cas complet
+Case||Cas
+Practice quiz||Quiz d'entraînement
+Mixed test||Test mixte
+Saved to your account: every device you log in on adds up here.||Enregistré dans ton compte : chaque appareil où tu te connectes s'ajoute ici.
+Not synced right now: this shows this device only. It syncs when you are back online.||Pas synchronisé pour l'instant : seul cet appareil est affiché. La synchronisation reprend quand tu es de nouveau en ligne.
+Delete my saved progress||Supprimer ma progression enregistrée
+Delete every result and minute saved for this account and on this device?||Supprimer tous les résultats et minutes enregistrés pour ce compte et sur cet appareil ?
+Delete||Supprimer
+Your saved progress is deleted.||Ta progression enregistrée est supprimée.
+Could not delete it right now. Try again later.||Impossible de la supprimer pour l'instant. Réessaie plus tard.
+Minutes a day, the last 14 days||Minutes par jour, sur les 14 derniers jours
 
 # ---------- Night / Day, English / French ----------
 Theme||Thème

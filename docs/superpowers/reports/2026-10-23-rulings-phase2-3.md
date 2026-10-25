@@ -234,3 +234,29 @@ All suites were green on the reviewer's own build; Playwright probes at 360-1280
 - The Entry Plan's line under the price is now "for every student" (it said "free for every student"); the period is not
   given. French: Offre Découverte, 1 €.
 - In French, words quoted from a Word document are set in « » (two tasks); the French check skips quoted text.
+
+## October 25 (evening): Word like Word, prices, accounts and the dashboard, Macroeconomics
+
+### Decided with the user
+
+- Accounts use Netlify Identity (its confirmation and "forgot password" e-mails); results and time are kept per user in Netlify
+  Blobs through /api/progress. Identity must be switched on in Netlify's settings.
+- Entry Plan €1.45 and Premium Plan €5.99 a month, all taxes included ("/ month" beside the price, a badge for the taxes).
+- Macroeconomics: Overview, Learn, Flashcards, MCQ and Cases (exercises); no separate Exercises tab. Overview only the hero and the
+  progress line, as on the other courses. Chapters are named by their title, never "Chapter 2". A case opened again gives
+  another story and other questions.
+- The Word window looks and works as Word as far as the page can: icons, large and small buttons, split buttons, File's
+  backstage, ruler, status bar, right-click menu, dialogs.
+
+### Rulings
+
+- Word's icons are Microsoft's Fluent System Icons (MIT), copied once into bs/site/w0_icons.js with the licence: data, not a
+  library or a CDN. The French Word keeps letters for G, I, S as French Word does.
+- A tab too wide for the window shrinks its groups from the right (small buttons keep only their icon), as Word does; the ribbon
+  scrolls only if that is not enough (French Review).
+- The dashboard's charts: one series for the time per day (columns), lines per test type for results (MCQ blue, exam orange,
+  case aqua: the validated reference palette, light and dark), a legend, labels at the line ends unless they collide, hover
+  tooltips and a table view.
+- Time on the site counts 15-second steps while a page is visible and was used in the last 2 minutes.
+- The local AI answer says it is a test answer: the dev server has no AI key.
+- The Macroeconomics French uses PIB, PNB, PMC / PME, PPA, IDH, RNB; formulas with no words stay as they are.

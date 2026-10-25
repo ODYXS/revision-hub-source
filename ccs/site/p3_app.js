@@ -382,12 +382,12 @@ function viewQuiz() {
     const pool = bank().filter(q => quizTopics.has(q[0]));
     qs = qs || shuffle(pool).slice(0, quizCount).map(quizQ);
     wrap.replaceChildren(runner({ title: 'Practice quiz', qs, mode: 'practice',
-      onFinish: (c, n) => { window.trackEvent && window.trackEvent('ccs-practice-quiz', 'Finished: ccs-practice-quiz'); const p = pct(c, n); if (n >= 10 && (S.quizBest == null || p > S.quizBest)) { S.quizBest = p; save(); } },
+      onFinish: (c, n) => { window.trackEvent && window.trackEvent('ccs-practice-quiz', 'Finished: ccs-practice-quiz'); window.RH && RH.progress && RH.progress.record({ course: 'ccs', mode: 'quiz', score: c, max: n }); const p = pct(c, n); if (n >= 10 && (S.quizBest == null || p > S.quizBest)) { S.quizBest = p; save(); } },
       onBack: menu, retry: w => startPractice(null, w), restart: () => startPractice() }));
   }
   function startMock() {
     wrap.replaceChildren(runner({ title: 'Mock MCQ', qs: buildMock(), mode: S.mockInstant !== false ? 'practice' : 'exam', minutes: 30,
-      onFinish: c => { window.trackEvent && window.trackEvent('ccs-mock-mcq', 'Finished: ccs-mock-mcq'); S.mock.push({ score: c, at: new Date().toISOString().slice(0, 10) }); S.mock = S.mock.slice(-20); save(); },
+      onFinish: (c, n) => { window.trackEvent && window.trackEvent('ccs-mock-mcq', 'Finished: ccs-mock-mcq'); window.RH && RH.progress && RH.progress.record({ course: 'ccs', mode: 'mcq', score: c, max: n }); S.mock.push({ score: c, at: new Date().toISOString().slice(0, 10) }); S.mock = S.mock.slice(-20); save(); },
       onBack: menu, retry: w => wrap.replaceChildren(runner({ title: 'Mistakes from the mock', qs: w, mode: 'practice', onBack: menu, retry: w2 => startPractice(null, w2), restart: startMock })), restart: startMock }));
   }
   if (pendingMock) { pendingMock = false; startMock(); } else menu();

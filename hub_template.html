@@ -81,7 +81,8 @@
     <div class="plans">
       <article class="plan lg" data-anim>
         <h3>Entry Plan</h3>
-        <p class="plan-price"><b>€1</b><span>for every student</span></p>
+        <p class="plan-price"><b>1.45€</b><span>/ month</span></p>
+        <p class="plan-tax"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>All taxes included</span></p>
         <ul>
           <li>Every course on the hub</li>
           <li>Full cases, MCQs, flashcards and quizzes</li>
@@ -92,7 +93,8 @@
       </article>
       <article class="plan premium lg irid" data-anim>
         <h3>Premium Plan</h3>
-        <p class="plan-price"><b>Soon</b><span>price to be announced</span></p>
+        <p class="plan-price"><b>5.99€</b><span>/ month</span></p>
+        <p class="plan-tax"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>All taxes included</span></p>
         <ul>
           <li>Everything in the Entry Plan</li>
           <li>Unlimited Ask AI questions</li>
@@ -142,7 +144,7 @@
   </div>
 </section>
 
-<section class="more" id="account" aria-label="Account" inert>
+<section class="more" id="account" aria-label="Account" data-auth="out" inert>
   <div class="more-in">
     <button class="pill lg irid" id="acctBack" type="button" data-anim><span>Back to Course</span></button>
     <article class="acct lg" id="acctCard" data-mode="login" data-anim>
@@ -152,18 +154,44 @@
         <button type="button" role="radio" data-mode="register" aria-checked="false">Register</button>
       </div>
       <div class="acct-head">
-        <h2 class="swap"><span class="on-login">Welcome back</span><span class="on-register">Create your account</span></h2>
-        <p class="swap"><span class="on-login">Log in to pick up where you left off.</span><span class="on-register">One account for every course on the hub.</span></p>
+        <h2 class="swap"><span class="on-login">Welcome back</span><span class="on-register">Create your account</span><span class="on-forgot">Forgot your password?</span><span class="on-reset">Choose a new password</span></h2>
+        <p class="swap"><span class="on-login">Log in to see your progress on every course.</span><span class="on-register">Your results and your time on the site, in one place.</span><span class="on-forgot">We will e-mail you a link to choose a new one.</span><span class="on-reset">Type it twice, then save it.</span></p>
       </div>
       <form class="acct-form" id="acctForm" novalidate>
-        <div class="acct-grow" id="acctNameRow" inert><label class="acct-f"><span>Name</span><input name="name" type="text" autocomplete="off" maxlength="60"></label></div>
-        <label class="acct-f"><span>E-mail</span><input name="email" type="email" autocomplete="off" maxlength="120"></label>
-        <label class="acct-f"><span>Password</span><input name="password" type="password" autocomplete="off" maxlength="120"></label>
-        <button class="pill lg irid acct-go" type="submit"><span class="swap"><span class="on-login">Log in</span><span class="on-register">Create account</span></span></button>
+        <div class="acct-grow" id="acctNameRow" inert><label class="acct-f"><span>Name</span><input name="name" type="text" autocomplete="name" maxlength="60"></label></div>
+        <div class="acct-grow open" id="acctEmailRow"><label class="acct-f"><span>E-mail</span><input name="email" type="email" autocomplete="email" maxlength="120"></label></div>
+        <div class="acct-grow open" id="acctPassRow"><label class="acct-f"><span class="swap"><span class="on-login on-register">Password</span><span class="on-reset">New password</span></span><input name="password" type="password" autocomplete="current-password" maxlength="120"></label></div>
+        <div class="acct-grow" id="acctPass2Row" inert><label class="acct-f"><span>New password, again</span><input name="password2" type="password" autocomplete="new-password" maxlength="120"></label></div>
+        <button class="pill lg irid acct-go" type="submit"><span class="swap"><span class="on-login">Log in</span><span class="on-register">Create account</span><span class="on-forgot">Send me the link</span><span class="on-reset">Save the new password</span></span></button>
         <p class="acct-msg" id="acctMsg" role="status"></p>
+        <p class="acct-alt"><button type="button" class="acct-linkbtn" id="acctForgot">Forgot your password?</button><button type="button" class="acct-linkbtn" id="acctToLogin">Back to log in</button></p>
       </form>
     </article>
-    <p class="official" data-anim>Accounts open soon: nothing you type here is sent or saved yet.</p>
+    <div class="dash" id="dash" data-anim>
+      <header class="dash-head lg">
+        <span class="dash-av" id="dashAv" aria-hidden="true"></span>
+        <div class="dash-hi"><h2>Your progress</h2><p class="dash-who" id="dashWho"></p></div>
+        <button class="pill" id="dashOut" type="button">Log out</button>
+      </header>
+      <div class="dash-tiles" id="dashTiles"></div>
+      <section class="dash-card" aria-labelledby="dashTimeT">
+        <div class="dash-top">
+          <div><h3 id="dashTimeT">Time on the site</h3><p class="dash-sub">Minutes a day, the last 14 days</p></div>
+          <p class="dash-total" id="dashTotal"></p>
+        </div>
+        <div class="dash-chart" id="dashTime"></div>
+        <h4>By course, the last 14 days</h4>
+        <div class="dash-bars" id="dashBy"></div>
+      </section>
+      <section class="dash-res" aria-labelledby="dashResT">
+        <div class="dash-sec"><h3 id="dashResT">Results over time</h3><p class="dash-sub">Every MCQ, exam and case you finish, course by course</p></div>
+        <div class="dash-courses" id="dashRes"></div>
+      </section>
+      <p class="dash-sync" id="dashSync"></p>
+      <p class="dash-foot"><button type="button" class="acct-linkbtn" id="dashForget">Delete my saved progress</button></p>
+      <div class="dash-tip" id="dashTip" role="tooltip" hidden></div>
+    </div>
+    <p class="official" data-anim><span class="on-out">Accounts are handled by Netlify Identity: the hub never stores your password.</span><span class="on-in">Results and time are saved to your account, so they follow you from one device to another.</span></p>
   </div>
 </section>
 </main>

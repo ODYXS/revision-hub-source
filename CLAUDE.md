@@ -5,16 +5,17 @@ These are free revision websites for the EDHEC BBA1 courses, made by Zadig Colin
 - **Live site:** https://midterms-revison.netlify.app/. The address really is spelled "revison".
 - **Deploy:** Netlify deploys the site from the private GitHub repo `ODYXS/revision-hub`. That repo contains **only the build output**, which is `website/revision-hub/` here.
 - **Tech:** plain HTML/CSS/vanilla JS. There is no framework and no bundler, and each page ships as one self-contained HTML file.
-- **Language:** the site is written in English; an English / French switch (top right) translates the hub and Financial Accounting completely into French (see "English / French" below). The user talks to you in English or French.
+- **Language:** the site is written in English; an English / French switch (top right) translates the hub, Financial Accounting, Word, Excel and Macroeconomics completely into French (see "English / French" below). The user talks to you in English or French.
 
 | Page | Site | Course |
 |---|---|---|
-| `index.html` | Revision Hub | Landing page: the course carousel (Political Science, Financial Accounting, Business Software, Macroeconomics; Business Software's Enter course opens the Word / Excel view, `#software`), Review & Contact (reviews, notes, share, contact), Pricing (Entry Plan at €1 / Premium Plan), Account (log in / register: accounts are not open yet, nothing is sent), Back to Main (not active yet), English / French |
+| `index.html` | Revision Hub | Landing page: the course carousel (Political Science, Financial Accounting, Business Software, Macroeconomics; Business Software's Enter course opens the Word / Excel view, `#software`; Macroeconomics opens macro.html), Review & Contact (reviews, notes, share, contact), Pricing (Entry Plan 1.45€ and Premium Plan 5.99€ a month, all taxes included; nothing is billed yet), Account (log in, register, forgotten password through Netlify Identity; logged in, the progress dashboard), Back to Main (not active yet), English / French |
 | `ccs.html` | (hidden for now) | Composition & Communication Skills: still built and online by link; its hub card is now Political Science ("Work in progress for now"). Tabs: Overview, Learn, Flashcards, Quiz & mock MCQ, Essay trainer |
 | `sgc.html` | (hidden for now) | Societal and Global Challenges: still built and online by link; its hub card is now Business Software |
-| `word.html` | Word | Business Software, TOSA training for Word: Overview, Cases (placeholder for now), MCQ, Exam. MCQ and Exam: 35 adaptive TOSA questions; the tasks open in a Word built for the site (w1/w2), "find the command" in the same Word's ribbon |
+| `word.html` | Word | Business Software, TOSA training for Word: Overview, Cases (placeholder for now), MCQ, Exam. MCQ and Exam: 35 adaptive TOSA questions; the tasks open in a Word built for the site (w1/w2: Word's title bar, ribbon with Fluent icons, File backstage, ruler, status bar, right-click menu, Font / Paragraph / Zoom dialogs), "find the command" in the same Word |
 | `excel.html` | Excel | The same page for Excel (one source, `bs/site/`, built twice). MCQ and Exam: 35 adaptive TOSA questions; the tasks open in Univer (a real spreadsheet), "find the command" in a copy of Excel's ribbon |
 | `accounting.html` | Financial Accounting | Journal entries, VAT, statements (IT-4U = the course case company): Overview, Learn, Full cases, Spot the error, MCQ, Flashcards |
+| `macro.html` | Macroeconomics | Business Economics, chapters 2 to 4 (the slides are in `course-material/macro/`): Overview, Learn, Flashcards, MCQ (on one page, chapters and length chosen), Cases (six cases, each drawing one of several stories, new numbers and a changing set of questions) |
 
 ## Commands
 
@@ -23,7 +24,7 @@ npm install                                   # once: dev server dependency (@ne
 pip install playwright                        # once: browser tests
 python -m playwright install chromium         # once
 python build_site.py                          # build -> website/revision-hub/ (+ website/revision-hub.zip)
-node dev/devserver.mjs                        # local site on http://localhost:8766 (fake AI, local reviews)
+node dev/devserver.mjs                        # local site on http://localhost:8766 (fake AI, local reviews, local accounts)
 python tests/run_all.py                       # all checks (starts its own dev server per suite)
 python tests/run_all.py full_cases            # only suites whose file name contains "full_cases"
 ```
@@ -36,10 +37,13 @@ You need Python 3.10+ and Node.js 22+ on PATH. On Windows, use `python` or `py`.
 
 ```
 build_site.py          the build: concatenates each site's head + JS files into one page, adds shared blocks
-base/                  the shared look of all four pages: base.css (tokens, liquid glass, pills, docks, Night/Day, right/wrong
-                       feedback, motion) and base.js (window.RH: theme, Night/Day control, dock bubble, RH.shell, page transitions)
+base/                  the shared look of every page: base.css (tokens, liquid glass, pills, docks, Night/Day, right/wrong
+                       feedback, motion) and base.js (window.RH: theme, Night/Day control, dock bubble, RH.shell, page transitions);
+                       progress.js (RH.auth: Netlify Identity; RH.progress: results and time on the site, synced to the account)
 hub_template.html      the hub page ({{UPDATED}} = build date; {{HUB_CSS}} / {{HUB_JS}} = hub/hub.css and hub/hub.js)
-hub/                   the hub room: WebGL carousel of the course cards (flat glass cards without WebGL), Review & Contact view
+hub/                   the hub room: WebGL carousel of the course cards (flat glass cards without WebGL), Review & Contact, Pricing,
+                       Account (the log-in card and, logged in, the dashboard and its charts)
+acct/progress.mjs      Netlify Function /api/progress: the dashboard's data per Identity user, in Netlify Blobs (store "progress")
 ccs/site/              CCS: p1_head.html (HTML+CSS), p2_data1-5.js (content), p3_app.js (app)
 sgc/site/              SGC: h_head.html, d1_diagrams d2_content d3_practice d4_more (content), e1_engine e2_causal e3_views (app)
 bs/site/               Business Software (word.html, excel.html): b_head.html (HTML+CSS), b1_data.js (content), b2_app.js (app);
@@ -47,9 +51,12 @@ bs/site/               Business Software (word.html, excel.html): b_head.html (H
                        b3_adapt.js (adaptive TOSA score), b4_test.js (MCQ and Exam screens), x1_engine.js (Excel formulas and
                        workbook, also used to check tasks), x2_ui.js + xl.css (Excel's ribbon, for "find the command"),
                        x3_bank.js (Excel questions), x4_univer.js (the tasks in Univer, read back into x1 for the checks);
-                       w1_model.js (Word's document model, its edits and the task checks), w2_ui.js + wd.css (the Word window:
+                       w1_model.js (Word's document model, its edits and the task checks), w0_icons.js (the ribbon's icons:
+                       Microsoft's Fluent System Icons, MIT, copied once as SVG data), w2_ui.js + wd.css (the Word window:
                        ribbon, page, dialogs, also "find the command"), w3_bank.js (Word questions)
 bs/univer/entry.js     Univer's setup, bundled by the build (esbuild) into public/vendor/univer.js + .css + its licence
+macro/site/            Macroeconomics: m_head.html (HTML+CSS), m1_data.js (Learn chapters, flashcards, the MCQ bank), m2_cases.js
+                       (the case generators), m3_app.js (app). Saved progress: macro-lab-v1
 fa/site/               Accounting: h_head.html, f1_data (accounts, IT-4U case, flashcards), f2_engine (helpers, router, runner),
                        f3_views (Overview, Learn, spot the error, calculator, the case generator and the MCQ built on it;
                        the old trainer/drills/MCQ generators are still in the file but no tab uses them),
@@ -59,7 +66,8 @@ fb/                    feedback.js + feedback.css (the hub's reviews section and
 i18n/                  English / French: i18n.js (the translator), fr/*.txt (the French dictionary), out/ (old 2025 dictionaries, unused)
 dev/devserver.mjs      local stand-in for Netlify used by the tests
 tests/                 run_all.py + Playwright suites + fullcase_data_test.js (node)
-course-material/       text extracted from the course slides/PDFs (ccs: sessions 1-5 + grammar sheets; sgc: sessions 1-6)
+course-material/       text extracted from the course slides/PDFs (ccs: sessions 1-5 + grammar sheets; sgc: sessions 1-6;
+                       macro: chapters 2-4 of Business Economics)
 website/revision-hub/  BUILD OUTPUT = what goes to GitHub/Netlify. Never edit by hand: the build overwrites it.
 ```
 
@@ -76,10 +84,12 @@ The build owns `website/revision-hub/{public, netlify, netlify.toml, package.jso
   - Tabs are the `.tab[data-view]` buttons in the head HTML.
   - Accounting maps the old `#case` to `#full`.
 - **State:**
-  - The object `S` is saved with `save()` to localStorage under a versioned key: `ccs-revision-desk-v1`, `sgc-loop-lab-v1`, `it4u-ledger-lab-v1`.
+  - The object `S` is saved with `save()` to localStorage under a versioned key: `ccs-revision-desk-v1`, `sgc-loop-lab-v1`, `it4u-ledger-lab-v1`,
+    `bs-word-v1`, `bs-excel-v1`, `macro-lab-v1`.
   - **Never rename these keys**, or students lose their progress. Add new fields with defaults instead.
   - Other keys: `fb-v1` (review state; old survey fields may linger, unused), `ask-ai-v1` (daily AI count), `rh-theme-v1` (Night/Day), `rh-hub-v1` (the course last entered,
-    the hub opens on it); in sessionStorage `rh-enter-v1` (page transitions).
+    the hub opens on it), `rh-auth-v1` (the Identity session), `rh-history-v1` (results and time on the site, for the dashboard); in
+    sessionStorage `rh-enter-v1` (page transitions).
 - **Theme:** one Night/Day choice for the whole site, `rh-theme-v1` = `night` or `day` (none: follow the system), applied as `data-mood` on `<html>`.
   On a first visit, a course's old `S.theme` (`light`/`dark`) seeds it; `S.theme` stays saved untouched. Keep both moods working.
 - **Shared base:** `build_site.py` inlines `base/base.css` and `base/base.js` at the top of every page. The pages in `RH_PAGES` (all four) get
@@ -97,7 +107,8 @@ The build owns `website/revision-hub/{public, netlify, netlify.toml, package.jso
   the hub's controls lift away and its room melts (`html.rh-leaving`), then the course page rises in a cascade (`html.rh-arrive`); All courses
   lifts the course content away (`html.rh-leave`) and the hub arrives melted and settles (`html.rh-returning`). The handoff is `rh-enter-v1` in
   sessionStorage (ignored after 5 s). No cross-document view transition. Reduced motion: plain navigation.
-- **Quiz-finish events:** the code calls `window.trackEvent(id, 'Finished: ' + id)` with these ids: `ccs-mock-mcq`, `ccs-practice-quiz`, `sgc-practice-quiz`, `sgc-mixed-test`, `fa-mcq`, `fa-full-case` (`fa-mini-case` went with the Mini-cases tab).
+- **Quiz-finish events:** the code calls `window.trackEvent(id, 'Finished: ' + id)` with these ids: `ccs-mock-mcq`, `ccs-practice-quiz`, `sgc-practice-quiz`, `sgc-mixed-test`, `fa-mcq`, `fa-full-case`, `macro-mcq` (`fa-mini-case` went with the Mini-cases tab).
+  - Every finished MCQ, exam and case also calls `RH.progress.record({ course, mode, score, max })`: the account dashboard reads it.
   - If `GOATCOUNTER` is set in `build_site.py`, the same events go to GoatCounter analytics. It is off now.
 - **No external scripts:** no CDNs and no extra libraries. Only Google Fonts (the build adds them).
   - **One exception, asked by the user (25 October 2026): Univer** (Apache-2.0), the real spreadsheet of the Excel tasks.
@@ -134,8 +145,9 @@ The build owns `website/revision-hub/{public, netlify, netlify.toml, package.jso
   - Scoring: +1 per correct journal line, −1 per extra line (an entry can't go below 0), +1 per correct statement figure. The result is a % out of 100.
   - After editing cases, run `node tests/fullcase_data_test.js`. It checks balance, allowed accounts and statements, and must print `ALL OK`.
 
-### CCS and SGC
-Questions and cards must stay faithful to `course-material/`. Don't invent course facts.
+### CCS, SGC and Macroeconomics
+Questions and cards must stay faithful to `course-material/`. Don't invent course facts. Macroeconomics follows the slides'
+notation (C₀, c, s, Yd, APC, APS, Y_R, k = 1 / (1 − c)); chapter 1 of the course was not given yet.
 
 ## Backend (Netlify)
 
@@ -154,6 +166,15 @@ Questions and cards must stay faithful to `course-material/`. Don't invent cours
   - 30 questions/day per device (client side);
   - origin check, questions capped in length.
 - **Dev server:** fakes Groq. Questions containing BUSY, FALLBACK, LATEX or BADKEY trigger the test paths.
+
+### Accounts and the dashboard
+- **Accounts:** Netlify Identity, called directly at `/.netlify/identity` (no library): signup with a confirmation e-mail, log in,
+  refresh, recovery e-mail, new password. The e-mails link back to the hub (`#confirmation_token=` / `#recovery_token=`), which
+  opens Account. **Identity must be switched on in Netlify** (Project configuration › Identity, registration open).
+- **Progress:** `netlify/functions/progress/progress.mjs` handles `/api/progress` (GET, POST to merge a device's history,
+  DELETE). It asks Identity who the token belongs to, then keeps one entry per user id in the Blobs store `progress`: results and
+  minutes, no e-mail or name. Results merge by id; time is kept per device and per day (the larger count wins), then added up.
+- **Dev server:** stands in for Identity; the e-mailed link is at `/.netlify/identity/__mail?email=…`.
 
 ### Reviews
 - **Endpoint:** `netlify/functions/reviews/reviews.mjs` handles `/api/reviews`, stored in the Netlify Blobs store `reviews`.
@@ -198,7 +219,7 @@ user's choice): the page blurs under a light veil while the dictionary loads (`w
 until the new page is drawn (load and fonts, at most 1.5 s) before it clears (a backdrop blur on `html::after`, `.rh-lang-out`,
 `.rh-lang-in` then `.rh-lang-go`; the `rh-enter-v1` handoff with `lang: true`; reduced motion: a plain reload).
 
-- **What is translated:** in French, *everything* the student sees on the hub and in Financial Accounting: interface, Learn,
+- **What is translated:** in French, *everything* the student sees on the hub, in Financial Accounting, Word, Excel and Macroeconomics: interface, Learn,
   flashcards, the ten full cases, Spot the error, the generated MCQ cases and their corrections, Pricing, reviews and Ask AI's own
   messages (not the AI's answers, not visitors' reviews, not what students type). The user asked for the whole site in French.
   CCS and SGC (unlinked) are only partly translated.
@@ -211,11 +232,12 @@ until the new page is drawn (load and fonts, at most 1.5 s) before it clears (a 
   - CSS `content:` text needs its own `html[lang="fr"]` rule (the ✗ wrong / ✓ corrected markers).
   - `[data-noi18n]` keeps an element in English (the glossary's English column).
 - **Dictionary:** `i18n/fr/*.txt`, one `english||français` pair per line, merged in name order by the build into
-  `public/i18n/fr.json` (10 core, 20 Learn, 30 flashcards, 40 full cases, 45 the cases' content, 50 Spot the error, 60 MCQ).
+  `public/i18n/fr.json` (10 core, 20 Learn, 30 flashcards, 40 full cases, 45 the cases' content, 50 Spot the error, 60 MCQ,
+  70-73 Word and Excel, 80 Macroeconomics).
   Keep amounts in the English format there (the page reformats them). Avoid loose patterns such as "{0} of {1}": a pattern matches
   whole texts, so a short one can grab an unrelated sentence.
-- **Adding or changing English text:** add its French line. `tests/french_ui_test.py` opens every hub and Accounting screen in
-  French and lists any English left.
+- **Adding or changing English text:** add its French line. `tests/french_ui_test.py` opens every hub, Accounting, Word, Excel
+  and Macroeconomics screen in French and lists any English left.
 - `I18N_ON = True` in `build_site.py`; `I18N_LANGS = ['fr']`.
 
 ## Ideas discussed, not built (don't build without being asked)
@@ -224,4 +246,3 @@ until the new page is drawn (load and fonts, at most 1.5 s) before it clears (a 
   - Payment needs a legal status: micro-entrepreneur in France.
 - **Ads:** these need a custom domain (AdSense refuses `*.netlify.app`) and a certified cookie-consent banner. Expected revenue is tiny.
 - **Copyright caution:** much of the content comes from EDHEC course material. Don't charge for it without permission. Paid features should be original: AI features, the made-up cases, the generators.
-- **"Coming soon" on the hub:** a Macroeconomics site.

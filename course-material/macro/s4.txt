@@ -1,0 +1,325 @@
+
+===== page 1 =====
+BUSINESS ECONOMICS
+MACROECONOMICS
+Chapter 4: Economic Growth
+EDHEC BBA 
+2026/2027
+===== page 2 =====
+1. Introduction
+2. The Gross Domestic 
+Product
+3. Economic growth
+===== page 3 =====
+INTRODUCTION:  Deﬁnition and Measurement of 
+Growth – The Growth Rate
+Business Economics
+ 
+===== page 4 =====
+INTRODUCTION:  Deﬁnition and Measurement of 
+Growth – The Growth Rate
+Business Economics
+
+===== page 5 =====
+INTRODUCTION:  Deﬁnition and Measurement of 
+Growth – The Growth Rate
+Business Economics
+Purpose
+• The economic growth rate is an important macroeconomic 
+indicator for decision-making, particularly with regard 
+to employment.
+• Indeed, wealth creation at the national level inﬂuences the 
+level of employment.
+• This correlation between the economic growth rate and 
+the unemployment rate explains why governments seek to 
+increase the wealth created by the economy—in other words, 
+to achieve the highest possible rate of economic growth.
+===== page 6 =====
+1. Introduction
+2. The Gross Domestic 
+Product
+3. Economic growth
+===== page 7 =====
+II. Gross Domestic Product
+Business Economics
+• A country’s or economic area’s level of activity is 
+measured using an indicator: GDP.
+• GDP corresponds to a country’s total production, that is, 
+the market value of goods and services produced 
+during the year.
+• Based on a territorial criterion, GDP is calculated by 
+adding together the production of all resident 
+economic units.
+===== page 8 =====
+II. Gross Domestic Product
+Business Economics
+◆ Countries with large GDP can pretend to better infrastructures for 
+health, education, transport…
+◆ Need to know:
+• How much was produced (quantity).
+• What the production was worth (price).
+• Produced within a country
+• In a given time period 
+===== page 9 =====
+II. Gross Domestic Product
+Business Economics
+GDP is the market value of all ﬁnal goods and services produced in a 
+country in a given time period.
+Market value  
+• GDP is a market value—goods and services are valued at their market 
+prices. 
+Final goods and services
+• A ﬁnal good (or service) is an item bought by its ﬁnal user during a 
+speciﬁed time period distinguished from an intermediate good 
+• An intermediate good is used as a component of a ﬁnal good or 
+service
+• Excluding the value of intermediate goods and services avoids 
+counting the same value more than once.
+===== page 10 =====
+II. Gross Domestic Product
+Business Economics
+ 
+===== page 11 =====
+II. Gross Domestic Product
+Business Economics
+The different forms of GDP
+Various GDP calculation methods are used based on 
+the purpose of the analysis.
+1)  Real vs nominal GDP
+2)  GDP per capita
+3)  Purchasing Power Parity (PPP) GDP
+===== page 12 =====
+II. Gross Domestic Product
+Business Economics
+The different forms of GDP : Nominal GDP / Real GDP 
+•Nominal GDP is expressed in terms of the value of 
+money at the time it is measured (measured at 
+current prices)
+=> Limit: It cannot explain whether the rise in the 
+indicator is due to a rise in prices or a rise in 
+production, or in what proportions these two 
+variations are combined.
+
+===== page 13 =====
+II. Gross Domestic Product
+Business Economics
+The different forms of GDP : Nominal GDP / Real GDP 
+•Real GDP: Measures the value of goods and services produced 
+in an economy, adjusted for inﬂation or deﬂation, using 
+constant prices from a base year.
+⇒By eliminating variations due to inﬂation, real GDP has the 
+advantage of showing upward and downward variations in the 
+quantities of goods and services produced.
+⇢ Best for comparing economic growth over time
+
+===== page 14 =====
+II. Gross Domestic Product
+Business Economics
+The different forms of GDP : GDP per capita 
+• This is the value of GDP divided by the number of inhabitants in a 
+country.
+• It is more effective than real or nominal GDP in measuring a country's 
+development
+BUT:
+• It is only an average and therefore does not reﬂect inequalities in 
+income and wealth within a population.
+• It is not an indicator of quality of life
+⇢ Best for comparing countries of different sizes
+===== page 15 =====
+II. Gross Domestic Product - 2025
+Business Economics
+
+===== page 16 =====
+II. Gross Domestic Product
+Business Economics
+The different forms of GDP : GDP per capita 
+
+===== page 17 =====
+II. Gross Domestic Product
+Business Economics
+The different forms of GDP :  Purchasing Power Parity (PPP)
+• To be able to compare the GDPs of several countries, they have to be converted 
+into a common unit of account, using an exchange rate that respects the 
+purchasing power of each currency: the Purchasing Power Parity rate.
+o It expresses the ratio between the quantity of monetary units required in 
+different countries to purchase the same basket of goods and/or services.
+o PPP comparisons make it possible to eliminate exchange rate variations 
+and take into account the cost of living.
+• Also referred as international dollar (written as international-$ or int-$). It is a 
+hypothetical currency that aims to have the same purchasing power everywhere. 
+It is adjusted for differences in living costs across countries and price changes 
+over time.
+
+===== page 18 =====
+II. Gross Domestic Product
+Business Economics
+The different forms of GDP :  Purchasing Power Parity (PPP)
+
+===== page 19 =====
+II. Gross Domestic Product
+Business Economics
+The different forms of GDP :  Purchasing Power Parity (PPP)
+ PURCHASING POWER PARITY : THE EXAMPLE OF THE BIG MAC INDEX
+(SOURCE:THE ECONOMIST)
+===== page 20 =====
+Business Economics
+GDP per capita, PPP (current international $), 2024
+Source: The World Bank
+===== page 21 =====
+Business Economics
+GDP per capita, PPP (current international $), 2024
+
+===== page 22 =====
+II. Gross Domestic Product
+Business Economics
+However, GDP is not always a good indicator. It does not, or only imperfectly, 
+take into account:
+• domestic work and/or household production;
+• volunteering;
+• the underground economy;
+• negative externalities.
+Limits
+===== page 23 =====
+II. Gross Domestic Product
+Business Economics
+It does not (or does not fully) account for household work and/or production, 
+voluntary work, the underground economy, negative externalities, etc.
+
+===== page 24 =====
+II. Gross Domestic Product
+Business Economics
+• Underground economy
+
+===== page 25 =====
+II. Gross Domestic Product
+Business Economics
+• Negative externalities
+
+===== page 26 =====
+II. Gross Domestic Product
+Business Economics
+It does not fully capture aspects such as well being and 
+sustainability.
+Some of the factors that influence the standard of living are not part 
+of GDP: 
+1) Income distribution 
+2) Health and life expectancy
+3) Leisure time (increasing recently, improvement in well-being)
+4) Environmental quality (cost of pollution not deducted from GDP) 
+5) Political freedom and social justice
+===== page 27 =====
+II. Gross Domestic Product
+Business Economics
+• In order to look better at well-being, the United Nations have 
+created a broader measure called the Human Development 
+Index (HDI). It combines:  
+1) Standard of Living (=GNI per capita, PPP adjusted)
+2) Health & Life expectancy
+3) Education
+• Of course, it is strongly correlated to GDP. But in some 
+countries, HDI ranking is higher than GDP ranking thanks to 
+higher life expectancy, good health and education policies... Ex: 
+Scandinavian countries vs US 
+===== page 28 =====
+II. Gross Domestic Product
+Business Economics
+• Map of countries by HDI 
+===== page 29 =====
+1. Introduction
+2. The Gross Domestic 
+Product
+3. Economic growth
+===== page 30 =====
+III. Economic Growth
+Business Economics
+✔ Economic growth is a recent phenomenon…
+
+===== page 31 =====
+III. Economic Growth
+Business Economics
+✔ For most of human history, the population grew at the same rate 
+as output
+
+===== page 32 =====
+III. Economic Growth
+Business Economics
+✔ Growth is not merely an increase in material wealth per capita; it enables more people to live longer.
+✔ But growth has relied on an exponential increase in CO₂ emissions, which has caused climate 
+change.
+
+===== page 33 =====
+III. Economic Growth
+Business Economics
+✔ It is also a phenomenon that transformed the balance of power among continents, countries, and 
+cultural regions
+
+===== page 34 =====
+III. Economic Growth
+Business Economics
+The growth of 200 countries over the past 200 years in 4 minutes
+Hans Rosling's 200 Countries, 200 Years, 4 Minutes - The Joy of Stats -
+BBC Four
+http://www.youtube.com/watch?v=jbkSRLYSojo
+
+===== page 35 =====
+III. Economic Growth
+Business Economics
+Variables Influencing the Economic Growth Rate
+1. Endogenous Variables: The Role of Government
+One of the main sources of endogenous growth is government action 
+in the provision of public goods.
+A country's economic growth will be stronger if:
+• its infrastructure is well developed and well maintained (roads, 
+electricity networks, telecommunications, etc.);
+• its education system is effective, enabling the workforce to be skilled 
+and competitive;
+• its research and development (R&D) budget is sufficient to promote 
+innovation.
+===== page 36 =====
+III. Economic Growth
+Business Economics
+Variables Influencing the Economic Growth Rate
+2. Endogenous Variables: Economic Factors
+• Consumption (and Exports) To satisfy demand, firms must increase production, 
+which raises their value added and therefore GDP.
+• Saving (and Investment) Countries with high saving rates are able to provide 
+loans to businesses, allowing them to invest and increase production.
+• Interest Rate The interest rate directly affects the levels 
+of consumption and investment, both of which are sources of wealth creation 
+because they are components of aggregate demand.
+• Technological Progress The main source of technological progress is research 
+and development (R&D). It improves the conditions of production through:
+✔ technological innovations,
+✔ organizational innovations,
+✔ improved materials and production processes.
+===== page 37 =====
+III. Economic Growth
+Business Economics
+Growth and technological progress: Schumpeter's analysis 
+Schumpeter identifies the intensity of innovations arriving in clusters (steam engine, railways, etc.) as 
+the fundamental driver of growth and long cycles. This is the process of creative destruction: the 
+continuous disappearance of activities linked to older innovations, which are replaced by more 
+productive activities linked to new innovations.
+
+===== page 38 =====
+III. Economic Growth
+Business Economics
+✔ Kondratiev cycles
+
+===== page 39 =====
+III. Economic Growth
+Business Economics
+Variables Influencing the Economic Growth Rate
+3. Exogeneous Variables
+Natural Resources
+• Countries endowed with natural resources (such as natural gas, oil, or agricultural 
+products) can generate growth by processing and exporting them.
+• Conversely, natural disasters can negatively affect economic growth (earthquakes, 
+climate change, etc.).
+Demographic Factors
+• The larger a country's population:
+• the greater the production required to satisfy its needs, leading to stronger 
+economic growth;
+• the larger the available labor force.
+
+===== page 40 =====

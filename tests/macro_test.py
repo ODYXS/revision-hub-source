@@ -1,0 +1,130 @@
+"""Macroeconomics (macro.html): the hub card opens it; Overview, Learn (three chapters), Flashcards, MCQ (a full run, the
+score, the reasons), Cases (each of the six answered right, then wrong, with the working shown); results reach the dashboard's
+history; phones at 390 and 360 px never scroll sideways."""
+import os, sys, asyncio, json
+sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+BASE = os.environ.get('BASE', 'http://localhost:8766/')
+from playwright.async_api import async_playwright
+
+def ok(c, m): print(('PASS ' if c else 'FAIL ') + m)
+ERRS = []
+async def page(b, w=1280, h=900):
+    c = await b.new_context(viewport={'width': w, 'height': h})
+    p = await c.new_page(); p.on('pageerror', lambda e: ERRS.append(str(e)))
+    return p
+HIST = "JSON.parse(localStorage.getItem('rh-history-v1') || '{\"att\":[]}').att.filter(a => a.c === 'macro')"
+
+async def views(b):
+    p = await page(b)
+    await p.goto(BASE + 'macro.html'); await p.wait_for_timeout(800)
+    tabs = await p.evaluate("[...document.querySelectorAll('.tab')].map(t => t.textContent)")
+    ok(tabs == ['Overview', 'Learn', 'Flashcards', 'MCQ', 'Cases'], f'five tabs {tabs}')
+    ok('Macroeconomics' in await p.inner_text('#hero') and await p.locator('.progress').count() == 1 and await p.locator('.kcard').count() == 0, 'Overview: the hero and the progress line, as on the other courses')
+    await p.click('#hero .btn.primary'); await p.wait_for_timeout(300)
+    ok(await p.evaluate('location.hash') == '#learn' and await p.inner_text('#app h2') == 'Representing economic activity', 'Start learning opens Learn; chapters are named by their title')
+    ok('Chapter' not in await p.inner_text('.chapnav'), 'Learn: no chapter numbers')
+    counts = []
+    for k in range(3):
+        await p.click(f'.chapbtn >> nth={k}'); await p.wait_for_timeout(150); counts.append(await p.locator('.lsec').count())
+    ok(counts == [11, 14, 12] and await p.locator('.formula').count() > 0, f'Learn: the sections of each chapter, with formulas {counts}')
+    # flashcards
+    await p.click('.tab[data-view=flash]'); await p.wait_for_timeout(200)
+    front = await p.inner_text('.fcard .front'); await p.click('.fcard'); await p.wait_for_timeout(80)
+    ok(await p.locator('.fcard .back').count() == 1, 'Flashcards: a tap turns the card')
+    await p.click('.row .btn.primary'); await p.wait_for_timeout(80)
+    ok('Known: 1 / 55' in await p.inner_text('#app'), 'Flashcards: Got it counts the card as known')
+    await p.click('.chip >> nth=3'); await p.wait_for_timeout(100)
+    ok('/ 16' in await p.inner_text('#app'), 'Flashcards: the chapter 4 deck')
+    # the MCQ: a run of 20, every answer right
+    await p.click('.tab[data-view=mcq]'); await p.wait_for_timeout(200)
+    ok(await p.locator('.mcq-ch').count() == 3 and await p.locator('.mcq-len [aria-checked="true"]').inner_text() != '' and 'Start: 20 questions' in await p.inner_text('.mcq-go'), 'MCQ start: the chapters to tick, the length, the start button')
+    await p.click('.mcq-ch >> nth=0'); await p.wait_for_timeout(80)
+    ok(await p.get_attribute('.mcq-ch >> nth=0', 'aria-pressed') == 'false', 'MCQ start: a chapter can be left out')
+    await p.click('.mcq-ch >> nth=0'); await p.click('.mcq-go'); await p.wait_for_timeout(200)
+    ok(await p.locator('.mq').count() == 20 and await p.locator('.mq-n').count() == 20, 'MCQ: twenty numbered questions on one page')
+    await p.click('.mq-foot .btn.primary'); await p.wait_for_timeout(100)
+    ok(await p.locator('.confirm').count() == 1, 'MCQ: submitting with no answers asks first')
+    await p.evaluate("document.querySelector('.confirm .ghost').click()")
+    for k in range(20): await p.click(f'.mq >> nth={k} >> .opt[data-o="0"]')
+    ok('20 / 20 answered' in await p.inner_text('.mq-foot'), 'MCQ: the counter follows the answers')
+    await p.click('.mq-foot .btn.primary'); await p.wait_for_timeout(300)
+    ok('20 / 20' in await p.inner_text('#hero') and '100%' in await p.inner_text('.ring') and await p.locator('.dom').count() == 3 and await p.locator('.why').count() == 20, 'MCQ: the score ring, a bar per chapter, the reason for each answer')
+    h = await p.evaluate(HIST)
+    ok(len(h) == 1 and h[0]['m'] == 'mcq' and h[0]['s'] == 20 and h[0]['x'] == 20, f'MCQ: the result is in the dashboard history {h}')
+    await p.click('text=New MCQ >> nth=0'); await p.wait_for_timeout(200)
+    f = await p.evaluate("[...document.querySelectorAll('.fact b')].map(b => b.textContent)")
+    ok(f == ['100%', '100%', '1'], f'MCQ start: best score, last score, MCQs finished {f}')
+    await p.context.close()
+
+SOLVE = """() => {   // the right answers of the open case, typed the way a student would
+  const run = JSON.parse(localStorage.getItem('macro-lab-v1')).open;
+  return run.inst.qs.map(q => q.kind === 'num' ? String(Math.round(q.ans * 10 ** q.dp) / 10 ** q.dp) : null);
+}"""
+async def cases(b):
+    p = await page(b)
+    await p.goto(BASE + 'macro.html#cases'); await p.wait_for_timeout(600)
+    ids = await p.evaluate("[...document.querySelectorAll('.ccard')].map(c => c.dataset.case)")
+    ok('Chapter' not in await p.inner_text('.cgrid'), 'Cases: chapters named by their title, no numbers')
+    ok(ids == ['gdp3', 'flow', 'keynes', 'mult', 'growth', 'gnp'], f'Cases: six cases {ids}')
+    for cid in ids:
+        await p.goto(BASE + 'macro.html#cases'); await p.wait_for_timeout(200)
+        if await p.locator('text=All cases').count(): await p.click('text=All cases >> nth=0'); await p.wait_for_timeout(150)   # an open case is kept until you leave it
+        await p.click(f'.ccard[data-case={cid}]'); await p.wait_for_timeout(200)
+        ans = await p.evaluate(SOLVE); n = len(ans)
+        for k, a in enumerate(ans):
+            if a is None: await p.click(f'.cq[data-k="{k}"] .opt >> text="{await p.evaluate(f"JSON.parse(localStorage.getItem(\'macro-lab-v1\')).open.inst.qs[{k}].opts[0]")}"')
+            else: await p.fill(f'.cq[data-k="{k}"] input', a.replace('.', ',') if k % 2 else a)   # French decimals half of the time
+        await p.click('.mq-foot .btn.primary'); await p.wait_for_timeout(250)
+        right = await p.locator('.cq.ok').count()
+        ok(right == n and f'{n} / {n}' in await p.inner_text('#app'), f'Case {cid}: every answer right ({right} / {n})')
+        await p.click('button:text-is("New version")'); await p.wait_for_timeout(200)
+        await p.fill('.cq input >> nth=0', '123456789'); await p.click('.mq-foot .btn.primary'); await p.wait_for_timeout(250)
+        ok(await p.locator('.cq.no').count() >= 1 and 'Answer:' in await p.inner_text('.cq >> nth=0'), f'Case {cid}: a wrong answer shows the right one and the working')
+    h = await p.evaluate(HIST)
+    ok(len([a for a in h if a['m'] == 'case']) == 12, f'Cases: each check is in the dashboard history ({len(h)})')
+    # the same case opened again tells a different story or asks other questions
+    seen = set()
+    for k in range(8):
+        await p.click('button:text-is("New version")'); await p.wait_for_timeout(120)
+        seen.add(await p.evaluate("(r => r.inst.story.join(' ') + '|' + r.inst.qs.map(q => q.q).join('|'))(JSON.parse(localStorage.getItem('macro-lab-v1')).open)"))
+        await p.click('.mq-foot .btn.primary'); await p.wait_for_timeout(120)
+    ok(len(seen) >= 3, f'Cases: a new version changes the story or the questions ({len(seen)} different in 8)')
+    await p.goto(BASE + 'macro.html#home'); await p.wait_for_timeout(300)
+    ok('6 / 6 cases done' in await p.inner_text('.progress'), 'Overview: the cases done')
+    await p.context.close()
+
+async def hub_card(b):
+    p = await page(b)
+    await p.goto(BASE + 'macro.html'); await p.wait_for_timeout(500)   # a course page tells the hub which card to open on
+    ok(await p.get_attribute('.rh-back', 'href') == './', 'macro: All courses goes back to the hub')
+    await p.goto(BASE); await p.wait_for_timeout(1200)
+    r = await p.evaluate("[document.getElementById('enterBtn').getAttribute('href'), document.getElementById('enterBtn').hidden]")
+    ok(r == ['macro.html', False], f'hub: back from Macroeconomics, its card is open and Enter course leads to macro.html {r}')
+    await p.context.close()
+
+async def phones(b):
+    for w in (390, 360):
+        p = await page(b, w, 800)
+        bad = []
+        for v in ('home', 'learn', 'flash', 'mcq', 'cases'):
+            await p.goto(BASE + 'macro.html#' + v); await p.wait_for_timeout(300)
+            if v == 'mcq':
+                o = await p.evaluate('document.documentElement.scrollWidth - innerWidth')
+                if o > 0: bad.append(('mcq start', o))
+                await p.click('.mcq-go'); await p.wait_for_timeout(200)
+            if v == 'cases': await p.click('.ccard >> nth=1'); await p.wait_for_timeout(200)
+            o = await p.evaluate('document.documentElement.scrollWidth - innerWidth')
+            if o > 0: bad.append((v, o))
+        ok(not bad, f'macro {w} px: no tab scrolls sideways {bad}')
+        await p.context.close()
+
+async def main():
+    async with async_playwright() as pw:
+        b = await pw.chromium.launch()
+        for t in (views, cases, hub_card, phones):
+            if os.environ.get('ONLY') and t.__name__ not in os.environ['ONLY']: continue
+            await t(b)
+        await b.close()
+    ok(not ERRS, f'no JavaScript errors {ERRS[:3]}')
+
+asyncio.run(main())

@@ -14,7 +14,7 @@ FR = "try { localStorage.setItem('ui-lang', 'fr') } catch (e) {}"
 LEFT = """async () => {
   const dict = await (await fetch('i18n/fr.json')).json();
   const exact = new Map(Object.entries(dict).filter(([k]) => !/\\{\\d\\}/.test(k)).map(([k, v]) => [k.replace(/\\s+/g, ' ').trim(), v]));
-  const EN = /(^|[^A-Za-zÀ-ÿ'])(the|and|of|is|are|for|with|from|this|that|will|be|paid|pays|owes|owed|to|at|its|not|now|yet|per|month|months|year|years|invoice|customer|supplier|entry|Submit|Start|Next|Back|Show|Open|Close|Cancel|Score|Learn|Flashcards|Overview)(?=$|[^A-Za-zÀ-ÿ'])/;
+  const EN = /(^|[^A-Za-zÀ-ÿ'])(the|and|of|is|are|for|with|from|this|that|will|be|paid|(?<!(?:\\b(?:[Ll]es?|[Uu]n|[Dd]es|[Dd]u|[Cc]es?|[Cc]haque|[Qq]uelques|[Cc]ertains|[Aa]utres|[Ee]ntre|[Pp]lusieurs|[Nn]os|[Vv]os|[Ll]eurs|[Dd]eux|[Tt]rois)|,) )pays|owes|owed|to|at|its|not|now|yet|per|month|months|year|years|invoice|customer|supplier|entry|Submit|Start|Next|Back|Show|Open|Close|Cancel|Score|Learn|Flashcards|Overview)(?=$|[^A-Za-zÀ-ÿ'])/;
   const KEEP = /^(IT-4U|EDHEC|LinkedIn|WhatsApp|Instagram|Revision Hub|CCS|SGC|EN|FR|T\\d+|IS|BS|Score( \\d+ \\/ \\d+)?)$/;
   const SKIP = 'script,style,textarea,code,pre,[data-noi18n],.fb-rev p,.fb-rev-top b,.ask-msg:not(.err),.kc-hist';
   const out = new Set(), norm = s => s.replace(/\\s+/g, ' ').trim();
@@ -83,6 +83,32 @@ async def main():
             await p.wait_for_selector('.tq'); await p.click('.tq-foot .btn:not(.primary)')
         await p.wait_for_selector('.result'); await p.click('.result ~ .row .btn:not(.primary)'); await p.wait_for_timeout(300); await left(p, 'word result and corrections', seen)
         await p.context.close()
+        # ---------- Macroeconomics: every tab, the three chapters, every card, an MCQ answered and corrected, each case checked ----------
+        p = await page(b)
+        M = BASE + 'macro.html'
+        await p.goto(M); await p.wait_for_timeout(1200); await left(p, 'macro overview', seen)
+        await p.click('.ask-fab'); await p.wait_for_timeout(600); await left(p, 'macro ask', seen); await p.click('.ask-x'); await p.wait_for_timeout(600)
+        await p.goto(M + '#learn'); await p.wait_for_timeout(500)
+        for k in range(3):
+            await p.click(f'.chapbtn >> nth={k}'); await p.wait_for_timeout(250); await left(p, f'macro learn chapter {k + 2}', seen)
+        await p.goto(M + '#flash'); await p.wait_for_timeout(500)
+        for k in range(55):   # every card, front and back
+            await p.click('.fcard'); await p.wait_for_timeout(15); await left(p, 'macro flashcards', seen); await p.click('.row.center .btn.primary'); await p.wait_for_timeout(15)
+        await p.goto(M + '#mcq'); await p.wait_for_timeout(400); await left(p, 'macro mcq start', seen)
+        for run in range(4):   # 4 runs of 30 cover the 60 questions (shuffled), with their reasons
+            await p.click('.mcq-len button >> nth=2'); await p.click('.mcq-go'); await p.wait_for_timeout(300); await left(p, 'macro mcq', seen)
+            await p.click('.mq-foot .btn.primary'); await p.wait_for_timeout(150); await left(p, 'macro mcq confirm', seen)
+            await p.click('.confirm .btn:not(.ghost)'); await p.wait_for_timeout(300); await left(p, 'macro mcq corrected', seen)
+            if await p.locator('text=Voir seulement mes erreurs').count(): await p.click('text=Voir seulement mes erreurs'); await p.wait_for_timeout(100); await left(p, 'macro mcq mistakes', seen)
+            await p.click('#hero .btn.primary'); await p.wait_for_timeout(300)
+        await p.goto(M + '#cases'); await p.wait_for_timeout(400); await left(p, 'macro cases', seen)
+        for cid in ('gdp3', 'flow', 'keynes', 'mult', 'growth', 'gnp'):
+            for rep in range(8):   # new versions: other stories, other questions
+                await p.goto(M + '#cases'); await p.wait_for_timeout(150)
+                if await p.locator('text=Tous les cas').count(): await p.click('text=Tous les cas >> nth=0'); await p.wait_for_timeout(150)
+                await p.click(f'.ccard[data-case={cid}]'); await p.wait_for_timeout(250); await left(p, f'macro case {cid}', seen)
+                await p.click('.mq-foot .btn.primary'); await p.wait_for_timeout(250); await left(p, f'macro case {cid} checked', seen)
+        await p.context.close()
         # ---------- Financial Accounting ----------
         p = await page(b)
         F = BASE + 'accounting.html'
@@ -137,12 +163,12 @@ async def main():
             await p.evaluate("document.querySelectorAll('details').forEach(d => d.open = true)")
             await left(p, f'case {i + 1} corrections', seen)
         rest = sorted(seen.items(), key=lambda x: x[1])
-        ok(not rest, f'no English left on the hub and in Financial Accounting ({len(rest)} texts)')
+        ok(not rest, f'no English left on the hub, Word, Excel, Macroeconomics and Financial Accounting ({len(rest)} texts)')
         for t, where in rest[:40]: print(f'   [{where}] {t[:160]}')
         await p.context.close()
         # ---------- phones: the French texts are longer ----------
         for w in (390, 360):
-            for url in (BASE, BASE + '#pricing', BASE + '#account', BASE + '#software', BASE + 'word.html', BASE + 'excel.html', F, F + '#learn', F + '#full', F + '#mcq', F + '#spot', F + '#flash'):
+            for url in (BASE, BASE + '#pricing', BASE + '#account', BASE + '#software', BASE + 'word.html', BASE + 'excel.html', BASE + 'macro.html', BASE + 'macro.html#learn', BASE + 'macro.html#cases', F, F + '#learn', F + '#full', F + '#mcq', F + '#spot', F + '#flash'):
                 p = await page(b, w, 800); await p.goto(url); await p.wait_for_timeout(900)
                 over = await p.evaluate("document.documentElement.scrollWidth - innerWidth")
                 brand = await p.evaluate("(e => e ? e.scrollWidth - e.clientWidth : 0)(document.querySelector('.rh-brand b'))")

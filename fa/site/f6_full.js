@@ -232,7 +232,7 @@ VIEWS.full = function () {
       C.T.forEach(t => { const a = st.ans[t.n], el = sheetTx[t.n]; el.classList.remove('ok', 'part', 'no'); if (a && a.done) el.classList.add(a.pts >= Math.max(1, t.lines.length) ? 'ok' : a.pts ? 'part' : 'no'); });
       ['is', 'bs'].forEach(g => { const b = st.st[g], el = sheetTx[g], n = C.st.items.filter(x => x.grp === g).length; el.classList.remove('ok', 'part', 'no'); if (b && b.done) el.classList.add(b.pts >= n ? 'ok' : b.pts ? 'part' : 'no'); });
       if (sc.finished) {
-        if (!st.finished) { st.finished = true; st.time = st.sec; st.best = Math.max(st.best ?? 0, sc.pct); save(); window.trackEvent && window.trackEvent('fa-full-case', 'Finished: full case'); }
+        if (!st.finished) { st.finished = true; st.time = st.sec; st.best = Math.max(st.best ?? 0, sc.pct); save(); window.trackEvent && window.trackEvent('fa-full-case', 'Finished: full case'); window.RH && RH.progress && RH.progress.record({ course: 'fa', mode: 'case', score: sc.pct, max: 100, dur: st.sec * 1000 }); }
         finalSlot.replaceChildren(finalCard(sc));
       } else finalSlot.replaceChildren();
     }

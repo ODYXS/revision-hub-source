@@ -288,12 +288,12 @@ VIEWS.quiz = function () {
   function startPractice(qs) {
     qs = qs || shuffle(QUIZ.filter(q => quizTopics.has(q[0]))).slice(0, quizCount).map(quizQ);
     wrap.replaceChildren(runner({ title: 'Practice quiz', qs, mode: 'practice',
-      onFinish: (c, n) => { window.trackEvent && window.trackEvent('sgc-practice-quiz', 'Finished: sgc-practice-quiz'); const p = pct(c, n); if (n >= 10 && (S.quizBest == null || p > S.quizBest)) { S.quizBest = p; save(); } },
+      onFinish: (c, n) => { window.trackEvent && window.trackEvent('sgc-practice-quiz', 'Finished: sgc-practice-quiz'); window.RH && RH.progress && RH.progress.record({ course: 'sgc', mode: 'quiz', score: c, max: n }); const p = pct(c, n); if (n >= 10 && (S.quizBest == null || p > S.quizBest)) { S.quizBest = p; save(); } },
       onBack: menu, retry: w => startPractice(w), restart: () => startPractice() }));
   }
   function startTest() {
     wrap.replaceChildren(runner({ title: 'Mixed test', qs: buildTest(), mode: 'exam', minutes: 40,
-      onFinish: c => { window.trackEvent && window.trackEvent('sgc-mixed-test', 'Finished: sgc-mixed-test'); S.tests.push({ score: c }); S.tests = S.tests.slice(-20); save(); },
+      onFinish: (c, n) => { window.trackEvent && window.trackEvent('sgc-mixed-test', 'Finished: sgc-mixed-test'); window.RH && RH.progress && RH.progress.record({ course: 'sgc', mode: 'test', score: c, max: n }); S.tests.push({ score: c }); S.tests = S.tests.slice(-20); save(); },
       onBack: menu, retry: w => wrap.replaceChildren(runner({ title: 'Mistakes from the test', qs: w, mode: 'practice', onBack: menu, restart: startTest })), restart: startTest }));
   }
   if (pendingTest) { pendingTest = false; startTest(); } else menu();

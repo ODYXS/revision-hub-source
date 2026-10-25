@@ -10,7 +10,7 @@
     { id: 'pol', course: 'Political Science', color: '#3d5cff', href: null, soon: 'Work in progress for now' },
     { id: 'fa', course: 'Financial Accounting', color: '#0f9d6b', href: 'accounting.html' },
     { id: 'bs', course: 'Business Software', color: '#c23a7c', href: '#software' },
-    { id: 'macro', course: 'Macroeconomics', color: '#d99a1e', href: null, soon: 'Coming soon' },
+    { id: 'macro', course: 'Macroeconomics', color: '#d99a1e', href: 'macro.html' },
   ];
   // the cards are painted, out of reach of the page translation: they ask for the visitor's language (i18n/i18n.js)
   const shown = s => window.uiT ? window.uiT(s) : s;
@@ -530,25 +530,233 @@ void main(){
     catch (e) { shareMsg.textContent = 'Copy this link: ' + url; }
   });
 
-  // ---------- Account: log in or register on one card. Accounts are not open yet: nothing typed is sent or kept ----------
-  const acct = $('acctCard'), acctMode = $('acctMode'), acctMsg = $('acctMsg');
-  const setMode = m => {
+  // ---------- Account: log in, register, a forgotten password (Netlify Identity through RH.auth); logged in, the dashboard ----------
+  // Netlify's e-mails link back here: #confirmation_token=… confirms a new account, #recovery_token=… lets a new password be chosen
+  const acctLink = /^#(confirmation|recovery)_token=([^&]+)/.exec(location.hash);
+  if (acctLink) history.replaceState(null, '', location.pathname + location.search + '#account');
+  const acctView = $('account'), acct = $('acctCard'), acctMode = $('acctMode'), acctMsg = $('acctMsg'), acctForm = $('acctForm');
+  const fld = n => acctForm.elements[n];
+  const ROWS = { login: ['acctEmailRow', 'acctPassRow'], register: ['acctNameRow', 'acctEmailRow', 'acctPassRow'], forgot: ['acctEmailRow'], reset: ['acctPassRow', 'acctPass2Row'] };
+  let resetting = false, busy = false;
+  const say = (m, ...v) => { acctMsg.textContent = ''; requestAnimationFrame(() => { acctMsg.textContent = v.reduce((s, x, i) => s.replace('{' + i + '}', x), m); }); };   // said again on every try
+  const setMode = (m, keepMsg) => {
     acct.dataset.mode = m;
     acctMode.classList.toggle('is-2', m === 'register');
     acctMode.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.mode === m)));
-    $('acctNameRow').inert = m !== 'register';
-    acctMsg.textContent = '';
+    for (const id of ['acctNameRow', 'acctEmailRow', 'acctPassRow', 'acctPass2Row']) { const on = ROWS[m].includes(id); $(id).inert = !on; $(id).classList.toggle('open', on); }
+    fld('password').autocomplete = m === 'login' ? 'current-password' : 'new-password';
+    if (!keepMsg) acctMsg.textContent = '';
   };
   acctMode.addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) setMode(b.dataset.mode); });
   acctMode.addEventListener('keydown', e => {
     const m = e.key === 'ArrowLeft' ? 'login' : e.key === 'ArrowRight' ? 'register' : null;
     if (m) { e.preventDefault(); setMode(m); acctMode.querySelector(`[data-mode=${m}]`).focus(); }
   });
-  $('acctForm').addEventListener('submit', e => {
-    e.preventDefault();
-    acctMsg.textContent = '';   // said again on every try
-    requestAnimationFrame(() => { acctMsg.textContent = 'Accounts open soon. Nothing you typed was sent or saved.'; });
+  $('acctForgot').addEventListener('click', () => { setMode('forgot'); fld('email').focus(); });
+  $('acctToLogin').addEventListener('click', () => { resetting = false; setMode('login'); showAuth(); fld('email').focus(); });
+  const TELL = {
+    wrong: 'Wrong e-mail or password.', unconfirmed: 'Confirm your e-mail first: open the link we sent you.', exists: 'This e-mail already has an account. Log in instead.',
+    weak: 'Use at least 8 characters for your password.', expired: 'This link has expired or was already used. Ask for a new one.', busy: 'Too many tries. Wait a minute, then try again.',
+    off: 'Accounts are not switched on yet. Try again later.', network: 'No connection. Check your internet, then try again.', error: 'Something went wrong. Try again.' };
+  acctForm.addEventListener('submit', async e => {
+    e.preventDefault(); if (busy) return;
+    const m = acct.dataset.mode, name = fld('name').value.trim(), email = fld('email').value.trim(), pw = fld('password').value, pw2 = fld('password2').value;
+    if (m === 'register' && !name) { say('Type your name.'); fld('name').focus(); return; }
+    if (m !== 'reset' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say('Type your e-mail address.'); fld('email').focus(); return; }
+    if (m !== 'forgot' && !pw) { say('Type your password.'); fld('password').focus(); return; }
+    if ((m === 'register' || m === 'reset') && pw.length < 8) { say(TELL.weak); fld('password').focus(); return; }
+    if (m === 'reset' && pw !== pw2) { say('The two passwords are not the same.'); fld('password2').focus(); return; }
+    busy = true; acct.classList.add('busy'); say('Working…');
+    try {
+      if (m === 'login') { await RH.auth.login(email, pw); fld('password').value = ''; }
+      else if (m === 'register') {
+        const r = await RH.auth.signup(name, email, pw); fld('password').value = '';
+        if (r.confirm) { setMode('login', true); fld('email').value = email; say('Almost there: open the link we sent to {0} to confirm your account.', email); }
+      }
+      else if (m === 'forgot') { await RH.auth.recover(email); setMode('login', true); say('If this e-mail has an account, a link to choose a new password is on its way.'); }
+      else { await RH.auth.setPassword(pw); fld('password').value = fld('password2').value = ''; resetting = false; setMode('login', true); showAuth(); dashNote('Your new password is saved.'); }
+    } catch (err) { say(TELL[err.code] || TELL.error); }
+    finally { busy = false; acct.classList.remove('busy'); }
   });
+
+  /* ---------- the dashboard: time on the site and results over time, read from RH.progress ---------- */
+  const COURSE_NAME = { fa: 'Financial Accounting', word: 'Word', excel: 'Excel', macro: 'Macroeconomics', ccs: 'Composition & Communication Skills', sgc: 'Societal and Global Challenges', hub: 'Hub' };
+  const MODE_NAME = { mcq: 'MCQ', exam: 'Exam', case: 'Case', quiz: 'Practice quiz', test: 'Mixed test' };
+  const SERIES = { mcq: 1, exam: 2, case: 3, quiz: 2, test: 3 };   // a test type keeps its colour on every course
+  const NS = 'http://www.w3.org/2000/svg';
+  const sv = (tag, at = {}, ...kids) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); for (const k of kids) if (k != null) e.append(k); return e; };
+  const hd = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const loc = () => document.documentElement.lang === 'fr' ? 'fr-FR' : 'en-GB';
+  const dayKey = t => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const span = s => { const m = Math.round(s / 60); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') + ' min'; };
+  const niceMax = v => [5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 240, 360, 480, 720, 1440].find(x => x >= v) || Math.ceil(v / 60) * 60;
+  const tip = $('dashTip'), dash = $('dash');
+  function showTip(target, value, label) {   // the value leads, the label follows
+    tip.replaceChildren(hd('b', null, value), hd('span', null, label)); tip.hidden = false;
+    const r = target.getBoundingClientRect(), d = dash.getBoundingClientRect();
+    tip.style.left = Math.max(0, Math.min(r.left + r.width / 2 - d.left - tip.offsetWidth / 2, d.width - tip.offsetWidth)) + 'px';
+    tip.style.top = (r.top - d.top - tip.offsetHeight - 8) + 'px';
+  }
+  const hideTip = () => { tip.hidden = true; };
+  const hover = (el, value, label) => { el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', value + ', ' + label);
+    for (const ev of ['pointerenter', 'focus']) el.addEventListener(ev, () => showTip(el, value, label)); for (const ev of ['pointerleave', 'blur']) el.addEventListener(ev, hideTip); };
+  // each course's colour and letter, for its badge (identity only: the charts keep the validated palette)
+  const TINT = { fa: ['#0f9d6b', 'FA'], word: ['#2b5fc4', 'W'], excel: ['#107c41', 'E'], macro: ['#d99a1e', 'M'], ccs: ['#5b6cff', 'C'], sgc: ['#c23a7c', 'S'], hub: ['#7a8199', 'H'] };
+  const ICON = {
+    week: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    all: '<path d="M6.5 3.5h11M6.5 20.5h11M8 3.5v2.2a4 4 0 0 0 1.6 3.2L12 11l2.4-2.1A4 4 0 0 0 16 5.7V3.5M8 20.5v-2.2a4 4 0 0 1 1.6-3.2L12 13l2.4 2.1a4 4 0 0 1 1.6 3.2v2.2"/>',
+    done: '<circle cx="12" cy="12" r="8.5"/><path d="m8.6 12.2 2.3 2.3 4.6-4.8"/>',
+    days: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/>' };
+  const icon = k => { const s = sv('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }); s.innerHTML = ICON[k]; return s; };
+  // a figure with its units set small: "3 h 08 min" keeps its text, the h and min are drawn smaller
+  const figure = (cls, s) => { const b = hd('b', cls); for (const p of String(s).split(/(\d+)/)) if (p) b.append(/\d/.test(p) || !p.trim() ? p : hd('small', null, p)); return b; };
+  const daySum = (time, k) => Object.values(time[dayKey(Date.now() - k * 864e5)] || {}).reduce((a, b) => a + b, 0);
+  const dfmt = t => new Date(t).toLocaleDateString(loc(), { day: 'numeric', month: 'short' });
+  // a tile: icon, figure, then its label (the figures line up when a label wraps)
+  function tile(ic, label, value, foot) {
+    const t = hd('div', 'dash-tile lg'), i = hd('span', 'dash-ic'); i.append(icon(ic));
+    t.append(i, figure('dash-tv', value), hd('span', 'dash-tl', label)); if (foot) t.append(foot); return t;
+  }
+  // the last 30 days as squares, oldest first, darker the longer you studied that day
+  function strip(time) {
+    const s = hd('span', 'dash-strip'); s.setAttribute('aria-hidden', 'true');
+    for (let k = 29; k >= 0; k--) { const m = daySum(time, k) / 60, i = hd('i'); if (m > 0) i.className = m < 20 ? 'l1' : m < 60 ? 'l2' : 'l3'; s.append(i); }
+    return s;
+  }
+  // minutes a day over 14 days: one series, columns from one baseline, the highest labelled at its cap
+  function timeChart(host, time) {
+    const days = [...Array(14)].map((_, k) => { const t = Date.now() - (13 - k) * 864e5, v = time[dayKey(t)] || {}; return { t, s: Object.values(v).reduce((a, b) => a + b, 0) }; });
+    const W = Math.max(280, host.clientWidth || 600), H = 190, L = 38, B = 24, T = 18, pw = W - L - 6, ph = H - B - T;
+    const top = niceMax(Math.max(...days.map(d => d.s / 60), 1)), y = m => T + ph - m / top * ph, band = pw / 14, cw = Math.min(24, band * .62);
+    const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': 'Minutes a day, the last 14 days' });
+    for (const g of [0, top / 2, top]) svg.append(sv('line', { x1: L, x2: W - 6, y1: y(g), y2: y(g), class: 'dash-grid' }), sv('text', { x: L - 6, y: y(g) + 4, class: 'dash-ax', 'text-anchor': 'end' }, String(Math.round(g))));
+    const best = days.reduce((b, d) => d.s > b.s ? d : b, days[0]);
+    days.forEach((d, k) => {
+      const m = d.s / 60, x = L + k * band + (band - cw) / 2, yy = y(m), h = T + ph - yy, r = Math.min(4, h);
+      if (h > .5) svg.append(sv('path', { class: 'dash-col', style: '--k:' + k, d: `M${x},${T + ph}V${yy + r}Q${x},${yy} ${x + r},${yy}H${x + cw - r}Q${x + cw},${yy} ${x + cw},${yy + r}V${T + ph}Z` }));
+      if (d === best && d.s >= 60) svg.append(sv('text', { x: x + cw / 2, y: yy - 5, class: 'dash-val', 'text-anchor': 'middle' }, String(Math.round(m))));
+      if (k % 2 === 1 || k === 13) svg.append(sv('text', { x: x + cw / 2, y: H - 6, class: 'dash-ax', 'text-anchor': 'middle' }, String(new Date(d.t).getDate())));
+      const hit = sv('rect', { x: L + k * band, y: T, width: band, height: ph, class: 'dash-hit' }); svg.append(hit);
+      hover(hit, span(d.s), new Date(d.t).toLocaleDateString(loc(), { weekday: 'short', day: 'numeric', month: 'short' }));
+    });
+    host.replaceChildren(svg);
+  }
+  // the courses, longest time first: a bar each, the time at its end
+  function byCourse(host, time) {
+    const sum = {}; for (let k = 0; k < 14; k++) for (const [c, s] of Object.entries(time[dayKey(Date.now() - k * 864e5)] || {})) sum[c] = (sum[c] || 0) + s;
+    const rows = Object.entries(sum).filter(([, s]) => s >= 30).sort((a, b) => b[1] - a[1]), max = rows.length ? rows[0][1] : 1;
+    host.replaceChildren(...(rows.length ? rows.map(([c, s], k) => {
+      const r = hd('div', 'dash-bar'), name = hd('span', 'dash-bn'), track = hd('div', 'dash-track'), fill = hd('i');
+      r.style.setProperty('--cc', (TINT[c] || TINT.hub)[0]); fill.style.width = Math.max(2, s / max * 100) + '%'; fill.style.setProperty('--k', k);
+      name.append(hd('i'), hd('span', null, COURSE_NAME[c] || c)); track.append(fill); r.append(name, track, hd('span', 'dash-bv', span(s))); return r; })
+      : [hd('p', 'dash-empty', 'No time counted yet: it adds up while you study on the hub.')]));
+  }
+  const modeName = (c, m) => c === 'fa' && m === 'case' ? 'Full case' : MODE_NAME[m];
+  // one course: its badge, name and record, the latest score and how it moved since the one before, the chart (drawn once
+  // the card is on the page and has its width) and the same results as a table
+  function resultCard(c, list) {
+    const tosa = c === 'word' || c === 'excel', val = a => tosa ? a.s : Math.round(a.s / a.x * 100), fmt = n => tosa ? String(n) : n + '%';
+    const modes = [...new Set(list.map(a => a.m))].sort((a, b) => SERIES[a] - SERIES[b]), [tint, letter] = TINT[c] || TINT.hub;
+    const card = hd('article', 'dash-course'), head = hd('div', 'dash-ch'), badge = hd('span', 'dash-badge', letter), who = hd('div', 'dash-cn'), meta = hd('p', 'dash-cm');
+    card.style.setProperty('--cc', tint); badge.setAttribute('aria-hidden', 'true');
+    meta.append(hd('span', null, list.length === 1 ? '1 result' : list.length + ' results'), ' · ', hd('span', null, 'best score ' + fmt(Math.max(...list.map(val)))));
+    who.append(hd('h4', null, COURSE_NAME[c] || c), meta); head.append(badge, who);
+    if (modes.length > 1) { const lg = hd('div', 'dash-legend'); for (const m of modes) { const k = hd('span', 'dash-key s' + SERIES[m]); k.append(hd('i'), document.createTextNode(modeName(c, m))); lg.append(k); } head.append(lg); }
+    const last = list[list.length - 1], prev = list.filter(a => a.m === last.m).at(-2), now = hd('div', 'dash-now'), big = hd('b', 'dash-big', fmt(val(last)));
+    if (tosa) big.append(hd('small', null, ' / 1000'));
+    now.append(big);
+    if (prev && val(prev) !== val(last)) {
+      const d = val(last) - val(prev), ch = hd('span', 'dash-delta ' + (d > 0 ? 'up' : 'down'));
+      ch.title = 'Compared with the one before';
+      ch.append(sv('svg', { viewBox: '0 0 12 12', 'aria-hidden': 'true' }, sv('path', { d: d > 0 ? 'M6 9.5V2.5M2.8 5.6 6 2.4l3.2 3.2' : 'M6 2.5v7M2.8 6.4 6 9.6l3.2-3.2' })), (d > 0 ? '+' : '−') + Math.abs(d) + ' pts');
+      now.append(ch);
+    }
+    now.append(hd('span', 'dash-when', 'Latest: ' + modeName(c, last.m) + ', ' + dfmt(last.t)));
+    const plot = hd('div', 'dash-plot'), det = hd('details', 'dash-table'), tb = hd('table'), tr = hd('tr');
+    det.append(hd('summary', null, 'Show the results as a table'));
+    for (const h of ['Date', 'Test', 'Score']) tr.append(hd('th', null, h)); tb.append(tr);
+    for (const a of list.slice().reverse()) { const r = hd('tr'); r.append(hd('td', null, new Date(a.t).toLocaleDateString(loc())), hd('td', null, modeName(c, a.m)), hd('td', 'num', (tosa ? a.s + ' / 1000' : a.s + ' / ' + a.x) + (a.lv ? ' · ' + a.lv : ''))); tb.append(r); }
+    det.append(tb); card.append(head, now, plot, det);
+    return { card, draw: () => resultChart(plot, c, list, modes, tosa, val) };
+  }
+  // the chart: a line per test type over the dates, a dot per result, the last value labelled at the end
+  function resultChart(host, c, list, modes, tosa, val) {
+    const top = tosa ? 1000 : 100, W = Math.max(240, host.clientWidth || 400), H = 170, L = 40, R = 56, T = 14, B = 24, pw = W - L - R, ph = H - T - B;
+    const t0 = list[0].t, t1 = list[list.length - 1].t, x = t => t1 === t0 ? L + pw / 2 : L + (t - t0) / (t1 - t0) * pw, y = v => T + ph - v / top * ph;
+    const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': (COURSE_NAME[c] || c) + ': results over time' });
+    for (const g of [0, top / 2, top]) svg.append(sv('line', { x1: L, x2: L + pw, y1: y(g), y2: y(g), class: 'dash-grid' }), sv('text', { x: L - 6, y: y(g) + 4, class: 'dash-ax', 'text-anchor': 'end' }, tosa ? String(g) : g + '%'));
+    svg.append(sv('text', { x: L, y: H - 6, class: 'dash-ax' }, dfmt(t0)));
+    if (t1 !== t0) svg.append(sv('text', { x: L + pw, y: H - 6, class: 'dash-ax', 'text-anchor': 'end' }, dfmt(t1)));
+    const ends = [];
+    for (const m of modes) {
+      const pts = list.filter(a => a.m === m), cls = 's' + SERIES[m];
+      if (pts.length > 1) svg.append(sv('polyline', { class: 'dash-line ' + cls, pathLength: 1, points: pts.map(a => x(a.t) + ',' + y(val(a))).join(' ') }));
+      pts.forEach((a, k) => {
+        svg.append(sv('circle', { class: 'dash-dot ' + cls, style: '--k:' + k, cx: x(a.t), cy: y(val(a)), r: 4 }));
+        const hit = sv('circle', { class: 'dash-hit', cx: x(a.t), cy: y(val(a)), r: 12 }); svg.append(hit);
+        hover(hit, (tosa ? val(a) : val(a) + '%') + (a.lv ? ' · ' + a.lv : ''), modeName(c, m) + ' · ' + new Date(a.t).toLocaleDateString(loc(), { day: 'numeric', month: 'short', year: 'numeric' }));
+      });
+      const last = pts[pts.length - 1]; ends.push({ y: y(val(last)), x: x(last.t), text: tosa ? String(val(last)) : val(last) + '%' });
+    }
+    // the last value at each line's end, unless two ends would collide (then the legend and the tooltips carry them)
+    if (!ends.some((e, i) => ends.some((f, j) => j > i && Math.abs(e.y - f.y) < 14))) for (const e of ends) svg.append(sv('text', { x: e.x + 9, y: e.y + 4, class: 'dash-val' }, e.text));
+    host.replaceChildren(svg);
+  }
+  let dashData = null, dashMsg = '', introT = 0;
+  const dashNote = m => { dashMsg = m; drawDash(); };
+  function drawDash() {
+    const u = RH.auth.user(); if (!u || !dashData) return;
+    $('dashWho').textContent = u.name ? u.name + ' · ' + u.email : u.email;
+    $('dashAv').textContent = (u.name ? u.name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('') : u.email[0] || '').toUpperCase();
+    const v = dashData, days = (a, b) => { let s = 0; for (let k = a; k < b; k++) s += daySum(v.time, k); return s; };
+    const all = Object.values(v.time).reduce((s, d) => s + Object.values(d).reduce((a, b) => a + b, 0), 0);
+    const first = Object.keys(v.time).filter(k => Object.values(v.time[k]).some(s => s > 0)).sort()[0];
+    const came = [...Array(30)].filter((_, k) => daySum(v.time, k) > 0).length, recent = v.att.filter(a => a.t > Date.now() - 7 * 864e5).length;
+    $('dashTiles').replaceChildren(
+      tile('week', 'This week', span(days(0, 7)), hd('span', 'dash-ts', span(days(7, 14)) + ' last week')),
+      tile('all', 'All time', span(all), first ? hd('span', 'dash-ts', 'since ' + dfmt(first + 'T12:00')) : null),
+      tile('done', 'Tests finished', String(v.att.length), hd('span', 'dash-ts', recent + ' this week')),
+      tile('days', 'Days you studied, the last 30', String(came), strip(v.time)));
+    $('dashTotal').replaceChildren(figure(null, span(days(0, 14))), hd('span', null, 'in 14 days'));
+    timeChart($('dashTime'), v.time); byCourse($('dashBy'), v.time);
+    const per = {}; for (const a of v.att) (per[a.c] ||= []).push(a);
+    const cards = ['fa', 'word', 'excel', 'macro', 'ccs', 'sgc'].filter(c => per[c]).map(c => resultCard(c, per[c].sort((a, b) => a.t - b.t)));
+    $('dashRes').replaceChildren(...(cards.length ? cards.map(k => k.card) : [hd('p', 'dash-empty', 'No results yet. Finish an MCQ, an exam or a case: it shows here.')]));
+    for (const k of cards) k.draw();
+    $('dashSync').textContent = dashMsg || (v.synced ? 'Saved to your account: every device you log in on adds up here.' : 'Not synced right now: this shows this device only. It syncs when you are back online.');
+    $('dashSync').classList.toggle('off', !v.synced);
+  }
+  async function loadDash() {   // opening: the charts grow in once
+    if (!RH.auth.user()) return; dashData = await RH.progress.view();
+    dash.classList.add('intro'); drawDash(); clearTimeout(introT); introT = setTimeout(() => dash.classList.remove('intro'), 1800);
+  }
+  function showAuth() {   // logged in: the dashboard; logged out (or choosing a new password): the card
+    const on = !!RH.auth.user() && !resetting;
+    acctView.dataset.auth = on ? 'in' : 'out';
+    if (on && location.hash === '#account') loadDash();
+  }
+  addEventListener('rh:auth', showAuth);
+  addEventListener('hashchange', () => { if (location.hash === '#account') showAuth(); });
+  $('dashOut').addEventListener('click', async () => { dashMsg = ''; dashData = null; await RH.auth.logout(); setMode('login'); fld('email').focus(); });
+  let forgetAsk = null;
+  $('dashForget').addEventListener('click', () => {
+    if (forgetAsk) return;
+    const yes = hd('button', 'pill', 'Delete'), no = hd('button', 'pill', 'Cancel'); yes.type = no.type = 'button';
+    forgetAsk = hd('span', 'dash-ask'); forgetAsk.append(hd('span', null, 'Delete every result and minute saved for this account and on this device?'), yes, no);
+    $('dashForget').after(forgetAsk); no.focus();
+    no.onclick = () => { forgetAsk.remove(); forgetAsk = null; $('dashForget').focus(); };
+    yes.onclick = async () => { const ok = await RH.progress.forget(); forgetAsk.remove(); forgetAsk = null; await loadDash(); dashNote(ok ? 'Your saved progress is deleted.' : 'Could not delete it right now. Try again later.'); };
+  });
+  let dashRz = 0; addEventListener('resize', () => { clearTimeout(dashRz); dashRz = setTimeout(() => { if (acctView.dataset.auth === 'in' && root.dataset.view === 'account') drawDash(); }, 150); });
+  setMode('login');
+  if (acctLink) {
+    const recovery = acctLink[1] === 'recovery';
+    resetting = recovery; setMode(recovery ? 'reset' : 'login', true); say('Working…');
+    RH.auth.verify(recovery ? 'recovery' : 'signup', decodeURIComponent(acctLink[2]))
+      .then(() => { if (recovery) say('Type your new password twice.'); else { showAuth(); dashNote('Your account is confirmed. Welcome!'); } })
+      .catch(err => { resetting = false; setMode(recovery ? 'forgot' : 'login', true); showAuth(); say(TELL[err.code === 'wrong' ? 'expired' : err.code] || TELL.expired); });
+  }
+  showAuth();
 
   // ---------- theme: CSS colours glide (base), the canvas cross-fades between its two atlases ----------
   const themeMeta = document.querySelector('meta[name=theme-color]');

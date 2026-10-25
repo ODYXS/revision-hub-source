@@ -1,0 +1,303 @@
+
+===== page 1 =====
+BUSINESS ECONOMICS
+MACROECONOMICS
+Chapter 3: Fundamental Determinants of Economic 
+Activity
+ EDHEC BBA 
+2026/2027
+===== page 2 =====
+1. Consumption and 
+saving
+2. Investment
+===== page 3 =====
+The distribution of income between consumption and 
+saving.
+Objective: Identify the explanatory variables underlying the 
+trade-off between consumption and saving.
+1. Keynes focuses on the concept of current income.
+2. The neoclassical theory of intertemporal choice (Fisher) 
+adopts a long-term perspective and therefore takes into account 
+the influence of the interest rate and changes in wealth.
+===== page 4 =====
+I. The Current Income Hypothesis: The Keynesian 
+Approach
+  
+YdYd = C + S
+===== page 5 =====
+I.1. The Keynesian Consumption Function
+ 
+===== page 6 =====
+I.2. Marginal Propensity to Consume (MPC)
+ 
+===== page 7 =====
+I.3. Average Propensity to Consume (APC)
+ 
+===== page 8 =====
+I.4. The Keynesian Saving Function
+ 
+===== page 9 =====
+Household Saving Rate Around the World (source: Banque de 
+France)
+
+===== page 10 =====
+Household Saving Rate in France (source:INSEE)
+
+===== page 11 =====
+I.4. The Keynesian Saving Function
+• Individual saving is simply the outcome of the consumption decision.
+• Households do not explicitly choose between saving and 
+consumption.
+• Saving is therefore regarded as residual saving, whose level is 
+determined without considering the intrinsic benefits of saving itself.
+• Under this framework, the Keynesian theory excludes the interest 
+rate as a determinant of consumption.
+• For Keynes, this is an appropriate short-run approximation:
+1. income has an immediate effect on consumption,
+2. whereas the effect of the interest rate emerges only gradually.
+===== page 12 =====
+I.4. The Keynesian Saving Function
+ 
+===== page 13 =====
+I.4. The Keynesian Saving Function
+
+===== page 14 =====
+I.4. The Keynesian Saving Function
+ 
+===== page 15 =====
+I.5. Implications and Limitations
+• Implications
+When comparing households with different income levels:
+• the Average Propensity to Consume (APC) decreases as disposable 
+income increases;
+• the Average Propensity to Save (APS) increases as disposable 
+income increases.
+For a given country:
+• as the population's standard of living rises, the APC should gradually 
+decline.
+Across countries:
+• wealthier countries should exhibit a lower APC and a higher APS;
+• poorer countries should display the opposite pattern.
+===== page 16 =====
+I.5. Implications and Limitations
+• Limitations
+Simon Kuznets (Nobel Prize in Economics, 1971) tested Keynes' theory 
+using data from the U.S. economy.
+His findings showed that:
+• Keynes' theory is confirmed in the short run, where the APC tends to 
+decline.
+• In the long run, however, the APC and APS remain relatively stable.
+The Keynesian approach therefore provides a static explanation of 
+household behavior.
+=> It does not explicitly analyze the trade-off between present 
+consumption and future consumption.
+===== page 17 =====
+2.1. The Neoclassical Theory of Intertemporal Choice
+• Irving Fisher (1930) proposed an alternative theory of consumption 
+that assigns a much more important role to saving.
+• Unlike the Keynesian approach, saving is not simply a residual.
+• Instead, saving represents the accumulation of resources that will 
+finance future consumption.
+• Consequently,
+• Saving is a temporary postponement of current consumption.
+===== page 18 =====
+2.1. The Neoclassical Theory of Intertemporal Choice
+If households accumulate financial resources, they have two possible 
+options.
+1. They may hoard money, that is, keep their wealth 
+as non-interest-bearing cash balances.
+2. They may lend these funds to another economic agent with 
+financing needs.
+In this case:
+• saving becomes an investment in financial assets;
+• the saver has a financing capacity.
+===== page 19 =====
+2.1. The Neoclassical Theory of Intertemporal Choice
+The loan therefore represents
+• a transfer of purchasing power from the present to the future.
+Equivalently,
+• saving is a transfer of purchasing power through time.
+The interest rate compares:
+• the utility of consuming today;
+• the utility of consuming in the future.
+It therefore measures households' preference for present consumption 
+relative to future consumption.
+• The interest rate is the reward for postponing current consumption.
+• The higher the interest rate,the stronger the incentive to save.
+===== page 20 =====
+2.2. Intertemporal Consumer Choice
+According to the Neoclassical approach, the allocation of income 
+between consumption and saving depends on three factors.
+1. The household's intertemporal preferences (current 
+consumption versus future consumption)
+2. Expected present and future income that is, the 
+household's wealth
+3. Financial conditions, particularly the interest rate, which 
+represents the price of transferring purchasing power through 
+time.
+===== page 21 =====
+Conclusion
+• The Keynesian approach analyzes consumption and saving 
+decisions within a short-run framework, where current income 
+is the primary determinant.
+• The Neoclassical approach adopts an intertemporal 
+perspective in which 
+1. wealth,
+2. expected future income,
+3. and the interest rate
+jointly determine the allocation of income between consumption 
+and saving.
+===== page 22 =====
+1. Consumption and 
+saving
+2. Investment
+===== page 23 =====
+II. The Central Role of Investment in Economic Activity
+Definition: An investment decision occurs when a firm converts financial resources into 
+physical capital assets such as:
+• machinery,
+• buildings,
+• factories,
+• production equipment.
+This differs from purchasing financial assets such as
+• shares,
+• bonds,
+• securities,
+which constitutes financial investment, not productive investment.
+===== page 24 =====
+II. The Central Role of Investment in Economic Activity
+Investment therefore represents an immediate expenditure undertaken in order to obtain
+future revenues or future cost savings.
+Investment may also be intangible.
+Examples include:
+• Research and Development (R&D)
+• Patents
+• Production licenses
+• Employee training
+• Software
+• Advertising
+• Marketing
+These expenditures enhance productivity over several years and extend beyond a single 
+production cycle.
+===== page 25 =====
+II. The Central Role of Investment in Economic Activity
+Investment plays two fundamental roles in the economy.
+1. As a component of aggregate demand: Investment is an 
+expenditure that directly supports economic activity, regardless of its 
+future use.
+2. As a factor of production: Investment expands the economy's 
+productive capacity and increases productivity, thereby contributing 
+to long-term economic growth.
+===== page 26 =====
+II.1. The Keynesian multiplier effect
+ 
+===== page 27 =====
+Conditions for an Effective Multiplier
+The multiplier effect is stronger when:
+1. the Marginal Propensity to Save (MPS) is low;
+2. the economy has a low degree of openness (fewer imports);
+3. productive capacity is underutilized (there is unemployment or 
+excess capacity).
+Under these conditions, an increase in investment generates a larger 
+increase in national income.
+II.1. The Keynesian multiplier effect
+===== page 28 =====
+Both Keynesian and Neoclassical economists agree that:
+A decline in the interest rate encourages investment.
+Every investment project must be financed either:
+1. through internal funds (equity), or
+2. through borrowing.
+In both cases, the interest rate represents the cost of investment.
+Therefore,
+an increase in the interest rate discourages firms from investing.
+II.2. The Main Determinant of Investment
+===== page 29 =====
+ 
+II.3. The Investment function
+===== page 30 =====
+II.3. The Investment function
+• The investment curve slopes 
+downward.
+• Lower interest rates reduce the cost of 
+financing investment projects, making 
+more projects profitable.
+Conversely,
+• higher interest rates increase financing 
+costs,
+• causing firms to postpone or cancel 
+investment projects.
+ 
+===== page 31 =====
+II.4. Other Determinants of Investment
+Although the interest rate is the principal determinant,
+investment also depends on:
+• business expectations;
+• expected future demand;
+• technological progress;
+• business confidence;
+• production capacity utilization;
+• public policies;
+• taxation.
+===== page 32 =====
+II.5. Business Expectations
+Investment decisions depend heavily on firms' expectations regarding 
+future economic conditions.
+If firms expect:
+• stronger demand,
+• higher sales,
+• and greater profitability,
+they are more likely to invest.
+Conversely,
+economic uncertainty discourages investment.
+
+===== page 33 =====
+II.6. Technological Progress
+Technological innovation encourages firms to invest by:
+• improving productivity;
+• reducing production costs;
+• increasing competitiveness.
+Innovation therefore stimulates both investment and long-term economic 
+growth.
+
+===== page 34 =====
+II.6. Other Determinants
+1. Capacity Utilization
+• When firms are operating close to full capacity, they are more likely to invest in 
+additional productive equipment.
+• When production capacity is underutilized, investment is generally postponed.
+2. Public Policies
+Governments can stimulate investment through:
+• tax incentives;
+• investment subsidies;
+• public infrastructure projects;
+• favorable financing conditions.
+Conversely,
+higher corporate taxation or greater regulatory uncertainty may discourage 
+investment.
+===== page 35 =====
+Investment growth in France (Insee, BDF)
+
+===== page 36 =====
+Key Takeaways
+Keynesian Perspective
+• Consumption primarily depends on current disposable income.
+• Saving is residual.
+• Investment is a major component of aggregate demand.
+Neoclassical Perspective
+• Households choose between present and future consumption.
+• The interest rate is the key variable in this intertemporal choice.
+• Saving finances future consumption and productive investment.
+===== page 37 =====
+Key Takeaways
+Economic activity is fundamentally driven by two major decisions:
+Households decide
+• how much to consume;
+• how much to save.
+Firms decide
+• how much to invest.
+These decisions determine:
+• aggregate demand,
+• economic growth,
+• employment,
+• and long-run productive capacity.
+===== page 38 =====

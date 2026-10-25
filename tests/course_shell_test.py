@@ -599,7 +599,7 @@ async def hub_wip_courses(b, errs):
     b2 = await b.browser_type.launch(args=['--disable-webgl', '--disable-3d-apis'])
     p = await b2.new_page(); await p.goto(BASE); await p.wait_for_timeout(600)
     r = await p.evaluate("[...document.querySelectorAll('.hub-flat .flat-card')].map(c => [c.querySelector('h2').textContent, c.querySelector('.pill').textContent, c.querySelector('.pill').disabled === true])")
-    ok(r == [['Political Science', 'Work in progress for now', True], ['Financial Accounting', 'Enter course', False], ['Business Software', 'Enter course', False], ['Macroeconomics', 'Coming soon', True]],
+    ok(r == [['Political Science', 'Work in progress for now', True], ['Financial Accounting', 'Enter course', False], ['Business Software', 'Enter course', False], ['Macroeconomics', 'Enter course', False]],
        f'no WebGL: the four cards and their buttons {r}')
     await b2.close()
 
@@ -612,7 +612,8 @@ async def hub_pricing_view(b, errs):
     plans = await p.evaluate("""[...document.querySelectorAll('#pricing .plan')].map(c => { const r = c.getBoundingClientRect();
         return [c.querySelector('h3').textContent, c.querySelectorAll('li').length, !!c.querySelector('.plan-cta'), Math.round(r.top), +getComputedStyle(c).opacity]; })""")
     ok([x[0] for x in plans] == ['Entry Plan', 'Premium Plan'] and all(x[1] >= 3 and x[2] and x[4] == 1 for x in plans), f'Pricing: an Entry Plan and a Premium Plan, each with what it includes {plans}')
-    ok(await p.inner_text('#pricing .plan >> nth=0 >> .plan-price b') == '€1', 'Pricing: the Entry Plan costs €1')
+    pr = [await p.evaluate(f"(c => [c.querySelector('.plan-price').textContent, c.querySelector('.plan-tax').textContent])(document.querySelectorAll('#pricing .plan')[{i}])") for i in (0, 1)]
+    ok(pr == [['1.45€/ month', 'All taxes included'], ['5.99€/ month', 'All taxes included']], f'Pricing: 1.45€ and 5.99€ a month (the € after the price), all taxes included {pr}')
     ok(len(plans) == 2 and plans[0][3] == plans[1][3], 'Pricing 1280 px: the two plans side by side')
     ok(await p.evaluate("document.activeElement.id") == 'priceBack', 'Pricing: focus on the way back')
     await p.click('#priceBack'); await p.wait_for_timeout(1600)
@@ -698,7 +699,7 @@ async def hub_account_view(b, errs):
     await p.fill('#acctForm [name=email]', 'student@example.com'); await p.fill('#acctForm [name=password]', 'not-a-real-one')
     await p.click('#acctForm .acct-go'); await p.wait_for_timeout(300)
     msg = await p.inner_text('#acctMsg')
-    ok('Nothing you typed was sent' in msg and not sent and await p.evaluate("location.hash") == '#account', f'Account: accounts are not open yet; nothing is sent ({msg!r}, {sent})')
+    ok('Type your name' in msg and not sent and await p.evaluate("location.hash") == '#account', f'Account: Register without a name asks for it, and sends nothing ({msg!r}, {sent})')
     await p.focus('#acctMode [data-mode=register]'); await p.keyboard.press('ArrowLeft'); await p.wait_for_timeout(100)
     ok(await p.evaluate("[document.getElementById('acctCard').dataset.mode, document.getElementById('acctMsg').textContent]") == ['login', ''], 'Account: arrow keys switch back to Log in')
     await p.click('#acctBack'); await p.wait_for_timeout(1600)

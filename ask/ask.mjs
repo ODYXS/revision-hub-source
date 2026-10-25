@@ -17,6 +17,11 @@ const COURSES = {
     scope: 'Academic writing as a way of thinking (sessions S1 to S5: writing reveals, develops, directs, organizes and tests thought), thesis statements, claims and evidence, paragraph structure, essay planning, connectors, and the grammar sheets (capitalization, relative clauses, dates in US and UK English, punctuation).',
     extra: () => 'When you correct or improve a sentence, show the improved version and explain the rule in one line.'
   },
+  macro: {
+    name: 'Macroeconomics (Business Economics, EDHEC BBA)',
+    scope: 'Chapters 2 to 4 of Business Economics: economic agents, aggregates, GDP by the production, income and expenditure approaches, the circular flow, the accounting identity Y = C + I + G + (X − M), leakages and injections; disposable income, the Keynesian consumption and saving functions (MPC, APC, MPS, APS, break-even income), Fisher\'s intertemporal choice, investment and its determinants, the Keynesian multiplier k = 1/(1 − c); the growth rate, GDP and GNP, nominal and real GDP, GDP per capita, PPP, the limits of GDP, the HDI, and the drivers of growth (Schumpeter, Kondratiev).',
+    extra: () => 'Show every calculation step by step with its formula (for example ΔY = k × ΔI), and use the notation of the course: C₀, c, s, Yd, APC, APS, Y_R.'
+  },
   sgc: {
     name: 'Societal and Global Challenges (SGC Loop Lab)',
     scope: 'Systems thinking and causal loop diagrams (+ and − links, reinforcing and balancing loops), heatwaves, sustainable development, ecology, planetary boundaries, the Doughnut, poverty and inequality, and our economic model.',
@@ -34,6 +39,8 @@ const SYN = { tva: 'vat', amortissement: 'depreciation', amortissements: 'deprec
   these: 'thesis', connecteur: 'connector', connecteurs: 'connector', phrase: 'sentence', phrases: 'sentence', paragraphe: 'paragraph', paragraphes: 'paragraph', majuscule: 'capitalization', majuscules: 'capitalization', relative: 'relative clause', relatives: 'relative clause',
   ponctuation: 'punctuation', virgule: 'comma', argument: 'argument claim', arguments: 'argument claim', dissertation: 'essay', redaction: 'writing essay', ecrire: 'writing', preuve: 'evidence', preuves: 'evidence', introduction: 'introduction',
   boucle: 'loop', boucles: 'loop', retroaction: 'feedback loop', canicule: 'heatwave', canicules: 'heatwave', durable: 'sustainable', developpement: 'development', ecologie: 'ecology', limites: 'boundary', planetaires: 'planetary', pauvrete: 'poverty',
+  pib: 'gdp', pnb: 'gnp', epargne: 'saving', consommation: 'consumption', investissement: 'investment', multiplicateur: 'multiplier', propension: 'propensity', revenu: 'income', disponible: 'disposable',
+  menages: 'household', entreprises: 'companies', etat: 'state', exportations: 'exports', importations: 'imports', fuites: 'leakage', injections: 'injection', nominal: 'nominal', reel: 'real', taux: 'rate', recession: 'recession', ralentissement: 'slowdown',
   inegalite: 'inequality', inegalites: 'inequality', donut: 'doughnut', croissance: 'growth', climat: 'climate', rechauffement: 'warming', biodiversite: 'biodiversity', systeme: 'system', systemes: 'system', causal: 'causal diagram', diagramme: 'diagram' };
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const stem = w => w.length > 4 && w.endsWith('ies') ? w.slice(0, -3) + 'y' : w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w;

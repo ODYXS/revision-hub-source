@@ -1,0 +1,243 @@
+/* ================= helpers ================= */
+const $ = (s, r = document) => r.querySelector(s);
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  if (props) for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.setAttribute('class', v);
+    else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+// replaceChildren with lists and empty slots: lists are flattened, null and false are skipped
+const put = (el, ...kids) => el.replaceChildren(...kids.flat(Infinity).filter(k => k != null && k !== false));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const CH = Object.fromEntries(CHAPTERS.map(c => [c.id, c]));
+const chapTitle = id => CH[id].title;   // chapters are named by their title, as the other courses do
+
+/* ================= storage (per-viewer convenience) ================= */
+const KEY = 'macro-lab-v1';
+let S = { fc: {}, deck: 'all', chap: 'c2', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, cases: {}, open: null };
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+/* ================= shell ================= */
+const shell = RH.shell({ course: 'macro', color: '#d99a1e', hero: '#hero' });
+
+/* ================= router ================= */
+const VIEWS = {};
+function go(v) { if (location.hash.slice(1) === v) render(); else location.hash = v; }
+function render() {
+  let v = location.hash.slice(1); if (!VIEWS[v]) v = 'home'; window.scrollTo(0, 0);
+  const app = $('#app'); app.replaceChildren();
+  const node = VIEWS[v](); node.classList.add('view'); app.append(node);
+  shell.show(v, node);
+}
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => go(t.dataset.view)));
+addEventListener('hashchange', render);
+const known = () => FLASH.filter((_, i) => S.fc[i] === 1).length;
+const casesDone = () => CASES.filter(c => S.cases[c.id]).length;
+
+/* ================= OVERVIEW: the hero and one line of progress, as on the other courses ================= */
+VIEWS.home = function () {
+  let confirmBox = null;
+  const resetBtn = h('button', { class: 'btn ghost small', type: 'button', onclick: () => {
+    if (confirmBox) return;
+    confirmBox = h('span', { class: 'confirm' }, 'Erase your progress on this device?',
+      h('button', { class: 'btn small', type: 'button', onclick: () => { S = { fc: {}, deck: 'all', chap: 'c2', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, cases: {}, open: null }; save(); render(); } }, 'Erase'),
+      h('button', { class: 'btn small ghost', type: 'button', onclick: () => { confirmBox.remove(); confirmBox = null; } }, 'Cancel'));
+    resetBtn.after(confirmBox);
+  } }, 'Reset progress');
+  const stat = (v, l) => h('span', null, h('b', { text: v }), ' ' + l);
+  return h('section', null,
+    h('div', { class: 'rh-hero wide stack', id: 'hero' },
+      h('h1', { text: 'Macroeconomics' }),
+      h('p', { text: 'How economic activity is measured, what drives consumption, saving and investment, and where growth comes from. Learn each chapter, then practise with flashcards, MCQs and cases with new numbers every time.' }),
+      h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => go('learn') }, 'Start learning'),
+        h('button', { class: 'btn', type: 'button', onclick: () => go('cases') }, 'Try a case'))),
+    h('div', { class: 'progress' },
+      stat(`${casesDone()} / ${CASES.length}`, 'cases done'),
+      stat(S.mcqBest != null ? `${S.mcqBest}%` : '—', 'best MCQ'),
+      stat(`${known()} / ${FLASH.length}`, 'flashcards known'),
+      resetBtn));
+};
+
+/* ================= LEARN ================= */
+VIEWS.learn = function () {
+  const c = CH[S.chap] || CHAPTERS[0];
+  const nav = h('div', { class: 'chapnav', role: 'group', 'aria-label': 'Chapters' }, CHAPTERS.map(x => h('button', { class: 'chapbtn', type: 'button', 'aria-pressed': String(x.id === c.id), onclick: () => { S.chap = x.id; save(); render(); } },
+    h('b', { text: x.title }))));
+  const sec = s => h('article', { class: 'sheet lsec' },
+    h('h3', { text: s.t }),
+    (s.p || []).map(t => h('p', { text: t })),
+    s.f ? h('div', { class: 'formulas' }, s.f.map(([l, f]) => h('div', { class: 'formula' }, h('span', { text: l }), h('b', { text: f })))) : null,
+    s.lh ? h('p', { class: 'lh', text: s.lh }) : null,
+    s.list ? h('ul', null, s.list.map(t => h('li', { text: t }))) : null,
+    s.table ? h('div', { class: 'tw' }, h('table', { class: 'ltable' }, h('thead', null, h('tr', null, s.table.head.map(t => h('th', { text: t })))),
+      h('tbody', null, s.table.rows.map(r => h('tr', null, r.map((t, k) => h('td', { class: k && /^[\d.,%–\s]+%?$/.test(t) ? 'r' : null, text: t }))))))) : null,
+    s.ex ? h('div', { class: 'example' }, h('h4', { text: s.ex.t }), h('div', { class: 'tw' }, h('table', { class: 'ltable' }, h('tbody', null, s.ex.rows.map(([a, b]) => h('tr', null, h('td', { text: a }), h('td', { class: 'r', text: b })))))),
+      s.ex.note ? h('p', { class: 'muted', text: s.ex.note }) : null) : null,
+    s.key ? h('p', { class: 'key', text: s.key }) : null);
+  const i = CHAPTERS.indexOf(c);
+  return h('section', null, nav,
+    h('div', { class: 'stack' }, h('h2', { text: c.title }), h('p', { class: 'muted', text: c.lead })),
+    c.sections.map(sec),
+    h('div', { class: 'row center' },
+      i < CHAPTERS.length - 1 ? h('button', { class: 'btn primary', type: 'button', onclick: () => { S.chap = CHAPTERS[i + 1].id; save(); render(); } }, 'Next chapter') : h('button', { class: 'btn primary', type: 'button', onclick: () => go('flash') }, 'Practise with the flashcards')));
+};
+
+/* ================= FLASHCARDS ================= */
+VIEWS.flash = function () {
+  const ids = FLASH.map((_, i) => i).filter(i => S.deck === 'all' || FLASH[i][0] === S.deck);
+  const todo = shuffle(ids.filter(i => S.fc[i] !== 1)), queue = todo.length ? todo : shuffle(ids);
+  let k = 0, turned = false;
+  const card = h('button', { class: 'fcard', type: 'button', 'aria-live': 'polite' }), bar = h('i'), count = h('span', { class: 'muted' });
+  const draw = () => {
+    const i = queue[k % queue.length], [ch, front, back] = FLASH[i], n = ids.filter(x => S.fc[x] === 1).length;
+    put(card, h('small', { text: chapTitle(ch) }), h('span', { class: 'front', text: front }), turned ? h('span', { class: 'back', text: back }) : h('small', { text: 'Tap to see the answer' }));
+    bar.style.width = (ids.length ? n / ids.length * 100 : 0) + '%'; count.textContent = `Known: ${n} / ${ids.length}`;
+  };
+  card.onclick = () => { turned = !turned; draw(); };
+  const mark = v => { S.fc[queue[k % queue.length]] = v; save(); k++; turned = false; draw(); };
+  draw();
+  return h('section', null,
+    h('div', { class: 'chip-row', role: 'group', 'aria-label': 'Deck' }, [['all', 'All chapters'], ...CHAPTERS.map(c => [c.id, c.title])].map(([id, t]) =>
+      h('button', { class: 'chip', type: 'button', 'aria-pressed': String(S.deck === id), onclick: () => { S.deck = id; save(); render(); } }, t))),
+    h('div', { class: 'stack' }, h('div', { class: 'fbar' }, bar), count),
+    card,
+    h('div', { class: 'row center' }, h('button', { class: 'btn', type: 'button', onclick: () => mark(0) }, 'Again'), h('button', { class: 'btn primary', type: 'button', onclick: () => mark(1) }, 'Got it')),
+    h('div', { class: 'row center' }, h('button', { class: 'btn ghost small', type: 'button', onclick: () => { ids.forEach(i => delete S.fc[i]); save(); render(); } }, 'Start this deck again')));
+};
+
+/* ================= MCQ: pick the chapters and the length, then every question on one page ================= */
+const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+VIEWS.mcq = function () {
+  const run = S.mcq, wrap = h('section', null);
+  if (!run) {   // the start page
+    const pick = new Set(S.pick && S.pick.length ? S.pick : CHAPTERS.map(c => c.id));
+    const bankOf = id => QUIZ.filter(q => q[0] === id).length;
+    const draw = () => {
+      const pool = CHAPTERS.filter(c => pick.has(c.id)).reduce((s, c) => s + bankOf(c.id), 0), n = Math.min(S.len, pool);
+      const toggle = c => { const b = h('button', { class: 'mcq-ch', type: 'button', 'aria-pressed': String(pick.has(c.id)),
+        onclick: () => { if (pick.has(c.id) && pick.size > 1) pick.delete(c.id); else pick.add(c.id); S.pick = [...pick]; save(); draw(); } },
+        h('span', { class: 'tick', 'aria-hidden': 'true' }), h('b', { text: c.title }), h('small', { text: `${bankOf(c.id)} questions` }));
+        b.querySelector('.tick').innerHTML = CHECK; return b; };
+      put(wrap,
+        h('div', { class: 'mcq-start', id: 'hero' },
+          h('div', { class: 'mcq-intro' }, h('h1', { text: 'Test yourself' }),
+            h('p', { text: 'Questions from the course, mixed at random. Answer them in any order on one page, then see your score and the reason for every answer.' })),
+          h('div', { class: 'mcq-set' },
+            h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Chapters' }), h('div', { class: 'mcq-chs', role: 'group', 'aria-label': 'Chapters' }, CHAPTERS.map(toggle))),
+            h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Length' }),
+              h('div', { class: 'mcq-len', role: 'radiogroup', 'aria-label': 'Length' }, [10, 20, 30].map(x => h('button', { type: 'button', role: 'radio', 'aria-checked': String(S.len === x), onclick: () => { S.len = x; save(); draw(); } },
+                h('b', { text: String(x) }), h('small', { text: `about ${Math.round(x * 0.6)} min` }))))),
+            h('button', { class: 'btn primary mcq-go', type: 'button', onclick: () => {
+              const ids = QUIZ.map((_, i) => i).filter(i => pick.has(QUIZ[i][0]));
+              S.mcq = { ids: shuffle(ids).slice(0, n).map(i => ({ i, order: shuffle([0, 1, 2, 3]) })), ans: {}, done: false }; save(); render(); } }, `Start: ${n} questions`))),
+        h('div', { class: 'facts' },
+          h('div', { class: 'fact' }, h('b', { text: S.mcqBest != null ? `${S.mcqBest}%` : '—' }), h('span', { text: 'your best score' })),
+          h('div', { class: 'fact' }, h('b', { text: S.mcqLast != null ? `${S.mcqLast}%` : '—' }), h('span', { text: 'your last score' })),
+          h('div', { class: 'fact' }, h('b', { text: String(S.mcqDone || 0) }), h('span', { text: 'MCQs finished' }))));
+    };
+    draw(); return wrap;
+  }
+  const N = run.ids.length, answered = () => Object.keys(run.ans).length, right = k => run.ans[k] === 0;
+  function submit() {
+    run.done = true; const correct = run.ids.filter((_, k) => right(k)).length, p = Math.round(correct / N * 100);
+    if (S.mcqBest == null || p > S.mcqBest) S.mcqBest = p;
+    S.mcqLast = p; S.mcqDone = (S.mcqDone || 0) + 1; run.wrongOnly = false;
+    save(); draw(); window.scrollTo(0, 0);
+    window.trackEvent && window.trackEvent('macro-mcq', 'Finished: macro-mcq');
+    window.RH && RH.progress && RH.progress.record({ course: 'macro', mode: 'mcq', score: correct, max: N });   // for the account dashboard
+  }
+  function draw() {
+    const correct = run.ids.filter((_, k) => right(k)).length, pct = Math.round(correct / N * 100);
+    const qs = run.ids.map(({ i, order }, k) => {
+      const q = QUIZ[i];
+      if (run.done && run.wrongOnly && right(k)) return null;
+      return h('article', { class: 'mq' + (run.done ? (right(k) ? ' ok' : ' no') : run.ans[k] != null ? ' done' : ''), 'data-q': i },
+        h('div', { class: 'mq-top' }, h('span', { class: 'mq-n', text: String(k + 1) }), h('span', { class: 'mq-ch', text: chapTitle(q[0]) })),
+        h('p', { class: 'mq-q', text: q[1] }),
+        h('div', { class: 'opts' }, order.map((o, j) => h('button', { class: 'opt' + (run.done ? (o === 0 ? ' right' : run.ans[k] === o ? ' wrong' : '') : ''), type: 'button', disabled: run.done ? true : null, 'data-o': o,
+          'aria-pressed': String(run.ans[k] === o), onclick: () => { run.ans[k] = o; save(); draw(); } }, h('span', { class: 'key2', text: 'ABCD'[j] }), h('span', { text: q[2 + o] })))),
+        run.done ? h('p', { class: 'why' }, h('span', { class: 'pill ' + (right(k) ? 'ok' : 'err'), text: right(k) ? 'Right' : run.ans[k] == null ? 'Not answered' : 'Wrong' }), ' ', q[6]) : null);
+    });
+    const again = () => { S.mcq = null; save(); render(); };
+    if (run.done) {
+      const per = CHAPTERS.map(c => { const ks = run.ids.map((x, k) => [x, k]).filter(([x]) => QUIZ[x.i][0] === c.id); return [c, ks.filter(([, k]) => right(k)).length, ks.length]; }).filter(([, , n]) => n);
+      const wrong = N - correct;
+      put(wrap,
+        h('div', { class: 'rh-hero wide stack score', id: 'hero' },
+          h('div', { class: 'ring', style: `--p:${pct}`, role: 'img', 'aria-label': `${pct}%` }, h('b', { class: 'num', text: `${pct}%` })),
+          h('h1', { class: 'num', text: `${correct} / ${N}` }),
+          h('p', { text: pct >= 80 ? 'Very good. Read the reasons to lock it in.' : pct >= 50 ? 'Good start. Read the reasons under the questions you missed.' : 'Keep going: read the reasons, then go back to Learn.' }),
+          h('div', { class: 'doms' }, per.map(([c, r, n]) => h('div', { class: 'dom' }, h('span', { text: c.title }), h('div', { class: 'bar' }, h('i', { style: `width:${r / n * 100}%` })), h('b', { class: 'num', text: `${r} / ${n}` })))),
+          h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: again }, 'New MCQ'),
+            wrong ? h('button', { class: 'btn', type: 'button', 'aria-pressed': String(!!run.wrongOnly), onclick: () => { run.wrongOnly = !run.wrongOnly; save(); draw(); } }, run.wrongOnly ? 'Show every question' : 'Show only my mistakes') : null)),
+        qs, h('div', { class: 'row center' }, h('button', { class: 'btn primary', type: 'button', onclick: again }, 'New MCQ')));
+      return;
+    }
+    let ask = null;
+    const bar = h('div', { class: 'mq-bar' }, h('i', { style: `width:${answered() / N * 100}%` }));
+    const sub = h('button', { class: 'btn primary', type: 'button', onclick: () => {
+      if (answered() === N) return submit();
+      if (ask) return;
+      ask = h('span', { class: 'confirm' }, 'Some questions have no answer. Submit anyway?', h('button', { class: 'btn small', type: 'button', onclick: submit }, 'Submit'), h('button', { class: 'btn small ghost', type: 'button', onclick: () => { ask.remove(); ask = null; } }, 'Keep answering'));
+      foot.before(ask); } }, 'Submit');
+    const quit = h('button', { class: 'btn ghost small', type: 'button', onclick: again }, 'Leave this MCQ');
+    const foot = h('div', { class: 'mq-foot' }, h('div', { class: 'count' }, h('span', { text: `${answered()} / ${N} answered` }), bar), sub);
+    put(wrap, h('div', { class: 'row' }, h('h2', { text: 'Test yourself' }), h('span', { class: 'grow' }), quit), qs, foot);
+  }
+  draw(); return wrap;
+};
+
+/* ================= CASES: exercises with new stories and numbers every time (m2_cases.js) ================= */
+VIEWS.cases = function () {
+  const open = S.open && CASES.find(c => c.id === S.open.id);
+  const fresh = c => ({ id: c.id, inst: c.make(), given: {}, checked: false });
+  if (!open) return h('section', null,
+    h('div', { class: 'stack' }, h('h2', { text: 'Cases' }), h('p', { class: 'muted', text: 'Each case is a small economy with a new story and new numbers every time. Answer with a number or a choice, then check: every answer shows its working.' })),
+    h('div', { class: 'cgrid' }, CASES.map(c => h('button', { class: 'ccard', type: 'button', 'data-case': c.id, onclick: () => { S.open = fresh(c); save(); render(); } },
+      h('small', { text: chapTitle(c.ch) }), h('h3', { text: c.title }), h('p', { text: c.lead }), S.cases[c.id] ? h('span', { class: 'best', text: `Best: ${S.cases[c.id].best}%` } ) : null))));
+  const run = S.open, inst = run.inst, wrap = h('section', null);
+  const isRight = (q, k) => q.kind === 'num' ? rightNum(q, run.given[k]) : run.given[k] === 0;
+  const fmtAns = q => q.unit === '€' ? eur(q.ans, q.dp) : q.unit === '€ bn' ? bn(q.ans) : q.unit === '%' ? n0(q.ans, q.dp) + '%' : n0(q.ans, q.dp);
+  function check() {
+    run.checked = true; const ok = inst.qs.filter((q, k) => isRight(q, k)).length, p = Math.round(ok / inst.qs.length * 100);
+    const best = Math.max(p, (S.cases[open.id] || {}).best || 0); S.cases[open.id] = { best, done: ((S.cases[open.id] || {}).done || 0) + 1 };
+    save(); draw();
+    window.RH && RH.progress && RH.progress.record({ course: 'macro', mode: 'case', score: p, max: 100 });   // for the account dashboard
+  }
+  function draw() {
+    const ok = inst.qs.filter((q, k) => isRight(q, k)).length;
+    if (!run.order) run.order = {};
+    put(wrap,
+      h('div', { class: 'row' }, h('button', { class: 'btn ghost small', type: 'button', onclick: () => { S.open = null; save(); render(); } }, 'All cases')),
+      h('div', { class: 'stack' }, h('small', { class: 'muted', text: chapTitle(open.ch) }), h('h2', { text: open.title }), inst.story.map(t => h('p', { text: t }))),
+      h('table', { class: 'data' }, h('tbody', null, inst.data.map(([l, v]) => h('tr', null, h('td', { text: l }), h('td', { class: 'r', text: v }))))),
+      inst.qs.map((q, k) => {
+        const res = run.checked ? h('div', { class: 'cq-res' }, h('span', { class: 'pill ' + (isRight(q, k) ? 'ok' : 'err'), text: isRight(q, k) ? 'Right' : 'Not quite' }),
+          q.kind === 'num' && !isRight(q, k) ? h('span', null, 'Answer: ', h('span', { class: 'ans', text: fmtAns(q) })) : null,
+          h('span', { class: 'why', text: q.why })) : null;
+        if (q.kind === 'choice' && !run.order[k]) run.order[k] = shuffle(q.opts.map((_, j) => j));
+        const body = q.kind === 'num'
+          ? h('div', { class: 'cq-in' }, h('input', { type: 'text', inputmode: 'decimal', 'aria-label': q.q, value: run.given[k] ?? '', disabled: run.checked ? true : null, autocomplete: 'off',
+              oninput: e => { run.given[k] = e.target.value; save(); } }), q.unit ? h('span', { class: 'unit', text: q.unit }) : null)
+          : h('div', { class: 'copts' }, run.order[k].map(o =>
+              h('button', { class: 'opt' + (run.checked ? (o === 0 ? ' right' : run.given[k] === o ? ' wrong' : '') : ''), type: 'button', disabled: run.checked ? true : null, 'aria-pressed': String(run.given[k] === o),
+                onclick: () => { run.given[k] = o; save(); draw(); } }, q.opts[o])));
+        return h('div', { class: 'cq' + (run.checked ? (isRight(q, k) ? ' ok' : ' no') : ''), 'data-k': k }, h('p', { class: 'cq-q' }, `${k + 1}. `, q.q), body, res);
+      }),
+      run.checked
+        ? h('div', { class: 'sheet stack', style: 'align-items:center;text-align:center' }, h('h2', { class: 'num', text: `${ok} / ${inst.qs.length}` }), h('p', { class: 'muted', text: ok === inst.qs.length ? 'Every answer is right.' : 'Read the working under each answer, then try a new version.' }),
+            h('div', { class: 'row center' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { S.open = fresh(open); save(); render(); } }, 'New version'),
+              h('button', { class: 'btn', type: 'button', onclick: () => { S.open = null; save(); render(); } }, 'All cases')))
+        : h('div', { class: 'mq-foot' }, h('button', { class: 'btn primary', type: 'button', onclick: check }, 'Check my answers')));
+  }
+  draw(); return wrap;
+};
+
+render();

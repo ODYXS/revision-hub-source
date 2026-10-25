@@ -970,6 +970,7 @@ VIEWS.mcq = function () {
       if (S.mcqBestPct == null || p > S.mcqBestPct) S.mcqBestPct = p;
       save();
       window.trackEvent && window.trackEvent('fa-mcq', 'Finished: fa-mcq');
+      window.RH && RH.progress && RH.progress.record({ course: 'fa', mode: 'mcq', score: correct, max: N });   // for the account dashboard
       draw(); window.scrollTo(0, 0);
       const res = wrap.querySelector('.mq-result'); if (res) res.focus({ preventScroll: true });   // the mark is read out first
     }

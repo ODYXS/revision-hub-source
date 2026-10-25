@@ -110,6 +110,7 @@ const TEST = (() => {
       const rec = Object.assign(res, { mode, ids: r.ids, ans: r.ans, picks: r.picks, used: Math.min(HOUR, Date.now() - r.t0), date: Date.now() });
       S.last[mode] = rec; if (exam) S.examBest = Math.max(S.examBest || 0, res.score); else S.mcqBest = Math.max(S.mcqBest || 0, res.score);
       S.runs[mode] = null; save(); show(resultScreen(rec));
+      window.RH && RH.progress && RH.progress.record({ course: APP, mode, score: res.score, max: 1000, level: res.level, dur: rec.used });   // for the account dashboard
     }
     function resultScreen(rec, old) {
       const pct = v => Math.max(0, Math.min(100, (v - 1) / 999 * 100));

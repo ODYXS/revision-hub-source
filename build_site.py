@@ -1,4 +1,4 @@
-"""Build the hostable website folder: index.html (hub) + ccs.html + sgc.html + accounting.html + word.html + excel.html
+"""Build the hostable website folder: index.html (hub) + ccs.html + sgc.html + accounting.html + word.html + excel.html + macro.html
 
 Usage: python build_site.py   (needs Python 3.10+, Node.js on PATH and `npm install` done once: the build bundles Univer)
 Output: website/revision-hub/  = exactly what goes to the GitHub repo that Netlify deploys.
@@ -26,17 +26,20 @@ SITES = [
    'Financial Accounting: the rules chapter by chapter, ten full exam-style cases scored out of 100%, spot the error, an exam-format MCQ and flashcards.', '%231f6b45', 'A'),
   # Business Software: Word and Excel are one page built twice; {{APP}} {{NAME}} {{COLOR}} {{EMU_CSS}} are filled in for
   # each, and each page carries only its own software (the test engine, then its emulator and its question bank)
-  ('word.html', 'bs/site/b_head.html', ['bs/site/' + x for x in ['b1_data.js', 'b3_adapt.js', 'w1_model.js', 'w2_ui.js', 'w3_bank.js', 'b4_test.js', 'b2_app.js']],
+  ('word.html', 'bs/site/b_head.html', ['bs/site/' + x for x in ['b1_data.js', 'b3_adapt.js', 'w1_model.js', 'w0_icons.js', 'w2_ui.js', 'w3_bank.js', 'b4_test.js', 'b2_app.js']],
    'Word for the TOSA: questions and tasks in a Word that runs in the browser, in the format of the exam (35 questions, 1 hour).', '%232b5fc4', 'W',
    {'APP': 'word', 'NAME': 'Word', 'COLOR': '#2b5fc4', 'EMU_CSS': (ROOT / 'bs' / 'site' / 'wd.css').read_text(encoding='utf-8')}),
   ('excel.html', 'bs/site/b_head.html', ['bs/site/' + x for x in ['b1_data.js', 'b3_adapt.js', 'x1_engine.js', 'x2_ui.js', 'x3_bank.js', 'x4_univer.js', 'b4_test.js', 'b2_app.js']],
    'Excel for the TOSA: questions and tasks in an Excel that runs in the browser, in the format of the exam (35 questions, 1 hour).', '%23107c41', 'X',
    {'APP': 'excel', 'NAME': 'Excel', 'COLOR': '#107c41', 'EMU_CSS': (ROOT / 'bs' / 'site' / 'xl.css').read_text(encoding='utf-8')}),
+  ('macro.html', 'macro/site/m_head.html', ['macro/site/' + x for x in ['m1_data.js', 'm2_cases.js', 'm3_app.js']],
+   'Macroeconomics: chapters 2 to 4 of Business Economics in Learn, flashcards, an MCQ and cases with new numbers every time.', '%23b07a10', 'M'),
 ]
 ASK = {  # course id, display name, example questions for the Ask AI panel
   'ccs.html': ('ccs', 'Composition & Communication Skills', ['What makes a strong thesis statement?', 'When do I use "which" or "that"?', 'Comment structurer un bon paragraphe ?']),
   'sgc.html': ('sgc', 'Societal and Global Challenges', ['What is the difference between a reinforcing and a balancing loop?', 'Explain the Doughnut model simply.', "C'est quoi les limites planétaires ?"]),
   'accounting.html': ('fa', 'Financial Accounting', ['How do I record a sale on credit with VAT?', 'Quelle est la différence entre Input VAT et Output VAT ?', 'How do I calculate monthly depreciation?']),
+  'macro.html': ('macro', 'Macroeconomics', ['How does the Keynesian multiplier work?', 'Quelle est la différence entre PIB nominal et PIB réel ?', 'Why is the APC falling when income rises?']),
 }
 NETLIFY_TOML = '''# Netlify settings for the revision sites
 [build]
@@ -49,7 +52,7 @@ NETLIFY_TOML = '''# Netlify settings for the revision sites
 PACKAGE_JSON = '''{
   "name": "revision-hub",
   "private": true,
-  "description": "Revision sites: Netlify Functions for Ask AI and reviews",
+  "description": "Revision sites: Netlify Functions for Ask AI, reviews and account progress",
   "dependencies": {
     "@netlify/blobs": "11.1.2"
   }
@@ -69,12 +72,12 @@ def ask_block(out):
     cid, name, ex = ASK[out]
     css = (ROOT / 'ask' / 'ask.css').read_text(encoding='utf-8'); js = (ROOT / 'ask' / 'ask_client.js').read_text(encoding='utf-8')
     return (f'<style data-ask>\n{css}</style>\n<script data-ask data-course="{cid}" data-name="{html.escape(name)}" data-examples="{html.escape(json.dumps(ex, ensure_ascii=False))}">\n{js}</script>\n')
-RH_PAGES = {'index.html', 'accounting.html', 'ccs.html', 'sgc.html', 'word.html', 'excel.html'}   # pages already on the liquid-glass base (<html class="rh">); the others keep their old look until migrated
+RH_PAGES = {'index.html', 'accounting.html', 'ccs.html', 'sgc.html', 'word.html', 'excel.html', 'macro.html'}   # pages already on the liquid-glass base (<html class="rh">); the others keep their old look until migrated
 RH_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600'
             '&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400;1,700&display=swap">\n')
 def base_block(out):
-    css = (ROOT / 'base' / 'base.css').read_text(encoding='utf-8'); js = (ROOT / 'base' / 'base.js').read_text(encoding='utf-8')
+    css = (ROOT / 'base' / 'base.css').read_text(encoding='utf-8'); js = (ROOT / 'base' / 'base.js').read_text(encoding='utf-8') + (ROOT / 'base' / 'progress.js').read_text(encoding='utf-8')
     return f'<style data-base>\n{css}</style>\n<script data-base>\n{js}</script>\n' + (RH_FONTS if out in RH_PAGES else '')
 def html_tag(out):
     return '<html lang="en" class="rh">' if out in RH_PAGES else '<html lang="en">'
@@ -111,6 +114,8 @@ def build():
     shutil.copy(ROOT / 'ask' / 'ask.mjs', FN / 'ask.mjs')
     RV = OUT / 'netlify' / 'functions' / 'reviews'; RV.mkdir(parents=True)
     shutil.copy(ROOT / 'fb' / 'reviews.mjs', RV / 'reviews.mjs')
+    PG = OUT / 'netlify' / 'functions' / 'progress'; PG.mkdir(parents=True)
+    shutil.copy(ROOT / 'acct' / 'progress.mjs', PG / 'progress.mjs')   # the account dashboard's data (Netlify Identity + Blobs)
     (OUT / 'package.json').write_text(PACKAGE_JSON, encoding='utf-8', newline='\n')
     shutil.copy(ROOT / 'fb' / 'reviews-admin.html', PUB / 'reviews-admin.html')
     subprocess.run(['node', str(ROOT / 'ask' / 'kb_build.js'), str(FN / 'kb.mjs')], check=True)

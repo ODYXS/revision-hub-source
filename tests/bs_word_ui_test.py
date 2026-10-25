@@ -68,6 +68,34 @@ async def word(b):
     await p.click('.wd-tab[data-tab="view"]'); await p.click('.wd-check[data-cmd="navPane"] input'); await p.wait_for_timeout(100)
     ok('Navigation Pane' in await p.inner_text('.zone-pick') and await p.locator('.emu-note').count() == 1, 'Word, find the command: the choice and the note on emulated software')
     ok(await validate(p) is True, 'zone validated as right')
+    # Word's window: Fluent icons on the ribbon, every tab fits at 1280 px, a closed menu leaves nothing behind
+    await show(p, 'wf01')
+    r = await p.evaluate("""(() => { const out = {}; for (const t of document.querySelectorAll('.wd-tab')) { if (t.dataset.tab === 'file') continue; t.click(); const rb = document.querySelector('.wd-ribbon'); out[t.dataset.tab] = rb.scrollWidth - rb.clientWidth; }
+      document.querySelector('.wd-tab[data-tab="home"]').click(); return [document.querySelectorAll('.wd-ribbon svg.wd-i').length, out]; })()""")
+    ok(r[0] >= 30 and all(v <= 0 for v in r[1].values()), f'Word: the ribbon has its icons, and every tab fits the window at 1280 px {r}')
+    await p.click('.wd-cmd.arrow[data-cmd="fontColor"]'); await p.wait_for_timeout(80); await p.keyboard.press('Escape'); await p.wait_for_timeout(50)
+    ok(await p.evaluate("getComputedStyle(document.querySelector('.wd-pop')).display") == 'none', 'Word: Escape closes a menu, and the closed menu leaves no outline')
+    # the Font dialog (the Font group's launcher): bold and red on the title
+    await p.evaluate(SELECT, 'Annual Sales Report'); await p.click('.wd-launch[data-cmd="fontDlg"]'); await p.wait_for_timeout(100)
+    await p.select_option('.wd-pop.dlg label:nth-child(2) select', 'b'); await p.select_option('.wd-pop.dlg label:nth-child(4) select', 'red'); await p.click('.wd-pop .wd-btn.main'); await p.wait_for_timeout(100)
+    ok(await p.evaluate("WDM.check(document.querySelector('.emu-host').emu.model(), [{ k: 'run', find: 'Annual Sales Report', prop: 'b', eq: true }, { k: 'run', find: 'Annual Sales Report', prop: 'color', eq: '#c00000' }]).ok"), 'Word: the Font dialog sets bold and red')
+    # the Paragraph dialog: centred
+    await p.evaluate(SELECT, 'Results'); await p.click('.wd-launch[data-cmd="paraDlg"]'); await p.wait_for_timeout(100)
+    await p.select_option('.wd-pop.dlg select >> nth=0', 'center'); await p.click('.wd-pop .wd-btn.main'); await p.wait_for_timeout(100)
+    ok(await p.evaluate("WDM.check(document.querySelector('.emu-host').emu.model(), [{ k: 'para', find: 'Results', prop: 'align', eq: 'center' }]).ok"), 'Word: the Paragraph dialog centres the line')
+    # File opens the backstage view; Back closes it
+    await p.click('.wd-tab[data-tab="file"]'); await p.wait_for_timeout(80)
+    ok(await p.locator('.wd-back').is_visible() and 'Info' in await p.inner_text('.wd-bspane h2'), 'Word: File opens the backstage view on Info')
+    await p.click('.wd-bsi[data-cmd="print"]'); await p.wait_for_timeout(60)
+    ok(await p.locator('.wd-bsprev').count() == 1, 'Word: File › Print shows the page preview')
+    await p.click('.wd-bsback'); await p.wait_for_timeout(60)
+    ok(not await p.locator('.wd-back').is_visible(), 'Word: Back leaves the backstage view')
+    # the right-click menu, and the zoom slider in the status bar
+    await p.click('.wd-body p >> nth=1', button='right'); await p.wait_for_timeout(80)
+    ok(await p.locator('.wd-pop.ctx .wd-mi[data-cmd="fontDlg"]').count() == 1, 'Word: a right-click opens the menu with Font…')
+    await p.keyboard.press('Escape')
+    await p.click('.wd-sb[data-cmd="zoomIn"]'); await p.wait_for_timeout(60)
+    ok('110 %' in await p.inner_text('.wd-sb.z') and await p.evaluate("document.querySelector('.emu-host').emu.model().zoom") == 110, 'Word: the status bar zooms in to 110 %')
     await p.context.close()
     # French Word
     p = await page(b, lang='fr')

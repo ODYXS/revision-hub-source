@@ -1,0 +1,994 @@
+# Macroeconomics (macro.html): the course content of macro/site/m1_data.js (Learn, the flashcards, the MCQ), then the
+# page and the cases of m2_cases.js. A case text with numbers is a template: {0} {1}… stand for the numbers.
+# Formulas with no words (Yd = Y − T, C = C₀ + c·Yd…) stay as they are.
+
+# ---------- the course content ----------
+Representing economic activity||Représenter l'activité économique
+Who the economic agents are, how GDP is measured three ways, and how money and goods flow around the economy.||Qui sont les agents économiques, comment mesurer le PIB de trois façons, et comment l'argent et les biens circulent dans l'économie.
+Why measure economic activity?||Pourquoi mesurer l'activité économique ?
+Macroeconomics looks at the economy as a whole. Measuring it gives everyone the same reliable indicators.||La macroéconomie étudie l'économie dans son ensemble. La mesurer donne à tous les mêmes indicateurs fiables.
+Understand how the economy works as a whole: production, income, consumption and trade.||Comprendre le fonctionnement de l'économie dans son ensemble : production, revenus, consommation et échanges.
+Analyse it with reliable indicators: growth, recession, inflation, unemployment.||L'analyser avec des indicateurs fiables : croissance, récession, inflation, chômage.
+Help public authorities decide their fiscal, budgetary and monetary policies.||Aider les pouvoirs publics à décider de leurs politiques fiscale, budgétaire et monétaire.
+Compare economies over time and across countries: standard of living, wealth creation, performance.||Comparer les économies dans le temps et entre pays : niveau de vie, création de richesse, performance.
+Organise economic information through national accounting.||Organiser l'information économique grâce à la comptabilité nationale.
+Measure wealth creation through GDP, and see its limits: inequality, environment, well-being, informal economy.||Mesurer la création de richesse par le PIB, et en voir les limites : inégalités, environnement, bien-être, économie informelle.
+Economic agents||Les agents économiques
+An economic agent is a homogeneous group of economic units that perform the same main function: they specialise in one type of economic operation. There are five categories.||Un agent économique est un regroupement homogène d'unités économiques qui exercent la même fonction principale : elles se spécialisent dans un type d'opération économique. Il en existe cinq catégories.
+Agent||Agent
+Main function||Fonction principale
+Households||Les ménages
+Consume goods and services to meet their needs. They split their income between consumption and saving. We assume they do not invest, but they save.||Consommer des biens et services pour satisfaire leurs besoins. Ils répartissent leur revenu entre consommation et épargne. On suppose qu'ils n'investissent pas, mais ils épargnent.
+Companies||Les entreprises
+Produce market goods and services, sold at a price that at least covers production costs. They transform labour and capital into goods and services. They invest, but do not save.||Produire des biens et services marchands, vendus à un prix qui couvre au moins les coûts de production. Elles transforment le travail et le capital en biens et services. Elles investissent, mais n'épargnent pas.
+The State||L'État
+Produces non-market services (free or almost free) and finances them with taxes. Its roles are economic, social (redistribution) and regalian.||Produire des services non marchands (gratuits ou presque) et les financer par l'impôt. Ses rôles sont économique, social (redistribution) et régalien.
+Financial institutions||Les institutions financières
+Collect deposits and turn them into loans for agents who need funds. Their income comes from interest on loans and fees.||Collecter des dépôts et les transformer en crédits pour les agents qui ont besoin de fonds. Leurs revenus viennent des intérêts sur les crédits et des commissions.
+The rest of the world||Le reste du monde
+Not really an agent, as it has no main function. It records trade between residents and the outside world: imports, exports, income transfers.||Pas vraiment un agent, car il n'a pas de fonction principale. Il retrace les échanges entre les résidents et l'extérieur : importations, exportations, transferts de revenus.
+Aggregates||Les agrégats
+Macroeconomic reasoning studies aggregates and the relationships between them.||Le raisonnement macroéconomique étudie les agrégats et les relations entre eux.
+An aggregate is a statistical indicator that adds up individual economic quantities to measure something at national level. It summarises activity and tracks it over time.||Un agrégat est un indicateur statistique qui additionne des grandeurs économiques individuelles pour mesurer un phénomène à l'échelle nationale. Il résume l'activité et suit son évolution dans le temps.
+Examples: GDP, household consumption, investment, the money supply. GDP is the most studied: it adds up the output of every firm in the economy.||Exemples : le PIB, la consommation des ménages, l'investissement, la masse monétaire. Le PIB est le plus étudié : il additionne la production de toutes les entreprises de l'économie.
+Aggregate supply||L'offre globale
+Aggregate supply is the total quantity of goods and services available in the economy.||L'offre globale est la quantité totale de biens et services disponibles dans l'économie.
+Domestic output is measured by GDP. Part of the supply may come from abroad: imports (M), produced by the rest of the world.||La production nationale est mesurée par le PIB. Une partie de l'offre peut venir de l'étranger : les importations (M), produites par le reste du monde.
+GDP can be calculated in three ways: the production approach, the income approach and the expenditure approach. They are complementary, not competing: each measures the same circular flow.||Le PIB se calcule de trois façons : l'optique de la production, celle des revenus et celle des dépenses. Elles sont complémentaires, pas concurrentes : chacune mesure le même circuit.
+GDP, the production approach||Le PIB, l'optique de la production
+Add up the value added of every firm. Value added = output sold − the inputs bought from other firms (intermediate consumption). This avoids counting the same value twice.||Additionner la valeur ajoutée de chaque entreprise. Valeur ajoutée = production vendue − intrants achetés aux autres entreprises (consommations intermédiaires). On évite ainsi de compter deux fois la même valeur.
+Value added||Valeur ajoutée
+VA = output − intermediate consumption||VA = production − consommations intermédiaires
+GDP||PIB
+GDP = Σ value added||PIB = Σ valeurs ajoutées
+Worked example: from gold to jewellery||Exemple : de l'or aux bijoux
+A mining company extracts gold, buys no inputs, and sells it to a jeweller for €100,000.||Une société minière extrait de l'or, n'achète aucun intrant, et le vend 100 000 € à un bijoutier.
+VA₁ = €100,000 − €0 = €100,000||VA₁ = 100 000 € − 0 € = 100 000 €
+The jeweller turns the gold into jewellery and sells it to households for €400,000.||Le bijoutier transforme l'or en bijoux et les vend 400 000 € aux ménages.
+VA₂ = €400,000 − €100,000 = €300,000||VA₂ = 400 000 € − 100 000 € = 300 000 €
+GDP = VA₁ + VA₂||PIB = VA₁ + VA₂
+The value of the final goods (€400,000) equals the sum of the value added: nothing is counted twice.||La valeur des biens finaux (400 000 €) est égale à la somme des valeurs ajoutées : rien n'est compté deux fois.
+GDP, the income approach||Le PIB, l'optique des revenus
+All the value added is paid out as income to the factors of production: wages for labour, profits for capital.||Toute la valeur ajoutée est versée en revenus aux facteurs de production : des salaires pour le travail, des profits pour le capital.
+GDP = wages + profits||PIB = salaires + profits
+Worked example: the same economy||Exemple : la même économie
+Wages: €75,000 at the gold mine and €50,000 at the jeweller||Salaires : 75 000 € à la mine d'or et 50 000 € chez le bijoutier
+€125,000, 31.25% of GDP||125 000 €, soit 31,25 % du PIB
+Profits: €25,000 at the gold mine and €250,000 at the jeweller||Profits : 25 000 € à la mine d'or et 250 000 € chez le bijoutier
+€275,000, 68.75% of GDP||275 000 €, soit 68,75 % du PIB
+GDP, the expenditure approach||Le PIB, l'optique des dépenses
+Add up every final purchase in the economy: consumption, investment, public spending and net exports.||Additionner tous les achats finaux de l'économie : consommation, investissement, dépenses publiques et exportations nettes.
+Consumption C: households buy the jewellery||Consommation C : les ménages achètent les bijoux
+Investment I: no fixed capital or inventory||Investissement I : ni capital fixe ni stocks
+Public spending G: a private economy||Dépenses publiques G : une économie privée
+Net exports X − M: a closed economy||Exportations nettes X − M : une économie fermée
+Aggregate demand||La demande globale
+Aggregate demand is what all agents spend on goods and services.||La demande globale est ce que tous les agents dépensent en biens et services.
+Its four components:||Ses quatre composantes :
+Consumption C: households consume goods and services and get well-being from them.||Consommation C : les ménages consomment des biens et services et en tirent du bien-être.
+Investment I: production that companies buy to increase, improve or replace their equipment. It is a flow, measured over a period and added to their capital.||Investissement I : la production que les entreprises achètent pour accroître, améliorer ou renouveler leurs équipements. C'est un flux, mesuré sur une période et ajouté à leur capital.
+Public spending G: the State and every public administration buy goods and services and employ staff.||Dépenses publiques G : l'État et toutes les administrations publiques achètent des biens et services et emploient du personnel.
+Exports X: demanded by the rest of the world, they are a "leakage" of goods and services out of the national economy.||Exportations X : demandées par le reste du monde, elles sont une « fuite » de biens et services hors de l'économie nationale.
+The simplified circular flow||Le circuit simplifié
+Only two entities: households and firms. Firms sell their output (goods and services) to households, who pay for it with consumer spending. Households provide the factors of production, and firms pay them wages, rent, interest and profits.||Deux entités seulement : les ménages et les entreprises. Les entreprises vendent leur production (biens et services) aux ménages, qui la paient par leurs dépenses de consommation. Les ménages fournissent les facteurs de production, et les entreprises leur versent salaires, loyers, intérêts et profits.
+Here household income equals consumption, so there is no saving; firms pay all their revenue back to households, so there is no investment.||Ici le revenu des ménages est égal à leur consommation, donc il n'y a pas d'épargne ; les entreprises reversent toutes leurs recettes aux ménages, donc il n'y a pas d'investissement.
+With no leakages and no injections, production and consumption would stay the same every year: the economy would be stationary.||Sans fuites ni injections, production et consommation resteraient les mêmes chaque année : l'économie serait stationnaire.
+The fundamental accounting identity||L'identité comptable fondamentale
+With every aggregate, total supply equals total demand. This gives the sources and the uses of resources.||Avec tous les agrégats, l'offre totale est égale à la demande totale. On obtient les ressources et les emplois.
+Supply = demand||Offre = demande
+so||donc
+C + I + G is domestic demand.||C + I + G est la demande intérieure.
+X − M is the balance of trade in goods and services, called net foreign demand: positive is a surplus, negative a deficit.||X − M est le solde des échanges de biens et services, appelé demande extérieure nette : positif, c'est un excédent ; négatif, un déficit.
+The open circular flow: leakages and injections||Le circuit ouvert : fuites et injections
+In reality not all income is spent: some is saved (S) or paid in taxes (T), and part of spending goes to imports. Investment, public spending and exports bring demand back to firms.||En réalité, tout le revenu n'est pas dépensé : une partie est épargnée (S) ou payée en impôts (T), et une partie des dépenses part en importations. L'investissement, les dépenses publiques et les exportations ramènent de la demande vers les entreprises.
+Leakages||Fuites
+Injections||Injections
+Saving S: income households do not consume now, deposited with financial institutions.||Épargne S : le revenu que les ménages ne consomment pas tout de suite, déposé auprès des institutions financières.
+Taxes T: all taxes paid by households and firms, net of the transfers they receive.||Impôts T : tous les impôts payés par les ménages et les entreprises, nets des transferts qu'ils reçoivent.
+Imports M: spending that leaves the national economy.||Importations M : les dépenses qui sortent de l'économie nationale.
+Investment I, financed with financial institutions; public spending G, the government's purchases from firms; exports X.||L'investissement I, financé auprès des institutions financières ; les dépenses publiques G, les achats de l'État aux entreprises ; les exportations X.
+In general the pairs are not equal: savings and investment depend on separate decisions (I ≠ S); the government can run a surplus (G < T) or, in a recession, spend more (G > T); trade is rarely balanced (M ≠ X).||En général, les paires ne sont pas égales : épargne et investissement dépendent de décisions distinctes (I ≠ S) ; l'État peut dégager un excédent (G < T) ou, en récession, dépenser plus (G > T) ; le commerce est rarement équilibré (M ≠ X).
+The determinants of economic activity||Les déterminants de l'activité économique
+How households split their income between consumption and saving (Keynes, then Fisher), and why firms invest.||Comment les ménages répartissent leur revenu entre consommation et épargne (Keynes, puis Fisher), et pourquoi les entreprises investissent.
+Consumption and saving: two theories||Consommation et épargne : deux théories
+The aim is to find what drives the choice between consuming and saving.||Le but est de trouver ce qui guide le choix entre consommer et épargner.
+Keynes focuses on current income.||Keynes s'intéresse au revenu courant.
+The neoclassical theory of intertemporal choice (Fisher) takes a long-term view: the interest rate and changes in wealth matter.||La théorie néoclassique du choix intertemporel (Fisher) adopte une vision de long terme : le taux d'intérêt et l'évolution du patrimoine comptent.
+Disposable income||Le revenu disponible
+Households earn wages and salaries, income from financial assets, government transfers and other income. Part of it goes automatically to taxes (T). What is left to spend freely is disposable income.||Les ménages perçoivent des salaires, des revenus d'actifs financiers, des transferts publics et d'autres revenus. Une partie va automatiquement aux impôts (T). Ce qui reste à dépenser librement est le revenu disponible.
+Households split their disposable income between consumption (C) and saving (S).||Les ménages répartissent leur revenu disponible entre consommation (C) et épargne (S).
+Its two uses||Ses deux emplois
+The Keynesian consumption function||La fonction de consommation keynésienne
+Keynes' fundamental psychological law (1936): "As income increases, people generally increase their consumption, but by less than the increase in income."||La loi psychologique fondamentale de Keynes (1936) : « En moyenne, quand le revenu augmente, les individus augmentent leur consommation, mais moins que l'augmentation du revenu. »
+So consumption rises with income, richer households consume more, and consumption rises by less than the income that caused it.||La consommation augmente donc avec le revenu, les ménages plus riches consomment plus, et la consommation augmente moins que le revenu qui l'a fait augmenter.
+The law||La loi
+Marginal propensity to consume||Propension marginale à consommer
+c = ΔC / ΔYd, with 0 < c < 1||c = ΔC / ΔYd, avec 0 < c < 1
+Consumption function||Fonction de consommation
+C₀ is autonomous (or subsistence) consumption: the minimum households consume even when their disposable income is zero.||C₀ est la consommation autonome (ou incompressible) : le minimum que les ménages consomment même quand leur revenu disponible est nul.
+The average propensity to consume||La propension moyenne à consommer
+The average propensity to consume (APC) is the share of disposable income spent on consumption.||La propension moyenne à consommer (PMC) est la part du revenu disponible consacrée à la consommation.
+The APC falls as disposable income rises: households with higher incomes spend a smaller share of their income.||La PMC diminue quand le revenu disponible augmente : les ménages aux revenus plus élevés consacrent une plus petite part de leur revenu à la consommation.
+APC||PMC
+APC = C / Yd||PMC = C / Yd
+The Keynesian saving function||La fonction d'épargne keynésienne
+For Keynes, saving is a residual: what is left after consumption. Households do not choose saving for its own sake.||Pour Keynes, l'épargne est un résidu : ce qui reste après la consommation. Les ménages ne choisissent pas d'épargner pour l'épargne elle-même.
+So Keynes leaves the interest rate out. In the short run it is a fair approximation: income acts on consumption at once, the interest rate only gradually.||Keynes laisse donc le taux d'intérêt de côté. À court terme, c'est une approximation raisonnable : le revenu agit tout de suite sur la consommation, le taux d'intérêt seulement peu à peu.
+Saving||Épargne
+Marginal propensity to save||Propension marginale à épargner
+s = 1 − c, so c + s = 1||s = 1 − c, donc c + s = 1
+Average propensity to save||Propension moyenne à épargner
+APS = S / Yd = 1 − APC||PME = S / Yd = 1 − PMC
+Higher-income households save a larger share of their disposable income: the APS rises with income.||Les ménages aux revenus plus élevés épargnent une plus grande part de leur revenu disponible : la PME augmente avec le revenu.
+The consumption line is steeper than the saving line, because here c > s: an extra euro goes more to consumption than to saving.||La droite de consommation est plus pentue que la droite d'épargne, car ici c > s : un euro de plus va davantage à la consommation qu'à l'épargne.
+The break-even income||Le revenu d'équilibre (seuil d'épargne)
+Below a certain income, households dissave (S < 0): they consume more than they earn. Above it, they start to save. That point is the break-even income, or saving threshold, Y_R.||En dessous d'un certain revenu, les ménages désépargnent (S < 0) : ils consomment plus qu'ils ne gagnent. Au-dessus, ils commencent à épargner. Ce point est le revenu d'équilibre, ou seuil d'épargne, Y_R.
+Break-even income||Revenu d'équilibre
+Worked example||Exemple
+C₀ = €2,000, c = 0.8, so s = 0.2||C₀ = 2 000 €, c = 0,8, donc s = 0,2
+At Yd = €8,000||Pour Yd = 8 000 €
+S = 0.2 × 8,000 − 2,000 = −€400 (dissaving)||S = 0,2 × 8 000 − 2 000 = −400 € (désépargne)
+At Yd = €15,000||Pour Yd = 15 000 €
+Household saving around the world||L'épargne des ménages dans le monde
+Saving rates differ a lot from one country to another. Household saving in selected OECD countries in 2022, as a share of disposable income:||Les taux d'épargne varient beaucoup d'un pays à l'autre. Épargne des ménages dans quelques pays de l'OCDE en 2022, en part du revenu disponible :
+Country||Pays
+Saving rate||Taux d'épargne
+Switzerland||Suisse
+Sweden||Suède
+Netherlands||Pays-Bas
+France||France
+Germany||Allemagne
+South Korea||Corée du Sud
+Canada||Canada
+Belgium||Belgique
+Spain||Espagne
+United Kingdom||Royaume-Uni
+Italy||Italie
+Implications and limits of Keynes' theory||Implications et limites de la théorie de Keynes
+Between households: the APC falls and the APS rises as disposable income rises. In one country: as living standards rise, the APC should slowly fall. Across countries: richer countries should have a lower APC and a higher APS, poorer countries the opposite.||Entre ménages : la PMC baisse et la PME augmente quand le revenu disponible augmente. Dans un pays : quand le niveau de vie s'élève, la PMC devrait baisser peu à peu. Entre pays : les pays riches devraient avoir une PMC plus faible et une PME plus élevée, les pays pauvres l'inverse.
+Simon Kuznets (Nobel Prize 1971) tested the theory on US data. It holds in the short run, where the APC falls; in the long run the APC and APS stay fairly stable.||Simon Kuznets (prix Nobel 1971) a testé la théorie sur les données américaines. Elle se vérifie à court terme, où la PMC baisse ; à long terme, la PMC et la PME restent assez stables.
+Keynes' approach is static: it does not look at the trade-off between consuming now and consuming later.||L'approche de Keynes est statique : elle n'étudie pas l'arbitrage entre consommer maintenant et consommer plus tard.
+Fisher: the intertemporal choice||Fisher : le choix intertemporel
+Irving Fisher (1930) gives saving a much bigger role. Saving is not a residual: it builds up resources to pay for future consumption. Saving is a temporary postponement of consumption.||Irving Fisher (1930) donne à l'épargne un rôle bien plus grand. L'épargne n'est pas un résidu : elle accumule des ressources pour financer la consommation future. L'épargne est un report temporaire de la consommation.
+Saved money can be hoarded (kept as cash that earns nothing) or lent to an agent who needs funds. Lending makes saving an investment in financial assets, and the saver has a financing capacity.||L'argent épargné peut être thésaurisé (gardé en liquidités qui ne rapportent rien) ou prêté à un agent qui a besoin de fonds. Prêter fait de l'épargne un placement en actifs financiers, et l'épargnant a une capacité de financement.
+A loan transfers purchasing power from the present to the future. The interest rate compares the satisfaction of consuming today with consuming later: it is the reward for waiting. The higher the interest rate, the stronger the incentive to save.||Un prêt transfère du pouvoir d'achat du présent vers le futur. Le taux d'intérêt compare la satisfaction de consommer aujourd'hui avec celle de consommer plus tard : c'est la récompense de l'attente. Plus le taux d'intérêt est élevé, plus l'incitation à épargner est forte.
+Three factors decide how income is split:||Trois facteurs décident de la répartition du revenu :
+The household's preferences between consuming now and later.||Les préférences du ménage entre consommer maintenant et plus tard.
+Its expected present and future income, that is, its wealth.||Son revenu présent et futur anticipé, c'est-à-dire son patrimoine.
+Financial conditions, above all the interest rate: the price of moving purchasing power through time.||Les conditions financières, surtout le taux d'intérêt : le prix du transfert de pouvoir d'achat dans le temps.
+For the neoclassical approach, these three factors decide how income is split between consumption and saving.||Pour l'approche néoclassique, ces trois facteurs décident de la répartition du revenu entre consommation et épargne.
+Investment: what it is||L'investissement : de quoi s'agit-il
+A firm invests when it turns financial resources into physical capital: machinery, buildings, factories, production equipment. Buying shares, bonds or other securities is financial investment, not productive investment.||Une entreprise investit quand elle transforme des ressources financières en capital physique : machines, bâtiments, usines, équipements de production. Acheter des actions, des obligations ou d'autres titres est un placement financier, pas un investissement productif.
+Investment is spending now to earn more or to save costs later. It can be intangible: research and development, patents, licences, staff training, software, advertising, marketing. These raise productivity for several years.||Investir, c'est dépenser maintenant pour gagner plus ou économiser des coûts plus tard. L'investissement peut être immatériel : recherche et développement, brevets, licences, formation du personnel, logiciels, publicité, marketing. Ces dépenses augmentent la productivité pendant plusieurs années.
+Investment plays two roles:||L'investissement joue deux rôles :
+A part of aggregate demand: as spending, it supports activity at once.||Une composante de la demande globale : en tant que dépense, il soutient l'activité tout de suite.
+A factor of production: it expands productive capacity and productivity, and so long-term growth.||Un facteur de production : il accroît les capacités de production et la productivité, donc la croissance à long terme.
+The Keynesian multiplier||Le multiplicateur keynésien
+Investment is the engine of growth and development. By the multiplier effect, a change in investment brings a larger change in national income.||L'investissement est le moteur de la croissance et du développement. Par l'effet multiplicateur, une variation de l'investissement entraîne une variation plus forte du revenu national.
+Change in income||Variation du revenu
+The multiplier||Le multiplicateur
+The multiplier is stronger when:||Le multiplicateur est plus fort quand :
+the marginal propensity to save is low;||la propension marginale à épargner est faible ;
+the economy is not very open (few imports);||l'économie est peu ouverte (peu d'importations) ;
+productive capacity is underused (unemployment, spare capacity).||les capacités de production sont sous-utilisées (chômage, capacités inemployées).
+c = 0.75, so s = 0.25||c = 0,75, donc s = 0,25
+Investment rises by €10 billion||L'investissement augmente de 10 milliards €
+ΔY = 4 × 10 = €40 billion||ΔY = 4 × 10 = 40 milliards €
+The interest rate and the investment function||Le taux d'intérêt et la fonction d'investissement
+Keynesians and neoclassicals agree: a lower interest rate encourages investment. A project is financed with the firm's own funds or by borrowing; either way the interest rate is its cost. A higher rate discourages investment.||Keynésiens et néoclassiques sont d'accord : un taux d'intérêt plus bas encourage l'investissement. Un projet se finance par les fonds propres de l'entreprise ou par l'emprunt ; dans les deux cas, le taux d'intérêt en est le coût. Un taux plus élevé décourage l'investissement.
+The investment curve slopes downward: lower rates make more projects profitable; higher rates make firms postpone or cancel projects.||La courbe d'investissement est décroissante : des taux plus bas rendent plus de projets rentables ; des taux plus élevés poussent les entreprises à reporter ou annuler des projets.
+Investment function||Fonction d'investissement
+I = f(i), with ∂I/∂i < 0||I = f(i), avec ∂I/∂i < 0
+Other determinants of investment||Les autres déterminants de l'investissement
+Business expectations: firms that expect stronger demand, higher sales and profits invest more; uncertainty holds them back.||Les anticipations des entreprises : celles qui prévoient une demande plus forte, des ventes et des profits plus élevés investissent davantage ; l'incertitude les freine.
+Expected future demand and business confidence.||La demande future anticipée et la confiance des entreprises.
+Technological progress: innovation raises productivity, cuts costs and makes firms more competitive.||Le progrès technique : l'innovation augmente la productivité, réduit les coûts et rend les entreprises plus compétitives.
+Capacity utilisation: firms near full capacity invest in more equipment; with spare capacity they wait.||Le taux d'utilisation des capacités : les entreprises proches de leur pleine capacité investissent dans de nouveaux équipements ; avec des capacités inemployées, elles attendent.
+Public policies: tax incentives, investment subsidies, public infrastructure and good financing conditions encourage it; higher taxes or regulatory uncertainty discourage it.||Les politiques publiques : incitations fiscales, subventions à l'investissement, infrastructures publiques et bonnes conditions de financement l'encouragent ; des impôts plus élevés ou une incertitude réglementaire le découragent.
+Key takeaways||À retenir
+Keynes: consumption depends mainly on current disposable income; saving is residual; investment is a major part of aggregate demand.||Keynes : la consommation dépend surtout du revenu disponible courant ; l'épargne est résiduelle ; l'investissement est une composante majeure de la demande globale.
+Neoclassical view: households choose between present and future consumption; the interest rate is the key variable; saving finances future consumption and productive investment.||Vision néoclassique : les ménages choisissent entre consommation présente et future ; le taux d'intérêt est la variable clé ; l'épargne finance la consommation future et l'investissement productif.
+Activity is driven by two decisions: how much households consume and save, and how much firms invest. Together they set aggregate demand, growth, employment and long-run capacity.||L'activité dépend de deux décisions : combien les ménages consomment et épargnent, et combien les entreprises investissent. Ensemble, elles déterminent la demande globale, la croissance, l'emploi et les capacités de long terme.
+Economic growth||La croissance économique
+How growth is measured, the forms of GDP and their limits, and what makes an economy grow.||Comment mesurer la croissance, les formes du PIB et leurs limites, et ce qui fait croître une économie.
+The growth rate||Le taux de croissance
+The growth rate measures the wealth created at national level: it is the change in GDP from one period to the next.||Le taux de croissance mesure la richesse créée à l'échelle nationale : c'est la variation du PIB d'une période à l'autre.
+Growth rate||Taux de croissance
+Growth rate = (GDPₙ₊₁ − GDPₙ) / GDPₙ × 100||Taux de croissance = (PIBₙ₊₁ − PIBₙ) / PIBₙ × 100
+Economic slowdown: growth falls but stays positive; GDP still grows, only more slowly.||Ralentissement économique : la croissance baisse mais reste positive ; le PIB augmente encore, seulement plus lentement.
+Economic recession: a fall in economic activity, measured by GDP. In France, INSEE defines a recession as at least two consecutive quarters of falling GDP.||Récession économique : une baisse de l'activité économique, mesurée par le PIB. En France, l'INSEE définit une récession comme au moins deux trimestres consécutifs de baisse du PIB.
+Economic depression: a recession that lasts several years.||Dépression économique : une récession qui dure plusieurs années.
+Growth and unemployment are linked: wealth created at national level affects employment, so governments seek the highest possible growth.||Croissance et chômage sont liés : la richesse créée à l'échelle nationale influence l'emploi, donc les gouvernements cherchent la croissance la plus forte possible.
+What GDP measures||Ce que mesure le PIB
+GDP is the market value of all final goods and services produced in a country during a given period.||Le PIB est la valeur marchande de tous les biens et services finaux produits dans un pays pendant une période donnée.
+It is based on a territorial criterion: it adds up the production of every resident economic unit.||Il repose sur un critère territorial : il additionne la production de toutes les unités économiques résidentes.
+Market value: goods and services are valued at their market prices.||Valeur marchande : les biens et services sont évalués à leur prix de marché.
+Final goods and services: bought by their final user during the period.||Biens et services finaux : achetés par leur utilisateur final pendant la période.
+Intermediate goods: used as components of a final good. Leaving them out avoids counting the same value more than once.||Biens intermédiaires : utilisés comme composants d'un bien final. Les exclure évite de compter plusieurs fois la même valeur.
+GDP and GNP||PIB et PNB
+GDP follows the territorial criterion: it leaves out what French firms produce abroad, which counts in other countries' GDP. GNP follows the nationality criterion: it records what national factors of production earn abroad.||Le PIB suit le critère territorial : il exclut ce que les entreprises françaises produisent à l'étranger, qui compte dans le PIB des autres pays. Le PNB suit le critère de nationalité : il retrace ce que les facteurs de production nationaux gagnent à l'étranger.
+GNP||PNB
+GNP = GDP + income received by national factors from the rest of the world − income paid to foreign factors||PNB = PIB + revenus reçus du reste du monde par les facteurs nationaux − revenus versés aux facteurs étrangers
+Nominal and real GDP||PIB nominal et PIB réel
+Nominal GDP is measured at current prices. Its limit: when it rises, it cannot tell how much comes from higher prices and how much from more production.||Le PIB nominal est mesuré aux prix courants. Sa limite : quand il augmente, on ne sait pas quelle part vient de la hausse des prix et quelle part d'une production plus forte.
+Real GDP measures production at constant prices, those of a base year. Without inflation (or deflation) it shows the real changes in the quantities produced: it is the best measure to compare growth over time.||Le PIB réel mesure la production à prix constants, ceux d'une année de base. Sans l'inflation (ou la déflation), il montre les vraies variations des quantités produites : c'est la meilleure mesure pour comparer la croissance dans le temps.
+Base year: 100 units at €10||Année de base : 100 unités à 10 €
+Nominal GDP = real GDP = €1,000||PIB nominal = PIB réel = 1 000 €
+Next year: 110 units at €12||Année suivante : 110 unités à 12 €
+Nominal GDP = €1,320, up 32%||PIB nominal = 1 320 €, en hausse de 32 %
+Real GDP, at base-year prices: 110 × €10||PIB réel, aux prix de l'année de base : 110 × 10 €
+€1,100: real growth of 10%||1 100 € : une croissance réelle de 10 %
+GDP per capita and PPP||Le PIB par habitant et la PPA
+GDP per capita is GDP divided by the population. It is better than GDP for comparing development and countries of different sizes, but it is only an average: it hides inequality, and it does not measure quality of life.||Le PIB par habitant est le PIB divisé par la population. Il est meilleur que le PIB pour comparer le développement et des pays de tailles différentes, mais ce n'est qu'une moyenne : il cache les inégalités, et il ne mesure pas la qualité de vie.
+To compare the GDP of several countries, they must be converted into one unit using a purchasing power parity (PPP) rate: the ratio of the money each country needs to buy the same basket of goods. PPP removes exchange-rate swings and takes the cost of living into account.||Pour comparer le PIB de plusieurs pays, il faut les convertir dans une même unité avec un taux de parité de pouvoir d'achat (PPA) : le rapport entre les sommes d'argent dont chaque pays a besoin pour acheter le même panier de biens. La PPA élimine les variations des taux de change et tient compte du coût de la vie.
+PPP figures are often given in international dollars (int-$): an imaginary currency with the same purchasing power everywhere. The Big Mac index of The Economist is a well-known example.||Les chiffres en PPA sont souvent donnés en dollars internationaux (int-$) : une monnaie imaginaire qui a le même pouvoir d'achat partout. L'indice Big Mac du magazine The Economist en est un exemple connu.
+GDP per capita||PIB par habitant
+GDP per capita = GDP / population||PIB par habitant = PIB / population
+The limits of GDP||Les limites du PIB
+GDP is not always a good indicator. It does not count, or only partly counts:||Le PIB n'est pas toujours un bon indicateur. Il ne compte pas, ou seulement en partie :
+household work and production;||le travail et la production domestiques ;
+volunteering;||le bénévolat ;
+the underground economy;||l'économie souterraine ;
+negative externalities, such as pollution, whose cost is not deducted.||les externalités négatives, comme la pollution, dont le coût n'est pas déduit.
+Some factors of the standard of living are not part of GDP: income distribution, health and life expectancy, leisure time, environmental quality, political freedom and social justice.||Certains facteurs du niveau de vie ne font pas partie du PIB : la répartition des revenus, la santé et l'espérance de vie, le temps de loisir, la qualité de l'environnement, la liberté politique et la justice sociale.
+The Human Development Index||L'indice de développement humain
+To look better at well-being, the United Nations created the Human Development Index (HDI). It combines three dimensions:||Pour mieux mesurer le bien-être, les Nations unies ont créé l'indice de développement humain (IDH). Il combine trois dimensions :
+standard of living: GNI per capita, PPP-adjusted;||le niveau de vie : le RNB par habitant, en PPA ;
+health and life expectancy;||la santé et l'espérance de vie ;
+education.||l'éducation.
+The HDI is strongly correlated with GDP, but some countries rank higher on the HDI thanks to life expectancy, health and education policies: the Scandinavian countries compared with the United States, for example.||L'IDH est fortement corrélé au PIB, mais certains pays sont mieux classés selon l'IDH grâce à leur espérance de vie et à leurs politiques de santé et d'éducation : les pays scandinaves par rapport aux États-Unis, par exemple.
+Growth in history||La croissance dans l'histoire
+Economic growth is a recent phenomenon: for most of human history, population grew at the same rate as output.||La croissance économique est un phénomène récent : pendant la plus grande partie de l'histoire humaine, la population a augmenté au même rythme que la production.
+Growth is not only more material wealth per person: it lets more people live longer.||La croissance n'est pas seulement plus de richesse matérielle par personne : elle permet à plus de gens de vivre plus longtemps.
+It has relied on an exponential rise in CO₂ emissions, which caused climate change.||Elle a reposé sur une hausse exponentielle des émissions de CO₂, qui a provoqué le changement climatique.
+It changed the balance of power between continents, countries and cultures.||Elle a changé l'équilibre des puissances entre continents, pays et cultures.
+What drives growth: the role of government||Les moteurs de la croissance : le rôle de l'État
+One main source of endogenous growth is the government, which provides public goods. Growth is stronger when:||L'une des principales sources de croissance endogène est l'État, qui fournit des biens publics. La croissance est plus forte quand :
+infrastructure is well developed and maintained: roads, power networks, telecommunications;||les infrastructures sont développées et entretenues : routes, réseaux électriques, télécommunications ;
+the education system works, so the workforce is skilled and competitive;||le système éducatif fonctionne, pour une main-d'œuvre qualifiée et compétitive ;
+the research and development budget is large enough to promote innovation.||le budget de recherche et développement est suffisant pour favoriser l'innovation.
+What drives growth: economic factors||Les moteurs de la croissance : les facteurs économiques
+Consumption and exports: to meet demand, firms produce more, which raises their value added and GDP.||La consommation et les exportations : pour répondre à la demande, les entreprises produisent plus, ce qui augmente leur valeur ajoutée et le PIB.
+Saving and investment: countries with high saving can lend to firms, which invest and produce more.||L'épargne et l'investissement : les pays qui épargnent beaucoup peuvent prêter aux entreprises, qui investissent et produisent plus.
+The interest rate: it acts on consumption and investment, both parts of aggregate demand.||Le taux d'intérêt : il agit sur la consommation et l'investissement, deux composantes de la demande globale.
+Technological progress, mainly from R&D: technological innovations, organisational innovations, better materials and production processes.||Le progrès technique, surtout grâce à la R&D : innovations technologiques, innovations organisationnelles, meilleurs matériaux et procédés de production.
+Schumpeter and the long cycles||Schumpeter et les cycles longs
+For Schumpeter, innovations arrive in clusters (the steam engine, the railways…) and drive growth and long cycles. This is creative destruction: activities tied to old innovations disappear and are replaced by more productive ones tied to new innovations.||Pour Schumpeter, les innovations arrivent en grappes (la machine à vapeur, le chemin de fer…) et entraînent la croissance et les cycles longs. C'est la destruction créatrice : les activités liées aux anciennes innovations disparaissent et sont remplacées par des activités plus productives liées aux nouvelles.
+Kondratiev cycles are these long waves of innovation:||Les cycles de Kondratiev sont ces longues vagues d'innovation :
+Wave||Vague
+Key innovations||Innovations clés
+Water power, textiles, iron||Énergie hydraulique, textile, fer
+Steam power, railways, steel||Machine à vapeur, chemin de fer, acier
+Electricity, chemicals, the car||Électricité, chimie, automobile
+Petrochemicals, electronics, aviation||Pétrochimie, électronique, aviation
+Digital networks, software, new media||Réseaux numériques, logiciels, nouveaux médias
+From 2020||Depuis 2020
+Artificial intelligence||Intelligence artificielle
+Exogenous variables||Les variables exogènes
+Natural resources: countries with gas, oil or farm products can grow by processing and exporting them; natural disasters and climate change can hurt growth.||Les ressources naturelles : les pays riches en gaz, pétrole ou produits agricoles peuvent croître en les transformant et en les exportant ; les catastrophes naturelles et le changement climatique peuvent freiner la croissance.
+Demography: a larger population needs more production, which drives growth, and offers a larger labour force.||La démographie : une population plus nombreuse a besoin de plus de production, ce qui stimule la croissance, et offre une main-d'œuvre plus large.
+Economic agent||Agent économique
+A homogeneous group of economic units that perform the same main function.||Un regroupement homogène d'unités économiques qui exercent la même fonction principale.
+The five economic agents||Les cinq agents économiques
+Households, companies, the State, financial institutions, the rest of the world.||Les ménages, les entreprises, l'État, les institutions financières, le reste du monde.
+Main function of households||Fonction principale des ménages
+To consume goods and services; they split their income between consumption and saving (they save, but do not invest).||Consommer des biens et services ; ils répartissent leur revenu entre consommation et épargne (ils épargnent, mais n'investissent pas).
+Main function of companies||Fonction principale des entreprises
+To produce market goods and services, sold at a price that at least covers production costs (they invest, but do not save).||Produire des biens et services marchands, vendus à un prix qui couvre au moins les coûts de production (elles investissent, mais n'épargnent pas).
+Main function of the State||Fonction principale de l'État
+To produce non-market services, financed by taxes.||Produire des services non marchands, financés par l'impôt.
+Main function of financial institutions||Fonction principale des institutions financières
+To collect deposits and turn them into loans.||Collecter des dépôts et les transformer en crédits.
+Why is the rest of the world not really an agent?||Pourquoi le reste du monde n'est-il pas vraiment un agent ?
+It has no main function: it records trade between residents and the outside world.||Il n'a pas de fonction principale : il retrace les échanges entre les résidents et l'extérieur.
+Aggregate||Agrégat
+A statistical indicator that adds up individual economic quantities to measure something at national level (GDP, consumption, investment…).||Un indicateur statistique qui additionne des grandeurs économiques individuelles pour mesurer un phénomène à l'échelle nationale (PIB, consommation, investissement…).
+The three ways to measure GDP||Les trois façons de mesurer le PIB
+The production approach, the income approach and the expenditure approach.||L'optique de la production, celle des revenus et celle des dépenses.
+Output sold − intermediate consumption (the inputs bought from other firms).||Production vendue − consommations intermédiaires (les intrants achetés aux autres entreprises).
+GDP, production approach||PIB, optique de la production
+The sum of the value added of every firm.||La somme des valeurs ajoutées de toutes les entreprises.
+GDP, income approach||PIB, optique des revenus
+GDP = wages + profits.||PIB = salaires + profits.
+GDP, expenditure approach||PIB, optique des dépenses
+Y + M = C + I + G + X, or Y = C + I + G + (X − M).||Y + M = C + I + G + X, ou Y = C + I + G + (X − M).
+Domestic demand||Demande intérieure
+Net foreign demand||Demande extérieure nette
+X − M, the balance of trade: positive is a surplus, negative a deficit.||X − M, le solde commercial : positif, c'est un excédent ; négatif, un déficit.
+W = S + T + M (saving, taxes, imports).||W = S + T + M (épargne, impôts, importations).
+J = I + G + X (investment, public spending, exports).||J = I + G + X (investissement, dépenses publiques, exportations).
+Why is the simplified circular flow stationary?||Pourquoi le circuit simplifié est-il stationnaire ?
+No saving and no investment: with no leakages or injections, production stays the same every year.||Ni épargne ni investissement : sans fuites ni injections, la production reste la même chaque année.
+Yd = Y − T, and Yd = C + S.||Yd = Y − T, et Yd = C + S.
+Keynes' fundamental psychological law||La loi psychologique fondamentale de Keynes
+As income increases, people increase their consumption, but by less than the increase in income: 0 < ΔC < ΔY.||Quand le revenu augmente, les individus augmentent leur consommation, mais moins que l'augmentation du revenu : 0 < ΔC < ΔY.
+Marginal propensity to consume (c)||Propension marginale à consommer (c)
+c = ΔC / ΔYd, between 0 and 1.||c = ΔC / ΔYd, entre 0 et 1.
+Keynesian consumption function||Fonction de consommation keynésienne
+Autonomous consumption (C₀)||Consommation autonome (C₀)
+The minimum consumption, even when disposable income is zero.||La consommation minimale, même quand le revenu disponible est nul.
+Average propensity to consume||Propension moyenne à consommer
+APC = C / Yd; it falls as income rises.||PMC = C / Yd ; elle diminue quand le revenu augmente.
+Saving function||Fonction d'épargne
+Marginal propensity to save (s)||Propension marginale à épargner (s)
+s = 1 − c, so c + s = 1.||s = 1 − c, donc c + s = 1.
+APS = S / Yd = 1 − APC; it rises with income.||PME = S / Yd = 1 − PMC ; elle augmente avec le revenu.
+Y_R = C₀ / (1 − c) = C₀ / s: below it households dissave, above it they save.||Y_R = C₀ / (1 − c) = C₀ / s : en dessous, les ménages désépargnent ; au-dessus, ils épargnent.
+What Kuznets found||Ce qu'a montré Kuznets
+Keynes holds in the short run (the APC falls), but in the long run the APC and APS stay fairly stable.||Keynes se vérifie à court terme (la PMC baisse), mais à long terme la PMC et la PME restent assez stables.
+Saving for Fisher||L'épargne selon Fisher
+A temporary postponement of consumption, to pay for future consumption; not a residual.||Un report temporaire de la consommation, pour financer la consommation future ; pas un résidu.
+The interest rate for Fisher||Le taux d'intérêt selon Fisher
+The reward for postponing consumption: the price of moving purchasing power through time.||La récompense du report de la consommation : le prix du transfert de pouvoir d'achat dans le temps.
+Fisher: what decides saving||Fisher : ce qui décide de l'épargne
+Intertemporal preferences, expected present and future income (wealth), and financial conditions (the interest rate).||Les préférences intertemporelles, le revenu présent et futur anticipé (le patrimoine), et les conditions financières (le taux d'intérêt).
+Productive investment||Investissement productif
+Turning financial resources into physical capital: machinery, buildings, factories, equipment (not shares or bonds).||Transformer des ressources financières en capital physique : machines, bâtiments, usines, équipements (pas des actions ni des obligations).
+Examples of intangible investment||Exemples d'investissement immatériel
+R&D, patents, licences, staff training, software, advertising, marketing.||R&D, brevets, licences, formation du personnel, logiciels, publicité, marketing.
+The two roles of investment||Les deux rôles de l'investissement
+A part of aggregate demand, and a factor of production (capacity, productivity, growth).||Une composante de la demande globale, et un facteur de production (capacités, productivité, croissance).
+Keynesian multiplier||Multiplicateur keynésien
+k = 1 / (1 − c) = 1 / s, so ΔY = k × ΔI.||k = 1 / (1 − c) = 1 / s, donc ΔY = k × ΔI.
+When is the multiplier stronger?||Quand le multiplicateur est-il plus fort ?
+When the propensity to save is low, the economy is not very open, and capacity is underused.||Quand la propension à épargner est faible, l'économie peu ouverte et les capacités sous-utilisées.
+I = f(i), with ∂I/∂i < 0: investment falls when the interest rate rises.||I = f(i), avec ∂I/∂i < 0 : l'investissement baisse quand le taux d'intérêt augmente.
+(GDPₙ₊₁ − GDPₙ) / GDPₙ × 100.||(PIBₙ₊₁ − PIBₙ) / PIBₙ × 100.
+Economic slowdown||Ralentissement économique
+Growth falls but stays positive.||La croissance baisse mais reste positive.
+Recession (INSEE)||Récession (INSEE)
+At least two consecutive quarters of falling GDP.||Au moins deux trimestres consécutifs de baisse du PIB.
+Depression||Dépression
+A recession that lasts several years.||Une récession qui dure plusieurs années.
+The market value of all final goods and services produced in a country during a given period (territorial criterion).||La valeur marchande de tous les biens et services finaux produits dans un pays pendant une période donnée (critère territorial).
+Intermediate good||Bien intermédiaire
+A good used as a component of a final good; left out of GDP to avoid double counting.||Un bien utilisé comme composant d'un bien final ; exclu du PIB pour éviter les doubles comptes.
+GDP + income national factors receive from abroad − income paid to foreign factors (nationality criterion).||PIB + revenus que les facteurs nationaux reçoivent de l'étranger − revenus versés aux facteurs étrangers (critère de nationalité).
+Nominal GDP||PIB nominal
+GDP at current prices: it mixes price rises and real growth.||Le PIB aux prix courants : il mélange la hausse des prix et la croissance réelle.
+Real GDP||PIB réel
+GDP at the constant prices of a base year: the best measure of growth over time.||Le PIB aux prix constants d'une année de base : la meilleure mesure de la croissance dans le temps.
+GDP / population: best for comparing countries of different sizes, but an average that hides inequality.||PIB / population : le meilleur pour comparer des pays de tailles différentes, mais une moyenne qui cache les inégalités.
+Purchasing power parity||Parité de pouvoir d'achat
+A conversion rate that buys the same basket of goods in each country; it removes exchange-rate swings and takes the cost of living into account.||Un taux de conversion qui achète le même panier de biens dans chaque pays ; il élimine les variations des taux de change et tient compte du coût de la vie.
+What GDP leaves out||Ce que le PIB oublie
+Household work, volunteering, the underground economy, negative externalities.||Le travail domestique, le bénévolat, l'économie souterraine, les externalités négatives.
+The three dimensions of the HDI||Les trois dimensions de l'IDH
+Standard of living (GNI per capita, PPP), health and life expectancy, education.||Le niveau de vie (RNB par habitant, en PPA), la santé et l'espérance de vie, l'éducation.
+Creative destruction (Schumpeter)||Destruction créatrice (Schumpeter)
+Activities tied to old innovations disappear and are replaced by more productive ones tied to new innovations.||Les activités liées aux anciennes innovations disparaissent et sont remplacées par des activités plus productives liées aux nouvelles.
+Kondratiev cycles||Cycles de Kondratiev
+Long waves of growth driven by clusters of innovations (steam, railways, electricity, electronics, digital, AI).||De longues vagues de croissance portées par des grappes d'innovations (vapeur, chemin de fer, électricité, électronique, numérique, IA).
+Exogenous variables of growth||Variables exogènes de la croissance
+Natural resources (and natural disasters) and demography.||Les ressources naturelles (et les catastrophes naturelles) et la démographie.
+What is the main function of companies?||Quelle est la fonction principale des entreprises ?
+Producing market goods and services||Produire des biens et services marchands
+Consuming goods and services||Consommer des biens et services
+Producing non-market services||Produire des services non marchands
+Turning deposits into loans||Transformer des dépôts en crédits
+Companies produce goods and services sold at a price that at least covers production costs.||Les entreprises produisent des biens et services vendus à un prix qui couvre au moins les coûts de production.
+In this model, which agent saves but does not invest?||Dans ce modèle, quel agent épargne mais n'investit pas ?
+Households split their income between consumption and saving; companies invest but do not save.||Les ménages répartissent leur revenu entre consommation et épargne ; les entreprises investissent mais n'épargnent pas.
+How does the State mainly finance the non-market services it produces?||Comment l'État finance-t-il surtout les services non marchands qu'il produit ?
+With taxes||Par l'impôt
+By selling them at cost price||En les vendant à prix coûtant
+With bank deposits||Par les dépôts bancaires
+With exports||Par les exportations
+Non-market services are free or almost free, so the State finances them with taxes.||Les services non marchands sont gratuits ou presque, donc l'État les finance par l'impôt.
+Why is the rest of the world "not really" an economic agent?||Pourquoi le reste du monde n'est-il « pas vraiment » un agent économique ?
+It has no main function||Il n'a pas de fonction principale
+It does not trade with residents||Il n'échange pas avec les résidents
+It only consumes||Il ne fait que consommer
+It is part of the State||Il fait partie de l'État
+What is the main income of financial institutions?||Quel est le principal revenu des institutions financières ?
+Interest on loans and fees||Les intérêts sur les crédits et les commissions
+Taxes||Les impôts
+Sales of market goods||Les ventes de biens marchands
+Wages||Les salaires
+Banks earn interest on the loans they grant and fees for their services.||Les banques perçoivent des intérêts sur les crédits qu'elles accordent et des commissions sur leurs services.
+A firm sells €500,000 of goods and buys €200,000 of inputs from other firms. Its value added is:||Une entreprise vend 500 000 € de biens et achète 200 000 € d'intrants à d'autres entreprises. Sa valeur ajoutée est de :
+Value added = output − intermediate consumption = 500,000 − 200,000.||Valeur ajoutée = production − consommations intermédiaires = 500 000 − 200 000.
+Why does the production approach add up value added rather than sales?||Pourquoi l'optique de la production additionne-t-elle les valeurs ajoutées plutôt que les ventes ?
+To avoid counting the same value twice||Pour ne pas compter deux fois la même valeur
+Because sales are not known||Parce que les ventes ne sont pas connues
+To leave out exports||Pour exclure les exportations
+To include imports||Pour inclure les importations
+Adding sales would count the inputs at every stage; the sum of value added equals the value of final goods.||Additionner les ventes compterait les intrants à chaque étape ; la somme des valeurs ajoutées est égale à la valeur des biens finaux.
+Which formula is the expenditure approach?||Quelle formule correspond à l'optique des dépenses ?
+Y = wages + profits||Y = salaires + profits
+Y = Σ intermediate consumption||Y = Σ consommations intermédiaires
+The expenditure approach adds up all final purchases: consumption, investment, public spending and net exports.||L'optique des dépenses additionne tous les achats finaux : consommation, investissement, dépenses publiques et exportations nettes.
+In the gold-to-jewellery example, wages are €125,000 and GDP €400,000. Profits are:||Dans l'exemple de l'or aux bijoux, les salaires valent 125 000 € et le PIB 400 000 €. Les profits valent :
+With the income approach, GDP = wages + profits, so profits = 400,000 − 125,000.||Dans l'optique des revenus, PIB = salaires + profits, donc profits = 400 000 − 125 000.
+The three ways of measuring GDP…||Les trois façons de mesurer le PIB…
+measure the same circular flow||mesurent le même circuit
+give three different values||donnent trois valeurs différentes
+compete with each other||sont en concurrence
+only apply to closed economies||ne valent que pour les économies fermées
+They are complementary: production, income and expenditure all measure the same flow of activity.||Elles sont complémentaires : production, revenus et dépenses mesurent le même flux d'activité.
+What does X − M measure?||Que mesure X − M ?
+Net foreign demand (the trade balance)||La demande extérieure nette (le solde commercial)
+Total leakages||Le total des fuites
+X − M is the balance of trade in goods and services: a surplus if positive, a deficit if negative.||X − M est le solde des échanges de biens et services : un excédent s'il est positif, un déficit s'il est négatif.
+C = 600, I = 200, G = 250, X = 300, M = 350. GDP is:||C = 600, I = 200, G = 250, X = 300, M = 350. Le PIB vaut :
+Which list gives the leakages of the open circular flow?||Quelle liste donne les fuites du circuit ouvert ?
+Saving, taxes, imports||Épargne, impôts, importations
+Investment, public spending, exports||Investissement, dépenses publiques, exportations
+Consumption, saving, investment||Consommation, épargne, investissement
+Wages, rent, profits||Salaires, loyers, profits
+Leakages W = S + T + M; injections J = I + G + X.||Fuites W = S + T + M ; injections J = I + G + X.
+Which list gives the injections of the open circular flow?||Quelle liste donne les injections du circuit ouvert ?
+Wages, interest, profits||Salaires, intérêts, profits
+Consumption and saving||Consommation et épargne
+Injections J = I + G + X: demand addressed to firms that does not come from households.||Injections J = I + G + X : la demande adressée aux entreprises qui ne vient pas des ménages.
+In the simplified circular flow, why is the economy stationary?||Dans le circuit simplifié, pourquoi l'économie est-elle stationnaire ?
+There is no saving and no investment||Il n'y a ni épargne ni investissement
+There are no households||Il n'y a pas de ménages
+Prices never change||Les prix ne changent jamais
+The State spends all taxes||L'État dépense tous les impôts
+With no leakages and no injections, production and consumption stay the same every year.||Sans fuites ni injections, production et consommation restent les mêmes chaque année.
+A government spends more than it collects in taxes (G > T). This is:||Un État dépense plus qu'il ne perçoit d'impôts (G > T). C'est :
+A public deficit, for example in a recession||Un déficit public, par exemple en récession
+A public surplus||Un excédent public
+A trade surplus||Un excédent commercial
+Always forbidden||Toujours interdit
+G > T is a deficit; the government may choose it in a recession. G < T is a surplus.||G > T est un déficit ; l'État peut le choisir en récession. G < T est un excédent.
+Which of these is NOT an aggregate?||Lequel n'est PAS un agrégat ?
+The price of one company's product||Le prix du produit d'une entreprise
+Household consumption||La consommation des ménages
+The money supply||La masse monétaire
+An aggregate adds up quantities at national level; one firm's price is an individual quantity.||Un agrégat additionne des grandeurs à l'échelle nationale ; le prix d'une entreprise est une grandeur individuelle.
+Exports are described in the course as…||Dans le cours, les exportations sont décrites comme…
+a "leakage" of goods and services out of the national economy||une « fuite » de biens et services hors de l'économie nationale
+part of domestic demand||une partie de la demande intérieure
+a component of saving||une composante de l'épargne
+a non-market service||un service non marchand
+Exports are demanded by the rest of the world: goods and services leave the national economy (and bring demand to firms).||Les exportations sont demandées par le reste du monde : des biens et services quittent l'économie nationale (et apportent de la demande aux entreprises).
+Disposable income is equal to:||Le revenu disponible est égal à :
+Disposable income is income after taxes: Yd = Y − T, and it is split into C + S.||Le revenu disponible est le revenu après impôts : Yd = Y − T, et il se répartit en C + S.
+According to Keynes' psychological law, when income rises…||Selon la loi psychologique de Keynes, quand le revenu augmente…
+consumption rises, but by less than income||la consommation augmente, mais moins que le revenu
+consumption rises by more than income||la consommation augmente plus que le revenu
+consumption does not change||la consommation ne change pas
+saving falls||l'épargne baisse
+0 < ΔC < ΔY: people consume more, but less than the extra income.||0 < ΔC < ΔY : on consomme plus, mais moins que le revenu supplémentaire.
+In C = C₀ + c·Yd, C₀ is:||Dans C = C₀ + c·Yd, C₀ est :
+autonomous consumption, even with zero income||la consommation autonome, même sans revenu
+the marginal propensity to consume||la propension marginale à consommer
+total saving||l'épargne totale
+the interest rate||le taux d'intérêt
+C₀ is subsistence consumption: what households consume even when disposable income is zero.||C₀ est la consommation incompressible : ce que les ménages consomment même quand leur revenu disponible est nul.
+Consumption rises from 800 to 880 when disposable income rises from 1,000 to 1,100. The MPC is:||La consommation passe de 800 à 880 quand le revenu disponible passe de 1 000 à 1 100. La propension marginale à consommer vaut :
+c = ΔC / ΔYd = 80 / 100 = 0.8.||c = ΔC / ΔYd = 80 / 100 = 0,8.
+Disposable income is 2,000 and consumption 1,500. The APC is:||Le revenu disponible vaut 2 000 et la consommation 1 500. La PMC vaut :
+APC = C / Yd = 1,500 / 2,000 = 0.75.||PMC = C / Yd = 1 500 / 2 000 = 0,75.
+If the marginal propensity to consume is 0.7, the marginal propensity to save is:||Si la propension marginale à consommer vaut 0,7, la propension marginale à épargner vaut :
+c + s = 1, so s = 1 − 0.7 = 0.3.||c + s = 1, donc s = 1 − 0,7 = 0,3.
+According to Keynes, the APC…||Selon Keynes, la PMC…
+falls as disposable income rises||diminue quand le revenu disponible augmente
+rises as disposable income rises||augmente quand le revenu disponible augmente
+is always equal to the MPC||est toujours égale à la propension marginale
+is always above 1||est toujours supérieure à 1
+Higher-income households spend a smaller share of their income.||Les ménages aux revenus plus élevés consacrent une plus petite part de leur revenu à la consommation.
+For Keynes, saving is…||Pour Keynes, l'épargne est…
+a residual: what is left after consumption||un résidu : ce qui reste après la consommation
+a choice driven by the interest rate||un choix guidé par le taux d'intérêt
+always equal to investment||toujours égale à l'investissement
+a part of consumption||une partie de la consommation
+Households do not choose saving for itself: it is what remains once consumption is decided.||Les ménages ne choisissent pas l'épargne pour elle-même : c'est ce qui reste une fois la consommation décidée.
+Why does Keynes leave the interest rate out of the consumption decision?||Pourquoi Keynes laisse-t-il le taux d'intérêt hors de la décision de consommation ?
+In the short run income acts at once, the interest rate only gradually||À court terme, le revenu agit tout de suite, le taux d'intérêt seulement peu à peu
+Interest rates never change||Les taux d'intérêt ne changent jamais
+Households do not save||Les ménages n'épargnent pas
+Only the State borrows||Seul l'État emprunte
+It is a short-run approximation: income has an immediate effect, the interest rate a slow one.||C'est une approximation de court terme : le revenu a un effet immédiat, le taux d'intérêt un effet lent.
+With C₀ = 1,000 and c = 0.75, the break-even income is:||Avec C₀ = 1 000 et c = 0,75, le revenu d'équilibre vaut :
+Below the break-even income, households…||En dessous du revenu d'équilibre, les ménages…
+dissave (S < 0)||désépargnent (S < 0)
+save more than they consume||épargnent plus qu'ils ne consomment
+stop consuming||arrêtent de consommer
+pay no taxes||ne paient pas d'impôts
+Below Y_R consumption is above income: saving is negative.||En dessous de Y_R, la consommation dépasse le revenu : l'épargne est négative.
+What did Kuznets find in the long run?||Qu'a montré Kuznets sur le long terme ?
+The APC and APS stay fairly stable||La PMC et la PME restent assez stables
+The APC keeps falling||La PMC continue de baisser
+The APS falls to zero||La PME tombe à zéro
+Consumption stops rising||La consommation cesse d'augmenter
+Keynes holds in the short run, but in the long run the average propensities stay stable.||Keynes se vérifie à court terme, mais à long terme les propensions moyennes restent stables.
+For Fisher, saving is…||Pour Fisher, l'épargne est…
+a temporary postponement of consumption||un report temporaire de la consommation
+a residual||un résidu
+money lost to the economy||de l'argent perdu pour l'économie
+the same as investment in machines||la même chose qu'un investissement en machines
+Saving builds up resources to pay for future consumption.||L'épargne accumule des ressources pour financer la consommation future.
+For Fisher, the interest rate is…||Pour Fisher, le taux d'intérêt est…
+the reward for postponing consumption||la récompense du report de la consommation
+the cost of public spending||le coût des dépenses publiques
+the share of income consumed||la part du revenu consommée
+a tax on saving||un impôt sur l'épargne
+It compares consuming today with consuming later: the higher it is, the stronger the incentive to save.||Il compare consommer aujourd'hui et consommer plus tard : plus il est élevé, plus l'incitation à épargner est forte.
+Which is NOT one of the three factors of the neoclassical saving decision?||Lequel n'est PAS l'un des trois facteurs de la décision d'épargne néoclassique ?
+The marginal propensity to import||La propension marginale à importer
+Intertemporal preferences||Les préférences intertemporelles
+Expected present and future income||Le revenu présent et futur anticipé
+The interest rate||Le taux d'intérêt
+The three factors are preferences, wealth (expected income) and financial conditions (the interest rate).||Les trois facteurs sont les préférences, le patrimoine (le revenu anticipé) et les conditions financières (le taux d'intérêt).
+Which of these is productive investment?||Lequel est un investissement productif ?
+A firm buys a new machine||Une entreprise achète une nouvelle machine
+A household buys company shares||Un ménage achète des actions
+A firm buys government bonds||Une entreprise achète des obligations d'État
+A bank collects deposits||Une banque collecte des dépôts
+Productive investment turns financial resources into physical capital; shares and bonds are financial investment.||L'investissement productif transforme des ressources financières en capital physique ; actions et obligations sont des placements financiers.
+Which of these is an intangible investment?||Lequel est un investissement immatériel ?
+Staff training||La formation du personnel
+A new factory||Une nouvelle usine
+Buying shares||L'achat d'actions
+A delivery van||Une camionnette de livraison
+Intangible investment includes R&D, patents, licences, training, software, advertising and marketing.||L'investissement immatériel comprend la R&D, les brevets, les licences, la formation, les logiciels, la publicité et le marketing.
+The two roles of investment are:||Les deux rôles de l'investissement sont :
+a part of aggregate demand and a factor of production||une composante de la demande globale et un facteur de production
+a leakage and a tax||une fuite et un impôt
+a part of saving and of consumption||une partie de l'épargne et de la consommation
+a public good and an export||un bien public et une exportation
+It supports demand at once and expands capacity and productivity for the long run.||Il soutient la demande tout de suite et accroît les capacités et la productivité sur le long terme.
+With an MPC of 0.8, the Keynesian multiplier is:||Avec une propension marginale à consommer de 0,8, le multiplicateur keynésien vaut :
+The multiplier is 4 and investment rises by €5 billion. National income rises by:||Le multiplicateur vaut 4 et l'investissement augmente de 5 milliards €. Le revenu national augmente de :
+€20 billion||20 milliards €
+€9 billion||9 milliards €
+€1.25 billion||1,25 milliard €
+€5 billion||5 milliards €
+The multiplier effect is weaker when…||L'effet multiplicateur est plus faible quand…
+the economy imports a lot||l'économie importe beaucoup
+the propensity to save is low||la propension à épargner est faible
+there is unemployment||il y a du chômage
+capacity is underused||les capacités sont sous-utilisées
+Imports are a leakage: an open economy spends part of the extra income abroad.||Les importations sont une fuite : une économie ouverte dépense à l'étranger une partie du revenu supplémentaire.
+What do Keynesians and neoclassicals agree on about investment?||Sur quoi keynésiens et néoclassiques sont-ils d'accord à propos de l'investissement ?
+A lower interest rate encourages it||Un taux d'intérêt plus bas l'encourage
+It does not depend on the interest rate||Il ne dépend pas du taux d'intérêt
+Only the State should invest||Seul l'État devrait investir
+A higher interest rate encourages it||Un taux d'intérêt plus élevé l'encourage
+The interest rate is the cost of financing investment: lower rates make more projects profitable.||Le taux d'intérêt est le coût du financement de l'investissement : des taux plus bas rendent plus de projets rentables.
+In I = f(i), the derivative ∂I/∂i is:||Dans I = f(i), la dérivée ∂I/∂i est :
+negative||négative
+positive||positive
+equal to 1||égale à 1
+equal to the multiplier||égale au multiplicateur
+Investment is a decreasing function of the interest rate.||L'investissement est une fonction décroissante du taux d'intérêt.
+Firms are working close to full capacity. They are likely to…||Les entreprises tournent presque à pleine capacité. Elles vont sans doute…
+invest in more equipment||investir dans de nouveaux équipements
+cut investment||réduire leur investissement
+stop producing||arrêter de produire
+hoard cash||thésauriser
+Near full capacity, firms invest; with spare capacity they postpone investment.||Près de la pleine capacité, les entreprises investissent ; avec des capacités inemployées, elles reportent l'investissement.
+GDP rises from 2,000 to 2,050. The growth rate is:||Le PIB passe de 2 000 à 2 050. Le taux de croissance vaut :
+Growth falls from 3% to 1%. This is:||La croissance passe de 3 % à 1 %. C'est :
+an economic slowdown||un ralentissement économique
+a recession||une récession
+a depression||une dépression
+a deflation||une déflation
+GDP still grows, only more slowly: a slowdown.||Le PIB augmente encore, seulement plus lentement : un ralentissement.
+How does INSEE define a recession in France?||Comment l'INSEE définit-il une récession en France ?
+At least two consecutive quarters of falling GDP||Au moins deux trimestres consécutifs de baisse du PIB
+One year of slower growth||Une année de croissance plus faible
+A rise in unemployment||Une hausse du chômage
+Several years of falling GDP||Plusieurs années de baisse du PIB
+Two quarters in a row of falling GDP; several years would be a depression.||Deux trimestres de suite de baisse du PIB ; plusieurs années, ce serait une dépression.
+GDP is based on…||Le PIB repose sur…
+a territorial criterion||un critère territorial
+a nationality criterion||un critère de nationalité
+the number of firms||le nombre d'entreprises
+household wealth||le patrimoine des ménages
+GDP adds up the production of every resident unit, whatever its nationality.||Le PIB additionne la production de toutes les unités résidentes, quelle que soit leur nationalité.
+Why are intermediate goods left out of GDP?||Pourquoi exclut-on les biens intermédiaires du PIB ?
+Because they are imported||Parce qu'ils sont importés
+Because they have no price||Parce qu'ils n'ont pas de prix
+Because only services count||Parce que seuls les services comptent
+Their value is already included in the final goods they become part of.||Leur valeur est déjà comprise dans les biens finaux dont ils font partie.
+GDP is 1,000; national factors earn 60 abroad; foreign factors earn 40 in the country. GNP is:||Le PIB vaut 1 000 ; les facteurs nationaux gagnent 60 à l'étranger ; les facteurs étrangers gagnent 40 dans le pays. Le PNB vaut :
+GNP = GDP + income received from abroad − income paid abroad = 1,000 + 60 − 40.||PNB = PIB + revenus reçus de l'étranger − revenus versés à l'étranger = 1 000 + 60 − 40.
+What is the limit of nominal GDP?||Quelle est la limite du PIB nominal ?
+It cannot separate price rises from production rises||Il ne sépare pas la hausse des prix de la hausse de la production
+It ignores services||Il ignore les services
+It only counts exports||Il ne compte que les exportations
+It is always lower than real GDP||Il est toujours inférieur au PIB réel
+At current prices, a rise may come from inflation, from more production, or both.||Aux prix courants, une hausse peut venir de l'inflation, d'une production plus forte, ou des deux.
+Real GDP is measured…||Le PIB réel est mesuré…
+at the constant prices of a base year||aux prix constants d'une année de base
+at current prices||aux prix courants
+in international dollars only||en dollars internationaux seulement
+per inhabitant||par habitant
+Real GDP removes inflation: the best way to compare growth over time.||Le PIB réel retire l'inflation : le meilleur moyen de comparer la croissance dans le temps.
+Which measure is best to compare countries of different sizes?||Quelle mesure est la meilleure pour comparer des pays de tailles différentes ?
+Total exports||Le total des exportations
+The trade balance||Le solde commercial
+Dividing by the population makes countries of different sizes comparable.||Diviser par la population rend comparables des pays de tailles différentes.
+What is a weakness of GDP per capita?||Quelle est une faiblesse du PIB par habitant ?
+It is an average that hides inequality||C'est une moyenne qui cache les inégalités
+It cannot be calculated||Il ne peut pas être calculé
+It ignores the population||Il ignore la population
+It counts intermediate goods||Il compte les biens intermédiaires
+It does not show how income is distributed, nor the quality of life.||Il ne montre ni la répartition des revenus, ni la qualité de vie.
+Purchasing power parity is used to…||La parité de pouvoir d'achat sert à…
+compare GDP across countries with the cost of living||comparer le PIB des pays en tenant compte du coût de la vie
+measure inflation in one country||mesurer l'inflation d'un pays
+count intermediate goods||compter les biens intermédiaires
+measure unemployment||mesurer le chômage
+A PPP rate buys the same basket in every country, removing exchange-rate swings.||Un taux de PPA achète le même panier dans chaque pays, en éliminant les variations des taux de change.
+Which of these does GDP NOT count?||Que ne compte PAS le PIB ?
+Volunteering||Le bénévolat
+Exports||Les exportations
+Investment||L'investissement
+Public spending||Les dépenses publiques
+Household production, volunteering, the underground economy and externalities are left out.||La production domestique, le bénévolat, l'économie souterraine et les externalités sont exclus.
+Which dimension is NOT part of the HDI?||Quelle dimension ne fait PAS partie de l'IDH ?
+Military spending||Les dépenses militaires
+Education||L'éducation
+Health and life expectancy||La santé et l'espérance de vie
+GNI per capita (PPP)||Le RNB par habitant (en PPA)
+The HDI combines standard of living, health and education.||L'IDH combine niveau de vie, santé et éducation.
+For most of human history…||Pendant la plus grande partie de l'histoire humaine…
+population grew at the same rate as output||la population a augmenté au même rythme que la production
+output grew much faster than population||la production a augmenté bien plus vite que la population
+there was no population growth||la population n'augmentait pas
+growth was always above 3%||la croissance dépassait toujours 3 %
+Growth per person is a recent phenomenon.||La croissance par habitant est un phénomène récent.
+Which is an endogenous source of growth linked to the government?||Quelle est une source de croissance endogène liée à l'État ?
+A well-maintained infrastructure||Des infrastructures bien entretenues
+Natural resources||Les ressources naturelles
+An earthquake||Un tremblement de terre
+The size of the population||La taille de la population
+Infrastructure, education and R&D budgets are public goods that drive endogenous growth.||Les infrastructures, l'éducation et les budgets de R&D sont des biens publics qui stimulent la croissance endogène.
+Schumpeter's "creative destruction" means that…||La « destruction créatrice » de Schumpeter signifie que…
+new innovations replace activities tied to old ones||les nouvelles innovations remplacent les activités liées aux anciennes
+the State destroys firms||l'État détruit des entreprises
+growth always stays constant||la croissance reste toujours constante
+innovation lowers productivity||l'innovation réduit la productivité
+Innovations arrive in clusters and drive long cycles, replacing older activities with more productive ones.||Les innovations arrivent en grappes et entraînent des cycles longs, en remplaçant les anciennes activités par d'autres plus productives.
+Kondratiev cycles are…||Les cycles de Kondratiev sont…
+long waves of growth driven by clusters of innovations||de longues vagues de croissance portées par des grappes d'innovations
+quarterly changes in GDP||les variations trimestrielles du PIB
+the stages of a recession||les étapes d'une récession
+interest-rate cycles set by central banks||des cycles de taux d'intérêt fixés par les banques centrales
+Each wave rests on key innovations: steam, railways, electricity, electronics, digital…||Chaque vague repose sur des innovations clés : vapeur, chemin de fer, électricité, électronique, numérique…
+Which is an exogenous variable of growth?||Quelle est une variable exogène de la croissance ?
+The R&D budget||Le budget de R&D
+The education system||Le système éducatif
+Natural resources and demography are exogenous; R&D, education and the interest rate are endogenous.||Les ressources naturelles et la démographie sont exogènes ; la R&D, l'éducation et le taux d'intérêt sont endogènes.
+GDP, three ways||Le PIB de trois façons
+Follow a product from the first firm to the household, then measure GDP by production, income and expenditure.||Suis un produit de la première entreprise jusqu'au ménage, puis mesure le PIB par la production, les revenus et les dépenses.
+The accounting identity and the circular flow||L'identité comptable et le circuit
+Rebuild GDP from its uses, then find the leakages and the injections of an open economy.||Reconstitue le PIB à partir de ses emplois, puis trouve les fuites et les injections d'une économie ouverte.
+Keynes' consumption function||La fonction de consommation de Keynes
+Use C = C₀ + c·Yd to find consumption, saving, the propensities and the break-even income.||Utilise C = C₀ + c·Yd pour trouver la consommation, l'épargne, les propensions et le revenu d'équilibre.
+An investment plan, a propensity to consume: how much does national income rise?||Un plan d'investissement, une propension à consommer : de combien le revenu national augmente-t-il ?
+Nominal and real growth||Croissance nominale et réelle
+Two goods, two years: separate the rise in prices from the rise in production.||Deux biens, deux années : sépare la hausse des prix de la hausse de la production.
+GDP, GNP and the business cycle||PIB, PNB et cycle économique
+From GDP to GNP and GDP per capita, then read a series of quarterly figures.||Du PIB au PNB et au PIB par habitant, puis lis une série de chiffres trimestriels.
+
+# ---------- the page ----------
+Business Economics||Économie d'entreprise
+Overview||Vue d'ensemble
+MCQ||QCM
+Business Economics, chapters 2 to 4: how economic activity is measured, what drives consumption, saving and investment, and where growth comes from.||Économie d'entreprise, chapitres 2 à 4 : comment on mesure l'activité économique, ce qui guide la consommation, l'épargne et l'investissement, et d'où vient la croissance.
+Start learning||Commencer
+Take an MCQ||Faire un QCM
+flashcards known||fiches sues
+The three chapters||Les trois chapitres
+Chapter {0}||Chapitre {0}
+How to revise||Comment réviser
+Each chapter in short sections, with the formulas and worked examples of the course.||Chaque chapitre en courtes sections, avec les formules et les exemples du cours.
+The definitions and formulas to know by heart. Cards you miss come back.||Les définitions et les formules à connaître par cœur. Les fiches ratées reviennent.
+20 questions on the chapters you choose, then your score and the reason for every answer.||20 questions sur les chapitres de ton choix, puis ton score et l'explication de chaque réponse.
+Exercises with new numbers every time: GDP three ways, the multiplier, real growth…||Des exercices avec de nouveaux chiffres à chaque fois : le PIB de trois façons, le multiplicateur, la croissance réelle…
+Built from the EDHEC BBA course slides (2026/2027). A student project to help with revision, not an official EDHEC website.||Construit à partir des diapositives du cours EDHEC BBA (2026/2027). Un projet étudiant pour aider à réviser, pas un site officiel de l'EDHEC.
+Chapters||Chapitres
+Next chapter||Chapitre suivant
+Practise with the flashcards||S'entraîner avec les fiches
+Deck||Paquet
+All chapters||Tous les chapitres
+Tap to see the answer||Touche pour voir la réponse
+Known: {0} / {1}||Sues : {0} / {1}
+Start this deck again||Recommencer ce paquet
+Multiple-choice questions||Questions à choix multiples
+Pick the chapters and the number of questions. You see every question on one page, answer them in any order, then submit.||Choisis les chapitres et le nombre de questions. Toutes les questions sont sur une page : réponds dans l'ordre que tu veux, puis valide.
+{0} questions||{0} questions
+Start the MCQ||Commencer le QCM
+Your best score: {0}%||Ton meilleur score : {0} %
+Right||Juste
+Not answered||Sans réponse
+Wrong||Faux
+Some questions have no answer. Submit anyway?||Certaines questions n'ont pas de réponse. Valider quand même ?
+{0} / {1} answered||{0} / {1} répondues
+{0}% right. Read the reason under each question.||{0} % de bonnes réponses. Lis l'explication sous chaque question.
+New MCQ||Nouveau QCM
+Each case is a small economy with new numbers every time. Answer with a number or a choice, then check: every answer shows its working.||Chaque cas est une petite économie avec de nouveaux chiffres à chaque fois. Réponds par un nombre ou un choix, puis vérifie : chaque réponse montre son calcul.
+Best: {0}%||Meilleur : {0} %
+All cases||Tous les cas
+Not quite||Pas tout à fait
+Answer:||Réponse :
+Check my answers||Vérifier mes réponses
+Every answer is right.||Toutes les réponses sont justes.
+Read the working under each answer, then try new numbers.||Lis le calcul sous chaque réponse, puis essaie de nouveaux chiffres.
+New numbers||Nouveaux chiffres
+How does the Keynesian multiplier work?||Comment fonctionne le multiplicateur keynésien ?
+Why is the APC falling when income rises?||Pourquoi la PMC baisse-t-elle quand le revenu augmente ?
+
+# ---------- the cases: amounts, units ----------
+€{0} bn||{0} Md€
+−€{0} bn||−{0} Md€
+€ bn||Md€
+{0} at {1}||{0} à {1}
+{0} million||{0} millions
+
+# ---------- the cases: templates (the numbers stay as they are) ----------
+It buys no input: VA = {0} − €0 = {0}.||Elle n'achète aucun intrant : VA = {0} − 0 € = {0}.
+Value added = sales − inputs = {0}.||Valeur ajoutée = ventes − intrants = {0}.
+GDP = the sum of value added = {0}.||PIB = somme des valeurs ajoutées = {0}.
+All sales = {0}: more than GDP.||Toutes les ventes = {0} : plus que le PIB.
+Y = C + I + G + (X − M) = {0}.||Y = C + I + G + (X − M) = {0}.
+Disposable income Y − T is consumed or saved: S = Y − T − C = {0}.||Le revenu disponible Y − T est consommé ou épargné : S = Y − T − C = {0}.
+J = I + G + X = {0}: overall, leakages equal injections.||J = I + G + X = {0} : au total, les fuites égalent les injections.
+G = {0} and T = {1}.||G = {0} et T = {1}.
+APC = C / Yd = {0}.||PMC = C / Yd = {0}.
+Saving if disposable income were {0}||Épargne si le revenu disponible était de {0}
+With a disposable income of {0}, the household…||Avec un revenu disponible de {0}, le ménage…
+{0} is below the break-even income {1}: saving is negative.||{0} est en dessous du revenu d'équilibre {1} : l'épargne est négative.
+Extra consumption if disposable income rises by {0}||Consommation supplémentaire si le revenu disponible augmente de {0}
+Extra investment needed to raise income by {0}||Investissement supplémentaire nécessaire pour augmenter le revenu de {0}
+At year-2 prices: {0}.||Aux prix de l'année 2 : {0}.
+(GDP₂ − GDP₁) / GDP₁ × 100 = {0}.||(PIB₂ − PIB₁) / PIB₁ × 100 = {0}.
+Year-2 quantities at base-year prices: {0}.||Quantités de l'année 2 aux prix de l'année de base : {0}.
+(real GDP₂ − GDP₁) / GDP₁ × 100 = {0}.||(PIB réel₂ − PIB₁) / PIB₁ × 100 = {0}.
+GNP = GDP + income received from abroad − income paid abroad = {0}.||PNB = PIB + revenus reçus de l'étranger − revenus versés à l'étranger = {0}.
+National factors earn {0} abroad; foreign factors earn {1} here.||Les facteurs nationaux gagnent {0} à l'étranger ; les facteurs étrangers gagnent {1} ici.
+GDP / population = {0}.||PIB / population = {0}.
+(GDPₙ₊₁ − GDPₙ) / GDPₙ × 100 = {0}.||(PIBₙ₊₁ − PIBₙ) / PIBₙ × 100 = {0}.
+Income approach: GDP = wages + profits, so profits = {0}.||Optique des revenus : PIB = salaires + profits, donc profits = {0}.
+Wages / GDP = {0}.||Salaires / PIB = {0}.
+Only final purchases count: C = {0}; I, G and X − M are zero here.||Seuls les achats finaux comptent : C = {0} ; I, G et X − M sont nuls ici.
+
+# ---------- the cases: stories, data, questions, options, workings ----------
+A mining company extracts gold without buying any input, and sells it to a jeweller.||Une société minière extrait de l'or sans acheter d'intrant, et le vend à un bijoutier.
+The jeweller turns the gold into jewellery and sells it to households. There is no State and no foreign trade.||Le bijoutier transforme l'or en bijoux et les vend aux ménages. Il n'y a ni État ni commerce extérieur.
+Sale of the gold to the jeweller||Vente de l'or au bijoutier
+Sale of the jewellery to households||Vente des bijoux aux ménages
+Wages paid by the mining company||Salaires versés par la société minière
+Wages paid by the jeweller||Salaires versés par le bijoutier
+Value added of the mining company||Valeur ajoutée de la société minière
+Value added of the jeweller||Valeur ajoutée du bijoutier
+GDP by the production approach||PIB selon l'optique de la production
+Total profits in the economy||Total des profits de l'économie
+Share of wages in GDP||Part des salaires dans le PIB
+By the expenditure approach, GDP is…||Selon l'optique des dépenses, le PIB est…
+the households' purchase of the jewellery||l'achat des bijoux par les ménages
+the sum of both sales||la somme des deux ventes
+the sale of the gold||la vente de l'or
+the wages paid||les salaires versés
+A farmer grows wheat without buying any input and sells it to a miller. The miller makes flour and sells it to a baker.||Un agriculteur cultive du blé sans acheter d'intrant et le vend à un meunier. Le meunier en fait de la farine et la vend à un boulanger.
+The baker sells bread to households. There is no State and no foreign trade.||Le boulanger vend du pain aux ménages. Il n'y a ni État ni commerce extérieur.
+Sale of the wheat to the miller||Vente du blé au meunier
+Sale of the flour to the baker||Vente de la farine au boulanger
+Sale of the bread to households||Vente du pain aux ménages
+Value added of the farmer||Valeur ajoutée de l'agriculteur
+Value added of the miller||Valeur ajoutée du meunier
+Value added of the baker||Valeur ajoutée du boulanger
+The total of all sales, adding everything||Le total de toutes les ventes, en additionnant tout
+Why is GDP not the total of all sales?||Pourquoi le PIB n'est-il pas le total de toutes les ventes ?
+The wheat and the flour would be counted twice||Le blé et la farine seraient comptés deux fois
+Bread is a service||Le pain est un service
+The farmer pays no wages||L'agriculteur ne verse pas de salaires
+Households do not produce||Les ménages ne produisent pas
+The wheat is inside the flour, and the flour inside the bread: GDP adds up value added, so the value of the final good, the bread.||Le blé est dans la farine, et la farine dans le pain : le PIB additionne les valeurs ajoutées, donc la valeur du bien final, le pain.
+A country's national accounts for one year, in billions of euros. All income goes to households, who pay the taxes (net of transfers), consume and save the rest.||Les comptes nationaux d'un pays pour une année, en milliards d'euros. Tout le revenu va aux ménages, qui paient les impôts (nets des transferts), consomment et épargnent le reste.
+Household consumption C||Consommation des ménages C
+Investment I||Investissement I
+Public spending G||Dépenses publiques G
+Exports X||Exportations X
+Imports M||Importations M
+Taxes T||Impôts T
+GDP (Y)||PIB (Y)
+Domestic demand||Demande intérieure
+Net foreign demand||Demande extérieure nette
+The trade balance is…||Le solde commercial est…
+a surplus||un excédent
+a deficit||un déficit
+balanced||équilibré
+X > M: the country sells more abroad than it buys.||X > M : le pays vend plus à l'étranger qu'il n'achète.
+X < M: the country buys more abroad than it sells.||X < M : le pays achète plus à l'étranger qu'il ne vend.
+Household saving S||Épargne des ménages S
+Leakages W||Fuites W
+Injections J||Injections J
+The government's budget shows…||Le budget de l'État présente…
+a surplus (G < T)||un excédent (G < T)
+a deficit (G > T)||un déficit (G > T)
+a balance (G = T)||un équilibre (G = T)
+A household's consumption follows Keynes' consumption function.||La consommation d'un ménage suit la fonction de consommation de Keynes.
+Autonomous consumption C₀||Consommation autonome C₀
+Marginal propensity to consume c||Propension marginale à consommer c
+Disposable income this year||Revenu disponible cette année
+Consumption this year||Consommation cette année
+Saving this year||Épargne cette année
+Average propensity to consume||Propension moyenne à consommer
+Marginal propensity to save s||Propension marginale à épargner s
+Break-even income Y_R||Revenu d'équilibre Y_R
+dissaves: it consumes more than its income||désépargne : il consomme plus que son revenu
+saves part of its income||épargne une partie de son revenu
+consumes nothing||ne consomme rien
+The government expects firms to invest more next year. Households spend a fixed share of every extra euro of income.||L'État s'attend à ce que les entreprises investissent davantage l'an prochain. Les ménages dépensent une part fixe de chaque euro de revenu supplémentaire.
+Extra investment ΔI||Investissement supplémentaire ΔI
+The multiplier k||Le multiplicateur k
+The rise in national income ΔY||La hausse du revenu national ΔY
+If households decided to save a larger share of each extra euro, the multiplier would…||Si les ménages décidaient d'épargner une plus grande part de chaque euro supplémentaire, le multiplicateur…
+fall||baisserait
+rise||augmenterait
+stay the same||resterait le même
+k = 1 / s: a higher propensity to save means a smaller multiplier.||k = 1 / s : une propension à épargner plus forte donne un multiplicateur plus petit.
+In a very open economy that imports a lot, the effect on national income is…||Dans une économie très ouverte qui importe beaucoup, l'effet sur le revenu national est…
+weaker||plus faible
+stronger||plus fort
+the same||le même
+Imports are a leakage: part of the extra spending goes abroad.||Les importations sont une fuite : une partie des dépenses supplémentaires part à l'étranger.
+A small economy produces only bikes and meals. Year 1 is the base year.||Une petite économie ne produit que des vélos et des repas. L'année 1 est l'année de base.
+Bikes, year 1||Vélos, année 1
+Meals, year 1||Repas, année 1
+Bikes, year 2||Vélos, année 2
+Meals, year 2||Repas, année 2
+Nominal GDP, year 1||PIB nominal, année 1
+Nominal GDP, year 2||PIB nominal, année 2
+Nominal growth rate||Taux de croissance nominal
+Real GDP, year 2, at year-1 prices||PIB réel, année 2, aux prix de l'année 1
+Real growth rate||Taux de croissance réel
+Why is nominal growth higher than real growth?||Pourquoi la croissance nominale est-elle plus forte que la croissance réelle ?
+Prices rose between the two years||Les prix ont augmenté entre les deux années
+Fewer goods were produced||Moins de biens ont été produits
+Real GDP counts intermediate goods||Le PIB réel compte les biens intermédiaires
+Nominal GDP leaves out services||Le PIB nominal exclut les services
+Nominal GDP mixes the rise in prices with the rise in quantities; real GDP keeps the base-year prices.||Le PIB nominal mélange la hausse des prix et la hausse des quantités ; le PIB réel garde les prix de l'année de base.
+A country's figures for the year, in billions of euros, and its GDP growth over the last three quarters.||Les chiffres d'un pays pour l'année, en milliards d'euros, et la croissance de son PIB sur les trois derniers trimestres.
+GDP this year||PIB cette année
+GDP last year||PIB l'an dernier
+Income earned abroad by national factors||Revenus gagnés à l'étranger par les facteurs nationaux
+Income earned in the country by foreign factors||Revenus gagnés dans le pays par les facteurs étrangers
+Population||Population
+Quarterly GDP growth||Croissance trimestrielle du PIB
+Compared with GDP, GNP is…||Par rapport au PIB, le PNB est…
+higher||plus élevé
+lower||plus faible
+equal||égal
+Growth rate of GDP over the year||Taux de croissance du PIB sur l'année
+Over the last three quarters, the economy is in…||Sur les trois derniers trimestres, l'économie connaît…
+an expansion||une expansion
+a slowdown||un ralentissement
+Two quarters in a row of falling GDP: a recession, as INSEE defines it.||Deux trimestres de suite de baisse du PIB : une récession, selon la définition de l'INSEE.
+GDP still grows, but more slowly each quarter: a slowdown.||Le PIB augmente encore, mais plus lentement chaque trimestre : un ralentissement.
+Growth is positive and speeding up.||La croissance est positive et s'accélère.
+
+# ---------- the cases: more stories and questions (each case draws one) ----------
+From Y = C + I + G + (X − M): M = C + I + G + X − Y = {0}.||À partir de Y = C + I + G + (X − M) : M = C + I + G + X − Y = {0}.
+From Y = C + I + G + (X − M): I = Y − C − G − (X − M) = {0}.||À partir de Y = C + I + G + (X − M) : I = Y − C − G − (X − M) = {0}.
+From Y = C + I + G + (X − M): X = Y − C − I − G + M = {0}.||À partir de Y = C + I + G + (X − M) : X = Y − C − I − G + M = {0}.
+S = {0} and I = {1}: they depend on separate decisions, so they rarely match.||S = {0} et I = {1} : elles dépendent de décisions distinctes, elles coïncident donc rarement.
+APS = S / Yd = 1 − APC = {0}.||PME = S / Yd = 1 − PMC = {0}.
+k = 1 / s, so s = 1 / k = {0}.||k = 1 / s, donc s = 1 / k = {0}.
+A forestry company cuts timber without buying any input and sells it to a sawmill. The sawmill turns it into planks and sells them to a furniture maker.||Une entreprise forestière coupe du bois sans acheter d'intrant et le vend à une scierie. La scierie en fait des planches et les vend à un fabricant de meubles.
+The furniture maker sells tables to households. There is no State and no foreign trade.||Le fabricant de meubles vend des tables aux ménages. Il n'y a ni État ni commerce extérieur.
+Sale of the timber to the sawmill||Vente du bois à la scierie
+Sale of the planks to the furniture maker||Vente des planches au fabricant de meubles
+Sale of the tables to households||Vente des tables aux ménages
+Value added of the forestry company||Valeur ajoutée de l'entreprise forestière
+Value added of the sawmill||Valeur ajoutée de la scierie
+Value added of the furniture maker||Valeur ajoutée du fabricant de meubles
+Wages paid by the forestry company||Salaires versés par l'entreprise forestière
+Wages paid by the sawmill||Salaires versés par la scierie
+Wages paid by the furniture maker||Salaires versés par le fabricant de meubles
+the households' purchase of the tables||l'achat des tables par les ménages
+A cotton farm sells its cotton to a weaving mill without buying any input. The mill weaves it into fabric and sells the fabric to a clothing maker.||Une exploitation de coton vend son coton à un tissage sans acheter d'intrant. Le tissage en fait du tissu et le vend à un fabricant de vêtements.
+The clothing maker sells shirts to households. There is no State and no foreign trade.||Le fabricant de vêtements vend des chemises aux ménages. Il n'y a ni État ni commerce extérieur.
+Sale of the cotton to the weaving mill||Vente du coton au tissage
+Sale of the fabric to the clothing maker||Vente du tissu au fabricant de vêtements
+Sale of the shirts to households||Vente des chemises aux ménages
+Value added of the cotton farm||Valeur ajoutée de l'exploitation de coton
+Value added of the weaving mill||Valeur ajoutée du tissage
+Value added of the clothing maker||Valeur ajoutée du fabricant de vêtements
+Wages paid by the cotton farm||Salaires versés par l'exploitation de coton
+Wages paid by the weaving mill||Salaires versés par le tissage
+Wages paid by the clothing maker||Salaires versés par le fabricant de vêtements
+the households' purchase of the shirts||l'achat des chemises par les ménages
+A cocoa grower sells its beans to a chocolate maker without buying any input.||Un producteur de cacao vend ses fèves à un chocolatier sans acheter d'intrant.
+The chocolate maker sells chocolate bars to households. There is no State and no foreign trade.||Le chocolatier vend des tablettes de chocolat aux ménages. Il n'y a ni État ni commerce extérieur.
+Sale of the cocoa beans to the chocolate maker||Vente des fèves de cacao au chocolatier
+Sale of the chocolate to households||Vente du chocolat aux ménages
+Wages paid by the cocoa grower||Salaires versés par le producteur de cacao
+Wages paid by the chocolate maker||Salaires versés par le chocolatier
+Value added of the cocoa grower||Valeur ajoutée du producteur de cacao
+Value added of the chocolate maker||Valeur ajoutée du chocolatier
+the households' purchase of the chocolate||l'achat du chocolat par les ménages
+the households' purchase of the bread||l'achat du pain par les ménages
+Wages paid by the farmer||Salaires versés par l'agriculteur
+Wages paid by the miller||Salaires versés par le meunier
+Wages paid by the baker||Salaires versés par le boulanger
+Each input is already inside the next product: GDP adds up value added, which comes to the value of the final good.||Chaque intrant est déjà dans le produit suivant : le PIB additionne les valeurs ajoutées, ce qui donne la valeur du bien final.
+The inputs would be counted again at every stage||Les intrants seraient comptés de nouveau à chaque étape
+The last firm pays no tax||La dernière entreprise ne paie pas d'impôt
+Only services count in GDP||Seuls les services comptent dans le PIB
+the sum of all the sales||la somme de toutes les ventes
+the first sale||la première vente
+An island economy that trades a lot with its neighbours, in billions of euros. Households receive all the income, pay the taxes (net of transfers), consume and save the rest.||Une économie insulaire qui commerce beaucoup avec ses voisins, en milliards d'euros. Les ménages reçoivent tout le revenu, paient les impôts (nets des transferts), consomment et épargnent le reste.
+A large economy for one year, in billions of euros. Its households receive all the income, pay the taxes (net of transfers), consume and save the rest.||Une grande économie pour une année, en milliards d'euros. Ses ménages reçoivent tout le revenu, paient les impôts (nets des transferts), consomment et épargnent le reste.
+Here, household saving and investment are…||Ici, l'épargne des ménages et l'investissement sont…
+different from each other||différents l'un de l'autre
+exactly the same||exactement égaux
+A young couple's spending follows Keynes' consumption function.||Les dépenses d'un jeune couple suivent la fonction de consommation de Keynes.
+A retired household's consumption follows Keynes' consumption function.||La consommation d'un ménage de retraités suit la fonction de consommation de Keynes.
+Disposable income last year||Revenu disponible l'an dernier
+Consumption last year||Consommation l'an dernier
+A car maker builds a new factory next year.||Un constructeur automobile construit une nouvelle usine l'an prochain.
+Firms plan to invest in robots and software next year.||Les entreprises prévoient d'investir dans des robots et des logiciels l'an prochain.
+A wave of new office buildings starts next year.||Une vague de nouveaux immeubles de bureaux démarre l'an prochain.
+Energy companies invest in new wind farms next year.||Des entreprises d'énergie investissent dans de nouveaux parcs éoliens l'an prochain.
+Households spend a fixed share of every extra euro of income.||Les ménages dépensent une part fixe de chaque euro de revenu supplémentaire.
+Rise in national income ΔY||Hausse du revenu national ΔY
+The multiplier effect is strongest when the economy has…||L'effet multiplicateur est le plus fort quand l'économie connaît…
+unemployment and spare capacity||du chômage et des capacités inemployées
+full employment||le plein emploi
+very high imports||des importations très élevées
+With idle workers and machines, the extra demand turns into extra production.||Avec des travailleurs et des machines inemployés, la demande supplémentaire devient de la production supplémentaire.
+A small economy produces only phones and haircuts. Year 1 is the base year.||Une petite économie ne produit que des téléphones et des coupes de cheveux. L'année 1 est l'année de base.
+Phones, year 1||Téléphones, année 1
+Haircuts, year 1||Coupes de cheveux, année 1
+Phones, year 2||Téléphones, année 2
+Haircuts, year 2||Coupes de cheveux, année 2
+A small economy produces only cars and concert tickets. Year 1 is the base year.||Une petite économie ne produit que des voitures et des places de concert. L'année 1 est l'année de base.
+Cars, year 1||Voitures, année 1
+Concert tickets, year 1||Places de concert, année 1
+Cars, year 2||Voitures, année 2
+Concert tickets, year 2||Places de concert, année 2
+A small economy produces only bread and books. Year 1 is the base year.||Une petite économie ne produit que du pain et des livres. L'année 1 est l'année de base.
+Bread, year 1||Pain, année 1
+Books, year 1||Livres, année 1
+Bread, year 2||Pain, année 2
+Books, year 2||Livres, année 2
+To compare growth over time, the better measure is…||Pour comparer la croissance dans le temps, la meilleure mesure est…
+real GDP||le PIB réel
+nominal GDP||le PIB nominal
+the total of all sales||le total de toutes les ventes
+Real GDP removes the change in prices: it shows the change in the quantities produced.||Le PIB réel retire la variation des prix : il montre la variation des quantités produites.
+Why is real growth higher than nominal growth here?||Pourquoi la croissance réelle est-elle ici plus forte que la croissance nominale ?
+Prices fell, so current prices understate the rise in production; real GDP keeps the base-year prices.||Les prix ont baissé, donc les prix courants sous-estiment la hausse de la production ; le PIB réel garde les prix de l'année de base.
+Prices fell between the two years||Les prix ont baissé entre les deux années
+More goods were imported||Plus de biens ont été importés
+A country whose firms own many factories abroad: its figures for the year, in billions of euros, and its GDP growth over the last three quarters.||Un pays dont les entreprises possèdent beaucoup d'usines à l'étranger : ses chiffres de l'année, en milliards d'euros, et la croissance de son PIB sur les trois derniers trimestres.
+A country where many foreign firms have set up factories: its figures for the year, in billions of euros, and its GDP growth over the last three quarters.||Un pays où beaucoup d'entreprises étrangères ont installé des usines : ses chiffres de l'année, en milliards d'euros, et la croissance de son PIB sur les trois derniers trimestres.
+Which criterion does GDP follow?||Quel critère le PIB suit-il ?
+the territorial criterion||le critère territorial
+the nationality criterion||le critère de nationalité
+the population criterion||le critère de population
+GDP adds up the production of every resident unit; GNP follows nationality.||Le PIB additionne la production de chaque unité résidente ; le PNB suit la nationalité.
+
+# ---------- the page: the new MCQ and the Overview ----------
+How economic activity is measured, what drives consumption, saving and investment, and where growth comes from. Learn each chapter, then practise with flashcards, MCQs and cases with new numbers every time.||Comment on mesure l'activité économique, ce qui guide la consommation, l'épargne et l'investissement, et d'où vient la croissance. Apprends chaque chapitre, puis entraîne-toi avec les fiches, les QCM et des cas aux chiffres toujours nouveaux.
+Try a case||Essayer un cas
+Erase your progress on this device?||Effacer ta progression sur cet appareil ?
+Erase||Effacer
+Reset progress||Réinitialiser la progression
+Test yourself||Teste-toi
+Questions from the course, mixed at random. Answer them in any order on one page, then see your score and the reason for every answer.||Des questions du cours, mélangées au hasard. Réponds dans l'ordre que tu veux sur une seule page, puis découvre ton score et l'explication de chaque réponse.
+Length||Longueur
+about {0} min||environ {0} min
+Start: {0} questions||Commencer : {0} questions
+your best score||ton meilleur score
+your last score||ton dernier score
+MCQs finished||QCM terminés
+Leave this MCQ||Quitter ce QCM
+Very good. Read the reasons to lock it in.||Très bien. Lis les explications pour bien retenir.
+Good start. Read the reasons under the questions you missed.||Bon début. Lis les explications sous les questions ratées.
+Keep going: read the reasons, then go back to Learn.||Continue : lis les explications, puis retourne à Apprendre.
+Show only my mistakes||Voir seulement mes erreurs
+Show every question||Voir toutes les questions
+Each case is a small economy with a new story and new numbers every time. Answer with a number or a choice, then check: every answer shows its working.||Chaque cas est une petite économie avec une nouvelle histoire et de nouveaux chiffres à chaque fois. Réponds par un nombre ou un choix, puis vérifie : chaque réponse montre son calcul.
+Read the working under each answer, then try a new version.||Lis le calcul sous chaque réponse, puis essaie une nouvelle version.
+New version||Nouvelle version
+Rebuild GDP from its uses, find a missing figure, then the leakages and the injections of an open economy.||Reconstitue le PIB à partir de ses emplois, trouve un chiffre manquant, puis les fuites et les injections d'une économie ouverte.
+Two goods, two years: separate the change in prices from the change in production.||Deux biens, deux années : sépare la variation des prix de la variation de la production.

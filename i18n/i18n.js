@@ -78,11 +78,11 @@
   const SKIP = 'script,style,textarea,code,pre,[contenteditable],[data-noi18n],.fb-rev p,.fb-rev-top b';
   const done = new WeakMap();
   const skipEl = el => !el || (el.closest && (el.closest(SKIP) || (el.closest('.ask-msg') && !el.closest('.ask-intro,.ask-msg.err'))));
-  /* French amounts: 1,234.50 → 1 234,50 · €80 → 80 € · 25% → 25 % (thin no-break spaces). The answer boxes accept both forms. */
+  /* French amounts: 1,234.50 → 1 234,50 · €80 and 80€ → 80 € · 25% → 25 % (thin no-break spaces). The answer boxes accept both forms. */
   const NB = ' ';
   const num = s => s.replace(/,/g, NB).replace(/\.(\d)/, ',$1');
   const frNum = s => s.replace(/€\s?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)/g, (_, n) => num(n) + NB + '€')
-    .replace(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+/g, num).replace(/(\d)%/g, '$1' + NB + '%');
+    .replace(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+/g, num).replace(/(\d)([%€])/g, '$1' + NB + '$2');
   function textNode(node) {
     const v = node.nodeValue; if (!v || !/[A-Za-z\d]/.test(v)) return;
     const prev = done.get(node); if (prev && prev === v) return;

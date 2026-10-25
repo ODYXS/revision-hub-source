@@ -1,0 +1,323 @@
+
+===== page 1 =====
+BUSINESS ECONOMICS
+MACROECONOMICS
+Chapter 2: Representing Economic Activity
+EDHEC BBA 
+2026/2027
+===== page 2 =====
+INTRODUCTION
+Business Economics
+Why measure economic activity at the macroeconomic level?
+❖ Understand how the economy works as a whole: production, income, 
+consumption, trade
+❖ Provide reliable indicators to analyze the economy (growth, recession, 
+inﬂation, unemployment)
+❖ Help public authorities make decisions (ﬁscal, budgetary and monetary 
+policies)
+❖ Compare economies over time and across countries (standard of living, 
+wealth creation, economic performance)
+❖ Organize economic information through national accounting (TEE, TES, 
+national accounts)
+❖ Measure wealth creation through GDP and highlight its limitations (inequality, 
+environment, well-being, informal economy)
+❖ Provide an analytical basis for businesses, governments and international 
+organizations
+===== page 3 =====
+Why measure the economy?
+
+===== page 4 =====
+1. Economic agents
+2. Aggregate product 
+and supply
+3. The economic circuit
+===== page 5 =====
+The notion of economic agent
+◆An economic agent is a homogeneous grouping of economic units 
+performing the same main function (specialising in a particular type of 
+economic operation).
+◆5 categories of agent can be defined as follows:
+1. Households
+2. Companies
+3. The State
+4. Financial institutions
+5. The rest of the world
+
+===== page 6 =====
+The notion of economic agent
+1.Households
+•The main function of the household is to 
+consume goods and services in order to meet its needs.
+•They receive income and allocate it between 
+consumption and savings
+We assume that they do not invest (but do save...)
+
+===== page 7 =====
+The notion of economic agent
+
+===== page 8 =====
+The notion of economic agent
+
+===== page 9 =====
+The notion of economic agent
+2.Companies
+•The main function of companies is to produce market goods and services, 
+i.e. goods and services that can be traded on a market at a price that at 
+least covers production costs.
+•They transform factors of production (labour, capital) 
+to create goods and services, the activity that provides the 
+main income for companies.
+•They invest in capital
+Companies are investing but not saving
+
+===== page 10 =====
+The notion of economic agent
+3.The State
+•The main function of the State is to 
+produce non-market services(services provided free of charge 
+or virtually free of charge) and to finance them, it collects taxes.
+•It operates at various levels:
+1.Economic: production of public services, monitoring of competition, major 
+balances (inflation, unemployment, growth, etc.)
+2.Social: redistribution
+3.Regalian
+
+===== page 11 =====
+The notion of economic agent
+4.Financial institutions
+•A bank's main function is to collect deposits from agents 
+and transform them into loans for 
+agents who need funds.
+•Their main income comes from the interest they charge 
+on loans and the fees they charge 
+for overdrafts and other financialservices.
+
+===== page 12 =====
+The notion of economic agent
+5.The rest of the world
+•The rest of the world is not really an economic agent because it has 
+no main function
+• However, it accounts for trade between resident units and 
+the outside world (imports, exports, income transfers, etc.).
+
+===== page 13 =====
+1. Economic agents
+2. Aggregate demand 
+and supply
+3. The economic circuit
+===== page 14 =====
+Aggregate demand and supply
+• Macroeconomic reasoning is based on the study of aggregates and 
+relationships between aggregates.
+• An aggregate is a statistical indicator that combines individual 
+economic quantities to measure a phenomenon at national level.
+• It summarizes economic activity and tracks its development over 
+time. Examples: GDP, household consumption, investment and 
+the money supply.
+• GDP is the most widely studied aggregate: it combines the 
+output of all individual ﬁrms in the economy.
+
+===== page 15 =====
+The aggregate supply
+• Aggregate supply (AS) is the total quantity of goods and services produced 
+by firms in an economy.
+• This total output is generally measured by GDP, which can be calculated in 
+three ways:
+1. the production approach
+2. the income approach
+3. the expenditure approach
+Note: The three approaches are complementary rather than competing: each 
+measures the same circular ﬂow of economic activity.
+===== page 16 =====
+The total aggregate supply 
+2. Imports M
+• Part of the aggregate supply available in the economy may not 
+have been produced by resident productive units, but may 
+have come from other productive economies.
+• In this case, this component of the total aggregate supply is 
+imported from the rest of the world.
+===== page 17 =====
+Measuring the GDP
+1. The production approach (Avoid double counting through added value)
+Stage 1 – The Mining company
+• Extracts gold without buying inputs from 
+other firms
+• Sells raw gold to a jewellery for €100,000.
+• Added Value 1 (AV₁): €100,000 - €0 =  
+€100,000
+Stage 2 – Jewellery maker
+• Buys raw gold for €100,000 and turns it into 
+jewellery.
+• Sells as jewellery to households for 
+€400,000 
+• Added Value (VA₂): : €400,000 - €100,000 
+=  € 300,000
+Total GDP = VA₁ (€100,000) + VA₂ (€300,000) = €400,00
+The value of final goods equals the sum of value added, preventing double counting.
+===== page 18 =====
+Measuring the GDP
+2. The income approach
+1 – Labour income (wages)
+• Gold mine wages: €75,000
+• Jewellery-maker wages: €50,000.
+• Total wages: €75,000 + €50,000 =  
+€125,000
+• Share of GDP: 31,25%.
+2 – Profits
+• Gold mine profit: €25,000 
+• Jewellery-maker profit: €250,000 
+• Total profits : : €25,000 + €250,000 =  
+€ 275,000
+• Share of GDP: 68,75%.
+GDP = Wages (€125,000) + Profits (€275,000) = €400,000
+The Income approach shows that all the added value created in the economy (€400k) is fully redistributed to the factors of production 
+as income from labor (wages) and capital (profits).
+===== page 19 =====
+Measuring the GDP
+3. The expenditure approach
+Consumption (C)
+€400,000
+Households’ final 
+purchase of jewellery.
+Represents 100% of 
+global expenditure in 
+this model. 
+Investment (I)
+€0
+No fixed-capital or 
+inventory expenditure.
+Government spending 
+(G)
+€0
+No public purchases in 
+this private economy.
+Net exports (X - M)
+€0
+Closed economy: no 
+exports or imports.
+GDP (Y) = C (€400,000) + I (€0) + G (€0) + [X - M] (€0) = €400,000
+The Expenditure approach totals the value of all final purchases in the economy. In this ultra-simplified case, the sole final 
+purchase corresponds to households' final consumption of necklaces.
+===== page 20 =====
+The aggregate demand
+1. Consumption C
+• Households consume goods and services and derive a certain level of well-being from doing so.
+2. Investment I
+• This is part of the production requested by companies to increase, improve or replenish their equipment.
+• Investment is a ﬂow: it is a quantity measured over a period of time, added to the capital available to companies.
+===== page 21 =====
+The aggregate demand
+3. Public spending G
+• The State, which includes all public administrations, is a key player in the economy. 
+• To carry out its tasks, it needs to purchase goods and services, employ staff...
+4. Exports X
+• Exports are demanded by the rest of the world, so they represent a "leakage" of goods and services from the national economy.
+===== page 22 =====
+GDP growth by expenditure aggregates
+
+===== page 23 =====
+1. Economic agents
+2. Aggregate demand 
+and supply
+3. The economic circuit
+===== page 24 =====
+3. The economic circuit - The simpliﬁed circular ﬂow
+◆The simpliﬁed circular ﬂow diagram show the 
+transactions among households and ﬁrms.
+◆There are just 2 entities:
+1. Households 
+2. Firms
+===== page 25 =====
+3. The economic circuit - The simpliﬁed circular ﬂow
+
+===== page 26 =====
+3. The economic circuit - The simpliﬁed circular ﬂow
+◆In this simpliﬁed economy:
+• household income equals consumption expenditure, so there is no saving• ﬁrms return all revenue to households as income, so there is no investment
+◆There are no leakages or injections in income and spending ﬂows. If this were true, production and consumption would remain unchanged from one year to the next: the economy would be stationary.
+
+===== page 27 =====
+3. The economic circuit - The fundamental 
+accounting identity
+◆ Including all previously deﬁned aggregates, aggregate 
+supply equals aggregate demand. This yields the 
+fundamental accounting identity describing both the 
+sources and uses of resources:
+Y + M = C + I + G + X     or     Y = C + I + G + (X - M)
+===== page 28 =====
+3. The economic circuit - The fundamental 
+accounting identity
+Y = (C + I + G) + (X - M)
+The equation breaks aggregate output (Y) into domestic and external 
+demand:
+◆(C + I + G) represents aggregate domestic demand
+◆(X - M) represents the balance of foreign trade in goods and services, 
+which may be positive (foreign surplus) or negative (foreign deficit). 
+This balance is referred to as net foreign demand
+
+===== page 29 =====
+3. The economic circuit - The open circular-ﬂow 
+model
+In reality, the ﬂows describing economic activity are more 
+complex:
+• not all income is spent on consumption; it may be saved (S), 
+lent, or taxed (T)
+• business investment (I) and government spending (G) may 
+offset household saving and taxes
+• adding the rest of the world introduces import and export 
+ﬂows
+
+===== page 30 =====
+3. The economic circuit - The open circular-ﬂow 
+model
+
+===== page 31 =====
+3. The economic circuit - The open circular-ﬂow 
+model: Leaks and injections
+◆Leakage W is the part of household and business income that 
+escapes the closed circuit:  
+                   
+W = S + T + M
+1. Savings S: this is the part of income that households decide not to 
+consume immediately; it is deposited with financial institutions.
+2. Taxes T: all taxes paid by households and businesses, as well as 
+transfers (or negative taxes) from government to households and 
+businesses.
+3. Imports M 
+
+===== page 32 =====
+3. The economic circuit - The open circular-ﬂow 
+model: Leaks and injections
+◆ Injections J correspond to the part of demand addressed 
+to companies that does not come from households: 
+ J = I + G + X
+1. Investments I, contracted by companies with financial 
+institutions
+2. Public spending G, which finances the government's 
+purchase of goods from businesses
+3. Exports X
+===== page 33 =====
+3. The economic circuit - The open circular-ﬂow 
+model: Leaks and injections
+The relationship between leaks and injections:
+  
+◆In general, there is no situation of perfect equality: 
+▪ Savings and investment depend on the individual decisions of households 
+and businesses: I ≠ S
+▪ The government can decide to run a surplus (G < T) or, on the contrary, in 
+the event of a recession, to spend more (G > T)
+▪ The trade balance is rarely in equilibrium:  M ≠ X
+===== page 34 =====
+
+===== page 35 =====
+
+===== page 36 =====
+External balance on goods and services, 2024 (% of GDP)   
+Source: Country oﬃcial statistics, National Statistical Organizations and/or Central Banks; National 
+Accounts data ﬁles, 
+Organisation for Economic Co-operation and Development ( OECD ); Staﬀ estimates, World Bank ( WB )
+===== page 37 =====
+Gross domestic product: Central government debt 
+(source:IMF)
+
+===== page 38 =====

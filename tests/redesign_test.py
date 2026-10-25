@@ -236,8 +236,8 @@ async def macro_not_announced(b, errs):
     ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page()
     await p.goto(BASE); await p.wait_for_timeout(900)
     await p.click('#next'); await p.wait_for_timeout(700); await p.click('#next'); await p.wait_for_timeout(1300)   # FA → SGC → Macroeconomics
-    ok('Macroeconomics, coming soon' in await p.inner_text('#live'), 'Macroeconomics announced as coming soon')
-    ok(await p.evaluate("(e => e.hidden && getComputedStyle(e).display === 'none')(document.getElementById('enterBtn'))"), 'no Enter course link on Macroeconomics')
+    ok((await p.inner_text('#live')).startswith('Macroeconomics. Course'), 'Macroeconomics announced as an open course')
+    ok(await p.evaluate("[document.getElementById('enterBtn').hidden, document.getElementById('enterBtn').getAttribute('href')]") == [False, 'macro.html'], 'Enter course on Macroeconomics opens macro.html')
     await ctx.close()
 
 

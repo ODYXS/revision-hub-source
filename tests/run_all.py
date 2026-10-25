@@ -13,7 +13,7 @@ sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PORT = 8766
 NODE_SUITES = ['bs_adapt_test.js', 'bs_excel_test.js', 'bs_xbank_test.js', 'bs_word_test.js', 'bs_wbank_test.js']
-SUITES = ['full_cases_test.py', 'reviews_survey_test.py', 'ask_ai_test.py', 'tabs_smoke_test.py', 'redesign_test.py', 'course_shell_test.py', 'bs_ui_test.py', 'bs_word_ui_test.py', 'french_ui_test.py']
+SUITES = ['full_cases_test.py', 'reviews_survey_test.py', 'ask_ai_test.py', 'tabs_smoke_test.py', 'redesign_test.py', 'course_shell_test.py', 'bs_ui_test.py', 'bs_word_ui_test.py', 'account_test.py', 'macro_test.py', 'french_ui_test.py']
 ENV = dict(os.environ, PYTHONUTF8='1', BASE=f'http://localhost:{PORT}/')
 
 def i18n_on():
