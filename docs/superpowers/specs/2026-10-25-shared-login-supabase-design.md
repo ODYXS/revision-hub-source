@@ -165,8 +165,9 @@ Anything else falls back to today's message matching, then `error`. A failed `fe
     dictionary line.
   - While `PARTNER` is empty, the notice is not shown.
   - The exact `{holder}` wording is open (see the end of this document).
-- **The account card's footer line changes.** "Accounts are handled by Netlify Identity: the hub never stores your
-  password." becomes "Accounts are handled by Supabase: the hub never stores your password."
+- **The account card's footer line stays as it is.** It already reads "Accounts are handled by a separate login service:
+  the hub never stores your password." The user asked for this change on 25 October, and the line names no service, so it
+  stays true after the switch.
 - **Every new and changed line gets its French** in `i18n/fr/10_core.txt`, in the site's "tu" voice.
 
 ### The progress function: `acct/progress.mjs`

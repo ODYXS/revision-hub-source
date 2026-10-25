@@ -42,15 +42,65 @@ The site is in English, with an English / French switch at the top right: in Fre
 - **Translation:** first 11 interface languages, then French only, then removed; in October 2026 brought back as a complete French version of the hub and Financial Accounting.
 - **Money:** a subscription, an "exam pass" and ads were discussed but not built. See the end of `CLAUDE.md` for the conclusions, including the copyright caution about EDHEC material.
 
-## 3. Accounts and settings (on Netlify)
+## 3. Putting a new version online, and the Netlify settings
+
+### Upload: one upload is one deploy, and each deploy costs 15 credits
+
+1. Claude builds and tests: `python build_site.py`, then `python tests/run_all.py`.
+2. In File Explorer, open `website\revision-hub`. Upload what is **inside** it, not the folder itself:
+   - the `netlify` and `public` folders;
+   - `netlify.toml` and `package.json`.
+
+   That is 18 files and 16 MB.
+3. In Chrome or Edge, which keep the sub-folders, open https://github.com/ODYXS/revision-hub, then Add file → Upload files.
+   Select all four items and drag them onto the page **in one go**.
+4. Check that the list shows 18 files. Leave "Commit directly to the main branch" selected, then click **Commit changes**.
+5. Netlify sees the commit and deploys by itself. Watch it under Netlify → your project → Deploys; it takes a minute or two.
+
+Each GitHub commit is one deploy. Deleting or fixing files one at a time in GitHub costs 15 credits each, so upload
+everything at once. If you see files in GitHub that are not in the list of 18, ask Claude before deleting anything.
+
+Do **not** use Netlify's own drag-and-drop deploy: the functions (Ask AI, the reviews, account progress) don't run from it.
+
+### Settings: Netlify → your project → Project configuration
+
+Set environment variables **before** the upload. The functions pick them up on the next deploy, and a deploy made only to
+apply a setting costs 15 credits too.
 
 | Setting | Where | Status |
 |---|---|---|
-| `GROQ_API_KEY` (secret) | Site configuration → Environment variables | Set (Ask AI works) |
-| `REVIEWS_ADMIN_KEY` (12+ characters, secret) | same place, then redeploy | Optional. Needed to delete reviews at `/reviews-admin.html` |
-| Credits | Free plan: 300/month, **15 per deploy** | Group changes into one upload. If credits run out, the site goes offline until next month |
+| `GROQ_API_KEY` (secret) | Environment variables | Set (Ask AI works). It lives only here, never in a file |
+| `GROQ_MODEL` | same place | Leave unset: the function has its own list of models |
+| `REVIEWS_ADMIN_KEY` (12+ characters, secret) | same place | Optional. Needed to delete reviews at `/reviews-admin.html` |
+| Blobs (stored reviews and progress) | nothing to set | Works by itself |
+| Credits | Free plan: 300 a month, **15 per deploy** | If they run out, the site goes offline until next month |
 | GoatCounter (visitor stats) | `GOATCOUNTER` in `build_site.py` | Not set up (optional) |
-| **Identity** (accounts) | Project configuration → Identity → Enable Identity; Registration: Open | **Needed** for Account and the dashboard. Netlify sends the confirmation and password e-mails |
+| **Identity** (accounts) | Identity | See the choice below |
+
+### Accounts: switch Identity on now, or wait for the shared login
+
+- **Now (accounts only for this site):**
+  1. Project configuration → Identity → **Enable Identity**.
+  2. Registration preferences: **Open**.
+  3. Leave external providers off, and leave autoconfirm off, so every new account gets the confirmation e-mail.
+  4. Keep Netlify's default e-mail templates: their links come back to the hub, which handles them.
+  5. Test it: register with your own e-mail, open the link, and the dashboard opens.
+  - Netlify deprecated Identity in February 2025, then reversed that in February 2026, so it can be switched on again.
+- **Wait for the shared login with the friend's site** (Supabase, design in
+  `docs/superpowers/specs/2026-10-25-shared-login-supabase-design.md`):
+  - leave Identity off;
+  - the Account page says "Accounts are not switched on yet. Try again later."
+- Accounts made on Netlify Identity don't move to the shared login: people would register again. Each device also keeps
+  its own copy of the results, so when someone logs in again, that device's results come back. Only results from devices
+  they no longer use would be lost.
+
+### After the deploy: a five-minute check
+
+- The home page opens, and English / French works.
+- Ask AI answers a question on a course page.
+- A review can be posted.
+- Word and Excel open their MCQ. The Excel task loads Univer, the 13 MB file.
+- Account: either register and confirm (Identity on), or the "not switched on" message (Identity off).
 
 ## 4. Switching to Claude Code (Windows)
 
@@ -72,7 +122,7 @@ Good first prompts:
 
 ## 5. Still open
 
-- Switch on Netlify Identity (see above) before the accounts go live.
+- Accounts: switch on Netlify Identity now, or wait for the shared login (see 3).
 - Business Software's Cases tab: waiting for the material.
 - Macroeconomics: chapter 1 of the course was not given yet.
 
