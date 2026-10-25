@@ -26,9 +26,9 @@ SITES = [
    'Financial Accounting: the rules chapter by chapter, ten full exam-style cases scored out of 100%, spot the error, an exam-format MCQ and flashcards.', '%231f6b45', 'A'),
   # Business Software: Word and Excel are one page built twice; {{APP}} {{NAME}} {{COLOR}} {{EMU_CSS}} are filled in for
   # each, and each page carries only its own software (the test engine, then its emulator and its question bank)
-  ('word.html', 'bs/site/b_head.html', ['bs/site/b1_data.js', 'bs/site/b3_adapt.js', 'bs/site/b2_app.js'],
+  ('word.html', 'bs/site/b_head.html', ['bs/site/' + x for x in ['b1_data.js', 'b3_adapt.js', 'w1_model.js', 'w2_ui.js', 'w3_bank.js', 'b4_test.js', 'b2_app.js']],
    'Word for the TOSA: questions and tasks in a Word that runs in the browser, in the format of the exam (35 questions, 1 hour).', '%232b5fc4', 'W',
-   {'APP': 'word', 'NAME': 'Word', 'COLOR': '#2b5fc4', 'EMU_CSS': ''}),
+   {'APP': 'word', 'NAME': 'Word', 'COLOR': '#2b5fc4', 'EMU_CSS': (ROOT / 'bs' / 'site' / 'wd.css').read_text(encoding='utf-8')}),
   ('excel.html', 'bs/site/b_head.html', ['bs/site/' + x for x in ['b1_data.js', 'b3_adapt.js', 'x1_engine.js', 'x2_ui.js', 'x3_bank.js', 'x4_univer.js', 'b4_test.js', 'b2_app.js']],
    'Excel for the TOSA: questions and tasks in an Excel that runs in the browser, in the format of the exam (35 questions, 1 hour).', '%23107c41', 'X',
    {'APP': 'excel', 'NAME': 'Excel', 'COLOR': '#107c41', 'EMU_CSS': (ROOT / 'bs' / 'site' / 'xl.css').read_text(encoding='utf-8')}),

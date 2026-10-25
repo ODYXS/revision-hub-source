@@ -1,0 +1,275 @@
+# French dictionary, part 7d: the Word questions (bs/site/w3_bank.js), with French Word's names (Accueil, Titre 1, Ctrl+G).
+# The document's own text stays as it is (Annual Sales Report, Results…); a student's typed text is accepted in both.
+
+# ---------- 0 · Environments and Methods ----------
+Click the command that saves the document.||Clique sur la commande qui enregistre le document.
+File › Save (Ctrl+S).||Fichier › Enregistrer (Ctrl+S).
+Which tab holds the Bold, Italic and Underline buttons?||Quel onglet contient les boutons Gras, Italique et Souligné ?
+Home||Accueil
+Insert||Insertion
+Layout||Mise en page
+View||Affichage
+Home › Font: Bold, Italic, Underline, the font, its size and colour.||Accueil › Police : Gras, Italique, Souligné, la police, sa taille et sa couleur.
+At the end of the last paragraph, type the word Draft.||À la fin du dernier paragraphe, tape le mot Brouillon.
+Click at the end of the last paragraph and type the word.||Clique à la fin du dernier paragraphe et tape le mot.
+Click the command that prints the document.||Clique sur la commande qui imprime le document.
+File › Print (Ctrl+P).||Fichier › Imprimer (Ctrl+P).
+Which shortcut selects all the text of the document?||Quel raccourci sélectionne tout le texte du document ?
+Ctrl+A selects everything (Home › Select › Select All).||Ctrl+A sélectionne tout (Accueil › Sélectionner › Sélectionner tout).
+Switch the document to Read Mode.||Passe le document en Mode Lecture.
+View › Views › Read Mode.||Affichage › Affichages › Mode Lecture.
+What does Read Mode do?||À quoi sert le Mode Lecture ?
+It shows the document for reading, without the editing tools||Il affiche le document pour la lecture, sans les outils de modification
+It prints the document||Il imprime le document
+It locks the document against changes||Il verrouille le document contre les modifications
+It reads the text aloud||Il lit le texte à voix haute
+Read Mode lays the text out for the screen and hides the ribbon; press Esc or View › Edit Document to go back.||Le Mode Lecture met le texte en page pour l'écran et masque le ruban ; appuie sur Échap ou Affichage › Modifier le document pour revenir.
+Click the command that shows the Navigation Pane, with the list of the headings.||Clique sur la commande qui affiche le volet de navigation, avec la liste des titres.
+View › Show › Navigation Pane (Ctrl+F also opens it).||Affichage › Afficher › Volet de navigation (Ctrl+F l'ouvre aussi).
+Click the command that shows the paragraph marks (¶) and the other hidden formatting symbols.||Clique sur la commande qui affiche les marques de paragraphe (¶) et les autres symboles de mise en forme masqués.
+Home › Paragraph › Show/Hide ¶.||Accueil › Paragraphe › Afficher tout (¶).
+You want to send the document so that it is not edited easily and looks the same everywhere. Which format do you export to?||Tu veux envoyer le document pour qu'il ne soit pas facilement modifié et s'affiche partout de la même façon. Dans quel format l'exportes-tu ?
+Word Template (.dotx)||Modèle Word (.dotx)
+Plain Text (.txt)||Texte brut (.txt)
+Rich Text Format (.rtf)||Texte mis en forme (.rtf)
+File › Export › Create PDF/XPS: a PDF keeps the layout and is not meant to be edited.||Fichier › Exporter › Créer PDF/XPS : un PDF garde la mise en page et n'est pas fait pour être modifié.
+Click the command that exports the document, for example as a PDF.||Clique sur la commande qui exporte le document, par exemple en PDF.
+File › Export › Create PDF/XPS.||Fichier › Exporter › Créer PDF/XPS.
+Which view shows the document as a web page, without page breaks?||Quel affichage montre le document comme une page web, sans sauts de page ?
+Web Layout||Web
+Print Layout||Page
+Read Mode||Mode Lecture
+Outline||Plan
+View › Web Layout shows the text as a browser would, with no pages.||Affichage › Web montre le texte comme un navigateur, sans pages.
+Click the command that applies a theme (colours, fonts and effects) to the whole document.||Clique sur la commande qui applique un thème (couleurs, polices et effets) à tout le document.
+Design › Document Formatting › Themes.||Conception › Mise en forme du document › Thèmes.
+Which file extension is a Word template?||Quelle est l'extension d'un modèle Word ?
+A template is saved as .dotx (.dotm with macros); a new document made from it is a .docx.||Un modèle s'enregistre en .dotx (.dotm avec des macros) ; un nouveau document créé à partir de lui est un .docx.
+To create a new document from a ready-made report design, what do you use?||Pour créer un nouveau document à partir d'une mise en page de rapport toute prête, qu'utilises-tu ?
+A template (File › New)||Un modèle (Fichier › Nouveau)
+The Navigation Pane||Le volet de navigation
+Track Changes||Le suivi des modifications
+File › New lists the templates: the document starts with their layout and styles.||Fichier › Nouveau liste les modèles : le document démarre avec leur mise en page et leurs styles.
+Click the command that adds a watermark, such as DRAFT, behind the text.||Clique sur la commande qui ajoute un filigrane, comme BROUILLON, derrière le texte.
+Design › Page Background › Watermark.||Conception › Arrière-plan de page › Filigrane.
+Which file format keeps the macros of a Word document?||Quel format de fichier garde les macros d'un document Word ?
+A Word Macro-Enabled Document (.docm) keeps the macros; a .docx removes them.||Un document Word prenant en charge les macros (.docm) garde les macros ; un .docx les supprime.
+Click the command that opens the list of macros.||Clique sur la commande qui ouvre la liste des macros.
+View › Macros (or the Developer tab).||Affichage › Macros (ou l'onglet Développeur).
+Where do you protect a document so that others can only fill in forms or add comments?||Où protèges-tu un document pour que les autres ne puissent que remplir des formulaires ou ajouter des commentaires ?
+Review › Restrict Editing||Révision › Restreindre la modification
+View › Read Mode||Affichage › Mode Lecture
+Home › Styles||Accueil › Styles
+Insert › Text Box||Insertion › Zone de texte
+Review › Protect › Restrict Editing: choose what others may do (comments, forms, tracked changes).||Révision › Protéger › Restreindre la modification : choisis ce que les autres peuvent faire (commentaires, formulaires, modifications suivies).
+Click the command that shows two documents side by side to compare them.||Clique sur la commande qui affiche deux documents côte à côte pour les comparer.
+View › Window › View Side by Side (with Synchronous Scrolling).||Affichage › Fenêtre › Côte à côte (avec le défilement synchrone).
+
+# ---------- 1 · Page Layout and Formatting ----------
+Put the title Annual Sales Report in bold.||Mets le titre Annual Sales Report en gras.
+Select the title, then Home › Font › Bold (Ctrl+B).||Sélectionne le titre, puis Accueil › Police › Gras (Ctrl+G).
+Put the words grew by 12% in italics.||Mets les mots grew by 12% en italique.
+Select only these words, then Home › Font › Italic (Ctrl+I).||Sélectionne seulement ces mots, puis Accueil › Police › Italique (Ctrl+I).
+Underline the words two new shops.||Souligne les mots two new shops.
+Select the words, then Home › Font › Underline (Ctrl+U).||Sélectionne les mots, puis Accueil › Police › Souligné (Ctrl+U).
+Click the command that changes the colour of the selected text.||Clique sur la commande qui change la couleur du texte sélectionné.
+Home › Font › Font Color.||Accueil › Police › Couleur de police.
+Set the font size of the title to 20.||Mets la taille de police du titre à 20.
+Select the title, then Home › Font › Font Size › 20.||Sélectionne le titre, puis Accueil › Police › Taille de police › 20.
+Center the title.||Centre le titre.
+Click in the title, then Home › Paragraph › Center (Ctrl+E).||Clique dans le titre, puis Accueil › Paragraphe › Centrer (Ctrl+E).
+Justify the paragraph that starts with Sales grew.||Justifie le paragraphe qui commence par Sales grew.
+Click in the paragraph, then Home › Paragraph › Justify (Ctrl+J).||Clique dans le paragraphe, puis Accueil › Paragraphe › Justifier (Ctrl+J).
+Set the line spacing of the paragraph that starts with Sales grew to 1.5.||Mets l'interligne du paragraphe qui commence par Sales grew à 1,5.
+Click in the paragraph, then Home › Paragraph › Line and Paragraph Spacing › 1.5.||Clique dans le paragraphe, puis Accueil › Paragraphe › Interligne et espacement de paragraphe › 1,5.
+Apply the style Heading 1 to the lines Results and Next steps.||Applique le style Titre 1 aux lignes « Results » et « Next steps ».
+Click in each line, then Home › Styles › Heading 1.||Clique dans chaque ligne, puis Accueil › Styles › Titre 1.
+Which button copies the formatting of a text to apply it to another text?||Quel bouton copie la mise en forme d'un texte pour l'appliquer à un autre texte ?
+Format Painter||Reproduire la mise en forme
+Clear All Formatting||Effacer toute la mise en forme
+Change Case||Modifier la casse
+Text Effects||Effets de texte
+Home › Clipboard › Format Painter: click it, then select the text to format (double-click it to use it several times).||Accueil › Presse-papiers › Reproduire la mise en forme : clique dessus, puis sélectionne le texte à mettre en forme (double-clique pour l'utiliser plusieurs fois).
+Turn the page to Landscape.||Passe la page en Paysage.
+Layout › Page Setup › Orientation › Landscape.||Mise en page › Mise en page › Orientation › Paysage.
+Set the margins to Narrow.||Mets les marges en Étroites.
+Layout › Page Setup › Margins › Narrow.||Mise en page › Mise en page › Marges › Étroites.
+Lay the text out in two columns.||Dispose le texte sur deux colonnes.
+Layout › Page Setup › Columns › Two.||Mise en page › Mise en page › Colonnes › Deux.
+Insert a page break so that the heading Next steps starts a new page.||Insère un saut de page pour que le titre Next steps commence une nouvelle page.
+Click just before Next steps, then Insert › Page Break (Ctrl+Enter).||Clique juste avant Next steps, puis Insertion › Saut de page (Ctrl+Entrée).
+Make the three lines under the heading a bulleted list.||Transforme les trois lignes sous le titre en liste à puces.
+Select the three lines, then Home › Paragraph › Bullets.||Sélectionne les trois lignes, puis Accueil › Paragraphe › Puces.
+Click the command that changes the space between the lines of a paragraph.||Clique sur la commande qui change l'espace entre les lignes d'un paragraphe.
+Home › Paragraph › Line and Paragraph Spacing.||Accueil › Paragraphe › Interligne et espacement de paragraphe.
+Number the three steps under the heading (1, 2, 3).||Numérote les trois étapes sous le titre (1, 2, 3).
+Select the three lines, then Home › Paragraph › Numbering.||Sélectionne les trois lignes, puis Accueil › Paragraphe › Numérotation.
+Indent the paragraph that starts with Our new products by one step.||Augmente d'un cran le retrait du paragraphe qui commence par Our new products.
+Click in the paragraph, then Home › Paragraph › Increase Indent.||Clique dans le paragraphe, puis Accueil › Paragraphe › Augmenter le retrait.
+What is a multilevel list for?||À quoi sert une liste à plusieurs niveaux ?
+Organising items and sub-items in levels (1, 1.1, 1.1.1)||Organiser des éléments et des sous-éléments en niveaux (1, 1.1, 1.1.1)
+Numbering the pages||Numéroter les pages
+Sorting a list from A to Z||Trier une liste de A à Z
+Listing the fonts of the document||Lister les polices du document
+Home › Paragraph › Multilevel List; Increase Indent moves an item one level down.||Accueil › Paragraphe › Liste à plusieurs niveaux ; Augmenter le retrait descend un élément d'un niveau.
+Click the command that adds a border around the whole page.||Clique sur la commande qui ajoute une bordure autour de toute la page.
+Design › Page Background › Page Borders.||Conception › Arrière-plan de page › Bordures de page.
+With Change Case, turn the paragraph that starts with Sales grew into UPPERCASE.||Avec Modifier la casse, mets en MAJUSCULES le paragraphe qui commence par Sales grew.
+Select the paragraph, then Home › Font › Change Case › UPPERCASE.||Sélectionne le paragraphe, puis Accueil › Police › Modifier la casse › MAJUSCULES.
+How do you turn only one page in the middle of a document to Landscape?||Comment passer en Paysage une seule page au milieu d'un document ?
+Put section breaks before and after it, then change the orientation of that section||Mettre un saut de section avant et après, puis changer l'orientation de cette section
+Insert a page break before it||Insérer un saut de page avant
+Put the page in a text box||Mettre la page dans une zone de texte
+It cannot be done in Word||C'est impossible dans Word
+Orientation applies to a section: Layout › Breaks › Next Page before and after, then Orientation for that section only.||L'orientation s'applique à une section : Mise en page › Sauts de page › Page suivante avant et après, puis Orientation pour cette section seulement.
+What does a section break (next page) let you change from one part of a document to the next?||Que permet de changer un saut de section (page suivante) d'une partie du document à l'autre ?
+Margins, orientation, columns, headers and footers||Les marges, l'orientation, les colonnes, les en-têtes et pieds de page
+Only the font||Seulement la police
+Only the spelling language||Seulement la langue de vérification
+Nothing: it is a page break||Rien : c'est un saut de page
+Each section keeps its own page setup and its own headers and footers.||Chaque section garde sa propre mise en page et ses propres en-têtes et pieds de page.
+Click the command that inserts a section break starting the next section on a new page.||Clique sur la commande qui insère un saut de section commençant la section suivante sur une nouvelle page.
+Layout › Page Setup › Breaks › Next Page.||Mise en page › Mise en page › Sauts de page › Page suivante.
+To change the look of every Heading 1 at once, what do you do?||Pour changer d'un coup l'aspect de tous les Titre 1, que fais-tu ?
+Modify the Heading 1 style||Modifier le style Titre 1
+Select each heading and format it||Sélectionner chaque titre et le mettre en forme
+Use Find and Replace on their text||Utiliser Rechercher et remplacer sur leur texte
+Apply a page colour||Appliquer une couleur de page
+Right-click the style in Home › Styles › Modify: every paragraph with that style follows.||Clic droit sur le style dans Accueil › Styles › Modifier : tous les paragraphes de ce style suivent.
+
+# ---------- 2 · Editing Tools ----------
+Click the command that copies the selected text.||Clique sur la commande qui copie le texte sélectionné.
+Which shortcut pastes the text you copied?||Quel raccourci colle le texte que tu as copié ?
+Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes.||Ctrl+C copie, Ctrl+X coupe, Ctrl+V colle.
+Delete the sentence The budget will be presented in March.||Supprime la phrase « The budget will be presented in March. »
+Select the sentence (Ctrl+click selects a sentence) and press Delete.||Sélectionne la phrase (Ctrl+clic sélectionne une phrase) et appuie sur Suppr.
+What starts each item of a bulleted list?||Qu'est-ce qui commence chaque élément d'une liste à puces ?
+A dot or a symbol||Un point ou un symbole
+A number||Un nombre
+A letter||Une lettre
+A page number||Un numéro de page
+Bullets start each item with a symbol; Numbering uses 1, 2, 3.||Les puces commencent chaque élément par un symbole ; la numérotation utilise 1, 2, 3.
+Add the page numbers at the bottom of the page.||Ajoute les numéros de page en bas de la page.
+Insert › Header & Footer › Page Number › Bottom of Page.||Insertion › En-tête et pied de page › Numéro de page › Bas de page.
+Click the command that searches for a word in the document.||Clique sur la commande qui recherche un mot dans le document.
+Home › Editing › Find (Ctrl+F).||Accueil › Édition › Rechercher (Ctrl+F).
+Where can you see how many words the document has?||Où peux-tu voir combien de mots contient le document ?
+In the status bar, or Review › Word Count||Dans la barre d'état, ou Révision › Statistiques
+Only in the File tab||Seulement dans l'onglet Fichier
+In the Layout tab||Dans l'onglet Mise en page
+In the Styles gallery||Dans la galerie des styles
+The status bar counts the words; Review › Proofing › Word Count gives the details.||La barre d'état compte les mots ; Révision › Vérification › Statistiques donne le détail.
+Click the command that shows the number of words, characters and paragraphs.||Clique sur la commande qui affiche le nombre de mots, de caractères et de paragraphes.
+Review › Proofing › Word Count.||Révision › Vérification › Statistiques.
+With Find and Replace, replace every region with area.||Avec Rechercher et remplacer, remplace chaque region par area.
+Home › Editing › Replace (Ctrl+H): Find what region, Replace with area, Replace All.||Accueil › Édition › Remplacer (Ctrl+H) : Rechercher region, Remplacer par area, Remplacer tout.
+Turn on Track Changes.||Active le suivi des modifications.
+Review › Tracking › Track Changes (Ctrl+Shift+E).||Révision › Suivi › Suivi des modifications (Ctrl+Maj+E).
+Add the header Annual Report 2026.||Ajoute l'en-tête Rapport annuel 2026.
+Insert › Header & Footer › Header, then type the text.||Insertion › En-tête et pied de page › En-tête, puis tape le texte.
+Add the footer Confidential.||Ajoute le pied de page Confidentiel.
+Insert › Header & Footer › Footer, then type the text.||Insertion › En-tête et pied de page › Pied de page, puis tape le texte.
+After the word grew, insert a footnote with the text Source: sales team.||Après le mot grew, insère une note de bas de page avec le texte Source : équipe commerciale.
+Click after the word, then References › Footnotes › Insert Footnote, and type the note.||Clique après le mot, puis Références › Notes de bas de page › Insérer une note de bas de page, et tape la note.
+Insert a table of contents at the very start of the document.||Insère une table des matières tout au début du document.
+Click at the very start, then References › Table of Contents › Automatic Table 1: it lists the headings.||Clique tout au début, puis Références › Table des matières › Table automatique 1 : elle liste les titres.
+Click the command that accepts all the tracked changes.||Clique sur la commande qui accepte toutes les modifications suivies.
+Review › Changes › Accept › Accept All Changes.||Révision › Modifications › Accepter › Accepter toutes les modifications.
+You added a heading after inserting the table of contents. What do you do so that it appears?||Tu as ajouté un titre après avoir inséré la table des matières. Que fais-tu pour qu'il apparaisse ?
+Update the table (References › Update Table)||Mettre à jour la table (Références › Mettre à jour la table)
+Insert a second table of contents||Insérer une deuxième table des matières
+Nothing: the table updates by itself||Rien : la table se met à jour toute seule
+Add a bookmark||Ajouter un signet
+A table of contents does not update by itself: References › Update Table › Update entire table.||Une table des matières ne se met pas à jour toute seule : Références › Mettre à jour la table › Mettre à jour toute la table.
+Click the command that inserts a cross-reference to a heading or a figure.||Clique sur la commande qui insère un renvoi vers un titre ou une figure.
+References › Captions › Cross-reference (or Insert › Links).||Références › Légendes › Renvoi (ou Insertion › Liens).
+Click the command that inserts a note at the end of the document rather than at the bottom of the page.||Clique sur la commande qui insère une note à la fin du document plutôt qu'en bas de la page.
+References › Footnotes › Insert Endnote.||Références › Notes de bas de page › Insérer une note de fin.
+Which search finds every word that starts with sun (sunny, Sunday…)?||Quelle recherche trouve tous les mots qui commencent par sun (sunny, Sunday…) ?
+Find with wildcards: sun*||Rechercher avec les caractères génériques : sun*
+Spelling & Grammar||Grammaire et orthographe
+The Thesaurus||Le dictionnaire des synonymes
+Word Count||Statistiques
+In Find and Replace › More › Use wildcards, * stands for any characters.||Dans Rechercher et remplacer › Plus › Utiliser les caractères génériques, * remplace n'importe quels caractères.
+Replace the word sales with turnover everywhere, whatever its case (Sales and sales).||Remplace partout le mot sales par turnover, quelle que soit sa casse (Sales et sales).
+Home › Editing › Replace, with Match case left unticked, then Replace All.||Accueil › Édition › Remplacer, Respecter la casse décoché, puis Remplacer tout.
+What does a mail merge do?||À quoi sert le publipostage ?
+It makes one letter per person from a list of names and addresses||Il crée une lettre par personne à partir d'une liste de noms et d'adresses
+It joins two documents into one||Il réunit deux documents en un seul
+It merges table cells||Il fusionne des cellules de tableau
+It combines two styles||Il combine deux styles
+Mailings › Start Mail Merge: the letter takes its fields (name, address) from a list, one copy per row.||Publipostage › Démarrer la fusion et le publipostage : la lettre prend ses champs (nom, adresse) dans une liste, un exemplaire par ligne.
+Click the command that starts a mail merge.||Clique sur la commande qui démarre un publipostage.
+Mailings › Start Mail Merge.||Publipostage › Démarrer la fusion et le publipostage.
+Click the command that inserts a field from the list of recipients (a name, an address).||Clique sur la commande qui insère un champ de la liste des destinataires (un nom, une adresse).
+Mailings › Write & Insert Fields › Insert Merge Field.||Publipostage › Champs d'écriture et d'insertion › Insérer un champ de fusion.
+Which feature inserts a reusable block (a signature, a cover page) in one click?||Quelle fonction insère en un clic un bloc réutilisable (une signature, une page de garde) ?
+Quick Parts (building blocks)||QuickPart (blocs de construction)
+AutoSum||Somme automatique
+Insert › Text › Quick Parts stores and inserts building blocks.||Insertion › Texte › QuickPart enregistre et insère des blocs de construction.
+
+# ---------- 3 · Graphic Objects and Tables ----------
+After the first paragraph, insert a table of 3 columns and 2 rows.||Après le premier paragraphe, insère un tableau de 3 colonnes et 2 lignes.
+Click at the end of the paragraph, then Insert › Table and choose 3 × 2 in the grid.||Clique à la fin du paragraphe, puis Insertion › Tableau et choisis 3 × 2 dans la grille.
+Click the command that inserts a table.||Clique sur la commande qui insère un tableau.
+Insert › Tables › Table.||Insertion › Tableaux › Tableau.
+In a Word table, what is a cell?||Dans un tableau Word, qu'est-ce qu'une cellule ?
+A box where a row and a column meet||Une case au croisement d'une ligne et d'une colonne
+A whole row||Une ligne entière
+A picture||Une image
+A page||Une page
+A table is made of cells, at the crossing of its rows and columns.||Un tableau est fait de cellules, au croisement de ses lignes et de ses colonnes.
+After the first paragraph, insert a picture.||Après le premier paragraphe, insère une image.
+Click at the end of the paragraph, then Insert › Illustrations › Pictures.||Clique à la fin du paragraphe, puis Insertion › Illustrations › Images.
+Insert an oval shape.||Insère une forme ovale.
+Insert › Illustrations › Shapes › Oval.||Insertion › Illustrations › Formes › Ellipse.
+Click the command that inserts a picture from your computer.||Clique sur la commande qui insère une image de ton ordinateur.
+Insert › Illustrations › Pictures.||Insertion › Illustrations › Images.
+Add a row at the bottom of the table.||Ajoute une ligne en bas du tableau.
+Click in the last row, then Table Layout › Insert Below (or Tab in the last cell).||Clique dans la dernière ligne, puis Disposition › Insérer en dessous (ou Tab dans la dernière cellule).
+Apply the table style Grid Table 4 to the table.||Applique le style Tableau Grille 4 au tableau.
+Click in the table, then Table Design › Table Styles › Grid Table 4.||Clique dans le tableau, puis Création de tableau › Styles de tableau › Tableau Grille 4.
+Click the command that inserts a SmartArt graphic.||Clique sur la commande qui insère un graphique SmartArt.
+Insert › Illustrations › SmartArt.||Insertion › Illustrations › SmartArt.
+Type Region in the first cell of the table.||Tape Région dans la première cellule du tableau.
+Click in the first cell and type.||Clique dans la première cellule et tape.
+Which command joins two cells of a table into one?||Quelle commande réunit deux cellules d'un tableau en une seule ?
+Merge Cells||Fusionner les cellules
+Split Cells||Fractionner les cellules
+Distribute Rows||Uniformiser la hauteur des lignes
+AutoFit||Ajustement automatique
+Select the cells, then Table Layout › Merge › Merge Cells.||Sélectionne les cellules, puis Disposition › Fusionner › Fusionner les cellules.
+Click the command that inserts a caption under a table or a picture.||Clique sur la commande qui insère une légende sous un tableau ou une image.
+References › Captions › Insert Caption.||Références › Légendes › Insérer une légende.
+Click the picture, then set its text wrapping to Square.||Clique sur l'image, puis règle son habillage du texte sur Carré.
+Select the picture, then Layout › Arrange › Wrap Text › Square.||Sélectionne l'image, puis Mise en page › Organiser › Habillage du texte › Carré.
+Add a column on the right of the table.||Ajoute une colonne à droite du tableau.
+Click in the last column, then Table Layout › Insert Right.||Clique dans la dernière colonne, puis Disposition › Insérer à droite.
+Which table style options highlight the first row and every other row?||Quelles options de style de tableau font ressortir la première ligne et une ligne sur deux ?
+Header Row and Banded Rows||Ligne d'en-tête et Lignes à bandes
+Total Row and First Column||Ligne Total et Première colonne
+Last Column only||Seulement la dernière colonne
+Borders only||Seulement les bordures
+Table Design › Table Style Options: Header Row, Banded Rows.||Création de tableau › Options de style de tableau : Ligne d'en-tête, Lignes à bandes.
+Click the command that sets how the text flows around a picture (in line, square, behind…).||Clique sur la commande qui règle la façon dont le texte entoure une image (aligné, carré, derrière…).
+Layout › Arrange › Wrap Text.||Mise en page › Organiser › Habillage du texte.
+What is a content control used for in a form?||À quoi sert un contrôle de contenu dans un formulaire ?
+A box the reader fills in (text, a date, a choice in a list)||Une case que le lecteur remplit (texte, date, choix dans une liste)
+A spelling check||Une vérification d'orthographe
+A table style||Un style de tableau
+A page border||Une bordure de page
+Developer › Controls: text, date picker, drop-down list… then Restrict Editing to filling in forms.||Développeur › Contrôles : texte, sélecteur de date, liste déroulante… puis Restreindre la modification au remplissage des formulaires.
+Which tool crops a picture?||Quel outil rogne une image ?
+Picture Format › Crop||Format de l'image › Rogner
+Layout › Margins||Mise en page › Marges
+Home › Cut||Accueil › Couper
+View › Zoom||Affichage › Zoom
+Select the picture, then Picture Format › Size › Crop.||Sélectionne l'image, puis Format de l'image › Taille › Rogner.
+Click the command that inserts an equation.||Clique sur la commande qui insère une équation.
+Insert › Symbols › Equation.||Insertion › Symboles › Équation.
+How do you put an Excel table in a Word document so that it updates when the workbook changes?||Comment mettre un tableau Excel dans un document Word pour qu'il se mette à jour quand le classeur change ?
+Paste Special › Paste Link||Collage spécial › Coller avec liaison
+Paste as text||Coller en texte
+Insert › Table||Insertion › Tableau
+Type it again||Le retaper
+Copy in Excel, then in Word Home › Paste › Paste Special › Paste Link: the table follows the workbook.||Copie dans Excel, puis dans Word Accueil › Coller › Collage spécial › Coller avec liaison : le tableau suit le classeur.

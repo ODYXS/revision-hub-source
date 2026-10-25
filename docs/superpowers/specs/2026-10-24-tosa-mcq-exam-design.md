@@ -248,3 +248,12 @@ Ask AI comes to Word and Excel with this work.
 - Every task, find-the-command question, start page and the Overview say that the software is emulated: not Microsoft's,
   not every function, but everything the question needs (the user's request).
 - The bundle is 13 MB (about 3 MB compressed), loaded only when a task shows.
+
+## Update, 25 October 2026: Word
+
+- Word keeps the built-in emulator (the user's choice): w1_model.js (the document model and the checks), w2_ui.js (the
+  window: Home, Insert, Design, Layout, References, Mailings, Review, View, and the table tabs when there is a table),
+  wd.css. The page is editable: every key goes through the model (typing, Enter, Backspace, pasting, Ctrl+Enter; phone
+  keyboards are synced when they finish a word), so the checks read exactly what the student did.
+- The bank (w3_bank.js): 90 questions from the TOSA Word 365 blueprint, 35 tasks, 27 "find the command", 28 MCQs; every
+  task unsolved at the start and solved by its reference solution (tests/bs_wbank_test.js).
