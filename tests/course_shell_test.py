@@ -611,7 +611,8 @@ async def hub_pricing_view(b, errs):
     await p.wait_for_timeout(1500)
     plans = await p.evaluate("""[...document.querySelectorAll('#pricing .plan')].map(c => { const r = c.getBoundingClientRect();
         return [c.querySelector('h3').textContent, c.querySelectorAll('li').length, !!c.querySelector('.plan-cta'), Math.round(r.top), +getComputedStyle(c).opacity]; })""")
-    ok([x[0] for x in plans] == ['Free Plan', 'Premium Plan'] and all(x[1] >= 3 and x[2] and x[4] == 1 for x in plans), f'Pricing: a Free Plan and a Premium Plan, each with what it includes {plans}')
+    ok([x[0] for x in plans] == ['Entry Plan', 'Premium Plan'] and all(x[1] >= 3 and x[2] and x[4] == 1 for x in plans), f'Pricing: an Entry Plan and a Premium Plan, each with what it includes {plans}')
+    ok(await p.inner_text('#pricing .plan >> nth=0 >> .plan-price b') == '€1', 'Pricing: the Entry Plan costs €1')
     ok(len(plans) == 2 and plans[0][3] == plans[1][3], 'Pricing 1280 px: the two plans side by side')
     ok(await p.evaluate("document.activeElement.id") == 'priceBack', 'Pricing: focus on the way back')
     await p.click('#priceBack'); await p.wait_for_timeout(1600)
@@ -730,9 +731,19 @@ async def lang_switch_blur(b, errs):
     async with p.expect_event('load'):
         await p.click('.seg.lang [data-lang=en]'); await p.wait_for_timeout(400)
         o = await p.evaluate("+getComputedStyle(document.querySelector('#pricing .plan')).opacity")
+    await p.wait_for_timeout(60)
+    n = await p.evaluate("[+getComputedStyle(document.querySelector('#pricing .plan')).opacity, ...['#pricing .plan', '#pricing .price-head', '#gl', '.stage > .title'].map(s => document.querySelector(s).getAnimations().length)]")
+    ok(n == [1, 0, 0, 0, 0], f'language change from Pricing: only the blur plays, the view does not open again {n}')
     await p.wait_for_timeout(1800)
     v = await p.evaluate("[document.documentElement.lang, document.documentElement.dataset.view, +getComputedStyle(document.querySelector('#pricing .plan')).opacity]")
     ok(o == 1 and v[:2] == ['en', 'pricing'] and v[2] > .99, f'language change from Pricing: the plans stay put, Pricing comes back in English ({o}, {v})')
+    # Account: the same
+    await p.goto(BASE + '#account'); await p.wait_for_timeout(1500)
+    async with p.expect_event('load'):
+        await p.click('.seg.lang [data-lang=fr]'); await p.wait_for_timeout(400)
+    await p.wait_for_timeout(60)
+    n = await p.evaluate("[document.documentElement.lang, document.documentElement.dataset.view, +getComputedStyle(document.getElementById('acctCard')).opacity, document.getElementById('acctCard').getAnimations().length]")
+    ok(n == ['fr', 'account', 1, 0], f'language change from Account: only the blur plays {n}')
     await p.context.close()
     # a course: the content stays put and blurs, then comes back sharp in French on the same tab
     p = await page(b, 1280); await p.goto(BASE + 'accounting.html#learn'); await p.wait_for_timeout(900)

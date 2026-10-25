@@ -9,10 +9,10 @@ These are free revision websites for the EDHEC BBA1 courses, made by Zadig Colin
 
 | Page | Site | Course |
 |---|---|---|
-| `index.html` | Revision Hub | Landing page: the course carousel (Political Science, Financial Accounting, Business Software, Macroeconomics; Business Software's Enter course opens the Word / Excel view, `#software`), Review & Contact (reviews, notes, share, contact), Pricing (Free / Premium Plan), Account (log in / register: accounts are not open yet, nothing is sent), Back to Main (not active yet), English / French |
+| `index.html` | Revision Hub | Landing page: the course carousel (Political Science, Financial Accounting, Business Software, Macroeconomics; Business Software's Enter course opens the Word / Excel view, `#software`), Review & Contact (reviews, notes, share, contact), Pricing (Entry Plan at €1 / Premium Plan), Account (log in / register: accounts are not open yet, nothing is sent), Back to Main (not active yet), English / French |
 | `ccs.html` | (hidden for now) | Composition & Communication Skills: still built and online by link; its hub card is now Political Science ("Work in progress for now"). Tabs: Overview, Learn, Flashcards, Quiz & mock MCQ, Essay trainer |
 | `sgc.html` | (hidden for now) | Societal and Global Challenges: still built and online by link; its hub card is now Business Software |
-| `word.html` | Word | Business Software, TOSA training for Word: Overview, Cases, MCQ, Exam (Cases, MCQ and Exam are placeholders for now) |
+| `word.html` | Word | Business Software, TOSA training for Word: Overview, Cases (placeholder for now), MCQ, Exam. MCQ and Exam: 35 adaptive TOSA questions; the tasks open in a Word built for the site (w1/w2), "find the command" in the same Word's ribbon |
 | `excel.html` | Excel | The same page for Excel (one source, `bs/site/`, built twice). MCQ and Exam: 35 adaptive TOSA questions; the tasks open in Univer (a real spreadsheet), "find the command" in a copy of Excel's ribbon |
 | `accounting.html` | Financial Accounting | Journal entries, VAT, statements (IT-4U = the course case company): Overview, Learn, Full cases, Spot the error, MCQ, Flashcards |
 
@@ -47,7 +47,8 @@ bs/site/               Business Software (word.html, excel.html): b_head.html (H
                        b3_adapt.js (adaptive TOSA score), b4_test.js (MCQ and Exam screens), x1_engine.js (Excel formulas and
                        workbook, also used to check tasks), x2_ui.js + xl.css (Excel's ribbon, for "find the command"),
                        x3_bank.js (Excel questions), x4_univer.js (the tasks in Univer, read back into x1 for the checks);
-                       w1_model.js, w2_ui.js (Word, in progress)
+                       w1_model.js (Word's document model, its edits and the task checks), w2_ui.js + wd.css (the Word window:
+                       ribbon, page, dialogs, also "find the command"), w3_bank.js (Word questions)
 bs/univer/entry.js     Univer's setup, bundled by the build (esbuild) into public/vendor/univer.js + .css + its licence
 fa/site/               Accounting: h_head.html, f1_data (accounts, IT-4U case, flashcards), f2_engine (helpers, router, runner),
                        f3_views (Overview, Learn, spot the error, calculator, the case generator and the MCQ built on it;
@@ -105,6 +106,9 @@ The build owns `website/revision-hub/{public, netlify, netlify.toml, package.jso
     it only when a task shows. Univer knows English function names only: x4_univer.js rewrites a French formula
     (=SOMME(…;…)) in English after each edit. Its free version has no charts, printing, cell styles or remove duplicates:
     those are asked as "find the command" or MCQs.
+  - Word is not a library: w1_model.js and w2_ui.js are written for the site. The page is a contenteditable whose typing goes
+    through a `beforeinput` handler into the model (table cells edit natively). Each task carries its own checks and a reference
+    solution (`do`), which tests/bs_wbank_test.js runs.
 - **Style:**
   - Short, plain UI copy.
   - Real `<button>`s, aria labels and visible focus.

@@ -104,15 +104,15 @@
     const slot = document.querySelector('[data-reviews-slot]');
     const anchor = slot || document.querySelector('.notes') || document.querySelector('main'); if (!anchor) return;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let filter = 'all', shown = 12, all = false;   // all: every review in a still list instead of the drifting row
+    let shown = 12, all = false;   // all: every review in a still list instead of the drifting row
     const sec = el('section', { class: 'fb-hub', id: 'reviews', 'aria-labelledby': 'fbTitle' });
     if (slot) slot.append(sec); else if (anchor.classList.contains('notes')) anchor.parentNode.insertBefore(sec, anchor); else anchor.append(sec);
     const card = (r, cls) => el('article', { class: cls, 'aria-hidden': cls === 'fb-rev-copy' ? 'true' : null },
       el('div', { class: 'fb-rev-top' }, starsView(r.stars), el('b', { text: r.name || 'Anonymous' }), el('span', { class: 'fb-tag', text: SHORT[r.course] || 'Hub' }), el('span', { text: when(r.t) })),
       r.text ? el('p', { text: r.text, dir: 'auto' }) : null);
     const draw = () => {
-      const st = DATA && DATA.stats, s = st && st[filter];
-      const list = DATA ? DATA.reviews.filter(r => filter === 'all' || r.course === filter) : [];
+      const s = DATA && DATA.stats && DATA.stats.all;
+      const list = DATA ? DATA.reviews : [];
       const max = s ? Math.max(1, ...s.dist) : 1;
       const done = (load().reviewed || {}).all;
       // In the hub's slot, four reviews or more drift by on their own. A second, hidden copy (not .fb-rev)
@@ -128,8 +128,7 @@
         DATA && !DATA.error ? el('div', { class: 'fb-sum' },
           el('div', { class: 'fb-avg' }, el('b', { text: s && s.n ? s.avg.toFixed(1) : '–' }), starsView(s && s.n ? s.avg : null), el('span', { text: s && s.n ? `${s.n} review${s.n > 1 ? 's' : ''}` : 'No reviews yet' })),
           el('div', { class: 'fb-bars' }, [5, 4, 3, 2, 1].map(k => { const n = s ? s.dist[k - 1] : 0; return el('div', { class: 'fb-bar' }, el('span', { text: `${k} ★` }), el('div', { class: 'fb-track' }, el('i', { style: `width:${n / max * 100}%` })), el('span', { text: String(n) })); }))) : null,
-        el('div', { class: 'fb-chips' }, [['all', 'All'], ['ccs', 'CCS'], ['sgc', 'SGC'], ['fa', 'Accounting']].map(([k, l]) => el('button', { class: 'fb-chip', type: 'button', 'aria-pressed': String(filter === k), text: l + (st && st[k] ? ` (${st[k].n})` : ''), onclick: () => { filter = k; shown = 12; draw(); } }))),
-        DATA && !DATA.error && !list.length ? el('p', { class: 'fb-empty', text: filter === 'all' ? 'No reviews yet. Be the first!' : 'No reviews for this site yet.' }) : null,
+        DATA && !DATA.error && !list.length ? el('p', { class: 'fb-empty', text: 'No reviews yet. Be the first!' }) : null,
         slot ? el('div', { class: 'fb-lane' + (drift ? ' fb-drifting' : '') }, rows) : rows,
         drift && list.length > moving.length ? el('div', null, el('button', { class: 'fb-btn pill lg', type: 'button', text: `Show all ${list.length} reviews`, onclick: () => { all = true; draw(); keepFocus(); } })) : null,
         !drift && list.length > shown ? el('div', null, el('button', { class: 'fb-btn fb-more' + (slot ? ' pill lg' : ''), type: 'button', text: 'Show more reviews', onclick: () => { shown += 12; draw(); keepFocus(); } })) : null,

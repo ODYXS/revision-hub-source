@@ -609,7 +609,13 @@ void main(){
   // ---------- start: positions at once, the room as soon as WebGL is up, the cards once the fonts are in ----------
   place();
   setActive(mod(START));
-  if (viewOf(location.hash) !== 'hub' && !returning) showView(viewOf(location.hash), true);
+  if (viewOf(location.hash) !== 'hub' && !returning) {
+    // after a change of language only the blur plays: the view is already open behind it, nothing rises in
+    const still = root.classList.contains('rh-lang-in');
+    if (still) root.classList.add('rh-instant');
+    showView(viewOf(location.hash), true);
+    if (still) requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('rh-instant')));
+  }
   try { initGL(); sizeGL(); } catch (e) { gl = null; goFlat(); }
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); ready = false; goFlat(); });
   cv.addEventListener('webglcontextrestored', () => {

@@ -82,9 +82,15 @@ const TEST = (() => {
         ADAPT.answer(r, q, ok); r.picks.push(pick); r.cur = null; save();
         if (r.ids.length >= ADAPT.N) end(); else questionScreen();
       }
+      let ask = null;   // asked in the page: a browser's confirm() can be blocked
+      const quit = h('button', { class: 'btn small ghost quit', type: 'button', 'aria-expanded': 'false', onclick: () => {
+        if (ask) return;
+        ask = h('span', { class: 'confirm', role: 'alert' }, exam ? 'End the exam now? The questions left will count as wrong.' : 'End the MCQ now? The questions left will count as wrong.',
+          h('button', { class: 'btn small', type: 'button', onclick: end }, 'End the test'),
+          h('button', { class: 'btn small ghost', type: 'button', onclick: () => { ask.remove(); ask = null; quit.setAttribute('aria-expanded', 'false'); quit.focus(); } }, 'Cancel'));
+        quit.setAttribute('aria-expanded', 'true'); quit.parentNode.append(ask); ask.querySelector('.btn').focus(); } }, 'End the test');
       const node = h('div', { class: 'tq stack', 'data-q': q.id },
-        h('div', { class: 'tq-head' }, h('span', { class: 'qn', text: `Question ${n} / ${ADAPT.N}` }), h('span', { class: 'qd muted', text: A.domains[q.dom][0] }), timeEl,
-          h('button', { class: 'btn small ghost quit', type: 'button', onclick: () => { if (confirm(uiT(exam ? 'End the exam now? The questions left will count as wrong.' : 'End the MCQ now? The questions left will count as wrong.'))) end(); } }, 'End the test')),
+        h('div', { class: 'tq-head' }, h('span', { class: 'qn', text: `Question ${n} / ${ADAPT.N}` }), h('span', { class: 'qd muted', text: A.domains[q.dom][0] }), timeEl, quit),
         h('div', { class: 'tq-q' }, h('span', { class: 'tq-kind', text: q.type === 'task' ? 'Task' : q.type === 'zone' ? 'Find the command' : 'Multiple choice' }), h('p', { class: 'tq-text', text: q.q })),
         body,
         h('div', { class: 'tq-foot' }, skip, validate));

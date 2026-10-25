@@ -185,6 +185,18 @@ async def runs(b):
     await p.reload(); await p.wait_for_selector('.result', timeout=5000)
     ok('Exam finished' in await p.inner_text('.result'), 'Exam: at the end of the hour the result shows')
     await p.context.close()
+    # End the test: asked in the page (a browser can block confirm()); Cancel keeps the question
+    p = await page(b); dialogs = []; p.on('dialog', lambda d: dialogs.append(d.message))
+    await p.goto(BASE + 'excel.html#mcq'); await p.wait_for_timeout(400); await p.click('.tosa .btn.primary')
+    await p.wait_for_selector('.tq'); q1 = await p.get_attribute('.tq', 'data-q')
+    await p.click('.tq-head .quit'); await p.wait_for_timeout(100)
+    ok('End the MCQ now?' in await p.inner_text('.tq-head .confirm') and not dialogs, 'End the test: asked in the page, no browser dialog')
+    await p.click('.tq-head .confirm .btn.ghost'); await p.wait_for_timeout(100)
+    ok(await p.locator('.tq-head .confirm').count() == 0 and await p.get_attribute('.tq', 'data-q') == q1, 'End the test, Cancel: the question stays')
+    await p.click('.tq-head .quit'); await p.click('.tq-head .confirm .btn:not(.ghost)')
+    await p.wait_for_selector('.result', timeout=5000)
+    ok(await p.locator('.result').count() == 1 and not dialogs, 'End the test, then End the test: the result shows')
+    await p.context.close()
 
 async def phones(b):
     for w in (390, 360):

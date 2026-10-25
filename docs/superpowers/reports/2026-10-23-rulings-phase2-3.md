@@ -200,3 +200,37 @@ All suites were green on the reviewer's own build; Playwright probes at 360-1280
 - A fill counts as yellow by its colour (Univer's palette differs from Excel's #FFFF00).
 - The levels use the blueprint's official English names (Beginner, Basic, Productive, Advanced, Expert) and the domains its
   four official names per software.
+
+## October 25: the TOSA MCQ and Exam for Word
+
+### Rulings
+
+- Word is written for the site (w1_model.js, w2_ui.js), not a library: no free Word editor in the browser has the ribbon,
+  the page layout and the checks the TOSA tasks need, and the user chose the built-in one.
+- 90 questions (35 tasks, 27 "find the command", 28 MCQs) over the four official Word domains; every task has a reference
+  solution that the tests run, and a check that fails on the untouched document.
+- The documents keep their English text in French; the task names the words to work on as they appear in the document.
+- The ribbon follows Word: its nine tabs, Table Design and Table Layout only while the document has a table, B I U ab on one
+  row; in French the labels of the French Word (Accueil, G for bold, Titre 1). A command the exercise does not do says
+  "Unavailable in this exercise" and changes nothing.
+- Typing goes through the model (a `beforeinput` handler), so the checks read what the student sees; table cells edit as
+  plain fields, and phones type through `compositionend`.
+
+## October 25 (later): the user's fixes on the hub and the tests
+
+### Decided with the user
+
+- "End the test" asks in the page (End the test / Cancel): the in-app browser blocked the browser's confirm(), so the button
+  did nothing.
+- A language change on a view (Pricing, Account, Review & Contact, Word / Excel) plays only the blur: the view is open at
+  once behind it, it no longer rises in again.
+- The reviews have no filter by course any more (All / CCS / SGC / Accounting).
+- The contact links read LinkedIn, Email, Instagram (the address and the handle stay as hover titles); the three pills
+  share one width, so Share with classmates sits centred under the middle one.
+- Free Plan became Entry Plan at €1.
+
+### Rulings
+
+- The Entry Plan's line under the price is now "for every student" (it said "free for every student"); the period is not
+  given. French: Offre Découverte, 1 €.
+- In French, words quoted from a Word document are set in « » (two tasks); the French check skips quoted text.

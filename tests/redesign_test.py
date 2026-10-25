@@ -61,6 +61,12 @@ async def reviews_view(b, errs):
     ok(await p.evaluate('location.hash') == '#reviews' and await p.locator('#reviews').is_visible(), 'Review & Contact opens #reviews')
     t = await p.inner_text('#more')
     ok('Created by Zadig Colin' in t and 'Not an official EDHEC website' in t and 'No account needed' in t, 'contact, notes and disclaimer present')
+    c = await p.evaluate("""[[...document.querySelectorAll('.links a')].map(a => [a.textContent.trim(), a.getAttribute('href').split(':')[0], Math.round(a.getBoundingClientRect().width)]),
+      (s => Math.round(s.left + s.width / 2))(document.getElementById('hubShare').getBoundingClientRect()), (s => Math.round(s.left + s.width / 2))(document.querySelector('.links a:nth-child(2)').getBoundingClientRect()),
+      (s => Math.round(s.left + s.width / 2))(document.querySelector('.contact').getBoundingClientRect())]""")
+    ok([x[0] for x in c[0]] == ['LinkedIn', 'Email', 'Instagram'] and [x[1] for x in c[0]] == ['https', 'mailto', 'https'] and len({x[2] for x in c[0]}) == 1,
+       f'contact: three links of one width, LinkedIn, Email, Instagram {c[0]}')
+    ok(abs(c[1] - c[3]) <= 1 and abs(c[2] - c[3]) <= 1, f'contact: Share with classmates centred, under the middle link {c[1:]}')
     await p.go_back(); await p.wait_for_timeout(1600)
     ok(not await p.locator('#reviews').is_visible() and await p.locator('#enterBtn').is_visible(), 'reviews_back_button: Back returns to the room')
     await ctx.close()
@@ -200,8 +206,7 @@ async def reviews_drift(b, errs):
             r = await p.evaluate("""[document.querySelectorAll('.fb-drift').length, document.querySelectorAll('.fb-rev').length,
               document.querySelectorAll('.fb-rev-copy').length, [...document.querySelectorAll('.fb-rev-copy')].every(c => c.getAttribute('aria-hidden') === 'true')]""")
             ok(r == [1, 6, 6, True], f'six reviews drift, with hidden copies that are not .fb-rev {r}')
-            await p.locator('.fb-chip', has_text='Accounting').click(); await p.wait_for_timeout(150)
-            ok(await p.locator('.fb-rev').count() == 2 and await p.locator('.fb-drift').count() == 0, 'filter by course with drift on: two still reviews')
+            ok(await p.locator('.fb-chip').count() == 0, 'no filter by course: every review in one row')
         else:
             ok(await p.locator('.fb-drift').count() == 0 and await p.evaluate("getComputedStyle(document.querySelector('.fb-lane')).overflowX") == 'auto',
                'reduced motion: the reviews sit still in a scrollable row')

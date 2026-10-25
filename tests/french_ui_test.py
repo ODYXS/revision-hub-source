@@ -15,7 +15,7 @@ LEFT = """async () => {
   const dict = await (await fetch('i18n/fr.json')).json();
   const exact = new Map(Object.entries(dict).filter(([k]) => !/\\{\\d\\}/.test(k)).map(([k, v]) => [k.replace(/\\s+/g, ' ').trim(), v]));
   const EN = /(^|[^A-Za-zÀ-ÿ'])(the|and|of|is|are|for|with|from|this|that|will|be|paid|pays|owes|owed|to|at|its|not|now|yet|per|month|months|year|years|invoice|customer|supplier|entry|Submit|Start|Next|Back|Show|Open|Close|Cancel|Score|Learn|Flashcards|Overview)(?=$|[^A-Za-zÀ-ÿ'])/;
-  const KEEP = /^(IT-4U|EDHEC|LinkedIn|WhatsApp|Instagram @zadig\\.cln|zadig\\.colin@edhec\\.com|Revision Hub|CCS|SGC|EN|FR|T\\d+|IS|BS|Score( \\d+ \\/ \\d+)?)$/;
+  const KEEP = /^(IT-4U|EDHEC|LinkedIn|WhatsApp|Instagram|Revision Hub|CCS|SGC|EN|FR|T\\d+|IS|BS|Score( \\d+ \\/ \\d+)?)$/;
   const SKIP = 'script,style,textarea,code,pre,[data-noi18n],.fb-rev p,.fb-rev-top b,.ask-msg:not(.err),.kc-hist';
   const out = new Set(), norm = s => s.replace(/\\s+/g, ' ').trim();
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -23,7 +23,7 @@ LEFT = """async () => {
   while ((n = w.nextNode())) {
     const t = norm(n.nodeValue); if (!/[A-Za-z]/.test(t) || KEEP.test(t)) continue;
     if (n.parentElement.closest(SKIP)) continue;
-    if ((exact.has(t) && exact.get(t) !== t) || EN.test(t)) out.add(t);
+    if ((exact.has(t) && exact.get(t) !== t) || EN.test(t.replace(/«[^»]*»/g, ''))) out.add(t);   // « … »: words quoted from a document
   }
   for (const el of document.querySelectorAll('[aria-label],[placeholder],[title]')) {
     if (el.closest('script,style,[data-noi18n],.fb-rev,.ask-msg')) continue;
@@ -73,6 +73,15 @@ async def main():
             if await p.locator('.result').count(): break
             await p.wait_for_selector('.tq'); await p.click('.tq-foot .btn:not(.primary)')
         await p.wait_for_selector('.result'); await p.click('.result ~ .row .btn:not(.primary)'); await p.wait_for_timeout(300); await left(p, 'excel result and corrections', seen)
+        # the Word MCQ: a task, a "find the command", a multiple choice, then the result and all the corrections
+        for qid in ('wf01', 'wm02', 'wm09'):
+            await p.evaluate("""id => { const s = JSON.parse(localStorage.getItem('bs-word-v1') || '{}'); s.runs = { mcq: { mode: 'mcq', seed: 1, ids: [], ans: [], est: 450, t0: Date.now(), done: false, picks: [], cur: id } }; localStorage.setItem('bs-word-v1', JSON.stringify(s)); }""", qid)
+            await p.goto(BASE + 'word.html#mcq'); await p.reload(); await p.wait_for_selector('.tq'); await p.wait_for_timeout(500); await left(p, 'word question ' + qid, seen)
+        await p.click('.wd-tab[data-tab="view"]'); await p.click('.wd-check[data-cmd="navPane"] input'); await p.wait_for_timeout(100); await left(p, 'word zone picked', seen)
+        for i in range(35):
+            if await p.locator('.result').count(): break
+            await p.wait_for_selector('.tq'); await p.click('.tq-foot .btn:not(.primary)')
+        await p.wait_for_selector('.result'); await p.click('.result ~ .row .btn:not(.primary)'); await p.wait_for_timeout(300); await left(p, 'word result and corrections', seen)
         await p.context.close()
         # ---------- Financial Accounting ----------
         p = await page(b)

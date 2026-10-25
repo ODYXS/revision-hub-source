@@ -57,9 +57,9 @@ Last updated {0} December {1}||Mis à jour le {0} décembre {1}
 
 # ---------- Pricing ----------
 Everything on the hub is free today. A Premium Plan is on the way.||Tout le hub est gratuit aujourd'hui. Une offre Premium est en préparation.
-Free Plan||Offre gratuite
+Entry Plan||Offre Découverte
 Premium Plan||Offre Premium
-free for every student||gratuit pour tous les étudiants
+for every student||pour tous les étudiants
 Soon||Bientôt
 price to be announced||prix bientôt annoncé
 Every course on the hub||Tous les cours du hub
@@ -67,7 +67,7 @@ Full cases, MCQs, flashcards and quizzes||Cas complets, QCM, fiches et quiz
 Ask AI: 30 questions a day||Demander à l'IA : 30 questions par jour
 Your progress saved on this device||Ta progression enregistrée sur cet appareil
 Your current plan||Ton offre actuelle
-Everything in the Free Plan||Tout ce que contient l'offre gratuite
+Everything in the Entry Plan||Tout ce que contient l'offre Découverte
 Unlimited Ask AI questions||Questions à l'IA illimitées
 Timed exam simulations with a full report||Examens blancs chronométrés avec un bilan complet
 Your progress on all your devices||Ta progression sur tous tes appareils
