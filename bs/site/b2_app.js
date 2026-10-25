@@ -13,11 +13,10 @@ function h(tag, props, ...kids) {
   for (const k of kids.flat()) if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
   return e;
 }
-const levelOf = score => (LEVELS.find(([, lo, hi]) => score >= lo && score <= hi) || LEVELS[0])[0];
 
 /* ================= storage (per-viewer convenience) ================= */
 const KEY = `bs-${APP}-v1`;
-let S = { examBest: null, mcqBest: null, cases: {} };
+let S = { examBest: null, mcqBest: null, cases: {}, runs: {}, last: {} };
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
@@ -26,8 +25,10 @@ const shell = RH.shell({ course: APP, hub: 'bs', color: APP === 'word' ? '#2b5fc
 
 /* ================= router ================= */
 const VIEWS = {};
+let cleanup = [];   // what a view leaves running (the exam clock, the emulated software)
 function go(v) { if (location.hash.slice(1) === v) render(); else location.hash = v; }
 function render() {
+  cleanup.forEach(f => f()); cleanup = [];
   let v = location.hash.slice(1); if (!VIEWS[v]) v = 'home'; window.scrollTo(0, 0);
   const app = $('#app'); app.replaceChildren();
   const node = VIEWS[v](); node.classList.add('view'); app.append(node);
@@ -46,13 +47,13 @@ VIEWS.home = function () {
       h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => go('exam') }, 'Take the exam'),
         h('button', { class: 'btn', type: 'button', onclick: () => go('mcq') }, 'Practise without a timer'))),
     h('div', { class: 'progress' },
-      stat(S.examBest != null ? `${S.examBest} / 1000` : '—', S.examBest != null ? `best exam (${levelOf(S.examBest)})` : 'best exam'),
+      stat(S.examBest != null ? `${S.examBest} / 1000` : '—', S.examBest != null ? `best exam (${ADAPT.levelOf(S.examBest)})` : 'best exam'),
       stat(S.mcqBest != null ? `${S.mcqBest} / 1000` : '—', 'best MCQ'),
       stat(`${Object.keys(S.cases).length}`, 'cases done')),
     h('div', { class: 'sheet stack' },
       h('h2', { text: 'Your score, your level' }),
-      h('p', { class: 'muted', text: 'The TOSA gives a score from 1 to 1000. The score places you on one of five levels, the one written on your certificate.' }),
-      h('ol', { class: 'levels' }, LEVELS.map(([name, lo, hi]) => h('li', null, h('b', { text: name }), h('span', { class: 'num', text: `${lo}–${hi}` }))))),
+      h('p', { class: 'muted', text: 'The TOSA gives a score from 1 to 1000, which places you on one of five levels. From 351, the certification is earned.' }),
+      h('ol', { class: 'levels' }, ADAPT.LEVELS.map(([name, lo, hi]) => h('li', null, h('b', { text: name }), h('span', { class: 'num', text: `${lo}–${hi}` }))))),
     h('div', { class: 'stack' },
       h('h2', { text: 'What the exam covers' }),
       h('div', { class: 'kgrid' }, A.domains.map(([t, d]) => h('div', { class: 'kcard' }, h('h3', { text: t }), h('p', { class: 'muted', text: d }))))),
@@ -65,10 +66,14 @@ VIEWS.home = function () {
     h('p', { class: 'official', text: 'TOSA is a certification by Isograd. This is independent practice, not an official TOSA test.' }));
 };
 
-/* ================= CASES, MCQ, EXAM: on the way ================= */
+/* ================= CASES: on the way ================= */
 const soon = (title, text) => h('section', null, h('div', { class: 'sheet stack soon' }, h('h2', { text: title }), h('p', { class: 'muted', text })));
 VIEWS.cases = () => soon('Cases are on the way', `Real tasks in ${A.name}, step by step. They arrive soon.`);
-VIEWS.mcq = () => soon('The MCQ is on the way', `35 questions in the TOSA format, without a timer, some of them tasks in ${A.name}. It arrives in the next update.`);
-VIEWS.exam = () => soon('The exam is on the way', `The full mock exam: 35 questions in 1 hour, some of them tasks in ${A.name}, then your score out of 1000. It arrives in the next update.`);
+
+/* ================= MCQ and EXAM: the full TOSA format, untimed or in 1 hour (b4_test.js) ================= */
+const ctx = { h, S, save, A, onLeave: f => cleanup.push(f) };
+const ready = typeof TEST !== 'undefined';   // a page without its emulator yet keeps the "on the way" screens
+VIEWS.mcq = () => ready ? TEST.view('mcq', ctx) : soon('The MCQ is on the way', `35 questions in the TOSA format, without a timer, some of them tasks in ${A.name}. It arrives in the next update.`);
+VIEWS.exam = () => ready ? TEST.view('exam', ctx) : soon('The exam is on the way', `The full mock exam: 35 questions in 1 hour, some of them tasks in ${A.name}, then your score out of 1000. It arrives in the next update.`);
 
 render();

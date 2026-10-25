@@ -1,0 +1,142 @@
+/* ================= the MCQ and the Exam: start, questions, result, corrections =================
+   Both are the full TOSA format (35 adaptive questions, a score out of 1000); the Exam has a 1-hour clock, the MCQ none.
+   A validated answer is final, as in the real test. The test in progress is saved after each answer (S.runs[mode]) and
+   resumes after a reload; the Exam's clock runs from its start time. TEST.view(mode, ctx) draws the tab. */
+const TEST = (() => {
+  const HOUR = 3600e3;
+  const pad = n => String(n).padStart(2, '0');
+  const clock = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return pad(Math.floor(s / 60)) + ':' + pad(s % 60); };
+  const qById = id => BANK.find(q => q.id === id);
+
+  function view(mode, X) {
+    const { h, S, save, A } = X;
+    S.runs = S.runs || {}; S.last = S.last || {};
+    const sec = h('section', { class: 'tosa' });
+    let timer = 0, handle = null;
+    const stop = () => { clearInterval(timer); if (handle) { handle.destroy(); handle = null; } };
+    X.onLeave(stop);
+    const exam = mode === 'exam';
+    const run = () => S.runs[mode];
+    const show = node => { stop(); sec.replaceChildren(node); };
+
+    /* ---------- start ---------- */
+    function startScreen() {
+      const best = exam ? S.examBest : S.mcqBest, last = S.last[mode];
+      const facts = [
+        ['35', 'questions, chosen as you go: right answers bring harder ones'],
+        [exam ? '1 h' : '—', exam ? 'to answer them all, as in the real test' : 'no timer: take the time to think'],
+        ['1000', 'points at most; the score gives your TOSA level'],
+      ];
+      return h('div', { class: 'stack' },
+        h('div', { class: 'rh-hero wide stack', id: 'hero' },
+          h('h1', { text: exam ? `The ${A.name} exam` : `The ${A.name} MCQ` }),
+          h('p', { text: exam ? 'The full mock exam, in the real format: multiple-choice questions, commands to find and tasks to do yourself in the software.' : 'The real exam\'s format without the clock: multiple-choice questions, commands to find and tasks to do yourself in the software.' }),
+          h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: begin }, exam ? 'Start the exam' : 'Start the MCQ'))),
+        h('div', { class: 'facts' }, facts.map(([v, t]) => h('div', { class: 'fact' }, h('b', { text: v }), h('span', { text: t })))),
+        h('p', { class: 'muted note', text: 'Once you validate an answer, you cannot come back to it. Corrections come at the end.' }),
+        matchMedia('(max-width: 700px), (pointer: coarse)').matches ? h('p', { class: 'muted note', text: 'The real test is taken on a computer: the tasks are easier with a mouse and a keyboard.' }) : null,
+        best != null || last ? h('div', { class: 'progress' }, best != null ? h('span', null, h('b', { text: `${best} / 1000` }), ' best') : null, last ? h('span', null, h('b', { text: `${last.score} / 1000` }), ' last time') : null,
+          last ? h('button', { class: 'btn small', type: 'button', onclick: () => show(resultScreen(last, true)) }, 'See the last corrections') : null) : null);
+    }
+    function begin() {
+      S.runs[mode] = ADAPT.start(mode); S.runs[mode].picks = []; S.runs[mode].cur = null; save(); questionScreen();
+    }
+
+    /* ---------- one question ---------- */
+    function questionScreen() {
+      const r = run(); if (!r) return show(startScreen());
+      if (exam && Date.now() - r.t0 >= HOUR) return end();
+      let q = r.cur && qById(r.cur);
+      if (!q) { q = ADAPT.next(r, BANK); if (!q) return end(); r.cur = q.id; save(); }
+      const n = r.ids.length + 1;
+      let choice = null;
+      const timeEl = exam ? h('span', { class: 'qclock', 'aria-live': 'off' }) : null;
+      const validate = h('button', { class: 'btn primary', type: 'button', disabled: q.type !== 'task', onclick: () => answer(false) }, 'Validate');
+      const skip = h('button', { class: 'btn', type: 'button', onclick: () => answer(true) }, 'Skip');
+      const chosen = h('p', { class: 'muted zone-pick', 'aria-live': 'polite' });
+      let body;
+      if (q.type === 'mcq') {
+        const opts = q.opts.map((o, k) => h('button', { class: 'opt', type: 'button', 'data-o': k, 'aria-pressed': 'false', onclick: e => {
+          choice = k; body.querySelectorAll('.opt').forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); validate.disabled = false; } },
+          h('span', { class: 'key', text: 'ABCD'[k] }), h('span', { text: o })));
+        body = h('div', { class: 'stack' }, q.fig ? figure(q.fig) : null, h('div', { class: 'opts' }, opts));
+      } else {
+        const host = h('div', { class: 'emu-host' });
+        body = h('div', { class: 'stack' }, host, q.type === 'zone' ? chosen : h('div', { class: 'row' }, h('button', { class: 'btn small ghost', type: 'button', onclick: () => handle && handle.reset() }, 'Reset the exercise')));
+        requestAnimationFrame(() => {
+          handle = EMU.mount(host, q.start || {}, { mode: q.type === 'zone' ? 'zone' : 'task', onZone: id => { choice = id; chosen.textContent = 'Your choice: ' + EMU.label(id); validate.disabled = false; } });
+          host.emu = handle;   // the page tests reach the workbook through the host element
+        });
+      }
+      function answer(skipped) {
+        let ok = false, pick = null;
+        if (!skipped) {
+          if (q.type === 'mcq') { pick = choice; ok = choice === q.ok; }
+          else if (q.type === 'zone') { pick = choice; ok = [].concat(q.cmd).includes(choice); }
+          else { handle.commit(); const res = EMU.check(handle.model(), q.checks); ok = res.ok; pick = ok ? 'done' : 'not done'; }
+        }
+        ADAPT.answer(r, q, ok); r.picks.push(pick); r.cur = null; save();
+        if (r.ids.length >= ADAPT.N) end(); else questionScreen();
+      }
+      const node = h('div', { class: 'tq stack', 'data-q': q.id },
+        h('div', { class: 'tq-head' }, h('span', { class: 'qn', text: `Question ${n} / ${ADAPT.N}` }), h('span', { class: 'qd muted', text: A.domains[q.dom][0] }), timeEl,
+          h('button', { class: 'btn small ghost quit', type: 'button', onclick: () => { if (confirm(uiT(exam ? 'End the exam now? The questions left will count as wrong.' : 'End the MCQ now? The questions left will count as wrong.'))) end(); } }, 'End the test')),
+        h('div', { class: 'tq-q' }, h('span', { class: 'tq-kind', text: q.type === 'task' ? 'Task' : q.type === 'zone' ? 'Find the command' : 'Multiple choice' }), h('p', { class: 'tq-text', text: q.q })),
+        body,
+        h('div', { class: 'tq-foot' }, skip, validate));
+      show(node);
+      if (exam) { const tick = () => { const left = HOUR - (Date.now() - r.t0); timeEl.textContent = clock(left); timeEl.classList.toggle('low', left < 5 * 60e3); if (left <= 0) end(); }; tick(); timer = setInterval(tick, 1000); }
+    }
+    function figure(fig) {   // a small sheet drawn read-only, for questions about what a formula returns
+      const wb = XLM.book(fig), s = XLM.cur(wb), lang = document.documentElement.lang === 'fr' ? 'fr' : 'en';
+      const rows = []; for (let r = 0; r < s.rows; r++) { const tds = []; for (let c = 0; c < s.cols; c++) { const ref = XLM.refName(r, c), cell = s.cells[ref]; tds.push(h('td', { class: typeof XLM.value(wb, ref) === 'number' ? 'num' : null, text: cell && cell.f != null && fig.showFormulas ? XLM.formulaText(wb, ref, lang) : XLM.display(wb, ref, lang) })); } rows.push(h('tr', null, h('th', { text: r + 1 }), tds)); }
+      return h('div', { class: 'tw fig', 'data-noi18n': fig.noi18n ? '' : null }, h('table', { class: 'figgrid' }, h('thead', null, h('tr', null, h('th'), [...Array(s.cols)].map((_, c) => h('th', { text: XLM.colName(c) })))), h('tbody', null, rows)));
+    }
+
+    /* ---------- the end ---------- */
+    function end() {
+      const r = run(); if (!r) return show(startScreen());
+      ADAPT.finish(r); const res = ADAPT.score(r, BANK);
+      const rec = Object.assign(res, { mode, ids: r.ids, ans: r.ans, picks: r.picks, used: Math.min(HOUR, Date.now() - r.t0), date: Date.now() });
+      S.last[mode] = rec; if (exam) S.examBest = Math.max(S.examBest || 0, res.score); else S.mcqBest = Math.max(S.mcqBest || 0, res.score);
+      S.runs[mode] = null; save(); show(resultScreen(rec));
+    }
+    function resultScreen(rec, old) {
+      const pct = v => Math.max(0, Math.min(100, (v - 1) / 999 * 100));
+      const scale = h('div', { class: 'scale', role: 'img', 'aria-label': `${rec.score} out of 1000` },
+        ADAPT.LEVELS.map(([name, lo, hi]) => h('div', { class: 'seg' + (name === rec.level ? ' on' : ''), style: `flex:${hi - lo + 1}` }, h('span', { text: name }), h('small', { class: 'num', text: `${lo}–${hi}` }))),
+        h('i', { class: 'mark', style: `left:${pct(rec.score)}%` }));
+      const doms = h('div', { class: 'doms' }, A.domains.map(([name], d) => h('div', { class: 'dom' }, h('span', { text: name }), h('div', { class: 'bar' }, h('i', { style: `width:${rec.domains[d] || 0}%` })), h('b', { class: 'num', text: rec.domains[d] == null ? '—' : rec.domains[d] + ' %' }))));
+      const list = h('ol', { class: 'review', hidden: true }, rec.ids.map((id, k) => reviewItem(qById(id), rec.ans[k], rec.picks[k], k)));
+      const toggle = h('button', { class: 'btn', type: 'button', onclick: () => { list.hidden = !list.hidden; toggle.textContent = list.hidden ? 'See the corrections' : 'Hide the corrections'; } }, 'See the corrections');
+      return h('div', { class: 'stack' },
+        h('div', { class: 'rh-hero wide stack result', id: 'hero' },
+          h('p', { class: 'muted', text: old ? (exam ? 'Your last exam' : 'Your last MCQ') : exam ? 'Exam finished' : 'MCQ finished' }),
+          h('h1', null, h('span', { class: 'num', text: String(rec.score) }), h('small', { text: ' / 1000' })),
+          h('p', { class: 'lvl', text: `Level: ${rec.level}` }),
+          h('p', { class: 'muted', text: rec.certified ? 'At the real test, this score earns the certification (351 and above).' : 'Below 351: at the real test, a certificate of completion instead of the certification.' }),
+          scale),
+        h('div', { class: 'sheet stack' }, h('h2', { text: 'By domain' }), doms,
+          h('p', { class: 'muted', text: `${rec.right} right answers out of ${ADAPT.N}` + (exam ? ` · time used ${clock(rec.used)}` : '') })),
+        h('div', { class: 'row center' }, toggle, h('button', { class: 'btn primary', type: 'button', onclick: begin }, exam ? 'Take another exam' : 'Take another MCQ')),
+        list);
+    }
+    function reviewItem(q, ok, pick, k) {
+      if (!q) return null;
+      let yours = '', right = '';
+      if (q.type === 'mcq') { yours = pick == null ? 'Skipped' : q.opts[pick]; right = q.opts[q.ok]; }
+      else if (q.type === 'zone') { yours = pick == null ? 'Skipped' : EMU.label(pick); right = [].concat(q.cmd).map(EMU.label).join(' / '); }
+      else { yours = pick == null ? 'Skipped' : ok ? 'Done right' : 'Not done as asked'; }
+      return h('li', { class: 'rv ' + (ok ? 'ok' : 'ko') },
+        h('div', { class: 'rv-head' }, h('span', { class: 'pill ' + (ok ? 'ok' : 'err'), text: ok ? '✓ right' : '✗ wrong' }), h('span', { class: 'muted', text: `${k + 1} · ${A.domains[q.dom][0]} · ${ADAPT.LEVELS[q.lvl][0]}` })),
+        h('p', { class: 'rv-q', text: q.q }),
+        h('p', null, h('span', { class: 'muted', text: 'Your answer: ' }), yours),
+        right ? h('p', null, h('span', { class: 'muted', text: 'The answer: ' }), h('b', { text: right })) : null,
+        h('p', { class: 'rv-why', text: q.why }));
+    }
+
+    if (run()) questionScreen(); else show(startScreen());
+    return sec;
+  }
+  return { view };
+})();

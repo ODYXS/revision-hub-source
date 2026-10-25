@@ -62,6 +62,17 @@ async def main():
         for site in ('word.html', 'excel.html'):
             for v in ('', '#cases', '#mcq', '#exam'):
                 await p.goto(BASE + site + v); await p.wait_for_timeout(700); await left(p, site + v, seen)
+        # the Excel MCQ: a task, a "find the command", a multiple choice, then the result and all the corrections
+        p.on('dialog', lambda d: asyncio.ensure_future(d.accept()))
+        for qid in ('xf10', 'xm09', 'xe07'):
+            await p.evaluate("""id => { const s = JSON.parse(localStorage.getItem('bs-excel-v1') || '{}'); s.runs = { mcq: { mode: 'mcq', seed: 1, ids: [], ans: [], est: 450, t0: Date.now(), done: false, picks: [], cur: id } }; localStorage.setItem('bs-excel-v1', JSON.stringify(s)); }""", qid)
+            await p.goto(BASE + 'excel.html#mcq'); await p.reload(); await p.wait_for_selector('.tq'); await p.wait_for_timeout(500); await left(p, 'excel question ' + qid, seen)
+        await p.click('.xl-tab[data-tab="view"]'); await p.click('.xl-cmd[data-cmd="freeze"]'); await p.click('.xl-mi[data-cmd="freeze:freezeTop"]')
+        await p.wait_for_timeout(100); await left(p, 'excel zone picked', seen)
+        for i in range(35):
+            if await p.locator('.result').count(): break
+            await p.wait_for_selector('.tq'); await p.click('.tq-foot .btn:not(.primary)')
+        await p.wait_for_selector('.result'); await p.click('.result ~ .row .btn:not(.primary)'); await p.wait_for_timeout(300); await left(p, 'excel result and corrections', seen)
         await p.context.close()
         # ---------- Financial Accounting ----------
         p = await page(b)

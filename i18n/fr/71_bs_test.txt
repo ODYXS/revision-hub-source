@@ -1,0 +1,57 @@
+# French dictionary, part 7b: the TOSA MCQ and Exam screens (bs/site/b4_test.js), shared by Word and Excel.
+
+# ---------- start ----------
+The {0} exam||L'examen {0}
+The {0} MCQ||Le QCM {0}
+The full mock exam, in the real format: multiple-choice questions, commands to find and tasks to do yourself in the software.||L'examen blanc complet, au vrai format : des questions à choix multiple, des commandes à trouver et des tâches à faire toi-même dans le logiciel.
+The real exam's format without the clock: multiple-choice questions, commands to find and tasks to do yourself in the software.||Le format de l'examen, sans le chrono : des questions à choix multiple, des commandes à trouver et des tâches à faire toi-même dans le logiciel.
+Start the exam||Commencer l'examen
+Start the MCQ||Commencer le QCM
+questions, chosen as you go: right answers bring harder ones||questions, choisies au fil du test : les bonnes réponses en amènent de plus difficiles
+1 h||1 h
+to answer them all, as in the real test||pour toutes y répondre, comme au vrai test
+no timer: take the time to think||pas de chrono : prends le temps de réfléchir
+points at most; the score gives your TOSA level||points au maximum ; le score donne ton niveau TOSA
+Once you validate an answer, you cannot come back to it. Corrections come at the end.||Une fois une réponse validée, tu ne peux plus y revenir. Les corrections arrivent à la fin.
+The real test is taken on a computer: the tasks are easier with a mouse and a keyboard.||Le vrai test se passe sur ordinateur : les tâches sont plus faciles avec une souris et un clavier.
+best||meilleur score
+last time||la dernière fois
+See the last corrections||Voir les dernières corrections
+
+# ---------- a question ----------
+Question {0} / {1}||Question {0} / {1}
+Task||Tâche
+Find the command||Trouve la commande
+Multiple choice||Choix multiple
+Validate||Valider
+Skip||Passer
+End the test||Terminer le test
+Reset the exercise||Réinitialiser l'exercice
+Your choice: {0}||Ton choix : {0}
+End the exam now? The questions left will count as wrong.||Terminer l'examen maintenant ? Les questions restantes compteront comme fausses.
+End the MCQ now? The questions left will count as wrong.||Terminer le QCM maintenant ? Les questions restantes compteront comme fausses.
+
+# ---------- the result and the corrections ----------
+Exam finished||Examen terminé
+MCQ finished||QCM terminé
+Your last exam||Ton dernier examen
+Your last MCQ||Ton dernier QCM
+/ 1000||/ 1000
+Level: {0}||Niveau : {0}
+{0} out of 1000||{0} sur 1000
+At the real test, this score earns the certification (351 and above).||Au vrai test, ce score donne la certification (351 et plus).
+Below 351: at the real test, a certificate of completion instead of the certification.||Sous 351 : au vrai test, une attestation de passage au lieu de la certification.
+By domain||Par domaine
+{0} right answers out of {1}||{0} bonnes réponses sur {1}
+time used {0}||temps utilisé {0}
+See the corrections||Voir les corrections
+Hide the corrections||Masquer les corrections
+Take another exam||Repasser un examen
+Take another MCQ||Refaire un QCM
+✓ right||✓ juste
+✗ wrong||✗ faux
+Your answer:||Ta réponse :
+The answer:||La réponse :
+Skipped||Passée
+Done right||Faite correctement
+Not done as asked||Pas faite comme demandé

@@ -12,7 +12,8 @@ import os, pathlib, re, socket, subprocess, sys, time
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PORT = 8766
-SUITES = ['full_cases_test.py', 'reviews_survey_test.py', 'ask_ai_test.py', 'tabs_smoke_test.py', 'redesign_test.py', 'course_shell_test.py', 'french_ui_test.py']
+NODE_SUITES = ['bs_adapt_test.js', 'bs_excel_test.js', 'bs_xbank_test.js']
+SUITES = ['full_cases_test.py', 'reviews_survey_test.py', 'ask_ai_test.py', 'tabs_smoke_test.py', 'redesign_test.py', 'course_shell_test.py', 'bs_ui_test.py', 'french_ui_test.py']
 ENV = dict(os.environ, PYTHONUTF8='1', BASE=f'http://localhost:{PORT}/')
 
 def i18n_on():
@@ -57,6 +58,13 @@ def main():
         ok = 'ALL OK' in r.stdout
         print(f"{'OK  ' if ok else 'FAIL'} fullcase_data_test.js  (10 case keys balance, accounts allowed)")
         if not ok: print(r.stdout[-2000:], r.stderr[-1000:]); total_fail += 1
+    # Business Software: the Excel and Word engines, the adaptive score and the question banks (Node, no browser)
+    for name in NODE_SUITES:
+        if not pick(name): continue
+        r = subprocess.run(['node', 'tests/' + name], cwd=ROOT, capture_output=True, text=True, encoding='utf-8', errors='replace')
+        last = (r.stdout.strip().splitlines() or [''])[-1]
+        print(f"{'OK  ' if r.returncode == 0 else 'FAIL'} {name}  {last}")
+        if r.returncode: print('\n'.join(l for l in r.stdout.splitlines() if l.startswith('FAIL'))[-3000:], r.stderr[-1000:]); total_fail += 1
     for name in SUITES:
         if not pick(name): continue
         if name == 'french_ui_test.py' and not i18n_on():

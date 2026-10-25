@@ -1,0 +1,99 @@
+/* Excel, emulated: an Office-like window in the page (light by Day, Excel's dark theme by Night). Words and simple marks,
+   none of Microsoft's icons. */
+.xl{--x-bg:#f3f3f3;--x-panel:#ffffff;--x-ink:#1f1f1f;--x-muted:#5e5e5e;--x-line:#d4d4d4;--x-grid:#e1e1e1;--x-head:#f0f0f0;--x-headhl:#d3e7da;--x-cell:#ffffff;
+  --x-green:#217346;--x-sel:rgba(33,115,70,.12);--x-hover:#e6e6e6;--x-pop:#ffffff;
+  position:relative;display:flex;flex-direction:column;min-width:0;border-radius:12px;overflow:hidden;background:var(--x-bg);color:var(--x-ink);
+  font:13px/1.3 'Segoe UI',system-ui,-apple-system,sans-serif;box-shadow:0 0 0 1px var(--x-line), 0 18px 40px -24px rgba(0,0,0,.5);user-select:none;-webkit-user-select:none}
+html[data-mood="night"] .xl{--x-bg:#262626;--x-panel:#2f2f2f;--x-ink:#f0f0f0;--x-muted:#b4b4b4;--x-line:#444;--x-grid:#3c3c3c;--x-head:#333;--x-headhl:#2c4d39;--x-cell:#1f1f1f;
+  --x-sel:rgba(80,190,120,.2);--x-hover:#3a3a3a;--x-pop:#2f2f2f}
+.xl button,.xl input,.xl select{font:inherit;color:inherit}
+.xl-title{display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--x-green);color:#fff;font-size:12px}
+.xl-mark{width:14px;height:14px;border-radius:3px;background:rgba(255,255,255,.85)}
+.xl-tabs{display:flex;gap:2px;padding:4px 8px 0;background:var(--x-bg);overflow-x:auto;scrollbar-width:none}
+.xl-tabs::-webkit-scrollbar{display:none}
+.xl-tab{border:0;background:none;padding:6px 10px 7px;border-radius:6px 6px 0 0;cursor:pointer;white-space:nowrap;color:var(--x-ink)}
+.xl-tab.file{background:var(--x-green);color:#fff;border-radius:6px;margin:0 4px 4px 0;padding:4px 10px}
+.xl-tab[aria-selected="true"]:not(.file){background:var(--x-panel);box-shadow:inset 0 -2px 0 var(--x-green);font-weight:600}
+.xl-tab:hover:not([aria-selected="true"]):not(.file){background:var(--x-hover)}
+.xl-ribbon{display:flex;gap:0;align-items:stretch;padding:6px 6px 2px;background:var(--x-panel);border-bottom:1px solid var(--x-line);overflow-x:auto;overscroll-behavior-x:contain}
+.xl-group{display:flex;flex-direction:column;justify-content:space-between;padding:0 8px;border-right:1px solid var(--x-line);flex:none;max-width:420px}
+.xl-gitems{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,24px);gap:2px 3px;align-items:center;justify-items:start}   /* as in Excel: three rows, more commands go to a new column */
+.xl-glabel{font-size:11px;color:var(--x-muted);text-align:center;padding:2px 0 1px;white-space:nowrap}
+.xl-cmd{border:1px solid transparent;background:none;border-radius:4px;padding:2px 7px;cursor:pointer;white-space:nowrap;font-size:12px;color:var(--x-ink);position:relative}
+.xl-cmd.big{grid-row:span 3;align-self:stretch;padding:4px 10px;font-weight:600}
+.xl-cmd.menu::after{content:" ▾";font-size:9px;color:var(--x-muted)}
+.xl-cmd:hover{background:var(--x-hover);border-color:var(--x-line)}
+.xl-cmd.on{background:var(--x-headhl);border-color:var(--x-green)}
+.xl-cmd[data-cmd="fill"],.xl-cmd[data-cmd="fontColor"]{box-shadow:inset 0 -3px 0 var(--sw,transparent)}
+.xl-glyph{display:inline-block;min-width:14px;text-align:center;font-family:Georgia,serif;font-size:14px}
+.xl-glyph.italic{font-style:italic}.xl-glyph.underline{text-decoration:underline}
+.xl-sel{border:1px solid var(--x-line);border-radius:4px;background:var(--x-cell);padding:2px 4px;font-size:12px;max-width:150px}
+.xl-sel.small{max-width:70px}
+.xl-check{display:flex;align-items:center;gap:5px;padding:3px 6px;font-size:12px;cursor:pointer}
+.xl.zone .xl-cmd.picked,.xl.zone .xl-check.picked{outline:2px solid #e8a300;outline-offset:1px}
+.xl-fbar{display:flex;align-items:center;gap:6px;padding:4px 8px;background:var(--x-panel);border-bottom:1px solid var(--x-line)}
+.xl-name{width:84px;border:1px solid var(--x-line);border-radius:3px;padding:3px 6px;background:var(--x-cell);font-size:12px}
+.xl-fxl{font-style:italic;color:var(--x-muted);padding:0 4px;border-left:1px solid var(--x-line);border-right:1px solid var(--x-line)}
+.xl-fx{flex:1;min-width:0;border:1px solid var(--x-line);border-radius:3px;padding:3px 6px;background:var(--x-cell);font-family:Consolas,'Cascadia Mono',monospace;font-size:12.5px;user-select:text;-webkit-user-select:text}
+.xl-gridwrap{position:relative;overflow:auto;max-height:min(420px,56vh);background:var(--x-cell);outline:none;touch-action:pan-x pan-y;overscroll-behavior:contain}
+.xl-gridwrap:focus-visible{box-shadow:inset 0 0 0 2px var(--x-green)}
+.xl-grid{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:calc(13px * var(--z,1));width:max-content}
+.xl-grid th{position:sticky;background:var(--x-head);color:var(--x-muted);font-weight:400;font-size:11.5px;border-right:1px solid var(--x-line);border-bottom:1px solid var(--x-line);height:22px;z-index:2;cursor:default}
+.xl-grid thead th{top:0;z-index:3}
+.xl-grid th.xl-rh{left:0;text-align:center;padding:0 4px}
+.xl-grid th.xl-corner{left:0;z-index:4}
+.xl-grid th.hl{background:var(--x-headhl);color:var(--x-ink);box-shadow:inset 0 -2px 0 var(--x-green)}
+.xl-grid th.xl-rh.hl{box-shadow:inset -2px 0 0 var(--x-green)}
+.xl-grid th.xl-rh.filtered{color:#1f5fbf}
+.xl-grid thead th.fz{z-index:4}
+.xl-grid tr.fzr td,.xl-grid tr.fzr th{position:sticky;top:var(--top);z-index:2;background:var(--x-cell)}
+.xl-grid tr.fzr th{background:var(--x-head)}
+.xl-grid td.fzc{position:sticky;z-index:1;background:var(--x-cell)}
+.xl-grid tr:last-child.fzr td,.xl-grid tr.fzr+tr:not(.fzr) td{box-shadow:inset 0 1px 0 #6b6b6b}
+.xl-c{height:calc(24px * var(--z,1));padding:0 4px;border-right:1px solid var(--x-grid);border-bottom:1px solid var(--x-grid);white-space:nowrap;overflow:hidden;text-overflow:clip;vertical-align:bottom;position:relative;cursor:cell}
+.nogrid .xl-c{border-color:transparent}
+.xl-c.num{text-align:right}.xl-c.err{text-align:center;color:#c00000}
+.xl-c.b{font-weight:700}.xl-c.i{font-style:italic}.xl-c.u .xl-v{text-decoration:underline}
+.xl-c.wrap{white-space:normal;line-height:1.2}
+.xl-c.al-left{text-align:left}.xl-c.al-center{text-align:center}.xl-c.al-right{text-align:right}
+.xl-c.bd-all{box-shadow:inset 0 0 0 1px #333}
+.xl-c.bd-outside{box-shadow:inset 0 0 0 1px #333}
+.xl-c.total{border-top:3px double #4472c4;font-weight:700}
+.xl-c.in{background-color:var(--x-sel)}
+.xl-c.tb-h{background:#4472c4;color:#fff;font-weight:700}.xl-c.tb-a{background:#d9e1f2;color:#1f1f1f}.xl-c.tb-b{background:#fff;color:#1f1f1f}
+html[data-mood="night"] .xl-c.tb-a{background:#2b3a55;color:#f0f0f0}html[data-mood="night"] .xl-c.tb-b{background:#1f1f1f;color:#f0f0f0}
+.xl-fbtn{position:absolute;right:1px;bottom:1px;width:16px;height:16px;border:1px solid #9a9a9a;border-radius:2px;background:#fff;color:#333;font-size:10px;line-height:1;padding:0;cursor:pointer}
+.xl-fbtn.on{background:#d9e1f2;color:#1f5fbf}
+.xl-layer{position:absolute;left:0;top:0;pointer-events:none}
+.xl-selbox{position:absolute;border:2px solid var(--x-green);margin:-1px 0 0 -1px;pointer-events:none}
+.xl-selbox.clip{border-style:dashed}
+.xl-handle{position:absolute;width:8px;height:8px;background:var(--x-green);border:1px solid #fff;pointer-events:auto;cursor:crosshair;touch-action:none}
+@media (pointer:coarse){.xl-handle{width:14px;height:14px;margin:-3px 0 0 -3px;border-radius:50%}}
+.xl-fillbox{position:absolute;border:1px dashed #555;pointer-events:none}
+.xl-editor{position:absolute;pointer-events:auto;border:2px solid var(--x-green);padding:0 3px;background:var(--x-cell);color:var(--x-ink);font:inherit;font-size:13px;outline:none;z-index:5;margin:-1px 0 0 -1px;user-select:text;-webkit-user-select:text}
+.xl-chartbox{position:absolute;width:300px;pointer-events:auto;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.xl-chart{display:block;width:300px;height:190px}
+.xl-sheets{display:flex;gap:2px;padding:3px 8px;background:var(--x-bg);border-top:1px solid var(--x-line);overflow-x:auto}
+.xl-stab{border:0;background:none;padding:4px 12px;cursor:pointer;border-radius:0 0 4px 4px;color:var(--x-ink)}
+.xl-stab.on{background:var(--x-cell);color:var(--x-green);font-weight:600;box-shadow:inset 0 -2px 0 var(--x-green)}
+.xl-stab.add{color:var(--x-muted);font-size:15px;padding:2px 10px}
+.xl-stab .xl-in{width:90px}
+.xl-status{display:flex;justify-content:space-between;gap:12px;padding:3px 10px;background:var(--x-green);color:#fff;font-size:11.5px;white-space:nowrap;overflow:hidden}
+.xl-pop{position:absolute;z-index:20;background:var(--x-pop);color:var(--x-ink);border:1px solid var(--x-line);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.25);padding:4px;min-width:180px;max-width:min(420px,calc(100% - 8px))}
+.xl-pop.menu{display:flex;flex-direction:column}
+.xl-mi{border:0;background:none;text-align:left;padding:6px 10px;border-radius:4px;cursor:pointer;white-space:nowrap;color:var(--x-ink)}
+.xl-mi:hover,.xl-mi:focus-visible{background:var(--x-hover);outline:none}
+.xl-pop.dlg{padding:12px;width:340px}
+.xl-dlg-t{font-weight:600;margin-bottom:8px}
+.xl-dlg-c{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.xl-dlg-c.list{max-height:200px;overflow:auto}
+.xl-dlg-b{display:flex;justify-content:flex-end;gap:6px}
+.xl-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.xl-in{border:1px solid var(--x-line);border-radius:4px;padding:4px 6px;background:var(--x-cell);min-width:0;width:110px;user-select:text;-webkit-user-select:text}
+.xl-in.wide{width:100%}
+.xl-btn{border:1px solid var(--x-line);border-radius:4px;background:var(--x-panel);padding:5px 14px;cursor:pointer}
+.xl-btn.main{background:var(--x-green);border-color:var(--x-green);color:#fff}
+.xl-fnlist{display:flex;flex-direction:column;max-height:180px;overflow:auto;border:1px solid var(--x-line);border-radius:4px}
+.xl-toast{position:absolute;left:50%;bottom:44px;translate:-50% 8px;background:#333;color:#fff;padding:6px 12px;border-radius:6px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .25s,translate .25s}
+.xl-toast.on{opacity:1;translate:-50% 0}
+@media (max-width:600px){.xl-gridwrap{max-height:52vh}.xl-pop.dlg{width:calc(100% - 16px)}}
