@@ -180,3 +180,23 @@ All suites were green on the reviewer's own build; Playwright probes at 360-1280
 - Enter Training plays Enter course's click: the button squashes and bounces, the iridescent ring and the droplets fly off, the
   liquid ring runs through the room; the view lifts away fading and blurring (as the hub's controls do), then the training
   rises in.
+
+## October 24–25: the TOSA MCQ and Exam for Excel
+
+### Decided with the user
+
+- MCQ and Exam are both the full TOSA format (35 adaptive questions, score out of 1000); the Exam has a 1-hour clock.
+- Word and Excel follow the site's language (formulas typed in either language).
+- The Excel tasks open in Univer, a real spreadsheet; the 7 tasks its free version cannot do became questions; "find the
+  command" keeps the copy of Excel's ribbon; Word stays built-in.
+- A note on every task, on the start pages and on the Overview says the software is emulated and not every function works.
+
+### Rulings
+
+- Univer 1.0.4 (10 October), not 1.2.0 (three days old): the newest version that has had two weeks. Exact versions pinned.
+- Univer's "grid" ribbon (commands in groups on two rows, like Excel's) rather than "classic": in the page's 1060 px the
+  classic one hid half the commands in an overflow menu.
+- Values loaded into Univer carry their type, or it sorts numbers as text (140 before 60).
+- A fill counts as yellow by its colour (Univer's palette differs from Excel's #FFFF00).
+- The levels use the blueprint's official English names (Beginner, Basic, Productive, Advanced, Expert) and the domains its
+  four official names per software.

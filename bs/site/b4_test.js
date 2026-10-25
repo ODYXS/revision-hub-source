@@ -34,6 +34,7 @@ const TEST = (() => {
           h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: begin }, exam ? 'Start the exam' : 'Start the MCQ'))),
         h('div', { class: 'facts' }, facts.map(([v, t]) => h('div', { class: 'fact' }, h('b', { text: v }), h('span', { text: t })))),
         h('p', { class: 'muted note', text: 'Once you validate an answer, you cannot come back to it. Corrections come at the end.' }),
+        h('p', { class: 'emu-note center', text: A.emulated.intro }),
         matchMedia('(max-width: 700px), (pointer: coarse)').matches ? h('p', { class: 'muted note', text: 'The real test is taken on a computer: the tasks are easier with a mouse and a keyboard.' }) : null,
         best != null || last ? h('div', { class: 'progress' }, best != null ? h('span', null, h('b', { text: `${best} / 1000` }), ' best') : null, last ? h('span', null, h('b', { text: `${last.score} / 1000` }), ' last time') : null,
           last ? h('button', { class: 'btn small', type: 'button', onclick: () => show(resultScreen(last, true)) }, 'See the last corrections') : null) : null);
@@ -62,18 +63,21 @@ const TEST = (() => {
         body = h('div', { class: 'stack' }, q.fig ? figure(q.fig) : null, h('div', { class: 'opts' }, opts));
       } else {
         const host = h('div', { class: 'emu-host' });
-        body = h('div', { class: 'stack' }, host, q.type === 'zone' ? chosen : h('div', { class: 'row' }, h('button', { class: 'btn small ghost', type: 'button', onclick: () => handle && handle.reset() }, 'Reset the exercise')));
+        body = h('div', { class: 'stack' }, host, h('p', { class: 'emu-note', text: A.emulated[q.type === 'zone' ? 'zone' : 'task'] }),
+          q.type === 'zone' ? chosen : h('div', { class: 'row' }, h('button', { class: 'btn small ghost', type: 'button', onclick: () => handle && handle.reset() }, 'Reset the exercise')));
         requestAnimationFrame(() => {
-          handle = EMU.mount(host, q.start || {}, { mode: q.type === 'zone' ? 'zone' : 'task', onZone: id => { choice = id; chosen.textContent = 'Your choice: ' + EMU.label(id); validate.disabled = false; } });
+          // a task opens in the real spreadsheet when the page has one (Excel: Univer); a "find the command" in the emulated ribbon
+          handle = q.type === 'task' && typeof XLU !== 'undefined' ? XLU.mount(host, q.start || {})
+            : EMU.mount(host, q.start || {}, { mode: q.type === 'zone' ? 'zone' : 'task', onZone: id => { choice = id; chosen.textContent = 'Your choice: ' + EMU.label(id); validate.disabled = false; } });
           host.emu = handle;   // the page tests reach the workbook through the host element
         });
       }
-      function answer(skipped) {
+      async function answer(skipped) {
         let ok = false, pick = null;
         if (!skipped) {
           if (q.type === 'mcq') { pick = choice; ok = choice === q.ok; }
           else if (q.type === 'zone') { pick = choice; ok = [].concat(q.cmd).includes(choice); }
-          else { handle.commit(); const res = EMU.check(handle.model(), q.checks); ok = res.ok; pick = ok ? 'done' : 'not done'; }
+          else { validate.disabled = true; if (handle.ready) await handle.ready; await handle.commit(); const res = EMU.check(handle.model(), q.checks); ok = res.ok; pick = ok ? 'done' : 'not done'; }
         }
         ADAPT.answer(r, q, ok); r.picks.push(pick); r.cur = null; save();
         if (r.ids.length >= ADAPT.N) end(); else questionScreen();

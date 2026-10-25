@@ -1,6 +1,6 @@
 """Build the hostable website folder: index.html (hub) + ccs.html + sgc.html + accounting.html + word.html + excel.html
 
-Usage: python build_site.py   (needs Python 3.10+ and Node.js on PATH)
+Usage: python build_site.py   (needs Python 3.10+, Node.js on PATH and `npm install` done once: the build bundles Univer)
 Output: website/revision-hub/  = exactly what goes to the GitHub repo that Netlify deploys.
         website/revision-hub.zip = the same folder zipped (for drag-and-drop uploads).
 A .git folder inside website/revision-hub/ is kept, so that folder can be a clone of the GitHub repo.
@@ -29,7 +29,7 @@ SITES = [
   ('word.html', 'bs/site/b_head.html', ['bs/site/b1_data.js', 'bs/site/b3_adapt.js', 'bs/site/b2_app.js'],
    'Word for the TOSA: questions and tasks in a Word that runs in the browser, in the format of the exam (35 questions, 1 hour).', '%232b5fc4', 'W',
    {'APP': 'word', 'NAME': 'Word', 'COLOR': '#2b5fc4', 'EMU_CSS': ''}),
-  ('excel.html', 'bs/site/b_head.html', ['bs/site/' + x for x in ['b1_data.js', 'b3_adapt.js', 'x1_engine.js', 'x2_ui.js', 'x3_bank.js', 'b4_test.js', 'b2_app.js']],
+  ('excel.html', 'bs/site/b_head.html', ['bs/site/' + x for x in ['b1_data.js', 'b3_adapt.js', 'x1_engine.js', 'x2_ui.js', 'x3_bank.js', 'x4_univer.js', 'b4_test.js', 'b2_app.js']],
    'Excel for the TOSA: questions and tasks in an Excel that runs in the browser, in the format of the exam (35 questions, 1 hour).', '%23107c41', 'X',
    {'APP': 'excel', 'NAME': 'Excel', 'COLOR': '#107c41', 'EMU_CSS': (ROOT / 'bs' / 'site' / 'xl.css').read_text(encoding='utf-8')}),
 ]
@@ -114,6 +114,13 @@ def build():
     (OUT / 'package.json').write_text(PACKAGE_JSON, encoding='utf-8', newline='\n')
     shutil.copy(ROOT / 'fb' / 'reviews-admin.html', PUB / 'reviews-admin.html')
     subprocess.run(['node', str(ROOT / 'ask' / 'kb_build.js'), str(FN / 'kb.mjs')], check=True)
+    # Univer (Apache-2.0), the spreadsheet of the Excel tasks: bundled from node_modules (npm install), served from the site
+    # itself (no CDN), loaded by excel.html only when a task needs it
+    VEND = PUB / 'vendor'; VEND.mkdir()
+    subprocess.run(['node', str(ROOT / 'node_modules' / 'esbuild' / 'bin' / 'esbuild'), str(ROOT / 'bs' / 'univer' / 'entry.js'), '--bundle', '--minify', '--format=iife', '--target=es2020',
+                    '--define:process.env.NODE_ENV="production"', '--log-level=warning', '--legal-comments=none', f'--outfile={VEND / "univer.js"}'], check=True, cwd=ROOT)
+    (VEND / 'univer-LICENSE.txt').write_text('Univer (https://github.com/dream-num/univer), bundled in univer.js and univer.css.\n\n'
+        + (ROOT / 'node_modules' / '@univerjs' / 'core' / 'LICENSE').read_text(encoding='utf-8'), encoding='utf-8', newline='\n')
     for out, head, js, desc, color, letter, *fill in SITES:
         h = (ROOT / head).read_text(encoding='utf-8'); code = ''.join((ROOT / f).read_text(encoding='utf-8') for f in js)
         for k, v in (fill[0] if fill else {}).items(): h = h.replace('{{' + k + '}}', v); code = code.replace('{{' + k + '}}', v)

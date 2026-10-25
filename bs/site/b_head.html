@@ -95,6 +95,10 @@ main{padding-top:22px}
 .opt[aria-pressed="true"] .key{background:var(--accent-fill);color:#fff;box-shadow:none}
 .emu-host{min-width:0}
 .zone-pick{min-height:1.5em}
+/* emulated software: said plainly under the window, on the start page and on the Overview */
+.emu-note{display:flex;gap:10px;align-items:flex-start;margin:0;padding:10px 14px;border-radius:12px;background:var(--accent-soft);color:var(--ink);font-size:.9rem;line-height:1.45}
+.emu-note::before{content:"i";flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:600 .78rem/1 var(--f-display);color:#fff;background:var(--accent-fill);margin-top:1px}
+.emu-note.center{max-width:720px;align-self:center;margin-inline:auto}
 .tq-foot{display:flex;justify-content:flex-end;gap:8px;position:sticky;bottom:12px;z-index:25;pointer-events:none}
 .tq-foot .btn{pointer-events:auto;box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--rule), 0 10px 26px -10px rgba(0,0,0,.45)}
 .tq-foot .btn:not(.primary){background:var(--sheet)}

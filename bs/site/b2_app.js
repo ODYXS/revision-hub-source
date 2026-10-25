@@ -63,6 +63,7 @@ VIEWS.home = function () {
         h('div', { class: 'kcard' }, h('h3', { text: 'Cases' }), h('p', { class: 'muted', text: `Real tasks in ${A.name}, step by step.` })),
         h('div', { class: 'kcard' }, h('h3', { text: 'MCQ' }), h('p', { class: 'muted', text: 'The exam format without a timer: 35 questions, some of them tasks in the software.' })),
         h('div', { class: 'kcard' }, h('h3', { text: 'Exam' }), h('p', { class: 'muted', text: 'The full mock exam: 35 questions in 1 hour, then your score out of 1000 and your level.' })))),
+    h('p', { class: 'emu-note center', text: A.emulated.intro }),
     h('p', { class: 'official', text: 'TOSA is a certification by Isograd. This is independent practice, not an official TOSA test.' }));
 };
 

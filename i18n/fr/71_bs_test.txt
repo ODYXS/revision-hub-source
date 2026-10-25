@@ -18,6 +18,14 @@ best||meilleur score
 last time||la dernière fois
 See the last corrections||Voir les dernières corrections
 
+# ---------- emulated software ----------
+This Word is emulated in your browser: it is not Microsoft Word, so not every command works. Everything this task needs is there.||Ce Word est émulé dans ton navigateur : ce n'est pas Microsoft Word, donc toutes les commandes ne fonctionnent pas. Tout ce dont cette tâche a besoin est là.
+A copy of Word's ribbon: click the command you would use. Nothing changes here, and some commands of the real Word are left out.||Une copie du ruban de Word : clique sur la commande que tu utiliserais. Rien ne change ici, et certaines commandes du vrai Word n'y sont pas.
+Word is emulated in your browser: not every command of the real Word is available, but everything the questions ask for is.||Word est émulé dans ton navigateur : toutes les commandes du vrai Word ne sont pas disponibles, mais tout ce que demandent les questions l'est.
+This Excel is emulated in your browser (Univer, an open-source spreadsheet): it is not Microsoft Excel, so some functions and commands are missing or look different. Everything this task needs is there.||Cet Excel est émulé dans ton navigateur (Univer, un tableur libre) : ce n'est pas Microsoft Excel, donc certaines fonctions et commandes manquent ou se présentent autrement. Tout ce dont cette tâche a besoin est là.
+A copy of Excel's ribbon: click the command you would use. Nothing changes here, and some commands of the real Excel are left out.||Une copie du ruban d'Excel : clique sur la commande que tu utiliserais. Rien ne change ici, et certaines commandes du vrai Excel n'y sont pas.
+Excel is emulated in your browser: not every function of the real Excel is available, but everything the questions ask for is.||Excel est émulé dans ton navigateur : toutes les fonctions du vrai Excel ne sont pas disponibles, mais tout ce que demandent les questions l'est.
+
 # ---------- a question ----------
 Question {0} / {1}||Question {0} / {1}
 Task||Tâche

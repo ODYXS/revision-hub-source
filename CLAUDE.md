@@ -13,13 +13,13 @@ These are free revision websites for the EDHEC BBA1 courses, made by Zadig Colin
 | `ccs.html` | (hidden for now) | Composition & Communication Skills: still built and online by link; its hub card is now Political Science ("Work in progress for now"). Tabs: Overview, Learn, Flashcards, Quiz & mock MCQ, Essay trainer |
 | `sgc.html` | (hidden for now) | Societal and Global Challenges: still built and online by link; its hub card is now Business Software |
 | `word.html` | Word | Business Software, TOSA training for Word: Overview, Cases, MCQ, Exam (Cases, MCQ and Exam are placeholders for now) |
-| `excel.html` | Excel | The same page for Excel (one source, `bs/site/`, built twice) |
+| `excel.html` | Excel | The same page for Excel (one source, `bs/site/`, built twice). MCQ and Exam: 35 adaptive TOSA questions; the tasks open in Univer (a real spreadsheet), "find the command" in a copy of Excel's ribbon |
 | `accounting.html` | Financial Accounting | Journal entries, VAT, statements (IT-4U = the course case company): Overview, Learn, Full cases, Spot the error, MCQ, Flashcards |
 
 ## Commands
 
 ```
-npm install                                   # once: dev server dependency (@netlify/blobs)
+npm install                                   # once: dev server dependency (@netlify/blobs), Univer and esbuild (the build bundles Univer)
 pip install playwright                        # once: browser tests
 python -m playwright install chromium         # once
 python build_site.py                          # build -> website/revision-hub/ (+ website/revision-hub.zip)
@@ -43,7 +43,12 @@ hub/                   the hub room: WebGL carousel of the course cards (flat gl
 ccs/site/              CCS: p1_head.html (HTML+CSS), p2_data1-5.js (content), p3_app.js (app)
 sgc/site/              SGC: h_head.html, d1_diagrams d2_content d3_practice d4_more (content), e1_engine e2_causal e3_views (app)
 bs/site/               Business Software (word.html, excel.html): b_head.html (HTML+CSS), b1_data.js (content), b2_app.js (app);
-                       the build fills {{APP}} {{NAME}} {{COLOR}} for each page. Saved progress: bs-word-v1, bs-excel-v1
+                       the build fills {{APP}} {{NAME}} {{COLOR}} {{EMU_CSS}} for each page. Saved progress: bs-word-v1, bs-excel-v1.
+                       b3_adapt.js (adaptive TOSA score), b4_test.js (MCQ and Exam screens), x1_engine.js (Excel formulas and
+                       workbook, also used to check tasks), x2_ui.js + xl.css (Excel's ribbon, for "find the command"),
+                       x3_bank.js (Excel questions), x4_univer.js (the tasks in Univer, read back into x1 for the checks);
+                       w1_model.js, w2_ui.js (Word, in progress)
+bs/univer/entry.js     Univer's setup, bundled by the build (esbuild) into public/vendor/univer.js + .css + its licence
 fa/site/               Accounting: h_head.html, f1_data (accounts, IT-4U case, flashcards), f2_engine (helpers, router, runner),
                        f3_views (Overview, Learn, spot the error, calculator, the case generator and the MCQ built on it;
                        the old trainer/drills/MCQ generators are still in the file but no tab uses them),
@@ -94,6 +99,12 @@ The build owns `website/revision-hub/{public, netlify, netlify.toml, package.jso
 - **Quiz-finish events:** the code calls `window.trackEvent(id, 'Finished: ' + id)` with these ids: `ccs-mock-mcq`, `ccs-practice-quiz`, `sgc-practice-quiz`, `sgc-mixed-test`, `fa-mcq`, `fa-full-case` (`fa-mini-case` went with the Mini-cases tab).
   - If `GOATCOUNTER` is set in `build_site.py`, the same events go to GoatCounter analytics. It is off now.
 - **No external scripts:** no CDNs and no extra libraries. Only Google Fonts (the build adds them).
+  - **One exception, asked by the user (25 October 2026): Univer** (Apache-2.0), the real spreadsheet of the Excel tasks.
+    Its npm packages are pinned at 1.0.4 in package.json (with React 18.3.1, rxjs 7.8.1, esbuild 0.28.2); the build bundles
+    them into `public/vendor/` (13 MB, about 3 MB compressed), served from the site itself, never a CDN; excel.html loads
+    it only when a task shows. Univer knows English function names only: x4_univer.js rewrites a French formula
+    (=SOMME(…;…)) in English after each edit. Its free version has no charts, printing, cell styles or remove duplicates:
+    those are asked as "find the command" or MCQs.
 - **Style:**
   - Short, plain UI copy.
   - Real `<button>`s, aria labels and visible focus.

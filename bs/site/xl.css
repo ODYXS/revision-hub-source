@@ -97,3 +97,7 @@ html[data-mood="night"] .xl-c.tb-a{background:#2b3a55;color:#f0f0f0}html[data-mo
 .xl-toast{position:absolute;left:50%;bottom:44px;translate:-50% 8px;background:#333;color:#fff;padding:6px 12px;border-radius:6px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .25s,translate .25s}
 .xl-toast.on{opacity:1;translate:-50% 0}
 @media (max-width:600px){.xl-gridwrap{max-height:52vh}.xl-pop.dlg{width:calc(100% - 16px)}}
+/* Univer, the real spreadsheet of the tasks: a fixed-height frame in the page */
+.xlu{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--rule-strong), 0 18px 40px -24px rgba(0,0,0,.5);background:#fff}
+.xlu-app{height:min(560px,70vh);min-height:420px}
+.xlu-wait{margin:0;padding:48px 16px;text-align:center;color:var(--muted)}

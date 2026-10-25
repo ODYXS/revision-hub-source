@@ -40,11 +40,11 @@ Read Mode||Mode Lecture
 View › Workbook Views › Page Break Preview shows the page breaks, which you can drag.||Affichage › Modes d'affichage › Aperçu des sauts de page montre les sauts de page, que tu peux déplacer.
 A2 holds 2020 and A3 holds 2021. Continue the series down to A8.||A2 contient 2020 et A3 contient 2021. Prolonge la série jusqu'en A8.
 Select A2:A3, then drag the fill handle (the small square at the bottom right) down to A8: Excel continues the step of 1.||Sélectionne A2:A3, puis tire la poignée de recopie (le petit carré en bas à droite) jusqu'en A8 : Excel continue le pas de 1.
-Set the print area to A1:D7.||Définis la zone d'impression sur A1:D7.
+A1:D7 is selected. Click the command that makes it the print area.||A1:D7 est sélectionné. Clique sur la commande qui en fait la zone d'impression.
 Select A1:D7, then Page Layout › Print Area › Set Print Area.||Sélectionne A1:D7, puis Mise en page › Zone d'impression › Définir.
 Click the command that protects the sheet against changes.||Clique sur la commande qui protège la feuille contre les modifications.
 Review › Protect › Protect Sheet (you can add a password).||Révision › Protéger › Protéger la feuille (tu peux ajouter un mot de passe).
-Set the page orientation to Landscape.||Passe l'orientation de la page en Paysage.
+Click the command that turns the page to Landscape.||Clique sur la commande qui passe la page en Paysage.
 Page Layout › Page Setup › Orientation › Landscape.||Mise en page › Mise en page › Orientation › Paysage.
 A colleague still uses Excel 2003. In which format do you save so they can open the workbook with its formulas?||Un collègue utilise encore Excel 2003. Dans quel format enregistres-tu pour qu'il puisse ouvrir le classeur avec ses formules ?
 Excel 97-2003 Workbook (.xls)||Classeur Excel 97-2003 (.xls)
@@ -165,7 +165,7 @@ The number is negative||Le nombre est négatif
 ##### means the number does not fit: widen the column (double-click the border between the column headings).||##### veut dire que le nombre ne tient pas : élargis la colonne (double-clique sur la bordure entre les en-têtes de colonnes).
 With a conditional format, highlight the units C2:C7 greater than 100.||Avec une mise en forme conditionnelle, fais ressortir les unités C2:C7 supérieures à 100.
 Select C2:C7, then Home › Conditional Formatting › Highlight Cells Rules › Greater Than…, type 100.||Sélectionne C2:C7, puis Accueil › Mise en forme conditionnelle › Règles de mise en surbrillance des cellules › Supérieur à…, tape 100.
-Apply the cell style Good to cell C4.||Applique le style de cellule Satisfaisant à la cellule C4.
+C4 is selected. Click the command that applies the cell style Good to it.||C4 est sélectionnée. Clique sur la commande qui lui applique le style de cellule Satisfaisant.
 Click C4, then Home › Styles › Cell Styles › Good.||Clique sur C4, puis Accueil › Styles › Styles de cellules › Satisfaisant.
 Turn the data A1:D7 into a table.||Transforme les données A1:D7 en tableau.
 Click in the data, then Insert › Table (or Home › Format as Table, Ctrl+T); keep "My table has headers".||Clique dans les données, puis Insertion › Tableau (ou Accueil › Mettre sous forme de tableau, Ctrl+L) ; garde « Mon tableau comporte des en-têtes ».
@@ -220,13 +220,17 @@ Sort the table by units, from the largest to the smallest.||Trie le tableau par 
 Click a number in column C, then Data › Sort Z to A (largest to smallest).||Clique sur un nombre de la colonne C, puis Données › Trier de Z à A (du plus grand au plus petit).
 Filter the table to show only the South region.||Filtre le tableau pour n'afficher que la région South.
 Data › Filter, then the arrow of Region: keep only South.||Données › Filtrer, puis la flèche de Region : ne garde que South.
-Insert a column chart of the monthly sales.||Insère un histogramme des ventes mensuelles.
+The monthly sales are selected. Click the command that inserts a column chart of them.||Les ventes mensuelles sont sélectionnées. Clique sur la commande qui en insère un histogramme.
 Click in the data, then Insert › Charts › Column.||Clique dans les données, puis Insertion › Graphiques › Histogramme.
-Insert a pie chart of the monthly sales.||Insère un graphique en secteurs des ventes mensuelles.
+The monthly sales are selected. Click the command that inserts a pie chart of them.||Les ventes mensuelles sont sélectionnées. Clique sur la commande qui en insère un graphique en secteurs.
 Click in the data, then Insert › Charts › Pie.||Clique dans les données, puis Insertion › Graphiques › Secteurs.
 Click the command that inserts a PivotTable.||Clique sur la commande qui insère un tableau croisé dynamique.
 Insert › Tables › PivotTable.||Insertion › Tableaux › Tableau croisé dynamique.
-Remove the duplicate rows from the list A1:B8.||Supprime les lignes en double de la liste A1:B8.
+You run Data › Remove Duplicates on a list of names and cities, with both columns ticked. Which rows go?||Tu lances Données › Supprimer les doublons sur une liste de noms et de villes, les deux colonnes cochées. Quelles lignes partent ?
+The rows whose name and city both repeat an earlier row||Les lignes dont le nom et la ville répètent tous les deux une ligne précédente
+The rows whose name repeats an earlier row||Les lignes dont le nom répète une ligne précédente
+The rows whose city repeats an earlier row||Les lignes dont la ville répète une ligne précédente
+The empty rows only||Seulement les lignes vides
 Data › Data Tools › Remove Duplicates: a row is a duplicate when all its columns repeat (Ana–Lyon stays).||Données › Outils de données › Supprimer les doublons : une ligne est un doublon quand toutes ses colonnes se répètent (Ana–Lyon reste).
 In a PivotTable, where do you drag the Region field to get one row per region?||Dans un tableau croisé dynamique, où fais-tu glisser le champ Region pour obtenir une ligne par région ?
 Rows||Lignes
@@ -234,7 +238,9 @@ Values||Valeurs
 Filters||Filtres
 Columns||Colonnes
 The Rows area lists one row per item; Values holds the numbers to add up.||La zone Lignes affiche une ligne par élément ; la zone Valeurs contient les nombres à additionner.
-Insert a line chart of the monthly sales.||Insère un graphique en courbes des ventes mensuelles.
+Which chart shows best how the monthly sales change over the year?||Quel graphique montre le mieux l'évolution des ventes mensuelles sur l'année ?
+A doughnut chart||Un graphique en anneau
+A treemap||Un compartimentage
 Insert › Charts › Line: a line shows a trend over time.||Insertion › Graphiques › Courbes : une courbe montre une évolution dans le temps.
 Sort the table by region, from A to Z.||Trie le tableau par région, de A à Z.
 Click a region in column B, then Data › Sort A to Z.||Clique sur une région de la colonne B, puis Données › Trier de A à Z.

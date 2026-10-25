@@ -358,6 +358,8 @@ const XLM = (() => {
 
   /* ---------- checks: what a task asks for, read on the final workbook ---------- */
   const near = (a, b, tol = 0.005) => Array.isArray(b) ? b.some(x => near(a, x, tol)) : typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) <= tol * Math.max(1, Math.abs(b)) : str(a).trim().toLowerCase() === str(b).trim().toLowerCase();
+  // a fill counts as yellow whatever the palette's exact shade (Excel #FFFF00, Univer's own yellows)
+  const yellow = c => { const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(c || ''); if (!m) return false; const [r, g, b] = [m[1], m[2], m[3]].map(x => parseInt(x, 16)); return r > 200 && g > 170 && b < 140; };
   const absRef = ref => { const m = /^([A-Z]+)(\d+)$/.exec(ref); return new RegExp('\\$' + m[1] + '\\$' + m[2] + '(?!\\d)'); };   // F1 → $F$1
   const usesFn = (t, name) => !!t && (t.t === 'fn' && t.name === name || [t.a, t.b, ...(t.args || [])].some(x => x && typeof x === 'object' && usesFn(x, name)));
   function check1(wb, k) {
@@ -366,7 +368,7 @@ const XLM = (() => {
       case 'value': return near(value(wb, k.ref, sh), k.eq, k.tol);
       case 'values': { const g = parseRange(k.range); let ok = true, i = 0; eachCell(g, (r, c, ref) => { if (!near(value(wb, ref, sh), k.eq[i++], k.tol)) ok = false; }); return ok; }
       case 'formula': { const g = parseRange(k.ref); let ok = true; eachCell(g, (r, c, ref) => { const cell = sh.cells[ref]; if (!cell || cell.f == null || cell.bad) { ok = false; return; } if (k.uses && !k.uses.some(n => usesFn(tree(cell), n))) ok = false; if (k.usesAll && !k.usesAll.every(n => usesFn(tree(cell), n))) ok = false; if (k.abs && !absRef(k.abs).test(cell.f)) ok = false; }); return ok; }
-      case 'fmt': { const g = parseRange(k.range); let ok = true; eachCell(g, (r, c, ref) => { const v = (sh.fmt[ref] || {})[k.prop]; if (k.eq === '*' ? !v : k.eq === false ? !!v : v !== k.eq) ok = false; }); return ok; }
+      case 'fmt': { const g = parseRange(k.range); let ok = true; eachCell(g, (r, c, ref) => { const v = (sh.fmt[ref] || {})[k.prop]; if (k.eq === 'yellow' ? !yellow(v) : k.eq === '*' ? !v : k.eq === false ? !!v : v !== k.eq) ok = false; }); return ok; }
       case 'text': return display(wb, k.ref, k.lang || 'en', sh) === k.eq;
       case 'empty': return !sh.cells[k.ref];
       case 'merged': return sh.merges.includes(rangeName(parseRange(k.range)));

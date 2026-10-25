@@ -232,3 +232,19 @@ Ask AI comes to Word and Excel with this work.
 - The exact layout of the ribbon groups; commands not used by any question are drawn inactive.
 - The wording of the questions and explanations, within the blueprints.
 - The tuning of the score after simulated runs.
+
+## Update, 25 October 2026: the Excel tasks open in Univer (the user's request)
+
+- **Univer** (open-source spreadsheet, Apache-2.0, npm 1.0.4) replaces the built-in Excel for the tasks: its grid ribbon,
+  the exercise's table pre-loaded. When the student validates, the page reads the workbook through Univer's API (a cell's
+  value and formula with `getRange(row, column).getValue()` / `getFormula()`, the rest from its snapshot) and turns it into
+  the x1 workbook, so every task keeps its checks.
+- French: Univer knows English function names only. After each edit, a French formula is rewritten in English
+  (=SOMME(C2:C7) → =SUM(C2:C7), ; → ,, decimal comma), so typing in French still works. Univer's menus are in French.
+- Univer's free version has no charts, printing, cell styles or remove duplicates: the 7 tasks that needed them became
+  "find the command" or multiple-choice questions (the user's choice). The bank: 42 tasks, 20 "find the command", 31 MCQs.
+- "Find the command" keeps the copy of Excel's ribbon (the user's choice): it teaches where commands are in the real Excel.
+- Word keeps the built-in emulator (the user's choice).
+- Every task, find-the-command question, start page and the Overview say that the software is emulated: not Microsoft's,
+  not every function, but everything the question needs (the user's request).
+- The bundle is 13 MB (about 3 MB compressed), loaded only when a task shows.
