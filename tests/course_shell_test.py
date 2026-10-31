@@ -821,6 +821,15 @@ async def hub_account_view(b, errs):
         ok(d['clear'] and d['over'] <= 0 and all(fit), f'Account {w} px: the docks do not overlap, the card fits below them {d} {fit}')
         await p.context.close()
 
+async def hub_account_holds_still(b, errs):
+    # with real (Windows) scrollbars: Register's longer card makes the view scroll, and nothing may jump sideways
+    b2 = await b.browser_type.launch(ignore_default_args=['--hide-scrollbars'])
+    p = await (await b2.new_context(viewport={'width': 1280, 'height': 760})).new_page(); await p.goto(BASE + '#account'); await p.wait_for_timeout(1800)
+    M = "(c => [+c.left.toFixed(1), (v => v.scrollHeight > v.clientHeight)(document.getElementById('account'))])(document.getElementById('acctCard').getBoundingClientRect())"
+    a = await p.evaluate(M); await p.click('#acctMode [data-mode=register]'); await p.wait_for_timeout(1000); r = await p.evaluate(M)
+    ok(r[1] and a[0] == r[0], f'Account 1280x760: Register makes the view scroll, and the card does not move sideways {a} {r}')
+    await b2.close()
+
 BLUR = "(m => m && m !== 'none' ? parseFloat(m.replace(/[^0-9.]/g, '')) : 0)(getComputedStyle(document.documentElement, '::after').backdropFilter)"
 
 async def lang_switch_blur(b, errs):
@@ -968,7 +977,7 @@ CHECKS = [shell_api, no_view_motion_inside_a_quiz, active_tab_fully_visible, scr
           fa_mcq_phone_context, fa_mcq_foot_clear_of_ask, fa_mcq_focus_and_labels, fa_mcq_generator_version, fa_mcq_cards_no_stripe,
           fa_spot_result_links, no_removed_features_in_copy, ccs_headline_one_line, ccs_deck_picker,
           hub_wip_courses, hub_pricing_view, hub_back_to_main, hub_phone_layout, hub_top_one_line, hub_legal_view, lang_switch_everywhere, courses_without_footer, ask_icon_centred, ask_close_smooth,
-          hub_account_view, lang_switch_blur, bs_training]
+          hub_account_view, hub_account_holds_still, lang_switch_blur, bs_training]
 
 if os.environ.get('ONLY'): CHECKS = [c for c in CHECKS if c.__name__ in os.environ['ONLY'].split(',')]   # ONLY=name,name runs just those checks
 
