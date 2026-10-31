@@ -8,6 +8,9 @@ Financial Accounting||Comptabilité financière
 Political Science||Science politique
 Business Software||Logiciels bureautiques
 Macroeconomics||Macroéconomie
+Journal entries, VAT and statements||Écritures, TVA et états financiers
+TOSA training in Word and Excel||Entraînement TOSA sur Word et Excel
+Business Economics, chapters 2 to 4||Économie d'entreprise, chapitres 2 à 4
 Composition & Communication Skills||Expression écrite et communication
 Societal and Global Challenges||Enjeux sociétaux et mondiaux
 Enter course||Entrer dans le cours
@@ -55,9 +58,77 @@ Last updated {0} October {1}||Mis à jour le {0} octobre {1}
 Last updated {0} November {1}||Mis à jour le {0} novembre {1}
 Last updated {0} December {1}||Mis à jour le {0} décembre {1}
 
+# ---------- Legal information (Review & Contact's footer and the Legal view) ----------
+© {0} Zadig Colin. All rights reserved.||© {0} Zadig Colin. Tous droits réservés.
+Legal information||Informations légales
+Who runs the hub, the rules for using it, what happens to your data and who owns what.||Qui publie le hub, les règles pour l'utiliser, ce que deviennent tes données et à qui appartient quoi.
+On this page||Sur cette page
+Back||Retour
+About||À propos
+Legal notice||Mentions légales
+Terms of use||Conditions d'utilisation
+Terms||Conditions
+Your data||Tes données
+Copyright||Droits d'auteur
+Prices and sales||Prix et ventes
+About the project||À propos du projet
+Revision Hub is a set of free revision sites for EDHEC BBA1 courses, made by a student for classmates.||Revision Hub regroupe des sites de révision gratuits pour les cours du BBA1 de l'EDHEC, créés par un étudiant pour ses camarades.
+It is an independent project. EDHEC Business School does not run, check or endorse it.||C'est un projet indépendant : l'EDHEC Business School ne le gère pas, ne le vérifie pas et ne le cautionne pas.
+Revision Hub is a joint project with a partner site: the two sites are gathered on one main page.||Revision Hub est un projet commun avec un site partenaire : les deux sites sont réunis sur une page principale.
+Main page||Page principale
+Partner site||Site partenaire
+Its publisher||Son éditeur
+Its contact||Son contact
+To come||À venir
+This notice covers Revision Hub only. The partner site and the main page have their own publishers and legal notices.||Ces mentions ne concernent que Revision Hub. Le site partenaire et la page principale ont leurs propres éditeurs et leurs propres mentions légales.
+The partner site and its content belong to its author.||Le site partenaire et son contenu appartiennent à son auteur.
+The lessons follow the courses. The cases, companies, questions, generators and tools are written for the hub. Mistakes can happen: your course material and your teachers come first. If you spot one, write to the contact below.||Les leçons suivent les cours. Les cas, les entreprises, les questions, les générateurs et les outils sont écrits pour le hub. Des erreurs restent possibles : tes supports de cours et tes professeurs font foi. Si tu en repères une, écris au contact ci-dessous.
+Publisher||Éditeur
+Zadig Colin, a student publishing the hub as a private individual||Zadig Colin, étudiant, qui publie le hub à titre personnel (non professionnel)
+Director of publication||Directeur de la publication
+Contact||Contact
+Host||Hébergeur
+Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, United States||Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis
+Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, United States||Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, États-Unis
+Host's phone||Téléphone de l'hébergeur
+Host's website||Site de l'hébergeur
+Using the hub means you accept these terms. The hub is free, and you need no account to use it.||Utiliser le hub, c'est accepter ces conditions. Le hub est gratuit et ne demande aucun compte.
+The hub helps you revise. It does not promise any grade or exam result.||Le hub t'aide à réviser. Il ne promet aucune note ni aucun résultat d'examen.
+Ask AI answers come from an AI model and can be wrong. Do not type personal information into it.||Les réponses de « Demander à l'IA » viennent d'un modèle d'IA et peuvent être fausses. N'y écris pas d'informations personnelles.
+Reviews are public as soon as they are posted. Spam, insults and links are removed. Write only what you are happy to see published; your first name is optional.||Les avis sont publics dès leur envoi. Le spam, les insultes et les liens sont retirés. N'écris que ce que tu acceptes de voir publié ; ton prénom est facultatif.
+If you have an account, keep your password to yourself. You can delete your saved progress at any time from your dashboard.||Si tu as un compte, garde ton mot de passe pour toi. Tu peux supprimer ta progression enregistrée à tout moment depuis ton tableau de bord.
+Do not try to break, overload or copy the hub, its questions or its data.||N'essaie pas de casser, de surcharger ou de copier le hub, ses questions ou ses données.
+The hub can change, pause or stop at any time.||Le hub peut changer, s'interrompre ou s'arrêter à tout moment.
+These terms follow French law.||Ces conditions relèvent du droit français.
+The hub collects as little as it can. There is no advertising, no tracking cookie and no visitor statistics. Zadig Colin is responsible for the data described here.||Le hub collecte le moins de données possible : pas de publicité, pas de cookie de suivi, pas de statistiques de visite. Zadig Colin est responsable des données décrites ici.
+On your device||Sur ton appareil
+Your scores, flashcards, Night / Day and language choices, and your number of Ask AI questions today are kept in your browser's storage. They stay on this device, unless you log in to an account.||Tes scores, tes fiches, tes choix Nuit / Jour et de langue, et ton nombre de questions à l'IA du jour sont gardés dans le stockage de ton navigateur. Ils restent sur cet appareil, sauf si tu te connectes à un compte.
+Your question and the conversation so far are sent to Groq, Inc. (United States), whose AI writes the answer. The hub does not keep them.||Ta question et la conversation en cours sont envoyées à Groq, Inc. (États-Unis), dont l'IA rédige la réponse. Le hub ne les garde pas.
+Reviews||Avis
+Your stars, your text, your first name if you give one and the course are stored with the host and shown to everyone, until the review is removed.||Tes étoiles, ton texte, ton prénom si tu le donnes et le cours sont enregistrés chez l'hébergeur et visibles par tous, jusqu'au retrait de l'avis.
+Accounts||Comptes
+Accounts are not open yet. When they open, your name, e-mail and password will be handled by a separate login service, named on this page: the hub never sees your password. Your results and your time on the site are then kept with the host under an account number, without your name or e-mail, until you delete them.||Les comptes ne sont pas encore ouverts. À leur ouverture, ton nom, ton e-mail et ton mot de passe seront gérés par un service de connexion distinct, nommé sur cette page : le hub ne voit jamais ton mot de passe. Tes résultats et ton temps sur le site seront alors gardés chez l'hébergeur sous un numéro de compte, sans ton nom ni ton e-mail, jusqu'à ce que tu les supprimes.
+Hosting and fonts||Hébergement et polices
+The host named in the legal notice receives your IP address to send you the pages and to block abuse, such as too many requests in a minute. The fonts come from Google Fonts, which also receives your IP address.||L'hébergeur nommé dans les mentions légales reçoit ton adresse IP pour t'envoyer les pages et bloquer les abus, comme trop de requêtes en une minute. Les polices viennent de Google Fonts, qui reçoit aussi ton adresse IP.
+Outside the EU||Hors de l'UE
+The host, Groq and Google are based in the United States. The host says it complies with the EU-U.S. Data Privacy Framework.||L'hébergeur, Groq et Google sont établis aux États-Unis. L'hébergeur indique respecter le Data Privacy Framework UE–États-Unis.
+Your rights||Tes droits
+You can ask to see, correct or delete your data, or object to its use: write to zadig.colin@edhec.com. You can also complain to the CNIL, the French data protection authority (www.cnil.fr).||Tu peux demander à voir, corriger ou supprimer tes données, ou t'opposer à leur utilisation : écris à zadig.colin@edhec.com. Tu peux aussi adresser une réclamation à la CNIL, l'autorité française de protection des données (www.cnil.fr).
+© {0} Zadig Colin. The hub's design, code, texts, made-up cases, question banks and generators are protected by copyright. Do not copy or republish them without written permission. Using them to revise, and sharing the hub's link, is welcome.||© {0} Zadig Colin. Le design, le code, les textes, les cas inventés, les banques de questions et les générateurs du hub sont protégés par le droit d'auteur. Ne les copie pas et ne les republie pas sans autorisation écrite. Les utiliser pour réviser et partager le lien du hub, c'est bienvenu.
+EDHEC is the name of EDHEC Business School, and the course names refer to its programme. TOSA is a certification by Isograd. Microsoft, Word and Excel are trademarks of Microsoft Corporation. They are named only to describe what the hub helps you revise; none of them is linked to the hub.||EDHEC est le nom de l'EDHEC Business School, et les noms des cours renvoient à son programme. Le TOSA est une certification d'Isograd. Microsoft, Word et Excel sont des marques de Microsoft Corporation. Ils ne sont cités que pour décrire ce que le hub aide à réviser ; aucun n'est lié au hub.
+The hub also uses open-source work:||Le hub utilise aussi des projets open source :
+Apache licence. It runs the spreadsheet in the Excel tasks.||Licence Apache. Il fait tourner le tableur des tâches Excel.
+MIT licence, by Microsoft. They draw the Word ribbon.||Licence MIT, de Microsoft. Elles dessinent le ruban de Word.
+SIL Open Font Licence. They are the hub's fonts.||Licence SIL OFL. Ce sont les polices du hub.
+Nothing is sold today: every part of the hub is free. The plans on the Pricing page show what may come, and no payment can be made.||Rien n'est vendu aujourd'hui : tout le hub est gratuit. Les offres de la page Tarifs montrent ce qui pourrait venir, et aucun paiement n'est possible.
+Before any paid plan opens, its terms of sale will be published here: the seller's full details, the price, payment, cancellation and your right of withdrawal.||Avant l'ouverture de toute offre payante, ses conditions générales de vente seront publiées ici : l'identité complète du vendeur, le prix, le paiement, la résiliation et ton droit de rétractation.
+Last updated: 31 October 2026||Dernière mise à jour : 31 octobre 2026
+
 # ---------- Pricing ----------
 Everything on the hub is free today. A Premium Plan is on the way.||Tout le hub est gratuit aujourd'hui. Une offre Premium est en préparation.
 Entry Plan||Offre Découverte
+Free||Gratuit
+No charge||Sans frais
 Premium Plan||Offre Premium
 / month||/ mois
 All taxes included||Toutes taxes comprises

@@ -16,7 +16,7 @@ This folder is the whole project:
 
 | Site | What's in it |
 |---|---|
-| **Revision Hub** (home page) | A liquid-glass room with the course cards in a carousel (Enter course on each). It opens on the course last entered. Night/Day for the whole site, Pricing (Entry Plan 1.45€ and Premium Plan 5.99€ a month, nothing billed yet) and Account: register, log in and reset a password through Netlify Identity; logged in, a dashboard of MCQ / exam / case results over time and the time spent on the site. "Review & Contact" opens the reviews (average stars, breakdown by star, drifting cards, "Show all"), the three notes, the share button and the contact. |
+| **Revision Hub** (home page) | A liquid-glass room with the course cards in a carousel (Enter course on each). It opens on the course last entered. Night/Day for the whole site, Pricing (Entry Plan free, its list of contents left out until the user writes it; Premium Plan 5.99€ a month; nothing billed yet) and Account: register, log in and reset a password through Netlify Identity; logged in, a dashboard of MCQ / exam / case results over time and the time spent on the site. "Review & Contact" opens the reviews (average stars, breakdown by star, drifting cards, "Show all"), the three notes, the share button and the contact. |
 | **Composition & Communication Skills** | Today, Learn (the key cards as chapters), flashcards, quiz and a 50-question mock MCQ (only the practice questions written for the site, none taken from the PDFs), essay trainer with thesis builder and timer. |
 | **SGC Loop Lab** (hidden for now) | Still built and online by link; the hub shows "Not available at the moment". Overview, causal diagrams with guided tours, a diagram builder and a loop trainer, key cards, flashcards, drills, quiz and mixed test, a timeline and the poverty lab. |
 | **Word and Excel** (Business Software) | TOSA training: MCQ and Exam of 35 adaptive questions; the tasks open in a Word built for the site (laid out like Microsoft 365 Word) or in Univer, a real spreadsheet, for Excel. Cases are on the way. |
@@ -138,13 +138,51 @@ Good first prompts:
 **Reviews.** Asked on 25 October, to do after the shared login: reviews only on the hub, only when logged in, one per
 account. Proposed: a second review replaces the first.
 
-**The hub on phones.** Asked on 25 October ("le rendu est assez meh"). Proposed, waiting for the user's go:
-- one top bar: Account as an icon, the middle pill, EN/FR;
-- slimmer glass curtains on phones;
-- a more compact course card with a one-line description;
-- Review & Contact kept clear of the bottom-right corner, where Netlify's badge appears.
+**The hub on phones.** Asked on 25 October ("le rendu est assez meh"), built on 31 October, **not online yet** (it goes
+with the next upload). Everywhere, Back to Main and Account swapped places: Back to Main is in the top-left corner,
+Account first in the top bar, and the top of the hub stays on one line at every width and in every view (from 700 to
+899 px with Night / Day as icons and EN / FR; under 700 px, one glass bar). On a phone held upright:
+- one glass capsule at the top, centred and as wide as its buttons, all 34 px tall with a hairline between each: Back to
+  Main and Account (their icons), Night / Day, Pricing, EN / FR;
+- one course card at a time, with no other cards on the sides: the next one slides in with a swipe or the arrows;
+- a compact card with one line about the course (none for Political Science, which has no content yet);
+- Review & Contact right under the dock, clear of the bottom corners where Netlify's badge appears.
+
+Apart from the swap, tablets, landscape phones and computers look as before.
 
 The user also turns off the "Powered by Netlify" badge: Project configuration → General. It needs no redeploy.
+
+**Legal information.** Built on 31 October, **not online yet**. Under the contact in Review & Contact: the disclaimer,
+"© <year> Zadig Colin. All rights reserved." and a Legal information button. It opens a hub view (`#legal`) with About the
+project, Legal notice (publisher Zadig Colin as a private individual, contact, host Netlify), Terms of use, Your data
+(what the hub stores, where, and the rights), Copyright and Prices and sales (nothing is sold). It is written from what the
+code really does; it is a careful draft, not advice from a lawyer.
+- To confirm: Zadig Colin as publisher and the one responsible for the data (the site already credits him).
+- The host: `LEGAL_HOST` in `build_site.py`, set to `'cloudflare'` on 31 October at the user's request (Cloudflare,
+  Inc., 101 Townsend St., San Francisco, CA 94107, +1 650 319 8930, from its privacy page). The site is still on Netlify:
+  **publish this build together with the move to Cloudflare**, or set it back to `'netlify'` for an upload made before.
+  The data section only says "the host", so nothing else changes. French law asks for the host's phone: Cloudflare
+  publishes one, Netlify does not.
+- Accounts: the page says they are not open yet and that the login service will be named when they open. Name it then
+  (Supabase if the shared login is built).
+- The joint project: About the project says Revision Hub and a partner site are gathered on one main page, and the legal
+  notice that each has its own publisher. The partner is **Nexus** (https://nexus-revision.com/), published by
+  Christo Czysz (christo.czysz@edhec.com), as its own legal notice says; his notice names Zadig Colin and this site
+  back. These are `PARTNER_…` in `build_site.py`. The main page, Nexus Hub, is not online yet (nexus-revision.com/hub/
+  led to Nexus's home page on 31 October): set `MAIN_PAGE_URL` when it is (until then the page says "To come"). Back to
+  Main could then open it (it does nothing yet).
+- The fonts come from Google Fonts, which sees visitors' IP addresses. Serving them from the site itself would remove that.
+- Before selling anything, the page needs: the seller's full details (name, postal address, phone, SIRET, and "TVA non
+  applicable, art. 293 B du CGI" under the micro-entrepreneur threshold), terms of sale (price, payment, subscription and
+  cancellation, the 14-day right of withdrawal and how it is waived for immediate digital access, guarantees), a consumer
+  mediator (required to sell to consumers in France), Stripe and the login service added to Your data, and a cookie banner
+  if analytics or ads are added. Have a professional check it then.
+
+**Moving to Cloudflare.** The user plans to leave Netlify for Cloudflare (31 October). Not started. The static pages move
+as they are; what is tied to Netlify has to be redone: the three functions (Ask AI, reviews, progress) as Cloudflare
+Workers or Pages Functions, Netlify Blobs (reviews, progress) as Cloudflare storage (KV or D1), the rate limits in
+`netlify.toml`, the environment variables (`GROQ_API_KEY`, `REVIEWS_ADMIN_KEY`), Netlify Identity (replaced anyway by the
+shared login), the dev server and the deploy steps above. `LEGAL_HOST` already says `'cloudflare'`.
 
 **Stripe.** To do after the shared login.
 - The user needs micro-entrepreneur status (SIRET), a Stripe account, and the legal pages: mentions légales, CGV and a

@@ -23,15 +23,17 @@
   </filter>
 </svg>
 
+<div class="hubbar lg">
+<div class="maindock lg"><button class="back-main" type="button" aria-disabled="true" title="Coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg><span>Back to Main</span></button></div>
 <nav class="topdock lg" aria-label="Site menu">
-  <button class="back-main" type="button" aria-disabled="true" title="Coming soon">Back to Main</button>
+  <a class="acct-link" id="accountLink" href="#account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.4" r="3.7"/><path d="M4.8 19.6c1.3-3.4 4.1-5.2 7.2-5.2s5.9 1.8 7.2 5.2"/></svg><span>Account</span></a>
   <span class="sep" aria-hidden="true"></span>
   <div class="theme-host" id="themeHost"></div>
   <span class="sep" aria-hidden="true"></span>
   <a class="pricing" id="pricingLink" href="#pricing">Pricing</a>
 </nav>
-<div class="acctdock lg"><a class="acct-link" id="accountLink" href="#account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.4" r="3.7"/><path d="M4.8 19.6c1.3-3.4 4.1-5.2 7.2-5.2s5.9 1.8 7.2 5.2"/></svg><span>Account</span></a></div>
 <div class="langdock lg" id="langHost"></div>
+</div>
 
 <main>
 <section class="stage" id="stage" tabindex="0" aria-roledescription="carousel" aria-label="Courses">
@@ -67,7 +69,93 @@
       <div class="hub-share"><button class="pill lg" type="button" id="hubShare"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.3 10.7l7.4-4M8.3 13.3l7.4 4"/></svg><span>Share with classmates</span></button><span class="hubmsg" id="hubMsg" aria-live="polite"></span></div>
       <p class="updated">Last updated {{UPDATED}}</p>
     </footer>
-    <p class="official" data-anim>A student project to help with revision. Not an official EDHEC website.</p>
+    <div class="legal-foot" data-anim>
+      <p class="official">A student project to help with revision. Not an official EDHEC website.</p>
+      <p class="official">© {{YEAR}} Zadig Colin. All rights reserved.</p>
+      <a class="pill lg" id="legalLink" href="#legal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg><span>Legal information</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="more" id="legal" aria-label="Legal information" inert>
+  <div class="more-in">
+    <button class="pill lg irid" id="legalBack" type="button" data-anim><span>Back</span></button>
+    <div class="price-head" data-anim>
+      <h2>Legal information</h2>
+      <p>Who runs the hub, the rules for using it, what happens to your data and who owns what.</p>
+    </div>
+    <nav class="legal-toc" aria-label="On this page" data-anim>
+      <button class="pill lg" type="button" data-to="lgAbout">About</button>
+      <button class="pill lg" type="button" data-to="lgNotice">Legal notice</button>
+      <button class="pill lg" type="button" data-to="lgTerms">Terms</button>
+      <button class="pill lg" type="button" data-to="lgData">Your data</button>
+      <button class="pill lg" type="button" data-to="lgRights">Copyright</button>
+      <button class="pill lg" type="button" data-to="lgSales">Prices and sales</button>
+    </nav>
+    <div class="legal">
+      <article class="legal-card" id="lgAbout" data-anim>
+        <h3>About the project</h3>
+        <p>Revision Hub is a set of free revision sites for EDHEC BBA1 courses, made by a student for classmates.</p>
+        <p>It is an independent project. EDHEC Business School does not run, check or endorse it.</p>
+        <p>Revision Hub is a joint project with a partner site: the two sites are gathered on one main page.</p>
+        <dl class="legal-dl">{{JOINT}}</dl>
+        <p>The lessons follow the courses. The cases, companies, questions, generators and tools are written for the hub. Mistakes can happen: your course material and your teachers come first. If you spot one, write to the contact below.</p>
+      </article>
+      <article class="legal-card" id="lgNotice" data-anim>
+        <h3>Legal notice</h3>
+        <dl class="legal-dl">
+          <dt>Publisher</dt><dd>Zadig Colin, a student publishing the hub as a private individual</dd>
+          <dt>Director of publication</dt><dd>Zadig Colin</dd>
+          <dt>Contact</dt><dd><a href="mailto:zadig.colin@edhec.com">zadig.colin@edhec.com</a></dd>
+          {{HOST}}
+        </dl>
+        <p>This notice covers Revision Hub only. The partner site and the main page have their own publishers and legal notices.</p>
+      </article>
+      <article class="legal-card" id="lgTerms" data-anim>
+        <h3>Terms of use</h3>
+        <p>Using the hub means you accept these terms. The hub is free, and you need no account to use it.</p>
+        <ul>
+          <li>The hub helps you revise. It does not promise any grade or exam result.</li>
+          <li>Ask AI answers come from an AI model and can be wrong. Do not type personal information into it.</li>
+          <li>Reviews are public as soon as they are posted. Spam, insults and links are removed. Write only what you are happy to see published; your first name is optional.</li>
+          <li>If you have an account, keep your password to yourself. You can delete your saved progress at any time from your dashboard.</li>
+          <li>Do not try to break, overload or copy the hub, its questions or its data.</li>
+          <li>The hub can change, pause or stop at any time.</li>
+          <li>These terms follow French law.</li>
+        </ul>
+      </article>
+      <article class="legal-card" id="lgData" data-anim>
+        <h3>Your data</h3>
+        <p>The hub collects as little as it can. There is no advertising, no tracking cookie and no visitor statistics. Zadig Colin is responsible for the data described here.</p>
+        <dl class="legal-dl">
+          <dt>On your device</dt><dd>Your scores, flashcards, Night / Day and language choices, and your number of Ask AI questions today are kept in your browser's storage. They stay on this device, unless you log in to an account.</dd>
+          <dt>Ask AI</dt><dd>Your question and the conversation so far are sent to Groq, Inc. (United States), whose AI writes the answer. The hub does not keep them.</dd>
+          <dt>Reviews</dt><dd>Your stars, your text, your first name if you give one and the course are stored with the host and shown to everyone, until the review is removed.</dd>
+          <dt>Accounts</dt><dd>Accounts are not open yet. When they open, your name, e-mail and password will be handled by a separate login service, named on this page: the hub never sees your password. Your results and your time on the site are then kept with the host under an account number, without your name or e-mail, until you delete them.</dd>
+          <dt>Hosting and fonts</dt><dd>The host named in the legal notice receives your IP address to send you the pages and to block abuse, such as too many requests in a minute. The fonts come from Google Fonts, which also receives your IP address.</dd>
+          <dt>Outside the EU</dt><dd>The host, Groq and Google are based in the United States. The host says it complies with the EU-U.S. Data Privacy Framework.</dd>
+          <dt>Your rights</dt><dd>You can ask to see, correct or delete your data, or object to its use: write to zadig.colin@edhec.com. You can also complain to the CNIL, the French data protection authority (www.cnil.fr).</dd>
+        </dl>
+      </article>
+      <article class="legal-card" id="lgRights" data-anim>
+        <h3>Copyright</h3>
+        <p>© {{YEAR}} Zadig Colin. The hub's design, code, texts, made-up cases, question banks and generators are protected by copyright. Do not copy or republish them without written permission. Using them to revise, and sharing the hub's link, is welcome.</p>
+        <p>EDHEC is the name of EDHEC Business School, and the course names refer to its programme. TOSA is a certification by Isograd. Microsoft, Word and Excel are trademarks of Microsoft Corporation. They are named only to describe what the hub helps you revise; none of them is linked to the hub.</p>
+        <p>The partner site and its content belong to its author.</p>
+        <p>The hub also uses open-source work:</p>
+        <dl class="legal-dl">
+          <dt data-noi18n>Univer</dt><dd>Apache licence. It runs the spreadsheet in the Excel tasks.</dd>
+          <dt data-noi18n>Fluent System Icons</dt><dd>MIT licence, by Microsoft. They draw the Word ribbon.</dd>
+          <dt data-noi18n>Geist · Geist Mono · Atkinson Hyperlegible Next</dt><dd>SIL Open Font Licence. They are the hub's fonts.</dd>
+        </dl>
+      </article>
+      <article class="legal-card" id="lgSales" data-anim>
+        <h3>Prices and sales</h3>
+        <p>Nothing is sold today: every part of the hub is free. The plans on the Pricing page show what may come, and no payment can be made.</p>
+        <p>Before any paid plan opens, its terms of sale will be published here: the seller's full details, the price, payment, cancellation and your right of withdrawal.</p>
+      </article>
+      <p class="official" data-anim>Last updated: 31 October 2026</p>
+    </div>
   </div>
 </section>
 
@@ -81,14 +169,8 @@
     <div class="plans">
       <article class="plan lg" data-anim>
         <h3>Entry Plan</h3>
-        <p class="plan-price"><b>1.45€</b><span>/ month</span></p>
-        <p class="plan-tax"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>All taxes included</span></p>
-        <ul>
-          <li>Every course on the hub</li>
-          <li>Full cases, MCQs, flashcards and quizzes</li>
-          <li>Ask AI: 30 questions a day</li>
-          <li>Your progress saved on this device</li>
-        </ul>
+        <p class="plan-price"><b>Free</b></p>
+        <p class="plan-tax"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>No charge</span></p>
         <button class="pill lg plan-cta" type="button" disabled>Your current plan</button>
       </article>
       <article class="plan premium lg irid" data-anim>

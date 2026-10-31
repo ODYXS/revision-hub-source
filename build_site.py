@@ -10,6 +10,34 @@ ROOT = pathlib.Path(__file__).parent
 # ---- settings: fill these in, then rebuild ----
 WEBSITE_URL = 'https://midterms-revison.netlify.app/'   # e.g. 'https://zadig-revision.netlify.app/'  (used by copies opened outside the website)
 GOATCOUNTER = ''   # your GoatCounter code, e.g. 'zadig-revision'  (turns on the private visitor dashboard)
+# the host named in the hub's Legal information (#legal): moving the site to another host is this one word.
+# Each host: its name and postal address, its phone ('' when it publishes none) and its website, from its own privacy page.
+LEGAL_HOST = 'cloudflare'   # the move from Netlify is under way (31 October 2026): publish this with it
+HOSTS = {
+    'netlify': ('Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, United States', '', 'www.netlify.com'),
+    'cloudflare': ('Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, United States', '+1 650 319 8930', 'www.cloudflare.com'),
+}
+def legal_host():
+    name, phone, site = HOSTS[LEGAL_HOST]
+    return (f'<dt>Host</dt><dd>{name}</dd>' + (f'<dt>Host\'s phone</dt><dd>{phone}</dd>' if phone else '') +
+            f'<dt>Host\'s website</dt><dd><a href="https://{site}" target="_blank" rel="noopener noreferrer">{site}</a></dd>')
+# the joint project: Revision Hub and a partner's site, gathered on one main page (About the project, in #legal).
+# Fill each in when it is known; while one is empty, the page says "To come" in its place.
+MAIN_PAGE_URL = ''   # the main page's address, e.g. 'https://…' (Nexus Hub: nexus-revision.com/hub/ was planned, but on
+                     # 31 October 2026 it still led to Nexus's home page)
+PARTNER_SITE = 'Nexus'                         # the partner site's name
+PARTNER_URL = 'https://nexus-revision.com/'    # its address
+PARTNER_NAME = 'Christo Czysz'                 # its publisher, as its own legal notice names him
+PARTNER_EMAIL = 'christo.czysz@edhec.com'      # the contact its own legal notice gives
+def joint():
+    esc = lambda s: html.escape(s, quote=True)
+    link = lambda url, text: f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(text)}</a>'
+    bare = lambda url: url.split('://', 1)[-1].rstrip('/')
+    site = (link(PARTNER_URL, f'{PARTNER_SITE} ({bare(PARTNER_URL)})' if PARTNER_SITE else bare(PARTNER_URL)) if PARTNER_URL
+            else esc(PARTNER_SITE) or 'To come')
+    mail = f'<dt>Its contact</dt><dd>{link("mailto:" + PARTNER_EMAIL, PARTNER_EMAIL)}</dd>' if PARTNER_EMAIL else ''
+    return (f'<dt>Main page</dt><dd>{link(MAIN_PAGE_URL, bare(MAIN_PAGE_URL)) if MAIN_PAGE_URL else "To come"}</dd>'
+            f'<dt>Partner site</dt><dd>{site}</dd><dt>Its publisher</dt><dd>{esc(PARTNER_NAME) or "To come"}</dd>' + mail)
 def analytics():
     if not GOATCOUNTER: return ''
     return ('<script>window.trackEvent=function(p,t){var n=0,i=setInterval(function(){if(window.goatcounter&&window.goatcounter.count){clearInterval(i);'
@@ -149,7 +177,7 @@ def build():
     for part in ('css', 'js'):   # the room's own styles and script (hub/hub.css, hub/hub.js)
         key = '{{HUB_' + part.upper() + '}}'; assert hub.count(key) == 1
         hub = hub.replace(key, (ROOT / 'hub' / f'hub.{part}').read_text(encoding='utf-8'))
-    (PUB / 'index.html').write_text(hub.replace('{{UPDATED}}', f'{today.day} {today.strftime("%B %Y")}').replace('</head>', analytics() + i18n_block() + '</head>').replace('</body>', fb_block('hub', 'all') + '</body>'), encoding='utf-8', newline='\n')
+    (PUB / 'index.html').write_text(hub.replace('{{UPDATED}}', f'{today.day} {today.strftime("%B %Y")}').replace('{{YEAR}}', str(today.year)).replace('{{HOST}}', legal_host()).replace('{{JOINT}}', joint()).replace('</head>', analytics() + i18n_block() + '</head>').replace('</body>', fb_block('hub', 'all') + '</body>'), encoding='utf-8', newline='\n')
     z = ROOT / 'website' / 'revision-hub.zip'
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
         for f in sorted(OUT.rglob('*')):

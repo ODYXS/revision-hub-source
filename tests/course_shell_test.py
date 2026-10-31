@@ -603,17 +603,24 @@ async def hub_wip_courses(b, errs):
        f'no WebGL: the four cards and their buttons {r}')
     await b2.close()
 
+# an element on its way out: already fading, or its fade (opacity, blur or lift) started. Late in a long run headless frames
+# come late, so a set moment can still show the first frame; the transition itself is there from the click on
+LIFT = "(e => +getComputedStyle(e).opacity < 1 || e.getAnimations().some(a => /opacity|filter|translate/.test(a.transitionProperty || '')))"
+
 async def hub_pricing_view(b, errs):
     p = await page(b, 1280); await p.goto(BASE); await p.wait_for_timeout(900)
     await p.click('.topdock .pricing'); await p.wait_for_timeout(300)
-    r = await p.evaluate("[document.documentElement.dataset.view, location.hash, +getComputedStyle(document.querySelector('.stage > .title')).opacity, +getComputedStyle(document.querySelector('#pricing .plan')).opacity]")
-    ok(r[0] == 'pricing' and r[1] == '#pricing' and r[2] < 1 and r[3] < 1, f'Pricing: the hub controls lift away first, like Review & Contact {r}')
+    r = await p.evaluate(f"[document.documentElement.dataset.view, location.hash, {LIFT}(document.querySelector('.stage > .title')), +getComputedStyle(document.querySelector('#pricing .plan')).opacity]")
+    ok(r[0] == 'pricing' and r[1] == '#pricing' and r[2] and r[3] < 1, f'Pricing: the hub controls lift away first, like Review & Contact {r}')
     await p.wait_for_timeout(1500)
     plans = await p.evaluate("""[...document.querySelectorAll('#pricing .plan')].map(c => { const r = c.getBoundingClientRect();
         return [c.querySelector('h3').textContent, c.querySelectorAll('li').length, !!c.querySelector('.plan-cta'), Math.round(r.top), +getComputedStyle(c).opacity]; })""")
-    ok([x[0] for x in plans] == ['Entry Plan', 'Premium Plan'] and all(x[1] >= 3 and x[2] and x[4] == 1 for x in plans), f'Pricing: an Entry Plan and a Premium Plan, each with what it includes {plans}')
+    ok([x[0] for x in plans] == ['Entry Plan', 'Premium Plan'] and plans[0][1] == 0 and plans[1][1] >= 3 and all(x[2] and x[4] == 1 for x in plans),
+       f'Pricing: an Entry Plan (its list left out for now) and a Premium Plan with what it includes {plans}')
     pr = [await p.evaluate(f"(c => [c.querySelector('.plan-price').textContent, c.querySelector('.plan-tax').textContent])(document.querySelectorAll('#pricing .plan')[{i}])") for i in (0, 1)]
-    ok(pr == [['1.45€/ month', 'All taxes included'], ['5.99€/ month', 'All taxes included']], f'Pricing: 1.45€ and 5.99€ a month (the € after the price), all taxes included {pr}')
+    ok(pr == [['Free', 'No charge'], ['5.99€/ month', 'All taxes included']], f'Pricing: the Entry Plan free, the Premium Plan 5.99€ a month (the € after the price), all taxes included {pr}')
+    foot = await p.evaluate("[...document.querySelectorAll('#pricing .plan')].map(c => Math.round(c.getBoundingClientRect().bottom - c.querySelector('.plan-cta').getBoundingClientRect().bottom))")
+    ok(foot[0] == foot[1], f'Pricing: both buttons sit at the foot of their card {foot}')
     ok(len(plans) == 2 and plans[0][3] == plans[1][3], 'Pricing 1280 px: the two plans side by side')
     ok(await p.evaluate("document.activeElement.id") == 'priceBack', 'Pricing: focus on the way back')
     await p.click('#priceBack'); await p.wait_for_timeout(1600)
@@ -632,12 +639,110 @@ async def hub_pricing_view(b, errs):
 
 async def hub_back_to_main(b, errs):
     p = await page(b, 1280); await p.goto(BASE); await p.wait_for_timeout(900)
-    r = await p.evaluate("""(() => { const d = document.querySelector('.topdock'), kids = [...d.children].filter(e => !e.classList.contains('sep'));
-        const bm = d.querySelector('.back-main'); return [kids.indexOf(bm), !!bm && !!(bm.compareDocumentPosition(d.querySelector('.seg')) & 4), bm && bm.textContent.trim(), bm && bm.getAttribute('aria-disabled')]; })()""")
-    ok(r[0] == 0 and r[1] and r[2] == 'Back to Main' and r[3] == 'true', f'hub: "Back to Main" sits left of Night / Day, not active for now {r}')
-    await p.click('.topdock .back-main', force=True); await p.wait_for_timeout(400)   # aria-disabled: a click still reaches it
+    r = await p.evaluate("""(() => { const d = document.querySelector('.topdock'), kids = [...d.children].filter(e => !e.classList.contains('sep')), bm = document.querySelector('.back-main');
+        return [!!bm.closest('.maindock'), Math.round(bm.getBoundingClientRect().left) <= 24, kids.indexOf(d.querySelector('.acct-link')), bm.textContent.trim(), bm.getAttribute('aria-disabled')]; })()""")
+    ok(r == [True, True, 0, 'Back to Main', 'true'], f'hub: "Back to Main" in the top-left corner (not active for now), Account first in the top bar {r}')
+    await p.click('.maindock .back-main', force=True); await p.wait_for_timeout(400)   # aria-disabled: a click still reaches it
     ok(await p.evaluate("[location.pathname, location.hash, document.documentElement.dataset.view]") == ['/', '', 'hub'], 'hub: Back to Main does nothing yet')
     await p.context.close()
+
+# the top bar's own buttons, Account to Pricing (on phones Back to Main and English / French sit on the same glass, at its ends)
+BAR_BUTTONS = """(() => { const a = document.querySelector('.acct-link').getBoundingClientRect(), b = document.querySelector('.pricing').getBoundingClientRect();
+    return [a.left, Math.min(a.top, b.top), b.right, Math.max(a.bottom, b.bottom)]; })()"""
+
+# phones: Back to Main, Account, Night / Day, Pricing and EN / FR on one bar with one gap between them; one card on the screen
+# (its neighbours start past the edges); Review & Contact right under the dock, clear of the bottom corners
+PHONE_HUB = """(() => { const R = s => document.querySelector(s).getBoundingClientRect(), t = R('.hubbar'), row = ['.back-main', '.acct-link', '.topdock .seg', '.pricing', '.langdock .seg'].map(R),
+    card = R('#hit'), d = R('.stage>.dock'), dn = R('#down'), gap = parseFloat(document.getElementById('stage').style.getPropertyValue('--gap')), gaps = row.slice(1).map((x, i) => x.left - row[i].right);
+  return { oneBar: row.every(x => Math.abs(x.top + x.height / 2 - (t.top + t.height / 2)) < 2 && x.left >= t.left && x.right <= t.right),
+           evenGaps: Math.min(...gaps) >= 8 && Math.max(...gaps) - Math.min(...gaps) <= 2,
+           fits: t.left >= 0 && t.right <= innerWidth && document.documentElement.scrollWidth <= innerWidth,
+           oneCard: card.left >= 16 && innerWidth / 2 + card.width / 2 + gap >= innerWidth + 16, compact: card.height < card.width,
+           down: dn.top >= d.bottom && dn.top - d.bottom <= 20 && innerHeight - dn.bottom >= 64 }; })()"""
+
+async def hub_phone_layout(b, errs):
+    for w, hgt in ((390, 844), (360, 740), (360, 640)):
+        for lang in ('en', 'fr'):
+            p = await page(b, w, hgt); await p.goto(BASE + '?lang=' + lang); await p.wait_for_timeout(900)
+            r = await p.evaluate(PHONE_HUB)
+            ok(all(r.values()), f'hub {w}x{hgt} {lang}: one top bar with even gaps, one compact card at a time, Review & Contact under the dock {r}')
+            if lang == 'en':
+                ok(await p.get_by_role('link', name='Account', exact=True).count() == 1 and await p.get_by_role('button', name='Back to Main', exact=True).count() == 1,
+                   f'hub {w} px: Back to Main and Account keep their names behind their icons')
+            await p.context.close()
+    b2 = await b.browser_type.launch(args=['--disable-webgl', '--disable-3d-apis'])
+    for w in (390, 1280):
+        c = await b2.new_context(viewport={'width': w, 'height': 844}); p = await c.new_page(); await p.goto(BASE); await p.wait_for_timeout(600)
+        r = await p.evaluate("[...document.querySelectorAll('.flat-desc')].filter(e => e.offsetHeight).map(e => e.textContent)")
+        want = ['Journal entries, VAT and statements', 'TOSA training in Word and Excel', 'Business Economics, chapters 2 to 4'] if w < 700 else []
+        ok(r == want, f'no WebGL {w} px: the one-line descriptions show on phones only {r}')
+        await c.close()
+    await b2.close()
+
+# Back to Main, the top bar's buttons and English / French: one line, apart and on the screen
+TOP_ROW = """(() => { const r = s => { const b = document.querySelector(s).getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; };
+    const row = [r('.maindock .back-main'), """ + BAR_BUTTONS + """, r('.langdock .seg')], mid = x => (x[1] + x[3]) / 2;
+    return { line: row.every(x => Math.abs(mid(x) - mid(row[0])) < 3), apart: row[1][0] - row[0][2] >= 6 && row[2][0] - row[1][2] >= 6,
+             inside: row[0][0] >= 0 && row[2][2] <= innerWidth && row.every(x => x[1] >= 0 && x[3] < 70), over: document.documentElement.scrollWidth - innerWidth }; })()"""
+
+async def hub_top_one_line(b, errs):
+    bad = []
+    for w in (360, 430, 600, 699, 700, 768, 820, 899, 900, 1024, 1280):
+        for lang in ('en', 'fr'):
+            p = await page(b, w, 820); await p.goto(BASE + '?lang=' + lang); await p.wait_for_timeout(700)
+            for view in ('', 'reviews', 'pricing', 'account', 'software', 'legal'):
+                if view: await p.evaluate(f"location.hash = '{view}'"); await p.wait_for_timeout(150)
+                r = await p.evaluate(TOP_ROW)
+                if not (r['line'] and r['apart'] and r['inside'] and r['over'] <= 0): bad.append((w, lang, view or 'hub', r))
+            await p.context.close()
+    ok(not bad, f'hub, every width from 360 to 1280 px, English and French, every view: Back to Main, the top bar and EN / FR on one line {bad[:4]}')
+
+async def hub_legal_view(b, errs):
+    p = await page(b, 1280); await p.goto(BASE + '#reviews'); await p.wait_for_timeout(1500)
+    foot = await p.evaluate("[...document.querySelectorAll('#more .legal-foot .official')].map(e => e.textContent)")
+    ok(len(foot) == 2 and 'Not an official EDHEC website' in foot[0] and re.fullmatch(r'© 20\d\d Zadig Colin\. All rights reserved\.', foot[1]),
+       f'Review & Contact: under the contact, the disclaimer and the copyright {foot}')
+    await p.click('#legalLink'); await p.wait_for_timeout(2200)   # the sections rise one after the other
+    r = await p.evaluate("""[document.documentElement.dataset.view, location.hash, [...document.querySelectorAll('#legal .legal-card h3')].map(e => e.textContent),
+        +getComputedStyle(document.querySelector('#lgAbout')).opacity, document.activeElement.id]""")
+    ok(r[0] == 'legal' and r[1] == '#legal' and r[3] > 0.99 and r[4] == 'legalBack', f'Legal information: opens from Review & Contact, focus on the way back {r[:2] + r[3:]}')
+    ok(r[2] == ['About the project', 'Legal notice', 'Terms of use', 'Your data', 'Copyright', 'Prices and sales'], f'Legal information: its six sections {r[2]}')
+    joint = await p.evaluate("Object.fromEntries([...document.querySelectorAll('#lgAbout dt')].map(d => [d.textContent, d.nextElementSibling.textContent]))")
+    ok(list(joint)[:3] == ['Main page', 'Partner site', 'Its publisher'] and all(joint.values()), f'About the project: the joint project, its main page and the partner site (MAIN_PAGE_URL, PARTNER_… in build_site.py) {joint}')
+    notice = await p.evaluate("Object.fromEntries([...document.querySelectorAll('#lgNotice dt')].map(d => [d.textContent, d.nextElementSibling.textContent]))")
+    ok(notice.get('Publisher', '').startswith('Zadig Colin') and notice.get('Contact') == 'zadig.colin@edhec.com' and re.search(r'^(Netlify|Cloudflare), Inc\., .+, United States$', notice.get('Host', ''))
+       and notice.get("Host's website", '').startswith('www.'), f'Legal notice: publisher, contact and host (LEGAL_HOST in build_site.py) {notice}')
+    await p.click('.legal-toc [data-to=lgData]'); await p.wait_for_timeout(900)
+    top = await p.evaluate("Math.round(document.getElementById('lgData').getBoundingClientRect().top)")
+    ok(60 <= top <= 140 and await p.evaluate("location.hash") == '#legal', f'Legal information: a pill scrolls to its section and keeps the view open ({top} px)')
+    await p.click('#legalBack'); await p.wait_for_timeout(1600)
+    ok(await p.evaluate("[document.documentElement.dataset.view, location.hash, document.activeElement.id]") == ['more', '#reviews', 'legalLink'],
+       'Legal information: Back returns to Review & Contact, focus on Legal information')
+    await p.goto(BASE + '#legal'); await p.wait_for_timeout(900)
+    ok(await p.evaluate("document.documentElement.dataset.view") == 'legal', 'Legal information: a link to #legal opens it')
+    await p.keyboard.press('Escape'); await p.wait_for_timeout(300)
+    ok(await p.evaluate("document.documentElement.dataset.view") == 'hub', 'Legal information: Escape closes it')
+    await p.context.close()
+    # the pills: every row ends where the sheets end; one line on big screens
+    bad = []
+    for w in (360, 390, 459, 460, 600, 799, 800, 1024, 1280):
+        for lang in ('en', 'fr'):
+            p = await page(b, w, 800); await p.goto(BASE + '?lang=' + lang + '#legal'); await p.wait_for_timeout(1300)
+            r = await p.evaluate("""(() => { const c = document.querySelector('#lgAbout').getBoundingClientRect(), ps = [...document.querySelectorAll('.legal-toc .pill')].map(e => e.getBoundingClientRect());
+                const rows = [...new Set(ps.map(x => Math.round(x.top)))].map(t => ps.filter(x => Math.round(x.top) === t));
+                return { rows: rows.length, edges: rows.every(r => Math.abs(Math.min(...r.map(x => x.left)) - c.left) <= 1 && Math.abs(Math.max(...r.map(x => x.right)) - c.right) <= 1),
+                         fit: [...document.querySelectorAll('.legal-toc .pill')].every(e => e.scrollWidth <= e.clientWidth) }; })()""")
+            want = 1 if w >= 800 else 2 if w >= 460 else 3
+            if r['rows'] != want or not r['edges'] or not r['fit']: bad.append((w, lang, r))
+            await p.context.close()
+    ok(not bad, f'Legal information: the pills\' rows end where the sheets end, one line from 800 px, two rows from 460 px, three below, the names inside their pills {bad[:4]}')
+    for w in (390, 360):
+        p = await page(b, w, 800); await p.goto(BASE + '#legal'); await p.wait_for_timeout(1200)
+        r = await p.evaluate("""(() => { const c = [...document.querySelectorAll('#legal .legal-card')].map(e => e.getBoundingClientRect()), d = document.querySelector('#lgNotice dl');
+            return [c.every(x => x.left >= 0 && x.right <= innerWidth), getComputedStyle(d).gridTemplateColumns.split(' ').length, document.documentElement.scrollWidth - innerWidth,
+                    Math.round(document.querySelector('#legalBack').getBoundingClientRect().top)]; })()""")
+        ok(r[0] and r[1] == 1 and r[2] <= 0 and r[3] >= 62, f'Legal information {w} px: the sheets fit, the notice in one column, below the top bar {r}')
+        await p.context.close()
 
 LANG = """(() => { const g = document.querySelector('.seg.lang'); if (!g) return null; const r = g.getBoundingClientRect();
     return { role: g.getAttribute('role'), label: g.getAttribute('aria-label'), opts: [...g.querySelectorAll('[role=radio]')].map(x => [x.getAttribute('aria-label'), x.getAttribute('aria-checked')]),
@@ -648,10 +753,11 @@ async def lang_switch_everywhere(b, errs):
         p = await page(b, w, 800); await p.goto(BASE); await p.wait_for_timeout(900)
         g = await p.evaluate(LANG)
         ok(g and g['role'] == 'radiogroup' and g['label'] == 'Language' and g['opts'] == [['English', 'true'], ['French', 'false']], f'hub {w} px: an English / French switch {g and g["opts"]}')
-        dock = await p.evaluate("(r => [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)])(document.querySelector('.topdock').getBoundingClientRect())")
+        dock = await p.evaluate(f"({BAR_BUTTONS}).map(Math.round)")   # on phones the switch shares the top bar's glass, not its buttons
         clear = g and (g['box'][0] >= dock[2] or g['box'][1] >= dock[3])
-        ok(g and g['box'][2] >= w - 40 and g['box'][1] < 120 and clear and g['over'] <= 0 and dock[0] >= 0 and dock[2] <= w,
-           f'hub {w} px: the switch sits in the top-right corner, clear of the top bar {g and g["box"]} {dock}')
+        end = await p.evaluate("Math.round(document.querySelector('.hubbar').getBoundingClientRect().right)") if w < 700 else w   # phones: the end of the one bar
+        ok(g and g['box'][2] >= end - 40 and g['box'][1] < 120 and clear and g['over'] <= 0 and dock[0] >= 0 and dock[2] <= w,
+           f'hub {w} px: the switch sits at the right end of the top, clear of the top bar\'s buttons {g and g["box"]} {dock}')
         await p.context.close()
         for site in ('accounting.html', 'ccs.html'):
             p = await page(b, w, 800); await p.goto(BASE + site); await p.wait_for_timeout(600)
@@ -673,17 +779,17 @@ async def lang_switch_everywhere(b, errs):
 
 DOCKS = """(() => { const r = s => { const b = document.querySelector(s).getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; };
     const hit = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
-    const a = r('.acctdock'), t = r('.topdock'), l = r('.langdock');
-    return { acct: a.map(Math.round), clear: !hit(a, t) && !hit(l, t) && !hit(a, l), over: document.documentElement.scrollWidth - innerWidth }; })()"""
+    const m = r('.maindock'), t = """ + BAR_BUTTONS + """, l = r('.langdock');
+    return { main: m.map(Math.round), clear: !hit(m, t) && !hit(l, t) && !hit(m, l), over: document.documentElement.scrollWidth - innerWidth }; })()"""
 
 async def hub_account_view(b, errs):
     p = await page(b, 1280); await p.goto(BASE); await p.wait_for_timeout(900)
     d = await p.evaluate(DOCKS)
-    ok(d['acct'][0] <= 20 and d['acct'][1] <= 20 and d['clear'] and await p.inner_text('#accountLink') == 'Account', f'hub 1280 px: "Account" in the top-left corner, clear of the other docks {d}')
+    ok(d['main'][0] <= 20 and d['main'][1] <= 20 and d['clear'] and await p.inner_text('.topdock #accountLink') == 'Account', f'hub 1280 px: "Account" in the top bar, Back to Main in the top-left corner, clear of each other {d}')
     sent = []; p.on('request', lambda r: sent.append(r.url) if r.method != 'GET' else None)
     await p.click('#accountLink'); await p.wait_for_timeout(300)
-    r = await p.evaluate("[document.documentElement.dataset.view, location.hash, +getComputedStyle(document.querySelector('.stage > .title')).opacity, +getComputedStyle(document.querySelector('#acctCard')).opacity]")
-    ok(r[0] == 'account' and r[1] == '#account' and r[2] < 1 and r[3] < 1, f'Account: the hub controls lift away first, like Review & Contact {r}')
+    r = await p.evaluate(f"[document.documentElement.dataset.view, location.hash, {LIFT}(document.querySelector('.stage > .title')), +getComputedStyle(document.querySelector('#acctCard')).opacity]")
+    ok(r[0] == 'account' and r[1] == '#account' and r[2] and r[3] < 1, f'Account: the hub controls lift away first, like Review & Contact {r}')
     await p.wait_for_timeout(1500)
     card = await p.evaluate("""(() => { const c = document.getElementById('acctCard'), s = getComputedStyle(c);
         return [+s.opacity, c.dataset.mode, [...c.querySelectorAll('input')].filter(i => i.offsetHeight > 30 && !i.closest('[inert]')).map(i => i.name), c.querySelector('.acct-go').classList.contains('irid'), s.borderRadius]; })()""")
@@ -702,8 +808,11 @@ async def hub_account_view(b, errs):
     ok('Type your name' in msg and not sent and await p.evaluate("location.hash") == '#account', f'Account: Register without a name asks for it, and sends nothing ({msg!r}, {sent})')
     await p.focus('#acctMode [data-mode=register]'); await p.keyboard.press('ArrowLeft'); await p.wait_for_timeout(100)
     ok(await p.evaluate("[document.getElementById('acctCard').dataset.mode, document.getElementById('acctMsg').textContent]") == ['login', ''], 'Account: arrow keys switch back to Log in')
-    await p.click('#acctBack'); await p.wait_for_timeout(1600)
-    ok(await p.evaluate("[document.documentElement.dataset.view, location.hash, document.activeElement.id]") == ['hub', '', 'accountLink'], 'Account: Back to Course returns to the room, focus on Account')
+    await p.click('#acctBack')   # focus comes back once the room has settled (1.4 s): wait for it rather than for a set time
+    try: await p.wait_for_function("document.activeElement && document.activeElement.id === 'accountLink'", timeout=4000)
+    except Exception: pass
+    r = await p.evaluate("[document.documentElement.dataset.view, location.hash, document.activeElement.id]")
+    ok(r == ['hub', '', 'accountLink'], f'Account: Back to Course returns to the room, focus on Account {r}')
     await p.context.close()
     for w in (820, 700, 390, 360):
         p = await page(b, w, 800); await p.goto(BASE + '#account'); await p.wait_for_timeout(1500)
@@ -717,10 +826,16 @@ BLUR = "(m => m && m !== 'none' ? parseFloat(m.replace(/[^0-9.]/g, '')) : 0)(get
 async def lang_switch_blur(b, errs):
     # the hub: the page blurs where it is (nothing moves), then comes back sharp in French
     p = await page(b, 1280); await p.goto(BASE); await p.wait_for_timeout(1200)
+    # the page notes what it looks like the moment the blur starts (the blur's own animation, not its value at a set time:
+    # headless frames come late); sessionStorage carries the note through the reload
+    await p.evaluate("""new MutationObserver((_, mo) => { const h = document.documentElement; if (!h.classList.contains('rh-lang-out')) return; mo.disconnect();
+        const a = document.getAnimations().find(x => x.animationName === 'rh-blur-out');
+        sessionStorage.setItem('t-blur', JSON.stringify([h.className, a ? a.effect.getTiming().duration : 0, +getComputedStyle(document.querySelector('.stage > .title')).opacity,
+            getComputedStyle(document.querySelector('.topdock')).translate, h.lang])); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })""")
     async with p.expect_event('load'):   # the reload, once the page has blurred
-        await p.click('.seg.lang [data-lang=fr]'); await p.wait_for_timeout(450)
-        r = await p.evaluate(f"[document.documentElement.className, {BLUR}, +getComputedStyle(document.querySelector('.stage > .title')).opacity, getComputedStyle(document.querySelector('.topdock')).translate, document.documentElement.lang]")
-    ok('rh-lang-out' in r[0] and 'rh-leaving' not in r[0] and 3 < r[1] < 20 and r[2] == 1 and r[3] == 'none' and r[4] == 'en', f'language change, hub: the page blurs gradually, nothing moves {r}')
+        await p.click('.seg.lang [data-lang=fr]')
+    r = await p.evaluate("JSON.parse(sessionStorage.getItem('t-blur') || 'null')") or ['', 0, 0, '', '']
+    ok('rh-lang-out' in r[0] and 'rh-leaving' not in r[0] and r[1] >= 400 and r[2] == 1 and r[3] == 'none' and r[4] == 'en', f'language change, hub: the page blurs gradually, nothing moves {r}')
     await p.wait_for_timeout(60)
     a = await p.evaluate(f"[document.documentElement.lang, document.documentElement.className, {BLUR}]")
     ok(a[0] == 'fr' and 'rh-lang-in' in a[1] and 'rh-returning' not in a[1] and a[2] > 15, f'language change, hub: the page comes back in French under the full blur {a}')
@@ -769,8 +884,8 @@ async def bs_training(b, errs):
     p = await page(b, 1280); await p.goto(BASE); await p.wait_for_timeout(900)
     await p.click('#next'); await p.wait_for_timeout(1300)
     await p.click('#enterBtn'); await p.wait_for_timeout(300)
-    r = await p.evaluate("[document.documentElement.dataset.view, location.hash, +getComputedStyle(document.querySelector('.stage > .title')).opacity, +getComputedStyle(document.querySelector('#software .plan')).opacity]")
-    ok(r[:2] == ['software', '#software'] and r[2] < 1 and r[3] < 1, f'Business Software: Enter course opens Word / Excel with the Review & Contact movement {r}')
+    r = await p.evaluate(f"[document.documentElement.dataset.view, location.hash, {LIFT}(document.querySelector('.stage > .title')), +getComputedStyle(document.querySelector('#software .plan')).opacity]")
+    ok(r[:2] == ['software', '#software'] and r[2] and r[3] < 1, f'Business Software: Enter course opens Word / Excel with the Review & Contact movement {r}')
     await p.wait_for_timeout(1500)
     cards = await p.evaluate("""[...document.querySelectorAll('#software .plan')].map(c => { const r = c.getBoundingClientRect(), n = c.querySelector('h3'), sub = c.querySelector('.sw-sub'), go = c.querySelector('.sw-go');
         return [n.textContent.trim(), !c.querySelector('svg, img'), sub && +getComputedStyle(sub).fontSize.slice(0, -2) < 14, c.querySelectorAll('li').length, go.textContent.trim(), go.getAttribute('href'), go.classList.contains('irid'), Math.round(r.top), +getComputedStyle(c).opacity]; })""")
@@ -781,8 +896,8 @@ async def bs_training(b, errs):
     async with p.expect_navigation():
         await p.click('.sw-word .sw-go'); await p.wait_for_timeout(350)
         out = await p.evaluate("""(b => [b.classList.contains('pop'), b.querySelectorAll('.drop').length, !!b.querySelector('.ring'), document.documentElement.classList.contains('rh-view-out'),
-            +getComputedStyle(document.querySelector('#software .plan')).opacity, getComputedStyle(document.querySelector('#software .plan')).filter])(document.querySelector('.sw-word .sw-go'))""")
-    ok(out[0] and out[1] >= 8 and out[2] and out[3] and out[4] < 1 and 'blur' in out[5], f'Enter Training: the Enter course click (bounce, ring, droplets) while the view lifts away {out}')
+            """ + LIFT + """(document.querySelector('#software .plan')), getComputedStyle(document.querySelector('#software .plan')).filter])(document.querySelector('.sw-word .sw-go'))""")
+    ok(out[0] and out[1] >= 8 and out[2] and out[3] and out[4] and 'blur' in out[5], f'Enter Training: the Enter course click (bounce, ring, droplets) while the view lifts away {out}')
     await p.wait_for_timeout(200)
     w = await p.evaluate("[location.pathname, document.documentElement.classList.contains('rh-arrive'), [...document.querySelectorAll('#tabs .tab')].map(t => t.textContent), document.querySelector('.rh-brand b').textContent, JSON.parse(localStorage.getItem('rh-hub-v1')).last]")
     ok(w == ['/word.html', True, ['Overview', 'Cases', 'MCQ', 'Exam'], 'Word', 'bs'], f'Word: a course page that rises in, with Overview, Cases, MCQ and Exam {w}')
@@ -852,7 +967,7 @@ CHECKS = [shell_api, no_view_motion_inside_a_quiz, active_tab_fully_visible, scr
           overview_hero_and_progress,
           fa_mcq_phone_context, fa_mcq_foot_clear_of_ask, fa_mcq_focus_and_labels, fa_mcq_generator_version, fa_mcq_cards_no_stripe,
           fa_spot_result_links, no_removed_features_in_copy, ccs_headline_one_line, ccs_deck_picker,
-          hub_wip_courses, hub_pricing_view, hub_back_to_main, lang_switch_everywhere, courses_without_footer, ask_icon_centred, ask_close_smooth,
+          hub_wip_courses, hub_pricing_view, hub_back_to_main, hub_phone_layout, hub_top_one_line, hub_legal_view, lang_switch_everywhere, courses_without_footer, ask_icon_centred, ask_close_smooth,
           hub_account_view, lang_switch_blur, bs_training]
 
 if os.environ.get('ONLY'): CHECKS = [c for c in CHECKS if c.__name__ in os.environ['ONLY'].split(',')]   # ONLY=name,name runs just those checks

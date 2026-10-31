@@ -9,7 +9,7 @@ These are free revision websites for the EDHEC BBA1 courses, made by Zadig Colin
 
 | Page | Site | Course |
 |---|---|---|
-| `index.html` | Revision Hub | Landing page: the course carousel (Political Science, Financial Accounting, Business Software, Macroeconomics; Business Software's Enter course opens the Word / Excel view, `#software`; Macroeconomics opens macro.html), Review & Contact (reviews, notes, share, contact), Pricing (Entry Plan 1.45€ and Premium Plan 5.99€ a month, all taxes included; nothing is billed yet), Account (log in, register, forgotten password through Netlify Identity; logged in, the progress dashboard), Back to Main (not active yet), English / French |
+| `index.html` | Revision Hub | Landing page: the course carousel (Political Science, Financial Accounting, Business Software, Macroeconomics; Business Software's Enter course opens the Word / Excel view, `#software`; Macroeconomics opens macro.html), Review & Contact (reviews, notes, share, contact, copyright, and Legal information: the `#legal` view with the legal notice, terms, data and copyright; keep it true to what the code does), Pricing (Entry Plan free, its list left out for now; Premium Plan 5.99€ a month, all taxes included; nothing is billed yet), Account (log in, register, forgotten password through Netlify Identity; logged in, the progress dashboard), Back to Main (not active yet), English / French |
 | `ccs.html` | (hidden for now) | Composition & Communication Skills: still built and online by link; its hub card is now Political Science ("Work in progress for now"). Tabs: Overview, Learn, Flashcards, Quiz & mock MCQ, Essay trainer |
 | `sgc.html` | (hidden for now) | Societal and Global Challenges: still built and online by link; its hub card is now Business Software |
 | `word.html` | Word | Business Software, TOSA training for Word: Overview, Cases (placeholder for now), MCQ, Exam. MCQ and Exam: 35 adaptive TOSA questions; the tasks open in a Word built for the site (w1/w2: Word's title bar, ribbon with Fluent icons, File backstage, ruler, status bar, right-click menu, Font / Paragraph / Zoom dialogs), "find the command" in the same Word |
@@ -42,7 +42,12 @@ base/                  the shared look of every page: base.css (tokens, liquid g
                        progress.js (RH.auth: Netlify Identity; RH.progress: results and time on the site, synced to the account)
 hub_template.html      the hub page ({{UPDATED}} = build date; {{HUB_CSS}} / {{HUB_JS}} = hub/hub.css and hub/hub.js)
 hub/                   the hub room: WebGL carousel of the course cards (flat glass cards without WebGL), Review & Contact, Pricing,
-                       Account (the log-in card and, logged in, the dashboard and its charts)
+                       Account (the log-in card and, logged in, the dashboard and its charts). Back to Main sits in the top-left
+                       corner, Account first in the top bar: always on one line (under 900 px Night / Day as icons and EN / FR).
+                       Under 700 px: .hubbar gathers the three into one centred capsule, 34 px controls with a hairline between
+                       each (Back to Main and Account as icons); held
+                       upright (G.phone): one compact card at a time (the others wait off the screen), with a line about the course
+                       (COURSES[].desc), and Review & Contact under the dock
 acct/progress.mjs      Netlify Function /api/progress: the dashboard's data per Identity user, in Netlify Blobs (store "progress")
 ccs/site/              CCS: p1_head.html (HTML+CSS), p2_data1-5.js (content), p3_app.js (app)
 sgc/site/              SGC: h_head.html, d1_diagrams d2_content d3_practice d4_more (content), e1_engine e2_causal e3_views (app)

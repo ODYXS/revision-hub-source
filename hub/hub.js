@@ -7,10 +7,11 @@
   const COURSES = [
     // Political Science and Business Software take the places of CCS and SGC; ccs.html and sgc.html stay online, unlinked.
     // An href starting with # opens a view of the hub (Business Software: Word or Excel) instead of a page.
+    // desc: the one line under the name on a phone's compact card
     { id: 'pol', course: 'Political Science', color: '#3d5cff', href: null, soon: 'Work in progress for now' },
-    { id: 'fa', course: 'Financial Accounting', color: '#0f9d6b', href: 'accounting.html' },
-    { id: 'bs', course: 'Business Software', color: '#c23a7c', href: '#software' },
-    { id: 'macro', course: 'Macroeconomics', color: '#d99a1e', href: 'macro.html' },
+    { id: 'fa', course: 'Financial Accounting', color: '#0f9d6b', href: 'accounting.html', desc: 'Journal entries, VAT and statements' },
+    { id: 'bs', course: 'Business Software', color: '#c23a7c', href: '#software', desc: 'TOSA training in Word and Excel' },
+    { id: 'macro', course: 'Macroeconomics', color: '#d99a1e', href: 'macro.html', desc: 'Business Economics, chapters 2 to 4' },
   ];
   // the cards are painted, out of reach of the page translation: they ask for the visitor's language (i18n/i18n.js)
   const shown = s => window.uiT ? window.uiT(s) : s;
@@ -20,7 +21,7 @@
   };
   const LAST = 'rh-hub-v1';
   const N = COURSES.length, PAD = 48, BTN_H = 48;
-  const root = document.documentElement, stage = $('stage'), more = $('more'), pricing = $('pricing'), account = $('account'), software = $('software'), cv = $('gl'), enterBtn = $('enterBtn'), live = $('live'), flatRow = $('flat');
+  const root = document.documentElement, stage = $('stage'), more = $('more'), pricing = $('pricing'), account = $('account'), software = $('software'), legal = $('legal'), cv = $('gl'), enterBtn = $('enterBtn'), live = $('live'), flatRow = $('flat');
   const reduce = RH.reduced;
   root.dataset.view = 'hub';
   if (navigator.userAgentData && navigator.userAgentData.brands.some(b => /Chromium/.test(b.brand))) root.classList.add('refract');
@@ -45,27 +46,33 @@
   // Top to bottom: theme dock, title, the course in the middle, carousel dock, Review & Contact.
   // A short screen (a phone turned sideways) gets a smaller card, a smaller title, and the dock and
   // Review & Contact side by side on one row under the card.
+  // A phone held upright shows one wide, compact card at a time (its name and one line about the course): the others wait
+  // just past the screen edges and slide in with a swipe. Review & Contact sits right under the dock, clear of the bottom corners.
   function geom() {
-    const W = innerWidth, H = innerHeight, narrow = W < 700, short = H < 540 && W > H;
-    const top = 14 + 44, T = short ? Math.max(40, Math.min(H * 0.12, 56)) : Math.min(Math.max(H * 0.15, 76), 160);
-    let Wb = narrow ? Math.min(W * 0.64, 290) : Math.max(300, Math.min(W * 0.25, 400));
-    const below = short ? 14 + 50 + 12 : 22 + 50 + 16 + 48 + 16, under = short ? 14 : 22;
-    const Hb = short ? Math.max(150, H - top - T - below - 4) : Math.max(220, Math.min(Wb * (narrow ? 1.34 : 1.12), H - top - T - below - 8, H * 0.56));
+    const W = innerWidth, H = innerHeight, narrow = W < 700, short = H < 540 && W > H, phone = narrow && !short;
+    const top = 14 + 44, T = short ? Math.max(40, Math.min(H * 0.12, 56)) : phone ? Math.min(Math.max(H * 0.12, 70), 112) : Math.min(Math.max(H * 0.15, 76), 160);
+    let Wb = phone ? Math.min(W - 2 * Math.max(20, Math.min(W * 0.06, 28)), 380) : narrow ? Math.min(W * 0.64, 290) : Math.max(300, Math.min(W * 0.25, 400));
+    const gap = phone ? (W - Wb) / 2 + 32 : narrow ? 10 : Math.max(22, W * 0.02);   // a phone's neighbours start 32 px off the screen
+    const below = short ? 14 + 50 + 12 : phone ? 22 + 50 + 12 + 46 + 16 : 22 + 50 + 16 + 48 + 16, under = short ? 14 : 22;
+    const Hb = short ? Math.max(150, H - top - T - below - 4)
+      : phone ? Math.max(190, Math.min(Wb * 0.76, H - top - T - below - 8))
+      : Math.max(220, Math.min(Wb * (narrow ? 1.34 : 1.12), H - top - T - below - 8, H * 0.56));
     if (short) Wb = Math.min(Wb, Hb * 1.15);
-    const group = T + 4 + Hb + under + 50, shift = short ? 0 : Math.max(0, (H - top - 80 - group) * 0.4);
-    const cy = top + shift + T + 4 + Hb / 2, gap = narrow ? 10 : Math.max(22, W * 0.02);
+    const group = T + 4 + Hb + under + 50 + (phone ? 12 + 46 : 0), shift = short ? 0 : Math.max(0, (H - top - (phone ? 16 : 80) - group) * 0.4);
+    const cy = top + shift + T + 4 + Hb / 2;
     const x0 = Wb / 2 + gap, sMax = Math.max(cy, H - cy) * 1.12 / (Hb / 2);
     const titleFs = Math.round(Math.min(Math.max(Math.min(W * (narrow ? 0.135 : 0.085), T * 0.66), short ? 30 : 34), 104));
-    return { W, H, Wb, Hb, cy, gap, x0, sMax, short, R: Math.min(30, Wb * 0.1), pitch: Wb + gap, bp: Math.round(Math.max(14, Math.min(Wb * 0.06, 22))),
-             titleY: top + shift + T * 0.48, titleFs, dockY: cy + Hb / 2 + under + 25 };
+    const dockY = cy + Hb / 2 + under + 25;
+    return { W, H, Wb, Hb, cy, gap, x0, sMax, short, phone, R: Math.min(30, Wb * 0.1), pitch: Wb + gap, bp: Math.round(Math.max(14, Math.min(Wb * 0.06, 22))),
+             titleY: top + shift + T * 0.48, titleFs, dockY, downY: dockY + 25 + 12 };
   }
   // DOM positions only: runs at once, before fonts and WebGL are ready
   function place() {
     G = geom();
-    stage.classList.toggle('short', G.short);
+    stage.classList.toggle('short', G.short); stage.classList.toggle('phone', G.phone);
     const st = stage.style;
     st.setProperty('--title-y', G.titleY + 'px'); st.setProperty('--title-fs', G.titleFs + 'px');
-    st.setProperty('--dock-y', G.dockY + 'px'); st.setProperty('--cy', G.cy + 'px'); st.setProperty('--bp', G.bp + 'px');
+    st.setProperty('--dock-y', G.dockY + 'px'); st.setProperty('--down-y', G.downY + 'px'); st.setProperty('--cy', G.cy + 'px'); st.setProperty('--bp', G.bp + 'px');
     st.setProperty('--wb', G.Wb + 'px'); st.setProperty('--hb', G.Hb + 'px'); st.setProperty('--gap', G.gap + 'px'); st.setProperty('--r', G.R + 'px');
     Object.assign($('hit').style, { left: (G.W - G.Wb) / 2 + 'px', top: (G.cy - G.Hb / 2) + 'px', width: G.Wb + 'px', height: G.Hb + 'px' });
   }
@@ -80,8 +87,11 @@
   const titleFont = (c, fs) => { if ('letterSpacing' in c) c.letterSpacing = (-0.03 * fs) + 'px'; c.font = `560 ${fs}px "Geist"`; };
   const plainFont = c => { if ('letterSpacing' in c) c.letterSpacing = '0px'; };
   const titleRoom = (h, bp) => h - bp - BTN_H - 10 - bp;   // height left above the button
+  // a phone's compact card keeps a line under the name for what the course covers
+  const DESC_GAP = 8, descSize = w => Math.round(Math.max(13, Math.min(w * 0.048, 15)));
+  const descRoom = w => G.phone ? DESC_GAP + descSize(w) * 1.3 : 0;
   function titleSize(c, w, h, bp) {
-    const inner = w * 0.84, room = titleRoom(h, bp);
+    const inner = w * 0.84, room = titleRoom(h, bp) - descRoom(w);
     let fs = Math.round(Math.min(w * 0.15, 56));
     for (; fs > 18; fs--) {
       titleFont(c, fs);
@@ -121,13 +131,21 @@
     g = c.createLinearGradient(0, 0, w * 0.35, h);
     g.addColorStop(0, `rgba(255,255,255,${day ? 0.7 : 0.16})`); g.addColorStop(0.46, `rgba(255,255,255,${day ? 0.26 : 0.03})`); g.addColorStop(1, `rgba(255,255,255,${day ? 0.45 : 0.09})`);
     c.fillStyle = g; c.fillRect(-ext, -ext, w + 2 * ext, h + 2 * ext);
-    // subject name, centred in the space above the button
+    // subject name, and on a phone its line, centred in the space above the button
     titleFont(c, fs);
-    const lines = wrapText(c, shown(k.course), w * 0.84), lh = fs * 1.08;
-    let y = bp + (titleRoom(h, bp) - lines.length * lh) / 2;
+    const lines = wrapText(c, shown(k.course), w * 0.84), lh = fs * 1.08, desc = G.phone && k.desc, ds = descSize(w);
+    let y = bp + (titleRoom(h, bp) - lines.length * lh - (desc ? DESC_GAP + ds * 1.3 : 0)) / 2;
     c.textAlign = 'center'; c.textBaseline = 'top'; c.fillStyle = md.ink;
     for (const l of lines) { c.fillText(l, w / 2, y); y += lh; }
     plainFont(c);
+    if (desc) {   // always one line: a longer translation shrinks to fit
+      const text = shown(k.desc), max = w * 0.84;
+      let f = ds; c.font = `500 ${f}px "Geist"`;
+      const tw = c.measureText(text).width;
+      if (tw > max) { f = Math.max(10, Math.floor(f * max / tw)); c.font = `500 ${f}px "Geist"`; }
+      c.fillStyle = css(rgb(md.ink), day ? 0.72 : 0.78);
+      c.fillText(text, w / 2, y + DESC_GAP + (ds - f) * 0.65);
+    }
     drawPill(c, bp, h - bp - BTN_H, w - 2 * bp, BTN_H, shown(k.href ? 'Enter course' : k.soon), md, !!k.href);
     c.textAlign = 'left';
   }
@@ -296,7 +314,9 @@ void main(){
     flatRow.replaceChildren(...COURSES.map((k, i) => {
       const card = document.createElement('article');
       card.className = 'flat-card lg'; card.setAttribute('role', 'listitem'); card.style.setProperty('--c', k.color);
-      const h = document.createElement('h2'); h.textContent = k.course;
+      const h = document.createElement('h2'), txt = document.createElement('div'); h.textContent = k.course;
+      txt.className = 'flat-txt'; txt.append(h);
+      if (k.desc) { const p = document.createElement('p'); p.className = 'flat-desc'; p.textContent = k.desc; txt.append(p); }
       let b;
       if (k.href) {
         b = document.createElement('a'); b.href = k.href; b.className = 'pill lg irid'; b.textContent = 'Enter course'; b.setAttribute('aria-label', 'Enter ' + k.course);
@@ -308,7 +328,7 @@ void main(){
         };
       }
       else { b = document.createElement('button'); b.type = 'button'; b.className = 'pill lg'; b.disabled = true; b.textContent = k.soon; b.setAttribute('aria-label', k.course + ', ' + k.soon.toLowerCase()); }
-      card.append(h, b); card.dataset.i = i; return card;
+      card.append(txt, b); card.dataset.i = i; return card;
     }));
     requestAnimationFrame(() => flatRow.children[active] && flatRow.children[active].scrollIntoView({ inline: 'center', block: 'nearest' }));
     let st = 0;
@@ -417,8 +437,8 @@ void main(){
   }, true);
 
   // ---------- views: the room melts, Review & Contact, Pricing or Account surfaces on top (no page scroll in between) ----------
-  const PANES = { more, pricing, account, software }, BACK = { more: 'backUp', pricing: 'priceBack', account: 'acctBack', software: 'swBack' };
-  const OPENER = { more: 'down', pricing: 'pricingLink', account: 'accountLink', software: 'enterBtn' };   // where focus goes back to
+  const PANES = { more, pricing, account, software, legal }, BACK = { more: 'backUp', pricing: 'priceBack', account: 'acctBack', software: 'swBack', legal: 'legalBack' };
+  const OPENER = { more: 'down', pricing: 'pricingLink', account: 'accountLink', software: 'enterBtn', legal: 'down' };   // where focus goes back to
   function showView(v, instant) {
     const was = root.dataset.view;
     if (was === v) return;
@@ -432,7 +452,9 @@ void main(){
     else if (away !== (was !== 'hub')) melt = { t0: performance.now() + (away ? 0 : 250), dur: away ? 1000 : 1200, from: dis, to: away ? 1 : 0 };
     if (away) PANES[v].scrollTop = 0;
     wake();
-    if (!instant) setTimeout(() => $(away ? BACK[v] : OPENER[was]).focus({ preventScroll: true }), reduce ? 0 : away ? 900 : 1400);
+    // back from Legal information to Review & Contact: focus returns to the link that opened it
+    const to = was === 'legal' && v === 'more' ? 'legalLink' : away ? BACK[v] : OPENER[was];
+    if (!instant) setTimeout(() => $(to).focus({ preventScroll: to !== 'legalLink' }), reduce ? 0 : away ? 900 : 1400);
   }
   // cascade order inside each view: in from the top, out from the bottom
   for (const k in PANES) {
@@ -499,14 +521,20 @@ void main(){
     }));
   }
   // #reviews is the Review & Contact view, #pricing the Pricing view, #account the Account view, #software Business
-  // Software's Word / Excel: a link or a reload opens them, and the browser Back button closes them
+  // Software's Word / Excel, #legal the legal information: a link or a reload opens them, and the browser Back button closes them
   let pushed = false;
-  const viewOf = h => ({ '#reviews': 'more', '#pricing': 'pricing', '#account': 'account', '#software': 'software' })[h] || 'hub';
+  const viewOf = h => ({ '#reviews': 'more', '#pricing': 'pricing', '#account': 'account', '#software': 'software', '#legal': 'legal' })[h] || 'hub';
   function openView(v) { if (root.dataset.view !== v) { pushed = true; location.hash = v; } }
   addEventListener('hashchange', () => showView(viewOf(location.hash)));
   $('down').onclick = () => { pushed = true; location.hash = 'reviews'; };
-  for (const [id, v] of [['pricingLink', 'pricing'], ['accountLink', 'account']])
+  for (const [id, v] of [['pricingLink', 'pricing'], ['accountLink', 'account'], ['legalLink', 'legal']])
     $(id).addEventListener('click', e => { e.preventDefault(); openView(v); });
+  // Legal information: each pill scrolls its section into view (a #hash would close the view)
+  legal.querySelector('.legal-toc').addEventListener('click', e => {
+    const b = e.target.closest('[data-to]'); if (!b) return;
+    const sec = $(b.dataset.to); sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    sec.setAttribute('tabindex', '-1'); sec.focus({ preventScroll: true });
+  });
   // Enter Training (Word or Excel): as Enter course, the button bounces with its ring and droplets while the view lifts
   // away, then the training opens
   software.querySelectorAll('.sw-go').forEach(a => a.addEventListener('click', e => {
@@ -832,7 +860,7 @@ void main(){
   wake();
   let rz = 0;
   addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { place(); sizeGL(); buildAtlases(); wake(); }, 120); });
-  const fonts = ['600 40px "Geist"', '560 40px "Geist"', '600 16px "Geist"'];
+  const fonts = ['600 40px "Geist"', '560 40px "Geist"', '600 16px "Geist"', '500 15px "Geist"'];
   const fontsIn = Promise.all(fonts.map(f => document.fonts.load(f))).catch(() => {});
   Promise.race([fontsIn, new Promise(r => setTimeout(r, 2500))]).then(() => { buildAtlases(); wake(); });
   // if the fonts arrive after the time limit, paint the cards again with them
