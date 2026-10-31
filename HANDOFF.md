@@ -109,7 +109,12 @@ apply a setting costs 15 credits too.
    - **Node.js 22 LTS** from nodejs.org;
    - **Git for Windows** (recommended; Claude Code uses it).
 2. Install Claude Code in PowerShell with `irm https://claude.ai/install.ps1 | iex`. Then open a new terminal and run `claude --version`. It needs a paid Claude plan. The Claude desktop app can also run Claude Code without the terminal.
-3. Unzip this project somewhere simple, e.g. `Documents\revision-hub-project`.
+3. Get the project onto the computer, somewhere simple such as `Documents\revision-hub-project`. Either:
+   - clone the private source repository on GitHub, if it was set up (`git clone https://github.com/ODYXS/<repository>.git`);
+   - or copy the whole project folder, including the hidden `.git` folder, which holds the history.
+
+   `node_modules` and `website` don't need copying, because step 4 rebuilds them. The GitHub repo `ODYXS/revision-hub` is
+   only the built site, not the source.
 4. In a terminal inside that folder, run `claude`. Ask it:
    > Set up the project: run npm install, install Playwright with Chromium, build, and run the tests.
 5. Optional, so you never drag-and-drop again: ask Claude Code to "clone the GitHub repo into website/revision-hub so I can push with git" (steps in `CLAUDE.md`). Log in to GitHub once when git asks.
@@ -120,11 +125,42 @@ Good first prompts:
 - "Open the live site and check that Ask AI and the reviews work."
 - "Build, run all tests, and show me what changed in website/revision-hub before I push."
 
-## 5. Still open
+## 5. Still open (31 October 2026)
 
-- Accounts: switch on Netlify Identity now, or wait for the shared login (see 3).
+**Shared login with a friend's site (Supabase).** The user chose it on 26 October. The design is
+`docs/superpowers/specs/2026-10-25-shared-login-supabase-design.md`, not yet approved.
+- The user is creating the Supabase project: organisation "EDHEC Revision Website", Free plan, Europe, suggested name
+  `revision-accounts`.
+- Still waiting for the friend's site name and address, and the user's name as the sign-up notice should show it. The user
+  owns the project.
+- Then: approve the design, write the plan, build. Netlify Identity stays off until then.
+
+**Reviews.** Asked on 25 October, to do after the shared login: reviews only on the hub, only when logged in, one per
+account. Proposed: a second review replaces the first.
+
+**The hub on phones.** Asked on 25 October ("le rendu est assez meh"). Proposed, waiting for the user's go:
+- one top bar: Account as an icon, the middle pill, EN/FR;
+- slimmer glass curtains on phones;
+- a more compact course card with a one-line description;
+- Review & Contact kept clear of the bottom-right corner, where Netlify's badge appears.
+
+The user also turns off the "Powered by Netlify" badge: Project configuration → General. It needs no redeploy.
+
+**Stripe.** To do after the shared login.
+- The user needs micro-entrepreneur status (SIRET), a Stripe account, and the legal pages: mentions légales, CGV and a
+  privacy policy.
+- Charge for original features (Ask AI, exam simulations, the made-up cases, sync), not for content drawn from EDHEC
+  material.
+- Proposed first: compare the site's text with `course-material/` and rewrite the passages that are too close.
+
+**Security.** The Groq key and the reviews admin password were pasted into a chat on 25 October. Replace both: make a new
+key on console.groq.com, then update `GROQ_API_KEY` and `REVIEWS_ADMIN_KEY` in Netlify.
+
+**Netlify.** The project was recreated on 25 October 2026 at the same address. The old reviews and the old price-survey
+answers stayed with the old project and are gone. After that upload, nobody has yet checked that the live site's
+functions (Ask AI, reviews) work.
+
+**Also open:**
 - Business Software's Cases tab: waiting for the material.
 - Macroeconomics: chapter 1 of the course was not given yet.
-
-- Optionally set `REVIEWS_ADMIN_KEY` and bookmark `/reviews-admin.html`.
-- Answers already collected by the old price survey stay under Netlify → Forms → `willingness-to-pay`.
+- Optionally bookmark `/reviews-admin.html`.
