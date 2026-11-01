@@ -25,8 +25,10 @@ pip install playwright                        # once: browser tests
 python -m playwright install chromium         # once
 python build_site.py                          # build -> website/revision-hub/ (+ website/revision-hub.zip)
 node dev/devserver.mjs                        # local site on http://localhost:8766 (fake AI, local reviews, local accounts)
-python tests/run_all.py                       # all checks (starts its own dev server per suite)
+python tests/run_all.py                       # all checks: 4 suites side by side, each with its own dev server, port and store
+                                              # (course_shell as two halves); about 7 minutes instead of 18
 python tests/run_all.py full_cases            # only suites whose file name contains "full_cases"
+python tests/run_all.py -j1                   # one suite at a time (RH_JOBS=n sets how many run side by side)
 ```
 
 You need Python 3.10+ and Node.js 22+ on PATH. On Windows, use `python` or `py`.
@@ -69,7 +71,7 @@ fa/site/               Accounting: h_head.html, f1_data (accounts, IT-4U case, f
 ask/                   Ask AI: ask.mjs (Netlify Function), ask_client.js + ask.css (chat panel), kb_build.js (builds course notes kb.mjs)
 fb/                    feedback.js + feedback.css (the hub's reviews section and dialog; the course footers with their strip and the price survey were removed in October 2026), reviews.mjs (Function), reviews-admin.html
 i18n/                  English / French: i18n.js (the translator), fr/*.txt (the French dictionary), out/ (old 2025 dictionaries, unused)
-dev/devserver.mjs      local stand-in for Netlify used by the tests
+dev/devserver.mjs      local stand-in for Netlify used by the tests (its Blobs store: dev/.blobs-data/<port>, emptied at each start)
 tests/                 run_all.py + Playwright suites + fullcase_data_test.js (node)
 course-material/       text extracted from the course slides/PDFs (ccs: sessions 1-5 + grammar sheets; sgc: sessions 1-6;
                        macro: chapters 2-4 of Business Economics)

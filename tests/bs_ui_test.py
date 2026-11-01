@@ -41,6 +41,9 @@ async def type_in(p, ref, text):
     x, y = await p.evaluate(SPOT, ref)
     await p.mouse.click(x, y); await p.wait_for_timeout(150)
     await p.keyboard.type(text); await p.keyboard.press('Enter'); await p.wait_for_timeout(500)
+    # on a busy computer Univer takes longer to take the entry in: wait until the cell holds it (the checks then read it)
+    try: await p.wait_for_function("ref => (c => !!c && (!!c.formula || (c.value != null && c.value !== '')))(document.querySelector('.emu-host').emu.cell(ref))", arg=ref, timeout=5000)
+    except Exception: pass
 
 # a task's reference solution, done through Univer's API (the moves a student makes with the ribbon and the keyboard)
 SOLVE = """async () => {

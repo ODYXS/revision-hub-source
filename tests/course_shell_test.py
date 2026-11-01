@@ -607,12 +607,20 @@ async def hub_wip_courses(b, errs):
 # come late, so a set moment can still show the first frame; the transition itself is there from the click on
 LIFT = "(e => +getComputedStyle(e).opacity < 1 || e.getAnimations().some(a => /opacity|filter|translate/.test(a.transitionProperty || '')))"
 
+async def settle(p, timeout=8000):
+    """The open view has risen in: none of its rising parts still moving. On a busy computer headless frames lag behind
+    the clock, so a view is read once it has settled rather than after a set time (the set time stays as the least wait)."""
+    try:
+        await p.wait_for_function("""(v => !v || [...v.querySelectorAll('[data-anim]')].every(e => e.getAnimations().every(a =>
+            a.playState !== 'running' || !isFinite(a.effect.getComputedTiming().endTime))))(document.getElementById(document.documentElement.dataset.view))""", timeout=timeout)
+    except Exception: pass   # the checks that follow then say what is wrong
+
 async def hub_pricing_view(b, errs):
     p = await page(b, 1280); await p.goto(BASE); await p.wait_for_timeout(900)
     await p.click('.topdock .pricing'); await p.wait_for_timeout(300)
     r = await p.evaluate(f"[document.documentElement.dataset.view, location.hash, {LIFT}(document.querySelector('.stage > .title')), +getComputedStyle(document.querySelector('#pricing .plan')).opacity]")
     ok(r[0] == 'pricing' and r[1] == '#pricing' and r[2] and r[3] < 1, f'Pricing: the hub controls lift away first, like Review & Contact {r}')
-    await p.wait_for_timeout(1500)
+    await p.wait_for_timeout(1500); await settle(p)
     plans = await p.evaluate("""[...document.querySelectorAll('#pricing .plan')].map(c => { const r = c.getBoundingClientRect();
         return [c.querySelector('h3').textContent, c.querySelectorAll('li').length, !!c.querySelector('.plan-cta'), Math.round(r.top), +getComputedStyle(c).opacity]; })""")
     ok([x[0] for x in plans] == ['Entry Plan', 'Premium Plan'] and plans[0][1] == 0 and plans[1][1] >= 3 and all(x[2] and x[4] == 1 for x in plans),
@@ -702,7 +710,7 @@ async def hub_legal_view(b, errs):
     foot = await p.evaluate("[...document.querySelectorAll('#more .legal-foot .official')].map(e => e.textContent)")
     ok(len(foot) == 2 and 'Not an official EDHEC website' in foot[0] and re.fullmatch(r'© 20\d\d Zadig Colin\. All rights reserved\.', foot[1]),
        f'Review & Contact: under the contact, the disclaimer and the copyright {foot}')
-    await p.click('#legalLink'); await p.wait_for_timeout(2200)   # the sections rise one after the other
+    await p.click('#legalLink'); await p.wait_for_timeout(1500); await settle(p)   # the sections rise one after the other
     r = await p.evaluate("""[document.documentElement.dataset.view, location.hash, [...document.querySelectorAll('#legal .legal-card h3')].map(e => e.textContent),
         +getComputedStyle(document.querySelector('#lgAbout')).opacity, document.activeElement.id]""")
     ok(r[0] == 'legal' and r[1] == '#legal' and r[3] > 0.99 and r[4] == 'legalBack', f'Legal information: opens from Review & Contact, focus on the way back {r[:2] + r[3:]}')
@@ -790,7 +798,7 @@ async def hub_account_view(b, errs):
     await p.click('#accountLink'); await p.wait_for_timeout(300)
     r = await p.evaluate(f"[document.documentElement.dataset.view, location.hash, {LIFT}(document.querySelector('.stage > .title')), +getComputedStyle(document.querySelector('#acctCard')).opacity]")
     ok(r[0] == 'account' and r[1] == '#account' and r[2] and r[3] < 1, f'Account: the hub controls lift away first, like Review & Contact {r}')
-    await p.wait_for_timeout(1500)
+    await p.wait_for_timeout(1500); await settle(p)
     card = await p.evaluate("""(() => { const c = document.getElementById('acctCard'), s = getComputedStyle(c);
         return [+s.opacity, c.dataset.mode, [...c.querySelectorAll('input')].filter(i => i.offsetHeight > 30 && !i.closest('[inert]')).map(i => i.name), c.querySelector('.acct-go').classList.contains('irid'), s.borderRadius]; })()""")
     ok(card[0] == 1 and card[1] == 'login' and card[2] == ['email', 'password'] and card[3] and card[4] == '30px',
@@ -895,7 +903,7 @@ async def bs_training(b, errs):
     await p.click('#enterBtn'); await p.wait_for_timeout(300)
     r = await p.evaluate(f"[document.documentElement.dataset.view, location.hash, {LIFT}(document.querySelector('.stage > .title')), +getComputedStyle(document.querySelector('#software .plan')).opacity]")
     ok(r[:2] == ['software', '#software'] and r[2] and r[3] < 1, f'Business Software: Enter course opens Word / Excel with the Review & Contact movement {r}')
-    await p.wait_for_timeout(1500)
+    await p.wait_for_timeout(1500); await settle(p)
     cards = await p.evaluate("""[...document.querySelectorAll('#software .plan')].map(c => { const r = c.getBoundingClientRect(), n = c.querySelector('h3'), sub = c.querySelector('.sw-sub'), go = c.querySelector('.sw-go');
         return [n.textContent.trim(), !c.querySelector('svg, img'), sub && +getComputedStyle(sub).fontSize.slice(0, -2) < 14, c.querySelectorAll('li').length, go.textContent.trim(), go.getAttribute('href'), go.classList.contains('irid'), Math.round(r.top), +getComputedStyle(c).opacity]; })""")
     ok([c[0] for c in cards] == ['Word', 'Excel'] and all(c[1] and c[2] and c[3] >= 3 and c[4] == 'Enter Training' and c[6] and c[8] == 1 for c in cards)
@@ -915,7 +923,7 @@ async def bs_training(b, errs):
         await p.click(f'#tabs [data-view={v}]'); await p.wait_for_timeout(250)
         ok(await p.evaluate("[location.hash.slice(1), document.querySelector('#tabs [aria-selected=true]').dataset.view, !!document.querySelector('#app .view h1, #app .view h2')]") == [v, v, True], f'Word: the {v} tab opens its view')
     async with p.expect_navigation(): await p.click('.rh-back')
-    await p.wait_for_timeout(2200)
+    await p.wait_for_timeout(1500); await settle(p)
     ok(await p.evaluate("[location.hash, document.documentElement.dataset.view, +getComputedStyle(document.querySelector('#software .plan')).opacity]") == ['#software', 'software', 1],
        'Word: All courses comes back to Word / Excel on the hub')
     await p.keyboard.press('Escape'); await p.wait_for_timeout(1600)
@@ -980,6 +988,8 @@ CHECKS = [shell_api, no_view_motion_inside_a_quiz, active_tab_fully_visible, scr
           hub_account_view, hub_account_holds_still, lang_switch_blur, bs_training]
 
 if os.environ.get('ONLY'): CHECKS = [c for c in CHECKS if c.__name__ in os.environ['ONLY'].split(',')]   # ONLY=name,name runs just those checks
+if os.environ.get('SHARD'):   # SHARD=i/n runs every n-th check from the i-th: tests/run_all.py runs the halves side by side
+    _i, _n = map(int, os.environ['SHARD'].split('/')); CHECKS = CHECKS[_i - 1::_n]
 
 async def main():
     async with async_playwright() as pw:

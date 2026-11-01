@@ -26,7 +26,8 @@ globalThis.fetch = async (url, opt) => {
 const { default: fn } = await imp(path.join(ROOT, 'netlify/functions/ask/ask.mjs'));
 // @netlify/blobs comes from the project's node_modules (run `npm install` once at the project root)
 const { BlobsServer } = await import('@netlify/blobs/server'); const { setEnvironmentContext } = await import('@netlify/blobs');
-const DATA = path.join(HERE, '.blobs-data'); fs.rmSync(DATA, { recursive: true, force: true });   // every start = empty review store
+// every start = empty review store; one store per port, so servers side by side (tests/run_all.py) never empty each other's
+const DATA = path.join(HERE, '.blobs-data', String(PORT)); fs.rmSync(DATA, { recursive: true, force: true }); fs.mkdirSync(DATA, { recursive: true });
 const bs = new BlobsServer({ directory: DATA, token: 'tok' }); const { port: bport } = await bs.start();
 setEnvironmentContext({ edgeURL: 'http://localhost:' + bport, uncachedEdgeURL: 'http://localhost:' + bport, siteID: 'site1', token: 'tok' });
 process.env.REVIEWS_ADMIN_KEY = 'admin-key-123456';
