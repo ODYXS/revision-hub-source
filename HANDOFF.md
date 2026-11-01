@@ -12,7 +12,7 @@ This folder is the whole project:
 
 ## 1. What exists today
 
-**Live:** https://midterms-revison.netlify.app/. Netlify deploys it from the private GitHub repo `ODYXS/revision-hub`, until
+**Live:** https://midterms-revison.netlify.app/ (then https://revision-hub.fr/, section 3). Netlify deploys it from the private GitHub repo `ODYXS/revision-hub`, until
 the move to Cloudflare Pages (section 3).
 
 | Site | What's in it |
@@ -81,7 +81,14 @@ as before, and the legal notice names Netlify.
 
    Secrets apply from the next deploy: Deployments → the latest one → ⋯ → **Retry deployment**.
 6. **Check** the new address Cloudflare shows (`https://revision-hub-source.pages.dev` or close to it) with the five-minute check
-   below. Then give the address to Claude for `WEBSITE_URL` and the share links (the next push carries them).
+   below.
+6b. **The domain `revision-hub.fr`** (bought at IONOS on 1 November). In Cloudflare: **Add a domain** → `revision-hub.fr`, Free
+   plan. At IONOS (Domaines & SSL → the domain): switch DNSSEC off, then replace the four `ui-dns` name servers with the two
+   Cloudflare gives (`…ns.cloudflare.com`), save, and click **I updated my nameservers** in Cloudflare. Once Cloudflare says
+   the domain is **Active**: Workers & Pages → revision-hub-source → **Custom domains** → Set up a custom domain →
+   `revision-hub.fr`, then again for `www.revision-hub.fr`. If it says a record already exists, delete the old IONOS records
+   for `revision-hub.fr` and `www` under DNS → Records first (Cloudflare copied them from IONOS's parking page).
+   `WEBSITE_URL` and the share links already say `https://revision-hub.fr/`; push them once the domain shows the site.
 7. **The old address.** Nothing is pushed to `ODYXS/revision-hub` any more, so Netlify stops deploying by itself; it keeps the
    last Netlify version until the project is deleted. Reviews posted there stay there; if some are worth keeping, Claude can
    copy them into D1. Netlify can then send visitors to the new address (a `_redirects` file, one Netlify deploy) or be
@@ -224,7 +231,7 @@ database and give Claude its id, push to `main` (with your OK), create the Pages
   sets `RH_AUTH_URL` and `RH_AUTH_KEY`; the user check is one function, `currentUser` in `acct/auth.mjs`.
 - The Netlify layout stays available (`LEGAL_HOST = 'netlify'`) until the move is done; then `host/netlify/` and the Netlify
   branches of the build and dev server can go.
-- After the move: the new address for `WEBSITE_URL` and the share links, and, if wanted, the Netlify reviews copied into D1.
+- After the move: push the links to revision-hub.fr (ready since 1 November) once the domain shows the site, and, if wanted, the Netlify reviews copied into D1.
 
 **Stripe.** To do after the shared login.
 - The user needs micro-entrepreneur status (SIRET), a Stripe account, and the legal pages: mentions légales, CGV and a

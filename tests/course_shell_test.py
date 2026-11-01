@@ -717,7 +717,7 @@ async def hub_legal_view(b, errs):
     joint = await p.evaluate("Object.fromEntries([...document.querySelectorAll('#lgAbout dt')].map(d => [d.textContent, d.nextElementSibling.textContent]))")
     ok(list(joint)[:3] == ['Main page', 'Partner site', 'Its publisher'] and all(joint.values()), f'About the project: the joint project, its main page and the partner site (MAIN_PAGE_URL, PARTNER_… in build_site.py) {joint}')
     notice = await p.evaluate("Object.fromEntries([...document.querySelectorAll('#lgNotice dt')].map(d => [d.textContent, d.nextElementSibling.textContent]))")
-    ok(notice.get('Publisher', '').startswith('Zadig Colin') and notice.get('Contact') == 'zadig.colin@edhec.com' and re.search(r'^(Netlify|Cloudflare), Inc\., .+, United States$', notice.get('Host', ''))
+    ok(notice.get('Publisher', '').startswith('Zadig Colin') and notice.get('Contact') == 'support@revision-hub.fr' and re.search(r'^(Netlify|Cloudflare), Inc\., .+, United States$', notice.get('Host', ''))
        and notice.get("Host's website", '').startswith('www.'), f'Legal notice: publisher, contact and host (LEGAL_HOST in build_site.py) {notice}')
     await p.click('.legal-toc [data-to=lgData]'); await p.wait_for_timeout(900)
     top = await p.evaluate("Math.round(document.getElementById('lgData').getBoundingClientRect().top)")
