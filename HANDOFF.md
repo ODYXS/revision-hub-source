@@ -154,9 +154,11 @@ The user also turns off the "Powered by Netlify" badge: Project configuration â†
 
 **Legal information.** Built on 31 October, **not online yet**. Under the contact in Review & Contact: the disclaimer,
 "Â© <year> Zadig Colin. All rights reserved." and a Legal information button. It opens a hub view (`#legal`) with About the
-project, Legal notice (publisher Zadig Colin as a private individual, contact, host Netlify), Terms of use, Your data
-(what the hub stores, where, and the rights), Copyright and Prices and sales (nothing is sold). It is written from what the
-code really does; it is a careful draft, not advice from a lawyer.
+project, Legal notice (publisher Zadig Colin as a private individual, contact, the host set by `LEGAL_HOST`), Terms of
+use, Your data (what the hub stores, where, and the rights), Copyright and Prices and sales (nothing is sold). It is
+written from what the code really does; it is a careful draft, not advice from a lawyer. Since 1 November every course
+page ends with the same lines and its own Legal information link to that view (`RH.shell` adds them), so the notice can
+be reached from every page.
 - To confirm: Zadig Colin as publisher and the one responsible for the data (the site already credits him).
 - The host: `LEGAL_HOST` in `build_site.py`, set to `'cloudflare'` on 31 October at the user's request (Cloudflare,
   Inc., 101 Townsend St., San Francisco, CA 94107, +1 650 319 8930, from its privacy page). The site is still on Netlify:

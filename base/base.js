@@ -202,21 +202,30 @@
   // ---------- course shell ----------
   // One call wires a course page's header: the shared Night/Day control (seeded once from the site's old choice),
   // English / French, the tabs dock with its bubble and edge fades, the hub's memory of this course and All courses.
+  // It also adds the page's foot under #app: the disclaimer, the copyright and Legal information (the hub's #legal view).
   // show() marks the active tab, keeps it clear of the edge fades, and lets a new view rise in when the tab changes.
   // hub: the hub card this page belongs to when it is not the course itself (Word and Excel: Business Software); All
   // courses goes to the link's own address (Word and Excel: the hub's Word / Excel view).
   function shell({ course, hub, color, legacyTheme, hero }) {
     theme.seed(legacyTheme);
-    const tabs = document.getElementById('tabs'), host = document.getElementById('themeHost');
+    const tabs = document.getElementById('tabs'), host = document.getElementById('themeHost'), app = document.getElementById('app');
     if (host) { mountLangControl(host); mountThemeControl(host); }
     const jelly = tabs && bubble(tabs);
     if (tabs) scrollFades(tabs);
     try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: hub || course })); } catch (e) {}
-    const back = document.querySelector('.rh-back');
-    if (back) back.addEventListener('click', e => {
+    if (app && !document.querySelector('.rh-foot')) {
+      const foot = document.createElement('footer');
+      foot.className = 'rh-foot';
+      foot.innerHTML = '<p>A student project to help with revision. Not an official EDHEC website.</p>'
+        + '<p>© ' + new Date().getFullYear() + ' Zadig Colin. All rights reserved.</p>'
+        + '<a class="pill lg rh-legal" href="./#legal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg><span>Legal information</span></a>';
+      app.after(foot);
+    }
+    // All courses and Legal information leave with the page transition
+    document.querySelectorAll('.rh-back, .rh-legal').forEach(a => a.addEventListener('click', e => {
       if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // new tab or window: a plain link
-      e.preventDefault(); go(back.getAttribute('href') || './', { course: hub || course, to: 'hub' });
-    });
+      e.preventDefault(); go(a.getAttribute('href') || './', { course: hub || course, to: 'hub' });
+    }));
     let shown = null, cur = null;
     const reveal = () => {   // the active tab in full, past the 36 px fade on a dock that scrolls
       if (!cur || !tabs) return;
