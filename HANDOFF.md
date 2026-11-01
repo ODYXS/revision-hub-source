@@ -60,7 +60,8 @@ as before, and the legal notice names Netlify.
    builds disabled. The site is a **Pages** project, not a Worker.
 2. **The database.** Storage & databases → D1 → **Create database**, named `revision-hub` (location: Western Europe). Copy
    its **Database ID** and give it to Claude: it goes in `CF_D1_ID` in `build_site.py`, and the build writes it into
-   `wrangler.toml`. The functions make their tables by themselves.
+   `wrangler.toml`. **Done on 1 November** (id `a85cb3f3-…`, in `CF_D1_ID`). Nothing to run in the D1 console: the functions
+   make their tables themselves (`CREATE TABLE IF NOT EXISTS` on their first request after a start).
 3. **Claude** rebuilds with the D1 id, runs the tests, commits, and pushes to `main` once you say so. `main` must hold
    `website/revision-hub/` before the next step, because Cloudflare publishes it at once.
 4. **The project.** Workers & Pages → Create → the **Pages** tab ("Looking to deploy Pages?" when it is hidden) → **Connect
@@ -105,7 +106,7 @@ reviews, account progress) don't run from it.
 | `GROQ_API_KEY` (secret) | Variables and Secrets, type Secret | To add (a new key). It lives only here, never in a file |
 | `GROQ_MODEL` | same place | Leave unset: the function has its own list of models |
 | `REVIEWS_ADMIN_KEY` (12+ characters, secret) | same place | Optional. Needed to delete reviews at `/reviews-admin.html` |
-| D1 database `revision-hub` (reviews, progress, request counts) | Storage & databases → D1; its id in `CF_D1_ID` | To create |
+| D1 database `revision-hub` (reviews, progress, request counts) | Storage & databases → D1; its id in `CF_D1_ID` | Created 1 November; the functions make the tables |
 | D1 binding and output folder | `wrangler.toml`, written by the build | Read-only in the dashboard |
 | Rate limits (Ask AI 30 a minute per IP) | nothing to set: the functions count in D1 | Works by itself |
 | Free plan | 100,000 function calls a day; D1: 100,000 rows written and 5 million read a day | Past them, Ask AI, reviews and progress stop until midnight UTC; the pages stay online |

@@ -27,7 +27,7 @@ DEPLOY_HOST = LEGAL_HOST   # 'cloudflare' or 'netlify'
 CF_PROJECT = 'revision-hub'   # the Cloudflare Pages project's name (wrangler.toml)
 # the D1 database (reviews, account progress, request counts): Cloudflare → Storage & databases → D1 → create
 # "revision-hub", then copy its Database ID here. Empty: the build has no D1 binding, and reviews answer 500 on Cloudflare.
-CF_D1_ID = ''
+CF_D1_ID = 'a85cb3f3-0e10-4ee6-8bec-7f0583432058'   # created 1 November 2026
 def legal_host():
     name, phone, site = HOSTS[LEGAL_HOST]
     return (f'<dt>Host</dt><dd>{name}</dd>' + (f'<dt>Host\'s phone</dt><dd>{phone}</dd>' if phone else '') +
