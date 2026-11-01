@@ -10,3 +10,5 @@ __pycache__/
 website/*.zip
 website/revision-hub-netlify/
 .impeccable/
+# /brag launch videos: output only, never committed
+brag-output*/
