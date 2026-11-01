@@ -948,6 +948,27 @@ async def courses_without_footer(b, errs):
         ok(await p.evaluate("!document.querySelector('.share-ov').hidden && document.querySelector('.share-ov input').value.length > 0"), f'{site}: Share in the top bar still opens the share dialog')
         await p.context.close()
 
+async def course_legal_foot(b, errs):
+    # every course page ends like Review & Contact: the disclaimer, the copyright and Legal information (the hub's #legal view)
+    for w in (1280, 390, 360):
+        p = await page(b, w, 800)
+        for site in ('accounting.html', 'word.html', 'excel.html', 'macro.html'):
+            await p.goto(BASE + site); await p.wait_for_timeout(600)
+            await p.evaluate("scrollTo(0, document.documentElement.scrollHeight)"); await p.wait_for_timeout(150)
+            r = await p.evaluate("""(f => { if (!f) return null; const a = f.querySelector('a'), ar = a.getBoundingClientRect(), fab = document.querySelector('.ask-fab'), br = fab && !fab.hidden ? fab.getBoundingClientRect() : null;
+                return [f.previousElementSibling && f.previousElementSibling.id, [...f.querySelectorAll('p')].map(x => x.textContent), a.getAttribute('href'), a.textContent.trim(),
+                        !br || ar.bottom <= br.top - 8 || ar.left >= br.right + 8, ar.bottom <= innerHeight, document.documentElement.scrollWidth - innerWidth]; })(document.querySelector('.rh-foot'))""")
+            ok(r and r[0] == 'app' and 'Not an official EDHEC website' in r[1][0] and re.fullmatch(r'© 20\d\d Zadig Colin\. All rights reserved\.', r[1][1]) and r[2:4] == ['./#legal', 'Legal information']
+               and r[4] and r[5] and r[6] <= 0, f'{site} {w} px: the foot of the page under the content, Legal information clear of Ask AI, no sideways scroll {r}')
+        await p.context.close()
+    for site, last in (('accounting.html', 'fa'), ('word.html', 'bs')):
+        p = await page(b, 1280); await p.goto(BASE + site); await p.wait_for_timeout(600)
+        async with p.expect_navigation(): await p.click('.rh-foot a')
+        await p.wait_for_timeout(1500); await settle(p)
+        r = await p.evaluate("[location.hash, document.documentElement.dataset.view, +getComputedStyle(document.querySelector('#lgAbout')).opacity, JSON.parse(localStorage.getItem('rh-hub-v1')).last]")
+        ok(r[:2] == ['#legal', 'legal'] and r[2] > 0.99 and r[3] == last, f'{site}: Legal information goes back to the hub and opens its legal view {r}')
+        await p.context.close()
+
 async def ask_icon_centred(b, errs):
     p = await page(b, 1280); await p.goto(BASE + 'accounting.html'); await p.wait_for_timeout(500)
     r = await p.evaluate("""(() => { const [bub, q] = [...document.querySelectorAll('.ask-fab svg path')].map(x => x.getBBox());
@@ -984,7 +1005,7 @@ CHECKS = [shell_api, no_view_motion_inside_a_quiz, active_tab_fully_visible, scr
           overview_hero_and_progress,
           fa_mcq_phone_context, fa_mcq_foot_clear_of_ask, fa_mcq_focus_and_labels, fa_mcq_generator_version, fa_mcq_cards_no_stripe,
           fa_spot_result_links, no_removed_features_in_copy, ccs_headline_one_line, ccs_deck_picker,
-          hub_wip_courses, hub_pricing_view, hub_back_to_main, hub_phone_layout, hub_top_one_line, hub_legal_view, lang_switch_everywhere, courses_without_footer, ask_icon_centred, ask_close_smooth,
+          hub_wip_courses, hub_pricing_view, hub_back_to_main, hub_phone_layout, hub_top_one_line, hub_legal_view, lang_switch_everywhere, courses_without_footer, course_legal_foot, ask_icon_centred, ask_close_smooth,
           hub_account_view, hub_account_holds_still, lang_switch_blur, bs_training]
 
 if os.environ.get('ONLY'): CHECKS = [c for c in CHECKS if c.__name__ in os.environ['ONLY'].split(',')]   # ONLY=name,name runs just those checks

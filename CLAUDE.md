@@ -122,7 +122,9 @@ layouts). It clears only those, so a `.git` folder there survives a rebuild. It 
   - Study surfaces are content glass (`--card`, no backdrop blur); ledgers, diagrams and inputs sit on the opaque `--sheet`.
 - **Course shell:** each engine calls `RH.shell({ course, color, legacyTheme: S.theme, hero: '#hero' })` once, and `render()` ends with
   `shell.show(view, node)`: it marks the active tab, moves the dock bubble and lets the new view rise in when the tab changed
-  (never inside a view, so nothing moves during a quiz). The header markup is the same on the three sites.
+  (never inside a view, so nothing moves during a quiz). The header markup is the same on the three sites. `RH.shell` also
+  adds the page's foot under `#app` (`.rh-foot`): the disclaimer, the copyright and Legal information, which goes back to the
+  hub's `#legal` view with the page transition, so the legal notice can be reached from every page.
 - **Page transitions:** Enter course (hub) and All courses (courses) go through `RH.go()` and play the movement of the hub's Review & Contact:
   the hub's controls lift away and its room melts (`html.rh-leaving`), then the course page rises in a cascade (`html.rh-arrive`); All courses
   lifts the course content away (`html.rh-leave`) and the hub arrives melted and settles (`html.rh-returning`). The handoff is `rh-enter-v1` in

@@ -20,8 +20,9 @@ html.rh-arrive .top{animation:rh-rise .9s var(--spring) both}
 html.rh-arrive #app>.view>*{animation:rh-rise 1s var(--spring) both}
 html.rh-arrive #app>.view>:nth-child(1){animation-delay:.12s} html.rh-arrive #app>.view>:nth-child(2){animation-delay:.19s}
 html.rh-arrive #app>.view>:nth-child(3){animation-delay:.26s} html.rh-arrive #app>.view>:nth-child(n+4){animation-delay:.33s}
-html.rh-leave :is(.top,#app,.ask-fab){opacity:0;pointer-events:none;transition:opacity .38s var(--ease),translate .5s var(--ease)}
-html.rh-leave .top{translate:0 -36px} html.rh-leave #app{translate:0 -18px;transition-delay:.04s}
+html.rh-arrive .rh-foot{animation:rh-rise 1s var(--spring) .4s both}
+html.rh-leave :is(.top,#app,.rh-foot,.ask-fab){opacity:0;pointer-events:none;transition:opacity .38s var(--ease),translate .5s var(--ease)}
+html.rh-leave .top{translate:0 -36px} html.rh-leave :is(#app,.rh-foot){translate:0 -18px;transition-delay:.04s}
 /* English / French: no movement. One layer over everything slowly blurs the page under a light veil of the room colour;
    the page reloads in the new language under it, the blur holds until the new page is drawn (.rh-lang-go), then clears */
 @keyframes rh-blur-out{
@@ -191,7 +192,13 @@ html.rh[data-mood="day"]{--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;-
 :where(.rh) .share-msg{min-height:1.2em;font-size:.88rem;font-weight:600;color:var(--good,var(--ink))}
 @media (max-width:480px){:where(.rh) .share-row{flex-direction:column}}
 
-/* creator footer of the course sites: a centred block of content glass, like the hub's contact */
+/* foot of the course pages (RH.shell): the disclaimer, the copyright and a quiet link to the hub's Legal information,
+   as under the hub's contact. The bottom padding keeps it clear of the floating Ask AI button at the end of the page */
+:where(.rh) .rh-foot{display:flex;flex-direction:column;align-items:center;gap:4px;max-width:1060px;margin:0 auto;
+  padding:36px 16px calc(env(safe-area-inset-bottom,0px) + 92px);text-align:center;color:var(--muted);font-size:.84rem}
+:where(.rh) .rh-foot p{margin:0}
+:where(.rh) .rh-foot .pill{margin-top:8px;min-height:30px;padding:5px 12px 5px 10px;gap:6px;font-size:.78rem}
+:where(.rh) .rh-foot .pill svg{width:13px;height:13px}
 
 /* tiles and chips of the course sites (answer options, drill tiles, filter chips, case dots): the pills' iridescent
    rim, shown on hover only */
