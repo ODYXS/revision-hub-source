@@ -46,7 +46,8 @@ base/                  the shared look of every page: base.css (tokens, liquid g
                        feedback, motion) and base.js (window.RH: theme, Night/Day control, dock bubble, RH.shell, page transitions);
                        progress.js (RH.auth: Netlify Identity's API, `off` on Cloudflare; RH.progress: results and time on
                        the site, synced to the account)
-hub_template.html      the hub page ({{UPDATED}} = build date; {{HUB_CSS}} / {{HUB_JS}} = hub/hub.css and hub/hub.js)
+hub_template.html      the hub page ({{UPDATED}} = build date; {{HUB_CSS}} / {{HUB_JS}} = hub/hub.css and hub/hub.js; {{ICON}} =
+                       hub/icon.svg, the tab icon: a glass R, centred, on the night room, inlined as a data: URL)
 hub/                   the hub room: WebGL carousel of the course cards (flat glass cards without WebGL), Review & Contact, Pricing,
                        Account (the log-in card and, logged in, the dashboard and its charts). Back to Main sits in the top-left
                        corner, Account first in the top bar: always on one line (under 900 px Night / Day as icons and EN / FR).

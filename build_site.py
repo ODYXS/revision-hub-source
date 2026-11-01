@@ -9,7 +9,7 @@ Output, laid out for DEPLOY_HOST:
                     take the place of the Cloudflare one.
   Each with a zip of the same folder beside it (website/<folder>.zip, not committed).
 """
-import datetime, hashlib, html, json, pathlib, shutil, subprocess, zipfile
+import datetime, hashlib, html, json, pathlib, re, shutil, subprocess, urllib.parse, zipfile
 ROOT = pathlib.Path(__file__).parent
 # ---- settings: fill these in, then rebuild ----
 WEBSITE_URL = 'https://midterms-revison.netlify.app/'   # e.g. 'https://zadig-revision.netlify.app/'  (used by copies opened outside the website)
@@ -140,6 +140,9 @@ def html_tag(out):
 def icon(color, letter):
     return ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='" + color +
             "'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3E" + letter + "%3C/text%3E%3C/svg%3E")
+def hub_icon():   # hub/icon.svg as a data: URL, single quotes so it sits in href="…" (# stays encoded: it would end the URL)
+    svg = re.sub(r'<!--.*?-->|\n\s*', '', (ROOT / 'hub' / 'icon.svg').read_text(encoding='utf-8'), flags=re.S).replace('"', "'")
+    return 'data:image/svg+xml,' + urllib.parse.quote(svg, safe=" '=:/.,-()")
 OWNED = ('public', 'functions', 'wrangler.toml', 'netlify', 'netlify.toml', 'package.json')   # what the build writes, for either host
 def BUILT(f):  # files produced by this build (skips .git, node_modules, .netlify, .wrangler)
     return f.relative_to(OUT).parts[0] in OWNED
@@ -220,7 +223,7 @@ def build():
     for part in ('css', 'js'):   # the room's own styles and script (hub/hub.css, hub/hub.js)
         key = '{{HUB_' + part.upper() + '}}'; assert hub.count(key) == 1
         hub = hub.replace(key, (ROOT / 'hub' / f'hub.{part}').read_text(encoding='utf-8'))
-    (PUB / 'index.html').write_text(hub.replace('{{UPDATED}}', f'{today.day} {today.strftime("%B %Y")}').replace('{{YEAR}}', str(today.year)).replace('{{HOST}}', legal_host()).replace('{{JOINT}}', joint()).replace('</head>', analytics() + i18n_block() + '</head>').replace('</body>', fb_block('hub', 'all') + END + '</body>'), encoding='utf-8', newline='\n')
+    (PUB / 'index.html').write_text(hub.replace('{{UPDATED}}', f'{today.day} {today.strftime("%B %Y")}').replace('{{ICON}}', hub_icon()).replace('{{YEAR}}', str(today.year)).replace('{{HOST}}', legal_host()).replace('{{JOINT}}', joint()).replace('</head>', analytics() + i18n_block() + '</head>').replace('</body>', fb_block('hub', 'all') + END + '</body>'), encoding='utf-8', newline='\n')
     z = OUT.with_name(OUT.name + '.zip')
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
         for f in sorted(OUT.rglob('*')):
