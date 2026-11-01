@@ -47,7 +47,11 @@ def run_suite(name, shard=None):
                 out = server.stdout.read() if server.poll() is not None else ''
                 return 0, 1, 'dev server did not start\n' + out
             env = dict(ENV, BASE=f'http://localhost:{port}/', **({'SHARD': shard} if shard else {}))
-            r = subprocess.run([sys.executable, str(ROOT / 'tests' / name)], cwd=ROOT, env=env, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=600)
+            try:
+                r = subprocess.run([sys.executable, str(ROOT / 'tests' / name)], cwd=ROOT, env=env, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=600)
+            except subprocess.TimeoutExpired as e:   # a suite that hangs fails on its own: the others still report
+                out = ((e.stdout or b'') + (e.stderr or b'')).decode('utf-8', 'replace') if isinstance(e.stdout or b'', bytes) else (e.stdout or '') + (e.stderr or '')
+                return len(re.findall(r'^PASS', out, re.M)), len(re.findall(r'^FAIL', out, re.M)) + 1, out + '\nFAIL timed out after 600 s'
             out = r.stdout + r.stderr
             passed = len(re.findall(r'^PASS', out, re.M)); failed = len(re.findall(r'^FAIL', out, re.M))
             if r.returncode != 0 or re.search(r'^Traceback', out, re.M): failed += 1

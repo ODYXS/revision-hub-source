@@ -8,9 +8,6 @@ Financial Accounting||Comptabilité financière
 Political Science||Science politique
 Business Software||Logiciels bureautiques
 Macroeconomics||Macroéconomie
-Journal entries, VAT and statements||Écritures, TVA et états financiers
-TOSA training in Word and Excel||Entraînement TOSA sur Word et Excel
-Business Economics, chapters 2 to 4||Économie d'entreprise, chapitres 2 à 4
 Composition & Communication Skills||Expression écrite et communication
 Societal and Global Challenges||Enjeux sociétaux et mondiaux
 Enter course||Entrer dans le cours

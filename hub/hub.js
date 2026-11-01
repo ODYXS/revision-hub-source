@@ -7,11 +7,10 @@
   const COURSES = [
     // Political Science and Business Software take the places of CCS and SGC; ccs.html and sgc.html stay online, unlinked.
     // An href starting with # opens a view of the hub (Business Software: Word or Excel) instead of a page.
-    // desc: the one line under the name on a phone's compact card
     { id: 'pol', course: 'Political Science', color: '#3d5cff', href: null, soon: 'Work in progress for now' },
-    { id: 'fa', course: 'Financial Accounting', color: '#0f9d6b', href: 'accounting.html', desc: 'Journal entries, VAT and statements' },
-    { id: 'bs', course: 'Business Software', color: '#c23a7c', href: '#software', desc: 'TOSA training in Word and Excel' },
-    { id: 'macro', course: 'Macroeconomics', color: '#d99a1e', href: 'macro.html', desc: 'Business Economics, chapters 2 to 4' },
+    { id: 'fa', course: 'Financial Accounting', color: '#0f9d6b', href: 'accounting.html' },
+    { id: 'bs', course: 'Business Software', color: '#c23a7c', href: '#software' },
+    { id: 'macro', course: 'Macroeconomics', color: '#d99a1e', href: 'macro.html' },
   ];
   // the cards are painted, out of reach of the page translation: they ask for the visitor's language (i18n/i18n.js)
   const shown = s => window.uiT ? window.uiT(s) : s;
@@ -46,7 +45,7 @@
   // Top to bottom: theme dock, title, the course in the middle, carousel dock, Review & Contact.
   // A short screen (a phone turned sideways) gets a smaller card, a smaller title, and the dock and
   // Review & Contact side by side on one row under the card.
-  // A phone held upright shows one wide, compact card at a time (its name and one line about the course): the others wait
+  // A phone held upright shows one wide, compact card at a time (its name only, as on bigger screens): the others wait
   // just past the screen edges and slide in with a swipe. Review & Contact sits right under the dock, clear of the bottom corners.
   function geom() {
     const W = innerWidth, H = innerHeight, narrow = W < 700, short = H < 540 && W > H, phone = narrow && !short;
@@ -87,11 +86,8 @@
   const titleFont = (c, fs) => { if ('letterSpacing' in c) c.letterSpacing = (-0.03 * fs) + 'px'; c.font = `560 ${fs}px "Geist"`; };
   const plainFont = c => { if ('letterSpacing' in c) c.letterSpacing = '0px'; };
   const titleRoom = (h, bp) => h - bp - BTN_H - 10 - bp;   // height left above the button
-  // a phone's compact card keeps a line under the name for what the course covers
-  const DESC_GAP = 8, descSize = w => Math.round(Math.max(13, Math.min(w * 0.048, 15)));
-  const descRoom = w => G.phone ? DESC_GAP + descSize(w) * 1.3 : 0;
   function titleSize(c, w, h, bp) {
-    const inner = w * 0.84, room = titleRoom(h, bp) - descRoom(w);
+    const inner = w * 0.84, room = titleRoom(h, bp);
     let fs = Math.round(Math.min(w * 0.15, 56));
     for (; fs > 18; fs--) {
       titleFont(c, fs);
@@ -131,21 +127,13 @@
     g = c.createLinearGradient(0, 0, w * 0.35, h);
     g.addColorStop(0, `rgba(255,255,255,${day ? 0.7 : 0.16})`); g.addColorStop(0.46, `rgba(255,255,255,${day ? 0.26 : 0.03})`); g.addColorStop(1, `rgba(255,255,255,${day ? 0.45 : 0.09})`);
     c.fillStyle = g; c.fillRect(-ext, -ext, w + 2 * ext, h + 2 * ext);
-    // subject name, and on a phone its line, centred in the space above the button
+    // subject name, centred in the space above the button
     titleFont(c, fs);
-    const lines = wrapText(c, shown(k.course), w * 0.84), lh = fs * 1.08, desc = G.phone && k.desc, ds = descSize(w);
-    let y = bp + (titleRoom(h, bp) - lines.length * lh - (desc ? DESC_GAP + ds * 1.3 : 0)) / 2;
+    const lines = wrapText(c, shown(k.course), w * 0.84), lh = fs * 1.08;
+    let y = bp + (titleRoom(h, bp) - lines.length * lh) / 2;
     c.textAlign = 'center'; c.textBaseline = 'top'; c.fillStyle = md.ink;
     for (const l of lines) { c.fillText(l, w / 2, y); y += lh; }
     plainFont(c);
-    if (desc) {   // always one line: a longer translation shrinks to fit
-      const text = shown(k.desc), max = w * 0.84;
-      let f = ds; c.font = `500 ${f}px "Geist"`;
-      const tw = c.measureText(text).width;
-      if (tw > max) { f = Math.max(10, Math.floor(f * max / tw)); c.font = `500 ${f}px "Geist"`; }
-      c.fillStyle = css(rgb(md.ink), day ? 0.72 : 0.78);
-      c.fillText(text, w / 2, y + DESC_GAP + (ds - f) * 0.65);
-    }
     drawPill(c, bp, h - bp - BTN_H, w - 2 * bp, BTN_H, shown(k.href ? 'Enter course' : k.soon), md, !!k.href);
     c.textAlign = 'left';
   }
@@ -314,9 +302,7 @@ void main(){
     flatRow.replaceChildren(...COURSES.map((k, i) => {
       const card = document.createElement('article');
       card.className = 'flat-card lg'; card.setAttribute('role', 'listitem'); card.style.setProperty('--c', k.color);
-      const h = document.createElement('h2'), txt = document.createElement('div'); h.textContent = k.course;
-      txt.className = 'flat-txt'; txt.append(h);
-      if (k.desc) { const p = document.createElement('p'); p.className = 'flat-desc'; p.textContent = k.desc; txt.append(p); }
+      const h = document.createElement('h2'); h.textContent = k.course;
       let b;
       if (k.href) {
         b = document.createElement('a'); b.href = k.href; b.className = 'pill lg irid'; b.textContent = 'Enter course'; b.setAttribute('aria-label', 'Enter ' + k.course);
@@ -328,7 +314,7 @@ void main(){
         };
       }
       else { b = document.createElement('button'); b.type = 'button'; b.className = 'pill lg'; b.disabled = true; b.textContent = k.soon; b.setAttribute('aria-label', k.course + ', ' + k.soon.toLowerCase()); }
-      card.append(txt, b); card.dataset.i = i; return card;
+      card.append(h, b); card.dataset.i = i; return card;
     }));
     requestAnimationFrame(() => flatRow.children[active] && flatRow.children[active].scrollIntoView({ inline: 'center', block: 'nearest' }));
     let st = 0;
@@ -846,8 +832,8 @@ void main(){
   place();
   setActive(mod(START));
   if (viewOf(location.hash) !== 'hub' && !returning) {
-    // after a change of language only the blur plays: the view is already open behind it, nothing rises in
-    const still = root.classList.contains('rh-lang-in');
+    // after a change of language only the blur or the morph plays: the view is already open behind it, nothing rises in
+    const still = root.classList.contains('rh-lang-in') || root.classList.contains('rh-lang-vt');
     if (still) root.classList.add('rh-instant');
     showView(viewOf(location.hash), true);
     if (still) requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('rh-instant')));
@@ -860,7 +846,7 @@ void main(){
   wake();
   let rz = 0;
   addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { place(); sizeGL(); buildAtlases(); wake(); }, 120); });
-  const fonts = ['600 40px "Geist"', '560 40px "Geist"', '600 16px "Geist"', '500 15px "Geist"'];
+  const fonts = ['600 40px "Geist"', '560 40px "Geist"', '600 16px "Geist"'];
   const fontsIn = Promise.all(fonts.map(f => document.fonts.load(f))).catch(() => {});
   Promise.race([fontsIn, new Promise(r => setTimeout(r, 2500))]).then(() => { buildAtlases(); wake(); });
   // if the fonts arrive after the time limit, paint the cards again with them

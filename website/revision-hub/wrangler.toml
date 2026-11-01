@@ -1,6 +1,6 @@
 # Cloudflare Pages settings for the revision sites, written by build_site.py: change them there, then rebuild.
 # With this file, the project's settings and bindings come from here, not from the dashboard.
-name = "revision-hub"
+name = "revision-hub-source"
 pages_build_output_dir = "public"
 compatibility_date = "2025-09-01"
 

@@ -27,19 +27,48 @@ html.rh-arrive #app>.view>:nth-child(3){animation-delay:.26s} html.rh-arrive #ap
 html.rh-arrive .rh-foot{animation:rh-rise 1s var(--spring) .4s both}
 html.rh-leave :is(.top,#app,.rh-foot,.ask-fab){opacity:0;pointer-events:none;transition:opacity .38s var(--ease),translate .5s var(--ease)}
 html.rh-leave .top{translate:0 -36px} html.rh-leave :is(#app,.rh-foot){translate:0 -18px;transition-delay:.04s}
-/* English / French: no movement. One layer over everything slowly blurs the page under a light veil of the room colour;
-   the page reloads in the new language under it, the blur holds until the new page is drawn (.rh-lang-go), then clears */
+/* English / French where the browser has no morph (Firefox; the morph is below): no movement. One layer over everything
+   slowly blurs the page into a frost of the room colour;
+   the page reloads in the new language under it, the blur holds until the new page is drawn (.rh-lang-go), then clears.
+   The frost is deep (70%): under a light veil the blurred titles still showed as dark shapes, which jumped when the
+   language changed (one line in English, two in French); at 70% they fade into the frost */
 @keyframes rh-blur-out{
   from{-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);background-color:transparent}
-  to{-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);background-color:var(--rh-veil)}}
+  to{-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);background-color:var(--rh-veil)}}
 @keyframes rh-blur-in{
-  from{-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);background-color:var(--rh-veil)}
+  from{-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);background-color:var(--rh-veil)}
   to{-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);background-color:transparent}}
 html:is(.rh-lang-out,.rh-lang-in)::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;
-  --rh-veil:color-mix(in oklab, var(--room, #888) 22%, transparent)}
+  --rh-veil:color-mix(in oklab, var(--room, #888) 70%, transparent)}
 html.rh-lang-out::after{animation:rh-blur-out .65s cubic-bezier(.45,0,.3,1) both}
 html.rh-lang-in::after{animation:rh-blur-in 1.1s cubic-bezier(.25,.1,.25,1) both;animation-play-state:paused}
 html.rh-lang-in.rh-lang-go::after{animation-play-state:running}
+/* English / French as a morph, where the browser carries a view transition across the reload (base.js names each text
+   box and each glass bar on both pages). The page blurs as it changes, as the frost did before, and its pictures (the
+   WebGL cards) swap at the blurriest moment, so no ghost shows. Each box glides from its old shape to its new one while
+   its words soften, melt into the new ones at their blurriest, and the new ones sharpen as the box settles. A glass bar
+   or pill (rh-vt-box) stretches to its new shape; plain text (rh-vt-txt, rh-vt-mid) keeps its letters, left or centred;
+   words that are the same in both languages (rh-vt-same) stay sharp. */
+::view-transition-group(*){animation-duration:1s;animation-timing-function:cubic-bezier(.45,0,.2,1)}
+::view-transition-image-pair(root){animation:rh-vt-frost 1s cubic-bezier(.45,0,.2,1) both}
+::view-transition-old(root){animation:rh-vt-swap-out 1s linear both}
+::view-transition-new(root){animation:rh-vt-swap-in 1s linear both}
+::view-transition-old(*){animation:rh-vt-melt-out 1s linear both}
+::view-transition-new(*){animation:rh-vt-melt-in 1s linear both}
+::view-transition-old(.rh-vt-same){animation:none;opacity:0}
+::view-transition-new(.rh-vt-same){animation:none}
+::view-transition-old(.rh-vt-box){animation-name:rh-vt-box-out}
+::view-transition-new(.rh-vt-box){animation-name:rh-vt-box-in}
+::view-transition-old(.rh-vt-box),::view-transition-new(.rh-vt-box){block-size:100%}
+::view-transition-old(.rh-vt-txt),::view-transition-new(.rh-vt-txt){block-size:100%;object-fit:none;object-position:left center}
+::view-transition-old(.rh-vt-mid),::view-transition-new(.rh-vt-mid){block-size:100%;object-fit:none;object-position:center}
+@keyframes rh-vt-frost{50%{filter:blur(20px)}}
+@keyframes rh-vt-swap-out{0%,35%{opacity:1}65%,100%{opacity:0}}
+@keyframes rh-vt-swap-in{0%,35%{opacity:0}65%,100%{opacity:1}}
+@keyframes rh-vt-melt-out{0%{opacity:1;filter:blur(0)}25%{opacity:1}50%,100%{filter:blur(8px)}75%,100%{opacity:0}}
+@keyframes rh-vt-melt-in{0%,25%{opacity:0}0%,50%{filter:blur(8px)}75%,100%{opacity:1}100%{filter:blur(0)}}
+@keyframes rh-vt-box-out{0%,30%{opacity:1}70%,100%{opacity:0}0%{filter:blur(0)}50%,100%{filter:blur(4px)}}
+@keyframes rh-vt-box-in{0%,30%{opacity:0}70%,100%{opacity:1}0%,50%{filter:blur(4px)}100%{filter:blur(0)}}
 
 html.rh{
   --f-display:'Geist','Segoe UI',system-ui,sans-serif;
@@ -366,9 +395,70 @@ html.rh[data-mood="day"]{--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;-
 
   // English / French: the same pill as Night / Day. The choice is saved (ui-lang) and the page reloads in that language
   // (i18n/i18n.js translates it). The default is English.
-  // The change is a blur, with no movement: the thumb slides over, the page blurs while the dictionary loads, and the
-  // page comes back sharp, already in the new language (html.rh-lang-out / .rh-lang-in, base.css).
+  // Where the browser carries a view transition from one page to the next (Chrome, Edge, Safari 18.2+), the change is a
+  // morph: the thumb slides over, the page loads again in the new language (with ?lang=, as a reload cannot carry a
+  // transition), and each text box glides from its old shape to its new one while the words cross-fade, over a light
+  // blur of the page (base.css). Elsewhere it is a blur with no movement: the page frosts while the dictionary loads and
+  // comes back sharp, already in the new language (html.rh-lang-out / .rh-lang-in, base.css).
   const LANG_KEY = 'ui-lang';
+  const VT = 'CSSViewTransitionRule' in window && 'onpagereveal' in window;
+  let langSwitch = false;
+  // only the language change opts in (the course transitions have their own movement)
+  const vtOptIn = () => { const s = document.createElement('style'); s.textContent = '@view-transition{navigation:auto}'; document.head.append(s); return s; };
+  // Both pages name each visible text box after its place in the page (the markup is the same in both languages), so
+  // the browser pairs them: a box with a background (a pill) stretches to its new shape, plain text keeps its letters
+  // and only its box glides (left or centred, as it sits).
+  let vtNamed = [];
+  function vtName() {
+    const seen = new Set(), it = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), area = innerWidth * innerHeight;
+    for (let n; (n = it.nextNode()) && vtNamed.length < 140;) {
+      if (!/\S/.test(n.nodeValue)) continue;
+      let box = n.parentElement;
+      while (box && box !== document.body && getComputedStyle(box).display === 'inline') box = box.parentElement;
+      if (!box || box === document.body || seen.has(box)) continue;
+      seen.add(box);
+      if (box.closest('script,style,svg,[data-vt]')) continue;
+      const r = box.getBoundingClientRect();
+      if (!r.width || !r.height || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth || r.width * r.height > area / 2) continue;
+      if (box.checkVisibility && !box.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+      const s = getComputedStyle(box), path = [];
+      for (let e = box; e !== document.body; e = e.parentElement) path.push([].indexOf.call(e.parentElement.children, e));
+      box.style.viewTransitionName = 'rh-t-' + path.reverse().join('-') + '-' + box.tagName.toLowerCase();
+      box.style.viewTransitionClass = s.backgroundColor !== 'rgba(0, 0, 0, 0)' || s.backgroundImage !== 'none' ? 'rh-vt-box' : s.textAlign === 'center' ? 'rh-vt-mid' : 'rh-vt-txt';
+      box.dataset.vt = ''; vtNamed.push(box);
+    }
+    // the glass around them (the top bar, the language pill, the tabs dock) changes width with its words: it morphs too,
+    // instead of melting into the blurred page
+    for (const g of document.querySelectorAll('.lg')) {
+      if (vtNamed.length >= 160 || g.dataset.vt != null) continue;
+      const r = g.getBoundingClientRect();
+      if (!r.width || !r.height || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth || r.width * r.height > area / 2) continue;
+      if (g.checkVisibility && !g.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+      const path = [];
+      for (let e = g; e !== document.body; e = e.parentElement) path.push([].indexOf.call(e.parentElement.children, e));
+      g.style.viewTransitionName = 'rh-t-' + path.reverse().join('-') + '-' + g.tagName.toLowerCase();
+      g.style.viewTransitionClass = 'rh-vt-box'; g.dataset.vt = ''; vtNamed.push(g);
+    }
+  }
+  const vtUnname = () => { vtNamed.forEach(b => { b.style.viewTransitionName = b.style.viewTransitionClass = ''; delete b.dataset.vt; }); vtNamed = []; };
+  // a box whose words are the same in both languages (the hub's title, the arrows) stays sharp: the old page leaves its
+  // words behind, the new one compares
+  const VT_TEXT = 'rh-vt-text';
+  const vtWords = () => Object.fromEntries(vtNamed.map(b => [b.style.viewTransitionName, b.textContent.trim()]));
+  const vtSame = () => {
+    let old = {}; try { old = JSON.parse(sessionStorage.getItem(VT_TEXT)) || {}; sessionStorage.removeItem(VT_TEXT); } catch (e) {}
+    vtNamed.forEach(b => { if (old[b.style.viewTransitionName] === b.textContent.trim()) b.style.viewTransitionClass = 'rh-vt-same'; });
+  };
+  // the old page names its boxes as the browser takes its picture; any other way out of the page plays no transition
+  addEventListener('pageswap', e => {
+    if (!e.viewTransition) return;
+    if (!langSwitch) { e.viewTransition.skipTransition(); return; }
+    vtName(); try { sessionStorage.setItem(VT_TEXT, JSON.stringify(vtWords())); } catch (err) {}
+  });
+  // a load (not a reload) starts at the top: the new page takes back where the old one was scrolled (the window, and
+  // any scrolled box with an id, such as the hub's open view)
+  const scrolls = () => [['', scrollY], ...[...document.querySelectorAll('[id]')].filter(e => e.scrollTop > 0).map(e => [e.id, e.scrollTop])];
+  const rescroll = list => (list || []).forEach(([id, y]) => { if (!id) scrollTo(0, y); else { const e = document.getElementById(id); if (e) e.scrollTop = y; } });
   const lang = () => {
     if (window.UI_LANG === 'fr' || window.UI_LANG === 'en') return window.UI_LANG;
     try { return localStorage.getItem(LANG_KEY) === 'fr' ? 'fr' : 'en'; } catch (e) { return 'en'; }
@@ -392,6 +482,13 @@ html.rh[data-mood="day"]{--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;-
       const reload = () => { if (u.href !== location.href) location.replace(u.href); else location.reload(); };
       if (reduced) { reload(); return; }
       const loaded = window.i18nLoad ? window.i18nLoad(c) : Promise.resolve();
+      if (VT) {
+        langSwitch = true; vtOptIn(); handoff({ lang: true, vt: true, scroll: scrolls() });
+        u.searchParams.set('lang', c);
+        // the thumb slides over first, so both pictures show it in place
+        Promise.race([Promise.all([new Promise(r => setTimeout(r, 340)), loaded]), new Promise(r => setTimeout(r, 2500))]).then(() => location.replace(u.href));
+        return;
+      }
       setTimeout(() => {
         root.classList.add('rh-lang-out'); handoff({ lang: true });
         // a dictionary that is slow to come does not hold the page: it then loads after the reload
@@ -463,7 +560,7 @@ html.rh[data-mood="day"]{--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;-
   // sessionStorage handoff (rh-enter-v1: course, where to, time) tells the next page what to play; one older than 5 s is a
   // leftover and plays nothing. Reduced motion: plain navigation.
   const ENTER = 'rh-enter-v1';
-  const handoff = o => { try { sessionStorage.setItem(ENTER, JSON.stringify({ course: o.course, to: o.to || 'course', lang: o.lang, t: Date.now() })); } catch (e) {} };
+  const handoff = o => { try { sessionStorage.setItem(ENTER, JSON.stringify({ course: o.course, to: o.to || 'course', lang: o.lang, vt: o.vt, scroll: o.scroll, t: Date.now() })); } catch (e) {} };
   let leavingT = 0;
   function go(href, o = {}) {
     if (o.course) try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: o.course })); } catch (e) {}
@@ -475,18 +572,35 @@ html.rh[data-mood="day"]{--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;-
   let arrival = null;
   try { arrival = JSON.parse(sessionStorage.getItem(ENTER)); sessionStorage.removeItem(ENTER); } catch (e) {}
   if (!arrival || reduced || !isRh || !(Date.now() - (arrival.t || 0) < 5000)) arrival = null;
+  // after a change of language without a morph the page only comes back sharp: the frost holds until the new page is drawn
+  // (its styles, fonts and first frame, at most 1.5 s), then clears
+  const frostIn = () => {
+    root.classList.add('rh-lang-in');
+    const drawn = [new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true }))];
+    if (document.fonts) drawn.push(document.fonts.ready);
+    Promise.race([Promise.all(drawn), new Promise(r => setTimeout(r, 1500))]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+      root.classList.add('rh-lang-go'); setTimeout(() => root.classList.remove('rh-lang-in', 'rh-lang-go'), 1200);
+    })));
+  };
   if (arrival) {
     // classes set while the head is parsed, so the first paint already starts the movement
-    if (arrival.lang) {
-      // after a change of language the page only comes back sharp: the blur holds until the new page is drawn (its styles,
-      // fonts and first frame, at most 1.5 s), then clears
-      root.classList.add('rh-lang-in');
-      const drawn = [new Promise(r => addEventListener('load', r, { once: true }))];
-      if (document.fonts) drawn.push(document.fonts.ready);
-      Promise.race([Promise.all(drawn), new Promise(r => setTimeout(r, 1500))]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
-        root.classList.add('rh-lang-go'); setTimeout(() => root.classList.remove('rh-lang-in', 'rh-lang-go'), 1200);
-      })));
-    } else {
+    if (arrival.lang && arrival.vt && VT) {
+      // the morph: the browser holds the first paint until the whole page is read (#rh-end, the last element of the body,
+      // after every script), so the new picture has all its text, translated; then both pages name their boxes
+      root.classList.add('rh-lang-vt');
+      const optIn = vtOptIn(), hold = document.createElement('link');
+      hold.rel = 'expect'; hold.href = '#rh-end'; hold.setAttribute('blocking', 'render'); document.head.append(hold);
+      const done = () => { vtUnname(); optIn.remove(); hold.remove(); root.classList.remove('rh-lang-vt'); };   // the next way out is a plain one
+      addEventListener('pagereveal', e => {
+        rescroll(arrival.scroll);
+        if (!e.viewTransition) { done(); frostIn(); return; }   // the browser dropped it (too slow): the frost instead
+        vtName(); vtSame();
+        e.viewTransition.finished.finally(done);
+      }, { once: true });
+      // ?lang= only carried the change: the address goes back to what it was
+      addEventListener('DOMContentLoaded', () => { const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(history.state, '', u.href); } }, { once: true });
+    } else if (arrival.lang) frostIn();
+    else {
       root.classList.add(arrival.to === 'hub' ? 'rh-returning' : 'rh-arrive');
       if (arrival.to !== 'hub') setTimeout(() => root.classList.remove('rh-arrive'), 1700);   // the hub settles from .rh-returning itself
     }
@@ -963,7 +1077,7 @@ html.i18n-wait body{visibility:hidden}
 .share-hub .lang-menu{left:0;right:auto}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="202611010207">
+<script data-i18n data-ver="329b02fd3565">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -998,9 +1112,7 @@ html.i18n-wait body{visibility:hidden}
   if (LANG === 'en') return;
 
   /* ---------- dictionary ---------- */
-  root.classList.add('i18n-wait');
   const reveal = () => root.classList.remove('i18n-wait');
-  setTimeout(reveal, 1500);
   let EXACT = null, TPL = [];
   const norm = s => s.replace(/\s+/g, ' ').trim();
   const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -1083,21 +1195,26 @@ html.i18n-wait body{visibility:hidden}
   function start(dict) {
     compile(dict);
     window.uiT = s => tr(s) ?? s;
+    // every node is translated as it arrives: the page's own markup as the parser reads it (with the dictionary at hand,
+    // a French page is French from its first paint, which the English / French morph needs) and whatever scripts draw later
+    new MutationObserver(ms => { for (const m of ms) {
+      if (m.type === 'childList') m.addedNodes.forEach(walk);
+      else if (m.type === 'characterData') textNode(m.target);
+      else if (m.type === 'attributes') attrs(m.target);
+    } }).observe(root, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
     const go = () => {
       if (document.title) document.title = tr(document.title) ?? document.title;
       walk(document.body); reveal();
-      new MutationObserver(ms => { for (const m of ms) {
-        if (m.type === 'childList') m.addedNodes.forEach(walk);
-        else if (m.type === 'characterData') textNode(m.target);
-        else if (m.type === 'attributes') attrs(m.target);
-      } }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
       dispatchEvent(new Event('i18n:ready'));
     };
-    if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   }
   const cached = cachedDict(LANG);
   if (cached) start(cached);
-  else fetchDict(LANG).then(start).catch(reveal);
+  else {   // the dictionary must come over the network first: the page stays hidden until then (1.5 s at most)
+    root.classList.add('i18n-wait'); setTimeout(reveal, 1500);
+    fetchDict(LANG).then(start).catch(reveal);
+  }
 })();
 </script>
 </head>
@@ -3461,5 +3578,6 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
   fetchReviews();
 })();
 </script>
+<i id="rh-end" hidden></i>
 </body>
 </html>

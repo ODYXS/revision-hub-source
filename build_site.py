@@ -9,7 +9,7 @@ Output, laid out for DEPLOY_HOST:
                     take the place of the Cloudflare one.
   Each with a zip of the same folder beside it (website/<folder>.zip, not committed).
 """
-import datetime, html, json, pathlib, shutil, subprocess, zipfile
+import datetime, hashlib, html, json, pathlib, shutil, subprocess, zipfile
 ROOT = pathlib.Path(__file__).parent
 # ---- settings: fill these in, then rebuild ----
 WEBSITE_URL = 'https://midterms-revison.netlify.app/'   # e.g. 'https://zadig-revision.netlify.app/'  (used by copies opened outside the website)
@@ -24,7 +24,7 @@ HOSTS = {
 # the host the build is laid out for (its functions, storage and settings file). It follows the legal notice, so one word
 # moves both; the Netlify layout stays until the move to Cloudflare is done.
 DEPLOY_HOST = LEGAL_HOST   # 'cloudflare' or 'netlify'
-CF_PROJECT = 'revision-hub'   # the Cloudflare Pages project's name (wrangler.toml)
+CF_PROJECT = 'revision-hub-source'   # the Cloudflare Pages project's name (wrangler.toml), as created on 1 November
 # the D1 database (reviews, account progress, request counts): Cloudflare → Storage & databases → D1 → create
 # "revision-hub", then copy its Database ID here. Empty: the build has no D1 binding, and reviews answer 500 on Cloudflare.
 CF_D1_ID = 'a85cb3f3-0e10-4ee6-8bec-7f0583432058'   # created 1 November 2026
@@ -112,7 +112,7 @@ PACKAGE_JSON = '''{
 }
 '''
 I18N_LANGS = ['fr']   # dictionaries in i18n/out/ (also ready: es it ko zh nl tr ar)
-I18N_VER = datetime.datetime.now().strftime('%Y%m%d%H%M')
+I18N_VER = '1'   # the dictionaries' version (the pages fetch and keep them under it): build() sets it from their content
 I18N_ON = True   # English / French switch on every page (French dictionary in i18n/out/fr.json)
 def i18n_block():
     if not I18N_ON: return ''
@@ -132,6 +132,9 @@ RH_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link re
 def base_block(out):
     css = (ROOT / 'base' / 'base.css').read_text(encoding='utf-8'); js = (ROOT / 'base' / 'base.js').read_text(encoding='utf-8') + (ROOT / 'base' / 'progress.js').read_text(encoding='utf-8')
     return f'<style data-base>\n{css}</style>\n<script data-base>\n{js}</script>\n' + (RH_FONTS if out in RH_PAGES else '')
+# the last element of every page's body, after all its scripts: after a change of language the browser holds the first
+# paint until it is read (base.js), so the English / French morph starts from the whole page, translated
+END = '<i id="rh-end" hidden></i>\n'
 def html_tag(out):
     return '<html lang="en" class="rh">' if out in RH_PAGES else '<html lang="en">'
 def icon(color, letter):
@@ -169,7 +172,7 @@ def build():
     PUB = OUT / 'public'; PUB.mkdir(parents=True)
     functions()
     if I18N_ON:
-        (PUB / 'i18n').mkdir()
+        (PUB / 'i18n').mkdir(); dicts = []
         for lg in I18N_LANGS:
             # the dictionary, split by area in i18n/<lang>/*.txt (merged in name order): one "english||translation" pair
             # per line; {0} {1}… stand for numbers and names; a line starting with '# ' (with a space) is a comment.
@@ -181,7 +184,11 @@ def build():
                     en, _, tr = line.partition('||')
                     if not tr.strip(): raise SystemExit(f'{part.name}:{k}: no || between the English and the translation')
                     d[en.strip()] = tr.strip()
-            (PUB / 'i18n' / f'{lg}.json').write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+            dicts.append(json.dumps(d, ensure_ascii=False, separators=(',', ':')))
+            (PUB / 'i18n' / f'{lg}.json').write_text(dicts[-1], encoding='utf-8')
+        # a version from the content, not the time: a rebuild with the same dictionaries writes the same pages, so committing
+        # it starts no Cloudflare deploy; a changed dictionary gets a new version, which browsers fetch again
+        global I18N_VER; I18N_VER = hashlib.sha1(''.join(dicts).encode('utf-8')).hexdigest()[:12]
     shutil.copy(ROOT / 'fb' / 'reviews-admin.html', PUB / 'reviews-admin.html')
     # Univer (Apache-2.0), the spreadsheet of the Excel tasks: bundled from node_modules (npm install), served from the site
     # itself (no CDN), loaded by excel.html only when a task needs it
@@ -204,7 +211,7 @@ def build():
                 f'<link rel="icon" href="{icon(color, letter)}">'
                 '<style>@media (max-width:400px){#themeBtn{font-size:0!important;padding:5px 9px!important;line-height:1}#themeBtn::before{content:"\\25D0";font-size:.95rem}}</style>')
         if WEBSITE_URL: body = body.replace('<footer class="site-foot"', f'<footer class="site-foot" data-site-url="{WEBSITE_URL}"', 1)
-        page = '<!doctype html>\n' + html_tag(out) + '\n<head>\n' + meta + base_block(out) + analytics() + '\n' + headpart + i18n_block() + '</head>\n<body>\n' + body + '<script data-site>\n' + code + '</script>\n' + (ask_block(out) + fb_block('site', ASK[out][0]) if out in ASK else '') + '</body>\n</html>\n'
+        page = '<!doctype html>\n' + html_tag(out) + '\n<head>\n' + meta + base_block(out) + analytics() + '\n' + headpart + i18n_block() + '</head>\n<body>\n' + body + '<script data-site>\n' + code + '</script>\n' + (ask_block(out) + fb_block('site', ASK[out][0]) if out in ASK else '') + END + '</body>\n</html>\n'
         (PUB / out).write_text(page, encoding='utf-8', newline='\n')
     today = datetime.date.today()
     hub = (ROOT / 'hub_template.html').read_text(encoding='utf-8')
@@ -213,7 +220,7 @@ def build():
     for part in ('css', 'js'):   # the room's own styles and script (hub/hub.css, hub/hub.js)
         key = '{{HUB_' + part.upper() + '}}'; assert hub.count(key) == 1
         hub = hub.replace(key, (ROOT / 'hub' / f'hub.{part}').read_text(encoding='utf-8'))
-    (PUB / 'index.html').write_text(hub.replace('{{UPDATED}}', f'{today.day} {today.strftime("%B %Y")}').replace('{{YEAR}}', str(today.year)).replace('{{HOST}}', legal_host()).replace('{{JOINT}}', joint()).replace('</head>', analytics() + i18n_block() + '</head>').replace('</body>', fb_block('hub', 'all') + '</body>'), encoding='utf-8', newline='\n')
+    (PUB / 'index.html').write_text(hub.replace('{{UPDATED}}', f'{today.day} {today.strftime("%B %Y")}').replace('{{YEAR}}', str(today.year)).replace('{{HOST}}', legal_host()).replace('{{JOINT}}', joint()).replace('</head>', analytics() + i18n_block() + '</head>').replace('</body>', fb_block('hub', 'all') + END + '</body>'), encoding='utf-8', newline='\n')
     z = OUT.with_name(OUT.name + '.zip')
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
         for f in sorted(OUT.rglob('*')):

@@ -66,7 +66,8 @@ as before, and the legal notice names Netlify.
    `website/revision-hub/` before the next step, because Cloudflare publishes it at once.
 4. **The project.** Workers & Pages → Create → the **Pages** tab ("Looking to deploy Pages?" when it is hidden) → **Connect
    to Git** → `ODYXS/revision-hub-source`. Then:
-   - project name `revision-hub`: it must match `CF_PROJECT`, the `name` in `wrangler.toml` (another name: tell Claude);
+   - project name: it must match `CF_PROJECT`, the `name` in `wrangler.toml`. The project was created on 1 November as
+     `revision-hub-source`, and `CF_PROJECT` says so (a Pages project cannot be renamed);
    - production branch `main`;
    - framework preset **None**, build command **empty**, build output directory `public`;
    - root directory (under Advanced) `website/revision-hub`;
@@ -79,7 +80,7 @@ as before, and the legal notice names Netlify.
    - `REVIEWS_ADMIN_KEY`: a new password of 12+ characters (needed to delete reviews at `/reviews-admin.html`).
 
    Secrets apply from the next deploy: Deployments → the latest one → ⋯ → **Retry deployment**.
-6. **Check** the new address Cloudflare shows (`https://revision-hub.pages.dev` or close to it) with the five-minute check
+6. **Check** the new address Cloudflare shows (`https://revision-hub-source.pages.dev` or close to it) with the five-minute check
    below. Then give the address to Claude for `WEBSITE_URL` and the share links (the next push carries them).
 7. **The old address.** Nothing is pushed to `ODYXS/revision-hub` any more, so Netlify stops deploying by itself; it keeps the
    last Netlify version until the project is deleted. Reviews posted there stay there; if some are worth keeping, Claude can
@@ -173,7 +174,7 @@ Account first in the top bar, and the top of the hub stays on one line at every 
 - one glass capsule at the top, centred and as wide as its buttons, all 34 px tall with a hairline between each: Back to
   Main and Account (their icons), Night / Day, Pricing, EN / FR;
 - one course card at a time, with no other cards on the sides: the next one slides in with a swipe or the arrows;
-- a compact card with one line about the course (none for Political Science, which has no content yet);
+- a compact card with the course's name only (a line under the name was removed on 1 November: the user does not want it);
 - Review & Contact right under the dock, clear of the bottom corners where Netlify's badge appears.
 
 Apart from the swap, tablets, landscape phones and computers look as before.

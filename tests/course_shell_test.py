@@ -681,9 +681,8 @@ async def hub_phone_layout(b, errs):
     b2 = await b.browser_type.launch(args=['--disable-webgl', '--disable-3d-apis'])
     for w in (390, 1280):
         c = await b2.new_context(viewport={'width': w, 'height': 844}); p = await c.new_page(); await p.goto(BASE); await p.wait_for_timeout(600)
-        r = await p.evaluate("[...document.querySelectorAll('.flat-desc')].filter(e => e.offsetHeight).map(e => e.textContent)")
-        want = ['Journal entries, VAT and statements', 'TOSA training in Word and Excel', 'Business Economics, chapters 2 to 4'] if w < 700 else []
-        ok(r == want, f'no WebGL {w} px: the one-line descriptions show on phones only {r}')
+        r = await p.evaluate("[...document.querySelectorAll('.flat-card')].map(c => [...c.children].map(e => e.tagName).join(' '))")
+        ok(len(r) == 4 and all(x in ('H2 A', 'H2 SPAN', 'H2 BUTTON') for x in r), f'no WebGL {w} px: each card shows its name and its button, no line under the name {r}')
         await c.close()
     await b2.close()
 
@@ -839,10 +838,15 @@ async def hub_account_holds_still(b, errs):
     await b2.close()
 
 BLUR = "(m => m && m !== 'none' ? parseFloat(m.replace(/[^0-9.]/g, '')) : 0)(getComputedStyle(document.documentElement, '::after').backdropFilter)"
+# how opaque the frost over the page is (the alpha of its colour, 'oklab(… / 0.7)' or 'rgba(…, 0.7)')
+VEIL = r"(c => { const m = c.match(/\/\s*([\d.]+)\s*\)$/) || c.match(/^rgba\([^)]*,\s*([\d.]+)\)$/); return m ? +m[1] : c === 'transparent' ? 0 : 1; })(getComputedStyle(document.documentElement, '::after').backgroundColor)"
+
+# a browser that cannot carry a view transition from one page to the next (Firefox): the language change is the frost
+NO_VT = "delete window.CSSViewTransitionRule"
 
 async def lang_switch_blur(b, errs):
     # the hub: the page blurs where it is (nothing moves), then comes back sharp in French
-    p = await page(b, 1280); await p.goto(BASE); await p.wait_for_timeout(1200)
+    p = await page(b, 1280); await p.add_init_script(NO_VT); await p.goto(BASE); await p.wait_for_timeout(1200)
     # the page notes what it looks like the moment the blur starts (the blur's own animation, not its value at a set time:
     # headless frames come late); sessionStorage carries the note through the reload
     await p.evaluate("""new MutationObserver((_, mo) => { const h = document.documentElement; if (!h.classList.contains('rh-lang-out')) return; mo.disconnect();
@@ -854,8 +858,9 @@ async def lang_switch_blur(b, errs):
     r = await p.evaluate("JSON.parse(sessionStorage.getItem('t-blur') || 'null')") or ['', 0, 0, '', '']
     ok('rh-lang-out' in r[0] and 'rh-leaving' not in r[0] and r[1] >= 400 and r[2] == 1 and r[3] == 'none' and r[4] == 'en', f'language change, hub: the page blurs gradually, nothing moves {r}')
     await p.wait_for_timeout(60)
-    a = await p.evaluate(f"[document.documentElement.lang, document.documentElement.className, {BLUR}]")
+    a = await p.evaluate(f"[document.documentElement.lang, document.documentElement.className, {BLUR}, {VEIL}]")
     ok(a[0] == 'fr' and 'rh-lang-in' in a[1] and 'rh-returning' not in a[1] and a[2] > 15, f'language change, hub: the page comes back in French under the full blur {a}')
+    ok(a[3] >= 0.6, f'language change, hub: under a deep frost, so the titles do not show as shapes that jump from one language to the other {a[3]}')
     await p.wait_for_timeout(2600)
     s = await p.evaluate(f"[document.documentElement.className, {BLUR}, +getComputedStyle(document.querySelector('.stage > .title')).opacity, document.documentElement.dataset.view]")
     ok(not any(c in s[0] for c in ('rh-lang', 'rh-leav', 'rh-return')) and s[1] == 0 and s[2] > .99 and s[3] == 'hub', f'language change, hub: then sharp {s}')
@@ -879,7 +884,7 @@ async def lang_switch_blur(b, errs):
     ok(n == ['fr', 'account', 1, 0], f'language change from Account: only the blur plays {n}')
     await p.context.close()
     # a course: the content stays put and blurs, then comes back sharp in French on the same tab
-    p = await page(b, 1280); await p.goto(BASE + 'accounting.html#learn'); await p.wait_for_timeout(900)
+    p = await page(b, 1280); await p.add_init_script(NO_VT); await p.goto(BASE + 'accounting.html#learn'); await p.wait_for_timeout(900)
     async with p.expect_event('load'):
         await p.click('.seg.lang [data-lang=fr]'); await p.wait_for_timeout(350)
         c = await p.evaluate(f"[document.documentElement.classList.contains('rh-leave'), +getComputedStyle(document.querySelector('.top')).opacity, {BLUR}]")
@@ -894,6 +899,49 @@ async def lang_switch_blur(b, errs):
     async with p.expect_navigation(): await p.click('.seg.lang [data-lang=fr]')
     await p.wait_for_timeout(300)
     ok(await p.evaluate("[document.documentElement.lang, /rh-(lang|return)/.test(document.documentElement.className)]") == ['fr', False], 'language change, reduced motion: a plain reload')
+    await p.context.close()
+
+# what the new page sees when it is first shown, then once its view transition is over (sessionStorage 't-morph')
+MORPH_REC = r"""try { sessionStorage.length;
+addEventListener('pagereveal', e => {
+  const h = document.documentElement, vt = e.viewTransition;
+  const rec = { vt: !!vt, lang: h.lang, title: document.title, bar: (document.querySelector('.topdock') || document.querySelector('.rh-top') || document.body).innerText.replace(/\s+/g, ' ').trim(),
+                frost: getComputedStyle(h, '::after').backdropFilter, hidden: getComputedStyle(document.body).visibility };
+  const put = () => sessionStorage.setItem('t-morph', JSON.stringify(rec));
+  if (!vt) { rec.done = true; put(); return; }
+  put();
+  vt.ready.then(() => { rec.named = document.querySelectorAll('[data-vt]').length; put(); });
+  vt.finished.then(() => setTimeout(() => { Object.assign(rec, { after: document.querySelectorAll('[data-vt]').length, cls: h.className, url: location.search + location.hash,
+    view: h.dataset.view || '', y: Math.round(scrollY), done: true }); put(); }, 60));
+});
+} catch (e) {}"""
+SWAP_REC = "sessionStorage.removeItem('t-morph'); addEventListener('pageswap', e => sessionStorage.setItem('t-swap', JSON.stringify([!!e.viewTransition, document.querySelectorAll('[data-vt]').length])))"
+
+async def lang_switch_morph(b, errs):
+    # where the browser carries a view transition from one page to the next (Chromium here), the change is a morph: the
+    # page loads again in the new language, already translated at its first paint, and both pages pair their text boxes
+    async def switch(p, to):
+        await p.evaluate(SWAP_REC)
+        async with p.expect_event('load'):
+            await p.click(f'.seg.lang [data-lang={to}]')
+        await p.wait_for_function("(JSON.parse(sessionStorage.getItem('t-morph') || '{}')).done", timeout=8000)
+        return await p.evaluate("[JSON.parse(sessionStorage.getItem('t-swap')), JSON.parse(sessionStorage.getItem('t-morph'))]")
+    p = await page(b, 1280); await p.add_init_script(MORPH_REC); await p.goto(BASE + '#pricing'); await p.wait_for_timeout(1500)
+    swap, m = await switch(p, 'fr')
+    ok(swap[0] and swap[1] >= 5 and m['vt'] and m.get('named', 0) >= 5, f'language change, hub: a view transition, the text boxes paired on both pages (old {swap}, new {m.get("named")})')
+    ok(m['lang'] == 'fr' and 'Compte' in m['bar'] and 'Tarifs' in m['bar'] and m['hidden'] == 'visible' and m['frost'] == 'none',
+       f'language change, hub: the new page is French from its first paint, with no frost over it {[m["lang"], m["bar"], m["hidden"], m["frost"]]}')
+    ok(m['after'] == 0 and 'rh-lang' not in m['cls'] and m['url'] == '#pricing' and m['view'] == 'pricing',
+       f'language change, hub: then the names are cleared, ?lang= leaves the address and Pricing is still open {[m["after"], m["cls"], m["url"], m["view"]]}')
+    swap, m = await switch(p, 'en')
+    ok(m['vt'] and m['lang'] == 'en' and 'Account' in m['bar'] and m['after'] == 0, f'language change, hub: and back to English the same way {[m["vt"], m["lang"], m["bar"]]}')
+    await p.context.close()
+    # a course: the page comes back where it was scrolled (a load, unlike a reload, would start at the top)
+    p = await page(b, 1280); await p.add_init_script(MORPH_REC); await p.goto(BASE + 'accounting.html#learn'); await p.wait_for_timeout(1200)
+    await p.evaluate("scrollTo(0, 400)"); await p.wait_for_timeout(200)
+    swap, m = await switch(p, 'fr')
+    ok(m['vt'] and m['lang'] == 'fr' and 'Comptabilité' in m['title'] and m['url'] == '#learn' and abs(m['y'] - 400) <= 4,
+       f'language change, course: a morph, in French at once, on the same tab and scrolled as before {[m["vt"], m["title"], m["url"], m["y"]]}')
     await p.context.close()
 
 async def bs_training(b, errs):
@@ -1006,7 +1054,7 @@ CHECKS = [shell_api, no_view_motion_inside_a_quiz, active_tab_fully_visible, scr
           fa_mcq_phone_context, fa_mcq_foot_clear_of_ask, fa_mcq_focus_and_labels, fa_mcq_generator_version, fa_mcq_cards_no_stripe,
           fa_spot_result_links, no_removed_features_in_copy, ccs_headline_one_line, ccs_deck_picker,
           hub_wip_courses, hub_pricing_view, hub_back_to_main, hub_phone_layout, hub_top_one_line, hub_legal_view, lang_switch_everywhere, courses_without_footer, course_legal_foot, ask_icon_centred, ask_close_smooth,
-          hub_account_view, hub_account_holds_still, lang_switch_blur, bs_training]
+          hub_account_view, hub_account_holds_still, lang_switch_blur, lang_switch_morph, bs_training]
 
 if os.environ.get('ONLY'): CHECKS = [c for c in CHECKS if c.__name__ in os.environ['ONLY'].split(',')]   # ONLY=name,name runs just those checks
 if os.environ.get('SHARD'):   # SHARD=i/n runs every n-th check from the i-th: tests/run_all.py runs the halves side by side

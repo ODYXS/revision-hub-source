@@ -62,9 +62,70 @@
 
   // English / French: the same pill as Night / Day. The choice is saved (ui-lang) and the page reloads in that language
   // (i18n/i18n.js translates it). The default is English.
-  // The change is a blur, with no movement: the thumb slides over, the page blurs while the dictionary loads, and the
-  // page comes back sharp, already in the new language (html.rh-lang-out / .rh-lang-in, base.css).
+  // Where the browser carries a view transition from one page to the next (Chrome, Edge, Safari 18.2+), the change is a
+  // morph: the thumb slides over, the page loads again in the new language (with ?lang=, as a reload cannot carry a
+  // transition), and each text box glides from its old shape to its new one while the words cross-fade, over a light
+  // blur of the page (base.css). Elsewhere it is a blur with no movement: the page frosts while the dictionary loads and
+  // comes back sharp, already in the new language (html.rh-lang-out / .rh-lang-in, base.css).
   const LANG_KEY = 'ui-lang';
+  const VT = 'CSSViewTransitionRule' in window && 'onpagereveal' in window;
+  let langSwitch = false;
+  // only the language change opts in (the course transitions have their own movement)
+  const vtOptIn = () => { const s = document.createElement('style'); s.textContent = '@view-transition{navigation:auto}'; document.head.append(s); return s; };
+  // Both pages name each visible text box after its place in the page (the markup is the same in both languages), so
+  // the browser pairs them: a box with a background (a pill) stretches to its new shape, plain text keeps its letters
+  // and only its box glides (left or centred, as it sits).
+  let vtNamed = [];
+  function vtName() {
+    const seen = new Set(), it = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), area = innerWidth * innerHeight;
+    for (let n; (n = it.nextNode()) && vtNamed.length < 140;) {
+      if (!/\S/.test(n.nodeValue)) continue;
+      let box = n.parentElement;
+      while (box && box !== document.body && getComputedStyle(box).display === 'inline') box = box.parentElement;
+      if (!box || box === document.body || seen.has(box)) continue;
+      seen.add(box);
+      if (box.closest('script,style,svg,[data-vt]')) continue;
+      const r = box.getBoundingClientRect();
+      if (!r.width || !r.height || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth || r.width * r.height > area / 2) continue;
+      if (box.checkVisibility && !box.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+      const s = getComputedStyle(box), path = [];
+      for (let e = box; e !== document.body; e = e.parentElement) path.push([].indexOf.call(e.parentElement.children, e));
+      box.style.viewTransitionName = 'rh-t-' + path.reverse().join('-') + '-' + box.tagName.toLowerCase();
+      box.style.viewTransitionClass = s.backgroundColor !== 'rgba(0, 0, 0, 0)' || s.backgroundImage !== 'none' ? 'rh-vt-box' : s.textAlign === 'center' ? 'rh-vt-mid' : 'rh-vt-txt';
+      box.dataset.vt = ''; vtNamed.push(box);
+    }
+    // the glass around them (the top bar, the language pill, the tabs dock) changes width with its words: it morphs too,
+    // instead of melting into the blurred page
+    for (const g of document.querySelectorAll('.lg')) {
+      if (vtNamed.length >= 160 || g.dataset.vt != null) continue;
+      const r = g.getBoundingClientRect();
+      if (!r.width || !r.height || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth || r.width * r.height > area / 2) continue;
+      if (g.checkVisibility && !g.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+      const path = [];
+      for (let e = g; e !== document.body; e = e.parentElement) path.push([].indexOf.call(e.parentElement.children, e));
+      g.style.viewTransitionName = 'rh-t-' + path.reverse().join('-') + '-' + g.tagName.toLowerCase();
+      g.style.viewTransitionClass = 'rh-vt-box'; g.dataset.vt = ''; vtNamed.push(g);
+    }
+  }
+  const vtUnname = () => { vtNamed.forEach(b => { b.style.viewTransitionName = b.style.viewTransitionClass = ''; delete b.dataset.vt; }); vtNamed = []; };
+  // a box whose words are the same in both languages (the hub's title, the arrows) stays sharp: the old page leaves its
+  // words behind, the new one compares
+  const VT_TEXT = 'rh-vt-text';
+  const vtWords = () => Object.fromEntries(vtNamed.map(b => [b.style.viewTransitionName, b.textContent.trim()]));
+  const vtSame = () => {
+    let old = {}; try { old = JSON.parse(sessionStorage.getItem(VT_TEXT)) || {}; sessionStorage.removeItem(VT_TEXT); } catch (e) {}
+    vtNamed.forEach(b => { if (old[b.style.viewTransitionName] === b.textContent.trim()) b.style.viewTransitionClass = 'rh-vt-same'; });
+  };
+  // the old page names its boxes as the browser takes its picture; any other way out of the page plays no transition
+  addEventListener('pageswap', e => {
+    if (!e.viewTransition) return;
+    if (!langSwitch) { e.viewTransition.skipTransition(); return; }
+    vtName(); try { sessionStorage.setItem(VT_TEXT, JSON.stringify(vtWords())); } catch (err) {}
+  });
+  // a load (not a reload) starts at the top: the new page takes back where the old one was scrolled (the window, and
+  // any scrolled box with an id, such as the hub's open view)
+  const scrolls = () => [['', scrollY], ...[...document.querySelectorAll('[id]')].filter(e => e.scrollTop > 0).map(e => [e.id, e.scrollTop])];
+  const rescroll = list => (list || []).forEach(([id, y]) => { if (!id) scrollTo(0, y); else { const e = document.getElementById(id); if (e) e.scrollTop = y; } });
   const lang = () => {
     if (window.UI_LANG === 'fr' || window.UI_LANG === 'en') return window.UI_LANG;
     try { return localStorage.getItem(LANG_KEY) === 'fr' ? 'fr' : 'en'; } catch (e) { return 'en'; }
@@ -88,6 +149,13 @@
       const reload = () => { if (u.href !== location.href) location.replace(u.href); else location.reload(); };
       if (reduced) { reload(); return; }
       const loaded = window.i18nLoad ? window.i18nLoad(c) : Promise.resolve();
+      if (VT) {
+        langSwitch = true; vtOptIn(); handoff({ lang: true, vt: true, scroll: scrolls() });
+        u.searchParams.set('lang', c);
+        // the thumb slides over first, so both pictures show it in place
+        Promise.race([Promise.all([new Promise(r => setTimeout(r, 340)), loaded]), new Promise(r => setTimeout(r, 2500))]).then(() => location.replace(u.href));
+        return;
+      }
       setTimeout(() => {
         root.classList.add('rh-lang-out'); handoff({ lang: true });
         // a dictionary that is slow to come does not hold the page: it then loads after the reload
@@ -159,7 +227,7 @@
   // sessionStorage handoff (rh-enter-v1: course, where to, time) tells the next page what to play; one older than 5 s is a
   // leftover and plays nothing. Reduced motion: plain navigation.
   const ENTER = 'rh-enter-v1';
-  const handoff = o => { try { sessionStorage.setItem(ENTER, JSON.stringify({ course: o.course, to: o.to || 'course', lang: o.lang, t: Date.now() })); } catch (e) {} };
+  const handoff = o => { try { sessionStorage.setItem(ENTER, JSON.stringify({ course: o.course, to: o.to || 'course', lang: o.lang, vt: o.vt, scroll: o.scroll, t: Date.now() })); } catch (e) {} };
   let leavingT = 0;
   function go(href, o = {}) {
     if (o.course) try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: o.course })); } catch (e) {}
@@ -171,18 +239,35 @@
   let arrival = null;
   try { arrival = JSON.parse(sessionStorage.getItem(ENTER)); sessionStorage.removeItem(ENTER); } catch (e) {}
   if (!arrival || reduced || !isRh || !(Date.now() - (arrival.t || 0) < 5000)) arrival = null;
+  // after a change of language without a morph the page only comes back sharp: the frost holds until the new page is drawn
+  // (its styles, fonts and first frame, at most 1.5 s), then clears
+  const frostIn = () => {
+    root.classList.add('rh-lang-in');
+    const drawn = [new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true }))];
+    if (document.fonts) drawn.push(document.fonts.ready);
+    Promise.race([Promise.all(drawn), new Promise(r => setTimeout(r, 1500))]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+      root.classList.add('rh-lang-go'); setTimeout(() => root.classList.remove('rh-lang-in', 'rh-lang-go'), 1200);
+    })));
+  };
   if (arrival) {
     // classes set while the head is parsed, so the first paint already starts the movement
-    if (arrival.lang) {
-      // after a change of language the page only comes back sharp: the blur holds until the new page is drawn (its styles,
-      // fonts and first frame, at most 1.5 s), then clears
-      root.classList.add('rh-lang-in');
-      const drawn = [new Promise(r => addEventListener('load', r, { once: true }))];
-      if (document.fonts) drawn.push(document.fonts.ready);
-      Promise.race([Promise.all(drawn), new Promise(r => setTimeout(r, 1500))]).then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
-        root.classList.add('rh-lang-go'); setTimeout(() => root.classList.remove('rh-lang-in', 'rh-lang-go'), 1200);
-      })));
-    } else {
+    if (arrival.lang && arrival.vt && VT) {
+      // the morph: the browser holds the first paint until the whole page is read (#rh-end, the last element of the body,
+      // after every script), so the new picture has all its text, translated; then both pages name their boxes
+      root.classList.add('rh-lang-vt');
+      const optIn = vtOptIn(), hold = document.createElement('link');
+      hold.rel = 'expect'; hold.href = '#rh-end'; hold.setAttribute('blocking', 'render'); document.head.append(hold);
+      const done = () => { vtUnname(); optIn.remove(); hold.remove(); root.classList.remove('rh-lang-vt'); };   // the next way out is a plain one
+      addEventListener('pagereveal', e => {
+        rescroll(arrival.scroll);
+        if (!e.viewTransition) { done(); frostIn(); return; }   // the browser dropped it (too slow): the frost instead
+        vtName(); vtSame();
+        e.viewTransition.finished.finally(done);
+      }, { once: true });
+      // ?lang= only carried the change: the address goes back to what it was
+      addEventListener('DOMContentLoaded', () => { const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(history.state, '', u.href); } }, { once: true });
+    } else if (arrival.lang) frostIn();
+    else {
       root.classList.add(arrival.to === 'hub' ? 'rh-returning' : 'rh-arrive');
       if (arrival.to !== 'hub') setTimeout(() => root.classList.remove('rh-arrive'), 1700);   // the hub settles from .rh-returning itself
     }

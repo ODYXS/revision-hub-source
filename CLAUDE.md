@@ -52,8 +52,8 @@ hub/                   the hub room: WebGL carousel of the course cards (flat gl
                        corner, Account first in the top bar: always on one line (under 900 px Night / Day as icons and EN / FR).
                        Under 700 px: .hubbar gathers the three into one centred capsule, 34 px controls with a hairline between
                        each (Back to Main and Account as icons); held
-                       upright (G.phone): one compact card at a time (the others wait off the screen), with a line about the course
-                       (COURSES[].desc), and Review & Contact under the dock
+                       upright (G.phone): one compact card at a time (the others wait off the screen), its name only (no line
+                       under it: the user's choice), and Review & Contact under the dock
 acct/                  progress.mjs (/api/progress: the dashboard's data per user, host-neutral), auth.mjs (currentUser: the
                        user check, the one place that knows the login service)
 ccs/site/              CCS: p1_head.html (HTML+CSS), p2_data1-5.js (content), p3_app.js (app)
@@ -132,7 +132,8 @@ nothing of the other layout is left behind) and clears only those. Each build al
 - **Page transitions:** Enter course (hub) and All courses (courses) go through `RH.go()` and play the movement of the hub's Review & Contact:
   the hub's controls lift away and its room melts (`html.rh-leaving`), then the course page rises in a cascade (`html.rh-arrive`); All courses
   lifts the course content away (`html.rh-leave`) and the hub arrives melted and settles (`html.rh-returning`). The handoff is `rh-enter-v1` in
-  sessionStorage (ignored after 5 s). No cross-document view transition. Reduced motion: plain navigation.
+  sessionStorage (ignored after 5 s). No cross-document view transition for these (only the English / French change uses one).
+  Reduced motion: plain navigation.
 - **Quiz-finish events:** the code calls `window.trackEvent(id, 'Finished: ' + id)` with these ids: `ccs-mock-mcq`, `ccs-practice-quiz`, `sgc-practice-quiz`, `sgc-mixed-test`, `fa-mcq`, `fa-full-case`, `macro-mcq` (`fa-mini-case` went with the Mini-cases tab).
   - Every finished MCQ, exam and case also calls `RH.progress.record({ course, mode, score, max })`: the account dashboard reads it.
   - If `GOATCOUNTER` is set in `build_site.py`, the same events go to GoatCounter analytics. It is off now.
@@ -298,10 +299,22 @@ Settings at the top of `build_site.py`:
 ## English / French
 
 The English / French pill (`RH.mountLangControl`, beside Night / Day on courses, top right on the hub) saves `ui-lang` (`en` / `fr`)
-and reloads the page. English is the default; French only when chosen (or `?lang=fr`). The change is a blur, with no movement (the
-user's choice): the page blurs under a light veil while the dictionary loads (`window.i18nLoad`), reloads under the blur, and the blur holds
-until the new page is drawn (load and fonts, at most 1.5 s) before it clears (a backdrop blur on `html::after`, `.rh-lang-out`,
-`.rh-lang-in` then `.rh-lang-go`; the `rh-enter-v1` handoff with `lang: true`; reduced motion: a plain reload).
+and loads the page again in that language. English is the default; French only when chosen (or `?lang=fr`). Reduced motion: a
+plain reload. Otherwise nothing moves on the page (the user's choice) and the change takes one of two forms:
+- **A morph** (asked on 1 November), where the browser carries a view transition from one page to the next (Chrome, Edge,
+  Safari 18.2+; `VT` in base.js). The page loads again with `?lang=` (a reload cannot carry a transition; the new page drops it
+  from the address and takes back the scroll). Its first paint waits for `#rh-end`, the last element of the body (`END` in
+  `build_site.py`), and i18n.js translates the markup as the parser reads it, so the new page is whole and translated when the
+  browser takes its picture. Both pages name each visible text box and glass bar after its place in the page (`vtName`); each
+  glides to its new shape while the words soften, melt into the new ones and sharpen, over a blur of the page (base.css,
+  `::view-transition-*`). Words that are the same in both languages stay sharp. The opt-in (`@view-transition`) exists only
+  during a language change: the course transitions keep their own movement.
+- **The frost** elsewhere (Firefox): the page blurs into a deep frost of the room colour (70%, so the titles' shapes do not jump
+  when the language changes) while the dictionary loads (`window.i18nLoad`), reloads under it, and the frost holds until the
+  new page is drawn (load and fonts, at most 1.5 s) before it clears (a backdrop blur on `html::after`, `.rh-lang-out`,
+  `.rh-lang-in` then `.rh-lang-go`).
+
+Both use the `rh-enter-v1` handoff with `lang: true` (the morph adds `vt` and the scroll).
 
 - **What is translated:** in French, *everything* the student sees on the hub, in Financial Accounting, Word, Excel and Macroeconomics: interface, Learn,
   flashcards, the ten full cases, Spot the error, the generated MCQ cases and their corrections, Pricing, reviews and Ask AI's own

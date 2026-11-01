@@ -32,9 +32,7 @@
   if (LANG === 'en') return;
 
   /* ---------- dictionary ---------- */
-  root.classList.add('i18n-wait');
   const reveal = () => root.classList.remove('i18n-wait');
-  setTimeout(reveal, 1500);
   let EXACT = null, TPL = [];
   const norm = s => s.replace(/\s+/g, ' ').trim();
   const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -117,19 +115,24 @@
   function start(dict) {
     compile(dict);
     window.uiT = s => tr(s) ?? s;
+    // every node is translated as it arrives: the page's own markup as the parser reads it (with the dictionary at hand,
+    // a French page is French from its first paint, which the English / French morph needs) and whatever scripts draw later
+    new MutationObserver(ms => { for (const m of ms) {
+      if (m.type === 'childList') m.addedNodes.forEach(walk);
+      else if (m.type === 'characterData') textNode(m.target);
+      else if (m.type === 'attributes') attrs(m.target);
+    } }).observe(root, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
     const go = () => {
       if (document.title) document.title = tr(document.title) ?? document.title;
       walk(document.body); reveal();
-      new MutationObserver(ms => { for (const m of ms) {
-        if (m.type === 'childList') m.addedNodes.forEach(walk);
-        else if (m.type === 'characterData') textNode(m.target);
-        else if (m.type === 'attributes') attrs(m.target);
-      } }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
       dispatchEvent(new Event('i18n:ready'));
     };
-    if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   }
   const cached = cachedDict(LANG);
   if (cached) start(cached);
-  else fetchDict(LANG).then(start).catch(reveal);
+  else {   // the dictionary must come over the network first: the page stays hidden until then (1.5 s at most)
+    root.classList.add('i18n-wait'); setTimeout(reveal, 1500);
+    fetchDict(LANG).then(start).catch(reveal);
+  }
 })();
