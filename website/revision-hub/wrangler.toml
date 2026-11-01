@@ -1,0 +1,11 @@
+# Cloudflare Pages settings for the revision sites, written by build_site.py: change them there, then rebuild.
+# With this file, the project's settings and bindings come from here, not from the dashboard.
+name = "revision-hub"
+pages_build_output_dir = "public"
+compatibility_date = "2025-09-01"
+
+# D1, bound as DB: the reviews, the account progress and the per-IP request counts (the functions make the tables)
+# no [[d1_databases]] yet: set CF_D1_ID in build_site.py (until then reviews and progress cannot be stored)
+
+# Secrets go in the dashboard (Settings > Variables and Secrets, type Secret), never here: GROQ_API_KEY (Ask AI) and
+# REVIEWS_ADMIN_KEY (deleting reviews, 12+ characters); later, for the shared login, RH_AUTH_URL and RH_AUTH_KEY.

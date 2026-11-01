@@ -3,9 +3,10 @@
 These are free revision websites for the EDHEC BBA1 courses, made by Zadig Colin for his classmates. Malo maintains them.
 
 - **Live site:** https://midterms-revison.netlify.app/. The address really is spelled "revison".
-- **Deploy:** the host deploys the site from the private GitHub repo `ODYXS/revision-hub`. That repo contains **only the build output**, which is `website/revision-hub/` here.
-  - **Moving from Netlify to Cloudflare Pages** (decided 31 October 2026). The build is laid out for Cloudflare since 1 November
-    (`DEPLOY_HOST` in `build_site.py`); the live site stays on Netlify until the user sets up Cloudflare (HANDOFF.md, section 3).
+- **Deploy:** **Cloudflare Pages** deploys `website/revision-hub/`, the build output, which is committed in this repo
+  (`ODYXS/revision-hub-source`): every push to `main` that changes that folder is a production deploy. See "Deploying".
+  - **Moving from Netlify** (decided 31 October 2026, built 1 November): the live site stays on Netlify, deployed from the
+    build-only repo `ODYXS/revision-hub`, until the user has set up Cloudflare (HANDOFF.md, section 3). That repo then goes away.
 - **Tech:** plain HTML/CSS/vanilla JS. There is no framework and no bundler, and each page ships as one self-contained HTML file.
 - **Language:** the site is written in English; an English / French switch (top right) translates the hub, Financial Accounting, Word, Excel and Macroeconomics completely into French (see "English / French" below). The user talks to you in English or French.
 
@@ -82,16 +83,19 @@ dev/devserver.mjs      local stand-in for the host used by the tests: runs the l
 tests/                 run_all.py + Playwright suites + fullcase_data_test.js (node)
 course-material/       text extracted from the course slides/PDFs (ccs: sessions 1-5 + grammar sheets; sgc: sessions 1-6;
                        macro: chapters 2-4 of Business Economics)
-website/revision-hub/  BUILD OUTPUT = what goes to GitHub and the host. Never edit by hand: the build overwrites it.
+website/revision-hub/  BUILD OUTPUT, committed: what Cloudflare Pages deploys. Never edit by hand: the build overwrites it.
 ```
 
-The build owns `website/revision-hub/{public, functions, wrangler.toml, netlify, netlify.toml, package.json}` (both hosts'
-layouts). It clears only those, so a `.git` folder there survives a rebuild. It writes one layout, for `DEPLOY_HOST`:
-- **Cloudflare Pages:** `public/` (the pages), `functions/api/{ask,reviews,progress}.mjs` (the Pages Functions; Pages routes
-  `functions/api/<name>.mjs` to `/api/<name>`), `functions/_lib/` (the shared modules and `kb.mjs`; no `onRequest` export there,
-  so no routes) and `wrangler.toml`;
-- **Netlify:** `public/`, `netlify/functions/<name>/<name>.mjs`, `netlify/lib/` (the shared modules and `kb.mjs`), `netlify.toml`
-  and `package.json` (`@netlify/blobs`).
+The build writes one layout, for `DEPLOY_HOST`:
+- **Cloudflare Pages,** into `website/revision-hub/` (committed): `public/` (the pages), `functions/api/{ask,reviews,progress}.mjs`
+  (the Pages Functions; Pages routes `functions/api/<name>.mjs` to `/api/<name>`), `functions/_lib/` (the shared modules and
+  `kb.mjs`; no `onRequest` export there, so no routes) and `wrangler.toml`;
+- **Netlify,** into `website/revision-hub-netlify/` (ignored by git, so it can never be committed in place of the Cloudflare
+  build): `public/`, `netlify/functions/<name>/<name>.mjs`, `netlify/lib/` (the shared modules and `kb.mjs`), `netlify.toml` and
+  `package.json` (`@netlify/blobs`). Test it with `RH_SITE=website/revision-hub-netlify py tests/run_all.py`.
+
+In its folder the build owns `public, functions, wrangler.toml, netlify, netlify.toml, package.json` (both layouts' names, so
+nothing of the other layout is left behind) and clears only those. Each build also writes `website/<folder>.zip` (ignored).
 
 ## How the page code works (match it when editing)
 
@@ -248,7 +252,7 @@ notation (C₀, c, s, Yd, APC, APS, Y_R, k = 1 / (1 − c)); chapter 1 of the co
 
 ### Free plans
 - **Cloudflare (free):**
-  - no deploy credits: Pages allows 500 builds a month;
+  - no deploy credits: Pages allows 500 builds a month (a push to `main` that changes `website/revision-hub/` is one);
   - static pages are free and unlimited; the functions share the Workers quota of 100,000 requests a day (reset at midnight
     UTC), at most 10 ms of CPU each;
   - D1: 5 GB, 5 million rows read and 100,000 rows written a day; past that, queries fail until the next day (reviews and
@@ -260,22 +264,25 @@ notation (C₀, c, s, Yd, APC, APS, Y_R, k = 1 / (1 − c)); chapter 1 of the co
 
 ## Deploying
 
-The user uploads the contents of `website/revision-hub/` to the GitHub repo, either by drag-and-drop in the GitHub web page or with git. The host then redeploys automatically.
+**A release:** `py build_site.py`, then `py tests/run_all.py` (ALL GREEN), then commit the source and `website/revision-hub/`
+together, then push to `main`. **A push to `main` that changes `website/revision-hub/` is a production deploy: always ask the
+user before pushing.** Other branches never deploy.
 
-- **Cloudflare Pages** is connected to the GitHub repo (Workers & Pages › Create › Pages › Import an existing Git repository):
-  framework preset None, no build command, output directory `public`, root directory empty. `wrangler.toml` then becomes the
-  source of truth for the project's settings and bindings (the dashboard shows them read-only); secrets stay in the dashboard.
-- Cloudflare's own drag-and-drop upload does not run Functions: always deploy through the GitHub repo.
-- When the site moves, delete `netlify/`, `netlify.toml` and `package.json` from the GitHub repo in the same commit as the first
-  Cloudflare build.
+The Cloudflare Pages project (Workers & Pages › Create › Pages › Connect to Git › `ODYXS/revision-hub-source`; a Pages project,
+not a Worker) builds nothing, it only publishes the committed folder:
+- framework preset None, build command empty, build output directory `public`, root directory `website/revision-hub`;
+- production branch `main`, preview branches none, build watch paths `website/revision-hub/*` (a push that changes nothing
+  there deploys nothing);
+- project name = `CF_PROJECT` = `name` in `wrangler.toml`;
+- `wrangler.toml` is the source of truth for the project's settings and the D1 binding (the dashboard shows them read-only);
+  the secrets `GROQ_API_KEY` and `REVIEWS_ADMIN_KEY` are set in the dashboard.
+- Cloudflare's own drag-and-drop upload does not run Functions: deploy only through the repo.
 
-To push with git, set the folder up once:
-
-1. Delete `website/revision-hub/`.
-2. Run `git clone https://github.com/ODYXS/revision-hub.git website/revision-hub`.
-3. Run `python build_site.py`. The build keeps `.git`.
-
-After that, each release is: build, then `python tests/run_all.py`, then `git -C website/revision-hub add -A`, then commit, then push. Only push when the user asks.
+Until the move, the live site is on Netlify, deployed from the build-only repo `ODYXS/revision-hub`. One more Netlify upload
+means `LEGAL_HOST = 'netlify'`, a build (into `website/revision-hub-netlify/`), its tests (`RH_SITE=…`), and uploading that
+folder's contents to that repo. After the move that repo, `host/netlify/` and the Netlify branches of the build and dev
+server go away. `website/revision-hub/` is no longer a clone of that repo: a checkout that still has `website/revision-hub/.git`
+must delete that folder before it pulls.
 
 Settings at the top of `build_site.py`:
 

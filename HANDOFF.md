@@ -45,70 +45,68 @@ The site is in English, with an English / French switch at the top right: in Fre
 
 ## 3. Putting a new version online, and the host settings
 
-The site is moving from Netlify to **Cloudflare Pages** (decided 31 October 2026). Since 1 November the build is laid out for
-Cloudflare: `DEPLOY_HOST` in `build_site.py` follows `LEGAL_HOST = 'cloudflare'`. The live site stays on Netlify until the
-steps below are done. For one more upload to Netlify before that, set `LEGAL_HOST = 'netlify'` and rebuild: the build then
-writes the Netlify layout again (the `netlify` and `public` folders, `netlify.toml` and `package.json`: 23 files), and the
-legal notice names Netlify.
+The site is moving from Netlify to **Cloudflare Pages** (decided 31 October 2026). Since 1 November, Cloudflare publishes the
+folder `website/revision-hub/` straight from this repo, `ODYXS/revision-hub-source`: the build output is committed with the
+source, and Cloudflare builds nothing. The live site stays on Netlify until the steps below are done.
+
+For one more upload to Netlify before that, set `LEGAL_HOST = 'netlify'` and rebuild: the build then writes the Netlify layout
+into `website/revision-hub-netlify/` (23 files, never committed), which goes to the old build-only repo `ODYXS/revision-hub`
+as before, and the legal notice names Netlify.
 
 ### Moving to Cloudflare: once, in the Cloudflare dashboard (dash.cloudflare.com, free plan)
 
-1. **The database.** Storage & databases → D1 → **Create database**, named `revision-hub` (location: Western Europe). Copy
+1. **The Worker made by mistake.** On 1 November a Worker project was created from the repo (build `npm run build`, deploy
+   `npx wrangler deploy`). Its first build failed and nothing was published. Delete it (its Settings → Delete), or keep its
+   builds disabled. The site is a **Pages** project, not a Worker.
+2. **The database.** Storage & databases → D1 → **Create database**, named `revision-hub` (location: Western Europe). Copy
    its **Database ID** and give it to Claude: it goes in `CF_D1_ID` in `build_site.py`, and the build writes it into
    `wrangler.toml`. The functions make their tables by themselves.
-2. **The project.** Workers & Pages → Create application → Pages → **Import an existing Git repository**. Let Cloudflare see
-   `ODYXS/revision-hub`, pick it, then:
-   - project name `revision-hub` (another name: tell Claude, for `CF_PROJECT`);
-   - production branch `main`, framework preset **None**, build command empty, build output directory `public`.
+3. **Claude** rebuilds with the D1 id, runs the tests, commits, and pushes to `main` once you say so. `main` must hold
+   `website/revision-hub/` before the next step, because Cloudflare publishes it at once.
+4. **The project.** Workers & Pages → Create → the **Pages** tab ("Looking to deploy Pages?" when it is hidden) → **Connect
+   to Git** → `ODYXS/revision-hub-source`. Then:
+   - project name `revision-hub`: it must match `CF_PROJECT`, the `name` in `wrangler.toml` (another name: tell Claude);
+   - production branch `main`;
+   - framework preset **None**, build command **empty**, build output directory `public`;
+   - root directory (under Advanced) `website/revision-hub`;
+   - build watch paths: include `website/revision-hub/*`, so a push that changes only the source deploys nothing;
+   - preview deployments: none (Settings → Builds → Branch control: preview branches None), so only `main` deploys.
 
-   Cloudflare deploys the repo once straight away. Until the first Cloudflare build is uploaded, that copy has no Ask AI or
-   reviews: that is expected.
-3. **The secrets.** The project → Settings → Variables and Secrets → Add, type **Secret**, for Production:
-   - `GROQ_API_KEY`: a **new** key from console.groq.com (the old one was pasted into a chat);
+   The bindings and the output folder then show as read-only: `wrangler.toml` sets them.
+5. **The secrets.** The project → Settings → Variables and Secrets → Add, type **Secret**, for Production:
+   - `GROQ_API_KEY`: a **new** key from console.groq.com (the old one was pasted into a chat on 25 October);
    - `REVIEWS_ADMIN_KEY`: a new password of 12+ characters (needed to delete reviews at `/reviews-admin.html`).
 
-   The bindings and the output folder show as read-only: `wrangler.toml` sets them.
-4. **Stop Netlify's builds** before the next upload (Netlify → Project configuration → Build & deploy → Continuous
-   deployment → Build settings → Configure → Stop builds), so the
-   commits that follow cost no Netlify credits. The old address keeps the last Netlify version until the project is deleted.
-5. **The first Cloudflare upload.** Claude rebuilds with the D1 id and runs the tests. Upload as below, and delete
-   `netlify/`, `netlify.toml` and `package.json` from the GitHub repo. With git (`CLAUDE.md`, Deploying) that is one commit;
-   in the GitHub web page, each deletion is a commit of its own (free on Cloudflare once Netlify's builds are stopped).
+   Secrets apply from the next deploy: Deployments → the latest one → ⋯ → **Retry deployment**.
 6. **Check** the new address Cloudflare shows (`https://revision-hub.pages.dev` or close to it) with the five-minute check
-   below. Then give the address to Claude for `WEBSITE_URL` and the share links (the next upload carries them).
-7. **The old address.** Reviews posted on the Netlify site stay there; if some are worth keeping, Claude can copy them into
-   D1. Netlify can then send visitors to the new address (a `_redirects` file, one Netlify deploy) or be deleted.
+   below. Then give the address to Claude for `WEBSITE_URL` and the share links (the next push carries them).
+7. **The old address.** Nothing is pushed to `ODYXS/revision-hub` any more, so Netlify stops deploying by itself; it keeps the
+   last Netlify version until the project is deleted. Reviews posted there stay there; if some are worth keeping, Claude can
+   copy them into D1. Netlify can then send visitors to the new address (a `_redirects` file, one Netlify deploy) or be
+   deleted, and the repo `ODYXS/revision-hub` archived.
 
-### Upload: one upload is one deploy
+### A new version: build, test, commit, push
 
-1. Claude builds and tests: `py build_site.py`, then `py tests/run_all.py`.
-2. In File Explorer, open `website\revision-hub`. Upload what is **inside** it, not the folder itself:
-   - the `functions` and `public` folders;
-   - `wrangler.toml`.
+1. Claude builds and tests: `py build_site.py`, then `py tests/run_all.py` (it must print ALL GREEN).
+2. Claude commits the source and `website/revision-hub/` together.
+3. Claude asks you before pushing: **a push to `main` that changes `website/revision-hub/` is a production deploy.** Other
+   branches never deploy.
+4. Cloudflare publishes it by itself. Watch it under Workers & Pages → revision-hub → Deployments; it takes a minute or two.
 
-   That is 22 files and 16 MB.
-3. In Chrome or Edge, which keep the sub-folders, open https://github.com/ODYXS/revision-hub, then Add file → Upload files.
-   Select all three items and drag them onto the page **in one go**.
-4. Check that the list shows 22 files. Leave "Commit directly to the main branch" selected, then click **Commit changes**.
-5. Cloudflare sees the commit and deploys by itself. Watch it under Workers & Pages → revision-hub → Deployments; it takes a
-   minute or two.
-
-Deploys cost nothing on Cloudflare's free plan (500 a month), but grouping changes into one upload is still the rule. If you
-see files in GitHub that are not in the list of 22, ask Claude before deleting anything.
-
-Do **not** use Cloudflare's own drag-and-drop upload: the functions (Ask AI, the reviews, account progress) don't run from it.
+Deploys cost nothing on Cloudflare's free plan (500 builds a month), but grouping changes into one push is still the rule.
+There is nothing to upload by hand any more. Do **not** use Cloudflare's own drag-and-drop upload: the functions (Ask AI, the
+reviews, account progress) don't run from it.
 
 ### Settings: Cloudflare → Workers & Pages → revision-hub → Settings
 
-Add secrets **before** the upload: the functions pick them up on the next deploy.
-
 | Setting | Where | Status |
 |---|---|---|
+| Root directory `website/revision-hub`, no build command, output `public`, branch `main`, watch path `website/revision-hub/*`, no previews | Builds | To set when the project is created |
 | `GROQ_API_KEY` (secret) | Variables and Secrets, type Secret | To add (a new key). It lives only here, never in a file |
 | `GROQ_MODEL` | same place | Leave unset: the function has its own list of models |
 | `REVIEWS_ADMIN_KEY` (12+ characters, secret) | same place | Optional. Needed to delete reviews at `/reviews-admin.html` |
 | D1 database `revision-hub` (reviews, progress, request counts) | Storage & databases → D1; its id in `CF_D1_ID` | To create |
-| Bindings and output folder | `wrangler.toml`, written by the build | Read-only in the dashboard |
+| D1 binding and output folder | `wrangler.toml`, written by the build | Read-only in the dashboard |
 | Rate limits (Ask AI 30 a minute per IP) | nothing to set: the functions count in D1 | Works by itself |
 | Free plan | 100,000 function calls a day; D1: 100,000 rows written and 5 million read a day | Past them, Ask AI, reviews and progress stop until midnight UTC; the pages stay online |
 | GoatCounter (visitor stats) | `GOATCOUNTER` in `build_site.py` | Not set up (optional) |
@@ -135,18 +133,18 @@ Add secrets **before** the upload: the functions pick them up on the next deploy
 
 1. Install these:
    - **Python 3** from python.org (tick "Add python.exe to PATH");
-   - **Node.js 22 LTS** from nodejs.org;
+   - **Node.js 22 LTS** (22.13 or later) from nodejs.org;
    - **Git for Windows** (recommended; Claude Code uses it).
 2. Install Claude Code in PowerShell with `irm https://claude.ai/install.ps1 | iex`. Then open a new terminal and run `claude --version`. It needs a paid Claude plan. The Claude desktop app can also run Claude Code without the terminal.
 3. Get the project onto the computer, somewhere simple such as `Documents\revision-hub-project`. Either:
-   - clone the private source repository on GitHub, if it was set up (`git clone https://github.com/ODYXS/<repository>.git`);
+   - clone the private source repository on GitHub (`git clone https://github.com/ODYXS/revision-hub-source.git`);
    - or copy the whole project folder, including the hidden `.git` folder, which holds the history.
 
-   `node_modules` and `website` don't need copying, because step 4 rebuilds them. The GitHub repo `ODYXS/revision-hub` is
-   only the built site, not the source.
+   `node_modules` doesn't need copying, because step 4 installs it. `website/revision-hub/` is the built site, committed in
+   the repo: Cloudflare publishes it from there. (The old repo `ODYXS/revision-hub` held only the built site, for Netlify.)
 4. In a terminal inside that folder, run `claude`. Ask it:
    > Set up the project: run npm install, install Playwright with Chromium, build, and run the tests.
-5. Optional, so you never drag-and-drop again: ask Claude Code to "clone the GitHub repo into website/revision-hub so I can push with git" (steps in `CLAUDE.md`). Log in to GitHub once when git asks.
+5. Log in to GitHub once when git asks: pushing to `main` is how a new version goes online (section 3).
 
 Good first prompts:
 
@@ -210,9 +208,10 @@ be reached from every page.
   mediator (required to sell to consumers in France), Stripe and the login service added to Your data, and a cookie banner
   if analytics or ads are added. Have a professional check it then.
 
-**Moving to Cloudflare.** Decided on 31 October; the code side was **built on 1 November, not online yet**. What is left is
-the user's, in section 3: create the D1 database and give Claude its id, connect the Pages project to the GitHub repo, add
-the two secrets, stop Netlify's builds, then the first upload.
+**Moving to Cloudflare.** Decided on 31 October; the code side was **built on 1 November, not online yet**. Cloudflare Pages
+publishes `website/revision-hub/` from this repo (`ODYXS/revision-hub-source`, root directory `website/revision-hub`), so the
+build output is now committed with the source. What is left, in section 3: delete the Worker made by mistake, create the D1
+database and give Claude its id, push to `main` (with your OK), create the Pages project, add the two secrets.
 - The three functions are Cloudflare Pages Functions at the same addresses (`/api/ask`, `/api/reviews`, `/api/progress`).
   Their logic is shared with the Netlify build (`ask/`, `fb/`, `acct/`); each host has its own thin wrapper in `host/`.
 - Reviews and progress are stored in **D1**, not KV: KV can take up to a minute to show a new review everywhere (reviews must

@@ -1,4 +1,5 @@
-"""Run every check against the built site in website/revision-hub/.
+"""Run every check against the built site in website/revision-hub/ (RH_SITE=<folder> tests another build, such as
+website/revision-hub-netlify).
 
     python build_site.py        # build first
     python tests/run_all.py     # all suites
@@ -15,6 +16,7 @@ import concurrent.futures as cf, os, pathlib, queue, re, socket, subprocess, sys
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PORT = 8766   # the first server's port; the others take the next ones
+SITE = pathlib.Path(os.environ.get('RH_SITE') or ROOT / 'website' / 'revision-hub').resolve()   # the build under test
 NODE_SUITES = ['bs_adapt_test.js', 'bs_excel_test.js', 'bs_xbank_test.js', 'bs_word_test.js', 'bs_wbank_test.js']
 SUITES = ['full_cases_test.py', 'reviews_survey_test.py', 'ask_ai_test.py', 'tabs_smoke_test.py', 'redesign_test.py', 'course_shell_test.py', 'bs_ui_test.py', 'bs_word_ui_test.py', 'account_test.py', 'macro_test.py', 'french_ui_test.py']
 SHARDS = {'course_shell_test.py': 2}   # run as halves side by side (the suite splits its checks by SHARD=i/n)
@@ -38,7 +40,7 @@ def run_suite(name, shard=None):
     """A browser suite against its own dev server: (passed, failed, output)."""
     port = ports.get()
     try:
-        server = subprocess.Popen(['node', str(ROOT / 'dev' / 'devserver.mjs'), str(ROOT / 'website' / 'revision-hub'), str(port)],
+        server = subprocess.Popen(['node', str(ROOT / 'dev' / 'devserver.mjs'), str(SITE), str(port)],
                                   cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8', errors='replace')
         try:
             if not wait_port(port):

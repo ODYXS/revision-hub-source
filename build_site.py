@@ -1,11 +1,13 @@
 """Build the hostable website folder: index.html (hub) + ccs.html + sgc.html + accounting.html + word.html + excel.html + macro.html
 
 Usage: python build_site.py   (needs Python 3.10+, Node.js on PATH and `npm install` done once: the build bundles Univer)
-Output: website/revision-hub/  = exactly what goes to the GitHub repo that the host deploys, laid out for DEPLOY_HOST:
-          Cloudflare Pages: public/ (the pages), functions/ (the Pages Functions), wrangler.toml
-          Netlify:          public/, netlify/ (the Netlify Functions), netlify.toml, package.json
-        website/revision-hub.zip = the same folder zipped (for drag-and-drop uploads).
-A .git folder inside website/revision-hub/ is kept, so that folder can be a clone of the GitHub repo.
+Output, laid out for DEPLOY_HOST:
+  Cloudflare Pages: website/revision-hub/ = public/ (the pages), functions/ (the Pages Functions), wrangler.toml.
+                    It is committed in this repo: Cloudflare Pages deploys it (its Root directory) on a push to main.
+  Netlify:          website/revision-hub-netlify/ = public/, netlify/ (the Netlify Functions), netlify.toml, package.json,
+                    for the old build-only repo ODYXS/revision-hub. Not committed (.gitignore), so a Netlify build can never
+                    take the place of the Cloudflare one.
+  Each with a zip of the same folder beside it (website/<folder>.zip, not committed).
 """
 import datetime, html, json, pathlib, shutil, subprocess, zipfile
 ROOT = pathlib.Path(__file__).parent
@@ -52,7 +54,7 @@ def analytics():
     return ('<script>window.trackEvent=function(p,t){var n=0,i=setInterval(function(){if(window.goatcounter&&window.goatcounter.count){clearInterval(i);'
             'window.goatcounter.count({path:p,title:t||p,event:true})}else if(++n>50)clearInterval(i)},100)};</script>'
             f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>')
-OUT = ROOT / 'website' / 'revision-hub'
+OUT = ROOT / 'website' / ('revision-hub' if DEPLOY_HOST == 'cloudflare' else 'revision-hub-netlify')
 HUB_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>'
 SITES = [
   ('ccs.html', 'ccs/site/p1_head.html', ['ccs/site/p2_data1.js','ccs/site/p2_data2.js','ccs/site/p2_data3.js','ccs/site/p2_data4.js','ccs/site/p2_data5.js','ccs/site/p3_app.js'],
@@ -212,7 +214,7 @@ def build():
         key = '{{HUB_' + part.upper() + '}}'; assert hub.count(key) == 1
         hub = hub.replace(key, (ROOT / 'hub' / f'hub.{part}').read_text(encoding='utf-8'))
     (PUB / 'index.html').write_text(hub.replace('{{UPDATED}}', f'{today.day} {today.strftime("%B %Y")}').replace('{{YEAR}}', str(today.year)).replace('{{HOST}}', legal_host()).replace('{{JOINT}}', joint()).replace('</head>', analytics() + i18n_block() + '</head>').replace('</body>', fb_block('hub', 'all') + '</body>'), encoding='utf-8', newline='\n')
-    z = ROOT / 'website' / 'revision-hub.zip'
+    z = OUT.with_name(OUT.name + '.zip')
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
         for f in sorted(OUT.rglob('*')):
             if f.is_file() and not BUILT(f): continue
