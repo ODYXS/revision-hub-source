@@ -910,7 +910,11 @@ addEventListener('pagereveal', e => {
   const put = () => sessionStorage.setItem('t-morph', JSON.stringify(rec));
   if (!vt) { rec.done = true; put(); return; }
   put();
-  vt.ready.then(() => { rec.named = document.querySelectorAll('[data-vt]').length; put(); });
+  vt.ready.then(() => { rec.named = document.querySelectorAll('[data-vt]').length;
+    // the boxes whose words did not change, with the animations of their new picture
+    rec.same = [...document.querySelectorAll('[data-vt]')].filter(b => b.style.viewTransitionClass === 'rh-vt-same').map(b => [b.textContent.trim().slice(0, 30),
+      document.getAnimations().filter(a => a.effect && a.effect.pseudoElement === '::view-transition-new(' + b.style.viewTransitionName + ')').map(a => a.animationName).join()]);
+    put(); });
   vt.finished.then(() => setTimeout(() => { Object.assign(rec, { after: document.querySelectorAll('[data-vt]').length, cls: h.className, url: location.search + location.hash,
     view: h.dataset.view || '', y: Math.round(scrollY), done: true }); put(); }, 60));
 });
@@ -935,6 +939,12 @@ async def lang_switch_morph(b, errs):
        f'language change, hub: then the names are cleared, ?lang= leaves the address and Pricing is still open {[m["after"], m["cls"], m["url"], m["view"]]}')
     swap, m = await switch(p, 'en')
     ok(m['vt'] and m['lang'] == 'en' and 'Account' in m['bar'] and m['after'] == 0, f'language change, hub: and back to English the same way {[m["vt"], m["lang"], m["bar"]]}')
+    await p.context.close()
+    # the room, where the title shows: words that are the same in both languages blur too, without fading
+    p = await page(b, 1280); await p.add_init_script(MORPH_REC); await p.goto(BASE); await p.wait_for_timeout(1500)
+    swap, m = await switch(p, 'fr'); same = m.get('same', [])
+    ok(any(t == 'Revision Hub' for t, _ in same) and all(a == 'rh-vt-soften' for _, a in same),
+       f'language change, hub: words that stay the same (the title) blur and sharpen with the page {same}')
     await p.context.close()
     # a course: the page comes back where it was scrolled (a load, unlike a reload, would start at the top)
     p = await page(b, 1280); await p.add_init_script(MORPH_REC); await p.goto(BASE + 'accounting.html#learn'); await p.wait_for_timeout(1200)

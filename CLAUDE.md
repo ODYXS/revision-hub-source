@@ -308,7 +308,8 @@ plain reload. Otherwise nothing moves on the page (the user's choice) and the ch
   `build_site.py`), and i18n.js translates the markup as the parser reads it, so the new page is whole and translated when the
   browser takes its picture. Both pages name each visible text box and glass bar after its place in the page (`vtName`); each
   glides to its new shape while the words soften, melt into the new ones and sharpen, over a blur of the page (base.css,
-  `::view-transition-*`). Words that are the same in both languages stay sharp. The opt-in (`@view-transition`) exists only
+  `::view-transition-*`). Words that are the same in both languages (the hub's title) blur and sharpen
+  with the page without fading (until 1 November they stayed sharp; the user wanted them blurred too). The opt-in (`@view-transition`) exists only
   during a language change: the course transitions keep their own movement.
 - **The frost** elsewhere (Firefox): the page blurs into a deep frost of the room colour (70%, so the titles' shapes do not jump
   when the language changes) while the dictionary loads (`window.i18nLoad`), reloads under it, and the frost holds until the

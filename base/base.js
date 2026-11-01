@@ -108,8 +108,8 @@
     }
   }
   const vtUnname = () => { vtNamed.forEach(b => { b.style.viewTransitionName = b.style.viewTransitionClass = ''; delete b.dataset.vt; }); vtNamed = []; };
-  // a box whose words are the same in both languages (the hub's title, the arrows) stays sharp: the old page leaves its
-  // words behind, the new one compares
+  // a box whose words are the same in both languages (the hub's title, the arrows) only softens and sharpens, without a
+  // second copy fading through it: the old page leaves its words behind, the new one compares
   const VT_TEXT = 'rh-vt-text';
   const vtWords = () => Object.fromEntries(vtNamed.map(b => [b.style.viewTransitionName, b.textContent.trim()]));
   const vtSame = () => {

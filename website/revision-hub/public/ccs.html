@@ -48,7 +48,8 @@ html.rh-lang-in.rh-lang-go::after{animation-play-state:running}
    WebGL cards) swap at the blurriest moment, so no ghost shows. Each box glides from its old shape to its new one while
    its words soften, melt into the new ones at their blurriest, and the new ones sharpen as the box settles. A glass bar
    or pill (rh-vt-box) stretches to its new shape; plain text (rh-vt-txt, rh-vt-mid) keeps its letters, left or centred;
-   words that are the same in both languages (rh-vt-same) stay sharp. */
+   words that are the same in both languages (rh-vt-same, the hub's title) stay whole: they soften and sharpen with the
+   rest of the page, without fading. */
 ::view-transition-group(*){animation-duration:1s;animation-timing-function:cubic-bezier(.45,0,.2,1)}
 ::view-transition-image-pair(root){animation:rh-vt-frost 1s cubic-bezier(.45,0,.2,1) both}
 ::view-transition-old(root){animation:rh-vt-swap-out 1s linear both}
@@ -56,7 +57,7 @@ html.rh-lang-in.rh-lang-go::after{animation-play-state:running}
 ::view-transition-old(*){animation:rh-vt-melt-out 1s linear both}
 ::view-transition-new(*){animation:rh-vt-melt-in 1s linear both}
 ::view-transition-old(.rh-vt-same){animation:none;opacity:0}
-::view-transition-new(.rh-vt-same){animation:none}
+::view-transition-new(.rh-vt-same){animation:rh-vt-soften 1s linear both}
 ::view-transition-old(.rh-vt-box){animation-name:rh-vt-box-out}
 ::view-transition-new(.rh-vt-box){animation-name:rh-vt-box-in}
 ::view-transition-old(.rh-vt-box),::view-transition-new(.rh-vt-box){block-size:100%}
@@ -67,6 +68,7 @@ html.rh-lang-in.rh-lang-go::after{animation-play-state:running}
 @keyframes rh-vt-swap-in{0%,35%{opacity:0}65%,100%{opacity:1}}
 @keyframes rh-vt-melt-out{0%{opacity:1;filter:blur(0)}25%{opacity:1}50%,100%{filter:blur(8px)}75%,100%{opacity:0}}
 @keyframes rh-vt-melt-in{0%,25%{opacity:0}0%,50%{filter:blur(8px)}75%,100%{opacity:1}100%{filter:blur(0)}}
+@keyframes rh-vt-soften{50%{filter:blur(8px)}}
 @keyframes rh-vt-box-out{0%,30%{opacity:1}70%,100%{opacity:0}0%{filter:blur(0)}50%,100%{filter:blur(4px)}}
 @keyframes rh-vt-box-in{0%,30%{opacity:0}70%,100%{opacity:1}0%,50%{filter:blur(4px)}100%{filter:blur(0)}}
 
@@ -441,8 +443,8 @@ html.rh[data-mood="day"]{--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;-
     }
   }
   const vtUnname = () => { vtNamed.forEach(b => { b.style.viewTransitionName = b.style.viewTransitionClass = ''; delete b.dataset.vt; }); vtNamed = []; };
-  // a box whose words are the same in both languages (the hub's title, the arrows) stays sharp: the old page leaves its
-  // words behind, the new one compares
+  // a box whose words are the same in both languages (the hub's title, the arrows) only softens and sharpens, without a
+  // second copy fading through it: the old page leaves its words behind, the new one compares
   const VT_TEXT = 'rh-vt-text';
   const vtWords = () => Object.fromEntries(vtNamed.map(b => [b.style.viewTransitionName, b.textContent.trim()]));
   const vtSame = () => {
