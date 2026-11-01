@@ -1,9 +1,11 @@
 node_modules/
 dev/.blobs-data/
+dev/.d1-data/
 tests/shots/
 __pycache__/
 website/revision-hub.zip
 .netlify/
+.wrangler/
 .superpowers/
 website/
 .impeccable/

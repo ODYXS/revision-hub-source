@@ -1,7 +1,9 @@
 """Build the hostable website folder: index.html (hub) + ccs.html + sgc.html + accounting.html + word.html + excel.html + macro.html
 
 Usage: python build_site.py   (needs Python 3.10+, Node.js on PATH and `npm install` done once: the build bundles Univer)
-Output: website/revision-hub/  = exactly what goes to the GitHub repo that Netlify deploys.
+Output: website/revision-hub/  = exactly what goes to the GitHub repo that the host deploys, laid out for DEPLOY_HOST:
+          Cloudflare Pages: public/ (the pages), functions/ (the Pages Functions), wrangler.toml
+          Netlify:          public/, netlify/ (the Netlify Functions), netlify.toml, package.json
         website/revision-hub.zip = the same folder zipped (for drag-and-drop uploads).
 A .git folder inside website/revision-hub/ is kept, so that folder can be a clone of the GitHub repo.
 """
@@ -17,6 +19,13 @@ HOSTS = {
     'netlify': ('Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, United States', '', 'www.netlify.com'),
     'cloudflare': ('Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, United States', '+1 650 319 8930', 'www.cloudflare.com'),
 }
+# the host the build is laid out for (its functions, storage and settings file). It follows the legal notice, so one word
+# moves both; the Netlify layout stays until the move to Cloudflare is done.
+DEPLOY_HOST = LEGAL_HOST   # 'cloudflare' or 'netlify'
+CF_PROJECT = 'revision-hub'   # the Cloudflare Pages project's name (wrangler.toml)
+# the D1 database (reviews, account progress, request counts): Cloudflare → Storage & databases → D1 → create
+# "revision-hub", then copy its Database ID here. Empty: the build has no D1 binding, and reviews answer 500 on Cloudflare.
+CF_D1_ID = ''
 def legal_host():
     name, phone, site = HOSTS[LEGAL_HOST]
     return (f'<dt>Host</dt><dd>{name}</dd>' + (f'<dt>Host\'s phone</dt><dd>{phone}</dd>' if phone else '') +
@@ -69,6 +78,20 @@ ASK = {  # course id, display name, example questions for the Ask AI panel
   'accounting.html': ('fa', 'Financial Accounting', ['How do I record a sale on credit with VAT?', 'Quelle est la différence entre Input VAT et Output VAT ?', 'How do I calculate monthly depreciation?']),
   'macro.html': ('macro', 'Macroeconomics', ['How does the Keynesian multiplier work?', 'Quelle est la différence entre PIB nominal et PIB réel ?', 'Why is the APC falling when income rises?']),
 }
+def wrangler_toml():
+    d1 = (f'[[d1_databases]]\nbinding = "DB"\ndatabase_name = "revision-hub"\ndatabase_id = "{CF_D1_ID}"\n' if CF_D1_ID else
+          '# no [[d1_databases]] yet: set CF_D1_ID in build_site.py (until then reviews and progress cannot be stored)\n')
+    return f'''# Cloudflare Pages settings for the revision sites, written by build_site.py: change them there, then rebuild.
+# With this file, the project's settings and bindings come from here, not from the dashboard.
+name = "{CF_PROJECT}"
+pages_build_output_dir = "public"
+compatibility_date = "2025-09-01"
+
+# D1, bound as DB: the reviews, the account progress and the per-IP request counts (the functions make the tables)
+{d1}
+# Secrets go in the dashboard (Settings > Variables and Secrets, type Secret), never here: GROQ_API_KEY (Ask AI) and
+# REVIEWS_ADMIN_KEY (deleting reviews, 12+ characters); later, for the shared login, RH_AUTH_URL and RH_AUTH_KEY.
+'''
 NETLIFY_TOML = '''# Netlify settings for the revision sites
 [build]
   publish = "public"
@@ -112,19 +135,37 @@ def html_tag(out):
 def icon(color, letter):
     return ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='" + color +
             "'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3E" + letter + "%3C/text%3E%3C/svg%3E")
-def BUILT(f):  # files produced by this build (skips .git, node_modules, .netlify)
-    top = f.relative_to(OUT).parts[0]
-    return top in ('public', 'netlify', 'netlify.toml', 'package.json')
+OWNED = ('public', 'functions', 'wrangler.toml', 'netlify', 'netlify.toml', 'package.json')   # what the build writes, for either host
+def BUILT(f):  # files produced by this build (skips .git, node_modules, .netlify, .wrangler)
+    return f.relative_to(OUT).parts[0] in OWNED
+# The server side: one host-neutral module per function (ask/ask.mjs, fb/reviews.mjs, acct/progress.mjs with its user
+# check acct/auth.mjs), wrapped by the host's own functions and storage (host/cloudflare/, host/netlify/).
+SHARED = ['ask/ask.mjs', 'fb/reviews.mjs', 'acct/progress.mjs', 'acct/auth.mjs']
+def functions():
+    if DEPLOY_HOST == 'cloudflare':   # Pages Functions: functions/api/<name>.mjs answers /api/<name>; _lib/ holds no routes
+        LIB = OUT / 'functions' / '_lib'; API = OUT / 'functions' / 'api'
+        LIB.mkdir(parents=True); API.mkdir()
+        for f in SHARED + ['host/cloudflare/d1.mjs']: shutil.copy(ROOT / f, LIB)
+        for f in sorted((ROOT / 'host' / 'cloudflare' / 'api').glob('*.mjs')): shutil.copy(f, API)
+        (OUT / 'wrangler.toml').write_text(wrangler_toml(), encoding='utf-8', newline='\n')
+        if not CF_D1_ID: print('note: CF_D1_ID is empty, so wrangler.toml has no D1 binding: reviews and progress will not work on Cloudflare yet')
+    else:   # Netlify Functions: netlify/functions/<name>/<name>.mjs, their shared modules in netlify/lib/
+        LIB = OUT / 'netlify' / 'lib'; LIB.mkdir(parents=True)
+        for f in SHARED + ['host/netlify/blobs.mjs']: shutil.copy(ROOT / f, LIB)
+        for name in ['ask', 'reviews', 'progress']:
+            fn = OUT / 'netlify' / 'functions' / name; fn.mkdir(parents=True); shutil.copy(ROOT / 'host' / 'netlify' / f'{name}.mjs', fn)
+        (OUT / 'netlify.toml').write_text(NETLIFY_TOML, encoding='utf-8', newline='\n')
+        (OUT / 'package.json').write_text(PACKAGE_JSON, encoding='utf-8', newline='\n')
+    subprocess.run(['node', str(ROOT / 'ask' / 'kb_build.js'), str(LIB / 'kb.mjs')], check=True)   # Ask AI's course notes
 def build():
-    # clear only what the build owns, so a git clone in OUT (its .git folder) survives
+    assert DEPLOY_HOST in ('cloudflare', 'netlify'), DEPLOY_HOST
+    # clear only what the build owns (both hosts' layouts), so a git clone in OUT (its .git folder) survives
     OUT.mkdir(parents=True, exist_ok=True)
-    for name in ['public', 'netlify']:
-        if (OUT / name).exists(): shutil.rmtree(OUT / name)
-    for name in ['netlify.toml', 'package.json']:
-        if (OUT / name).exists(): (OUT / name).unlink()
-    PUB = OUT / 'public'; FN = OUT / 'netlify' / 'functions' / 'ask'
-    PUB.mkdir(parents=True); FN.mkdir(parents=True)
-    (OUT / 'netlify.toml').write_text(NETLIFY_TOML, encoding='utf-8', newline='\n')
+    for name in OWNED:
+        if (OUT / name).is_dir(): shutil.rmtree(OUT / name)
+        elif (OUT / name).exists(): (OUT / name).unlink()
+    PUB = OUT / 'public'; PUB.mkdir(parents=True)
+    functions()
     if I18N_ON:
         (PUB / 'i18n').mkdir()
         for lg in I18N_LANGS:
@@ -139,14 +180,7 @@ def build():
                     if not tr.strip(): raise SystemExit(f'{part.name}:{k}: no || between the English and the translation')
                     d[en.strip()] = tr.strip()
             (PUB / 'i18n' / f'{lg}.json').write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    shutil.copy(ROOT / 'ask' / 'ask.mjs', FN / 'ask.mjs')
-    RV = OUT / 'netlify' / 'functions' / 'reviews'; RV.mkdir(parents=True)
-    shutil.copy(ROOT / 'fb' / 'reviews.mjs', RV / 'reviews.mjs')
-    PG = OUT / 'netlify' / 'functions' / 'progress'; PG.mkdir(parents=True)
-    shutil.copy(ROOT / 'acct' / 'progress.mjs', PG / 'progress.mjs')   # the account dashboard's data (Netlify Identity + Blobs)
-    (OUT / 'package.json').write_text(PACKAGE_JSON, encoding='utf-8', newline='\n')
     shutil.copy(ROOT / 'fb' / 'reviews-admin.html', PUB / 'reviews-admin.html')
-    subprocess.run(['node', str(ROOT / 'ask' / 'kb_build.js'), str(FN / 'kb.mjs')], check=True)
     # Univer (Apache-2.0), the spreadsheet of the Excel tasks: bundled from node_modules (npm install), served from the site
     # itself (no CDN), loaded by excel.html only when a task needs it
     VEND = PUB / 'vendor'; VEND.mkdir()

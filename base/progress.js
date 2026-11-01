@@ -28,7 +28,9 @@
   };
   async function call(path, opts = {}) {
     let r; try { r = await fetch(ID + path, opts); } catch (e) { throw new AuthError('network', 'No connection.'); }
-    if (r.status === 404 && /^\/(signup|token|recover|settings)/.test(path)) throw new AuthError('off', 'Identity is not switched on.');
+    // no login service here: a 404, or a host that answers with something other than JSON (Cloudflare has no /.netlify)
+    const json = /json/.test(r.headers.get('content-type') || '');
+    if ((r.status === 404 && /^\/(signup|token|recover|settings)/.test(path)) || (r.status !== 204 && !json)) throw new AuthError('off', 'Identity is not switched on.');
     const body = r.status === 204 ? {} : await r.json().catch(() => ({}));
     if (!r.ok) throw new AuthError(codeOf(r.status, body), body.error_description || body.msg || 'Error');
     return body;

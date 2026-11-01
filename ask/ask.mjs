@@ -1,5 +1,6 @@
-// Netlify Function: POST /api/ask  →  answers a revision question with Groq.
-// The Groq key is read from the GROQ_API_KEY environment variable (set in Netlify, never in the site files).
+// Ask AI: POST /api/ask  →  answers a revision question with Groq. The host's own function calls ask(request, env)
+// (host/cloudflare/api/ask.mjs, host/netlify/ask.mjs). env holds GROQ_API_KEY, a secret set on the host and never in the
+// site files, and the optional GROQ_MODEL, tried first.
 import { KB, ACCOUNTS, FR_ACCOUNTS } from './kb.mjs';
 
 const MODELS = ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'];
@@ -46,13 +47,13 @@ const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '
 const stem = w => w.length > 4 && w.endsWith('ies') ? w.slice(0, -3) + 'y' : w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w;
 const words = s => norm(s).split(/[^a-z0-9%]+/).filter(w => w.length > 1 && !STOP.has(w));
 const toks = s => words(s).map(stem);
-const INDEX = {};
 function index(course) {
-  if (INDEX[course]) return INDEX[course];
   const docs = KB[course].map(d => { const tf = new Map(); toks(d.x).forEach(w => tf.set(w, (tf.get(w) || 0) + 1)); return { d, tf, title: new Set(toks(d.t)), len: d.x.length }; });
   const df = new Map(); docs.forEach(o => new Set([...o.tf.keys(), ...o.title]).forEach(w => df.set(w, (df.get(w) || 0) + 1)));
-  return INDEX[course] = { docs, df, N: docs.length };
+  return { docs, df, N: docs.length };
 }
+// built once when the function loads: on Cloudflare that is start-up time, not the 10 ms of CPU a free request may use
+const INDEX = Object.fromEntries(Object.keys(KB).map(c => [c, index(c)]));
 function queryTerms(course, text) {
   let q = norm(text);
   if (course === 'fa') FR_ACCOUNTS.forEach(([en, fr]) => { const f = norm(fr).replace(/\(.*?\)/g, '').trim(); if (f && q.includes(f)) q += ' ' + en; });
@@ -61,7 +62,7 @@ function queryTerms(course, text) {
   return [...new Set(toks(q + ' ' + extra))];
 }
 function retrieve(course, text) {
-  const { docs, df, N } = index(course), terms = queryTerms(course, text);
+  const { docs, df, N } = INDEX[course], terms = queryTerms(course, text);
   if (!terms.length) return [];
   const scored = docs.map(o => {
     let s = 0;
@@ -101,7 +102,7 @@ function modelParams(model) {
   return { max_completion_tokens: 800 };
 }
 
-export default async (req) => {
+export async function ask(req, env) {
   if (req.method !== 'POST') return fail(405, 'method', 'Use POST.');
   const origin = req.headers.get('origin');
   if (origin) {
@@ -109,8 +110,8 @@ export default async (req) => {
     const host = new URL(req.url).host;
     if (oh !== host && !/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(oh)) return fail(403, 'origin', 'Not allowed.');
   }
-  const key = process.env.GROQ_API_KEY;
-  if (!key) return fail(500, 'config', 'The assistant is not set up yet: the GROQ_API_KEY variable is missing on Netlify.');
+  const key = env.GROQ_API_KEY;
+  if (!key) return fail(500, 'config', 'The assistant is not set up yet: the GROQ_API_KEY secret is missing on the host.');
   let body; try { body = await req.json(); } catch (e) { return fail(400, 'bad', 'Invalid request.'); }
   const course = String(body && body.course || '');
   const question = String(body && body.question || '').trim();
@@ -123,7 +124,7 @@ export default async (req) => {
   const lastUser = [...history].reverse().find(m => m.role === 'user');
   const notes = retrieve(course, question + (question.length < 60 && lastUser ? ' ' + lastUser.content : ''));
   const messages = [{ role: 'system', content: systemPrompt(course, notes) }, ...history, { role: 'user', content: question }];
-  const models = [...new Set([process.env.GROQ_MODEL, ...MODELS].filter(Boolean))];
+  const models = [...new Set([env.GROQ_MODEL, ...MODELS].filter(Boolean))];
   const t0 = Date.now(); let busy = false;
   for (const model of models) {
     const left = TIME_BUDGET - (Date.now() - t0); if (left < 1500) break;
@@ -131,7 +132,7 @@ export default async (req) => {
     try {
       const r = await fetch(GROQ_URL, { method: 'POST', signal: ac.signal, headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
         body: JSON.stringify({ model, messages, temperature: 0.3, ...modelParams(model) }) });
-      if (r.status === 401 || r.status === 403) return fail(500, 'config', 'The Groq key was refused. Check GROQ_API_KEY on Netlify.');
+      if (r.status === 401 || r.status === 403) return fail(500, 'config', 'The Groq key was refused. Check the GROQ_API_KEY secret on the host.');
       if (!r.ok) { if (r.status === 429) busy = true; continue; }
       const data = await r.json();
       const answer = String(data?.choices?.[0]?.message?.content || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
@@ -140,9 +141,4 @@ export default async (req) => {
   }
   return busy ? fail(503, 'busy', 'The assistant has reached its free limit for the moment. Try again in a minute (or tomorrow if it keeps happening).')
     : fail(502, 'upstream', 'The AI service did not answer. Try again in a moment.');
-};
-
-export const config = {
-  path: '/api/ask',
-  rateLimit: { windowLimit: 30, windowSize: 60, aggregateBy: ['ip', 'domain'] }
-};
+}

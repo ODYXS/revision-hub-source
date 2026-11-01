@@ -3,7 +3,9 @@
 These are free revision websites for the EDHEC BBA1 courses, made by Zadig Colin for his classmates. Malo maintains them.
 
 - **Live site:** https://midterms-revison.netlify.app/. The address really is spelled "revison".
-- **Deploy:** Netlify deploys the site from the private GitHub repo `ODYXS/revision-hub`. That repo contains **only the build output**, which is `website/revision-hub/` here.
+- **Deploy:** the host deploys the site from the private GitHub repo `ODYXS/revision-hub`. That repo contains **only the build output**, which is `website/revision-hub/` here.
+  - **Moving from Netlify to Cloudflare Pages** (decided 31 October 2026). The build is laid out for Cloudflare since 1 November
+    (`DEPLOY_HOST` in `build_site.py`); the live site stays on Netlify until the user sets up Cloudflare (HANDOFF.md, section 3).
 - **Tech:** plain HTML/CSS/vanilla JS. There is no framework and no bundler, and each page ships as one self-contained HTML file.
 - **Language:** the site is written in English; an English / French switch (top right) translates the hub, Financial Accounting, Word, Excel and Macroeconomics completely into French (see "English / French" below). The user talks to you in English or French.
 
@@ -20,18 +22,18 @@ These are free revision websites for the EDHEC BBA1 courses, made by Zadig Colin
 ## Commands
 
 ```
-npm install                                   # once: dev server dependency (@netlify/blobs), Univer and esbuild (the build bundles Univer)
+npm install                                   # once: Univer and esbuild (the build bundles Univer), @netlify/blobs (Netlify layout)
 pip install playwright                        # once: browser tests
 python -m playwright install chromium         # once
 python build_site.py                          # build -> website/revision-hub/ (+ website/revision-hub.zip)
-node dev/devserver.mjs                        # local site on http://localhost:8766 (fake AI, local reviews, local accounts)
+node dev/devserver.mjs                        # local site on http://localhost:8766: the build's functions, fake AI, local store, local accounts
 python tests/run_all.py                       # all checks: 4 suites side by side, each with its own dev server, port and store
                                               # (course_shell as two halves); about 7 minutes instead of 18
 python tests/run_all.py full_cases            # only suites whose file name contains "full_cases"
 python tests/run_all.py -j1                   # one suite at a time (RH_JOBS=n sets how many run side by side)
 ```
 
-You need Python 3.10+ and Node.js 22+ on PATH. On Windows, use `python` or `py`.
+You need Python 3.10+ and Node.js 22.13+ on PATH (the dev server's D1 stand-in uses `node:sqlite`). On Windows, use `python` or `py`.
 
 **Always build, then run the tests, before saying a change is done.** Check phone widths 360 and 390 px, as well as 1280 px desktop.
 
@@ -41,7 +43,8 @@ You need Python 3.10+ and Node.js 22+ on PATH. On Windows, use `python` or `py`.
 build_site.py          the build: concatenates each site's head + JS files into one page, adds shared blocks
 base/                  the shared look of every page: base.css (tokens, liquid glass, pills, docks, Night/Day, right/wrong
                        feedback, motion) and base.js (window.RH: theme, Night/Day control, dock bubble, RH.shell, page transitions);
-                       progress.js (RH.auth: Netlify Identity; RH.progress: results and time on the site, synced to the account)
+                       progress.js (RH.auth: Netlify Identity's API, `off` on Cloudflare; RH.progress: results and time on
+                       the site, synced to the account)
 hub_template.html      the hub page ({{UPDATED}} = build date; {{HUB_CSS}} / {{HUB_JS}} = hub/hub.css and hub/hub.js)
 hub/                   the hub room: WebGL carousel of the course cards (flat glass cards without WebGL), Review & Contact, Pricing,
                        Account (the log-in card and, logged in, the dashboard and its charts). Back to Main sits in the top-left
@@ -50,7 +53,8 @@ hub/                   the hub room: WebGL carousel of the course cards (flat gl
                        each (Back to Main and Account as icons); held
                        upright (G.phone): one compact card at a time (the others wait off the screen), with a line about the course
                        (COURSES[].desc), and Review & Contact under the dock
-acct/progress.mjs      Netlify Function /api/progress: the dashboard's data per Identity user, in Netlify Blobs (store "progress")
+acct/                  progress.mjs (/api/progress: the dashboard's data per user, host-neutral), auth.mjs (currentUser: the
+                       user check, the one place that knows the login service)
 ccs/site/              CCS: p1_head.html (HTML+CSS), p2_data1-5.js (content), p3_app.js (app)
 sgc/site/              SGC: h_head.html, d1_diagrams d2_content d3_practice d4_more (content), e1_engine e2_causal e3_views (app)
 bs/site/               Business Software (word.html, excel.html): b_head.html (HTML+CSS), b1_data.js (content), b2_app.js (app);
@@ -68,17 +72,26 @@ fa/site/               Accounting: h_head.html, f1_data (accounts, IT-4U case, f
                        f3_views (Overview, Learn, spot the error, calculator, the case generator and the MCQ built on it;
                        the old trainer/drills/MCQ generators are still in the file but no tab uses them),
                        f4_cases (full-case builder fxCase + rules), f5_casedata (the 10 full cases), f6_full (full-case UI + grading)
-ask/                   Ask AI: ask.mjs (Netlify Function), ask_client.js + ask.css (chat panel), kb_build.js (builds course notes kb.mjs)
-fb/                    feedback.js + feedback.css (the hub's reviews section and dialog; the course footers with their strip and the price survey were removed in October 2026), reviews.mjs (Function), reviews-admin.html
+ask/                   Ask AI: ask.mjs (/api/ask, host-neutral), ask_client.js + ask.css (chat panel), kb_build.js (builds course notes kb.mjs)
+fb/                    feedback.js + feedback.css (the hub's reviews section and dialog; the course footers with their strip and the price survey were removed in October 2026), reviews.mjs (/api/reviews, host-neutral), reviews-admin.html
+host/                  each host's own side of the functions: cloudflare/api/<name>.mjs (the Pages Functions) + cloudflare/d1.mjs
+                       (D1 storage, the per-IP limit); netlify/<name>.mjs (the Netlify Functions) + netlify/blobs.mjs (Blobs storage)
 i18n/                  English / French: i18n.js (the translator), fr/*.txt (the French dictionary), out/ (old 2025 dictionaries, unused)
-dev/devserver.mjs      local stand-in for Netlify used by the tests (its Blobs store: dev/.blobs-data/<port>, emptied at each start)
+dev/devserver.mjs      local stand-in for the host used by the tests: runs the layout the build wrote (its store, emptied at each
+                       start: dev/.d1-data/<port>.sqlite for Cloudflare, dev/.blobs-data/<port> for Netlify)
 tests/                 run_all.py + Playwright suites + fullcase_data_test.js (node)
 course-material/       text extracted from the course slides/PDFs (ccs: sessions 1-5 + grammar sheets; sgc: sessions 1-6;
                        macro: chapters 2-4 of Business Economics)
-website/revision-hub/  BUILD OUTPUT = what goes to GitHub/Netlify. Never edit by hand: the build overwrites it.
+website/revision-hub/  BUILD OUTPUT = what goes to GitHub and the host. Never edit by hand: the build overwrites it.
 ```
 
-The build owns `website/revision-hub/{public, netlify, netlify.toml, package.json}`. It clears only those, so a `.git` folder there survives a rebuild.
+The build owns `website/revision-hub/{public, functions, wrangler.toml, netlify, netlify.toml, package.json}` (both hosts'
+layouts). It clears only those, so a `.git` folder there survives a rebuild. It writes one layout, for `DEPLOY_HOST`:
+- **Cloudflare Pages:** `public/` (the pages), `functions/api/{ask,reviews,progress}.mjs` (the Pages Functions; Pages routes
+  `functions/api/<name>.mjs` to `/api/<name>`), `functions/_lib/` (the shared modules and `kb.mjs`; no `onRequest` export there,
+  so no routes) and `wrangler.toml`;
+- **Netlify:** `public/`, `netlify/functions/<name>/<name>.mjs`, `netlify/lib/` (the shared modules and `kb.mjs`), `netlify.toml`
+  and `package.json` (`@netlify/blobs`).
 
 ## How the page code works (match it when editing)
 
@@ -156,12 +169,39 @@ The build owns `website/revision-hub/{public, netlify, netlify.toml, package.jso
 Questions and cards must stay faithful to `course-material/`. Don't invent course facts. Macroeconomics follows the slides'
 notation (C₀, c, s, Yd, APC, APS, Y_R, k = 1 / (1 − c)); chapter 1 of the course was not given yet.
 
-## Backend (Netlify)
+## Backend (Cloudflare Pages; Netlify until the move)
+
+### How the functions are built
+- **One host-neutral module per endpoint**, written on web APIs only (`Request`, `Response`, `fetch`):
+  - `ask/ask.mjs`: `ask(request, env)`;
+  - `fb/reviews.mjs`: `reviews(request, env, store)`;
+  - `acct/progress.mjs`: `progress(request, env, store)`, with the user check `currentUser(request, env)` in `acct/auth.mjs`.
+- **Each host wraps them** (`host/`) with its storage and its rate limits:
+  - Cloudflare: `host/cloudflare/api/<name>.mjs` export `onRequest({ request, env })`; `host/cloudflare/d1.mjs` holds the D1
+    stores and `limit()`;
+  - Netlify: `host/netlify/<name>.mjs` (default export + `config` with the path and `rateLimit`); `host/netlify/blobs.mjs`.
+- **Settings come from `env`:** Cloudflare's `context.env` (secrets from the dashboard, the D1 binding `DB`), Netlify's `process.env`.
+  Never `process.env` in a shared module.
+- **`DEPLOY_HOST`** in `build_site.py` (it follows `LEGAL_HOST`) picks the layout. Remove `host/netlify/` and the Netlify
+  branch of the build and dev server once the site runs on Cloudflare.
+- **Free-plan CPU:** a Cloudflare Function may use 10 ms of CPU per request. Ask AI builds its search index when the module
+  loads (start-up, about 20 ms), so a question takes under 1 ms; keep heavy work out of the request path.
+
+### Storage: D1 on Cloudflare (Netlify Blobs on Netlify)
+- **One D1 database,** `revision-hub`, bound as `DB`; its id is `CF_D1_ID` in `build_site.py`, written into `wrangler.toml`.
+  The functions make the tables on first use (`CREATE TABLE IF NOT EXISTS`):
+  - `reviews (id, t, stars, text, name, course)`: one row per review;
+  - `progress (uid, doc, t)`: one row per account, its results and time as JSON;
+  - `hits (k, n, until)`: the per-IP request counts, a hash of route + IP + minute, swept after their minute.
+- **Why D1 and not KV:** KV is eventually consistent (a review just posted could be missing from the list for up to a minute, and
+  reviews must appear at once), its free plan allows only 1,000 writes and 1,000 lists a day, and it cannot count atomically.
+  D1 reads its own writes and counts a request in one `INSERT … ON CONFLICT … RETURNING`.
+- Without the binding, reviews answer 500 `storage`, and Ask AI still answers (the limit lets requests through).
 
 ### Ask AI
-- **Endpoint:** `netlify/functions/ask/ask.mjs` handles `POST /api/ask`.
+- **Endpoint:** `POST /api/ask` (`ask/ask.mjs`, wrapped by `functions/api/ask.mjs` or `netlify/functions/ask/ask.mjs`).
 - **Groq models:** tried in order: `openai/gpt-oss-120b`, then `qwen/qwen3.8-27b`, then `openai/gpt-oss-20b`. The optional env var `GROQ_MODEL` forces one first.
-- **Environment:** needs the env var `GROQ_API_KEY`, set as a secret on Netlify. Never put it in files.
+- **Environment:** needs `GROQ_API_KEY`, set as a secret on the host (Cloudflare: Settings › Variables and Secrets). Never put it in files.
 - **How answers are built:** the function picks the relevant notes from `kb.mjs`, which `ask/kb_build.js` generates from the course data at build time.
 - **System prompt rules:**
   - reply in the student's language;
@@ -169,38 +209,63 @@ notation (C₀, c, s, Yd, APC, APS, Y_R, k = 1 / (1 − c)); chapter 1 of the co
   - no LaTeX (the client also converts any LaTeX to plain text);
   - stick to the allowed accounting accounts.
 - **Limits:**
-  - 30 requests/min per IP (Netlify rate-limit config);
+  - 30 requests/min per IP: on Cloudflare `limit()` in `host/cloudflare/d1.mjs`, counted in D1 (Pages Functions have no
+    rate-limiting binding, and a WAF rule needs a custom domain); on Netlify its `rateLimit` config. Over the limit: 429, and
+    the panel says to wait a minute;
   - 30 questions/day per device (client side);
   - origin check, questions capped in length.
 - **Dev server:** fakes Groq. Questions containing BUSY, FALLBACK, LATEX or BADKEY trigger the test paths.
 
 ### Accounts and the dashboard
-- **Accounts:** Netlify Identity, called directly at `/.netlify/identity` (no library): signup with a confirmation e-mail, log in,
-  refresh, recovery e-mail, new password. The e-mails link back to the hub (`#confirmation_token=` / `#recovery_token=`), which
-  opens Account. **Identity must be switched on in Netlify** (Project configuration › Identity, registration open).
-- **Progress:** `netlify/functions/progress/progress.mjs` handles `/api/progress` (GET, POST to merge a device's history,
-  DELETE). It asks Identity who the token belongs to, then keeps one entry per user id in the Blobs store `progress`: results and
-  minutes, no e-mail or name. Results merge by id; time is kept per device and per day (the larger count wins), then added up.
-- **Dev server:** stands in for Identity; the e-mailed link is at `/.netlify/identity/__mail?email=…`.
+- **Accounts:** the page talks to Netlify Identity's API at `/.netlify/identity` directly (no library): signup with a
+  confirmation e-mail, log in, refresh, recovery e-mail, new password. The e-mails link back to the hub (`#confirmation_token=` /
+  `#recovery_token=`), which opens Account.
+  - **Closed on Cloudflare** until the shared login (Supabase, `docs/superpowers/specs/2026-10-25-shared-login-supabase-design.md`)
+    replaces Identity. There is no `/.netlify` there: `RH.auth` treats a 404 or any answer that is not JSON as `off`, and the
+    Account page says "Accounts are not switched on yet".
+  - On Netlify, accounts work once Identity is switched on (Project configuration › Identity, registration open).
+- **Progress:** `/api/progress` (GET, POST to merge a device's history, DELETE). It keeps one entry per user id (D1 table
+  `progress`, or the Blobs store `progress`): results and minutes, no e-mail or name. Results merge by id; time is kept per
+  device and per day (the larger count wins), then added up. 60 requests/min per IP.
+- **The user check, `currentUser(request, env)` in `acct/auth.mjs`,** is the one place that knows the login service. It asks
+  `RH_AUTH_URL + '/user'` (a GoTrue API: Supabase `https://<ref>.supabase.co/auth/v1`, Netlify Identity `/.netlify/identity`)
+  with the caller's Bearer token, and `RH_AUTH_KEY` as the `apikey` header when set. No `RH_AUTH_URL` (Cloudflare today):
+  `/api/progress` answers 503 `off`; a token that is not a valid user: 401. The Netlify wrapper sets `RH_AUTH_URL` to the site's own Identity.
+- **Dev server:** stands in for Identity (and points `RH_AUTH_URL` at it); the e-mailed link is at `/.netlify/identity/__mail?email=…`.
 
 ### Reviews
-- **Endpoint:** `netlify/functions/reviews/reviews.mjs` handles `/api/reviews`, stored in the Netlify Blobs store `reviews`.
-- **GET:** returns the list and stats.
+- **Endpoint:** `/api/reviews` (`fb/reviews.mjs`), stored in the D1 table `reviews` (Netlify: the Blobs store `reviews`).
+- **GET:** returns the list and stats. Not rate-limited (each count is a D1 write, and the hub reads the list on every visit).
 - **POST:** adds a review.
   - Stars 1–5, text ≤ 400 characters, first name ≤ 30 characters.
   - Links are rejected. The honeypot field `website` drops bots.
-- **DELETE:** needs the header `x-admin-key` equal to the env var `REVIEWS_ADMIN_KEY` (12+ characters).
+- **DELETE:** needs the header `x-admin-key` equal to the secret `REVIEWS_ADMIN_KEY` (12+ characters).
+- POST and DELETE: 60 requests/min per IP.
 - **Policy:** reviews are public and appear instantly. They are removed only if they're spam or insults; this was the user's choice "so it stays truthful".
 - **Admin page:** `/reviews-admin.html` (noindex, not linked).
 
-### Netlify free plan
-- 300 credits/month. **Each production deploy costs 15 credits.** If credits run out, the whole site goes offline until the next month.
-- Group changes into one push, and ask the user before pushing.
-- Form submissions are free.
+### Free plans
+- **Cloudflare (free):**
+  - no deploy credits: Pages allows 500 builds a month;
+  - static pages are free and unlimited; the functions share the Workers quota of 100,000 requests a day (reset at midnight
+    UTC), at most 10 ms of CPU each;
+  - D1: 5 GB, 5 million rows read and 100,000 rows written a day; past that, queries fail until the next day (reviews and
+    progress stop, Ask AI goes on);
+  - one file may be 25 MiB at most (Univer's bundle is 13 MB).
+- **Netlify (until the move):** 300 credits/month. **Each production deploy costs 15 credits.** If credits run out, the whole
+  site goes offline until the next month.
+- Either way: group changes into one push, and ask the user before pushing.
 
 ## Deploying
 
-The user uploads the contents of `website/revision-hub/` to the GitHub repo, either by drag-and-drop in the GitHub web page or with git. Netlify then redeploys automatically.
+The user uploads the contents of `website/revision-hub/` to the GitHub repo, either by drag-and-drop in the GitHub web page or with git. The host then redeploys automatically.
+
+- **Cloudflare Pages** is connected to the GitHub repo (Workers & Pages › Create › Pages › Import an existing Git repository):
+  framework preset None, no build command, output directory `public`, root directory empty. `wrangler.toml` then becomes the
+  source of truth for the project's settings and bindings (the dashboard shows them read-only); secrets stay in the dashboard.
+- Cloudflare's own drag-and-drop upload does not run Functions: always deploy through the GitHub repo.
+- When the site moves, delete `netlify/`, `netlify.toml` and `package.json` from the GitHub repo in the same commit as the first
+  Cloudflare build.
 
 To push with git, set the folder up once:
 
@@ -212,8 +277,11 @@ After that, each release is: build, then `python tests/run_all.py`, then `git -C
 
 Settings at the top of `build_site.py`:
 
-- `WEBSITE_URL`
+- `WEBSITE_URL` (still the Netlify address; set the new one after the move, and the share fallbacks in `bs/site/b_head.html`
+  and `macro/site/m_head.html`)
 - `GOATCOUNTER`
+- `LEGAL_HOST` / `DEPLOY_HOST` (the host named in the legal notice, and the layout; `DEPLOY_HOST` follows `LEGAL_HOST`)
+- `CF_PROJECT` (the Pages project's name) and `CF_D1_ID` (the D1 database's id)
 - `SITES` (meta descriptions)
 - `ASK` (example questions per course)
 - `I18N_ON` / `I18N_LANGS`

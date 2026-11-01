@@ -1,29 +1,19 @@
-// Netlify Function: /api/progress, the account dashboard's data (Netlify Identity users only)
+// Progress: /api/progress, the account dashboard's data (logged-in users only)
 //   GET    → the account's results and time on the site
 //   POST   → merge one device's history into it, and send back the whole of it
 //   DELETE → forget it
-// The caller sends its Netlify Identity token (Authorization: Bearer …); the function asks Identity who that is
-// (/.netlify/identity/user), so nothing is trusted from the browser but the token. One entry per user in Netlify Blobs
-// (store "progress", key "u/<user id>"): no e-mail or name is stored there, only results and minutes.
-import { getStore } from '@netlify/blobs';
+// The caller sends its login token (Authorization: Bearer …); currentUser (auth.mjs) asks the login service who that is.
+// No login service (accounts closed): 503 'off'; no valid user: 401. The host's own function calls
+// progress(request, env, store) (host/cloudflare/api/progress.mjs, host/netlify/progress.mjs); store keeps one entry per
+// user id: get(id), put(id, doc), remove(id) (Cloudflare: D1; Netlify: Blobs). No e-mail or name is stored, only results
+// and minutes.
+import { accountsOpen, currentUser } from './auth.mjs';
 
 const COURSES = ['fa', 'word', 'excel', 'macro', 'ccs', 'sgc', 'hub'];
 const MODES = ['mcq', 'exam', 'case', 'quiz', 'test'];
 const MAX_ATT = 2000, MAX_DAYS = 400, MAX_DEVICES = 12, MAX_BODY = 300_000;
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const fail = (status, error, message) => json(status, { error, message });
-const store = () => getStore({ name: 'progress', consistency: 'strong' });
-
-async function who(req) {   // the Identity user behind the token, or null
-  const h = req.headers.get('authorization') || '';
-  if (!/^Bearer [\w.-]{10,4096}$/.test(h)) return null;
-  try {
-    const r = await fetch(new URL('/.netlify/identity/user', req.url), { headers: { authorization: h } });
-    if (!r.ok) return null;
-    const u = await r.json();
-    return u && typeof u.id === 'string' && /^[\w-]{6,64}$/.test(u.id) ? u : null;
-  } catch (e) { return null; }
-}
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 function cleanTime(t) {   // { 'YYYY-MM-DD': { course: seconds } }, the last 400 days, at most a day per day
   const out = {}; if (!t || typeof t !== 'object') return out;
@@ -47,27 +37,28 @@ function view(doc) {
   return { att: (doc.att || []).slice().sort((a, b) => a.t - b.t), time };
 }
 
-export default async (req) => {
+export async function progress(req, env, store) {
   const origin = req.headers.get('origin');
   if (origin && req.method !== 'GET') {
     let oh = ''; try { oh = new URL(origin).host; } catch (e) {}
     if (oh !== new URL(req.url).host && !/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(oh)) return fail(403, 'origin', 'Not allowed.');
   }
-  const u = await who(req);
+  if (!accountsOpen(env)) return fail(503, 'off', 'Accounts are not switched on yet.');
+  const u = await currentUser(req, env);
   if (!u) return fail(401, 'auth', 'Log in again.');
-  let st; try { st = store(); } catch (e) { return fail(500, 'storage', 'Progress is not available right now.'); }
-  const key = 'u/' + u.id;
-  const read = async () => (await st.get(key, { type: 'json' }).catch(() => null)) || { att: [], dev: {} };
+  // a read that fails stops here: merging into an empty entry would overwrite the account with this device's history
+  const read = async () => (await store.get(u.id)) || { att: [], dev: {} };
+  const unread = () => fail(500, 'storage', 'Progress is not available right now.');
 
-  if (req.method === 'GET') return json(200, view(await read()));
-  if (req.method === 'DELETE') { try { await st.delete(key); } catch (e) { return fail(500, 'storage', 'Could not delete.'); } return json(200, { ok: true }); }
+  if (req.method === 'GET') { try { return json(200, view(await read())); } catch (e) { return unread(); } }
+  if (req.method === 'DELETE') { try { await store.remove(u.id); } catch (e) { return fail(500, 'storage', 'Could not delete.'); } return json(200, { ok: true }); }
   if (req.method !== 'POST') return fail(405, 'method', 'Method not allowed.');
 
   const raw = await req.text();
   if (raw.length > MAX_BODY) return fail(413, 'size', 'Too much at once.');
   let b; try { b = JSON.parse(raw); } catch (e) { return fail(400, 'bad', 'Invalid data.'); }
   if (!b || typeof b.dev !== 'string' || !/^[a-z0-9]{6,24}$/.test(b.dev)) return fail(400, 'bad', 'Invalid data.');
-  const doc = await read();
+  let doc; try { doc = await read(); } catch (e) { return unread(); }
   // results: one list, each result once (by its id); time: per device, the larger count of each day wins (a device only adds)
   const seen = new Set(doc.att.map(a => a.id));
   for (const a of cleanAtt(b.att)) if (!seen.has(a.id)) { doc.att.push(a); seen.add(a.id); }
@@ -76,11 +67,6 @@ export default async (req) => {
   for (const [d, v] of Object.entries(inc)) for (const [c, s] of Object.entries(v)) { const x = mine[d] ||= {}; x[c] = Math.max(x[c] || 0, s); }
   doc.dev[b.dev] = cleanTime(mine);
   const devs = Object.keys(doc.dev); if (devs.length > MAX_DEVICES) for (const k of devs.slice(0, devs.length - MAX_DEVICES)) delete doc.dev[k];
-  try { await st.setJSON(key, doc); } catch (e) { return fail(500, 'storage', 'Could not save.'); }
+  try { await store.put(u.id, doc); } catch (e) { return fail(500, 'storage', 'Could not save.'); }
   return json(200, view(doc));
-};
-
-export const config = {
-  path: '/api/progress',
-  rateLimit: { windowLimit: 60, windowSize: 60, aggregateBy: ['ip', 'domain'] }
-};
+}

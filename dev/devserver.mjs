@@ -1,8 +1,12 @@
-// Local stand-in for Netlify, for testing only.
+// Local stand-in for the host, for testing only.
 //   node dev/devserver.mjs [siteFolder] [port]      (defaults: website/revision-hub 8766)
-// Serves public/, runs the real Ask AI function with a FAKE Groq (no API key, no cost),
-// runs the real reviews and progress functions on a local Blobs store, stands in for Netlify Identity (accounts; the
-// e-mailed links are read at /.netlify/identity/__mail), and records survey posts at /__forms.
+// Serves public/ and runs the site's real functions, in the layout the build wrote (DEPLOY_HOST in build_site.py):
+//   Cloudflare Pages (functions/): the Pages Functions, with D1 stood in by a SQLite file (node:sqlite, Node 22.13+), so
+//     their SQL and the per-IP limits run as written;
+//   Netlify (netlify/functions/): the Netlify Functions on a local Blobs store (Netlify's rate limits are not applied).
+// Either way Groq is FAKE (no API key, no cost), each start gets an empty store of its own (one per port, so servers side by
+// side never empty each other's), and it stands in for Netlify Identity: the accounts, and the login service the progress
+// function asks (the e-mailed links are read at /.netlify/identity/__mail). Survey posts are recorded at /__forms.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), PROJECT = path.join(HERE, '..');
 const ROOT = path.resolve(process.argv[2] || path.join(PROJECT, 'website', 'revision-hub')), PORT = +process.argv[3] || 8766;
@@ -23,16 +27,42 @@ globalThis.fetch = async (url, opt) => {
 
 **Answer** (${b.model}) to: ${q}\n\nKey notes used:\n${notes}${table}\n\nAI can make <b>mistakes</b> & check.` } }] }), { status: 200 });
 };
-const { default: fn } = await imp(path.join(ROOT, 'netlify/functions/ask/ask.mjs'));
-// @netlify/blobs comes from the project's node_modules (run `npm install` once at the project root)
-const { BlobsServer } = await import('@netlify/blobs/server'); const { setEnvironmentContext } = await import('@netlify/blobs');
-// every start = empty review store; one store per port, so servers side by side (tests/run_all.py) never empty each other's
-const DATA = path.join(HERE, '.blobs-data', String(PORT)); fs.rmSync(DATA, { recursive: true, force: true }); fs.mkdirSync(DATA, { recursive: true });
-const bs = new BlobsServer({ directory: DATA, token: 'tok' }); const { port: bport } = await bs.start();
-setEnvironmentContext({ edgeURL: 'http://localhost:' + bport, uncachedEdgeURL: 'http://localhost:' + bport, siteID: 'site1', token: 'tok' });
 process.env.REVIEWS_ADMIN_KEY = 'admin-key-123456';
-const { default: rv } = await imp(path.join(ROOT, 'netlify/functions/reviews/reviews.mjs'));
-const { default: pg } = await imp(path.join(ROOT, 'netlify/functions/progress/progress.mjs'));
+const CLOUDFLARE = fs.existsSync(path.join(ROOT, 'functions', 'api'));
+// D1's API as the functions use it (prepare → bind → first / all / run, and batch), on a SQLite file
+function d1(db) {
+  const statement = (sql, args = []) => ({ sql, args,
+    bind: (...a) => statement(sql, a),
+    first: async () => db.prepare(sql).get(...args) ?? null,
+    all: async () => ({ success: true, results: db.prepare(sql).all(...args), meta: {} }),
+    run: async () => { const r = db.prepare(sql).run(...args); return { success: true, results: [], meta: { changes: r.changes, last_row_id: Number(r.lastInsertRowid) } }; } });
+  return { prepare: sql => statement(sql),
+    async batch(list) { db.exec('BEGIN'); try { const out = list.map(s => ({ success: true, results: db.prepare(s.sql).all(...s.args), meta: {} })); db.exec('COMMIT'); return out; } catch (e) { db.exec('ROLLBACK'); throw e; } } };
+}
+// Cloudflare: each /api/<name> is functions/api/<name>.mjs, called as Pages calls it, with the env the dashboard would give
+async function cloudflare() {
+  const DATA = path.join(HERE, '.d1-data'), file = path.join(DATA, PORT + '.sqlite'); fs.mkdirSync(DATA, { recursive: true });
+  for (const f of [file, file + '-wal', file + '-shm', file + '-journal']) fs.rmSync(f, { force: true });
+  const warn = process.emitWarning; process.emitWarning = (w, ...a) => String(w).includes('SQLite') ? undefined : warn.call(process, w, ...a);
+  const { DatabaseSync } = await import('node:sqlite');
+  const env = { GROQ_API_KEY: process.env.GROQ_API_KEY, REVIEWS_ADMIN_KEY: process.env.REVIEWS_ADMIN_KEY, RH_AUTH_URL: 'http://localhost:' + PORT + '/.netlify/identity', DB: d1(new DatabaseSync(file)) };
+  const fn = async name => {
+    const m = await imp(path.join(ROOT, 'functions', 'api', name + '.mjs'));
+    return request => (m['onRequest' + request.method[0] + request.method.slice(1).toLowerCase()] || m.onRequest)({ request, env, params: {}, data: {}, waitUntil() {}, next: () => new Response('nf', { status: 404 }) });
+  };
+  return { ask: await fn('ask'), reviews: await fn('reviews'), progress: await fn('progress') };
+}
+// Netlify: each /api/<name> is netlify/functions/<name>/<name>.mjs, on a Blobs server
+async function netlify() {
+  // @netlify/blobs comes from the project's node_modules (run `npm install` once at the project root)
+  const { BlobsServer } = await import('@netlify/blobs/server'); const { setEnvironmentContext } = await import('@netlify/blobs');
+  const DATA = path.join(HERE, '.blobs-data', String(PORT)); fs.rmSync(DATA, { recursive: true, force: true }); fs.mkdirSync(DATA, { recursive: true });
+  const bs = new BlobsServer({ directory: DATA, token: 'tok' }); const { port: bport } = await bs.start();
+  setEnvironmentContext({ edgeURL: 'http://localhost:' + bport, uncachedEdgeURL: 'http://localhost:' + bport, siteID: 'site1', token: 'tok' });
+  const fn = async name => (await imp(path.join(ROOT, 'netlify', 'functions', name, name + '.mjs'))).default;
+  return { ask: await fn('ask'), reviews: await fn('reviews'), progress: await fn('progress') };
+}
+const API = CLOUDFLARE ? await cloudflare() : await netlify();
 // Netlify Identity (GoTrue), as the site uses it: signup (confirmation by e-mail), token (password or refresh), user,
 // verify (signup or recovery), recover, logout. No e-mail is sent: /.netlify/identity/__mail?email=… gives the last link.
 const USERS = new Map(), TOKENS = new Map(), MAIL = new Map(), rnd = () => Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
@@ -84,27 +114,19 @@ async function identity(req, res, body) {
 globalThis.FORMS = [];
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
 http.createServer(async (req, res) => {
-  if (req.url.startsWith('/api/reviews')) {
+  if (req.url.startsWith('/api/ask') && req.url.includes('calls')) { res.end(JSON.stringify(CALLS)); return; }
+  const api = ['ask', 'reviews', 'progress'].find(n => req.url.startsWith('/api/' + n));
+  if (api) {   // the request as the host hands it over (Cloudflare's cf-connecting-ip: the caller's address)
     const chunks = []; for await (const c of req) chunks.push(c);
-    const r = await rv(new Request('http://localhost:' + PORT + req.url, { method: req.method, headers: req.headers, body: ['POST','DELETE'].includes(req.method) ? Buffer.concat(chunks) : undefined }));
+    const r = await API[api](new Request('http://localhost:' + PORT + req.url, { method: req.method, headers: { ...req.headers, 'cf-connecting-ip': req.socket.remoteAddress },
+      body: ['POST', 'DELETE'].includes(req.method) ? Buffer.concat(chunks) : undefined }));
     res.writeHead(r.status, Object.fromEntries(r.headers)); res.end(await r.text()); return;
   }
   if (req.url.startsWith('/.netlify/identity')) { const chunks = []; for await (const c of req) chunks.push(c); return identity(req, res, Buffer.concat(chunks).toString()); }
-  if (req.url.startsWith('/api/progress')) {
-    const chunks = []; for await (const c of req) chunks.push(c);
-    const r = await pg(new Request('http://localhost:' + PORT + req.url, { method: req.method, headers: req.headers, body: ['POST', 'DELETE'].includes(req.method) ? Buffer.concat(chunks) : undefined }));
-    res.writeHead(r.status, Object.fromEntries(r.headers)); res.end(await r.text()); return;
-  }
   if (req.url === '/__forms') { res.end(JSON.stringify(FORMS)); return; }
   if (req.method === 'POST' && req.url === '/') { const chunks = []; for await (const c of req) chunks.push(c); FORMS.push(Object.fromEntries(new URLSearchParams(Buffer.concat(chunks).toString()))); res.writeHead(200, { 'content-type': 'text/html' }); res.end('ok'); return; }
-  if (req.url.startsWith('/api/ask')) {
-    if (req.url.includes('calls')) { res.end(JSON.stringify(CALLS)); return; }
-    const chunks = []; for await (const c of req) chunks.push(c);
-    const r = await fn(new Request('http://localhost:' + PORT + req.url, { method: req.method, headers: req.headers, body: req.method === 'POST' ? Buffer.concat(chunks) : undefined }));
-    res.writeHead(r.status, Object.fromEntries(r.headers)); res.end(await r.text()); return;
-  }
   let p = decodeURIComponent(req.url.split('?')[0].split('#')[0]); if (p === '/') p = '/index.html';
   const f = path.join(ROOT, 'public', p);
   if (!f.startsWith(path.join(ROOT, 'public')) || !fs.existsSync(f)) { res.writeHead(404); res.end('nf'); return; }
   res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
-}).listen(PORT, () => console.log('dev server on http://localhost:' + PORT + '/  (fake AI, local reviews, local accounts)'));
+}).listen(PORT, () => console.log('dev server on http://localhost:' + PORT + '/  (' + (CLOUDFLARE ? 'Cloudflare' : 'Netlify') + ' functions, fake AI, local reviews, local accounts)'));

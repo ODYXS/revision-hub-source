@@ -6,13 +6,14 @@ This folder is the whole project:
 - the build script;
 - a local test server and the automated tests;
 - the course text the content was written from;
-- the current build that is live on Netlify.
+- the current build (laid out for Cloudflare Pages, where the site is moving; the live site is still on Netlify).
 
 `CLAUDE.md` is the technical guide. Claude Code reads it automatically when you open this folder.
 
 ## 1. What exists today
 
-**Live:** https://midterms-revison.netlify.app/. Netlify deploys it from the private GitHub repo `ODYXS/revision-hub`.
+**Live:** https://midterms-revison.netlify.app/. Netlify deploys it from the private GitHub repo `ODYXS/revision-hub`, until
+the move to Cloudflare Pages (section 3).
 
 | Site | What's in it |
 |---|---|
@@ -42,65 +43,93 @@ The site is in English, with an English / French switch at the top right: in Fre
 - **Translation:** first 11 interface languages, then French only, then removed; in October 2026 brought back as a complete French version of the hub and Financial Accounting.
 - **Money:** a subscription, an "exam pass" and ads were discussed but not built. See the end of `CLAUDE.md` for the conclusions, including the copyright caution about EDHEC material.
 
-## 3. Putting a new version online, and the Netlify settings
+## 3. Putting a new version online, and the host settings
 
-### Upload: one upload is one deploy, and each deploy costs 15 credits
+The site is moving from Netlify to **Cloudflare Pages** (decided 31 October 2026). Since 1 November the build is laid out for
+Cloudflare: `DEPLOY_HOST` in `build_site.py` follows `LEGAL_HOST = 'cloudflare'`. The live site stays on Netlify until the
+steps below are done. For one more upload to Netlify before that, set `LEGAL_HOST = 'netlify'` and rebuild: the build then
+writes the Netlify layout again (the `netlify` and `public` folders, `netlify.toml` and `package.json`: 23 files), and the
+legal notice names Netlify.
 
-1. Claude builds and tests: `python build_site.py`, then `python tests/run_all.py`.
+### Moving to Cloudflare: once, in the Cloudflare dashboard (dash.cloudflare.com, free plan)
+
+1. **The database.** Storage & databases → D1 → **Create database**, named `revision-hub` (location: Western Europe). Copy
+   its **Database ID** and give it to Claude: it goes in `CF_D1_ID` in `build_site.py`, and the build writes it into
+   `wrangler.toml`. The functions make their tables by themselves.
+2. **The project.** Workers & Pages → Create application → Pages → **Import an existing Git repository**. Let Cloudflare see
+   `ODYXS/revision-hub`, pick it, then:
+   - project name `revision-hub` (another name: tell Claude, for `CF_PROJECT`);
+   - production branch `main`, framework preset **None**, build command empty, build output directory `public`.
+
+   Cloudflare deploys the repo once straight away. Until the first Cloudflare build is uploaded, that copy has no Ask AI or
+   reviews: that is expected.
+3. **The secrets.** The project → Settings → Variables and Secrets → Add, type **Secret**, for Production:
+   - `GROQ_API_KEY`: a **new** key from console.groq.com (the old one was pasted into a chat);
+   - `REVIEWS_ADMIN_KEY`: a new password of 12+ characters (needed to delete reviews at `/reviews-admin.html`).
+
+   The bindings and the output folder show as read-only: `wrangler.toml` sets them.
+4. **Stop Netlify's builds** before the next upload (Netlify → Project configuration → Build & deploy → Continuous
+   deployment → Build settings → Configure → Stop builds), so the
+   commits that follow cost no Netlify credits. The old address keeps the last Netlify version until the project is deleted.
+5. **The first Cloudflare upload.** Claude rebuilds with the D1 id and runs the tests. Upload as below, and delete
+   `netlify/`, `netlify.toml` and `package.json` from the GitHub repo. With git (`CLAUDE.md`, Deploying) that is one commit;
+   in the GitHub web page, each deletion is a commit of its own (free on Cloudflare once Netlify's builds are stopped).
+6. **Check** the new address Cloudflare shows (`https://revision-hub.pages.dev` or close to it) with the five-minute check
+   below. Then give the address to Claude for `WEBSITE_URL` and the share links (the next upload carries them).
+7. **The old address.** Reviews posted on the Netlify site stay there; if some are worth keeping, Claude can copy them into
+   D1. Netlify can then send visitors to the new address (a `_redirects` file, one Netlify deploy) or be deleted.
+
+### Upload: one upload is one deploy
+
+1. Claude builds and tests: `py build_site.py`, then `py tests/run_all.py`.
 2. In File Explorer, open `website\revision-hub`. Upload what is **inside** it, not the folder itself:
-   - the `netlify` and `public` folders;
-   - `netlify.toml` and `package.json`.
+   - the `functions` and `public` folders;
+   - `wrangler.toml`.
 
-   That is 18 files and 16 MB.
+   That is 22 files and 16 MB.
 3. In Chrome or Edge, which keep the sub-folders, open https://github.com/ODYXS/revision-hub, then Add file → Upload files.
-   Select all four items and drag them onto the page **in one go**.
-4. Check that the list shows 18 files. Leave "Commit directly to the main branch" selected, then click **Commit changes**.
-5. Netlify sees the commit and deploys by itself. Watch it under Netlify → your project → Deploys; it takes a minute or two.
+   Select all three items and drag them onto the page **in one go**.
+4. Check that the list shows 22 files. Leave "Commit directly to the main branch" selected, then click **Commit changes**.
+5. Cloudflare sees the commit and deploys by itself. Watch it under Workers & Pages → revision-hub → Deployments; it takes a
+   minute or two.
 
-Each GitHub commit is one deploy. Deleting or fixing files one at a time in GitHub costs 15 credits each, so upload
-everything at once. If you see files in GitHub that are not in the list of 18, ask Claude before deleting anything.
+Deploys cost nothing on Cloudflare's free plan (500 a month), but grouping changes into one upload is still the rule. If you
+see files in GitHub that are not in the list of 22, ask Claude before deleting anything.
 
-Do **not** use Netlify's own drag-and-drop deploy: the functions (Ask AI, the reviews, account progress) don't run from it.
+Do **not** use Cloudflare's own drag-and-drop upload: the functions (Ask AI, the reviews, account progress) don't run from it.
 
-### Settings: Netlify → your project → Project configuration
+### Settings: Cloudflare → Workers & Pages → revision-hub → Settings
 
-Set environment variables **before** the upload. The functions pick them up on the next deploy, and a deploy made only to
-apply a setting costs 15 credits too.
+Add secrets **before** the upload: the functions pick them up on the next deploy.
 
 | Setting | Where | Status |
 |---|---|---|
-| `GROQ_API_KEY` (secret) | Environment variables | Set (Ask AI works). It lives only here, never in a file |
+| `GROQ_API_KEY` (secret) | Variables and Secrets, type Secret | To add (a new key). It lives only here, never in a file |
 | `GROQ_MODEL` | same place | Leave unset: the function has its own list of models |
 | `REVIEWS_ADMIN_KEY` (12+ characters, secret) | same place | Optional. Needed to delete reviews at `/reviews-admin.html` |
-| Blobs (stored reviews and progress) | nothing to set | Works by itself |
-| Credits | Free plan: 300 a month, **15 per deploy** | If they run out, the site goes offline until next month |
+| D1 database `revision-hub` (reviews, progress, request counts) | Storage & databases → D1; its id in `CF_D1_ID` | To create |
+| Bindings and output folder | `wrangler.toml`, written by the build | Read-only in the dashboard |
+| Rate limits (Ask AI 30 a minute per IP) | nothing to set: the functions count in D1 | Works by itself |
+| Free plan | 100,000 function calls a day; D1: 100,000 rows written and 5 million read a day | Past them, Ask AI, reviews and progress stop until midnight UTC; the pages stay online |
 | GoatCounter (visitor stats) | `GOATCOUNTER` in `build_site.py` | Not set up (optional) |
-| **Identity** (accounts) | Identity | See the choice below |
+| Accounts | none until the shared login | Closed |
 
-### Accounts: switch Identity on now, or wait for the shared login
+### Accounts: closed until the shared login
 
-- **Now (accounts only for this site):**
-  1. Project configuration → Identity → **Enable Identity**.
-  2. Registration preferences: **Open**.
-  3. Leave external providers off, and leave autoconfirm off, so every new account gets the confirmation e-mail.
-  4. Keep Netlify's default e-mail templates: their links come back to the hub, which handles them.
-  5. Test it: register with your own e-mail, open the link, and the dashboard opens.
-  - Netlify deprecated Identity in February 2025, then reversed that in February 2026, so it can be switched on again.
-- **Wait for the shared login with the friend's site** (Supabase, design in
-  `docs/superpowers/specs/2026-10-25-shared-login-supabase-design.md`):
-  - leave Identity off;
-  - the Account page says "Accounts are not switched on yet. Try again later."
-- Accounts made on Netlify Identity don't move to the shared login: people would register again. Each device also keeps
-  its own copy of the results, so when someone logs in again, that device's results come back. Only results from devices
-  they no longer use would be lost.
+- Cloudflare has no Netlify Identity, so accounts stay closed until the shared login with the friend's site (Supabase, design
+  in `docs/superpowers/specs/2026-10-25-shared-login-supabase-design.md`) is built. The Account page says "Accounts are not
+  switched on yet. Try again later.", and `/api/progress` refuses every call.
+- When it opens, two secrets connect `/api/progress` to it: `RH_AUTH_URL` (`https://<ref>.supabase.co/auth/v1`) and
+  `RH_AUTH_KEY` (the publishable key). The user check is `acct/auth.mjs`.
+- Each device keeps its own copy of the results, so nothing a student has done is lost while accounts are closed.
 
 ### After the deploy: a five-minute check
 
 - The home page opens, and English / French works.
 - Ask AI answers a question on a course page.
-- A review can be posted.
+- A review can be posted, and it is still there after a reload (that proves the D1 binding).
 - Word and Excel open their MCQ. The Excel task loads Univer, the 13 MB file.
-- Account: either register and confirm (Identity on), or the "not switched on" message (Identity off).
+- Account: the "not switched on" message.
 
 ## 4. Switching to Claude Code (Windows)
 
@@ -160,7 +189,8 @@ code really does; it is a careful draft, not advice from a lawyer.
 - To confirm: Zadig Colin as publisher and the one responsible for the data (the site already credits him).
 - The host: `LEGAL_HOST` in `build_site.py`, set to `'cloudflare'` on 31 October at the user's request (Cloudflare,
   Inc., 101 Townsend St., San Francisco, CA 94107, +1 650 319 8930, from its privacy page). The site is still on Netlify:
-  **publish this build together with the move to Cloudflare**, or set it back to `'netlify'` for an upload made before.
+  **publish this build together with the move to Cloudflare**, or set it back to `'netlify'` for an upload made before
+  (since 1 November that word also lays the build out for that host).
   The data section only says "the host", so nothing else changes. French law asks for the host's phone: Cloudflare
   publishes one, Netlify does not.
 - Accounts: the page says they are not open yet and that the login service will be named when they open. Name it then
@@ -178,11 +208,20 @@ code really does; it is a careful draft, not advice from a lawyer.
   mediator (required to sell to consumers in France), Stripe and the login service added to Your data, and a cookie banner
   if analytics or ads are added. Have a professional check it then.
 
-**Moving to Cloudflare.** The user plans to leave Netlify for Cloudflare (31 October). Not started. The static pages move
-as they are; what is tied to Netlify has to be redone: the three functions (Ask AI, reviews, progress) as Cloudflare
-Workers or Pages Functions, Netlify Blobs (reviews, progress) as Cloudflare storage (KV or D1), the rate limits in
-`netlify.toml`, the environment variables (`GROQ_API_KEY`, `REVIEWS_ADMIN_KEY`), Netlify Identity (replaced anyway by the
-shared login), the dev server and the deploy steps above. `LEGAL_HOST` already says `'cloudflare'`.
+**Moving to Cloudflare.** Decided on 31 October; the code side was **built on 1 November, not online yet**. What is left is
+the user's, in section 3: create the D1 database and give Claude its id, connect the Pages project to the GitHub repo, add
+the two secrets, stop Netlify's builds, then the first upload.
+- The three functions are Cloudflare Pages Functions at the same addresses (`/api/ask`, `/api/reviews`, `/api/progress`).
+  Their logic is shared with the Netlify build (`ask/`, `fb/`, `acct/`); each host has its own thin wrapper in `host/`.
+- Reviews and progress are stored in **D1**, not KV: KV can take up to a minute to show a new review everywhere (reviews must
+  appear at once), and its free plan allows only 1,000 writes a day.
+- The rate limits (Ask AI 30 a minute per IP; posting reviews and progress 60) are counted in D1: Pages Functions have no
+  rate-limiting setting, and Cloudflare's firewall rules need a domain of our own.
+- Accounts stay closed: there is no Netlify Identity on Cloudflare. `/api/progress` refuses every call until the shared login
+  sets `RH_AUTH_URL` and `RH_AUTH_KEY`; the user check is one function, `currentUser` in `acct/auth.mjs`.
+- The Netlify layout stays available (`LEGAL_HOST = 'netlify'`) until the move is done; then `host/netlify/` and the Netlify
+  branches of the build and dev server can go.
+- After the move: the new address for `WEBSITE_URL` and the share links, and, if wanted, the Netlify reviews copied into D1.
 
 **Stripe.** To do after the shared login.
 - The user needs micro-entrepreneur status (SIRET), a Stripe account, and the legal pages: mentions légales, CGV and a
@@ -192,7 +231,8 @@ shared login), the dev server and the deploy steps above. `LEGAL_HOST` already s
 - Proposed first: compare the site's text with `course-material/` and rewrite the passages that are too close.
 
 **Security.** The Groq key and the reviews admin password were pasted into a chat on 25 October. Replace both: make a new
-key on console.groq.com, then update `GROQ_API_KEY` and `REVIEWS_ADMIN_KEY` in Netlify.
+key on console.groq.com, then add the new `GROQ_API_KEY` and `REVIEWS_ADMIN_KEY` as secrets on Cloudflare (section 3), and
+delete the old Groq key on console.groq.com once Netlify is retired.
 
 **Netlify.** The project was recreated on 25 October 2026 at the same address. The old reviews and the old price-survey
 answers stayed with the old project and are gone. After that upload, nobody has yet checked that the live site's

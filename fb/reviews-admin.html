@@ -29,7 +29,7 @@ button.del{border-color:var(--bad);color:var(--bad)}
 <body>
 <main>
   <h1>Reviews admin</h1>
-  <p>Only for removing spam or insults. Type the admin key you set on Netlify (variable <code>REVIEWS_ADMIN_KEY</code>). A deleted review disappears from the site within about 30 seconds.</p>
+  <p>Only for removing spam or insults. Type the admin key you set on the host (the secret <code>REVIEWS_ADMIN_KEY</code>). A deleted review disappears from the site at once (on Netlify, within about 30 seconds).</p>
   <div class="row"><input id="key" type="password" placeholder="Admin key" autocomplete="off"><button class="main" id="load" type="button">Load reviews</button></div>
   <p id="msg" role="status"></p>
   <div class="list" id="list"></div>

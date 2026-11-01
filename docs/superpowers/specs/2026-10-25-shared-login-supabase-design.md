@@ -3,6 +3,12 @@
 Status: draft, 25 October 2026, not yet approved. The user chose "a login service both sites use (like Supabase Auth)",
 then: "Share only the login. Each site keeps its own progress."
 
+Update, 1 November 2026: the site is moving to Cloudflare Pages. Progress is stored in D1 (Netlify Blobs only in the Netlify
+layout), and the progress function's `who()` became `currentUser(request, env)` in `acct/auth.mjs`, shared by both hosts.
+It already reads `RH_AUTH_URL` and `RH_AUTH_KEY`, with `RH_AUTH_URL` as the auth API base itself
+(`https://<ref>.supabase.co/auth/v1`, not the project address), and answers 503 `off` when it is unset. On Cloudflare these
+are secrets on the Pages project; the dev server sets them to its stand-in.
+
 ## Why
 
 A friend of the user is building a revision website with the same purpose. They want one account to work on both sites:
