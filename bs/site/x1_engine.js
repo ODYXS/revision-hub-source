@@ -357,7 +357,9 @@ const XLM = (() => {
   function op(wb, name, ...args) { const f = OPS[name]; if (!f) throw new Error('unknown op ' + name); f(wb, cur(wb), ...args); wb._c.clear(); return wb; }
 
   /* ---------- checks: what a task asks for, read on the final workbook ---------- */
-  const near = (a, b, tol = 0.005) => Array.isArray(b) ? b.some(x => near(a, x, tol)) : typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) <= tol * Math.max(1, Math.abs(b)) : str(a).trim().toLowerCase() === str(b).trim().toLowerCase();
+  // an Excel error ({err: '#N/A'}) compares by its code, so a formula that ends in an error simply counts as wrong
+  const plain = v => (isErr(v) ? v.err : str(v)).trim().toLowerCase();
+  const near = (a, b, tol = 0.005) => Array.isArray(b) ? b.some(x => near(a, x, tol)) : typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) <= tol * Math.max(1, Math.abs(b)) : plain(a) === plain(b);
   // a fill counts as yellow whatever the palette's exact shade (Excel #FFFF00, Univer's own yellows)
   const yellow = c => { const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(c || ''); if (!m) return false; const [r, g, b] = [m[1], m[2], m[3]].map(x => parseInt(x, 16)); return r > 200 && g > 170 && b < 140; };
   const absRef = ref => { const m = /^([A-Z]+)(\d+)$/.exec(ref); return new RegExp('\\$' + m[1] + '\\$' + m[2] + '(?!\\d)'); };   // F1 → $F$1

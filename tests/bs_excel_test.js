@@ -86,6 +86,11 @@ near(calc('=SUM(B2:B5)', 'fr'), 16, 'English names accepted in French');
   ok(!XLM.check(wb, C).ok, 'empty cell fails'); XLM.op(wb, 'set', 'B6', 16); ok(!XLM.check(wb, C).ok, 'typed number fails the formula check');
   XLM.op(wb, 'set', 'B6', '=B2+B3+B4+B5'); ok(XLM.check(wb, [C[0]]).ok && !XLM.check(wb, C).ok, 'a sum by hand passes the value, not "uses SUM"');
   XLM.op(wb, 'set', 'B6', '=SOMME(B2:B5)', 'fr'); ok(XLM.check(wb, C).ok, 'SOMME counts as SUM');
+  // a formula that ends in an Excel error is simply wrong (the check used to throw on it: "str(...).trim is not a function")
+  for (const [f, want] of [['=1/0', 16], ['=A2+1', 'Pens'], ['=FOO(1)', [16, 'x']]]) {
+    let r; try { XLM.op(wb, 'set', 'B6', f); r = XLM.check(wb, [{ k: 'value', ref: 'B6', eq: want }]).ok; } catch (e) { r = e.message; }
+    ok(r === false, `${f} gives an error value: counted wrong, no crash (${r})`);
+  }
   XLM.op(wb, 'set', 'G2', '=C2*$F$1'); ok(XLM.check(wb, [{ k: 'formula', ref: 'G2', abs: 'F1' }]).ok, 'absolute reference check');
   XLM.op(wb, 'set', 'G3', '=C3*F1'); ok(!XLM.check(wb, [{ k: 'formula', ref: 'G3', abs: 'F1' }]).ok, 'relative reference fails it');
   XLM.op(wb, 'fmt', 'A1:D1', { b: true }); ok(XLM.check(wb, [{ k: 'fmt', range: 'A1:D1', prop: 'b', eq: true }]).ok, 'bold check');
