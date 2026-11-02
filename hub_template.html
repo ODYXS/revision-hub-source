@@ -10,6 +10,9 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0a0d1a">
 <link rel="icon" href="{{ICON}}">
+<!-- Roboto Medium, only the letters of the Continue with Google button (Google's branding rules), in both languages. It
+     loads beside the page (media="print" until it is in) so it never holds the hub's first paint or its arrival -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&amp;text=Continue%20with%20GoogleContinuer%20avec&amp;display=swap" media="print" onload="this.media='all'">
 <style data-hub>
 {{HUB_CSS}}
 </style>
@@ -118,7 +121,7 @@
           <li>The hub helps you revise. It does not promise any grade or exam result.</li>
           <li>Ask AI answers come from an AI model and can be wrong. Do not type personal information into it.</li>
           <li>Reviews are public as soon as they are posted. Spam, insults and links are removed. Write only what you are happy to see published; your first name is optional.</li>
-          <li>If you have an account, keep your password to yourself. You can delete your saved progress at any time from your dashboard.</li>
+          <li>If you have an account, keep your password to yourself. You can delete your saved progress, or your whole account, at any time from your dashboard.</li>
           <li>Do not try to break, overload or copy the hub, its questions or its data.</li>
           <li>The hub can change, pause or stop at any time.</li>
           <li>These terms follow French law.</li>
@@ -131,9 +134,10 @@
           <dt>On your device</dt><dd>Your scores, flashcards, Night / Day and language choices, and your number of Ask AI questions today are kept in your browser's storage. They stay on this device, unless you log in to an account.</dd>
           <dt>Ask AI</dt><dd>Your question and the conversation so far are sent to Groq, Inc. (United States), whose AI writes the answer. The hub does not keep them.</dd>
           <dt>Reviews</dt><dd>Your stars, your text, your first name if you give one and the course are stored with the host and shown to everyone, until the review is removed.</dd>
-          <dt>Accounts</dt><dd>Accounts are not open yet. When they open, your name, e-mail and password will be handled by a separate login service, named on this page: the hub never sees your password. Your results and your time on the site are then kept with the host under an account number, without your name or e-mail, until you delete them.</dd>
+          <dt>Accounts</dt><dd>Your name, e-mail and password are kept by the login service, Supabase, on its servers in Stockholm (Sweden). Your password goes straight to it: the hub never sees it. Its e-mails to you (to confirm your address or choose a new password) are sent through Gmail (Google). Your results and your time on the site are kept with the host under an account number, without your name or e-mail, until you delete them. Delete my account, on your dashboard, deletes your account and your saved progress.{{DATA_SHARED}}</dd>
+          <dt>Google sign-in</dt><dd>If you choose Continue with Google, Google gives the login service your name, your e-mail address and your profile picture, and Google knows you signed in to the hub. The hub uses only your name and e-mail.</dd>
           <dt>Hosting and fonts</dt><dd>The host named in the legal notice receives your IP address to send you the pages and to block abuse, such as too many requests in a minute. The fonts come from Google Fonts, which also receives your IP address.</dd>
-          <dt>Outside the EU</dt><dd>The host, Groq and Google are based in the United States. The host says it complies with the EU-U.S. Data Privacy Framework.</dd>
+          <dt>Outside the EU</dt><dd>The host, Groq and Google are based in the United States. The host says it complies with the EU-U.S. Data Privacy Framework. Supabase is also based outside the EU, but it keeps the accounts in Sweden.</dd>
           <dt>Your rights</dt><dd>You can ask to see, correct or delete your data, or object to its use: write to support@revision-hub.fr. You can also complain to the CNIL, the French data protection authority (www.cnil.fr).</dd>
         </dl>
       </article>
@@ -154,7 +158,7 @@
         <p>Nothing is sold today: every part of the hub is free, and no payment can be made.</p>
         <p>Before any paid plan opens, its terms of sale will be published here: the seller's full details, the price, payment, cancellation and your right of withdrawal.</p>
       </article>
-      <p class="official" data-anim>Last updated: 31 October 2026</p>
+      <p class="official" data-anim>Last updated: 2 November 2026</p>
     </div>
   </div>
 </section>
@@ -236,15 +240,21 @@
         <button type="button" role="radio" data-mode="register" aria-checked="false">Register</button>
       </div>
       <div class="acct-head">
-        <h2 class="swap"><span class="on-login">Welcome back</span><span class="on-register">Create your account</span><span class="on-forgot">Forgot your password?</span><span class="on-reset">Choose a new password</span></h2>
-        <p class="swap"><span class="on-login">Log in to see your progress on every course.</span><span class="on-register">Your results and your time on the site, in one place.</span><span class="on-forgot">We will e-mail you a link to choose a new one.</span><span class="on-reset">Type it twice, then save it.</span></p>
+        <h2 class="swap"><span class="on-login">Welcome back</span><span class="on-register">Create your account</span><span class="on-forgot">Forgot your password?</span><span class="on-reset">Choose a new password</span><span class="on-confirm">Confirm your account</span></h2>
+        <p class="swap"><span class="on-login">Log in to see your progress on every course.</span><span class="on-register">Your results and your time on the site, in one place.</span><span class="on-forgot">We will e-mail you a link to choose a new one.</span><span class="on-reset">Type it twice, then save it.</span><span class="on-confirm">One click and your account is ready.</span></p>
       </div>
       <form class="acct-form" id="acctForm" novalidate>
+        <!-- Continue with Google, drawn to Google's rules: a white pill with a grey rim, Google's G, Roboto Medium -->
+        <div class="acct-grow open" id="acctGoogleRow"><div class="acct-g">
+          <button class="acct-google" id="acctGoogle" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continue with Google</span></button>
+          <p class="acct-or"><span>or</span></p>
+        </div></div>
         <div class="acct-grow" id="acctNameRow" inert><label class="acct-f"><span>Name</span><input name="name" type="text" autocomplete="name" maxlength="60"></label></div>
         <div class="acct-grow open" id="acctEmailRow"><label class="acct-f"><span>E-mail</span><input name="email" type="email" autocomplete="email" maxlength="120"></label></div>
         <div class="acct-grow open" id="acctPassRow"><label class="acct-f"><span class="swap"><span class="on-login on-register">Password</span><span class="on-reset">New password</span></span><input name="password" type="password" autocomplete="current-password" maxlength="120"></label></div>
         <div class="acct-grow" id="acctPass2Row" inert><label class="acct-f"><span>New password, again</span><input name="password2" type="password" autocomplete="new-password" maxlength="120"></label></div>
-        <button class="pill lg irid acct-go" type="submit"><span class="swap"><span class="on-login">Log in</span><span class="on-register">Create account</span><span class="on-forgot">Send me the link</span><span class="on-reset">Save the new password</span></span></button>
+        <button class="pill lg irid acct-go" type="submit"><span class="swap"><span class="on-login">Log in</span><span class="on-register">Create account</span><span class="on-forgot">Send me the link</span><span class="on-reset">Save the new password</span><span class="on-confirm">Confirm my account</span></span></button>
+        {{ACCT_SHARED}}
         <p class="acct-msg" id="acctMsg" role="status"></p>
         <p class="acct-alt"><button type="button" class="acct-linkbtn" id="acctForgot">Forgot your password?</button><button type="button" class="acct-linkbtn" id="acctToLogin">Back to log in</button></p>
       </form>
@@ -270,7 +280,7 @@
         <div class="dash-courses" id="dashRes"></div>
       </section>
       <p class="dash-sync" id="dashSync"></p>
-      <p class="dash-foot"><button type="button" class="acct-linkbtn" id="dashForget">Delete my saved progress</button></p>
+      <p class="dash-foot"><button type="button" class="acct-linkbtn" id="dashForget">Delete my saved progress</button><button type="button" class="acct-linkbtn" id="dashDelete"{{PARTNER_ATTR}}>Delete my account</button></p>
       <div class="dash-tip" id="dashTip" role="tooltip" hidden></div>
     </div>
     <p class="official" data-anim><span class="on-out">Accounts are handled by a separate login service: the hub never stores your password.</span><span class="on-in">Results and time are saved to your account, so they follow you from one device to another.</span></p>

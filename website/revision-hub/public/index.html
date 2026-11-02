@@ -669,15 +669,23 @@ html.rh[data-mood="day"]{--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;-
   window.RH = { theme, mountThemeControl, mountLangControl, bubble, scrollFades, go, arrival, shell, pick, reduced };
 })();
 /* ================= Accounts and progress (every page) =================
-   RH.auth: accounts through Netlify Identity, talking to its API at /.netlify/identity directly (no library): register
-   (Netlify e-mails a confirmation link), log in, keep the session fresh, reset a forgotten password, log out. The session's
-   tokens are kept in localStorage 'rh-auth-v1'.
+   RH.auth: accounts through Supabase Auth, talking to its API (<project>/auth/v1) directly (no library): register
+   (Supabase e-mails a link to confirm the address), log in, Continue with Google (Supabase's redirect flow with PKCE), keep
+   the session fresh, reset a forgotten password, log out. The session's tokens are kept in localStorage 'rh-auth-v1'.
    RH.progress: what the account dashboard shows. Every MCQ, exam and case finished is recorded (RH.progress.record), and the
    time on the site is counted while a page is visible and in use. Both stay on this device in 'rh-history-v1' (logged in
-   or not); when the student is logged in they are also merged into the account (/api/progress, Netlify Blobs), so the
-   dashboard adds up every device. */
+   or not); when the student is logged in they are also merged into the account (/api/progress, D1), so the dashboard adds
+   up every device. */
 (() => {
-  const ID = '/.netlify/identity', AUTH = 'rh-auth-v1', HIST = 'rh-history-v1';
+  // the Supabase project: build_site.py writes SUPABASE_URL and SUPABASE_KEY (the publishable key, public by design) here.
+  // On localhost the dev server answers at /auth/v1 (its stand-in, or its relay to the real project).
+  const SUPABASE = { url: "https://dpmnavzzpdkyjstwenib.supabase.co", key: "sb_publishable_e1Jn1HhB2Kbntyzp4UwJbg_4rHqlZt1" };
+  const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const API = !/^https?:$/.test(location.protocol) ? '' : LOCAL ? location.origin + '/auth/v1' : SUPABASE.url && SUPABASE.url + '/auth/v1';
+  const REST = API && API.replace(/\/auth\/v1$/, '/rest/v1');   // the project's database API: Delete my account
+  const KEY = SUPABASE.key || 'sb_publishable_dev';
+  const HOME = location.origin + '/';   // where the e-mails and Google bring people back: the hub, which opens Account
+  const AUTH = 'rh-auth-v1', HIST = 'rh-history-v1', PKCE = 'rh-pkce-v1';
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
   const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const drop = k => { try { localStorage.removeItem(k); } catch (e) {} };
@@ -685,61 +693,107 @@ html.rh[data-mood="day"]{--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;-
 
   /* ---------- auth ---------- */
   class AuthError extends Error { constructor(code, msg) { super(msg); this.code = code; } }
-  // GoTrue's messages become codes the page says in its own words
+  // Supabase's error codes become codes the page says in its own words
+  const CODES = {
+    invalid_credentials: 'wrong', email_not_confirmed: 'unconfirmed', user_already_exists: 'exists', email_exists: 'exists',
+    weak_password: 'weak', same_password: 'same', email_address_invalid: 'email',
+    otp_expired: 'expired', bad_jwt: 'expired', session_not_found: 'expired', session_expired: 'expired', refresh_token_not_found: 'expired', refresh_token_already_used: 'expired',
+    flow_state_not_found: 'google', flow_state_expired: 'google', bad_code_verifier: 'google', bad_oauth_callback: 'google', bad_oauth_state: 'google',
+    over_email_send_rate_limit: 'busy', over_request_rate_limit: 'busy',
+    signup_disabled: 'off', email_provider_disabled: 'off', provider_disabled: 'off', email_address_not_authorized: 'off' };
   const codeOf = (status, b) => {
-    const m = String(b.error_description || b.msg || b.message || b.error || '').toLowerCase();
+    const known = CODES[b.error_code || (typeof b.code === 'string' ? b.code : '')];
+    if (known) return known;
+    if (status === 429) return 'busy';
+    const m = String(b.msg || b.message || b.error_description || b.error || '').toLowerCase();
     if (m.includes('not confirmed')) return 'unconfirmed';
     if (m.includes('already') && (m.includes('registered') || m.includes('exists'))) return 'exists';
     if (m.includes('password') && (m.includes('short') || m.includes('weak') || m.includes('length') || m.includes('characters'))) return 'weak';
     if (m.includes('invalid') || m.includes('no user')) return status === 401 || m.includes('token') ? 'expired' : 'wrong';
     if (m.includes('expired') || m.includes('not found')) return 'expired';
-    if (status === 429) return 'busy';
     return 'error';
   };
   async function call(path, opts = {}) {
-    let r; try { r = await fetch(ID + path, opts); } catch (e) { throw new AuthError('network', 'No connection.'); }
-    // no login service here: a 404, or a host that answers with something other than JSON (Cloudflare has no /.netlify)
+    if (!API) throw new AuthError('off', 'No login service here.');
+    opts.headers = Object.assign({ apikey: KEY }, opts.headers);
+    let r; try { r = await fetch(API + path, opts); } catch (e) { throw new AuthError('network', 'No connection.'); }
+    // the service is down or paused: a 5xx, or an answer that is not JSON
     const json = /json/.test(r.headers.get('content-type') || '');
-    if ((r.status === 404 && /^\/(signup|token|recover|settings)/.test(path)) || (r.status !== 204 && !json)) throw new AuthError('off', 'Identity is not switched on.');
+    if (r.status >= 500 || (r.status !== 204 && !json)) throw new AuthError('off', 'The login service is not available.');
     const body = r.status === 204 ? {} : await r.json().catch(() => ({}));
-    if (!r.ok) throw new AuthError(codeOf(r.status, body), body.error_description || body.msg || 'Error');
+    if (!r.ok) throw new AuthError(codeOf(r.status, body), body.msg || body.message || body.error_description || 'Error');
     return body;
   }
-  const form = o => ({ method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(o).toString() });
   const send = (method, o, tok) => ({ method, headers: Object.assign({ 'content-type': 'application/json' }, tok ? { authorization: 'Bearer ' + tok } : {}), body: o ? JSON.stringify(o) : undefined });
+  const back = '?redirect_to=' + encodeURIComponent(HOME);
   const session = () => load(AUTH, null);
   const user = () => { const s = session(); return s && s.at ? { id: s.id, email: s.email, name: s.name } : null; };
   const changed = () => dispatchEvent(new CustomEvent('rh:auth', { detail: { user: user() } }));
   function store(t, u) {
-    const was = session() || {};
-    const s = { at: t.access_token, rt: t.refresh_token, exp: Date.now() + (t.expires_in || 3600) * 1000, id: u ? u.id : was.id, email: u ? u.email : was.email, name: u ? ((u.user_metadata || {}).full_name || '') : was.name };
+    const was = session() || {}, meta = (u && u.user_metadata) || {};
+    const s = { at: t.access_token, rt: t.refresh_token, exp: Date.now() + (t.expires_in || 3600) * 1000, id: u ? u.id : was.id, email: u ? u.email : was.email, name: u ? meta.full_name || meta.name || '' : was.name };
     keep(AUTH, s); return s;
   }
-  async function signIn(t) { const u = await call('/user', { headers: { authorization: 'Bearer ' + t.access_token } }); store(t, u); changed(); sync(true); return user(); }
+  // a session from Supabase (password, e-mailed link, Google): its reply carries the user
+  async function signIn(t) { const u = t.user || await call('/user', { headers: { authorization: 'Bearer ' + t.access_token } }); store(t, u); changed(); sync(true); return user(); }
   let refreshing = null;
   function token() {   // a fresh access token, or null when logged out
     const s = session(); if (!s || !s.at) return Promise.resolve(null);
     if (s.exp - Date.now() > 60000) return Promise.resolve(s.at);
-    if (!refreshing) refreshing = call('/token', form({ grant_type: 'refresh_token', refresh_token: s.rt }))
-      .then(t => store(t).at)
-      .catch(e => { if (e.code !== 'network') { drop(AUTH); changed(); } return null; })
+    if (!refreshing) refreshing = call('/token?grant_type=refresh_token', send('POST', { refresh_token: s.rt }))
+      .then(t => store(t, t.user).at)
+      .catch(e => {
+        // each refresh token is used once: another tab may have just used it and kept the new session
+        const now = session(); if (now && now.at && now.rt !== s.rt) return now.at;
+        if (e.code !== 'network' && e.code !== 'off') { drop(AUTH); changed(); } return null;
+      })
       .finally(() => { refreshing = null; });
     return refreshing;
   }
+  const b64url = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const auth = {
     user, token, AuthError,
-    // registering: Netlify e-mails a link to confirm the address (unless the site confirms by itself: then the student is in)
+    // registering: Supabase e-mails a link to confirm the address. A reply with no identities is an address that already
+    // has a confirmed account (Supabase does not say so openly)
     async signup(name, email, password) {
-      const u = await call('/signup', send('POST', { email, password, data: { full_name: name } }));
-      if (u.confirmed_at) { await auth.login(email, password); return { confirm: false }; }
+      const b = await call('/signup' + back, send('POST', { email, password, data: { full_name: name } }));
+      if (b.access_token) { await signIn(b); return { confirm: false }; }
+      const u = b.user || b;
+      if (Array.isArray(u.identities) && !u.identities.length) throw new AuthError('exists', 'Already registered.');
       return { confirm: true };
     },
-    async login(email, password) { return signIn(await call('/token', form({ grant_type: 'password', username: email, password }))); },
-    // the links in Netlify's e-mails: #confirmation_token=… (a new account), #recovery_token=… (a forgotten password)
-    async verify(type, tok) { return signIn(await call('/verify', send('POST', { token: tok, type }))); },
-    async recover(email) { await call('/recover', send('POST', { email })); },
+    async login(email, password) { return signIn(await call('/token?grant_type=password', send('POST', { email, password }))); },
+    // the links in Supabase's e-mails: #token_hash=…&type=email (a new account), …&type=recovery (a forgotten password)
+    async verify(type, hash) { return signIn(await call('/verify', send('POST', { type, token_hash: hash }))); },
+    async recover(email) { await call('/recover' + back, send('POST', { email })); },
     async setPassword(password) { const t = await token(); if (!t) throw new AuthError('expired', 'Logged out.'); await call('/user', send('PUT', { password }, t)); },
-    async logout() { const s = session(); drop(AUTH); changed(); if (s && s.at) fetch(ID + '/logout', { method: 'POST', headers: { authorization: 'Bearer ' + s.at } }).catch(() => {}); },
+    // this session only (scope=local): a session on the partner site stays
+    async logout() { const s = session(); drop(AUTH); changed(); if (s && s.at && API) fetch(API + '/logout?scope=local', { method: 'POST', headers: { apikey: KEY, authorization: 'Bearer ' + s.at } }).catch(() => {}); },
+    // Continue with Google: the code verifier waits in localStorage (rh-pkce-v1) while Supabase and Google do their part;
+    // Google's answer comes back to the hub as ?code=…, which exchange() trades for a session
+    async google() {
+      if (!API) throw new AuthError('off', 'No login service here.');
+      const v = b64url(crypto.getRandomValues(new Uint8Array(32)));
+      let c; try { c = b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v))); } catch (e) { throw new AuthError('google', 'No WebCrypto here.'); }
+      keep(PKCE, { v, t: Date.now() });
+      location.assign(API + '/authorize?' + new URLSearchParams({ provider: 'google', redirect_to: HOME, code_challenge: c, code_challenge_method: 's256' }));
+    },
+    async exchange(code) {   // the verifier is used once, whatever the answer
+      const p = load(PKCE, null); drop(PKCE);
+      if (!code || !p || !p.v) throw new AuthError('google', 'Google sign-in did not finish.');
+      return signIn(await call('/token?grant_type=pkce', send('POST', { auth_code: code, code_verifier: p.v })));
+    },
+    // Delete my account: this site's saved progress first (deleting it needs the account, to prove who asks), then the
+    // account itself through the project's SQL function delete_my_account (docs/supabase/delete-account.sql), which can
+    // only delete the caller: no secret key. Shared with the partner site, the account closes there too.
+    async deleteAccount() {
+      const t = await token(); if (!t) throw new AuthError('expired', 'Logged out.');
+      if (!await forget()) throw new AuthError('error', 'The saved progress could not be deleted.');
+      const o = send('POST', {}, t); o.headers.apikey = KEY;
+      let r; try { r = await fetch(REST + '/rpc/delete_my_account', o); } catch (e) { throw new AuthError('network', 'No connection.'); }
+      if (!r.ok) throw new AuthError(r.status >= 500 ? 'off' : 'error', 'The account could not be deleted.');
+      drop(AUTH); changed();
+    },
   };
 
   /* ---------- progress: results and time ---------- */
@@ -807,6 +861,9 @@ html.rh[data-mood="day"]{--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;-
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0a0d1a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CclipPath id='t'%3E%3Crect width='64' height='64' rx='14'/%3E%3C/clipPath%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23141c36'/%3E%3Cstop offset='1' stop-color='%230a0d1a'/%3E%3C/linearGradient%3E%3CradialGradient id='g1' cx='56' cy='6' r='34' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23ffb3e1' stop-opacity='.5'/%3E%3Cstop offset='.55' stop-color='%23cdb4ff' stop-opacity='.16'/%3E%3Cstop offset='1' stop-color='%23cdb4ff' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='g3' cx='10' cy='64' r='40' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%2319c48a' stop-opacity='.72'/%3E%3Cstop offset='.5' stop-color='%230f9d6b' stop-opacity='.22'/%3E%3Cstop offset='1' stop-color='%230f9d6b' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='g2' cx='4' cy='10' r='22' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%239fe8ff' stop-opacity='.28'/%3E%3Cstop offset='1' stop-color='%239fe8ff' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='sheen' x1='0' y1='0' x2='1' y2='.55'%3E%3Cstop offset='.3' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='.46' stop-color='%23fff' stop-opacity='.1'/%3E%3Cstop offset='.62' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='trim' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.9'/%3E%3Cstop offset='.3' stop-color='%23fff' stop-opacity='.12'/%3E%3Cstop offset='.58' stop-color='%23fff' stop-opacity='.5'/%3E%3Cstop offset='.8' stop-color='%23fff' stop-opacity='.1'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='.6'/%3E%3C/linearGradient%3E%3ClinearGradient id='rrim' x1='20' y1='15' x2='45' y2='49' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.55' stop-color='%23fff' stop-opacity='.5'/%3E%3Cstop offset='1' stop-color='%23e6f7ff' stop-opacity='.95'/%3E%3C/linearGradient%3E%3ClinearGradient id='body' x1='0' y1='15' x2='0' y2='49' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.84'/%3E%3Cstop offset='.5' stop-color='%23eef1ff' stop-opacity='.58'/%3E%3Cstop offset='1' stop-color='%23d9f6ff' stop-opacity='.42'/%3E%3C/linearGradient%3E%3Cfilter id='soft' filterUnits='userSpaceOnUse' x='0' y='0' width='64' height='64'%3E%3CfeGaussianBlur stdDeviation='2.6'/%3E%3C/filter%3E%3Cfilter id='drop' filterUnits='userSpaceOnUse' x='0' y='0' width='64' height='64'%3E%3CfeGaussianBlur stdDeviation='1.3'/%3E%3C/filter%3E%3Cfilter id='frost' filterUnits='userSpaceOnUse' x='0' y='0' width='64' height='64'%3E%3CfeGaussianBlur stdDeviation='3'/%3E%3CfeColorMatrix type='saturate' values='1.9'/%3E%3C/filter%3E%3Cpath id='r' d='M23 45V19h9a7 7 0 0 1 0 14h-9m8 0 10 12' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cmask id='in' maskUnits='userSpaceOnUse' x='0' y='0' width='64' height='64'%3E%3Cuse href='%23r' stroke='%23fff' stroke-width='5.4'/%3E%3C/mask%3E%3Cmask id='hi' maskUnits='userSpaceOnUse' x='0' y='0' width='64' height='64'%3E%3Cuse href='%23r' stroke='%23fff' stroke-width='5.4'/%3E%3Cuse href='%23r' stroke='%23000' stroke-width='5.4' transform='translate(1 1.2)'/%3E%3C/mask%3E%3Cmask id='lo' maskUnits='userSpaceOnUse' x='0' y='0' width='64' height='64'%3E%3Cuse href='%23r' stroke='%23fff' stroke-width='5.4'/%3E%3Cuse href='%23r' stroke='%23000' stroke-width='5.4' transform='translate(-.9 -1.1)'/%3E%3C/mask%3E%3Cg id='room'%3E%3Crect width='64' height='64' fill='url(%23bg)'/%3E%3Crect width='64' height='64' fill='url(%23g2)'/%3E%3Crect width='64' height='64' fill='url(%23g1)'/%3E%3Crect width='64' height='64' fill='url(%23g3)'/%3E%3C/g%3E%3C/defs%3E%3Cg clip-path='url(%23t)'%3E%3Cuse href='%23room'/%3E%3Crect width='64' height='64' fill='url(%23sheen)'/%3E%3Cuse href='%23r' stroke='%238fe3ff' stroke-opacity='.4' stroke-width='9' filter='url(%23soft)' transform='translate(0 2.2)'/%3E%3Cuse href='%23r' stroke='%23000' stroke-opacity='.5' stroke-width='7' filter='url(%23drop)' transform='translate(0 1.8)'/%3E%3Cuse href='%23r' stroke='url(%23rrim)' stroke-width='7'/%3E%3Cg mask='url(%23in)'%3E%3Cuse href='%23room' filter='url(%23frost)' transform='translate(32 32) scale(1.18) translate(-32 -33)'/%3E%3Crect width='64' height='64' fill='url(%23body)'/%3E%3C/g%3E%3Cuse href='%23r' stroke='%23fff' stroke-opacity='.95' stroke-width='5.4' mask='url(%23hi)'/%3E%3Cuse href='%23r' stroke='%23c9f3ff' stroke-opacity='.75' stroke-width='5.4' mask='url(%23lo)'/%3E%3C/g%3E%3Crect x='.6' y='.6' width='62.8' height='62.8' rx='13.4' fill='none' stroke='url(%23trim)' stroke-width='1.2'/%3E%3C/svg%3E">
+<!-- Roboto Medium, only the letters of the Continue with Google button (Google's branding rules), in both languages. It
+     loads beside the page (media="print" until it is in) so it never holds the hub's first paint or its arrival -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&amp;text=Continue%20with%20GoogleContinuer%20avec&amp;display=swap" media="print" onload="this.media='all'">
 <style data-hub>
 /* Revision Hub room: the WebGL corridor of courses, its docks and the Review & Contact view.
    Sits on base/base.css (tokens, .lg, .irid, .pill, .seg). */
@@ -1041,7 +1098,7 @@ button,a{font:inherit;color:inherit}
 .plan .plan-cta:disabled{color:color-mix(in oklab, var(--ink) 74%, transparent);cursor:default;pointer-events:none}   /* a state, not an action, for now */
 @media (max-width:700px){.plans{grid-template-columns:minmax(0,1fr);max-width:400px}.plan{min-height:0}}
 
-/* Account: log in or register on one card drawn like the course cards (accounts are not open yet) */
+/* Account: log in or register (or Continue with Google) on one card drawn like the course cards */
 .acct{--c:var(--accent);width:min(400px,100%);border-radius:30px;padding:16px 20px 20px;display:flex;flex-direction:column;gap:18px;
   background:linear-gradient(160deg, color-mix(in oklab, var(--c) 50%, transparent), transparent 60%), linear-gradient(340deg, color-mix(in oklab, var(--c) 60%, transparent), transparent 55%),
   color-mix(in oklab, var(--c) 18%, var(--room))}
@@ -1058,7 +1115,7 @@ button,a{font:inherit;color:inherit}
 .swap>*{grid-area:1/1;transition:opacity .4s var(--ease), translate .55s var(--ease), visibility 0s}
 .acct .swap>*{opacity:0;translate:0 6px;filter:blur(3px);visibility:hidden;
   transition:opacity .3s var(--ease), translate .35s var(--ease), filter .3s var(--ease), visibility 0s linear .3s}
-:is(.acct[data-mode="login"] .on-login,.acct[data-mode="register"] .on-register,.acct[data-mode="forgot"] .on-forgot,.acct[data-mode="reset"] .on-reset){opacity:1;translate:0 0;filter:none;visibility:visible;
+:is(.acct[data-mode="login"] .on-login,.acct[data-mode="register"] .on-register,.acct[data-mode="forgot"] .on-forgot,.acct[data-mode="reset"] .on-reset,.acct[data-mode="confirm"] .on-confirm){opacity:1;translate:0 0;filter:none;visibility:visible;
   transition:opacity .5s var(--ease) .12s, translate .7s var(--ease) .12s, filter .5s var(--ease) .12s, visibility 0s}
 .acct-head{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:14px 0 4px}
 .acct-head h2{margin:0;font-family:var(--f-display);font-weight:560;letter-spacing:-.03em;font-size:clamp(1.7rem,3.6vw,2.15rem);line-height:1.05;text-wrap:balance}
@@ -1078,6 +1135,21 @@ button,a{font:inherit;color:inherit}
 .acct-go{width:100%;height:48px;margin-top:6px}
 .acct-msg{margin:0;text-align:center;font-size:.88rem;color:var(--muted)}
 .acct-msg:empty{display:none}
+/* Continue with Google, to Google's branding rules: white, a 1 px #747775 rim, #1F1F1F Roboto Medium, the G on the left;
+   hover and press lay Google's grey state layer over it. Then an "or" line before the e-mail fields */
+.acct-g{display:flex;flex-direction:column;gap:12px}
+.acct-google{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:48px;padding:0 18px;border:1px solid #747775;border-radius:999px;
+  background:#fff;color:#1f1f1f;font:500 15px/20px Roboto, var(--f-body);letter-spacing:.25px;cursor:pointer;transition:background-color .2s var(--ease)}
+.acct-google svg{width:20px;height:20px;flex:none}
+.acct-google:hover{background:color-mix(in srgb, #303030 8%, #fff)}
+.acct-google:active{background:color-mix(in srgb, #303030 12%, #fff)}
+.acct-google:focus-visible{outline:2px solid color-mix(in oklab, var(--ink) 75%, transparent);outline-offset:2px}
+.acct-or{margin:0;display:flex;align-items:center;gap:12px;color:var(--muted);font:600 .8rem var(--f-display)}
+.acct-or::before,.acct-or::after{content:"";flex:1;height:1px;background:var(--hair)}
+.acct.busy .acct-google{opacity:.6;pointer-events:none}
+/* the shared login, under Create account */
+.acct-note{margin:0;text-align:center;font-size:.82rem;line-height:1.45;color:var(--muted);text-wrap:pretty}
+.acct-note a{color:var(--ink);text-underline-offset:3px}
 
 /* logged out: the card; logged in: the dashboard (the note under them follows) */
 #account[data-auth="out"] .dash,#account[data-auth="in"] .acct,#account[data-auth="out"] .on-in,#account[data-auth="in"] .on-out{display:none}
@@ -1249,7 +1321,7 @@ html.i18n-wait body{visibility:hidden}
 .share-hub .lang-menu{left:0;right:auto}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="47ef85d4cbe8">
+<script data-i18n data-ver="522ed4b9cce2">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -1494,7 +1566,7 @@ html.i18n-wait body{visibility:hidden}
           <li>The hub helps you revise. It does not promise any grade or exam result.</li>
           <li>Ask AI answers come from an AI model and can be wrong. Do not type personal information into it.</li>
           <li>Reviews are public as soon as they are posted. Spam, insults and links are removed. Write only what you are happy to see published; your first name is optional.</li>
-          <li>If you have an account, keep your password to yourself. You can delete your saved progress at any time from your dashboard.</li>
+          <li>If you have an account, keep your password to yourself. You can delete your saved progress, or your whole account, at any time from your dashboard.</li>
           <li>Do not try to break, overload or copy the hub, its questions or its data.</li>
           <li>The hub can change, pause or stop at any time.</li>
           <li>These terms follow French law.</li>
@@ -1507,9 +1579,10 @@ html.i18n-wait body{visibility:hidden}
           <dt>On your device</dt><dd>Your scores, flashcards, Night / Day and language choices, and your number of Ask AI questions today are kept in your browser's storage. They stay on this device, unless you log in to an account.</dd>
           <dt>Ask AI</dt><dd>Your question and the conversation so far are sent to Groq, Inc. (United States), whose AI writes the answer. The hub does not keep them.</dd>
           <dt>Reviews</dt><dd>Your stars, your text, your first name if you give one and the course are stored with the host and shown to everyone, until the review is removed.</dd>
-          <dt>Accounts</dt><dd>Accounts are not open yet. When they open, your name, e-mail and password will be handled by a separate login service, named on this page: the hub never sees your password. Your results and your time on the site are then kept with the host under an account number, without your name or e-mail, until you delete them.</dd>
+          <dt>Accounts</dt><dd>Your name, e-mail and password are kept by the login service, Supabase, on its servers in Stockholm (Sweden). Your password goes straight to it: the hub never sees it. Its e-mails to you (to confirm your address or choose a new password) are sent through Gmail (Google). Your results and your time on the site are kept with the host under an account number, without your name or e-mail, until you delete them. Delete my account, on your dashboard, deletes your account and your saved progress. The same account also works on Nexus, the partner site, which keeps its own results.</dd>
+          <dt>Google sign-in</dt><dd>If you choose Continue with Google, Google gives the login service your name, your e-mail address and your profile picture, and Google knows you signed in to the hub. The hub uses only your name and e-mail.</dd>
           <dt>Hosting and fonts</dt><dd>The host named in the legal notice receives your IP address to send you the pages and to block abuse, such as too many requests in a minute. The fonts come from Google Fonts, which also receives your IP address.</dd>
-          <dt>Outside the EU</dt><dd>The host, Groq and Google are based in the United States. The host says it complies with the EU-U.S. Data Privacy Framework.</dd>
+          <dt>Outside the EU</dt><dd>The host, Groq and Google are based in the United States. The host says it complies with the EU-U.S. Data Privacy Framework. Supabase is also based outside the EU, but it keeps the accounts in Sweden.</dd>
           <dt>Your rights</dt><dd>You can ask to see, correct or delete your data, or object to its use: write to support@revision-hub.fr. You can also complain to the CNIL, the French data protection authority (www.cnil.fr).</dd>
         </dl>
       </article>
@@ -1530,7 +1603,7 @@ html.i18n-wait body{visibility:hidden}
         <p>Nothing is sold today: every part of the hub is free, and no payment can be made.</p>
         <p>Before any paid plan opens, its terms of sale will be published here: the seller's full details, the price, payment, cancellation and your right of withdrawal.</p>
       </article>
-      <p class="official" data-anim>Last updated: 31 October 2026</p>
+      <p class="official" data-anim>Last updated: 2 November 2026</p>
     </div>
   </div>
 </section>
@@ -1612,15 +1685,21 @@ html.i18n-wait body{visibility:hidden}
         <button type="button" role="radio" data-mode="register" aria-checked="false">Register</button>
       </div>
       <div class="acct-head">
-        <h2 class="swap"><span class="on-login">Welcome back</span><span class="on-register">Create your account</span><span class="on-forgot">Forgot your password?</span><span class="on-reset">Choose a new password</span></h2>
-        <p class="swap"><span class="on-login">Log in to see your progress on every course.</span><span class="on-register">Your results and your time on the site, in one place.</span><span class="on-forgot">We will e-mail you a link to choose a new one.</span><span class="on-reset">Type it twice, then save it.</span></p>
+        <h2 class="swap"><span class="on-login">Welcome back</span><span class="on-register">Create your account</span><span class="on-forgot">Forgot your password?</span><span class="on-reset">Choose a new password</span><span class="on-confirm">Confirm your account</span></h2>
+        <p class="swap"><span class="on-login">Log in to see your progress on every course.</span><span class="on-register">Your results and your time on the site, in one place.</span><span class="on-forgot">We will e-mail you a link to choose a new one.</span><span class="on-reset">Type it twice, then save it.</span><span class="on-confirm">One click and your account is ready.</span></p>
       </div>
       <form class="acct-form" id="acctForm" novalidate>
+        <!-- Continue with Google, drawn to Google's rules: a white pill with a grey rim, Google's G, Roboto Medium -->
+        <div class="acct-grow open" id="acctGoogleRow"><div class="acct-g">
+          <button class="acct-google" id="acctGoogle" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continue with Google</span></button>
+          <p class="acct-or"><span>or</span></p>
+        </div></div>
         <div class="acct-grow" id="acctNameRow" inert><label class="acct-f"><span>Name</span><input name="name" type="text" autocomplete="name" maxlength="60"></label></div>
         <div class="acct-grow open" id="acctEmailRow"><label class="acct-f"><span>E-mail</span><input name="email" type="email" autocomplete="email" maxlength="120"></label></div>
         <div class="acct-grow open" id="acctPassRow"><label class="acct-f"><span class="swap"><span class="on-login on-register">Password</span><span class="on-reset">New password</span></span><input name="password" type="password" autocomplete="current-password" maxlength="120"></label></div>
         <div class="acct-grow" id="acctPass2Row" inert><label class="acct-f"><span>New password, again</span><input name="password2" type="password" autocomplete="new-password" maxlength="120"></label></div>
-        <button class="pill lg irid acct-go" type="submit"><span class="swap"><span class="on-login">Log in</span><span class="on-register">Create account</span><span class="on-forgot">Send me the link</span><span class="on-reset">Save the new password</span></span></button>
+        <button class="pill lg irid acct-go" type="submit"><span class="swap"><span class="on-login">Log in</span><span class="on-register">Create account</span><span class="on-forgot">Send me the link</span><span class="on-reset">Save the new password</span><span class="on-confirm">Confirm my account</span></span></button>
+        <div class="acct-grow" id="acctShareRow" inert><p class="acct-note"><span>Your account also works on <a href="https://nexus-revision.com/" target="_blank" rel="noopener noreferrer">Nexus</a>.</span> <span>It is kept by Zadig Colin with Supabase, in the EU. Each site keeps its own progress.</span></p></div>
         <p class="acct-msg" id="acctMsg" role="status"></p>
         <p class="acct-alt"><button type="button" class="acct-linkbtn" id="acctForgot">Forgot your password?</button><button type="button" class="acct-linkbtn" id="acctToLogin">Back to log in</button></p>
       </form>
@@ -1646,7 +1725,7 @@ html.i18n-wait body{visibility:hidden}
         <div class="dash-courses" id="dashRes"></div>
       </section>
       <p class="dash-sync" id="dashSync"></p>
-      <p class="dash-foot"><button type="button" class="acct-linkbtn" id="dashForget">Delete my saved progress</button></p>
+      <p class="dash-foot"><button type="button" class="acct-linkbtn" id="dashForget">Delete my saved progress</button><button type="button" class="acct-linkbtn" id="dashDelete" data-partner="Nexus">Delete my account</button></p>
       <div class="dash-tip" id="dashTip" role="tooltip" hidden></div>
     </div>
     <p class="official" data-anim><span class="on-out">Accounts are handled by a separate login service: the hub never stores your password.</span><span class="on-in">Results and time are saved to your account, so they follow you from one device to another.</span></p>
@@ -2214,20 +2293,30 @@ void main(){
     catch (e) { shareMsg.textContent = 'Copy this link: ' + url; }
   });
 
-  // ---------- Account: log in, register, a forgotten password (Netlify Identity through RH.auth); logged in, the dashboard ----------
-  // Netlify's e-mails link back here: #confirmation_token=… confirms a new account, #recovery_token=… lets a new password be chosen
-  const acctLink = /^#(confirmation|recovery)_token=([^&]+)/.exec(location.hash);
-  if (acctLink) history.replaceState(null, '', location.pathname + location.search + '#account');
+  // ---------- Account: log in, register, Continue with Google, a forgotten password (Supabase Auth through RH.auth);
+  // logged in, the dashboard ----------
+  // Supabase's e-mails link back here: #token_hash=…&type=email confirms a new account, …&type=recovery lets a new password
+  // be chosen. Neither is used as the page loads (a mail scanner that opens the link first would use it up): the first
+  // waits for Confirm my account, the second for the new password. Google comes back with ?code=… (or ?error=… and
+  // #error=…). Each is taken out of the address at once, which then opens Account.
+  const linkArgs = new URLSearchParams(location.hash.slice(1)), query = new URLSearchParams(location.search);
+  const mailLink = linkArgs.get('token_hash') ? { hash: linkArgs.get('token_hash'), type: linkArgs.get('type') === 'recovery' ? 'recovery' : 'email' } : null;
+  const googleBack = query.has('code') || query.has('error') || linkArgs.has('error') ? query.get('code') || '' : null;
+  const backError = query.get('error_code') || linkArgs.get('error_code') || '';   // otp_expired: an e-mailed link that Supabase itself refused
+  if (mailLink || googleBack !== null) {
+    const rest = location.search.slice(1).split('&').filter(s => s && !/^(code|error|error_code|error_description)=/.test(s)).join('&');
+    history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + '#account');
+  }
   const acctView = $('account'), acct = $('acctCard'), acctMode = $('acctMode'), acctMsg = $('acctMsg'), acctForm = $('acctForm');
   const fld = n => acctForm.elements[n];
-  const ROWS = { login: ['acctEmailRow', 'acctPassRow'], register: ['acctNameRow', 'acctEmailRow', 'acctPassRow'], forgot: ['acctEmailRow'], reset: ['acctPassRow', 'acctPass2Row'] };
+  const ROWS = { login: ['acctGoogleRow', 'acctEmailRow', 'acctPassRow'], register: ['acctGoogleRow', 'acctNameRow', 'acctEmailRow', 'acctPassRow', 'acctShareRow'], forgot: ['acctEmailRow'], reset: ['acctPassRow', 'acctPass2Row'], confirm: [] };
   let resetting = false, busy = false;
   const say = (m, ...v) => { acctMsg.textContent = ''; requestAnimationFrame(() => { acctMsg.textContent = v.reduce((s, x, i) => s.replace('{' + i + '}', x), m); }); };   // said again on every try
   const setMode = (m, keepMsg) => {
     acct.dataset.mode = m;
     acctMode.classList.toggle('is-2', m === 'register');
     acctMode.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.mode === m)));
-    for (const id of ['acctNameRow', 'acctEmailRow', 'acctPassRow', 'acctPass2Row']) { const on = ROWS[m].includes(id); $(id).inert = !on; $(id).classList.toggle('open', on); }
+    for (const id of ['acctGoogleRow', 'acctNameRow', 'acctEmailRow', 'acctPassRow', 'acctPass2Row', 'acctShareRow']) { const row = $(id); if (!row) continue; const on = ROWS[m].includes(id); row.inert = !on; row.classList.toggle('open', on); }
     fld('password').autocomplete = m === 'login' ? 'current-password' : 'new-password';
     if (!keepMsg) acctMsg.textContent = '';
   };
@@ -2239,18 +2328,28 @@ void main(){
   $('acctForgot').addEventListener('click', () => { setMode('forgot'); fld('email').focus(); });
   $('acctToLogin').addEventListener('click', () => { resetting = false; setMode('login'); showAuth(); fld('email').focus(); });
   const TELL = {
-    wrong: 'Wrong e-mail or password.', unconfirmed: 'Confirm your e-mail first: open the link we sent you.', exists: 'This e-mail already has an account. Log in instead.',
-    weak: 'Use at least 8 characters for your password.', expired: 'This link has expired or was already used. Ask for a new one.', busy: 'Too many tries. Wait a minute, then try again.',
-    off: 'Accounts are not switched on yet. Try again later.', network: 'No connection. Check your internet, then try again.', error: 'Something went wrong. Try again.' };
+    // a Google account has no password: both say where to go instead
+    wrong: 'Wrong e-mail or password. If you signed up with Google, use Continue with Google.', unconfirmed: 'Confirm your e-mail first: open the link we sent you.',
+    exists: 'This e-mail already has an account. Log in, or use Continue with Google.',
+    weak: 'Use at least 8 characters for your password.', same: 'Choose a password different from your old one.', email: 'This e-mail address cannot be used. Check it, or use another one.',
+    expired: 'This link has expired or was already used. Ask for a new one.', busy: 'Too many tries. Wait a minute, then try again.',
+    google: 'Google sign-in did not finish. Try again.', off: 'Accounts are not available right now. Try again later.',
+    network: 'No connection. Check your internet, then try again.', error: 'Something went wrong. Try again.' };
+  const working = on => { busy = on; acct.classList.toggle('busy', on); };
+  // Continue with Google: the page leaves for Google (through Supabase) and comes back to ?code=…
+  $('acctGoogle').addEventListener('click', async () => {
+    if (busy) return; working(true); say('Opening Google…');
+    try { await RH.auth.google(); } catch (err) { working(false); say(TELL[err.code] || TELL.google); }
+  });
   acctForm.addEventListener('submit', async e => {
     e.preventDefault(); if (busy) return;
     const m = acct.dataset.mode, name = fld('name').value.trim(), email = fld('email').value.trim(), pw = fld('password').value, pw2 = fld('password2').value;
     if (m === 'register' && !name) { say('Type your name.'); fld('name').focus(); return; }
-    if (m !== 'reset' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say('Type your e-mail address.'); fld('email').focus(); return; }
-    if (m !== 'forgot' && !pw) { say('Type your password.'); fld('password').focus(); return; }
+    if (!['reset', 'confirm'].includes(m) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say('Type your e-mail address.'); fld('email').focus(); return; }
+    if (!['forgot', 'confirm'].includes(m) && !pw) { say('Type your password.'); fld('password').focus(); return; }
     if ((m === 'register' || m === 'reset') && pw.length < 8) { say(TELL.weak); fld('password').focus(); return; }
     if (m === 'reset' && pw !== pw2) { say('The two passwords are not the same.'); fld('password2').focus(); return; }
-    busy = true; acct.classList.add('busy'); say('Working…');
+    working(true); say('Working…');
     try {
       if (m === 'login') { await RH.auth.login(email, pw); fld('password').value = ''; }
       else if (m === 'register') {
@@ -2258,9 +2357,17 @@ void main(){
         if (r.confirm) { setMode('login', true); fld('email').value = email; say('Almost there: open the link we sent to {0} to confirm your account.', email); }
       }
       else if (m === 'forgot') { await RH.auth.recover(email); setMode('login', true); say('If this e-mail has an account, a link to choose a new password is on its way.'); }
-      else { await RH.auth.setPassword(pw); fld('password').value = fld('password2').value = ''; resetting = false; setMode('login', true); showAuth(); dashNote('Your new password is saved.'); }
-    } catch (err) { say(TELL[err.code] || TELL.error); }
-    finally { busy = false; acct.classList.remove('busy'); }
+      else if (m === 'confirm') { await RH.auth.verify('email', mailLink.hash); acctMsg.textContent = ''; showAuth(); dashNote('Your account is confirmed. Welcome!'); }
+      else {
+        // the e-mailed link is checked only now, so a scanner that opened it first has not used it up
+        if (resetting && mailLink && !RH.auth.user()) {
+          try { await RH.auth.verify('recovery', mailLink.hash); }
+          catch (err) { resetting = false; setMode('forgot', true); fld('password').value = fld('password2').value = ''; say(TELL[['network', 'off', 'busy'].includes(err.code) ? err.code : 'expired']); return; }
+        }
+        await RH.auth.setPassword(pw); fld('password').value = fld('password2').value = ''; resetting = false; setMode('login', true); showAuth(); dashNote('Your new password is saved.');
+      }
+    } catch (err) { say(TELL[err.code] || TELL.error); if (m === 'confirm' && err.code === 'expired') setMode('login', true); }
+    finally { working(false); }
   });
 
   /* ---------- the dashboard: time on the site and results over time, read from RH.progress ---------- */
@@ -2422,23 +2529,39 @@ void main(){
   addEventListener('rh:auth', showAuth);
   addEventListener('hashchange', () => { if (location.hash === '#account') showAuth(); });
   $('dashOut').addEventListener('click', async () => { dashMsg = ''; dashData = null; await RH.auth.logout(); setMode('login'); fld('email').focus(); });
-  let forgetAsk = null;
-  $('dashForget').addEventListener('click', () => {
-    if (forgetAsk) return;
-    const yes = hd('button', 'pill', 'Delete'), no = hd('button', 'pill', 'Cancel'); yes.type = no.type = 'button';
-    forgetAsk = hd('span', 'dash-ask'); forgetAsk.append(hd('span', null, 'Delete every result and minute saved for this account and on this device?'), yes, no);
-    $('dashForget').after(forgetAsk); no.focus();
-    no.onclick = () => { forgetAsk.remove(); forgetAsk = null; $('dashForget').focus(); };
-    yes.onclick = async () => { const ok = await RH.progress.forget(); forgetAsk.remove(); forgetAsk = null; await loadDash(); dashNote(ok ? 'Your saved progress is deleted.' : 'Could not delete it right now. Try again later.'); };
+  // Delete my saved progress, Delete my account: each asks first, in the page, under the two links
+  let asking = null;
+  function confirmFirst(btn, question, yesText, act) {
+    if (asking) return;
+    const yes = hd('button', 'pill', yesText), no = hd('button', 'pill', 'Cancel'); yes.type = no.type = 'button';
+    asking = hd('span', 'dash-ask'); asking.append(hd('span', null, question), yes, no);
+    btn.parentNode.append(asking); no.focus();
+    const close = () => { asking.remove(); asking = null; };
+    no.onclick = () => { close(); btn.focus(); };
+    yes.onclick = async () => { yes.disabled = no.disabled = true; await act(); close(); };
+  }
+  $('dashForget').addEventListener('click', e => confirmFirst(e.currentTarget, 'Delete every result and minute saved for this account and on this device?', 'Delete', async () => {
+    const ok = await RH.progress.forget(); await loadDash(); dashNote(ok ? 'Your saved progress is deleted.' : 'Could not delete it right now. Try again later.');
+  }));
+  // the account is shared with the partner site (data-partner, from the build): deleting it closes it there too
+  $('dashDelete').addEventListener('click', e => {
+    const partner = e.currentTarget.dataset.partner;
+    confirmFirst(e.currentTarget, partner ? 'Delete your account? It is also closed on ' + partner + ', and your saved progress is erased. You cannot undo this.'
+      : 'Delete your account? Your saved progress is erased too. You cannot undo this.', 'Delete my account', async () => {
+      try { await RH.auth.deleteAccount(); dashMsg = ''; dashData = null; setMode('login'); say('Your account is deleted.'); }
+      catch (err) { dashNote(err.code === 'network' ? TELL.network : 'Could not delete your account right now. Try again later, or write to support@revision-hub.fr.'); }
+    });
   });
   let dashRz = 0; addEventListener('resize', () => { clearTimeout(dashRz); dashRz = setTimeout(() => { if (acctView.dataset.auth === 'in' && root.dataset.view === 'account') drawDash(); }, 150); });
   setMode('login');
-  if (acctLink) {
-    const recovery = acctLink[1] === 'recovery';
-    resetting = recovery; setMode(recovery ? 'reset' : 'login', true); say('Working…');
-    RH.auth.verify(recovery ? 'recovery' : 'signup', decodeURIComponent(acctLink[2]))
-      .then(() => { if (recovery) say('Type your new password twice.'); else { showAuth(); dashNote('Your account is confirmed. Welcome!'); } })
-      .catch(err => { resetting = false; setMode(recovery ? 'forgot' : 'login', true); showAuth(); say(TELL[err.code === 'wrong' ? 'expired' : err.code] || TELL.expired); });
+  if (mailLink && mailLink.type === 'recovery') { resetting = true; setMode('reset', true); say('Type your new password twice.'); }
+  else if (mailLink) setMode('confirm');
+  else if (googleBack !== null) {   // back from Google: trade the code for a session, then the dashboard
+    working(true); say('Working…');
+    RH.auth.exchange(googleBack)
+      .then(() => { acctMsg.textContent = ''; showAuth(); })
+      .catch(err => say(TELL[backError === 'otp_expired' ? 'expired' : ['network', 'off', 'busy'].includes(err.code) ? err.code : 'google']))
+      .finally(() => working(false));
   }
   showAuth();
 

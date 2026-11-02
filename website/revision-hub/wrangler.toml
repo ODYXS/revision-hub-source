@@ -11,4 +11,5 @@ database_name = "revision-hub"
 database_id = "a85cb3f3-0e10-4ee6-8bec-7f0583432058"
 
 # Secrets go in the dashboard (Settings > Variables and Secrets, type Secret), never here: GROQ_API_KEY (Ask AI) and
-# REVIEWS_ADMIN_KEY (deleting reviews, 12+ characters); later, for the shared login, RH_AUTH_URL and RH_AUTH_KEY.
+# REVIEWS_ADMIN_KEY (deleting reviews, 12+ characters). The accounts' Supabase address and publishable key need no
+# variable: the build writes them into the functions (SUPABASE_URL, SUPABASE_KEY in build_site.py).

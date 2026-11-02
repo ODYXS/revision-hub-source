@@ -93,7 +93,7 @@ Using the hub means you accept these terms. The hub is free, and you need no acc
 The hub helps you revise. It does not promise any grade or exam result.||Le hub t'aide à réviser. Il ne promet aucune note ni aucun résultat d'examen.
 Ask AI answers come from an AI model and can be wrong. Do not type personal information into it.||Les réponses de « Demander à l'IA » viennent d'un modèle d'IA et peuvent être fausses. N'y écris pas d'informations personnelles.
 Reviews are public as soon as they are posted. Spam, insults and links are removed. Write only what you are happy to see published; your first name is optional.||Les avis sont publics dès leur envoi. Le spam, les insultes et les liens sont retirés. N'écris que ce que tu acceptes de voir publié ; ton prénom est facultatif.
-If you have an account, keep your password to yourself. You can delete your saved progress at any time from your dashboard.||Si tu as un compte, garde ton mot de passe pour toi. Tu peux supprimer ta progression enregistrée à tout moment depuis ton tableau de bord.
+If you have an account, keep your password to yourself. You can delete your saved progress, or your whole account, at any time from your dashboard.||Si tu as un compte, garde ton mot de passe pour toi. Tu peux supprimer ta progression enregistrée, ou ton compte entier, à tout moment depuis ton tableau de bord.
 Do not try to break, overload or copy the hub, its questions or its data.||N'essaie pas de casser, de surcharger ou de copier le hub, ses questions ou ses données.
 The hub can change, pause or stop at any time.||Le hub peut changer, s'interrompre ou s'arrêter à tout moment.
 These terms follow French law.||Ces conditions relèvent du droit français.
@@ -104,11 +104,14 @@ Your question and the conversation so far are sent to Groq, Inc. (United States)
 Reviews||Avis
 Your stars, your text, your first name if you give one and the course are stored with the host and shown to everyone, until the review is removed.||Tes étoiles, ton texte, ton prénom si tu le donnes et le cours sont enregistrés chez l'hébergeur et visibles par tous, jusqu'au retrait de l'avis.
 Accounts||Comptes
-Accounts are not open yet. When they open, your name, e-mail and password will be handled by a separate login service, named on this page: the hub never sees your password. Your results and your time on the site are then kept with the host under an account number, without your name or e-mail, until you delete them.||Les comptes ne sont pas encore ouverts. À leur ouverture, ton nom, ton e-mail et ton mot de passe seront gérés par un service de connexion distinct, nommé sur cette page : le hub ne voit jamais ton mot de passe. Tes résultats et ton temps sur le site seront alors gardés chez l'hébergeur sous un numéro de compte, sans ton nom ni ton e-mail, jusqu'à ce que tu les supprimes.
+Your name, e-mail and password are kept by the login service, Supabase, on its servers in Stockholm (Sweden). Your password goes straight to it: the hub never sees it. Its e-mails to you (to confirm your address or choose a new password) are sent through Gmail (Google). Your results and your time on the site are kept with the host under an account number, without your name or e-mail, until you delete them. Delete my account, on your dashboard, deletes your account and your saved progress.||Ton nom, ton e-mail et ton mot de passe sont gardés par le service de connexion, Supabase, sur ses serveurs de Stockholm (Suède). Ton mot de passe lui est envoyé directement : le hub ne le voit jamais. Ses e-mails (pour confirmer ton adresse ou choisir un nouveau mot de passe) partent par Gmail (Google). Tes résultats et ton temps sur le site sont gardés chez l'hébergeur sous un numéro de compte, sans ton nom ni ton e-mail, jusqu'à ce que tu les supprimes. Supprimer mon compte, sur ton tableau de bord, supprime ton compte et ta progression enregistrée.
+Your name, e-mail and password are kept by the login service, Supabase, on its servers in Stockholm (Sweden). Your password goes straight to it: the hub never sees it. Its e-mails to you (to confirm your address or choose a new password) are sent through Gmail (Google). Your results and your time on the site are kept with the host under an account number, without your name or e-mail, until you delete them. Delete my account, on your dashboard, deletes your account and your saved progress. The same account also works on {0}, the partner site, which keeps its own results.||Ton nom, ton e-mail et ton mot de passe sont gardés par le service de connexion, Supabase, sur ses serveurs de Stockholm (Suède). Ton mot de passe lui est envoyé directement : le hub ne le voit jamais. Ses e-mails (pour confirmer ton adresse ou choisir un nouveau mot de passe) partent par Gmail (Google). Tes résultats et ton temps sur le site sont gardés chez l'hébergeur sous un numéro de compte, sans ton nom ni ton e-mail, jusqu'à ce que tu les supprimes. Supprimer mon compte, sur ton tableau de bord, supprime ton compte et ta progression enregistrée. Le même compte marche aussi sur {0}, le site partenaire, qui garde ses propres résultats.
+Google sign-in||Connexion avec Google
+If you choose Continue with Google, Google gives the login service your name, your e-mail address and your profile picture, and Google knows you signed in to the hub. The hub uses only your name and e-mail.||Si tu choisis Continuer avec Google, Google transmet au service de connexion ton nom, ton adresse e-mail et ta photo de profil, et Google sait que tu l'as utilisé pour te connecter au hub. Le hub n'utilise que ton nom et ton e-mail.
 Hosting and fonts||Hébergement et polices
 The host named in the legal notice receives your IP address to send you the pages and to block abuse, such as too many requests in a minute. The fonts come from Google Fonts, which also receives your IP address.||L'hébergeur nommé dans les mentions légales reçoit ton adresse IP pour t'envoyer les pages et bloquer les abus, comme trop de requêtes en une minute. Les polices viennent de Google Fonts, qui reçoit aussi ton adresse IP.
 Outside the EU||Hors de l'UE
-The host, Groq and Google are based in the United States. The host says it complies with the EU-U.S. Data Privacy Framework.||L'hébergeur, Groq et Google sont établis aux États-Unis. L'hébergeur indique respecter le Data Privacy Framework UE–États-Unis.
+The host, Groq and Google are based in the United States. The host says it complies with the EU-U.S. Data Privacy Framework. Supabase is also based outside the EU, but it keeps the accounts in Sweden.||L'hébergeur, Groq et Google sont établis aux États-Unis. L'hébergeur indique respecter le Data Privacy Framework UE–États-Unis. Supabase est aussi établi hors de l'UE, mais garde les comptes en Suède.
 Your rights||Tes droits
 You can ask to see, correct or delete your data, or object to its use: write to support@revision-hub.fr. You can also complain to the CNIL, the French data protection authority (www.cnil.fr).||Tu peux demander à voir, corriger ou supprimer tes données, ou t'opposer à leur utilisation : écris à support@revision-hub.fr. Tu peux aussi adresser une réclamation à la CNIL, l'autorité française de protection des données (www.cnil.fr).
 © {0} Zadig Colin. The hub's design, code, texts, made-up cases, question banks and generators are protected by copyright. Do not copy or republish them without written permission. Using them to revise, and sharing the hub's link, is welcome.||© {0} Zadig Colin. Le design, le code, les textes, les cas inventés, les banques de questions et les générateurs du hub sont protégés par le droit d'auteur. Ne les copie pas et ne les republie pas sans autorisation écrite. Les utiliser pour réviser et partager le lien du hub, c'est bienvenu.
@@ -119,7 +122,7 @@ MIT licence, by Microsoft. They draw the Word ribbon.||Licence MIT, de Microsoft
 SIL Open Font Licence. They are the hub's fonts.||Licence SIL OFL. Ce sont les polices du hub.
 Nothing is sold today: every part of the hub is free, and no payment can be made.||Rien n'est vendu aujourd'hui : tout le hub est gratuit, et aucun paiement n'est possible.
 Before any paid plan opens, its terms of sale will be published here: the seller's full details, the price, payment, cancellation and your right of withdrawal.||Avant l'ouverture de toute offre payante, ses conditions générales de vente seront publiées ici : l'identité complète du vendeur, le prix, le paiement, la résiliation et ton droit de rétractation.
-Last updated: 31 October 2026||Dernière mise à jour : 31 octobre 2026
+Last updated: 2 November 2026||Dernière mise à jour : 2 novembre 2026
 
 # ---------- Pricing ----------
 Everything on the hub is free today. A Premium Plan is on the way.||Tout le hub est gratuit aujourd'hui. Une offre Premium est en préparation.
@@ -154,6 +157,14 @@ Forgot your password?||Mot de passe oublié ?
 We will e-mail you a link to choose a new one.||Nous t'envoyons par e-mail un lien pour en choisir un nouveau.
 Choose a new password||Choisis un nouveau mot de passe
 Type it twice, then save it.||Tape-le deux fois, puis enregistre-le.
+Confirm your account||Confirme ton compte
+One click and your account is ready.||Un clic et ton compte est prêt.
+Confirm my account||Confirmer mon compte
+Continue with Google||Continuer avec Google
+or||ou
+Opening Google…||Ouverture de Google…
+Your account also works on||Ton compte marche aussi sur
+It is kept by Zadig Colin with Supabase, in the EU. Each site keeps its own progress.||Il est gardé par Zadig Colin chez Supabase, dans l'UE. Chaque site garde sa propre progression.
 Name||Nom
 E-mail||E-mail
 Password||Mot de passe
@@ -172,12 +183,15 @@ Type your new password twice.||Tape ton nouveau mot de passe deux fois.
 Use at least 8 characters for your password.||Utilise au moins 8 caractères pour ton mot de passe.
 The two passwords are not the same.||Les deux mots de passe ne sont pas identiques.
 Working…||Un instant…
-Wrong e-mail or password.||E-mail ou mot de passe incorrect.
+Wrong e-mail or password. If you signed up with Google, use Continue with Google.||E-mail ou mot de passe incorrect. Si ton compte vient de Google, utilise Continuer avec Google.
 Confirm your e-mail first: open the link we sent you.||Confirme d'abord ton e-mail : ouvre le lien que nous t'avons envoyé.
-This e-mail already has an account. Log in instead.||Cet e-mail a déjà un compte. Connecte-toi plutôt.
+This e-mail already has an account. Log in, or use Continue with Google.||Cet e-mail a déjà un compte. Connecte-toi, ou utilise Continuer avec Google.
 This link has expired or was already used. Ask for a new one.||Ce lien a expiré ou a déjà servi. Demandes-en un nouveau.
 Too many tries. Wait a minute, then try again.||Trop d'essais. Attends une minute, puis réessaie.
-Accounts are not switched on yet. Try again later.||Les comptes ne sont pas encore activés. Réessaie plus tard.
+Accounts are not available right now. Try again later.||Les comptes ne sont pas disponibles pour le moment. Réessaie plus tard.
+Google sign-in did not finish. Try again.||La connexion avec Google n'a pas abouti. Réessaie.
+Choose a password different from your old one.||Choisis un mot de passe différent de l'ancien.
+This e-mail address cannot be used. Check it, or use another one.||Cette adresse e-mail ne peut pas être utilisée. Vérifie-la, ou utilise-en une autre.
 No connection. Check your internet, then try again.||Pas de connexion. Vérifie ton internet, puis réessaie.
 Something went wrong. Try again.||Un problème est survenu. Réessaie.
 Almost there: open the link we sent to {0} to confirm your account.||Presque fini : ouvre le lien envoyé à {0} pour confirmer ton compte.
@@ -218,6 +232,11 @@ Mixed test||Test mixte
 Saved to your account: every device you log in on adds up here.||Enregistré dans ton compte : chaque appareil où tu te connectes s'ajoute ici.
 Not synced right now: this shows this device only. It syncs when you are back online.||Pas synchronisé pour l'instant : seul cet appareil est affiché. La synchronisation reprend quand tu es de nouveau en ligne.
 Delete my saved progress||Supprimer ma progression enregistrée
+Delete my account||Supprimer mon compte
+Delete your account? It is also closed on {0}, and your saved progress is erased. You cannot undo this.||Supprimer ton compte ? Il est aussi fermé sur {0}, et ta progression enregistrée est effacée. Impossible de revenir en arrière.
+Delete your account? Your saved progress is erased too. You cannot undo this.||Supprimer ton compte ? Ta progression enregistrée est effacée aussi. Impossible de revenir en arrière.
+Your account is deleted.||Ton compte est supprimé.
+Could not delete your account right now. Try again later, or write to support@revision-hub.fr.||Impossible de supprimer ton compte pour le moment. Réessaie plus tard, ou écris à support@revision-hub.fr.
 Delete every result and minute saved for this account and on this device?||Supprimer tous les résultats et minutes enregistrés pour ce compte et sur cet appareil ?
 Delete||Supprimer
 Your saved progress is deleted.||Ta progression enregistrée est supprimée.

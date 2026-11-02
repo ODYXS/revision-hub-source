@@ -1,18 +1,22 @@
-// Who is calling? The one place on the server that knows the login service: /api/progress asks it, and the shared login
-// (Supabase) is swapped in here. It reads two settings from the host's env:
+// Who is calling? The one place on the server that knows the login service: /api/progress asks it.
+// The login service is Supabase Auth, whose project build_site.py writes here (SUPABASE_URL, SUPABASE_KEY: the
+// publishable key, public by design). The host's env can point elsewhere, and wins when set (only the dev server sets it):
 //   RH_AUTH_URL  the login service's GoTrue API, whose /user answers "whose token is this": Supabase
-//                https://<ref>.supabase.co/auth/v1, Netlify Identity https://<site>/.netlify/identity, the dev server its stand-in
-//   RH_AUTH_KEY  sent as the apikey header when set (Supabase's publishable key)
-// No RH_AUTH_URL: accounts are closed (Cloudflare until the shared login opens).
+//                https://<ref>.supabase.co/auth/v1, the dev server its stand-in at /auth/v1
+//   RH_AUTH_KEY  sent as the apikey header
+// Neither: accounts are closed.
+const SUPABASE = { url: "https://dpmnavzzpdkyjstwenib.supabase.co", key: "sb_publishable_e1Jn1HhB2Kbntyzp4UwJbg_4rHqlZt1" };
 
-export const accountsOpen = env => !!env.RH_AUTH_URL;
+const service = env => env.RH_AUTH_URL ? { url: env.RH_AUTH_URL.replace(/\/$/, ''), key: env.RH_AUTH_KEY || '' }
+  : SUPABASE.url ? { url: SUPABASE.url + '/auth/v1', key: SUPABASE.key } : null;
+export const accountsOpen = env => !!service(env);
 
 // the user behind the request's Bearer token, { id }, or null; nothing but the token is trusted from the browser
 export async function currentUser(req, env) {
-  const h = req.headers.get('authorization') || '';
-  if (!accountsOpen(env) || !/^Bearer [\w.-]{10,4096}$/.test(h)) return null;
+  const h = req.headers.get('authorization') || '', s = service(env);
+  if (!s || !/^Bearer [\w.-]{10,4096}$/.test(h)) return null;
   try {
-    const r = await fetch(env.RH_AUTH_URL.replace(/\/$/, '') + '/user', { headers: Object.assign({ authorization: h }, env.RH_AUTH_KEY ? { apikey: env.RH_AUTH_KEY } : null) });
+    const r = await fetch(s.url + '/user', { headers: Object.assign({ authorization: h }, s.key ? { apikey: s.key } : null) });
     if (!r.ok) return null;
     const u = await r.json();
     return u && typeof u.id === 'string' && /^[\w-]{6,64}$/.test(u.id) ? { id: u.id } : null;

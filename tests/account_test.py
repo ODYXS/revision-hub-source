@@ -1,6 +1,8 @@
-"""Accounts and the dashboard, on the dev server's stand-in for Netlify Identity: register (a confirmation e-mail), log in only
-once confirmed, the e-mailed link confirms and opens the dashboard, results recorded on a course page reach the account and
-come back on another device, log out, a forgotten password, /api/progress refuses without a login, phones, French."""
+"""Accounts and the dashboard, on the dev server's stand-in for Supabase Auth (/auth/v1): register (a confirmation e-mail),
+log in only once confirmed, the e-mailed link opens Confirm my account (nothing is used on load), results recorded on a course
+page reach the account and come back on another device, log out (this session only), a forgotten password (the link is
+checked only on submit), Continue with Google (PKCE: the code in the address, the verifier, Cancel), the errors, the
+partner notice, /api/progress refuses without a login, phones, French."""
 import os, sys, asyncio, json
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 BASE = os.environ.get('BASE', 'http://localhost:8766/')
@@ -21,14 +23,24 @@ async def submit(p, mode, **f):
     await p.click('#acctForm .acct-go'); await p.wait_for_timeout(500)
     return await p.inner_text('#acctMsg')
 
-async def mail(p, email): return await p.evaluate(f"fetch('/.netlify/identity/__mail?email={email}').then(r => r.json())")
+async def mail(p, email): return await p.evaluate(f"fetch('/auth/v1/__mail?email={email}').then(r => r.json())")
+async def log(p): return await p.evaluate("fetch('/auth/v1/__log').then(r => r.json())")
+# an e-mailed link, opened as a new page (a query before the # makes the browser load it, not just scroll)
+async def open_link(p, link, n, wait=1500): await p.goto(link.replace('/#', f'/?x={n}#')); await p.wait_for_timeout(wait)
+VIS = "[...document.querySelectorAll('#acctCard .swap > *')].filter(e => getComputedStyle(e).visibility === 'visible' && +getComputedStyle(e).opacity > 0.5).map(e => e.textContent)"
+STATE = "[location.search, location.hash, document.getElementById('account').dataset.auth, document.getElementById('acctCard').dataset.mode, document.getElementById('acctMsg').textContent, localStorage.getItem('rh-pkce-v1')]"
+# the card inside the screen; the Google button (when its row is open) inside the card, on one line
+FIT = """(() => { const c = document.getElementById('acctCard').getBoundingClientRect(), g = document.getElementById('acctGoogle').getBoundingClientRect();
+  return [document.documentElement.scrollWidth - innerWidth, c.left >= 0 && c.right <= innerWidth,
+    !document.getElementById('acctGoogleRow').classList.contains('open') || (g.left >= c.left && g.right <= c.right && Math.round(g.height) === 48)]; })()"""
+CONFIRMED = "(e => fetch('/auth/v1/token?grant_type=password', { method: 'POST', headers: { apikey: 'sb_publishable_dev', 'content-type': 'application/json' }, body: JSON.stringify({ email: e, password: 'a-good-password' }) }).then(r => r.json()).then(b => b.error_code || 'ok'))"
 
 async def flow(b):
     p = await page(b)
     await p.goto(BASE + '#account'); await p.wait_for_timeout(1400)
     ok(await p.get_attribute('#account', 'data-auth') == 'out' and await p.locator('#acctCard').is_visible() and not await p.locator('#dash').is_visible(), 'logged out: the log-in card, no dashboard')
-    VIS = "[...document.querySelectorAll('#acctCard .swap > *')].filter(e => getComputedStyle(e).visibility === 'visible' && +getComputedStyle(e).opacity > 0.5).map(e => e.textContent)"
     ok(await p.evaluate(VIS) == ['Welcome back', 'Log in to see your progress on every course.', 'Password', 'Log in'], f'log in: its title, line, password label and button show {await p.evaluate(VIS)}')
+    ok(await p.evaluate(FIT) == [0, True, True], f'1280 px: the card and Continue with Google fit {await p.evaluate(FIT)}')
     await p.click('#acctMode [data-mode=register]'); await p.wait_for_timeout(700)
     ok(await p.evaluate(VIS) == ['Create your account', 'Your results and your time on the site, in one place.', 'Password', 'Create account'], f'register: its title, line, password label and button show {await p.evaluate(VIS)}')
     await p.click('#acctMode [data-mode=login]'); await p.wait_for_timeout(300)
@@ -39,11 +51,19 @@ async def flow(b):
     m = await submit(p, 'login', email='ana@example.test', password='a-good-password')
     ok('Confirm your e-mail first' in m, f'log in before confirming: told to confirm ({m!r})')
     m = await submit(p, 'register', name='Ana Test', email='ana@example.test', password='a-good-password')
-    ok('already has an account' in m, f'register twice: told to log in ({m!r})')
-    # the confirmation link from the e-mail: confirmed, logged in, the dashboard
+    ok('Almost there' in m, f'register again before confirming: the e-mail is sent again ({m!r})')
+    signups = [e for e in await log(p) if e['op'] == 'signup']
+    ok(signups and all(e['redirect_to'] == BASE for e in signups), f'register asks Supabase to link back to the hub {signups[-1:]}')
+    # the e-mailed link: Confirm my account, nothing used on load
     link = await mail(p, 'ana@example.test')
-    await p.goto(BASE + '?x=1' + link); await p.wait_for_timeout(1800)
-    ok(await p.evaluate('location.hash') == '#account' and await p.get_attribute('#account', 'data-auth') == 'in' and 'confirmed' in await p.inner_text('#dashSync'), 'the e-mailed link confirms the account and opens the dashboard')
+    ok(link.startswith(BASE + '#token_hash=') and link.endswith('&type=email'), f'the e-mail links to the hub with a token hash ({link[:60]}…)')
+    await open_link(p, link, 1)
+    r = await p.evaluate(STATE)
+    ok(r[1] == '#account' and r[2] == 'out' and r[3] == 'confirm' and await p.evaluate(VIS) == ['Confirm your account', 'One click and your account is ready.', 'Confirm my account'],
+       f'the link opens Account on Confirm your account, taken out of the address {r[:4]} {await p.evaluate(VIS)}')
+    ok(await p.evaluate(CONFIRMED + "('ana@example.test')") == 'email_not_confirmed', 'opening the link does not confirm the account (a mail scanner cannot use it up)')
+    await p.click('#acctForm .acct-go'); await p.wait_for_timeout(1500)
+    ok(await p.get_attribute('#account', 'data-auth') == 'in' and 'confirmed' in await p.inner_text('#dashSync'), 'Confirm my account: confirmed, and the dashboard opens with the welcome')
     ok('Ana Test' in await p.inner_text('#dashWho') and 'No results yet' in await p.inner_text('#dashRes'), 'dashboard: the name, and no results yet')
     # a result recorded on a course page reaches the account
     await p.goto(BASE + 'accounting.html#overview'); await p.wait_for_timeout(700)
@@ -62,40 +82,151 @@ async def flow(b):
     ok(d[0] == 'AT' and d[1] == 30 and d[2] >= 2 and d[3].endswith('in 14 days') and d[4] == [['FA', '75%', '1 result · best score 75%'], ['W', '742 / 1000', '1 result · best score 742']], f'dashboard: the initials, the 30 days, the tile lines, the total, each course\'s badge, latest score and record {d}')
     await p.evaluate("RH.progress.record({ course: 'fa', mode: 'mcq', score: 18, max: 20 })")
     await p.reload(); await p.wait_for_timeout(1500)
-    ok((await p.inner_text('.dash-course >> nth=0 >> .dash-delta')).replace('\u2212', '-') == '+15 pts' and 'Latest: MCQ' in await p.inner_text('.dash-course >> nth=0 >> .dash-when'), 'dashboard: a second MCQ shows how the score moved (+15 pts)')
+    ok((await p.inner_text('.dash-course >> nth=0 >> .dash-delta')).replace('−', '-') == '+15 pts' and 'Latest: MCQ' in await p.inner_text('.dash-course >> nth=0 >> .dash-when'), 'dashboard: a second MCQ shows how the score moved (+15 pts)')
     # another device: the account brings the results back
     await p.evaluate("localStorage.removeItem('rh-history-v1')"); await p.reload(); await p.wait_for_timeout(1500)
     ok(await p.locator('.dash-course').count() == 2 and 'Saved to your account' in await p.inner_text('#dashSync'), 'a device with nothing saved gets the results from the account')
-    # log out, then a wrong password, then the right one
-    await p.click('#dashOut'); await p.wait_for_timeout(300)
+    # an expired access token is refreshed (Supabase's refresh tokens: JSON, ?grant_type=refresh_token)
+    await p.evaluate("(s => { s.exp = Date.now() - 1000; localStorage.setItem('rh-auth-v1', JSON.stringify(s)); })(JSON.parse(localStorage.getItem('rh-auth-v1')))")
+    t = await p.evaluate("RH.auth.token().then(t => [t, JSON.parse(localStorage.getItem('rh-auth-v1')).exp > Date.now()])")
+    ok(t[0] and t[1], f'an expired access token is refreshed {t}')
+    # log out (this session only), then registering again, a wrong password, the right one
+    await p.click('#dashOut'); await p.wait_for_timeout(400)
     ok(await p.get_attribute('#account', 'data-auth') == 'out' and await p.evaluate("localStorage.getItem('rh-auth-v1')") is None, 'log out: the card again, the session gone')
+    outs = [e['scope'] for e in await log(p) if e['op'] == 'logout']
+    ok(outs and all(s == 'local' for s in outs), f'log out ends this session only (scope=local), so the partner site\'s stays {outs}')
+    m = await submit(p, 'register', name='Ana Test', email='ana@example.test', password='a-good-password')
+    ok('already has an account' in m and 'Continue with Google' in m, f'register again after confirming: told to log in, or to use Google ({m!r})')
     m = await submit(p, 'login', email='ana@example.test', password='wrong-password')
-    ok('Wrong e-mail or password' in m, f'a wrong password ({m!r})')
+    ok('Wrong e-mail or password' in m and 'Continue with Google' in m, f'a wrong password, and the hint for Google accounts ({m!r})')
     await submit(p, 'login', email='ana@example.test', password='a-good-password'); await p.wait_for_timeout(800)
     ok(await p.get_attribute('#account', 'data-auth') == 'in', 'log in: the dashboard')
     await p.click('#dashOut'); await p.wait_for_timeout(300)
-    # a forgotten password: the link, a new password, log in with it
+    # a forgotten password: the link, checked only when the new password is saved
     await p.click('#acctForgot'); await p.wait_for_timeout(200)
     ok(await p.get_attribute('#acctCard', 'data-mode') == 'forgot', 'Forgot your password? opens its form')
     m = await submit(p, 'forgot', email='ana@example.test')
     ok('on its way' in m, f'forgot: the link is on its way ({m!r})')
+    recs = [e for e in await log(p) if e['op'] == 'recover']
+    ok(recs and recs[-1]['redirect_to'] == BASE, f'forgot asks Supabase to link back to the hub {recs[-1:]}')
     link = await mail(p, 'ana@example.test')
-    await p.goto(BASE + '?x=2' + link); await p.wait_for_timeout(1500)
-    ok(await p.get_attribute('#acctCard', 'data-mode') == 'reset' and await p.get_attribute('#account', 'data-auth') == 'out', 'the recovery link asks for a new password')
+    await open_link(p, link, 2); await open_link(p, link, 3)
+    r = await p.evaluate(STATE)
+    ok(r[1] == '#account' and r[2] == 'out' and r[3] == 'reset', f'the recovery link asks for a new password, and opening it twice still works {r[:4]}')
     m = await submit(p, 'reset', password='another-password-2', password2='not-the-same')
     ok('not the same' in m, f'reset: the two passwords must match ({m!r})')
+    m = await submit(p, 'reset', password='a-good-password', password2='a-good-password'); await p.wait_for_timeout(300)
+    ok('different from your old one' in await p.inner_text('#acctMsg') and await p.get_attribute('#acctCard', 'data-mode') == 'reset', f'reset: the old password is refused ({await p.inner_text("#acctMsg")!r})')
     await submit(p, 'reset', password='another-password-2', password2='another-password-2'); await p.wait_for_timeout(800)
     ok(await p.get_attribute('#account', 'data-auth') == 'in' and 'new password is saved' in await p.inner_text('#dashSync'), 'reset: saved, and the dashboard opens')
     await p.click('#dashOut'); await p.wait_for_timeout(300)
+    await open_link(p, link, 4)
+    m = await submit(p, 'reset', password='third-password-3', password2='third-password-3')
+    ok('expired or was already used' in m and await p.get_attribute('#acctCard', 'data-mode') == 'forgot', f'a used reset link: expired, and the forgotten-password form ({m!r})')
     await submit(p, 'login', email='ana@example.test', password='another-password-2'); await p.wait_for_timeout(800)
     ok(await p.get_attribute('#account', 'data-auth') == 'in', 'log in with the new password')
     # delete the saved progress (asked in the page first)
     await p.click('#dashForget'); await p.wait_for_timeout(100)
     await p.click('.dash-ask .pill >> nth=0'); await p.wait_for_timeout(900)
     ok('No results yet' in await p.inner_text('#dashRes') and 'deleted' in await p.inner_text('#dashSync'), 'Delete my saved progress empties the dashboard')
-    # the function refuses without a valid login
-    r = await p.evaluate("Promise.all([fetch('/api/progress').then(r => r.status), fetch('/api/progress', { headers: { authorization: 'Bearer dev.not-a-token' } }).then(r => r.status)])")
-    ok(r == [401, 401], f'/api/progress refuses without a login {r}')
+    # the function refuses without a valid login; the stand-in refuses calls without the apikey header
+    r = await p.evaluate("Promise.all([fetch('/api/progress').then(r => r.status), fetch('/api/progress', { headers: { authorization: 'Bearer dev.not-a-token' } }).then(r => r.status), fetch('/auth/v1/user').then(r => r.status)])")
+    ok(r == [401, 401, 401], f'/api/progress refuses without a login, and the login service without the apikey {r}')
+    await p.context.close()
+
+async def google(b):
+    p = await page(b)
+    await p.goto(BASE + '#account'); await p.wait_for_timeout(1400)
+    ROW = "(id => (r => r ? [r.classList.contains('open'), r.inert] : null)(document.getElementById(id)))"
+    seen = {}
+    for m in ('login', 'register', 'forgot'):
+        if m == 'forgot': await p.click('#acctMode [data-mode=login]'); await p.click('#acctForgot')
+        else: await p.click(f'#acctMode [data-mode={m}]')
+        await p.wait_for_timeout(700); seen[m] = [await p.evaluate(ROW + "('acctGoogleRow')"), await p.evaluate(ROW + "('acctShareRow')")]
+    ok(seen['login'][0] == [True, False] and seen['register'][0] == [True, False] and seen['forgot'][0] == [False, True], f'Continue with Google on the log-in and register cards only {seen}')
+    ok(seen['register'][1] == [True, False] and seen['login'][1] == [False, True] and seen['forgot'][1] == [False, True], f'the partner notice shows under Register only {seen}')
+    await p.click('#acctMode [data-mode=register]'); await p.wait_for_timeout(700)
+    n = await p.evaluate("(e => [e.innerText, e.querySelector('a').href])(document.querySelector('#acctShareRow .acct-note'))")
+    ok('also works on Nexus' in n[0] and 'Supabase, in the EU' in n[0] and n[1] == 'https://nexus-revision.com/', f'the notice names Nexus, linked, and who keeps the account {n}')
+    await p.click('#acctMode [data-mode=login]'); await p.wait_for_timeout(300)
+    st = await p.evaluate("(s => [s.backgroundColor, s.borderTopColor, s.borderTopWidth, s.color, s.fontWeight])(getComputedStyle(document.getElementById('acctGoogle')))")
+    ok(st == ['rgb(255, 255, 255)', 'rgb(116, 119, 117)', '1px', 'rgb(31, 31, 31)', '500'] and await p.locator('#acctGoogle svg path').count() == 4, f"the button follows Google's rules: white, #747775 rim, #1F1F1F medium text, the four-colour G {st}")
+    # Continue with Google: Supabase's /authorize with an S256 challenge, the verifier kept for the way back
+    await p.click('#acctGoogle'); await p.wait_for_url('**/auth/v1/authorize?**')
+    a = (await log(p))[-1]; v = await p.evaluate("JSON.parse(localStorage.getItem('rh-pkce-v1'))")
+    ok(a['op'] == 'authorize' and a['provider'] == 'google' and a['redirect_to'] == BASE and a['method'] == 's256' and len(a['challenge']) == 43 and v and len(v['v']) == 43,
+       f'Continue with Google: /authorize?provider=google, back to the hub, an S256 challenge, the verifier kept {a} {v}')
+    await p.fill('[name=email]', 'gaby@gmail.test'); await p.fill('[name=name]', 'Gaby Google')
+    await p.click('#gContinue'); await p.wait_for_timeout(1800)
+    r = await p.evaluate(STATE)
+    ok(r[0] == '' and r[1] == '#account' and r[2] == 'in' and r[5] is None and await p.evaluate("document.documentElement.dataset.view") == 'account',
+       f'back from Google: no code left in the address, Account open, logged in, the verifier gone {r}')
+    ok('Gaby Google' in await p.inner_text('#dashWho') and json.loads(await p.evaluate("localStorage.getItem('rh-auth-v1')")).keys() >= {'at', 'rt', 'exp', 'id', 'email', 'name'}, 'the dashboard greets the Google name; the session has the usual shape')
+    await p.evaluate("RH.progress.record({ course: 'macro', mode: 'mcq', score: 8, max: 10 })"); await p.wait_for_timeout(600)
+    # again, on a device with nothing saved: the same account, its results
+    await p.click('#dashOut'); await p.wait_for_timeout(300); await p.evaluate("localStorage.removeItem('rh-history-v1')")
+    await p.click('#acctGoogle'); await p.wait_for_url('**/auth/v1/authorize?**'); await p.click('#gContinue'); await p.wait_for_timeout(1800)
+    ok(await p.locator('.dash-course').count() == 1 and 'Saved to your account' in await p.inner_text('#dashSync'), 'a second Google sign-in finds the same account, with its results')
+    # a Google account has no password: logging in with one points to the Google button (found in the live check)
+    await p.click('#dashOut'); await p.wait_for_timeout(300)
+    m = await submit(p, 'login', email='gaby@gmail.test', password='a-good-password')
+    ok('Continue with Google' in m, f'a password on a Google account: told to use Continue with Google ({m!r})')
+    # Cancel at Google: back with ?error=…#error=…
+    await p.click('#acctGoogle'); await p.wait_for_url('**/auth/v1/authorize?**'); await p.click('#gCancel'); await p.wait_for_timeout(1500)
+    r = await p.evaluate(STATE)
+    ok(r[0] == '' and r[1] == '#account' and r[2] == 'out' and 'Google sign-in did not finish' in r[4] and r[5] is None, f'Cancel at Google: the address cleaned, Account says so {r}')
+    # a code with no verifier on this device (another browser), and a code Supabase does not know: other parameters stay
+    await p.goto(BASE + '?code=abc'); await p.wait_for_timeout(1500)
+    r = await p.evaluate(STATE)
+    ok(r[0] == '' and r[1] == '#account' and 'Google sign-in did not finish' in r[4], f'a code without its verifier: the Google message {r}')
+    await p.evaluate("localStorage.setItem('rh-pkce-v1', JSON.stringify({ v: 'x'.repeat(43), t: Date.now() }))")
+    await p.goto(BASE + '?pricing&code=not-a-code'); await p.wait_for_timeout(1500)
+    r = await p.evaluate(STATE)
+    ok(r[0] == '?pricing' and r[1] == '#account' and 'Google sign-in did not finish' in r[4] and r[5] is None, f'an unknown code: the Google message, ?pricing kept, the verifier used once {r}')
+    # an e-mailed link that Supabase itself refused comes back as #error=…&error_code=otp_expired: the expired message
+    await p.goto(BASE + '?x=7#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired'); await p.wait_for_timeout(1500)
+    r = await p.evaluate(STATE)
+    ok(r[0] == '?x=7' and r[1] == '#account' and 'expired or was already used' in r[4], f'a link Supabase refused: the expired message, the address cleaned {r}')
+    await p.context.close()
+
+async def delete_account(b):
+    p = await page(b)
+    await p.goto(BASE + '#account'); await p.wait_for_timeout(1200)
+    await submit(p, 'register', name='Del Test', email='del@example.test', password='a-good-password')
+    await open_link(p, await mail(p, 'del@example.test'), 8); await p.click('#acctForm .acct-go'); await p.wait_for_timeout(1500)
+    await p.evaluate("RH.progress.record({ course: 'fa', mode: 'mcq', score: 10, max: 20 })"); await p.wait_for_timeout(600)
+    sent = []
+    p.on('request', lambda r: sent.append((r.method, r.url.replace(BASE, '/'))) if (r.method == 'DELETE' and '/api/progress' in r.url) or '/rest/v1/' in r.url else None)
+    await p.click('#dashDelete'); await p.wait_for_timeout(200)
+    q = await p.inner_text('.dash-ask')
+    ok('also closed on Nexus' in q and 'cannot undo' in q and 'Delete my account' in q, f'Delete my account asks first, and says it closes on Nexus too ({q!r})')
+    await p.click('.dash-ask .pill >> nth=1'); await p.wait_for_timeout(200)
+    ok(await p.locator('.dash-ask').count() == 0 and await p.get_attribute('#account', 'data-auth') == 'in' and await p.evaluate("document.activeElement.id") == 'dashDelete' and not sent,
+       'Cancel: nothing is deleted, focus back on the link')
+    await p.click('#dashDelete'); await p.wait_for_timeout(200)
+    await p.click('.dash-ask .pill >> nth=0'); await p.wait_for_timeout(1200)
+    r = await p.evaluate(STATE)
+    ok(r[2] == 'out' and r[3] == 'login' and 'Your account is deleted' in r[4] and await p.evaluate("localStorage.getItem('rh-auth-v1')") is None, f'deleted: logged out, the card says so {r}')
+    ok([m for m, u in sent] == ['DELETE', 'POST'] and sent[0][1].startswith('/api/progress') and sent[1][1] == '/rest/v1/rpc/delete_my_account',
+       f'the saved progress first (it needs the account), then the account through delete_my_account {sent}')
+    m = await submit(p, 'login', email='del@example.test', password='a-good-password')
+    ok('Wrong e-mail or password' in m, f'the account is gone: its password no longer logs in ({m!r})')
+    # the SQL function was never created in Supabase: the account stays, and the page says so
+    await submit(p, 'register', name='No Del', email='nodelete@example.test', password='a-good-password')
+    await open_link(p, await mail(p, 'nodelete@example.test'), 9); await p.click('#acctForm .acct-go'); await p.wait_for_timeout(1500)
+    await p.click('#dashDelete'); await p.wait_for_timeout(200); await p.click('.dash-ask .pill >> nth=0'); await p.wait_for_timeout(1200)
+    ok(await p.get_attribute('#account', 'data-auth') == 'in' and 'Could not delete your account' in await p.inner_text('#dashSync'), f"no delete function in Supabase: still logged in, told so ({await p.inner_text('#dashSync')!r})")
+    await p.context.close()
+
+async def errors(b):
+    p = await page(b)
+    await p.goto(BASE + '#account'); await p.wait_for_timeout(1200)
+    m = await submit(p, 'register', name='Rae', email='x-ratelimit@example.test', password='a-good-password')
+    ok('Too many tries' in m, f'Supabase refuses to send more e-mails: too many tries ({m!r})')
+    m = await submit(p, 'register', name='Rae', email='outage@example.test', password='a-good-password')
+    ok('not available right now' in m, f'the login service is down (a paused project): not available ({m!r})')
+    m = await submit(p, 'login', email='outage@example.test', password='a-good-password')
+    ok('not available right now' in m, f'log in while it is down: not available ({m!r})')
     await p.context.close()
 
 async def time_counted(b):
@@ -112,26 +243,43 @@ async def phones_and_french(b):
     for w in (390, 360):
         p = await page(b, w, 800)
         await p.goto(BASE + '#account'); await p.wait_for_timeout(1200)
+        f = await p.evaluate(FIT); await p.click('#acctMode [data-mode=register]'); await p.wait_for_timeout(700); f2 = await p.evaluate(FIT)
+        ok(f == [0, True, True] and f2 == [0, True, True], f'{w} px: the log-in and register cards and Continue with Google fit {f} {f2}')
         await submit(p, 'register', name='Phone', email=f'p{w}@example.test', password='a-good-password')
-        await p.goto(BASE + '?x=3' + await mail(p, f'p{w}@example.test')); await p.wait_for_timeout(1500)
+        await open_link(p, await mail(p, f'p{w}@example.test'), 5)
+        f = await p.evaluate(FIT)
+        ok(await p.get_attribute('#acctCard', 'data-mode') == 'confirm' and f == [0, True, True], f'{w} px: the confirm card fits {f}')
+        await p.click('#acctForm .acct-go'); await p.wait_for_timeout(1500)
         await p.evaluate("RH.progress.record({ course: 'excel', mode: 'mcq', score: 600, max: 1000 })"); await p.reload(); await p.wait_for_timeout(1500)
         r = await p.evaluate("[document.documentElement.scrollWidth - innerWidth, (a => a.scrollWidth - a.clientWidth)(document.getElementById('account')), [...document.querySelectorAll('.dash svg')].every(s => s.getBoundingClientRect().right <= innerWidth + 1)]")
         ok(r[0] <= 0 and r[1] <= 0 and r[2], f'dashboard {w} px: nothing runs off the screen {r}')
         await p.context.close()
     p = await page(b, lang='fr')
     await p.goto(BASE + '#account'); await p.wait_for_timeout(1400)
-    ok('Mot de passe oublié' in await p.inner_text('#acctCard'), 'French: the card')
+    t = await p.inner_text('#acctCard')
+    ok('Mot de passe oublié' in t and 'Continuer avec Google' in t and (await p.inner_text('.acct-or')).strip() == 'ou', 'French: the card, Continue with Google and its "or"')
+    await p.click('#acctMode [data-mode=register]'); await p.wait_for_timeout(700)
+    ok('Ton compte marche aussi sur Nexus' in await p.inner_text('#acctShareRow'), f"French: the partner notice ({await p.inner_text('#acctShareRow')!r})")
     await submit(p, 'register', name='Lea', email='lea@example.test', password='a-good-password'); await p.wait_for_timeout(300)
     ok('Presque fini' in await p.inner_text('#acctMsg'), 'French: the confirmation message')
-    await p.goto(BASE + '?x=4' + await mail(p, 'lea@example.test')); await p.wait_for_timeout(1700)
+    await open_link(p, await mail(p, 'lea@example.test'), 6, 1700)
+    ok(await p.evaluate(VIS) == ['Confirme ton compte', 'Un clic et ton compte est prêt.', 'Confirmer mon compte'], f'French: the confirm card {await p.evaluate(VIS)}')
+    await p.click('#acctForm .acct-go'); await p.wait_for_timeout(1500)
     t = await p.inner_text('#dash')
-    ok('Ta progression' in t and 'Temps sur le site' in t and 'Bienvenue' in t, 'French: the dashboard')
+    ok('Ta progression' in t and 'Temps sur le site' in t and 'Bienvenue' in t and 'Supprimer mon compte' in t, 'French: the dashboard, Delete my account included')
+    await p.click('#dashDelete'); await p.wait_for_timeout(300)
+    q = await p.inner_text('.dash-ask')
+    ok('Il est aussi fermé sur Nexus' in q and 'Annuler' in q, f'French: the question before deleting the account ({q!r})')
+    await p.click('.dash-ask .pill >> nth=1'); await p.wait_for_timeout(200)
+    await p.click('#dashOut'); await p.wait_for_timeout(300)
+    await p.goto(BASE + '?code=zzz'); await p.wait_for_timeout(1700)
+    ok('La connexion avec Google' in await p.inner_text('#acctMsg'), f"French: the Google message ({await p.inner_text('#acctMsg')!r})")
     await p.context.close()
 
 async def main():
     async with async_playwright() as pw:
         b = await pw.chromium.launch()
-        for t in (flow, time_counted, phones_and_french):
+        for t in (flow, google, delete_account, errors, time_counted, phones_and_french):
             if os.environ.get('ONLY') and t.__name__ not in os.environ['ONLY']: continue
             await t(b)
         await b.close()

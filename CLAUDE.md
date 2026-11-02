@@ -6,7 +6,8 @@ These are free revision websites for the EDHEC BBA1 courses, made by Zadig Colin
   on Cloudflare, attached to the Pages project as a custom domain; live since 2 November; `www.revision-hub.fr` to be added
   the same way). The old address, https://midterms-revison.netlify.app/ (really spelled "revison"), still shows the last
   Netlify version until it is redirected. The site's contact address (the Email button, the legal notice, data rights) is
-  **support@revision-hub.fr**, an IONOS mailbox: its mail records (2 MX, the SPF TXT, CNAMEs `_dmarc`, `s1-ionos._domainkey`,
+  **support@revision-hub.fr**, an IONOS forwarding address (to the user's Gmail; it has no mailbox, so nothing can send
+  from it): its mail records (2 MX, the SPF TXT, CNAMEs `_dmarc`, `s1-ionos._domainkey`,
   `s2-ionos._domainkey`, `autodiscover`, all DNS only) must stay in Cloudflare's DNS.
 - **Deploy:** **Cloudflare Pages** deploys `website/revision-hub/`, the build output, which is committed in this repo
   (`ODYXS/revision-hub-source`): every push to `main` that changes that folder is a production deploy. See "Deploying".
@@ -17,7 +18,7 @@ These are free revision websites for the EDHEC BBA1 courses, made by Zadig Colin
 
 | Page | Site | Course |
 |---|---|---|
-| `index.html` | Revision Hub | Landing page: the course carousel (Political Science, Financial Accounting, Business Software, Macroeconomics; Business Software's Enter course opens the Word / Excel view, `#software`; Macroeconomics opens macro.html), Review & Contact (reviews, notes, share, contact, copyright, and Legal information: the `#legal` view with the legal notice, terms, data and copyright; keep it true to what the code does), Pricing (Entry Plan free, its list left out for now; Premium Plan 5.99€ a month, all taxes included; nothing is billed yet. **Closed to visitors since 2 November 2026** while the user and partners work on it: its link reads "Coming soon" like Back to Main; an address with `?pricing` opens it for the tab, e.g. `/?pricing#pricing`; `PRICING_OPEN` in `hub/hub.js` reopens it), Account (log in, register, forgotten password through Netlify Identity; logged in, the progress dashboard), Back to Main (not active yet), English / French |
+| `index.html` | Revision Hub | Landing page: the course carousel (Political Science, Financial Accounting, Business Software, Macroeconomics; Business Software's Enter course opens the Word / Excel view, `#software`; Macroeconomics opens macro.html), Review & Contact (reviews, notes, share, contact, copyright, and Legal information: the `#legal` view with the legal notice, terms, data and copyright; keep it true to what the code does), Pricing (Entry Plan free, its list left out for now; Premium Plan 5.99€ a month, all taxes included; nothing is billed yet. **Closed to visitors since 2 November 2026** while the user and partners work on it: its link reads "Coming soon" like Back to Main; an address with `?pricing` opens it for the tab, e.g. `/?pricing#pricing`; `PRICING_OPEN` in `hub/hub.js` reopens it), Account (log in, register, Continue with Google, forgotten password through Supabase Auth, shared with Nexus; logged in, the progress dashboard), Back to Main (not active yet), English / French |
 | `ccs.html` | (hidden for now) | Composition & Communication Skills: still built and online by link; its hub card is now Political Science ("Work in progress for now"). Tabs: Overview, Learn, Flashcards, Quiz & mock MCQ, Essay trainer |
 | `sgc.html` | (hidden for now) | Societal and Global Challenges: still built and online by link; its hub card is now Business Software |
 | `word.html` | Word | Business Software, TOSA training for Word: Overview, Cases (placeholder for now), MCQ, Exam. MCQ and Exam: 35 adaptive TOSA questions; the tasks open in a Word built for the site (w1/w2: Word's title bar, ribbon with Fluent icons, File backstage, ruler, status bar, right-click menu, Font / Paragraph / Zoom dialogs), "find the command" in the same Word |
@@ -49,7 +50,7 @@ You need Python 3.10+ and Node.js 22.13+ on PATH (the dev server's D1 stand-in u
 build_site.py          the build: concatenates each site's head + JS files into one page, adds shared blocks
 base/                  the shared look of every page: base.css (tokens, liquid glass, pills, docks, Night/Day, right/wrong
                        feedback, motion) and base.js (window.RH: theme, Night/Day control, dock bubble, RH.shell, page transitions);
-                       progress.js (RH.auth: Netlify Identity's API, `off` on Cloudflare; RH.progress: results and time on
+                       progress.js (RH.auth: Supabase Auth's API, Google sign-in included; RH.progress: results and time on
                        the site, synced to the account)
 hub_template.html      the hub page ({{UPDATED}} = build date; {{HUB_CSS}} / {{HUB_JS}} = hub/hub.css and hub/hub.js; {{ICON}} =
                        hub/icon.svg, the tab icon: a glass R, centred, on the night room, inlined as a data: URL)
@@ -118,7 +119,7 @@ nothing of the other layout is left behind) and clears only those. Each build al
     `bs-word-v1`, `bs-excel-v1`, `macro-lab-v1`.
   - **Never rename these keys**, or students lose their progress. Add new fields with defaults instead.
   - Other keys: `fb-v1` (review state; old survey fields may linger, unused), `ask-ai-v1` (daily AI count), `rh-theme-v1` (Night/Day), `rh-hub-v1` (the course last entered,
-    the hub opens on it), `rh-auth-v1` (the Identity session), `rh-history-v1` (results and time on the site, for the dashboard); in
+    the hub opens on it), `rh-auth-v1` (the login session), `rh-pkce-v1` (Continue with Google: the PKCE verifier until Google comes back), `rh-history-v1` (results and time on the site, for the dashboard); in
     sessionStorage `rh-enter-v1` (page transitions) and `rh-preview-v1` (`pricing`: the Pricing preview, set by `?pricing`).
 - **Theme:** one Night/Day choice for the whole site, `rh-theme-v1` = `night` or `day` (none: follow the system), applied as `data-mood` on `<html>`.
   On a first visit, a course's old `S.theme` (`light`/`dark`) seeds it; `S.theme` stays saved untouched. Keep both moods working.
@@ -230,21 +231,37 @@ notation (C₀, c, s, Yd, APC, APS, Y_R, k = 1 / (1 − c)); chapter 1 of the co
 - **Dev server:** fakes Groq. Questions containing BUSY, FALLBACK, LATEX or BADKEY trigger the test paths.
 
 ### Accounts and the dashboard
-- **Accounts:** the page talks to Netlify Identity's API at `/.netlify/identity` directly (no library): signup with a
-  confirmation e-mail, log in, refresh, recovery e-mail, new password. The e-mails link back to the hub (`#confirmation_token=` /
-  `#recovery_token=`), which opens Account.
-  - **Closed on Cloudflare** until the shared login (Supabase, `docs/superpowers/specs/2026-10-25-shared-login-supabase-design.md`)
-    replaces Identity. There is no `/.netlify` there: `RH.auth` treats a 404 or any answer that is not JSON as `off`, and the
-    Account page says "Accounts are not switched on yet".
-  - On Netlify, accounts work once Identity is switched on (Project configuration › Identity, registration open).
+- **Accounts: Supabase Auth** (design: `docs/superpowers/specs/2026-10-25-shared-login-supabase-design.md`; the dashboard
+  settings, e-mail templates and the partner's rules: `docs/supabase/`). Project `dpmnavzzpdkyjstwenib` (Stockholm, Free plan),
+  shared with the partner site Nexus (`SHARED_LOGIN`); each site keeps its own progress.
+  - `RH.auth` (`base/progress.js`) calls `<SUPABASE_URL>/auth/v1` directly with `fetch` (no supabase-js), the publishable key
+    in an `apikey` header: signup (a confirmation e-mail), log in, refresh, recovery e-mail, new password, log out
+    (`scope=local`, so the partner site's session stays), and **Continue with Google** (Supabase's redirect flow with PKCE:
+    the verifier waits in `rh-pkce-v1`, Google comes back to the hub with `?code=…`, traded at `/token?grant_type=pkce`).
+    On localhost the page calls the dev server's own `/auth/v1`.
+  - The e-mails link back to the hub with `#token_hash=…&type=email` / `…&type=recovery`. Nothing is used on load (mail
+    scanners): the card asks "Confirm my account", and the reset link is checked only when the new password is saved.
+  - `SUPABASE_URL` and `SUPABASE_KEY` (the publishable key, public by design; the secret key is never used) live in
+    `build_site.py`: the build bakes them into the page and into `acct/auth.mjs` (placeholder `{ url: '', key: '' }`). No
+    Cloudflare variable. Empty `SUPABASE_URL`: "Accounts are not available right now" (also said when the project is paused).
+  - The Continue with Google button follows Google's branding rules (white pill, `#747775` rim, the four-colour G, Roboto
+    Medium for its letters only, loaded without blocking the page). Keep it so.
+  - **Delete my account** (dashboard): this site's progress first (`/api/progress` DELETE), then the account through the
+    project's SQL function `delete_my_account` (`POST /rest/v1/rpc/…`, `docs/supabase/delete-account.sql`: deletes the
+    caller only, no secret key). The account is shared with Nexus: the question before deleting says so.
+  - The legal notice's "Your data" names Supabase (Stockholm), Gmail (it sends the account e-mails) and what Google shares:
+    keep it true to the code.
 - **Progress:** `/api/progress` (GET, POST to merge a device's history, DELETE). It keeps one entry per user id (D1 table
   `progress`, or the Blobs store `progress`): results and minutes, no e-mail or name. Results merge by id; time is kept per
   device and per day (the larger count wins), then added up. 60 requests/min per IP.
 - **The user check, `currentUser(request, env)` in `acct/auth.mjs`,** is the one place that knows the login service. It asks
-  `RH_AUTH_URL + '/user'` (a GoTrue API: Supabase `https://<ref>.supabase.co/auth/v1`, Netlify Identity `/.netlify/identity`)
-  with the caller's Bearer token, and `RH_AUTH_KEY` as the `apikey` header when set. No `RH_AUTH_URL` (Cloudflare today):
-  `/api/progress` answers 503 `off`; a token that is not a valid user: 401. The Netlify wrapper sets `RH_AUTH_URL` to the site's own Identity.
-- **Dev server:** stands in for Identity (and points `RH_AUTH_URL` at it); the e-mailed link is at `/.netlify/identity/__mail?email=…`.
+  `<auth API>/user` with the caller's Bearer token and the `apikey` header: the baked-in Supabase project, unless the env
+  sets `RH_AUTH_URL` (a GoTrue API base, `…/auth/v1`) and `RH_AUTH_KEY` (only the dev server does). Neither: 503 `off`; a
+  token that is not a valid user: 401.
+- **Dev server:** stands in for Supabase Auth at `/auth/v1` (Supabase's formats and error codes), Google included: its
+  `/authorize` serves a page that plays Google (Continue / Cancel). The e-mailed link is at `/auth/v1/__mail?email=…`, what the
+  page asked at `/auth/v1/__log`; an e-mail containing `ratelimit` or `outage` triggers those errors. With `RH_AUTH_URL` and
+  `RH_AUTH_KEY` in its environment it relays `/auth/v1/*` to the real project instead (see `docs/supabase/README.md`).
 
 ### Reviews
 - **Endpoint:** `/api/reviews` (`fb/reviews.mjs`), stored in the D1 table `reviews` (Netlify: the Blobs store `reviews`).
@@ -346,7 +363,7 @@ Both use the `rh-enter-v1` handoff with `lang: true` (the morph adds `vt` and th
 
 ## Ideas discussed, not built (don't build without being asked)
 
-- **Paid "exam pass" / freemium:** Stripe Checkout, plus accounts (Netlify Identity), plus server-gated features. The candidates were more AI questions, AI essay feedback for CCS, all full cases, and unlimited generators.
+- **Paid "exam pass" / freemium:** Stripe Checkout, plus accounts (now on Supabase), plus server-gated features. The candidates were more AI questions, AI essay feedback for CCS, all full cases, and unlimited generators.
   - Payment needs a legal status: micro-entrepreneur in France.
 - **Ads:** these need a custom domain (AdSense refuses `*.netlify.app`; revision-hub.fr now exists) and a certified cookie-consent banner. Expected revenue is tiny.
 - **Copyright caution:** much of the content comes from EDHEC course material. Don't charge for it without permission. Paid features should be original: AI features, the made-up cases, the generators.

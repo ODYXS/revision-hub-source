@@ -231,7 +231,7 @@ button,a{font:inherit;color:inherit}
 .plan .plan-cta:disabled{color:color-mix(in oklab, var(--ink) 74%, transparent);cursor:default;pointer-events:none}   /* a state, not an action, for now */
 @media (max-width:700px){.plans{grid-template-columns:minmax(0,1fr);max-width:400px}.plan{min-height:0}}
 
-/* Account: log in or register on one card drawn like the course cards (accounts are not open yet) */
+/* Account: log in or register (or Continue with Google) on one card drawn like the course cards */
 .acct{--c:var(--accent);width:min(400px,100%);border-radius:30px;padding:16px 20px 20px;display:flex;flex-direction:column;gap:18px;
   background:linear-gradient(160deg, color-mix(in oklab, var(--c) 50%, transparent), transparent 60%), linear-gradient(340deg, color-mix(in oklab, var(--c) 60%, transparent), transparent 55%),
   color-mix(in oklab, var(--c) 18%, var(--room))}
@@ -248,7 +248,7 @@ button,a{font:inherit;color:inherit}
 .swap>*{grid-area:1/1;transition:opacity .4s var(--ease), translate .55s var(--ease), visibility 0s}
 .acct .swap>*{opacity:0;translate:0 6px;filter:blur(3px);visibility:hidden;
   transition:opacity .3s var(--ease), translate .35s var(--ease), filter .3s var(--ease), visibility 0s linear .3s}
-:is(.acct[data-mode="login"] .on-login,.acct[data-mode="register"] .on-register,.acct[data-mode="forgot"] .on-forgot,.acct[data-mode="reset"] .on-reset){opacity:1;translate:0 0;filter:none;visibility:visible;
+:is(.acct[data-mode="login"] .on-login,.acct[data-mode="register"] .on-register,.acct[data-mode="forgot"] .on-forgot,.acct[data-mode="reset"] .on-reset,.acct[data-mode="confirm"] .on-confirm){opacity:1;translate:0 0;filter:none;visibility:visible;
   transition:opacity .5s var(--ease) .12s, translate .7s var(--ease) .12s, filter .5s var(--ease) .12s, visibility 0s}
 .acct-head{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:14px 0 4px}
 .acct-head h2{margin:0;font-family:var(--f-display);font-weight:560;letter-spacing:-.03em;font-size:clamp(1.7rem,3.6vw,2.15rem);line-height:1.05;text-wrap:balance}
@@ -268,6 +268,21 @@ button,a{font:inherit;color:inherit}
 .acct-go{width:100%;height:48px;margin-top:6px}
 .acct-msg{margin:0;text-align:center;font-size:.88rem;color:var(--muted)}
 .acct-msg:empty{display:none}
+/* Continue with Google, to Google's branding rules: white, a 1 px #747775 rim, #1F1F1F Roboto Medium, the G on the left;
+   hover and press lay Google's grey state layer over it. Then an "or" line before the e-mail fields */
+.acct-g{display:flex;flex-direction:column;gap:12px}
+.acct-google{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:48px;padding:0 18px;border:1px solid #747775;border-radius:999px;
+  background:#fff;color:#1f1f1f;font:500 15px/20px Roboto, var(--f-body);letter-spacing:.25px;cursor:pointer;transition:background-color .2s var(--ease)}
+.acct-google svg{width:20px;height:20px;flex:none}
+.acct-google:hover{background:color-mix(in srgb, #303030 8%, #fff)}
+.acct-google:active{background:color-mix(in srgb, #303030 12%, #fff)}
+.acct-google:focus-visible{outline:2px solid color-mix(in oklab, var(--ink) 75%, transparent);outline-offset:2px}
+.acct-or{margin:0;display:flex;align-items:center;gap:12px;color:var(--muted);font:600 .8rem var(--f-display)}
+.acct-or::before,.acct-or::after{content:"";flex:1;height:1px;background:var(--hair)}
+.acct.busy .acct-google{opacity:.6;pointer-events:none}
+/* the shared login, under Create account */
+.acct-note{margin:0;text-align:center;font-size:.82rem;line-height:1.45;color:var(--muted);text-wrap:pretty}
+.acct-note a{color:var(--ink);text-underline-offset:3px}
 
 /* logged out: the card; logged in: the dashboard (the note under them follows) */
 #account[data-auth="out"] .dash,#account[data-auth="in"] .acct,#account[data-auth="out"] .on-in,#account[data-auth="in"] .on-out{display:none}

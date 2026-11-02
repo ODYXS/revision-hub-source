@@ -14,11 +14,11 @@ This folder is the whole project:
 
 **Live:** https://revision-hub.fr/ since 2 November 2026: Cloudflare Pages deploys it from this repo (section 3). The old
 address, https://midterms-revison.netlify.app/, still shows the last Netlify version until it redirects (section 3, step 7).
-Contact: support@revision-hub.fr (an IONOS mailbox; its mail records live in Cloudflare's DNS).
+Contact: support@revision-hub.fr (an IONOS forwarding address to your Gmail; its mail records live in Cloudflare's DNS).
 
 | Site | What's in it |
 |---|---|
-| **Revision Hub** (home page) | A liquid-glass room with the course cards in a carousel (Enter course on each). It opens on the course last entered. Night/Day for the whole site, Pricing (Entry Plan free, its list of contents left out until the user writes it; Premium Plan 5.99€ a month; nothing billed yet; closed to visitors since 2 November while you and your partners work on it: the link reads "Coming soon", and `/?pricing#pricing` opens it in that tab) and Account: register, log in and reset a password through Netlify Identity; logged in, a dashboard of MCQ / exam / case results over time and the time spent on the site. "Review & Contact" opens the reviews (average stars, breakdown by star, drifting cards, "Show all"), the three notes, the share button and the contact. |
+| **Revision Hub** (home page) | A liquid-glass room with the course cards in a carousel (Enter course on each). It opens on the course last entered. Night/Day for the whole site, Pricing (Entry Plan free, its list of contents left out until the user writes it; Premium Plan 5.99€ a month; nothing billed yet; closed to visitors since 2 November while you and your partners work on it: the link reads "Coming soon", and `/?pricing#pricing` opens it in that tab) and Account: register, log in, Continue with Google and reset a password, through Supabase Auth (one account also works on Nexus); logged in, a dashboard of MCQ / exam / case results over time and the time spent on the site. "Review & Contact" opens the reviews (average stars, breakdown by star, drifting cards, "Show all"), the three notes, the share button and the contact. |
 | **Composition & Communication Skills** | Today, Learn (the key cards as chapters), flashcards, quiz and a 50-question mock MCQ (only the practice questions written for the site, none taken from the PDFs), essay trainer with thesis builder and timer. |
 | **SGC Loop Lab** (hidden for now) | Still built and online by link; the hub shows "Not available at the moment". Overview, causal diagrams with guided tours, a diagram builder and a loop trainer, key cards, flashcards, drills, quiz and mixed test, a timeline and the poverty lab. |
 | **Word and Excel** (Business Software) | TOSA training: MCQ and Exam of 35 adaptive questions; the tasks open in a Word built for the site (laid out like Microsoft 365 Word) or in Univer, a real spreadsheet, for Excel. Cases are on the way. |
@@ -120,16 +120,24 @@ reviews, account progress) don't run from it.
 | Rate limits (Ask AI 30 a minute per IP) | nothing to set: the functions count in D1 | Works by itself |
 | Free plan | 100,000 function calls a day; D1: 100,000 rows written and 5 million read a day | Past them, Ask AI, reviews and progress stop until midnight UTC; the pages stay online |
 | GoatCounter (visitor stats) | `GOATCOUNTER` in `build_site.py` | Not set up (optional) |
-| Accounts | none until the shared login | Closed |
+| Accounts (Supabase Auth) | `SUPABASE_URL`, `SUPABASE_KEY` in `build_site.py`, baked in by the build; Supabase's own settings in `docs/supabase/README.md` | Open once the branch `claude/supabase-accounts` is deployed |
 
-### Accounts: closed until the shared login
+### Accounts: Supabase Auth, with Google
 
-- Cloudflare has no Netlify Identity, so accounts stay closed until the shared login with the friend's site (Supabase, design
-  in `docs/superpowers/specs/2026-10-25-shared-login-supabase-design.md`) is built. The Account page says "Accounts are not
-  switched on yet. Try again later.", and `/api/progress` refuses every call.
-- When it opens, two secrets connect `/api/progress` to it: `RH_AUTH_URL` (`https://<ref>.supabase.co/auth/v1`) and
-  `RH_AUTH_KEY` (the publishable key). The user check is `acct/auth.mjs`.
-- Each device keeps its own copy of the results, so nothing a student has done is lost while accounts are closed.
+- Built on 2 November on the branch `claude/supabase-accounts` (design:
+  `docs/superpowers/specs/2026-10-25-shared-login-supabase-design.md`). The page talks to Supabase directly; the progress
+  function asks Supabase who the caller is. Both get the project's address and publishable key from the build: nothing to
+  add in Cloudflare.
+- One account also works on Nexus (your yes, 2 November); each site keeps its own progress. What Nexus must do:
+  `docs/supabase/for-nexus.md` (forward it to Christo).
+- Supabase's side (all in `docs/supabase/README.md`): you finished it on 2 November (password length, URL Configuration
+  with Nexus and localhost, Google, and the two e-mail templates from `docs/supabase/`). The account e-mails go out through your Gmail
+  (`zadigcolin76@gmail.com`, an app password named "Supabase Revision Hub"; about 500 a day; revoke it at
+  myaccount.google.com/apppasswords to stop them). Delete my account (on the dashboard) uses one SQL function in
+  Supabase, `docs/supabase/delete-account.sql`, created on 2 November and checked live. If the templates are
+  ever reset, paste them again: Supabase's default links do not work with the hub.
+- The Free plan pauses the project after a week without requests: the Account page then says "Accounts are not available
+  right now", and each device keeps its own results. Restore it from the Supabase dashboard.
 
 ### After the deploy: a five-minute check
 
@@ -137,7 +145,7 @@ reviews, account progress) don't run from it.
 - Ask AI answers a question on a course page.
 - A review can be posted, and it is still there after a reload (that proves the D1 binding).
 - Word and Excel open their MCQ. The Excel task loads Univer, the 13 MB file.
-- Account: the "not switched on" message.
+- Account: register with a real e-mail, open the e-mail, Confirm my account; log out; Continue with Google; log out.
 
 ## 4. Switching to Claude Code (Windows)
 
@@ -164,13 +172,11 @@ Good first prompts:
 
 ## 5. Still open (31 October 2026)
 
-**Shared login with a friend's site (Supabase).** The user chose it on 26 October. The design is
-`docs/superpowers/specs/2026-10-25-shared-login-supabase-design.md`, not yet approved.
-- The user is creating the Supabase project: organisation "EDHEC Revision Website", Free plan, Europe, suggested name
-  `revision-accounts`.
-- Still waiting for the friend's site name and address, and the user's name as the sign-up notice should show it. The user
-  owns the project.
-- Then: approve the design, write the plan, build. Netlify Identity stays off until then.
+**Accounts on Supabase, shared with Nexus, with Google sign-in.** Built on 2 November on the branch
+`claude/supabase-accounts`, **not online yet** (see "Accounts: Supabase Auth, with Google" in section 3). Design approved
+on 2 November: `docs/superpowers/specs/2026-10-25-shared-login-supabase-design.md`. The project: organisation "EDHEC Revision
+Website", ref `dpmnavzzpdkyjstwenib`, Stockholm, Free plan; its settings and e-mail templates are done, and the live check passed
+on 2 November (Google, reset by e-mail, log in, log out; a new e-mail sign-up was not tried live). Left: the deploy with your OK.
 
 **Reviews.** Asked on 25 October, to do after the shared login: reviews only on the hub, only when logged in, one per
 account. Proposed: a second review replaces the first.
@@ -203,8 +209,8 @@ be reached from every page.
   (since 1 November that word also lays the build out for that host).
   The data section only says "the host", so nothing else changes. French law asks for the host's phone: Cloudflare
   publishes one, Netlify does not.
-- Accounts: the page says they are not open yet and that the login service will be named when they open. Name it then
-  (Supabase if the shared login is built).
+- Accounts (2 November): Your data names the login service, Supabase (accounts kept in Stockholm), says what Google shares
+  with it when someone chooses Continue with Google, and that the same account works on Nexus.
 - The joint project: About the project says Revision Hub and a partner site are gathered on one main page, and the legal
   notice that each has its own publisher. The partner is **Nexus** (https://nexus-revision.com/), published by
   Christo Czysz (christo.czysz@edhec.com), as its own legal notice says; his notice names Zadig Colin and this site
@@ -228,8 +234,8 @@ database and give Claude its id, push to `main` (with your OK), create the Pages
   appear at once), and its free plan allows only 1,000 writes a day.
 - The rate limits (Ask AI 30 a minute per IP; posting reviews and progress 60) are counted in D1: Pages Functions have no
   rate-limiting setting, and Cloudflare's firewall rules need a domain of our own.
-- Accounts stay closed: there is no Netlify Identity on Cloudflare. `/api/progress` refuses every call until the shared login
-  sets `RH_AUTH_URL` and `RH_AUTH_KEY`; the user check is one function, `currentUser` in `acct/auth.mjs`.
+- Accounts: Supabase Auth replaces Netlify Identity (2 November); the user check is one function, `currentUser` in
+  `acct/auth.mjs`, which the build gives the Supabase project.
 - The Netlify layout stays available (`LEGAL_HOST = 'netlify'`) until the move is done; then `host/netlify/` and the Netlify
   branches of the build and dev server can go.
 - After the move: push the links to revision-hub.fr (ready since 1 November) once the domain shows the site, and, if wanted, the Netlify reviews copied into D1.

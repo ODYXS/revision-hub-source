@@ -558,20 +558,30 @@ void main(){
     catch (e) { shareMsg.textContent = 'Copy this link: ' + url; }
   });
 
-  // ---------- Account: log in, register, a forgotten password (Netlify Identity through RH.auth); logged in, the dashboard ----------
-  // Netlify's e-mails link back here: #confirmation_token=… confirms a new account, #recovery_token=… lets a new password be chosen
-  const acctLink = /^#(confirmation|recovery)_token=([^&]+)/.exec(location.hash);
-  if (acctLink) history.replaceState(null, '', location.pathname + location.search + '#account');
+  // ---------- Account: log in, register, Continue with Google, a forgotten password (Supabase Auth through RH.auth);
+  // logged in, the dashboard ----------
+  // Supabase's e-mails link back here: #token_hash=…&type=email confirms a new account, …&type=recovery lets a new password
+  // be chosen. Neither is used as the page loads (a mail scanner that opens the link first would use it up): the first
+  // waits for Confirm my account, the second for the new password. Google comes back with ?code=… (or ?error=… and
+  // #error=…). Each is taken out of the address at once, which then opens Account.
+  const linkArgs = new URLSearchParams(location.hash.slice(1)), query = new URLSearchParams(location.search);
+  const mailLink = linkArgs.get('token_hash') ? { hash: linkArgs.get('token_hash'), type: linkArgs.get('type') === 'recovery' ? 'recovery' : 'email' } : null;
+  const googleBack = query.has('code') || query.has('error') || linkArgs.has('error') ? query.get('code') || '' : null;
+  const backError = query.get('error_code') || linkArgs.get('error_code') || '';   // otp_expired: an e-mailed link that Supabase itself refused
+  if (mailLink || googleBack !== null) {
+    const rest = location.search.slice(1).split('&').filter(s => s && !/^(code|error|error_code|error_description)=/.test(s)).join('&');
+    history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + '#account');
+  }
   const acctView = $('account'), acct = $('acctCard'), acctMode = $('acctMode'), acctMsg = $('acctMsg'), acctForm = $('acctForm');
   const fld = n => acctForm.elements[n];
-  const ROWS = { login: ['acctEmailRow', 'acctPassRow'], register: ['acctNameRow', 'acctEmailRow', 'acctPassRow'], forgot: ['acctEmailRow'], reset: ['acctPassRow', 'acctPass2Row'] };
+  const ROWS = { login: ['acctGoogleRow', 'acctEmailRow', 'acctPassRow'], register: ['acctGoogleRow', 'acctNameRow', 'acctEmailRow', 'acctPassRow', 'acctShareRow'], forgot: ['acctEmailRow'], reset: ['acctPassRow', 'acctPass2Row'], confirm: [] };
   let resetting = false, busy = false;
   const say = (m, ...v) => { acctMsg.textContent = ''; requestAnimationFrame(() => { acctMsg.textContent = v.reduce((s, x, i) => s.replace('{' + i + '}', x), m); }); };   // said again on every try
   const setMode = (m, keepMsg) => {
     acct.dataset.mode = m;
     acctMode.classList.toggle('is-2', m === 'register');
     acctMode.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.mode === m)));
-    for (const id of ['acctNameRow', 'acctEmailRow', 'acctPassRow', 'acctPass2Row']) { const on = ROWS[m].includes(id); $(id).inert = !on; $(id).classList.toggle('open', on); }
+    for (const id of ['acctGoogleRow', 'acctNameRow', 'acctEmailRow', 'acctPassRow', 'acctPass2Row', 'acctShareRow']) { const row = $(id); if (!row) continue; const on = ROWS[m].includes(id); row.inert = !on; row.classList.toggle('open', on); }
     fld('password').autocomplete = m === 'login' ? 'current-password' : 'new-password';
     if (!keepMsg) acctMsg.textContent = '';
   };
@@ -583,18 +593,28 @@ void main(){
   $('acctForgot').addEventListener('click', () => { setMode('forgot'); fld('email').focus(); });
   $('acctToLogin').addEventListener('click', () => { resetting = false; setMode('login'); showAuth(); fld('email').focus(); });
   const TELL = {
-    wrong: 'Wrong e-mail or password.', unconfirmed: 'Confirm your e-mail first: open the link we sent you.', exists: 'This e-mail already has an account. Log in instead.',
-    weak: 'Use at least 8 characters for your password.', expired: 'This link has expired or was already used. Ask for a new one.', busy: 'Too many tries. Wait a minute, then try again.',
-    off: 'Accounts are not switched on yet. Try again later.', network: 'No connection. Check your internet, then try again.', error: 'Something went wrong. Try again.' };
+    // a Google account has no password: both say where to go instead
+    wrong: 'Wrong e-mail or password. If you signed up with Google, use Continue with Google.', unconfirmed: 'Confirm your e-mail first: open the link we sent you.',
+    exists: 'This e-mail already has an account. Log in, or use Continue with Google.',
+    weak: 'Use at least 8 characters for your password.', same: 'Choose a password different from your old one.', email: 'This e-mail address cannot be used. Check it, or use another one.',
+    expired: 'This link has expired or was already used. Ask for a new one.', busy: 'Too many tries. Wait a minute, then try again.',
+    google: 'Google sign-in did not finish. Try again.', off: 'Accounts are not available right now. Try again later.',
+    network: 'No connection. Check your internet, then try again.', error: 'Something went wrong. Try again.' };
+  const working = on => { busy = on; acct.classList.toggle('busy', on); };
+  // Continue with Google: the page leaves for Google (through Supabase) and comes back to ?code=…
+  $('acctGoogle').addEventListener('click', async () => {
+    if (busy) return; working(true); say('Opening Google…');
+    try { await RH.auth.google(); } catch (err) { working(false); say(TELL[err.code] || TELL.google); }
+  });
   acctForm.addEventListener('submit', async e => {
     e.preventDefault(); if (busy) return;
     const m = acct.dataset.mode, name = fld('name').value.trim(), email = fld('email').value.trim(), pw = fld('password').value, pw2 = fld('password2').value;
     if (m === 'register' && !name) { say('Type your name.'); fld('name').focus(); return; }
-    if (m !== 'reset' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say('Type your e-mail address.'); fld('email').focus(); return; }
-    if (m !== 'forgot' && !pw) { say('Type your password.'); fld('password').focus(); return; }
+    if (!['reset', 'confirm'].includes(m) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say('Type your e-mail address.'); fld('email').focus(); return; }
+    if (!['forgot', 'confirm'].includes(m) && !pw) { say('Type your password.'); fld('password').focus(); return; }
     if ((m === 'register' || m === 'reset') && pw.length < 8) { say(TELL.weak); fld('password').focus(); return; }
     if (m === 'reset' && pw !== pw2) { say('The two passwords are not the same.'); fld('password2').focus(); return; }
-    busy = true; acct.classList.add('busy'); say('Working…');
+    working(true); say('Working…');
     try {
       if (m === 'login') { await RH.auth.login(email, pw); fld('password').value = ''; }
       else if (m === 'register') {
@@ -602,9 +622,17 @@ void main(){
         if (r.confirm) { setMode('login', true); fld('email').value = email; say('Almost there: open the link we sent to {0} to confirm your account.', email); }
       }
       else if (m === 'forgot') { await RH.auth.recover(email); setMode('login', true); say('If this e-mail has an account, a link to choose a new password is on its way.'); }
-      else { await RH.auth.setPassword(pw); fld('password').value = fld('password2').value = ''; resetting = false; setMode('login', true); showAuth(); dashNote('Your new password is saved.'); }
-    } catch (err) { say(TELL[err.code] || TELL.error); }
-    finally { busy = false; acct.classList.remove('busy'); }
+      else if (m === 'confirm') { await RH.auth.verify('email', mailLink.hash); acctMsg.textContent = ''; showAuth(); dashNote('Your account is confirmed. Welcome!'); }
+      else {
+        // the e-mailed link is checked only now, so a scanner that opened it first has not used it up
+        if (resetting && mailLink && !RH.auth.user()) {
+          try { await RH.auth.verify('recovery', mailLink.hash); }
+          catch (err) { resetting = false; setMode('forgot', true); fld('password').value = fld('password2').value = ''; say(TELL[['network', 'off', 'busy'].includes(err.code) ? err.code : 'expired']); return; }
+        }
+        await RH.auth.setPassword(pw); fld('password').value = fld('password2').value = ''; resetting = false; setMode('login', true); showAuth(); dashNote('Your new password is saved.');
+      }
+    } catch (err) { say(TELL[err.code] || TELL.error); if (m === 'confirm' && err.code === 'expired') setMode('login', true); }
+    finally { working(false); }
   });
 
   /* ---------- the dashboard: time on the site and results over time, read from RH.progress ---------- */
@@ -766,23 +794,39 @@ void main(){
   addEventListener('rh:auth', showAuth);
   addEventListener('hashchange', () => { if (location.hash === '#account') showAuth(); });
   $('dashOut').addEventListener('click', async () => { dashMsg = ''; dashData = null; await RH.auth.logout(); setMode('login'); fld('email').focus(); });
-  let forgetAsk = null;
-  $('dashForget').addEventListener('click', () => {
-    if (forgetAsk) return;
-    const yes = hd('button', 'pill', 'Delete'), no = hd('button', 'pill', 'Cancel'); yes.type = no.type = 'button';
-    forgetAsk = hd('span', 'dash-ask'); forgetAsk.append(hd('span', null, 'Delete every result and minute saved for this account and on this device?'), yes, no);
-    $('dashForget').after(forgetAsk); no.focus();
-    no.onclick = () => { forgetAsk.remove(); forgetAsk = null; $('dashForget').focus(); };
-    yes.onclick = async () => { const ok = await RH.progress.forget(); forgetAsk.remove(); forgetAsk = null; await loadDash(); dashNote(ok ? 'Your saved progress is deleted.' : 'Could not delete it right now. Try again later.'); };
+  // Delete my saved progress, Delete my account: each asks first, in the page, under the two links
+  let asking = null;
+  function confirmFirst(btn, question, yesText, act) {
+    if (asking) return;
+    const yes = hd('button', 'pill', yesText), no = hd('button', 'pill', 'Cancel'); yes.type = no.type = 'button';
+    asking = hd('span', 'dash-ask'); asking.append(hd('span', null, question), yes, no);
+    btn.parentNode.append(asking); no.focus();
+    const close = () => { asking.remove(); asking = null; };
+    no.onclick = () => { close(); btn.focus(); };
+    yes.onclick = async () => { yes.disabled = no.disabled = true; await act(); close(); };
+  }
+  $('dashForget').addEventListener('click', e => confirmFirst(e.currentTarget, 'Delete every result and minute saved for this account and on this device?', 'Delete', async () => {
+    const ok = await RH.progress.forget(); await loadDash(); dashNote(ok ? 'Your saved progress is deleted.' : 'Could not delete it right now. Try again later.');
+  }));
+  // the account is shared with the partner site (data-partner, from the build): deleting it closes it there too
+  $('dashDelete').addEventListener('click', e => {
+    const partner = e.currentTarget.dataset.partner;
+    confirmFirst(e.currentTarget, partner ? 'Delete your account? It is also closed on ' + partner + ', and your saved progress is erased. You cannot undo this.'
+      : 'Delete your account? Your saved progress is erased too. You cannot undo this.', 'Delete my account', async () => {
+      try { await RH.auth.deleteAccount(); dashMsg = ''; dashData = null; setMode('login'); say('Your account is deleted.'); }
+      catch (err) { dashNote(err.code === 'network' ? TELL.network : 'Could not delete your account right now. Try again later, or write to support@revision-hub.fr.'); }
+    });
   });
   let dashRz = 0; addEventListener('resize', () => { clearTimeout(dashRz); dashRz = setTimeout(() => { if (acctView.dataset.auth === 'in' && root.dataset.view === 'account') drawDash(); }, 150); });
   setMode('login');
-  if (acctLink) {
-    const recovery = acctLink[1] === 'recovery';
-    resetting = recovery; setMode(recovery ? 'reset' : 'login', true); say('Working…');
-    RH.auth.verify(recovery ? 'recovery' : 'signup', decodeURIComponent(acctLink[2]))
-      .then(() => { if (recovery) say('Type your new password twice.'); else { showAuth(); dashNote('Your account is confirmed. Welcome!'); } })
-      .catch(err => { resetting = false; setMode(recovery ? 'forgot' : 'login', true); showAuth(); say(TELL[err.code === 'wrong' ? 'expired' : err.code] || TELL.expired); });
+  if (mailLink && mailLink.type === 'recovery') { resetting = true; setMode('reset', true); say('Type your new password twice.'); }
+  else if (mailLink) setMode('confirm');
+  else if (googleBack !== null) {   // back from Google: trade the code for a session, then the dashboard
+    working(true); say('Working…');
+    RH.auth.exchange(googleBack)
+      .then(() => { acctMsg.textContent = ''; showAuth(); })
+      .catch(err => say(TELL[backError === 'otp_expired' ? 'expired' : ['network', 'off', 'busy'].includes(err.code) ? err.code : 'google']))
+      .finally(() => working(false));
   }
   showAuth();
 

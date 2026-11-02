@@ -668,15 +668,23 @@ html.rh[data-mood="day"]{--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;-
   window.RH = { theme, mountThemeControl, mountLangControl, bubble, scrollFades, go, arrival, shell, pick, reduced };
 })();
 /* ================= Accounts and progress (every page) =================
-   RH.auth: accounts through Netlify Identity, talking to its API at /.netlify/identity directly (no library): register
-   (Netlify e-mails a confirmation link), log in, keep the session fresh, reset a forgotten password, log out. The session's
-   tokens are kept in localStorage 'rh-auth-v1'.
+   RH.auth: accounts through Supabase Auth, talking to its API (<project>/auth/v1) directly (no library): register
+   (Supabase e-mails a link to confirm the address), log in, Continue with Google (Supabase's redirect flow with PKCE), keep
+   the session fresh, reset a forgotten password, log out. The session's tokens are kept in localStorage 'rh-auth-v1'.
    RH.progress: what the account dashboard shows. Every MCQ, exam and case finished is recorded (RH.progress.record), and the
    time on the site is counted while a page is visible and in use. Both stay on this device in 'rh-history-v1' (logged in
-   or not); when the student is logged in they are also merged into the account (/api/progress, Netlify Blobs), so the
-   dashboard adds up every device. */
+   or not); when the student is logged in they are also merged into the account (/api/progress, D1), so the dashboard adds
+   up every device. */
 (() => {
-  const ID = '/.netlify/identity', AUTH = 'rh-auth-v1', HIST = 'rh-history-v1';
+  // the Supabase project: build_site.py writes SUPABASE_URL and SUPABASE_KEY (the publishable key, public by design) here.
+  // On localhost the dev server answers at /auth/v1 (its stand-in, or its relay to the real project).
+  const SUPABASE = { url: "https://dpmnavzzpdkyjstwenib.supabase.co", key: "sb_publishable_e1Jn1HhB2Kbntyzp4UwJbg_4rHqlZt1" };
+  const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const API = !/^https?:$/.test(location.protocol) ? '' : LOCAL ? location.origin + '/auth/v1' : SUPABASE.url && SUPABASE.url + '/auth/v1';
+  const REST = API && API.replace(/\/auth\/v1$/, '/rest/v1');   // the project's database API: Delete my account
+  const KEY = SUPABASE.key || 'sb_publishable_dev';
+  const HOME = location.origin + '/';   // where the e-mails and Google bring people back: the hub, which opens Account
+  const AUTH = 'rh-auth-v1', HIST = 'rh-history-v1', PKCE = 'rh-pkce-v1';
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
   const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const drop = k => { try { localStorage.removeItem(k); } catch (e) {} };
@@ -684,61 +692,107 @@ html.rh[data-mood="day"]{--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;-
 
   /* ---------- auth ---------- */
   class AuthError extends Error { constructor(code, msg) { super(msg); this.code = code; } }
-  // GoTrue's messages become codes the page says in its own words
+  // Supabase's error codes become codes the page says in its own words
+  const CODES = {
+    invalid_credentials: 'wrong', email_not_confirmed: 'unconfirmed', user_already_exists: 'exists', email_exists: 'exists',
+    weak_password: 'weak', same_password: 'same', email_address_invalid: 'email',
+    otp_expired: 'expired', bad_jwt: 'expired', session_not_found: 'expired', session_expired: 'expired', refresh_token_not_found: 'expired', refresh_token_already_used: 'expired',
+    flow_state_not_found: 'google', flow_state_expired: 'google', bad_code_verifier: 'google', bad_oauth_callback: 'google', bad_oauth_state: 'google',
+    over_email_send_rate_limit: 'busy', over_request_rate_limit: 'busy',
+    signup_disabled: 'off', email_provider_disabled: 'off', provider_disabled: 'off', email_address_not_authorized: 'off' };
   const codeOf = (status, b) => {
-    const m = String(b.error_description || b.msg || b.message || b.error || '').toLowerCase();
+    const known = CODES[b.error_code || (typeof b.code === 'string' ? b.code : '')];
+    if (known) return known;
+    if (status === 429) return 'busy';
+    const m = String(b.msg || b.message || b.error_description || b.error || '').toLowerCase();
     if (m.includes('not confirmed')) return 'unconfirmed';
     if (m.includes('already') && (m.includes('registered') || m.includes('exists'))) return 'exists';
     if (m.includes('password') && (m.includes('short') || m.includes('weak') || m.includes('length') || m.includes('characters'))) return 'weak';
     if (m.includes('invalid') || m.includes('no user')) return status === 401 || m.includes('token') ? 'expired' : 'wrong';
     if (m.includes('expired') || m.includes('not found')) return 'expired';
-    if (status === 429) return 'busy';
     return 'error';
   };
   async function call(path, opts = {}) {
-    let r; try { r = await fetch(ID + path, opts); } catch (e) { throw new AuthError('network', 'No connection.'); }
-    // no login service here: a 404, or a host that answers with something other than JSON (Cloudflare has no /.netlify)
+    if (!API) throw new AuthError('off', 'No login service here.');
+    opts.headers = Object.assign({ apikey: KEY }, opts.headers);
+    let r; try { r = await fetch(API + path, opts); } catch (e) { throw new AuthError('network', 'No connection.'); }
+    // the service is down or paused: a 5xx, or an answer that is not JSON
     const json = /json/.test(r.headers.get('content-type') || '');
-    if ((r.status === 404 && /^\/(signup|token|recover|settings)/.test(path)) || (r.status !== 204 && !json)) throw new AuthError('off', 'Identity is not switched on.');
+    if (r.status >= 500 || (r.status !== 204 && !json)) throw new AuthError('off', 'The login service is not available.');
     const body = r.status === 204 ? {} : await r.json().catch(() => ({}));
-    if (!r.ok) throw new AuthError(codeOf(r.status, body), body.error_description || body.msg || 'Error');
+    if (!r.ok) throw new AuthError(codeOf(r.status, body), body.msg || body.message || body.error_description || 'Error');
     return body;
   }
-  const form = o => ({ method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(o).toString() });
   const send = (method, o, tok) => ({ method, headers: Object.assign({ 'content-type': 'application/json' }, tok ? { authorization: 'Bearer ' + tok } : {}), body: o ? JSON.stringify(o) : undefined });
+  const back = '?redirect_to=' + encodeURIComponent(HOME);
   const session = () => load(AUTH, null);
   const user = () => { const s = session(); return s && s.at ? { id: s.id, email: s.email, name: s.name } : null; };
   const changed = () => dispatchEvent(new CustomEvent('rh:auth', { detail: { user: user() } }));
   function store(t, u) {
-    const was = session() || {};
-    const s = { at: t.access_token, rt: t.refresh_token, exp: Date.now() + (t.expires_in || 3600) * 1000, id: u ? u.id : was.id, email: u ? u.email : was.email, name: u ? ((u.user_metadata || {}).full_name || '') : was.name };
+    const was = session() || {}, meta = (u && u.user_metadata) || {};
+    const s = { at: t.access_token, rt: t.refresh_token, exp: Date.now() + (t.expires_in || 3600) * 1000, id: u ? u.id : was.id, email: u ? u.email : was.email, name: u ? meta.full_name || meta.name || '' : was.name };
     keep(AUTH, s); return s;
   }
-  async function signIn(t) { const u = await call('/user', { headers: { authorization: 'Bearer ' + t.access_token } }); store(t, u); changed(); sync(true); return user(); }
+  // a session from Supabase (password, e-mailed link, Google): its reply carries the user
+  async function signIn(t) { const u = t.user || await call('/user', { headers: { authorization: 'Bearer ' + t.access_token } }); store(t, u); changed(); sync(true); return user(); }
   let refreshing = null;
   function token() {   // a fresh access token, or null when logged out
     const s = session(); if (!s || !s.at) return Promise.resolve(null);
     if (s.exp - Date.now() > 60000) return Promise.resolve(s.at);
-    if (!refreshing) refreshing = call('/token', form({ grant_type: 'refresh_token', refresh_token: s.rt }))
-      .then(t => store(t).at)
-      .catch(e => { if (e.code !== 'network') { drop(AUTH); changed(); } return null; })
+    if (!refreshing) refreshing = call('/token?grant_type=refresh_token', send('POST', { refresh_token: s.rt }))
+      .then(t => store(t, t.user).at)
+      .catch(e => {
+        // each refresh token is used once: another tab may have just used it and kept the new session
+        const now = session(); if (now && now.at && now.rt !== s.rt) return now.at;
+        if (e.code !== 'network' && e.code !== 'off') { drop(AUTH); changed(); } return null;
+      })
       .finally(() => { refreshing = null; });
     return refreshing;
   }
+  const b64url = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const auth = {
     user, token, AuthError,
-    // registering: Netlify e-mails a link to confirm the address (unless the site confirms by itself: then the student is in)
+    // registering: Supabase e-mails a link to confirm the address. A reply with no identities is an address that already
+    // has a confirmed account (Supabase does not say so openly)
     async signup(name, email, password) {
-      const u = await call('/signup', send('POST', { email, password, data: { full_name: name } }));
-      if (u.confirmed_at) { await auth.login(email, password); return { confirm: false }; }
+      const b = await call('/signup' + back, send('POST', { email, password, data: { full_name: name } }));
+      if (b.access_token) { await signIn(b); return { confirm: false }; }
+      const u = b.user || b;
+      if (Array.isArray(u.identities) && !u.identities.length) throw new AuthError('exists', 'Already registered.');
       return { confirm: true };
     },
-    async login(email, password) { return signIn(await call('/token', form({ grant_type: 'password', username: email, password }))); },
-    // the links in Netlify's e-mails: #confirmation_token=… (a new account), #recovery_token=… (a forgotten password)
-    async verify(type, tok) { return signIn(await call('/verify', send('POST', { token: tok, type }))); },
-    async recover(email) { await call('/recover', send('POST', { email })); },
+    async login(email, password) { return signIn(await call('/token?grant_type=password', send('POST', { email, password }))); },
+    // the links in Supabase's e-mails: #token_hash=…&type=email (a new account), …&type=recovery (a forgotten password)
+    async verify(type, hash) { return signIn(await call('/verify', send('POST', { type, token_hash: hash }))); },
+    async recover(email) { await call('/recover' + back, send('POST', { email })); },
     async setPassword(password) { const t = await token(); if (!t) throw new AuthError('expired', 'Logged out.'); await call('/user', send('PUT', { password }, t)); },
-    async logout() { const s = session(); drop(AUTH); changed(); if (s && s.at) fetch(ID + '/logout', { method: 'POST', headers: { authorization: 'Bearer ' + s.at } }).catch(() => {}); },
+    // this session only (scope=local): a session on the partner site stays
+    async logout() { const s = session(); drop(AUTH); changed(); if (s && s.at && API) fetch(API + '/logout?scope=local', { method: 'POST', headers: { apikey: KEY, authorization: 'Bearer ' + s.at } }).catch(() => {}); },
+    // Continue with Google: the code verifier waits in localStorage (rh-pkce-v1) while Supabase and Google do their part;
+    // Google's answer comes back to the hub as ?code=…, which exchange() trades for a session
+    async google() {
+      if (!API) throw new AuthError('off', 'No login service here.');
+      const v = b64url(crypto.getRandomValues(new Uint8Array(32)));
+      let c; try { c = b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v))); } catch (e) { throw new AuthError('google', 'No WebCrypto here.'); }
+      keep(PKCE, { v, t: Date.now() });
+      location.assign(API + '/authorize?' + new URLSearchParams({ provider: 'google', redirect_to: HOME, code_challenge: c, code_challenge_method: 's256' }));
+    },
+    async exchange(code) {   // the verifier is used once, whatever the answer
+      const p = load(PKCE, null); drop(PKCE);
+      if (!code || !p || !p.v) throw new AuthError('google', 'Google sign-in did not finish.');
+      return signIn(await call('/token?grant_type=pkce', send('POST', { auth_code: code, code_verifier: p.v })));
+    },
+    // Delete my account: this site's saved progress first (deleting it needs the account, to prove who asks), then the
+    // account itself through the project's SQL function delete_my_account (docs/supabase/delete-account.sql), which can
+    // only delete the caller: no secret key. Shared with the partner site, the account closes there too.
+    async deleteAccount() {
+      const t = await token(); if (!t) throw new AuthError('expired', 'Logged out.');
+      if (!await forget()) throw new AuthError('error', 'The saved progress could not be deleted.');
+      const o = send('POST', {}, t); o.headers.apikey = KEY;
+      let r; try { r = await fetch(REST + '/rpc/delete_my_account', o); } catch (e) { throw new AuthError('network', 'No connection.'); }
+      if (!r.ok) throw new AuthError(r.status >= 500 ? 'off' : 'error', 'The account could not be deleted.');
+      drop(AUTH); changed();
+    },
   };
 
   /* ---------- progress: results and time ---------- */
@@ -1048,7 +1102,7 @@ html.i18n-wait body{visibility:hidden}
 .share-hub .lang-menu{left:0;right:auto}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="47ef85d4cbe8">
+<script data-i18n data-ver="522ed4b9cce2">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
