@@ -210,8 +210,9 @@ async function relay(req, res, body) {
   try {
     const r = await realFetch(REAL + req.url.replace(/^\/auth\/v1/, ''), { method: req.method, headers, body: ['GET', 'HEAD'].includes(req.method) ? undefined : body, redirect: 'manual' });
     const out = {}; for (const h of ['content-type', 'location']) if (r.headers.get(h)) out[h] = r.headers.get(h);
-    const text = Buffer.from(await r.arrayBuffer()), code = r.status >= 400 ? (String(text).match(/"(?:error_)?code":"(\w+)"/) || [])[1] || '' : '';
-    console.log('auth', req.method, req.url.split('?')[0].replace('/auth/v1', ''), r.status, code);   // what the page asked, to follow a real check
+    const text = Buffer.from(await r.arrayBuffer());
+    let why = ''; if (r.status >= 400) try { const b = JSON.parse(text); why = [b.error_code || b.code, b.msg || b.message || b.error_description].filter(Boolean).join(': '); } catch (e) { why = String(text).slice(0, 200); }
+    console.log('auth', req.method, req.url.split('?')[0].replace('/auth/v1', ''), r.status, why);   // what the page asked, to follow a real check
     res.writeHead(r.status, out); res.end(text);
   } catch (e) { res.writeHead(502, { 'content-type': 'text/plain' }); res.end('relay failed: ' + e.message); }
 }

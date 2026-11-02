@@ -593,7 +593,9 @@ void main(){
   $('acctForgot').addEventListener('click', () => { setMode('forgot'); fld('email').focus(); });
   $('acctToLogin').addEventListener('click', () => { resetting = false; setMode('login'); showAuth(); fld('email').focus(); });
   const TELL = {
-    wrong: 'Wrong e-mail or password.', unconfirmed: 'Confirm your e-mail first: open the link we sent you.', exists: 'This e-mail already has an account. Log in instead.',
+    // a Google account has no password: both say where to go instead
+    wrong: 'Wrong e-mail or password. If you signed up with Google, use Continue with Google.', unconfirmed: 'Confirm your e-mail first: open the link we sent you.',
+    exists: 'This e-mail already has an account. Log in, or use Continue with Google.',
     weak: 'Use at least 8 characters for your password.', same: 'Choose a password different from your old one.', email: 'This e-mail address cannot be used. Check it, or use another one.',
     expired: 'This link has expired or was already used. Ask for a new one.', busy: 'Too many tries. Wait a minute, then try again.',
     google: 'Google sign-in did not finish. Try again.', off: 'Accounts are not available right now. Try again later.',

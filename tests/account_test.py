@@ -96,9 +96,9 @@ async def flow(b):
     outs = [e['scope'] for e in await log(p) if e['op'] == 'logout']
     ok(outs and all(s == 'local' for s in outs), f'log out ends this session only (scope=local), so the partner site\'s stays {outs}')
     m = await submit(p, 'register', name='Ana Test', email='ana@example.test', password='a-good-password')
-    ok('already has an account' in m, f'register again after confirming: told to log in ({m!r})')
+    ok('already has an account' in m and 'Continue with Google' in m, f'register again after confirming: told to log in, or to use Google ({m!r})')
     m = await submit(p, 'login', email='ana@example.test', password='wrong-password')
-    ok('Wrong e-mail or password' in m, f'a wrong password ({m!r})')
+    ok('Wrong e-mail or password' in m and 'Continue with Google' in m, f'a wrong password, and the hint for Google accounts ({m!r})')
     await submit(p, 'login', email='ana@example.test', password='a-good-password'); await p.wait_for_timeout(800)
     ok(await p.get_attribute('#account', 'data-auth') == 'in', 'log in: the dashboard')
     await p.click('#dashOut'); await p.wait_for_timeout(300)
@@ -167,8 +167,11 @@ async def google(b):
     await p.click('#dashOut'); await p.wait_for_timeout(300); await p.evaluate("localStorage.removeItem('rh-history-v1')")
     await p.click('#acctGoogle'); await p.wait_for_url('**/auth/v1/authorize?**'); await p.click('#gContinue'); await p.wait_for_timeout(1800)
     ok(await p.locator('.dash-course').count() == 1 and 'Saved to your account' in await p.inner_text('#dashSync'), 'a second Google sign-in finds the same account, with its results')
-    # Cancel at Google: back with ?error=…#error=…
+    # a Google account has no password: logging in with one points to the Google button (found in the live check)
     await p.click('#dashOut'); await p.wait_for_timeout(300)
+    m = await submit(p, 'login', email='gaby@gmail.test', password='a-good-password')
+    ok('Continue with Google' in m, f'a password on a Google account: told to use Continue with Google ({m!r})')
+    # Cancel at Google: back with ?error=…#error=…
     await p.click('#acctGoogle'); await p.wait_for_url('**/auth/v1/authorize?**'); await p.click('#gCancel'); await p.wait_for_timeout(1500)
     r = await p.evaluate(STATE)
     ok(r[0] == '' and r[1] == '#account' and r[2] == 'out' and 'Google sign-in did not finish' in r[4] and r[5] is None, f'Cancel at Google: the address cleaned, Account says so {r}')
