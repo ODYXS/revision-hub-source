@@ -6,8 +6,9 @@ calls the same Supabase project, in the same way:
 - **Project:** `https://dpmnavzzpdkyjstwenib.supabase.co` (Auth API: `…/auth/v1`), publishable key
   `sb_publishable_e1Jn1HhB2Kbntyzp4UwJbg_4rHqlZt1`, sent as the `apikey` header on every call. The publishable key is public
   by design. The secret key must never be in a browser or a site's files.
-- **Your address in the Redirect URLs:** the project owner adds `https://nexus-revision.com/**` (Supabase › Authentication ›
-  URL Configuration).
+- **Your address in the Redirect URLs:** `https://nexus-revision.com/` is in the project's list, exactly as written (Supabase
+  › Authentication › URL Configuration). Send that address as `redirect_to`; if your account page lives at another path, ask
+  for `https://nexus-revision.com/**` to be added instead.
 - **`redirect_to`:** pass your own address (no `#` in it) when registering (`POST /signup?redirect_to=…`), for a forgotten
   password (`POST /recover?redirect_to=…`) and for Google (`GET /authorize?provider=google&redirect_to=…`, with PKCE).
 - **The e-mails are shared,** so your page at that address must handle what they link to:

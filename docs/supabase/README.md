@@ -13,8 +13,8 @@ side is in `build_site.py` (`SUPABASE_URL`, `SUPABASE_KEY`, `SHARED_LOGIN`); the
 1. **Sign In / Providers:** Allow new users to sign up on; Confirm email on; minimum password length 8. Google on, with the
    Google Cloud OAuth client's ID and secret (its Authorized redirect URI:
    `https://dpmnavzzpdkyjstwenib.supabase.co/auth/v1/callback`).
-2. **URL Configuration:** Site URL `https://revision-hub.fr/`. Redirect URLs: `https://revision-hub.fr/**`,
-   `https://nexus-revision.com/**`, `http://localhost:8766/**`.
+2. **URL Configuration** (done 2 November): Site URL `https://revision-hub.fr/`. Redirect URLs: `https://revision-hub.fr/`,
+   `https://nexus-revision.com/`, `http://localhost:8766/` (exact addresses; `/**` after one also allows its other pages).
 3. **Emails › SMTP Settings:** custom SMTP on; sender `support@revision-hub.fr`, name "Revision Hub"; host `smtp.ionos.fr`,
    port 465, username `support@revision-hub.fr`, the mailbox's password.
 4. **Emails › Templates:** Confirm signup and Reset password from this folder.

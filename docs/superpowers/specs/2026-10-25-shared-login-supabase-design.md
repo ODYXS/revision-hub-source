@@ -290,13 +290,17 @@ Every check stays, updated for the new links, the Confirm button and `/auth/v1/_
 
 ## Setup outside the code (the user)
 
-Done on 2 November (the user said so): the project (Stockholm, Free), sign-ups and Confirm email on, the publishable key
-copied, minimum password length 8, URL Configuration, custom SMTP through IONOS, the Google provider.
+Done on 2 November (the user said so; not checked from the dashboard): the project (Stockholm, Free), sign-ups and Confirm
+email on, the publishable key copied, minimum password length 8, custom SMTP through IONOS, the Google provider, and URL
+Configuration: Site URL `https://revision-hub.fr/`, Redirect URLs `https://revision-hub.fr/`, `https://nexus-revision.com/`
+and `http://localhost:8766/`. These exact addresses match what the page sends (`location.origin + '/'`); Nexus must send
+exactly `https://nexus-revision.com/`, or the entry becomes `https://nexus-revision.com/**`. Supabase's public settings
+confirm Google, e-mail sign-ups and Confirm email (read on 2 November).
 
 Still to do in Supabase (Authentication), as listed in `docs/supabase/README.md`:
-1. **URL Configuration:** add `https://nexus-revision.com/**` to the Redirect URLs (Nexus shares the accounts).
-2. **Emails › Templates:** paste Confirm signup and Reset password from `docs/supabase/`.
-3. **Plan:** Free pauses after a week without requests and must then be restored by hand (Pro, $25 a month, does not).
+1. **Emails › Templates:** paste Confirm signup and Reset password from `docs/supabase/` (not reported done). Without
+   them, the e-mails carry Supabase's default links, which the hub does not read.
+2. **Plan:** Free pauses after a week without requests and must then be restored by hand (Pro, $25 a month, does not).
 
 In Google Cloud: the OAuth consent screen (app name "Revision Hub", support e-mail, the site's home page and its legal
 page), and the web client with the redirect URI above.
