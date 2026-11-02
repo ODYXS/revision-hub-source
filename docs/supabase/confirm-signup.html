@@ -1,0 +1,16 @@
+<!-- Supabase › Authentication › Emails › Templates › Confirm signup
+     Subject: Confirm your account · Confirme ton compte
+     Paste everything below this comment into "Message body". The link goes back to the site the person used
+     ({{ .RedirectTo }}), which asks for one click before it confirms: a mail scanner that opens the link uses nothing up. -->
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#1f1f1f;max-width:520px">
+  <h2 style="margin:0 0 12px;font-size:20px">Confirm your account</h2>
+  <p style="margin:0 0 12px">You asked for an account on the EDHEC revision sites, Revision Hub and Nexus. One account works on both.</p>
+  <p style="margin:0 0 16px"><a href="{{ .RedirectTo }}#token_hash={{ .TokenHash }}&type=email" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#1f6b45;color:#ffffff;text-decoration:none;font-weight:bold">Confirm my account</a></p>
+  <p style="margin:0 0 12px">The button opens the site you signed up on: click Confirm my account there, and you are in. If you did not ask for an account, ignore this e-mail.</p>
+  <hr style="border:0;border-top:1px solid #dadce0;margin:24px 0">
+  <h2 style="margin:0 0 12px;font-size:20px">Confirme ton compte</h2>
+  <p style="margin:0 0 12px">Tu as demandé un compte sur les sites de révision EDHEC, Revision Hub et Nexus. Un seul compte marche sur les deux.</p>
+  <p style="margin:0 0 16px"><a href="{{ .RedirectTo }}#token_hash={{ .TokenHash }}&type=email" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#1f6b45;color:#ffffff;text-decoration:none;font-weight:bold">Confirmer mon compte</a></p>
+  <p style="margin:0 0 12px">Le bouton ouvre le site où tu as créé ton compte : clique sur Confirmer mon compte, et c'est fait. Si tu n'as pas demandé de compte, ignore cet e-mail.</p>
+  <p style="margin:24px 0 0;font-size:13px;color:#5f6368">Revision Hub · revision-hub.fr · Nexus · nexus-revision.com<br>Questions: support@revision-hub.fr</p>
+</div>

@@ -28,6 +28,13 @@ CF_PROJECT = 'revision-hub-source'   # the Cloudflare Pages project's name (wran
 # the D1 database (reviews, account progress, request counts): Cloudflare → Storage & databases → D1 → create
 # "revision-hub", then copy its Database ID here. Empty: the build has no D1 binding, and reviews answer 500 on Cloudflare.
 CF_D1_ID = 'a85cb3f3-0e10-4ee6-8bec-7f0583432058'   # created 1 November 2026
+# the accounts: Supabase Auth (organisation "EDHEC Revision Website", Free plan, Stockholm), created 2 November 2026.
+# The build bakes these into the page (base/progress.js) and the progress function's user check (acct/auth.mjs): no
+# Cloudflare variable to keep in step. The key is the publishable one, public by design; the secret key never goes here.
+# Empty SUPABASE_URL: the site still works, and every account action says accounts are not available.
+SUPABASE_URL = 'https://dpmnavzzpdkyjstwenib.supabase.co'
+SUPABASE_KEY = 'sb_publishable_e1Jn1HhB2Kbntyzp4UwJbg_4rHqlZt1'
+SHARED_LOGIN = True   # the partner site below uses the same accounts (the user's yes, 2 November 2026): Register says so
 def legal_host():
     name, phone, site = HOSTS[LEGAL_HOST]
     return (f'<dt>Host</dt><dd>{name}</dd>' + (f'<dt>Host\'s phone</dt><dd>{phone}</dd>' if phone else '') +
@@ -49,6 +56,19 @@ def joint():
     mail = f'<dt>Its contact</dt><dd>{link("mailto:" + PARTNER_EMAIL, PARTNER_EMAIL)}</dd>' if PARTNER_EMAIL else ''
     return (f'<dt>Main page</dt><dd>{link(MAIN_PAGE_URL, bare(MAIN_PAGE_URL)) if MAIN_PAGE_URL else "To come"}</dd>'
             f'<dt>Partner site</dt><dd>{site}</dd><dt>Its publisher</dt><dd>{esc(PARTNER_NAME) or "To come"}</dd>' + mail)
+# the shared login: the notice under Register ({{ACCT_SHARED}}) and its line in Your data ({{DATA_SHARED}}), only while
+# SHARED_LOGIN is on. The partner's name is a link of its own, so each text piece around it has its own French line.
+def shared_login():
+    if not (SHARED_LOGIN and PARTNER_SITE and PARTNER_URL): return '', ''
+    a = f'<a href="{html.escape(PARTNER_URL, quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(PARTNER_SITE)}</a>'
+    return (f'<div class="acct-grow" id="acctShareRow" inert><p class="acct-note"><span>Your account also works on {a}.</span> '
+            '<span>It is kept by Zadig Colin with Supabase, in the EU. Each site keeps its own progress.</span></p></div>',
+            f' The same account also works on {html.escape(PARTNER_SITE)}, the partner site, which keeps its own results.')
+# the page script and the user check get the project's address and key where their placeholder stands
+SUPABASE_SLOT = "{ url: '', key: '' }"
+def supabase_slot(code, name):
+    assert code.count(SUPABASE_SLOT) == 1, f'{name}: the Supabase placeholder must appear once'
+    return code.replace(SUPABASE_SLOT, '{ url: ' + json.dumps(SUPABASE_URL.rstrip('/')) + ', key: ' + json.dumps(SUPABASE_KEY) + ' }')
 def analytics():
     if not GOATCOUNTER: return ''
     return ('<script>window.trackEvent=function(p,t){var n=0,i=setInterval(function(){if(window.goatcounter&&window.goatcounter.count){clearInterval(i);'
@@ -92,7 +112,8 @@ compatibility_date = "2025-09-01"
 # D1, bound as DB: the reviews, the account progress and the per-IP request counts (the functions make the tables)
 {d1}
 # Secrets go in the dashboard (Settings > Variables and Secrets, type Secret), never here: GROQ_API_KEY (Ask AI) and
-# REVIEWS_ADMIN_KEY (deleting reviews, 12+ characters); later, for the shared login, RH_AUTH_URL and RH_AUTH_KEY.
+# REVIEWS_ADMIN_KEY (deleting reviews, 12+ characters). The accounts' Supabase address and publishable key need no
+# variable: the build writes them into the functions (SUPABASE_URL, SUPABASE_KEY in build_site.py).
 '''
 NETLIFY_TOML = '''# Netlify settings for the revision sites
 [build]
@@ -130,7 +151,8 @@ RH_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link re
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600'
             '&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400;1,700&display=swap">\n')
 def base_block(out):
-    css = (ROOT / 'base' / 'base.css').read_text(encoding='utf-8'); js = (ROOT / 'base' / 'base.js').read_text(encoding='utf-8') + (ROOT / 'base' / 'progress.js').read_text(encoding='utf-8')
+    css = (ROOT / 'base' / 'base.css').read_text(encoding='utf-8')
+    js = (ROOT / 'base' / 'base.js').read_text(encoding='utf-8') + supabase_slot((ROOT / 'base' / 'progress.js').read_text(encoding='utf-8'), 'base/progress.js')
     return f'<style data-base>\n{css}</style>\n<script data-base>\n{js}</script>\n' + (RH_FONTS if out in RH_PAGES else '')
 # the last element of every page's body, after all its scripts: after a change of language the browser holds the first
 # paint until it is read (base.js), so the English / French morph starts from the whole page, translated
@@ -149,17 +171,20 @@ def BUILT(f):  # files produced by this build (skips .git, node_modules, .netlif
 # The server side: one host-neutral module per function (ask/ask.mjs, fb/reviews.mjs, acct/progress.mjs with its user
 # check acct/auth.mjs), wrapped by the host's own functions and storage (host/cloudflare/, host/netlify/).
 SHARED = ['ask/ask.mjs', 'fb/reviews.mjs', 'acct/progress.mjs', 'acct/auth.mjs']
+def copy_shared(f, lib):   # the user check gets the Supabase project baked in; the others are copied as they are
+    if f == 'acct/auth.mjs': (lib / 'auth.mjs').write_text(supabase_slot((ROOT / f).read_text(encoding='utf-8'), f), encoding='utf-8', newline='\n')
+    else: shutil.copy(ROOT / f, lib)
 def functions():
     if DEPLOY_HOST == 'cloudflare':   # Pages Functions: functions/api/<name>.mjs answers /api/<name>; _lib/ holds no routes
         LIB = OUT / 'functions' / '_lib'; API = OUT / 'functions' / 'api'
         LIB.mkdir(parents=True); API.mkdir()
-        for f in SHARED + ['host/cloudflare/d1.mjs']: shutil.copy(ROOT / f, LIB)
+        for f in SHARED + ['host/cloudflare/d1.mjs']: copy_shared(f, LIB)
         for f in sorted((ROOT / 'host' / 'cloudflare' / 'api').glob('*.mjs')): shutil.copy(f, API)
         (OUT / 'wrangler.toml').write_text(wrangler_toml(), encoding='utf-8', newline='\n')
         if not CF_D1_ID: print('note: CF_D1_ID is empty, so wrangler.toml has no D1 binding: reviews and progress will not work on Cloudflare yet')
     else:   # Netlify Functions: netlify/functions/<name>/<name>.mjs, their shared modules in netlify/lib/
         LIB = OUT / 'netlify' / 'lib'; LIB.mkdir(parents=True)
-        for f in SHARED + ['host/netlify/blobs.mjs']: shutil.copy(ROOT / f, LIB)
+        for f in SHARED + ['host/netlify/blobs.mjs']: copy_shared(f, LIB)
         for name in ['ask', 'reviews', 'progress']:
             fn = OUT / 'netlify' / 'functions' / name; fn.mkdir(parents=True); shutil.copy(ROOT / 'host' / 'netlify' / f'{name}.mjs', fn)
         (OUT / 'netlify.toml').write_text(NETLIFY_TOML, encoding='utf-8', newline='\n')
@@ -223,6 +248,8 @@ def build():
     for part in ('css', 'js'):   # the room's own styles and script (hub/hub.css, hub/hub.js)
         key = '{{HUB_' + part.upper() + '}}'; assert hub.count(key) == 1
         hub = hub.replace(key, (ROOT / 'hub' / f'hub.{part}').read_text(encoding='utf-8'))
+    for key, v in zip(('{{ACCT_SHARED}}', '{{DATA_SHARED}}'), shared_login()):
+        assert hub.count(key) == 1, key; hub = hub.replace(key, v)
     (PUB / 'index.html').write_text(hub.replace('{{UPDATED}}', f'{today.day} {today.strftime("%B %Y")}').replace('{{ICON}}', hub_icon()).replace('{{YEAR}}', str(today.year)).replace('{{HOST}}', legal_host()).replace('{{JOINT}}', joint()).replace('</head>', analytics() + i18n_block() + '</head>').replace('</body>', fb_block('hub', 'all') + END + '</body>'), encoding='utf-8', newline='\n')
     z = OUT.with_name(OUT.name + '.zip')
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:

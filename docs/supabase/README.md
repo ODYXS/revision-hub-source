@@ -1,0 +1,35 @@
+# Supabase: the accounts' settings outside the code
+
+The project: organisation "EDHEC Revision Website", project ref `dpmnavzzpdkyjstwenib` (Stockholm, Free plan). The site's
+side is in `build_site.py` (`SUPABASE_URL`, `SUPABASE_KEY`, `SHARED_LOGIN`); the design is
+`docs/superpowers/specs/2026-10-25-shared-login-supabase-design.md`.
+
+- `confirm-signup.html` and `reset-password.html`: the two e-mail templates, English then French, to paste in
+  Supabase › Authentication › Emails › Templates (the subject is in each file's first lines).
+- `for-nexus.md`: what the partner site must do to share the accounts.
+
+## Dashboard checklist (Authentication)
+
+1. **Sign In / Providers:** Allow new users to sign up on; Confirm email on; minimum password length 8. Google on, with the
+   Google Cloud OAuth client's ID and secret (its Authorized redirect URI:
+   `https://dpmnavzzpdkyjstwenib.supabase.co/auth/v1/callback`).
+2. **URL Configuration:** Site URL `https://revision-hub.fr/`. Redirect URLs: `https://revision-hub.fr/**`,
+   `https://nexus-revision.com/**`, `http://localhost:8766/**`.
+3. **Emails › SMTP Settings:** custom SMTP on; sender `support@revision-hub.fr`, name "Revision Hub"; host `smtp.ionos.fr`,
+   port 465, username `support@revision-hub.fr`, the mailbox's password.
+4. **Emails › Templates:** Confirm signup and Reset password from this folder.
+5. **Rate Limits:** e-mails per hour (30 by default with custom SMTP): raise it before a busy week if needed.
+
+The Free plan pauses the project after a week without requests. The site then says "Accounts are not available right now",
+and each device keeps its own results; restore the project from the Supabase dashboard.
+
+## Testing against the real project (before a deploy)
+
+Build, then start the dev server with the project's address and publishable key (PowerShell):
+
+```
+$env:RH_AUTH_URL='https://dpmnavzzpdkyjstwenib.supabase.co/auth/v1'; $env:RH_AUTH_KEY='sb_publishable_e1Jn1HhB2Kbntyzp4UwJbg_4rHqlZt1'; node dev/devserver.mjs
+```
+
+Then open http://localhost:8766/#account: e-mails are really sent, Google really asks, and the e-mailed links come back to
+localhost. Accounts made this way are real: delete them afterwards in Supabase › Authentication › Users.

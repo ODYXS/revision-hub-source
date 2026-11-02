@@ -43,7 +43,7 @@ export async function progress(req, env, store) {
     let oh = ''; try { oh = new URL(origin).host; } catch (e) {}
     if (oh !== new URL(req.url).host && !/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(oh)) return fail(403, 'origin', 'Not allowed.');
   }
-  if (!accountsOpen(env)) return fail(503, 'off', 'Accounts are not switched on yet.');
+  if (!accountsOpen(env)) return fail(503, 'off', 'Accounts are not available right now.');
   const u = await currentUser(req, env);
   if (!u) return fail(401, 'auth', 'Log in again.');
   // a read that fails stops here: merging into an empty entry would overwrite the account with this device's history
