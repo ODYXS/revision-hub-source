@@ -130,9 +130,9 @@ reviews, account progress) don't run from it.
   add in Cloudflare.
 - One account also works on Nexus (your yes, 2 November); each site keeps its own progress. What Nexus must do:
   `docs/supabase/for-nexus.md` (forward it to Christo).
-- Supabase's side (all in `docs/supabase/README.md`): you finished the settings on 2 November (password length, URL
-  Configuration with Nexus and localhost, IONOS SMTP, Google). Still to paste, before the deploy: the two e-mail templates
-  (`docs/supabase/confirm-signup.html`, `reset-password.html`); without them the e-mailed links do not work with the hub.
+- Supabase's side (all in `docs/supabase/README.md`): you finished it on 2 November (password length, URL Configuration
+  with Nexus and localhost, IONOS SMTP, Google, and the two e-mail templates from `docs/supabase/`). If the templates are
+  ever reset, paste them again: Supabase's default links do not work with the hub.
 - The Free plan pauses the project after a week without requests: the Account page then says "Accounts are not available
   right now", and each device keeps its own results. Restore it from the Supabase dashboard.
 
@@ -172,7 +172,7 @@ Good first prompts:
 **Accounts on Supabase, shared with Nexus, with Google sign-in.** Built on 2 November on the branch
 `claude/supabase-accounts`, **not online yet** (see "Accounts: Supabase Auth, with Google" in section 3). Design approved
 on 2 November: `docs/superpowers/specs/2026-10-25-shared-login-supabase-design.md`. The project: organisation "EDHEC Revision
-Website", ref `dpmnavzzpdkyjstwenib`, Stockholm, Free plan; its settings are done. Left: the two e-mail templates, a check
+Website", ref `dpmnavzzpdkyjstwenib`, Stockholm, Free plan; its settings and e-mail templates are done. Left: a check
 against the real project (`docs/supabase/README.md`), then the deploy with your OK.
 
 **Reviews.** Asked on 25 October, to do after the shared login: reviews only on the hub, only when logged in, one per

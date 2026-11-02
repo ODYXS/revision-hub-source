@@ -297,10 +297,11 @@ and `http://localhost:8766/`. These exact addresses match what the page sends (`
 exactly `https://nexus-revision.com/`, or the entry becomes `https://nexus-revision.com/**`. Supabase's public settings
 confirm Google, e-mail sign-ups and Confirm email (read on 2 November).
 
-Still to do in Supabase (Authentication), as listed in `docs/supabase/README.md`:
-1. **Emails › Templates:** paste Confirm signup and Reset password from `docs/supabase/` (not reported done). Without
-   them, the e-mails carry Supabase's default links, which the hub does not read.
-2. **Plan:** Free pauses after a week without requests and must then be restored by hand (Pro, $25 a month, does not).
+The two e-mail templates from `docs/supabase/` (Confirm signup, Reset password) were pasted the same day (the user said
+so). Without them the e-mails would carry Supabase's default links, which the hub does not read.
+
+Left to keep in mind: the Free plan pauses after a week without requests and must then be restored by hand (Pro, $25 a
+month, does not).
 
 In Google Cloud: the OAuth consent screen (app name "Revision Hub", support e-mail, the site's home page and its legal
 page), and the web client with the redirect URI above.
