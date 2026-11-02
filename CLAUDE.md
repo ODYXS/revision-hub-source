@@ -2,11 +2,16 @@
 
 These are free revision websites for the EDHEC BBA1 courses, made by Zadig Colin for his classmates. Malo maintains them.
 
-- **Live site:** https://midterms-revison.netlify.app/. The address really is spelled "revison".
+- **Live site:** **https://revision-hub.fr/**, the site's own domain (bought by the user at IONOS on 1 November 2026, its DNS
+  on Cloudflare, attached to the Pages project as a custom domain; live since 2 November; `www.revision-hub.fr` to be added
+  the same way). The old address, https://midterms-revison.netlify.app/ (really spelled "revison"), still shows the last
+  Netlify version until it is redirected. The site's contact address (the Email button, the legal notice, data rights) is
+  **support@revision-hub.fr**, an IONOS mailbox: its mail records (2 MX, the SPF TXT, CNAMEs `_dmarc`, `s1-ionos._domainkey`,
+  `s2-ionos._domainkey`, `autodiscover`, all DNS only) must stay in Cloudflare's DNS.
 - **Deploy:** **Cloudflare Pages** deploys `website/revision-hub/`, the build output, which is committed in this repo
   (`ODYXS/revision-hub-source`): every push to `main` that changes that folder is a production deploy. See "Deploying".
-  - **Moving from Netlify** (decided 31 October 2026, built 1 November): the live site stays on Netlify, deployed from the
-    build-only repo `ODYXS/revision-hub`, until the user has set up Cloudflare (HANDOFF.md, section 3). That repo then goes away.
+  - **Moved from Netlify** (decided 31 October 2026, built 1 November, live on Cloudflare 2 November): nothing is pushed to
+    the build-only repo `ODYXS/revision-hub` any more; it goes away once the old address redirects (HANDOFF.md, section 3).
 - **Tech:** plain HTML/CSS/vanilla JS. There is no framework and no bundler, and each page ships as one self-contained HTML file.
 - **Language:** the site is written in English; an English / French switch (top right) translates the hub, Financial Accounting, Word, Excel and Macroeconomics completely into French (see "English / French" below). The user talks to you in English or French.
 
@@ -288,8 +293,8 @@ must delete that folder before it pulls.
 
 Settings at the top of `build_site.py`:
 
-- `WEBSITE_URL` (still the Netlify address; set the new one after the move, and the share fallbacks in `bs/site/b_head.html`
-  and `macro/site/m_head.html`)
+- `WEBSITE_URL` (`https://revision-hub.fr/`; the share fallbacks in `bs/site/b_head.html` and `macro/site/m_head.html` say
+  the same. On the site itself, sharing uses the page's own address)
 - `GOATCOUNTER`
 - `LEGAL_HOST` / `DEPLOY_HOST` (the host named in the legal notice, and the layout; `DEPLOY_HOST` follows `LEGAL_HOST`)
 - `CF_PROJECT` (the Pages project's name) and `CF_D1_ID` (the D1 database's id)
@@ -343,5 +348,5 @@ Both use the `rh-enter-v1` handoff with `lang: true` (the morph adds `vt` and th
 
 - **Paid "exam pass" / freemium:** Stripe Checkout, plus accounts (Netlify Identity), plus server-gated features. The candidates were more AI questions, AI essay feedback for CCS, all full cases, and unlimited generators.
   - Payment needs a legal status: micro-entrepreneur in France.
-- **Ads:** these need a custom domain (AdSense refuses `*.netlify.app`) and a certified cookie-consent banner. Expected revenue is tiny.
+- **Ads:** these need a custom domain (AdSense refuses `*.netlify.app`; revision-hub.fr now exists) and a certified cookie-consent banner. Expected revenue is tiny.
 - **Copyright caution:** much of the content comes from EDHEC course material. Don't charge for it without permission. Paid features should be original: AI features, the made-up cases, the generators.

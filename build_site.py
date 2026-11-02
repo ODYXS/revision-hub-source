@@ -12,7 +12,7 @@ Output, laid out for DEPLOY_HOST:
 import datetime, hashlib, html, json, pathlib, re, shutil, subprocess, urllib.parse, zipfile
 ROOT = pathlib.Path(__file__).parent
 # ---- settings: fill these in, then rebuild ----
-WEBSITE_URL = 'https://midterms-revison.netlify.app/'   # e.g. 'https://zadig-revision.netlify.app/'  (used by copies opened outside the website)
+WEBSITE_URL = 'https://revision-hub.fr/'   # the site's own domain, on Cloudflare  (used by copies opened outside the website)
 GOATCOUNTER = ''   # your GoatCounter code, e.g. 'zadig-revision'  (turns on the private visitor dashboard)
 # the host named in the hub's Legal information (#legal): moving the site to another host is this one word.
 # Each host: its name and postal address, its phone ('' when it publishes none) and its website, from its own privacy page.
