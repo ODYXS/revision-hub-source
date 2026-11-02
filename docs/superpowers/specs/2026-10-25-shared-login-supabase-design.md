@@ -29,7 +29,9 @@ its own progress." On 2 November the user created the Supabase project and asked
   token, a SQL function the user creates once (`docs/supabase/delete-account.sql`) that deletes `auth.uid()` only, so
   no secret key is needed. Without that function the page says it could not delete the account, and nothing else
   changes. The dev server stands in for it (a user whose e-mail contains `nodelete` gets "no such function"), and relays
-  `/rest/v1/*` to the real project with the rest. "Your data" and the terms now point to the button.
+  `/rest/v1/*` to the real project with the rest. "Your data" and the terms now point to the button. Checked live the
+  same day: the function created in the SQL Editor, then a Google account deleted from the dashboard (progress, then
+  account: 204).
 
 ## Why
 

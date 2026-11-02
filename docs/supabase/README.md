@@ -21,7 +21,10 @@ side is in `build_site.py` (`SUPABASE_URL`, `SUPABASE_KEY`, `SHARED_LOGIN`); the
    (myaccount.google.com/apppasswords, needs 2-Step Verification). About 500 e-mails a day. `support@revision-hub.fr`
    cannot send: at IONOS it is a forwarding address with no mailbox (SMTP answered 535), and a mailbox costs extra.
 4. **Emails › Templates:** Confirm signup and Reset password from this folder.
-4b. **SQL Editor › New query:** paste `delete-account.sql`, then **Run**, once: the dashboard's Delete my account needs it.
+4b. **SQL Editor › New query:** paste `delete-account.sql`, then **Run**, once: the dashboard's Delete my account needs it
+    (done 2 November). If the database API (`/rest/v1`) answers 503 `PGRST002` ("could not query the database for the
+    schema cache"), run `notify pgrst, 'reload config'; notify pgrst, 'reload schema';` in the SQL Editor, wait a
+    minute, and restart the project (Settings › General) if it persists. It happened once, on 2 November.
 5. **Rate Limits:** e-mails per hour (30 by default with custom SMTP): raise it before a busy week if needed.
 
 The Free plan pauses the project after a week without requests. The site then says "Accounts are not available right now",
