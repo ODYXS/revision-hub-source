@@ -22,6 +22,14 @@ its own progress." On 2 November the user created the Supabase project and asked
   account also works there, and the e-mails name both sites. What Nexus must do is in `docs/supabase/for-nexus.md`.
 - **The legal notice's data section** names the login service and says what Google shares.
 - **The `off` message** now also covers a paused project ("not available right now").
+- **Delete my account** (asked by the user after the live check, 2 November): a second link beside "Delete my saved
+  progress" on the dashboard. It asks first, in the page ("Delete your account? It is also closed on Nexus, and your saved
+  progress is erased. You cannot undo this."), then deletes this site's saved progress (`/api/progress`, which needs the
+  account to know who asks), then the account itself: `POST <project>/rest/v1/rpc/delete_my_account` with the person's
+  token, a SQL function the user creates once (`docs/supabase/delete-account.sql`) that deletes `auth.uid()` only, so
+  no secret key is needed. Without that function the page says it could not delete the account, and nothing else
+  changes. The dev server stands in for it (a user whose e-mail contains `nodelete` gets "no such function"), and relays
+  `/rest/v1/*` to the real project with the rest. "Your data" and the terms now point to the button.
 
 ## Why
 
@@ -61,8 +69,6 @@ No accounts and no saved progress need moving: accounts were never open.
 - Shared progress, or one dashboard for both sites.
 - Being logged in on both sites after logging in on one (single sign-on). Each site keeps its own session.
 - Other social logins (Apple, Microsoft…), e-mailed login links, changing the e-mail address.
-- Deleting the account from the page. "Delete my saved progress" stays as it is and deletes this site's progress only. The
-  project owner deletes an account on request (Supabase › Authentication › Users).
 - Paid plans or subscriptions shared across the sites.
 - A full privacy page. The legal notice's "Your data" section is kept true to the code instead.
 

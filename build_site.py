@@ -56,14 +56,16 @@ def joint():
     mail = f'<dt>Its contact</dt><dd>{link("mailto:" + PARTNER_EMAIL, PARTNER_EMAIL)}</dd>' if PARTNER_EMAIL else ''
     return (f'<dt>Main page</dt><dd>{link(MAIN_PAGE_URL, bare(MAIN_PAGE_URL)) if MAIN_PAGE_URL else "To come"}</dd>'
             f'<dt>Partner site</dt><dd>{site}</dd><dt>Its publisher</dt><dd>{esc(PARTNER_NAME) or "To come"}</dd>' + mail)
-# the shared login: the notice under Register ({{ACCT_SHARED}}) and its line in Your data ({{DATA_SHARED}}), only while
-# SHARED_LOGIN is on. The partner's name is a link of its own, so each text piece around it has its own French line.
+# the shared login: the notice under Register ({{ACCT_SHARED}}), its line in Your data ({{DATA_SHARED}}) and the partner
+# that Delete my account names ({{PARTNER_ATTR}}), only while SHARED_LOGIN is on. The partner's name is a link of its own,
+# so each text piece around it has its own French line.
 def shared_login():
-    if not (SHARED_LOGIN and PARTNER_SITE and PARTNER_URL): return '', ''
+    if not (SHARED_LOGIN and PARTNER_SITE and PARTNER_URL): return '', '', ''
     a = f'<a href="{html.escape(PARTNER_URL, quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(PARTNER_SITE)}</a>'
     return (f'<div class="acct-grow" id="acctShareRow" inert><p class="acct-note"><span>Your account also works on {a}.</span> '
             '<span>It is kept by Zadig Colin with Supabase, in the EU. Each site keeps its own progress.</span></p></div>',
-            f' The same account also works on {html.escape(PARTNER_SITE)}, the partner site, which keeps its own results.')
+            f' The same account also works on {html.escape(PARTNER_SITE)}, the partner site, which keeps its own results.',
+            f' data-partner="{html.escape(PARTNER_SITE, quote=True)}"')
 # the page script and the user check get the project's address and key where their placeholder stands
 SUPABASE_SLOT = "{ url: '', key: '' }"
 def supabase_slot(code, name):
@@ -248,7 +250,7 @@ def build():
     for part in ('css', 'js'):   # the room's own styles and script (hub/hub.css, hub/hub.js)
         key = '{{HUB_' + part.upper() + '}}'; assert hub.count(key) == 1
         hub = hub.replace(key, (ROOT / 'hub' / f'hub.{part}').read_text(encoding='utf-8'))
-    for key, v in zip(('{{ACCT_SHARED}}', '{{DATA_SHARED}}'), shared_login()):
+    for key, v in zip(('{{ACCT_SHARED}}', '{{DATA_SHARED}}', '{{PARTNER_ATTR}}'), shared_login()):
         assert hub.count(key) == 1, key; hub = hub.replace(key, v)
     (PUB / 'index.html').write_text(hub.replace('{{UPDATED}}', f'{today.day} {today.strftime("%B %Y")}').replace('{{ICON}}', hub_icon()).replace('{{YEAR}}', str(today.year)).replace('{{HOST}}', legal_host()).replace('{{JOINT}}', joint()).replace('</head>', analytics() + i18n_block() + '</head>').replace('</body>', fb_block('hub', 'all') + END + '</body>'), encoding='utf-8', newline='\n')
     z = OUT.with_name(OUT.name + '.zip')

@@ -133,7 +133,8 @@ reviews, account progress) don't run from it.
 - Supabase's side (all in `docs/supabase/README.md`): you finished it on 2 November (password length, URL Configuration
   with Nexus and localhost, Google, and the two e-mail templates from `docs/supabase/`). The account e-mails go out through your Gmail
   (`zadigcolin76@gmail.com`, an app password named "Supabase Revision Hub"; about 500 a day; revoke it at
-  myaccount.google.com/apppasswords to stop them). If the templates are
+  myaccount.google.com/apppasswords to stop them). Delete my account (on the dashboard) needs one SQL function in
+  Supabase: paste `docs/supabase/delete-account.sql` in SQL Editor › New query, then Run. If the templates are
   ever reset, paste them again: Supabase's default links do not work with the hub.
 - The Free plan pauses the project after a week without requests: the Account page then says "Accounts are not available
   right now", and each device keeps its own results. Restore it from the Supabase dashboard.

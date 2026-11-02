@@ -21,6 +21,9 @@ calls the same Supabase project, in the same way:
   one site does not log the person out of the other.
 - **The person's name** goes in user metadata as `full_name` (`data: { full_name }` at sign-up), so both sites greet them
   by the same name. Google sign-in fills it in by itself.
+- **Accounts can be deleted** from Revision Hub's dashboard (Delete my account): the person's Supabase user is then
+  gone on both sites. If your site keeps data under the user id, delete it when that user no longer exists. To offer the
+  same button, call `POST /rest/v1/rpc/delete_my_account` with the person's token: the function is already in the project.
 - **Before registering,** show a short notice that the account also works on Revision Hub (https://revision-hub.fr/), that
   it is kept by Zadig Colin with Supabase in the EU, and that each site keeps its own progress.
 - **Your legal notice** should name Supabase as the login service (accounts stored in Stockholm, Sweden) and, if you offer

@@ -12,6 +12,7 @@
   const SUPABASE = { url: '', key: '' };
   const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   const API = !/^https?:$/.test(location.protocol) ? '' : LOCAL ? location.origin + '/auth/v1' : SUPABASE.url && SUPABASE.url + '/auth/v1';
+  const REST = API && API.replace(/\/auth\/v1$/, '/rest/v1');   // the project's database API: Delete my account
   const KEY = SUPABASE.key || 'sb_publishable_dev';
   const HOME = location.origin + '/';   // where the e-mails and Google bring people back: the hub, which opens Account
   const AUTH = 'rh-auth-v1', HIST = 'rh-history-v1', PKCE = 'rh-pkce-v1';
@@ -111,6 +112,17 @@
       const p = load(PKCE, null); drop(PKCE);
       if (!code || !p || !p.v) throw new AuthError('google', 'Google sign-in did not finish.');
       return signIn(await call('/token?grant_type=pkce', send('POST', { auth_code: code, code_verifier: p.v })));
+    },
+    // Delete my account: this site's saved progress first (deleting it needs the account, to prove who asks), then the
+    // account itself through the project's SQL function delete_my_account (docs/supabase/delete-account.sql), which can
+    // only delete the caller: no secret key. Shared with the partner site, the account closes there too.
+    async deleteAccount() {
+      const t = await token(); if (!t) throw new AuthError('expired', 'Logged out.');
+      if (!await forget()) throw new AuthError('error', 'The saved progress could not be deleted.');
+      const o = send('POST', {}, t); o.headers.apikey = KEY;
+      let r; try { r = await fetch(REST + '/rpc/delete_my_account', o); } catch (e) { throw new AuthError('network', 'No connection.'); }
+      if (!r.ok) throw new AuthError(r.status >= 500 ? 'off' : 'error', 'The account could not be deleted.');
+      drop(AUTH); changed();
     },
   };
 

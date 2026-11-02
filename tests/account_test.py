@@ -189,6 +189,35 @@ async def google(b):
     ok(r[0] == '?x=7' and r[1] == '#account' and 'expired or was already used' in r[4], f'a link Supabase refused: the expired message, the address cleaned {r}')
     await p.context.close()
 
+async def delete_account(b):
+    p = await page(b)
+    await p.goto(BASE + '#account'); await p.wait_for_timeout(1200)
+    await submit(p, 'register', name='Del Test', email='del@example.test', password='a-good-password')
+    await open_link(p, await mail(p, 'del@example.test'), 8); await p.click('#acctForm .acct-go'); await p.wait_for_timeout(1500)
+    await p.evaluate("RH.progress.record({ course: 'fa', mode: 'mcq', score: 10, max: 20 })"); await p.wait_for_timeout(600)
+    sent = []
+    p.on('request', lambda r: sent.append((r.method, r.url.replace(BASE, '/'))) if (r.method == 'DELETE' and '/api/progress' in r.url) or '/rest/v1/' in r.url else None)
+    await p.click('#dashDelete'); await p.wait_for_timeout(200)
+    q = await p.inner_text('.dash-ask')
+    ok('also closed on Nexus' in q and 'cannot undo' in q and 'Delete my account' in q, f'Delete my account asks first, and says it closes on Nexus too ({q!r})')
+    await p.click('.dash-ask .pill >> nth=1'); await p.wait_for_timeout(200)
+    ok(await p.locator('.dash-ask').count() == 0 and await p.get_attribute('#account', 'data-auth') == 'in' and await p.evaluate("document.activeElement.id") == 'dashDelete' and not sent,
+       'Cancel: nothing is deleted, focus back on the link')
+    await p.click('#dashDelete'); await p.wait_for_timeout(200)
+    await p.click('.dash-ask .pill >> nth=0'); await p.wait_for_timeout(1200)
+    r = await p.evaluate(STATE)
+    ok(r[2] == 'out' and r[3] == 'login' and 'Your account is deleted' in r[4] and await p.evaluate("localStorage.getItem('rh-auth-v1')") is None, f'deleted: logged out, the card says so {r}')
+    ok([m for m, u in sent] == ['DELETE', 'POST'] and sent[0][1].startswith('/api/progress') and sent[1][1] == '/rest/v1/rpc/delete_my_account',
+       f'the saved progress first (it needs the account), then the account through delete_my_account {sent}')
+    m = await submit(p, 'login', email='del@example.test', password='a-good-password')
+    ok('Wrong e-mail or password' in m, f'the account is gone: its password no longer logs in ({m!r})')
+    # the SQL function was never created in Supabase: the account stays, and the page says so
+    await submit(p, 'register', name='No Del', email='nodelete@example.test', password='a-good-password')
+    await open_link(p, await mail(p, 'nodelete@example.test'), 9); await p.click('#acctForm .acct-go'); await p.wait_for_timeout(1500)
+    await p.click('#dashDelete'); await p.wait_for_timeout(200); await p.click('.dash-ask .pill >> nth=0'); await p.wait_for_timeout(1200)
+    ok(await p.get_attribute('#account', 'data-auth') == 'in' and 'Could not delete your account' in await p.inner_text('#dashSync'), f"no delete function in Supabase: still logged in, told so ({await p.inner_text('#dashSync')!r})")
+    await p.context.close()
+
 async def errors(b):
     p = await page(b)
     await p.goto(BASE + '#account'); await p.wait_for_timeout(1200)
@@ -237,7 +266,11 @@ async def phones_and_french(b):
     ok(await p.evaluate(VIS) == ['Confirme ton compte', 'Un clic et ton compte est prêt.', 'Confirmer mon compte'], f'French: the confirm card {await p.evaluate(VIS)}')
     await p.click('#acctForm .acct-go'); await p.wait_for_timeout(1500)
     t = await p.inner_text('#dash')
-    ok('Ta progression' in t and 'Temps sur le site' in t and 'Bienvenue' in t, 'French: the dashboard')
+    ok('Ta progression' in t and 'Temps sur le site' in t and 'Bienvenue' in t and 'Supprimer mon compte' in t, 'French: the dashboard, Delete my account included')
+    await p.click('#dashDelete'); await p.wait_for_timeout(300)
+    q = await p.inner_text('.dash-ask')
+    ok('Il est aussi fermé sur Nexus' in q and 'Annuler' in q, f'French: the question before deleting the account ({q!r})')
+    await p.click('.dash-ask .pill >> nth=1'); await p.wait_for_timeout(200)
     await p.click('#dashOut'); await p.wait_for_timeout(300)
     await p.goto(BASE + '?code=zzz'); await p.wait_for_timeout(1700)
     ok('La connexion avec Google' in await p.inner_text('#acctMsg'), f"French: the Google message ({await p.inner_text('#acctMsg')!r})")
@@ -246,7 +279,7 @@ async def phones_and_french(b):
 async def main():
     async with async_playwright() as pw:
         b = await pw.chromium.launch()
-        for t in (flow, google, errors, time_counted, phones_and_french):
+        for t in (flow, google, delete_account, errors, time_counted, phones_and_french):
             if os.environ.get('ONLY') and t.__name__ not in os.environ['ONLY']: continue
             await t(b)
         await b.close()

@@ -203,12 +203,27 @@ function standIn(req, res, body) {
   }
   return fail(404, 'not_found', 'Not found');
 }
-// the real project (RH_AUTH_URL): /auth/v1/* relayed as it is, redirects included, so Google's round trip works too
+// Supabase's database API, for the one call the site makes: POST /rest/v1/rpc/delete_my_account, the SQL function of
+// docs/supabase/delete-account.sql, which deletes the caller's account. A user whose e-mail contains 'nodelete' gets
+// PostgREST's answer for a function that was never created.
+function restStandIn(req, res) {
+  const send = (s, o) => { res.writeHead(s, { 'content-type': 'application/json' }); res.end(JSON.stringify(o)); };
+  if (!req.headers.apikey) return send(401, { message: 'No API key found in request' });
+  if (req.method !== 'POST' || req.url.split('?')[0] !== '/rest/v1/rpc/delete_my_account') return send(404, { code: 'PGRST202', message: 'Could not find the function in the schema cache' });
+  const u = userOf(req); if (!u) return send(401, { code: '42501', message: 'permission denied for function delete_my_account' });
+  if (/nodelete/.test(u.email)) return send(404, { code: 'PGRST202', message: 'Could not find the function public.delete_my_account without parameters in the schema cache' });
+  USERS.delete(u.email); for (const [k, v] of [...TOKENS]) if (v.id === u.id) TOKENS.delete(k);
+  LOG.push({ op: 'delete_my_account', id: u.id });
+  res.writeHead(204); res.end();
+}
+// the real project (RH_AUTH_URL): /auth/v1/* and /rest/v1/* relayed as they are, redirects included, so Google's round
+// trip works too
 async function relay(req, res, body) {
   const headers = {}; for (const h of ['content-type', 'authorization', 'apikey', 'accept']) if (req.headers[h]) headers[h] = req.headers[h];
   if (process.env.RH_AUTH_KEY) headers.apikey = process.env.RH_AUTH_KEY;
+  const target = req.url.startsWith('/rest/v1/') ? REAL.replace(/\/auth\/v1$/, '') + req.url : REAL + req.url.replace(/^\/auth\/v1/, '');
   try {
-    const r = await realFetch(REAL + req.url.replace(/^\/auth\/v1/, ''), { method: req.method, headers, body: ['GET', 'HEAD'].includes(req.method) ? undefined : body, redirect: 'manual' });
+    const r = await realFetch(target, { method: req.method, headers, body: ['GET', 'HEAD'].includes(req.method) ? undefined : body, redirect: 'manual' });
     const out = {}; for (const h of ['content-type', 'location']) if (r.headers.get(h)) out[h] = r.headers.get(h);
     const text = Buffer.from(await r.arrayBuffer());
     let why = ''; if (r.status >= 400) try { const b = JSON.parse(text); why = [b.error_code || b.code, b.msg || b.message || b.error_description].filter(Boolean).join(': '); } catch (e) { why = String(text).slice(0, 200); }
@@ -227,7 +242,10 @@ http.createServer(async (req, res) => {
       body: ['POST', 'DELETE'].includes(req.method) ? Buffer.concat(chunks) : undefined }));
     res.writeHead(r.status, Object.fromEntries(r.headers)); res.end(await r.text()); return;
   }
-  if (req.url.startsWith('/auth/v1/')) { const chunks = []; for await (const c of req) chunks.push(c); const body = Buffer.concat(chunks); return REAL ? relay(req, res, body) : standIn(req, res, body.toString()); }
+  if (req.url.startsWith('/auth/v1/') || req.url.startsWith('/rest/v1/')) {
+    const chunks = []; for await (const c of req) chunks.push(c); const body = Buffer.concat(chunks);
+    return REAL ? relay(req, res, body) : req.url.startsWith('/rest/') ? restStandIn(req, res) : standIn(req, res, body.toString());
+  }
   if (req.url === '/__forms') { res.end(JSON.stringify(FORMS)); return; }
   if (req.method === 'POST' && req.url === '/') { const chunks = []; for await (const c of req) chunks.push(c); FORMS.push(Object.fromEntries(new URLSearchParams(Buffer.concat(chunks).toString()))); res.writeHead(200, { 'content-type': 'text/html' }); res.end('ok'); return; }
   let p = decodeURIComponent(req.url.split('?')[0].split('#')[0]); if (p === '/') p = '/index.html';

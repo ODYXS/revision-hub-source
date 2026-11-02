@@ -682,6 +682,7 @@ html.rh[data-mood="day"]{--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;-
   const SUPABASE = { url: "https://dpmnavzzpdkyjstwenib.supabase.co", key: "sb_publishable_e1Jn1HhB2Kbntyzp4UwJbg_4rHqlZt1" };
   const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   const API = !/^https?:$/.test(location.protocol) ? '' : LOCAL ? location.origin + '/auth/v1' : SUPABASE.url && SUPABASE.url + '/auth/v1';
+  const REST = API && API.replace(/\/auth\/v1$/, '/rest/v1');   // the project's database API: Delete my account
   const KEY = SUPABASE.key || 'sb_publishable_dev';
   const HOME = location.origin + '/';   // where the e-mails and Google bring people back: the hub, which opens Account
   const AUTH = 'rh-auth-v1', HIST = 'rh-history-v1', PKCE = 'rh-pkce-v1';
@@ -781,6 +782,17 @@ html.rh[data-mood="day"]{--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;-
       const p = load(PKCE, null); drop(PKCE);
       if (!code || !p || !p.v) throw new AuthError('google', 'Google sign-in did not finish.');
       return signIn(await call('/token?grant_type=pkce', send('POST', { auth_code: code, code_verifier: p.v })));
+    },
+    // Delete my account: this site's saved progress first (deleting it needs the account, to prove who asks), then the
+    // account itself through the project's SQL function delete_my_account (docs/supabase/delete-account.sql), which can
+    // only delete the caller: no secret key. Shared with the partner site, the account closes there too.
+    async deleteAccount() {
+      const t = await token(); if (!t) throw new AuthError('expired', 'Logged out.');
+      if (!await forget()) throw new AuthError('error', 'The saved progress could not be deleted.');
+      const o = send('POST', {}, t); o.headers.apikey = KEY;
+      let r; try { r = await fetch(REST + '/rpc/delete_my_account', o); } catch (e) { throw new AuthError('network', 'No connection.'); }
+      if (!r.ok) throw new AuthError(r.status >= 500 ? 'off' : 'error', 'The account could not be deleted.');
+      drop(AUTH); changed();
     },
   };
 
@@ -1309,7 +1321,7 @@ html.i18n-wait body{visibility:hidden}
 .share-hub .lang-menu{left:0;right:auto}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="523ff6d0ef89">
+<script data-i18n data-ver="522ed4b9cce2">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -1554,7 +1566,7 @@ html.i18n-wait body{visibility:hidden}
           <li>The hub helps you revise. It does not promise any grade or exam result.</li>
           <li>Ask AI answers come from an AI model and can be wrong. Do not type personal information into it.</li>
           <li>Reviews are public as soon as they are posted. Spam, insults and links are removed. Write only what you are happy to see published; your first name is optional.</li>
-          <li>If you have an account, keep your password to yourself. You can delete your saved progress at any time from your dashboard.</li>
+          <li>If you have an account, keep your password to yourself. You can delete your saved progress, or your whole account, at any time from your dashboard.</li>
           <li>Do not try to break, overload or copy the hub, its questions or its data.</li>
           <li>The hub can change, pause or stop at any time.</li>
           <li>These terms follow French law.</li>
@@ -1567,7 +1579,7 @@ html.i18n-wait body{visibility:hidden}
           <dt>On your device</dt><dd>Your scores, flashcards, Night / Day and language choices, and your number of Ask AI questions today are kept in your browser's storage. They stay on this device, unless you log in to an account.</dd>
           <dt>Ask AI</dt><dd>Your question and the conversation so far are sent to Groq, Inc. (United States), whose AI writes the answer. The hub does not keep them.</dd>
           <dt>Reviews</dt><dd>Your stars, your text, your first name if you give one and the course are stored with the host and shown to everyone, until the review is removed.</dd>
-          <dt>Accounts</dt><dd>Your name, e-mail and password are kept by the login service, Supabase, on its servers in Stockholm (Sweden). Your password goes straight to it: the hub never sees it. Its e-mails to you (to confirm your address or choose a new password) are sent through Gmail (Google). Your results and your time on the site are kept with the host under an account number, without your name or e-mail, until you delete them. To close your account, write to support@revision-hub.fr. The same account also works on Nexus, the partner site, which keeps its own results.</dd>
+          <dt>Accounts</dt><dd>Your name, e-mail and password are kept by the login service, Supabase, on its servers in Stockholm (Sweden). Your password goes straight to it: the hub never sees it. Its e-mails to you (to confirm your address or choose a new password) are sent through Gmail (Google). Your results and your time on the site are kept with the host under an account number, without your name or e-mail, until you delete them. Delete my account, on your dashboard, deletes your account and your saved progress. The same account also works on Nexus, the partner site, which keeps its own results.</dd>
           <dt>Google sign-in</dt><dd>If you choose Continue with Google, Google gives the login service your name, your e-mail address and your profile picture, and Google knows you signed in to the hub. The hub uses only your name and e-mail.</dd>
           <dt>Hosting and fonts</dt><dd>The host named in the legal notice receives your IP address to send you the pages and to block abuse, such as too many requests in a minute. The fonts come from Google Fonts, which also receives your IP address.</dd>
           <dt>Outside the EU</dt><dd>The host, Groq and Google are based in the United States. The host says it complies with the EU-U.S. Data Privacy Framework. Supabase is also based outside the EU, but it keeps the accounts in Sweden.</dd>
@@ -1713,7 +1725,7 @@ html.i18n-wait body{visibility:hidden}
         <div class="dash-courses" id="dashRes"></div>
       </section>
       <p class="dash-sync" id="dashSync"></p>
-      <p class="dash-foot"><button type="button" class="acct-linkbtn" id="dashForget">Delete my saved progress</button></p>
+      <p class="dash-foot"><button type="button" class="acct-linkbtn" id="dashForget">Delete my saved progress</button><button type="button" class="acct-linkbtn" id="dashDelete" data-partner="Nexus">Delete my account</button></p>
       <div class="dash-tip" id="dashTip" role="tooltip" hidden></div>
     </div>
     <p class="official" data-anim><span class="on-out">Accounts are handled by a separate login service: the hub never stores your password.</span><span class="on-in">Results and time are saved to your account, so they follow you from one device to another.</span></p>
@@ -2517,14 +2529,28 @@ void main(){
   addEventListener('rh:auth', showAuth);
   addEventListener('hashchange', () => { if (location.hash === '#account') showAuth(); });
   $('dashOut').addEventListener('click', async () => { dashMsg = ''; dashData = null; await RH.auth.logout(); setMode('login'); fld('email').focus(); });
-  let forgetAsk = null;
-  $('dashForget').addEventListener('click', () => {
-    if (forgetAsk) return;
-    const yes = hd('button', 'pill', 'Delete'), no = hd('button', 'pill', 'Cancel'); yes.type = no.type = 'button';
-    forgetAsk = hd('span', 'dash-ask'); forgetAsk.append(hd('span', null, 'Delete every result and minute saved for this account and on this device?'), yes, no);
-    $('dashForget').after(forgetAsk); no.focus();
-    no.onclick = () => { forgetAsk.remove(); forgetAsk = null; $('dashForget').focus(); };
-    yes.onclick = async () => { const ok = await RH.progress.forget(); forgetAsk.remove(); forgetAsk = null; await loadDash(); dashNote(ok ? 'Your saved progress is deleted.' : 'Could not delete it right now. Try again later.'); };
+  // Delete my saved progress, Delete my account: each asks first, in the page, under the two links
+  let asking = null;
+  function confirmFirst(btn, question, yesText, act) {
+    if (asking) return;
+    const yes = hd('button', 'pill', yesText), no = hd('button', 'pill', 'Cancel'); yes.type = no.type = 'button';
+    asking = hd('span', 'dash-ask'); asking.append(hd('span', null, question), yes, no);
+    btn.parentNode.append(asking); no.focus();
+    const close = () => { asking.remove(); asking = null; };
+    no.onclick = () => { close(); btn.focus(); };
+    yes.onclick = async () => { yes.disabled = no.disabled = true; await act(); close(); };
+  }
+  $('dashForget').addEventListener('click', e => confirmFirst(e.currentTarget, 'Delete every result and minute saved for this account and on this device?', 'Delete', async () => {
+    const ok = await RH.progress.forget(); await loadDash(); dashNote(ok ? 'Your saved progress is deleted.' : 'Could not delete it right now. Try again later.');
+  }));
+  // the account is shared with the partner site (data-partner, from the build): deleting it closes it there too
+  $('dashDelete').addEventListener('click', e => {
+    const partner = e.currentTarget.dataset.partner;
+    confirmFirst(e.currentTarget, partner ? 'Delete your account? It is also closed on ' + partner + ', and your saved progress is erased. You cannot undo this.'
+      : 'Delete your account? Your saved progress is erased too. You cannot undo this.', 'Delete my account', async () => {
+      try { await RH.auth.deleteAccount(); dashMsg = ''; dashData = null; setMode('login'); say('Your account is deleted.'); }
+      catch (err) { dashNote(err.code === 'network' ? TELL.network : 'Could not delete your account right now. Try again later, or write to support@revision-hub.fr.'); }
+    });
   });
   let dashRz = 0; addEventListener('resize', () => { clearTimeout(dashRz); dashRz = setTimeout(() => { if (acctView.dataset.auth === 'in' && root.dataset.view === 'account') drawDash(); }, 150); });
   setMode('login');

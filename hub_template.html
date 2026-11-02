@@ -121,7 +121,7 @@
           <li>The hub helps you revise. It does not promise any grade or exam result.</li>
           <li>Ask AI answers come from an AI model and can be wrong. Do not type personal information into it.</li>
           <li>Reviews are public as soon as they are posted. Spam, insults and links are removed. Write only what you are happy to see published; your first name is optional.</li>
-          <li>If you have an account, keep your password to yourself. You can delete your saved progress at any time from your dashboard.</li>
+          <li>If you have an account, keep your password to yourself. You can delete your saved progress, or your whole account, at any time from your dashboard.</li>
           <li>Do not try to break, overload or copy the hub, its questions or its data.</li>
           <li>The hub can change, pause or stop at any time.</li>
           <li>These terms follow French law.</li>
@@ -134,7 +134,7 @@
           <dt>On your device</dt><dd>Your scores, flashcards, Night / Day and language choices, and your number of Ask AI questions today are kept in your browser's storage. They stay on this device, unless you log in to an account.</dd>
           <dt>Ask AI</dt><dd>Your question and the conversation so far are sent to Groq, Inc. (United States), whose AI writes the answer. The hub does not keep them.</dd>
           <dt>Reviews</dt><dd>Your stars, your text, your first name if you give one and the course are stored with the host and shown to everyone, until the review is removed.</dd>
-          <dt>Accounts</dt><dd>Your name, e-mail and password are kept by the login service, Supabase, on its servers in Stockholm (Sweden). Your password goes straight to it: the hub never sees it. Its e-mails to you (to confirm your address or choose a new password) are sent through Gmail (Google). Your results and your time on the site are kept with the host under an account number, without your name or e-mail, until you delete them. To close your account, write to support@revision-hub.fr.{{DATA_SHARED}}</dd>
+          <dt>Accounts</dt><dd>Your name, e-mail and password are kept by the login service, Supabase, on its servers in Stockholm (Sweden). Your password goes straight to it: the hub never sees it. Its e-mails to you (to confirm your address or choose a new password) are sent through Gmail (Google). Your results and your time on the site are kept with the host under an account number, without your name or e-mail, until you delete them. Delete my account, on your dashboard, deletes your account and your saved progress.{{DATA_SHARED}}</dd>
           <dt>Google sign-in</dt><dd>If you choose Continue with Google, Google gives the login service your name, your e-mail address and your profile picture, and Google knows you signed in to the hub. The hub uses only your name and e-mail.</dd>
           <dt>Hosting and fonts</dt><dd>The host named in the legal notice receives your IP address to send you the pages and to block abuse, such as too many requests in a minute. The fonts come from Google Fonts, which also receives your IP address.</dd>
           <dt>Outside the EU</dt><dd>The host, Groq and Google are based in the United States. The host says it complies with the EU-U.S. Data Privacy Framework. Supabase is also based outside the EU, but it keeps the accounts in Sweden.</dd>
@@ -280,7 +280,7 @@
         <div class="dash-courses" id="dashRes"></div>
       </section>
       <p class="dash-sync" id="dashSync"></p>
-      <p class="dash-foot"><button type="button" class="acct-linkbtn" id="dashForget">Delete my saved progress</button></p>
+      <p class="dash-foot"><button type="button" class="acct-linkbtn" id="dashForget">Delete my saved progress</button><button type="button" class="acct-linkbtn" id="dashDelete"{{PARTNER_ATTR}}>Delete my account</button></p>
       <div class="dash-tip" id="dashTip" role="tooltip" hidden></div>
     </div>
     <p class="official" data-anim><span class="on-out">Accounts are handled by a separate login service: the hub never stores your password.</span><span class="on-in">Results and time are saved to your account, so they follow you from one device to another.</span></p>

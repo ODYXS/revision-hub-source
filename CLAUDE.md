@@ -246,7 +246,11 @@ notation (C₀, c, s, Yd, APC, APS, Y_R, k = 1 / (1 − c)); chapter 1 of the co
     Cloudflare variable. Empty `SUPABASE_URL`: "Accounts are not available right now" (also said when the project is paused).
   - The Continue with Google button follows Google's branding rules (white pill, `#747775` rim, the four-colour G, Roboto
     Medium for its letters only, loaded without blocking the page). Keep it so.
-  - The legal notice's "Your data" names Supabase (Stockholm) and what Google shares: keep it true to the code.
+  - **Delete my account** (dashboard): this site's progress first (`/api/progress` DELETE), then the account through the
+    project's SQL function `delete_my_account` (`POST /rest/v1/rpc/…`, `docs/supabase/delete-account.sql`: deletes the
+    caller only, no secret key). The account is shared with Nexus: the question before deleting says so.
+  - The legal notice's "Your data" names Supabase (Stockholm), Gmail (it sends the account e-mails) and what Google shares:
+    keep it true to the code.
 - **Progress:** `/api/progress` (GET, POST to merge a device's history, DELETE). It keeps one entry per user id (D1 table
   `progress`, or the Blobs store `progress`): results and minutes, no e-mail or name. Results merge by id; time is kept per
   device and per day (the larger count wins), then added up. 60 requests/min per IP.

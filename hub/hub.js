@@ -794,14 +794,28 @@ void main(){
   addEventListener('rh:auth', showAuth);
   addEventListener('hashchange', () => { if (location.hash === '#account') showAuth(); });
   $('dashOut').addEventListener('click', async () => { dashMsg = ''; dashData = null; await RH.auth.logout(); setMode('login'); fld('email').focus(); });
-  let forgetAsk = null;
-  $('dashForget').addEventListener('click', () => {
-    if (forgetAsk) return;
-    const yes = hd('button', 'pill', 'Delete'), no = hd('button', 'pill', 'Cancel'); yes.type = no.type = 'button';
-    forgetAsk = hd('span', 'dash-ask'); forgetAsk.append(hd('span', null, 'Delete every result and minute saved for this account and on this device?'), yes, no);
-    $('dashForget').after(forgetAsk); no.focus();
-    no.onclick = () => { forgetAsk.remove(); forgetAsk = null; $('dashForget').focus(); };
-    yes.onclick = async () => { const ok = await RH.progress.forget(); forgetAsk.remove(); forgetAsk = null; await loadDash(); dashNote(ok ? 'Your saved progress is deleted.' : 'Could not delete it right now. Try again later.'); };
+  // Delete my saved progress, Delete my account: each asks first, in the page, under the two links
+  let asking = null;
+  function confirmFirst(btn, question, yesText, act) {
+    if (asking) return;
+    const yes = hd('button', 'pill', yesText), no = hd('button', 'pill', 'Cancel'); yes.type = no.type = 'button';
+    asking = hd('span', 'dash-ask'); asking.append(hd('span', null, question), yes, no);
+    btn.parentNode.append(asking); no.focus();
+    const close = () => { asking.remove(); asking = null; };
+    no.onclick = () => { close(); btn.focus(); };
+    yes.onclick = async () => { yes.disabled = no.disabled = true; await act(); close(); };
+  }
+  $('dashForget').addEventListener('click', e => confirmFirst(e.currentTarget, 'Delete every result and minute saved for this account and on this device?', 'Delete', async () => {
+    const ok = await RH.progress.forget(); await loadDash(); dashNote(ok ? 'Your saved progress is deleted.' : 'Could not delete it right now. Try again later.');
+  }));
+  // the account is shared with the partner site (data-partner, from the build): deleting it closes it there too
+  $('dashDelete').addEventListener('click', e => {
+    const partner = e.currentTarget.dataset.partner;
+    confirmFirst(e.currentTarget, partner ? 'Delete your account? It is also closed on ' + partner + ', and your saved progress is erased. You cannot undo this.'
+      : 'Delete your account? Your saved progress is erased too. You cannot undo this.', 'Delete my account', async () => {
+      try { await RH.auth.deleteAccount(); dashMsg = ''; dashData = null; setMode('login'); say('Your account is deleted.'); }
+      catch (err) { dashNote(err.code === 'network' ? TELL.network : 'Could not delete your account right now. Try again later, or write to support@revision-hub.fr.'); }
+    });
   });
   let dashRz = 0; addEventListener('resize', () => { clearTimeout(dashRz); dashRz = setTimeout(() => { if (acctView.dataset.auth === 'in' && root.dataset.view === 'account') drawDash(); }, 150); });
   setMode('login');
