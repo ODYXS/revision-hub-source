@@ -826,7 +826,7 @@ button,a{font:inherit;color:inherit}
   background-size:280% 100%;background-position:115% 0;background-repeat:no-repeat;
   transition:background-color .6s var(--ease), background-position 1.1s var(--ease), color .6s var(--ease)}
 .pricing:hover,.back-main:hover,.acct-link:hover{background-color:color-mix(in oklab, var(--accent) 22%, transparent);background-position:-15% 0}
-.back-main[aria-disabled="true"]{cursor:default}   /* not active yet */
+:is(.back-main,.pricing)[aria-disabled="true"]{cursor:default}   /* not active yet (Pricing: closed to visitors for now) */
 :is(.langdock,.maindock){position:fixed;top:max(14px,env(safe-area-inset-top));z-index:30;padding:4px;border-radius:999px;
   background:color-mix(in oklab, var(--room) 62%, transparent)}   /* they sit over the bright edge of the side cards */
 .langdock{right:max(16px,env(safe-area-inset-right))}
@@ -1249,7 +1249,7 @@ html.i18n-wait body{visibility:hidden}
 .share-hub .lang-menu{left:0;right:auto}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="329b02fd3565">
+<script data-i18n data-ver="58b6d3ee724c">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -1443,7 +1443,7 @@ html.i18n-wait body{visibility:hidden}
         <a class="pill lg" href="https://www.instagram.com/zadig.cln/" target="_blank" rel="noopener noreferrer" title="@zadig.cln"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Instagram</span></a>
       </nav>
       <div class="hub-share"><button class="pill lg" type="button" id="hubShare"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.3 10.7l7.4-4M8.3 13.3l7.4 4"/></svg><span>Share with classmates</span></button><span class="hubmsg" id="hubMsg" aria-live="polite"></span></div>
-      <p class="updated">Last updated 1 November 2026</p>
+      <p class="updated">Last updated 2 November 2026</p>
     </footer>
     <div class="legal-foot" data-anim>
       <p class="official">A student project to help with revision. Not an official EDHEC website.</p>
@@ -1527,7 +1527,7 @@ html.i18n-wait body{visibility:hidden}
       </article>
       <article class="legal-card" id="lgSales" data-anim>
         <h3>Prices and sales</h3>
-        <p>Nothing is sold today: every part of the hub is free. The plans on the Pricing page show what may come, and no payment can be made.</p>
+        <p>Nothing is sold today: every part of the hub is free, and no payment can be made.</p>
         <p>Before any paid plan opens, its terms of sale will be published here: the seller's full details, the price, payment, cancellation and your right of withdrawal.</p>
       </article>
       <p class="official" data-anim>Last updated: 31 October 2026</p>
@@ -1679,6 +1679,17 @@ html.i18n-wait body{visibility:hidden}
   const root = document.documentElement, stage = $('stage'), more = $('more'), pricing = $('pricing'), account = $('account'), software = $('software'), legal = $('legal'), cv = $('gl'), enterBtn = $('enterBtn'), live = $('live'), flatRow = $('flat');
   const reduce = RH.reduced;
   root.dataset.view = 'hub';
+  // Pricing is closed to visitors while the user and partners work on it (asked on 2 November 2026): its link stays in
+  // the bar but reads "Coming soon" and opens nothing, like Back to Main, and #pricing shows the room. An address with
+  // ?pricing opens it for the rest of the visit in that tab (rh-preview-v1). PRICING_OPEN = true opens it to everyone.
+  const PRICING_OPEN = false;
+  const pricingOn = PRICING_OPEN || (() => { try {
+    if (new URLSearchParams(location.search).has('pricing')) sessionStorage.setItem('rh-preview-v1', 'pricing');
+    return sessionStorage.getItem('rh-preview-v1') === 'pricing'; } catch (e) { return false; } })();
+  if (!pricingOn) {
+    const a = $('pricingLink'); a.setAttribute('aria-disabled', 'true'); a.title = 'Coming soon';
+    if (location.hash === '#pricing') history.replaceState(history.state, '', location.pathname + location.search);
+  }
   if (navigator.userAgentData && navigator.userAgentData.brands.some(b => /Chromium/.test(b.brand))) root.classList.add('refract');
 
   const remembered = () => { try { return (JSON.parse(localStorage.getItem(LAST)) || {}).last; } catch (e) { return null; } };
@@ -2165,12 +2176,15 @@ void main(){
   // #reviews is the Review & Contact view, #pricing the Pricing view, #account the Account view, #software Business
   // Software's Word / Excel, #legal the legal information: a link or a reload opens them, and the browser Back button closes them
   let pushed = false;
-  const viewOf = h => ({ '#reviews': 'more', '#pricing': 'pricing', '#account': 'account', '#software': 'software', '#legal': 'legal' })[h] || 'hub';
+  const viewOf = h => ({ '#reviews': 'more', '#pricing': pricingOn ? 'pricing' : 'hub', '#account': 'account', '#software': 'software', '#legal': 'legal' })[h] || 'hub';
   function openView(v) { if (root.dataset.view !== v) { pushed = true; location.hash = v; } }
-  addEventListener('hashchange', () => showView(viewOf(location.hash)));
+  addEventListener('hashchange', () => {
+    if (!pricingOn && location.hash === '#pricing') history.replaceState(history.state, '', location.pathname + location.search);   // closed
+    showView(viewOf(location.hash));
+  });
   $('down').onclick = () => { pushed = true; location.hash = 'reviews'; };
   for (const [id, v] of [['pricingLink', 'pricing'], ['accountLink', 'account'], ['legalLink', 'legal']])
-    $(id).addEventListener('click', e => { e.preventDefault(); openView(v); });
+    $(id).addEventListener('click', e => { e.preventDefault(); if (e.currentTarget.getAttribute('aria-disabled') !== 'true') openView(v); });
   // Legal information: each pill scrolls its section into view (a #hash would close the view)
   legal.querySelector('.legal-toc').addEventListener('click', e => {
     const b = e.target.closest('[data-to]'); if (!b) return;

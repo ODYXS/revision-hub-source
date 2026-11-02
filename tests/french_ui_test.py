@@ -33,7 +33,9 @@ LEFT = """async () => {
 }"""
 
 async def page(b, w=1280, h=900):
+    # Pricing is closed to visitors for now: open it as the preview does (?pricing), so its French is checked too
     c = await b.new_context(viewport={'width': w, 'height': h}); await c.add_init_script(FR)
+    await c.add_init_script("try { sessionStorage.setItem('rh-preview-v1', 'pricing') } catch (e) {}")
     p = await c.new_page(); p.on('pageerror', lambda e: ERRS.append(str(e))); return p
 
 async def left(p, where, seen):

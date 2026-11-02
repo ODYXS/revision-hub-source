@@ -9,11 +9,16 @@ def ok(c, m): print(('PASS ' if c else 'FAIL ') + m)
 
 ERRS = []
 
-async def page(b, w, h=860, mood=None, **ctx):
-    """A fresh page at w×h (phone-like under 500 px), the site theme preset to mood when given."""
+# Pricing is closed to visitors for now; the checks of the Pricing page open it as the user's preview does (?pricing)
+PREVIEW = "try { sessionStorage.setItem('rh-preview-v1', 'pricing') } catch (e) {}"
+
+async def page(b, w, h=860, mood=None, pricing=True, **ctx):
+    """A fresh page at w×h (phone-like under 500 px), the site theme preset to mood when given, Pricing previewed
+    unless pricing=False."""
     if w < 500: ctx.setdefault('is_mobile', True); ctx.setdefault('has_touch', True)
     c = await b.new_context(viewport={'width': w, 'height': h}, **ctx)
     if mood: await c.add_init_script(f"try {{ localStorage.setItem('rh-theme-v1', '{mood}') }} catch (e) {{}}")
+    if pricing: await c.add_init_script(PREVIEW)
     p = await c.new_page(); p.on('pageerror', lambda e: ERRS.append(str(e)))
     return p
 
@@ -645,6 +650,25 @@ async def hub_pricing_view(b, errs):
         ok(r[0] and r[1] and r[2] <= 0, f'Pricing {w} px: the plans stack and fit the screen {r}')
         await p.context.close()
 
+async def hub_pricing_closed(b, errs):
+    # closed to visitors while the user and partners work on it: the link stays, reads "Coming soon" and opens nothing
+    p = await page(b, 1280, pricing=False); await p.goto(BASE); await p.wait_for_timeout(900)
+    r = await p.evaluate("(a => [a.textContent.trim(), a.getAttribute('aria-disabled'), a.title, getComputedStyle(a).cursor])(document.getElementById('pricingLink'))")
+    ok(r == ['Pricing', 'true', 'Coming soon', 'default'], f'Pricing closed: the link stays in the bar, "Coming soon", not active {r}')
+    await p.click('.topdock .pricing', force=True); await p.wait_for_timeout(600)
+    ok(await p.evaluate("[document.documentElement.dataset.view, location.hash]") == ['hub', ''], 'Pricing closed: a click opens nothing')
+    await p.goto(BASE + '#pricing'); await p.wait_for_timeout(900)
+    ok(await p.evaluate("[document.documentElement.dataset.view, location.hash, !!document.getElementById('pricing').inert]") == ['hub', '', True],
+       'Pricing closed: a link to #pricing shows the room')
+    # the preview: ?pricing opens it, and it stays open for the rest of the visit in that tab
+    await p.goto(BASE + '?pricing#pricing'); await p.wait_for_timeout(900)
+    ok(await p.evaluate("document.documentElement.dataset.view") == 'pricing', 'Pricing preview: ?pricing opens it')
+    await p.goto(BASE); await p.wait_for_timeout(900)
+    await p.click('.topdock .pricing'); await p.wait_for_timeout(600)
+    ok(await p.evaluate("[document.documentElement.dataset.view, document.getElementById('pricingLink').hasAttribute('aria-disabled')]") == ['pricing', False],
+       'Pricing preview: then the link opens it for the rest of the visit')
+    await p.context.close()
+
 async def hub_back_to_main(b, errs):
     p = await page(b, 1280); await p.goto(BASE); await p.wait_for_timeout(900)
     r = await p.evaluate("""(() => { const d = document.querySelector('.topdock'), kids = [...d.children].filter(e => !e.classList.contains('sep')), bm = document.querySelector('.back-main');
@@ -1063,7 +1087,7 @@ CHECKS = [shell_api, no_view_motion_inside_a_quiz, active_tab_fully_visible, scr
           overview_hero_and_progress,
           fa_mcq_phone_context, fa_mcq_foot_clear_of_ask, fa_mcq_focus_and_labels, fa_mcq_generator_version, fa_mcq_cards_no_stripe,
           fa_spot_result_links, no_removed_features_in_copy, ccs_headline_one_line, ccs_deck_picker,
-          hub_wip_courses, hub_pricing_view, hub_back_to_main, hub_phone_layout, hub_top_one_line, hub_legal_view, lang_switch_everywhere, courses_without_footer, course_legal_foot, ask_icon_centred, ask_close_smooth,
+          hub_wip_courses, hub_pricing_view, hub_pricing_closed, hub_back_to_main, hub_phone_layout, hub_top_one_line, hub_legal_view, lang_switch_everywhere, courses_without_footer, course_legal_foot, ask_icon_centred, ask_close_smooth,
           hub_account_view, hub_account_holds_still, lang_switch_blur, lang_switch_morph, bs_training]
 
 if os.environ.get('ONLY'): CHECKS = [c for c in CHECKS if c.__name__ in os.environ['ONLY'].split(',')]   # ONLY=name,name runs just those checks

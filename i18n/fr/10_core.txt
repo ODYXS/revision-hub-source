@@ -117,7 +117,7 @@ The hub also uses open-source work:||Le hub utilise aussi des projets open sourc
 Apache licence. It runs the spreadsheet in the Excel tasks.||Licence Apache. Il fait tourner le tableur des tâches Excel.
 MIT licence, by Microsoft. They draw the Word ribbon.||Licence MIT, de Microsoft. Elles dessinent le ruban de Word.
 SIL Open Font Licence. They are the hub's fonts.||Licence SIL OFL. Ce sont les polices du hub.
-Nothing is sold today: every part of the hub is free. The plans on the Pricing page show what may come, and no payment can be made.||Rien n'est vendu aujourd'hui : tout le hub est gratuit. Les offres de la page Tarifs montrent ce qui pourrait venir, et aucun paiement n'est possible.
+Nothing is sold today: every part of the hub is free, and no payment can be made.||Rien n'est vendu aujourd'hui : tout le hub est gratuit, et aucun paiement n'est possible.
 Before any paid plan opens, its terms of sale will be published here: the seller's full details, the price, payment, cancellation and your right of withdrawal.||Avant l'ouverture de toute offre payante, ses conditions générales de vente seront publiées ici : l'identité complète du vendeur, le prix, le paiement, la résiliation et ton droit de rétractation.
 Last updated: 31 October 2026||Dernière mise à jour : 31 octobre 2026
 

@@ -23,6 +23,17 @@
   const root = document.documentElement, stage = $('stage'), more = $('more'), pricing = $('pricing'), account = $('account'), software = $('software'), legal = $('legal'), cv = $('gl'), enterBtn = $('enterBtn'), live = $('live'), flatRow = $('flat');
   const reduce = RH.reduced;
   root.dataset.view = 'hub';
+  // Pricing is closed to visitors while the user and partners work on it (asked on 2 November 2026): its link stays in
+  // the bar but reads "Coming soon" and opens nothing, like Back to Main, and #pricing shows the room. An address with
+  // ?pricing opens it for the rest of the visit in that tab (rh-preview-v1). PRICING_OPEN = true opens it to everyone.
+  const PRICING_OPEN = false;
+  const pricingOn = PRICING_OPEN || (() => { try {
+    if (new URLSearchParams(location.search).has('pricing')) sessionStorage.setItem('rh-preview-v1', 'pricing');
+    return sessionStorage.getItem('rh-preview-v1') === 'pricing'; } catch (e) { return false; } })();
+  if (!pricingOn) {
+    const a = $('pricingLink'); a.setAttribute('aria-disabled', 'true'); a.title = 'Coming soon';
+    if (location.hash === '#pricing') history.replaceState(history.state, '', location.pathname + location.search);
+  }
   if (navigator.userAgentData && navigator.userAgentData.brands.some(b => /Chromium/.test(b.brand))) root.classList.add('refract');
 
   const remembered = () => { try { return (JSON.parse(localStorage.getItem(LAST)) || {}).last; } catch (e) { return null; } };
@@ -509,12 +520,15 @@ void main(){
   // #reviews is the Review & Contact view, #pricing the Pricing view, #account the Account view, #software Business
   // Software's Word / Excel, #legal the legal information: a link or a reload opens them, and the browser Back button closes them
   let pushed = false;
-  const viewOf = h => ({ '#reviews': 'more', '#pricing': 'pricing', '#account': 'account', '#software': 'software', '#legal': 'legal' })[h] || 'hub';
+  const viewOf = h => ({ '#reviews': 'more', '#pricing': pricingOn ? 'pricing' : 'hub', '#account': 'account', '#software': 'software', '#legal': 'legal' })[h] || 'hub';
   function openView(v) { if (root.dataset.view !== v) { pushed = true; location.hash = v; } }
-  addEventListener('hashchange', () => showView(viewOf(location.hash)));
+  addEventListener('hashchange', () => {
+    if (!pricingOn && location.hash === '#pricing') history.replaceState(history.state, '', location.pathname + location.search);   // closed
+    showView(viewOf(location.hash));
+  });
   $('down').onclick = () => { pushed = true; location.hash = 'reviews'; };
   for (const [id, v] of [['pricingLink', 'pricing'], ['accountLink', 'account'], ['legalLink', 'legal']])
-    $(id).addEventListener('click', e => { e.preventDefault(); openView(v); });
+    $(id).addEventListener('click', e => { e.preventDefault(); if (e.currentTarget.getAttribute('aria-disabled') !== 'true') openView(v); });
   // Legal information: each pill scrolls its section into view (a #hash would close the view)
   legal.querySelector('.legal-toc').addEventListener('click', e => {
     const b = e.target.closest('[data-to]'); if (!b) return;
