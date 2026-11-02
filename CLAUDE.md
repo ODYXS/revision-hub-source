@@ -6,7 +6,8 @@ These are free revision websites for the EDHEC BBA1 courses, made by Zadig Colin
   on Cloudflare, attached to the Pages project as a custom domain; live since 2 November; `www.revision-hub.fr` to be added
   the same way). The old address, https://midterms-revison.netlify.app/ (really spelled "revison"), still shows the last
   Netlify version until it is redirected. The site's contact address (the Email button, the legal notice, data rights) is
-  **support@revision-hub.fr**, an IONOS mailbox: its mail records (2 MX, the SPF TXT, CNAMEs `_dmarc`, `s1-ionos._domainkey`,
+  **support@revision-hub.fr**, an IONOS forwarding address (to the user's Gmail; it has no mailbox, so nothing can send
+  from it): its mail records (2 MX, the SPF TXT, CNAMEs `_dmarc`, `s1-ionos._domainkey`,
   `s2-ionos._domainkey`, `autodiscover`, all DNS only) must stay in Cloudflare's DNS.
 - **Deploy:** **Cloudflare Pages** deploys `website/revision-hub/`, the build output, which is committed in this repo
   (`ODYXS/revision-hub-source`): every push to `main` that changes that folder is a production deploy. See "Deploying".

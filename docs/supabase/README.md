@@ -15,8 +15,10 @@ side is in `build_site.py` (`SUPABASE_URL`, `SUPABASE_KEY`, `SHARED_LOGIN`); the
    `https://dpmnavzzpdkyjstwenib.supabase.co/auth/v1/callback`).
 2. **URL Configuration** (done 2 November): Site URL `https://revision-hub.fr/`. Redirect URLs: `https://revision-hub.fr/`,
    `https://nexus-revision.com/`, `http://localhost:8766/` (exact addresses; `/**` after one also allows its other pages).
-3. **Emails › SMTP Settings:** custom SMTP on; sender `support@revision-hub.fr`, name "Revision Hub"; host `smtp.ionos.fr`,
-   port 465, username `support@revision-hub.fr`, the mailbox's password.
+3. **Emails › SMTP Settings:** custom SMTP on, through Gmail (2 November): sender `zadigcolin76@gmail.com`, name
+   "Revision Hub"; host `smtp.gmail.com`, port 465, username `zadigcolin76@gmail.com`, password a Google app password
+   (myaccount.google.com/apppasswords, needs 2-Step Verification). About 500 e-mails a day. `support@revision-hub.fr`
+   cannot send: at IONOS it is a forwarding address with no mailbox (SMTP answered 535), and a mailbox costs extra.
 4. **Emails › Templates:** Confirm signup and Reset password from this folder.
 5. **Rate Limits:** e-mails per hour (30 by default with custom SMTP): raise it before a busy week if needed.
 

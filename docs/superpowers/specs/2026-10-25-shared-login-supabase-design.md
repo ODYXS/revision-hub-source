@@ -14,7 +14,9 @@ its own progress." On 2 November the user created the Supabase project and asked
   and into the progress function. No Cloudflare variable to add (see "Configuration in one place").
 - **Google sign-in is now a goal** (asked by the user on 2 November): a "Continue with Google" button on the log-in and
   register cards, Supabase's redirect flow with PKCE, written with `fetch` and WebCrypto only.
-- **E-mails go through the user's IONOS mailbox** `support@revision-hub.fr` (custom SMTP), not Brevo.
+- **E-mails go out through the user's Gmail** (custom SMTP with a Google app password), found in the live check:
+  `support@revision-hub.fr` is an IONOS forwarding address with no mailbox, so it cannot send (535), and a mailbox costs
+  extra; EDHEC's Microsoft 365 no longer accepts password SMTP.
 - **Nexus shares the accounts** (the user's yes, 2 November): Nexus (https://nexus-revision.com/, published by Christo
   Czysz) already sits in the joint legal notice. `SHARED_LOGIN = True` shows the notice under Register, "Your data" says the
   account also works there, and the e-mails name both sites. What Nexus must do is in `docs/supabase/for-nexus.md`.
@@ -90,8 +92,9 @@ No accounts and no saved progress need moving: accounts were never open.
     Google on, with the client ID and secret of the user's Google Cloud OAuth client;
   - URL Configuration: Site URL `https://revision-hub.fr/`; Redirect URLs `https://revision-hub.fr/**`,
     `http://localhost:8766/**`, and Nexus's address if it joins. (Any address on the Site URL's own host is accepted anyway.)
-- **Custom SMTP:** the IONOS mailbox `support@revision-hub.fr`, host `smtp.ionos.fr`, port 465, sender name "Revision Hub".
-  Then raise Rate Limits › e-mails per hour if needed (30 by default with custom SMTP).
+- **Custom SMTP: Gmail** (`smtp.gmail.com`, port 465, `zadigcolin76@gmail.com` with a Google app password), sender name
+  "Revision Hub", about 500 e-mails a day. Then raise Rate Limits › e-mails per hour if needed (30 by default with custom
+  SMTP).
 - **The two e-mail templates link back to whichever site the person used** (`{{ .RedirectTo }}`):
   - Confirm signup: `{{ .RedirectTo }}#token_hash={{ .TokenHash }}&type=email`
   - Reset password: `{{ .RedirectTo }}#token_hash={{ .TokenHash }}&type=recovery`
@@ -291,7 +294,7 @@ Every check stays, updated for the new links, the Confirm button and `/auth/v1/_
 ## Setup outside the code (the user)
 
 Done on 2 November (the user said so; not checked from the dashboard): the project (Stockholm, Free), sign-ups and Confirm
-email on, the publishable key copied, minimum password length 8, custom SMTP through IONOS, the Google provider, and URL
+email on, the publishable key copied, minimum password length 8, custom SMTP through Gmail, the Google provider, and URL
 Configuration: Site URL `https://revision-hub.fr/`, Redirect URLs `https://revision-hub.fr/`, `https://nexus-revision.com/`
 and `http://localhost:8766/`. These exact addresses match what the page sends (`location.origin + '/'`); Nexus must send
 exactly `https://nexus-revision.com/`, or the entry becomes `https://nexus-revision.com/**`. Supabase's public settings
@@ -299,6 +302,11 @@ confirm Google, e-mail sign-ups and Confirm email (read on 2 November).
 
 The two e-mail templates from `docs/supabase/` (Confirm signup, Reset password) were pasted the same day (the user said
 so). Without them the e-mails would carry Supabase's default links, which the hub does not read.
+
+Checked against the real project on 2 November (the dev server's relay, the user's own Chrome): Continue with Google
+(account created, progress saved through `/api/progress`), log out, Forgot your password? (e-mail sent through Gmail, the
+template's link accepted), the new password, log in with it. Not tried live: registering a new e-mail and Confirm my
+account (same e-mail path and link format as the reset).
 
 Left to keep in mind: the Free plan pauses after a week without requests and must then be restored by hand (Pro, $25 a
 month, does not).

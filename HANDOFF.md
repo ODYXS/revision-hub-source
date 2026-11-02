@@ -14,7 +14,7 @@ This folder is the whole project:
 
 **Live:** https://revision-hub.fr/ since 2 November 2026: Cloudflare Pages deploys it from this repo (section 3). The old
 address, https://midterms-revison.netlify.app/, still shows the last Netlify version until it redirects (section 3, step 7).
-Contact: support@revision-hub.fr (an IONOS mailbox; its mail records live in Cloudflare's DNS).
+Contact: support@revision-hub.fr (an IONOS forwarding address to your Gmail; its mail records live in Cloudflare's DNS).
 
 | Site | What's in it |
 |---|---|
@@ -131,7 +131,9 @@ reviews, account progress) don't run from it.
 - One account also works on Nexus (your yes, 2 November); each site keeps its own progress. What Nexus must do:
   `docs/supabase/for-nexus.md` (forward it to Christo).
 - Supabase's side (all in `docs/supabase/README.md`): you finished it on 2 November (password length, URL Configuration
-  with Nexus and localhost, IONOS SMTP, Google, and the two e-mail templates from `docs/supabase/`). If the templates are
+  with Nexus and localhost, Google, and the two e-mail templates from `docs/supabase/`). The account e-mails go out through your Gmail
+  (`zadigcolin76@gmail.com`, an app password named "Supabase Revision Hub"; about 500 a day; revoke it at
+  myaccount.google.com/apppasswords to stop them). If the templates are
   ever reset, paste them again: Supabase's default links do not work with the hub.
 - The Free plan pauses the project after a week without requests: the Account page then says "Accounts are not available
   right now", and each device keeps its own results. Restore it from the Supabase dashboard.
@@ -172,8 +174,8 @@ Good first prompts:
 **Accounts on Supabase, shared with Nexus, with Google sign-in.** Built on 2 November on the branch
 `claude/supabase-accounts`, **not online yet** (see "Accounts: Supabase Auth, with Google" in section 3). Design approved
 on 2 November: `docs/superpowers/specs/2026-10-25-shared-login-supabase-design.md`. The project: organisation "EDHEC Revision
-Website", ref `dpmnavzzpdkyjstwenib`, Stockholm, Free plan; its settings and e-mail templates are done. Left: a check
-against the real project (`docs/supabase/README.md`), then the deploy with your OK.
+Website", ref `dpmnavzzpdkyjstwenib`, Stockholm, Free plan; its settings and e-mail templates are done, and the live check passed
+on 2 November (Google, reset by e-mail, log in, log out; a new e-mail sign-up was not tried live). Left: the deploy with your OK.
 
 **Reviews.** Asked on 25 October, to do after the shared login: reviews only on the hub, only when logged in, one per
 account. Proposed: a second review replaces the first.
