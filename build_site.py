@@ -41,8 +41,8 @@ def legal_host():
             f'<dt>Host\'s website</dt><dd><a href="https://{site}" target="_blank" rel="noopener noreferrer">{site}</a></dd>')
 # the joint project: Revision Hub and a partner's site, gathered on one main page (About the project, in #legal).
 # Fill each in when it is known; while one is empty, the page says "To come" in its place.
-MAIN_PAGE_URL = ''   # the main page's address, e.g. 'https://…' (Nexus Hub: nexus-revision.com/hub/ was planned, but on
-                     # 31 October 2026 it still led to Nexus's home page)
+MAIN_PAGE_URL = 'https://nexusandhub.com/'   # the main page's address (the user's choice, 2 November 2026): Back to Main
+                                             # opens it; empty, Back to Main reads "Coming soon" and the page says "To come"
 PARTNER_SITE = 'Nexus'                         # the partner site's name
 PARTNER_URL = 'https://nexus-revision.com/'    # its address
 PARTNER_NAME = 'Christo Czysz'                 # its publisher, as its own legal notice names him
@@ -56,6 +56,13 @@ def joint():
     mail = f'<dt>Its contact</dt><dd>{link("mailto:" + PARTNER_EMAIL, PARTNER_EMAIL)}</dd>' if PARTNER_EMAIL else ''
     return (f'<dt>Main page</dt><dd>{link(MAIN_PAGE_URL, bare(MAIN_PAGE_URL)) if MAIN_PAGE_URL else "To come"}</dd>'
             f'<dt>Partner site</dt><dd>{site}</dd><dt>Its publisher</dt><dd>{esc(PARTNER_NAME) or "To come"}</dd>' + mail)
+# Back to Main, in the hub's top-left corner ({{BACK_MAIN}}): a link to the main page, in the same tab; without one, a
+# button that reads "Coming soon" and opens nothing
+def back_main():
+    icon = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/>'
+            '<path d="M10 20v-5.5h4V20"/></svg><span>Back to Main</span>')
+    return (f'<a class="back-main" href="{html.escape(MAIN_PAGE_URL, quote=True)}">{icon}</a>' if MAIN_PAGE_URL
+            else f'<button class="back-main" type="button" aria-disabled="true" title="Coming soon">{icon}</button>')
 # the shared login: the notice under Register ({{ACCT_SHARED}}), its line in Your data ({{DATA_SHARED}}) and the partner
 # that Delete my account names ({{PARTNER_ATTR}}), only while SHARED_LOGIN is on. The partner's name is a link of its own,
 # so each text piece around it has its own French line.
@@ -250,7 +257,7 @@ def build():
     for part in ('css', 'js'):   # the room's own styles and script (hub/hub.css, hub/hub.js)
         key = '{{HUB_' + part.upper() + '}}'; assert hub.count(key) == 1
         hub = hub.replace(key, (ROOT / 'hub' / f'hub.{part}').read_text(encoding='utf-8'))
-    for key, v in zip(('{{ACCT_SHARED}}', '{{DATA_SHARED}}', '{{PARTNER_ATTR}}'), shared_login()):
+    for key, v in zip(('{{ACCT_SHARED}}', '{{DATA_SHARED}}', '{{PARTNER_ATTR}}', '{{BACK_MAIN}}'), shared_login() + (back_main(),)):
         assert hub.count(key) == 1, key; hub = hub.replace(key, v)
     (PUB / 'index.html').write_text(hub.replace('{{UPDATED}}', f'{today.day} {today.strftime("%B %Y")}').replace('{{ICON}}', hub_icon()).replace('{{YEAR}}', str(today.year)).replace('{{HOST}}', legal_host()).replace('{{JOINT}}', joint()).replace('</head>', analytics() + i18n_block() + '</head>').replace('</body>', fb_block('hub', 'all') + END + '</body>'), encoding='utf-8', newline='\n')
     z = OUT.with_name(OUT.name + '.zip')

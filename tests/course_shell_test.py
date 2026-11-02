@@ -672,10 +672,11 @@ async def hub_pricing_closed(b, errs):
 async def hub_back_to_main(b, errs):
     p = await page(b, 1280); await p.goto(BASE); await p.wait_for_timeout(900)
     r = await p.evaluate("""(() => { const d = document.querySelector('.topdock'), kids = [...d.children].filter(e => !e.classList.contains('sep')), bm = document.querySelector('.back-main');
-        return [!!bm.closest('.maindock'), Math.round(bm.getBoundingClientRect().left) <= 24, kids.indexOf(d.querySelector('.acct-link')), bm.textContent.trim(), bm.getAttribute('aria-disabled')]; })()""")
-    ok(r == [True, True, 0, 'Back to Main', 'true'], f'hub: "Back to Main" in the top-left corner (not active for now), Account first in the top bar {r}')
-    await p.click('.maindock .back-main', force=True); await p.wait_for_timeout(400)   # aria-disabled: a click still reaches it
-    ok(await p.evaluate("[location.pathname, location.hash, document.documentElement.dataset.view]") == ['/', '', 'hub'], 'hub: Back to Main does nothing yet')
+        return [!!bm.closest('.maindock'), Math.round(bm.getBoundingClientRect().left) <= 24, kids.indexOf(d.querySelector('.acct-link')), bm.textContent.trim(), bm.tagName, bm.getAttribute('href'), bm.target]; })()""")
+    ok(r == [True, True, 0, 'Back to Main', 'A', 'https://nexusandhub.com/', ''], f'hub: "Back to Main" in the top-left corner, a link to the main page (MAIN_PAGE_URL), Account first in the top bar {r}')
+    await p.route('https://nexusandhub.com/**', lambda route: route.fulfill(body='the main page', content_type='text/html'))   # the test never leaves the machine
+    await p.click('.maindock .back-main'); await p.wait_for_timeout(600)
+    ok(p.url == 'https://nexusandhub.com/' and len(p.context.pages) == 1, f'hub: Back to Main opens the main page in the same tab {p.url}')
     await p.context.close()
 
 # the top bar's own buttons, Account to Pricing (on phones Back to Main and English / French sit on the same glass, at its ends)
@@ -699,7 +700,7 @@ async def hub_phone_layout(b, errs):
             r = await p.evaluate(PHONE_HUB)
             ok(all(r.values()), f'hub {w}x{hgt} {lang}: one top bar with even gaps, one compact card at a time, Review & Contact under the dock {r}')
             if lang == 'en':
-                ok(await p.get_by_role('link', name='Account', exact=True).count() == 1 and await p.get_by_role('button', name='Back to Main', exact=True).count() == 1,
+                ok(await p.get_by_role('link', name='Account', exact=True).count() == 1 and await p.get_by_role('link', name='Back to Main', exact=True).count() == 1,
                    f'hub {w} px: Back to Main and Account keep their names behind their icons')
             await p.context.close()
     b2 = await b.browser_type.launch(args=['--disable-webgl', '--disable-3d-apis'])

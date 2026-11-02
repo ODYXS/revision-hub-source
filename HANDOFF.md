@@ -214,9 +214,9 @@ be reached from every page.
 - The joint project: About the project says Revision Hub and a partner site are gathered on one main page, and the legal
   notice that each has its own publisher. The partner is **Nexus** (https://nexus-revision.com/), published by
   Christo Czysz (christo.czysz@edhec.com), as its own legal notice says; his notice names Zadig Colin and this site
-  back. These are `PARTNER_…` in `build_site.py`. The main page, Nexus Hub, is not online yet (nexus-revision.com/hub/
-  led to Nexus's home page on 31 October): set `MAIN_PAGE_URL` when it is (until then the page says "To come"). Back to
-  Main could then open it (it does nothing yet).
+  back. These are `PARTNER_…` in `build_site.py`. The main page is **https://nexusandhub.com/** (`MAIN_PAGE_URL`,
+  the user's choice on 2 November; the domain did not answer yet that day): Back to Main opens it in the same tab and
+  About the project names it. Emptied, Back to Main reads "Coming soon" again and the page says "To come".
 - The fonts come from Google Fonts, which sees visitors' IP addresses. Serving them from the site itself would remove that.
 - Before selling anything, the page needs: the seller's full details (name, postal address, phone, SIRET, and "TVA non
   applicable, art. 293 B du CGI" under the micro-entrepreneur threshold), terms of sale (price, payment, subscription and

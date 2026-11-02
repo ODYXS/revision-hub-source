@@ -1472,7 +1472,7 @@ html.i18n-wait body{visibility:hidden}
 </svg>
 
 <div class="hubbar lg">
-<div class="maindock lg"><button class="back-main" type="button" aria-disabled="true" title="Coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg><span>Back to Main</span></button></div>
+<div class="maindock lg"><a class="back-main" href="https://nexusandhub.com/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg><span>Back to Main</span></a></div>
 <nav class="topdock lg" aria-label="Site menu">
   <a class="acct-link" id="accountLink" href="#account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.4" r="3.7"/><path d="M4.8 19.6c1.3-3.4 4.1-5.2 7.2-5.2s5.9 1.8 7.2 5.2"/></svg><span>Account</span></a>
   <span class="sep" aria-hidden="true"></span>
@@ -1546,7 +1546,7 @@ html.i18n-wait body{visibility:hidden}
         <p>Revision Hub is a set of free revision sites for EDHEC BBA1 courses, made by a student for classmates.</p>
         <p>It is an independent project. EDHEC Business School does not run, check or endorse it.</p>
         <p>Revision Hub is a joint project with a partner site: the two sites are gathered on one main page.</p>
-        <dl class="legal-dl"><dt>Main page</dt><dd>To come</dd><dt>Partner site</dt><dd><a href="https://nexus-revision.com/" target="_blank" rel="noopener noreferrer">Nexus (nexus-revision.com)</a></dd><dt>Its publisher</dt><dd>Christo Czysz</dd><dt>Its contact</dt><dd><a href="mailto:christo.czysz@edhec.com" target="_blank" rel="noopener noreferrer">christo.czysz@edhec.com</a></dd></dl>
+        <dl class="legal-dl"><dt>Main page</dt><dd><a href="https://nexusandhub.com/" target="_blank" rel="noopener noreferrer">nexusandhub.com</a></dd><dt>Partner site</dt><dd><a href="https://nexus-revision.com/" target="_blank" rel="noopener noreferrer">Nexus (nexus-revision.com)</a></dd><dt>Its publisher</dt><dd>Christo Czysz</dd><dt>Its contact</dt><dd><a href="mailto:christo.czysz@edhec.com" target="_blank" rel="noopener noreferrer">christo.czysz@edhec.com</a></dd></dl>
         <p>The lessons follow the courses. The cases, companies, questions, generators and tools are written for the hub. Mistakes can happen: your course material and your teachers come first. If you spot one, write to the contact below.</p>
       </article>
       <article class="legal-card" id="lgNotice" data-anim>
@@ -1759,7 +1759,7 @@ html.i18n-wait body{visibility:hidden}
   const reduce = RH.reduced;
   root.dataset.view = 'hub';
   // Pricing is closed to visitors while the user and partners work on it (asked on 2 November 2026): its link stays in
-  // the bar but reads "Coming soon" and opens nothing, like Back to Main, and #pricing shows the room. An address with
+  // the bar but reads "Coming soon" and opens nothing, and #pricing shows the room. An address with
   // ?pricing opens it for the rest of the visit in that tab (rh-preview-v1). PRICING_OPEN = true opens it to everyone.
   const PRICING_OPEN = false;
   const pricingOn = PRICING_OPEN || (() => { try {

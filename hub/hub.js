@@ -24,7 +24,7 @@
   const reduce = RH.reduced;
   root.dataset.view = 'hub';
   // Pricing is closed to visitors while the user and partners work on it (asked on 2 November 2026): its link stays in
-  // the bar but reads "Coming soon" and opens nothing, like Back to Main, and #pricing shows the room. An address with
+  // the bar but reads "Coming soon" and opens nothing, and #pricing shows the room. An address with
   // ?pricing opens it for the rest of the visit in that tab (rh-preview-v1). PRICING_OPEN = true opens it to everyone.
   const PRICING_OPEN = false;
   const pricingOn = PRICING_OPEN || (() => { try {
