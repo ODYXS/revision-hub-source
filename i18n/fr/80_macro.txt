@@ -992,3 +992,450 @@ Read the working under each answer, then try a new version.||Lis le calcul sous 
 New version||Nouvelle version
 Rebuild GDP from its uses, find a missing figure, then the leakages and the injections of an open economy.||Reconstitue le PIB à partir de ses emplois, trouve un chiffre manquant, puis les fuites et les injections d'une économie ouverte.
 Two goods, two years: separate the change in prices from the change in production.||Deux biens, deux années : sépare la variation des prix de la variation de la production.
+
+# ---------- chapter 5: Inflation and money (added November 2026): Learn ----------
+Inflation and money||Inflation et monnaie
+What inflation is and how it is measured, what it costs, its four causes, and its trade-off with unemployment.||Ce qu'est l'inflation et comment on la mesure, ce qu'elle coûte, ses quatre causes, et son arbitrage avec le chômage.
+Why study inflation?||Pourquoi étudier l'inflation ?
+From 1970 to 2020, prices in the United States rose many times over:||De 1970 à 2020, les prix aux États-Unis ont été multipliés plusieurs fois :
+Price||Prix
+The daily New York Times||Le New York Times quotidien
+Median price of a house sold||Prix médian d'une maison vendue
+Average hourly pay of production workers||Salaire horaire moyen des ouvriers de production
+As seismologists learn much about plate tectonics by studying earthquakes, economists learn much about money and prices by studying how inflationary periods begin and end.||Comme les sismologues apprennent beaucoup sur la tectonique des plaques en étudiant les séismes, les économistes apprennent beaucoup sur la monnaie et les prix en étudiant comment les périodes d'inflation commencent et se terminent.
+What inflation is||Ce qu'est l'inflation
+Inflation is a general and sustained increase in prices, resulting in a loss of purchasing power for money.||L'inflation est une hausse générale et durable des prix, qui entraîne une perte de pouvoir d'achat de la monnaie.
+Today, most industrialised countries have an inflation target of less than 2%.||Aujourd'hui, la plupart des pays industrialisés ont un objectif d'inflation inférieur à 2%.
+Money and the quantity theory||La monnaie et la théorie quantitative
+The money supply is the money available in the economy. It is determined by central banks.||La masse monétaire est la monnaie disponible dans l'économie. Elle est déterminée par les banques centrales.
+The quantity theory of money relates the quantity of money to other economic variables, such as prices and income, and shows how money affects the economy in the long run.||La théorie quantitative de la monnaie relie la quantité de monnaie à d'autres variables économiques, comme les prix et le revenu, et montre comment la monnaie agit sur l'économie à long terme.
+In the quantity equation, M is the money supply, V the velocity of money, P the price level and Y output.||Dans l'équation quantitative, M est la masse monétaire, V la vitesse de circulation de la monnaie, P le niveau des prix et Y la production.
+Quantity equation||Équation quantitative
+so the price level||donc le niveau des prix
+The money supply rises by 10% to 550; V and Y stay the same||La masse monétaire augmente de 10% pour atteindre 550 ; V et Y ne changent pas
+The change in the price level||La variation du niveau des prix
+(2.2 − 2) / 2 × 100 = 10%, like the money supply||(2.2 − 2) / 2 × 100 = 10%, comme la masse monétaire
+With V and Y fixed, any change in M leads to a proportionate change in P: the price level depends on the money supply.||Avec V et Y fixes, toute variation de M entraîne une variation proportionnelle de P : le niveau des prix dépend de la masse monétaire.
+Nominal and real interest rates||Taux d'intérêt nominal et réel
+Inflation impacts interest rates, so we distinguish the nominal interest rate from the real interest rate.||L'inflation agit sur les taux d'intérêt : on distingue donc le taux d'intérêt nominal du taux d'intérêt réel.
+Real interest rate||Taux d'intérêt réel
+r: the real interest rate;||r : le taux d'intérêt réel ;
+i: the nominal interest rate;||i : le taux d'intérêt nominal ;
+π: the rate of inflation.||π : le taux d'inflation.
+A loan at i = 5% while inflation is π = 3%||Un prêt à i = 5% quand l'inflation est de π = 3%
+A savings account at i = 1% while inflation is π = 4%||Un livret d'épargne à i = 1% quand l'inflation est de π = 4%
+r = 1% − 4% = −3%: the savings lose purchasing power||r = 1% − 4% = −3% : l'épargne perd du pouvoir d'achat
+Disinflation, deflation, stagflation||Désinflation, déflation, stagflation
+Disinflation is a reduction in inflation: the country sees a slowdown in price rises.||La désinflation est une baisse de l'inflation : le pays connaît un ralentissement de la hausse des prix.
+Deflation is a fall in prices: the inflation rate is negative.||La déflation est une baisse des prix : le taux d'inflation est négatif.
+Stagflation is high inflation together with low growth, or even recession.||La stagflation est une forte inflation accompagnée d'une faible croissance, voire d'une récession.
+Hyperinflation||Hyperinflation
+Hyperinflation is inflation above 50% per month. It is generally the result of exogenous shocks.||L'hyperinflation est une inflation supérieure à 50% par mois. Elle résulte en général de chocs exogènes.
+Shocks and the inflation that followed:||Des chocs et l'inflation qui a suivi :
+Shock||Choc
+Inflation||Inflation
+Oil shocks: France, 1973–74||Chocs pétroliers : France, 1973–74
+up to 13%||jusqu'à 13%
+Fall of the Wall: Russia, 1992||Chute du Mur : Russie, 1992
+Fall of the Wall: Ukraine, 1993||Chute du Mur : Ukraine, 1993
+Zimbabwe, after the land reform, 2008–2009 (the record)||Zimbabwe, après la réforme agraire, 2008–2009 (le record)
+War in Ukraine: Russia · Ukraine||Guerre en Ukraine : Russie · Ukraine
+Said of hyperinflation in Zimbabwe and Venezuela: "If you don't get a bill collected in 48 hours, it isn't worth collecting."||À propos de l'hyperinflation au Zimbabwe et au Venezuela : « Si tu n'encaisses pas une facture en 48 heures, ce n'est plus la peine de l'encaisser. »
+Measuring inflation||Mesurer l'inflation
+To measure the inflation rate, INSEE uses the consumer price index excluding tobacco (CPI). It estimates the average change in the prices of the goods consumed by households between two periods.||Pour mesurer le taux d'inflation, l'INSEE utilise l'indice des prix à la consommation hors tabac (IPC). Il estime la variation moyenne des prix des biens consommés par les ménages entre deux périodes.
+At European level, Eurostat harmonises the consumer price index: the HICP.||Au niveau européen, Eurostat harmonise l'indice des prix à la consommation : l'IPCH.
+Inflation rate||Taux d'inflation
+Inflation rate = (CPIₙ₊₁ − CPIₙ) / CPIₙ × 100||Taux d'inflation = (IPCₙ₊₁ − IPCₙ) / IPCₙ × 100
+The CPI goes from 112.0 to 114.8||L'IPC passe de 112.0 à 114.8
+The next year it goes from 114.8 to 116.0||L'année suivante, il passe de 114.8 à 116.0
+(116.0 − 114.8) / 114.8 × 100 ≈ 1.0%: disinflation||(116.0 − 114.8) / 114.8 × 100 ≈ 1.0% : désinflation
+The cost of inflation||Le coût de l'inflation
+Poorly controlled inflation can become a serious problem for the economy:||Une inflation mal maîtrisée peut devenir un grave problème pour l'économie :
+it hurts people with fixed pensions;||elle pénalise les personnes dont la pension est fixe ;
+it can hurt banks when mortgage interest rates are fixed;||elle peut pénaliser les banques quand les taux des prêts immobiliers sont fixes ;
+it worsens the balance of payments: products become less competitive as prices rise, so exports fall, and imported products become more attractive to households.||elle dégrade la balance des paiements : quand les prix montent, les produits deviennent moins compétitifs, donc les exportations baissent, et les produits importés deviennent plus attractifs pour les ménages.
+Inflation and slower growth||Inflation et croissance ralentie
+If households and businesses anticipate inflation correctly and adjust their spending and wages, the cost of inflation should be relatively low.||Si les ménages et les entreprises anticipent correctement l'inflation et ajustent leurs dépenses et leurs salaires, le coût de l'inflation devrait être assez faible.
+But economic agents are pessimistic:||Mais les agents économiques sont pessimistes :
+companies are less inclined to invest, which reduces future production;||les entreprises sont moins enclines à investir, ce qui réduit la production future ;
+households cut back on consumption.||les ménages réduisent leur consommation.
+The four causes of inflation||Les quatre causes de l'inflation
+Increased demand: demand-led inflation.||La hausse de la demande : l'inflation par la demande.
+Rising production costs: cost-push inflation.||La hausse des coûts de production : l'inflation par les coûts.
+An increase in the money supply: inflation through money.||La hausse de la masse monétaire : l'inflation monétaire.
+Market structures: strategic inflation.||Les structures de marché : l'inflation stratégique.
+Demand-led inflation||L'inflation par la demande
+If demand for one or more essential commodities exceeds supply, and companies are unable or unwilling to increase production immediately, the excess demand leads to higher prices.||Si la demande d'un ou de plusieurs biens essentiels dépasse l'offre, et que les entreprises ne peuvent pas ou ne veulent pas augmenter leur production tout de suite, l'excès de demande fait monter les prix.
+This type of inflation is generally associated with periods of economic growth.||Ce type d'inflation est en général associé aux périodes de croissance économique.
+To curb it, the government has to reduce household consumption: by raising interest rates, to restrict access to credit, or by reducing income, with lower transfer income and/or higher taxes.||Pour la freiner, l'État doit réduire la consommation des ménages : en relevant les taux d'intérêt, pour limiter l'accès au crédit, ou en réduisant les revenus, avec moins de revenus de transfert et/ou plus d'impôts.
+Cost-push inflation||L'inflation par les coûts
+If production costs rise, companies try to pass them on to consumers by selling their products at higher prices and/or producing less. The contraction in supply causes the inflation, which is also called supply-side inflation.||Si les coûts de production augmentent, les entreprises essaient de les répercuter sur les consommateurs en vendant plus cher et/ou en produisant moins. La contraction de l'offre provoque l'inflation, qu'on appelle aussi inflation par l'offre.
+Its causes:||Ses causes :
+a rise in the price of raw materials, particularly oil;||la hausse du prix des matières premières, en particulier du pétrole ;
+a higher level of state taxation;||une fiscalité de l'État plus lourde ;
+a rise in the price of imported goods: imported inflation;||la hausse du prix des biens importés : l'inflation importée ;
+a rise in wages, under the influence of trade unions in particular.||la hausse des salaires, sous l'influence des syndicats notamment.
+The wage-price spiral||La spirale prix-salaires
+Rising wages are also at the root of an inflationary spiral:||La hausse des salaires est aussi à l'origine d'une spirale inflationniste :
+employees call for pay rises to defend their purchasing power;||les salariés réclament des hausses de salaire pour défendre leur pouvoir d'achat ;
+the company raises wages to avoid strike action;||l'entreprise augmente les salaires pour éviter une grève ;
+its production costs increase;||ses coûts de production augmentent ;
+it raises its selling prices;||elle augmente ses prix de vente ;
+household purchasing power falls, and employees call for new pay rises.||le pouvoir d'achat des ménages baisse, et les salariés réclament de nouvelles hausses de salaire.
+Inflation through money||L'inflation monétaire
+When the money supply is too large (money supply > money demand), inflation occurs for two reasons:||Quand la masse monétaire est trop grande (offre de monnaie > demande de monnaie), l'inflation apparaît pour deux raisons :
+more money means less value: more money is then needed to buy a good;||plus de monnaie, c'est moins de valeur : il faut alors plus de monnaie pour acheter un bien ;
+agents holding money use it and consume, and companies take advantage of this surge in demand to raise their prices.||les agents qui détiennent la monnaie la dépensent et consomment, et les entreprises profitent de cet afflux de demande pour augmenter leurs prix.
+To offset it, the European Central Bank (ECB) must limit the amount of money in circulation: it can increase the required reserves, to restrict lending, or raise the interest rate.||Pour la contrer, la Banque centrale européenne (BCE) doit limiter la quantité de monnaie en circulation : elle peut relever les réserves obligatoires, pour limiter le crédit, ou relever le taux d'intérêt.
+Strategic inflation||L'inflation stratégique
+The government deliberately tolerates or encourages inflation to reach economic objectives:||L'État tolère ou encourage délibérément l'inflation pour atteindre des objectifs économiques :
+reducing the burden of debt;||alléger le poids de la dette ;
+boosting demand and stimulating growth;||relancer la demande et stimuler la croissance ;
+discouraging saving and encouraging investment.||décourager l'épargne et encourager l'investissement.
+The rise in prices can also come from the way prices are formed on the markets. "Administered prices" are set not by the market but by one or more economic agents: companies that benefit from imperfect competition, or the State in certain sectors.||La hausse des prix peut aussi venir de la façon dont les prix se forment sur les marchés. Les « prix administrés » ne sont pas fixés par le marché mais par un ou plusieurs agents économiques : des entreprises qui profitent d'une concurrence imparfaite, ou l'État dans certains secteurs.
+The Phillips curve||La courbe de Phillips
+In 1958, Phillips proposed an empirical analysis linking inflation and unemployment, based on UK statistics from 1861 to 1957.||En 1958, Phillips propose une analyse empirique qui relie l'inflation et le chômage, à partir des statistiques britanniques de 1861 à 1957.
+When unemployment is low, wages tend to rise, which boosts consumption. Higher demand increases production and the need for labour, which puts upward pressure on prices.||Quand le chômage est faible, les salaires ont tendance à monter, ce qui stimule la consommation. Une demande plus forte augmente la production et les besoins en main-d'œuvre, ce qui pousse les prix à la hausse.
+When unemployment is high, wages stagnate or fall, which reduces consumption. Lower demand slows production and the need for labour, which puts downward pressure on prices.||Quand le chômage est élevé, les salaires stagnent ou baissent, ce qui réduit la consommation. Une demande plus faible ralentit la production et les besoins en main-d'œuvre, ce qui pousse les prix à la baisse.
+When inflation is negative (deflation), unemployment is even higher: falling prices cut companies' profits, and they lay off staff because the wage bill is too high to maintain profits.||Quand l'inflation est négative (déflation), le chômage est encore plus élevé : la baisse des prix réduit les profits des entreprises, qui licencient parce que la masse salariale est trop lourde pour maintenir leurs profits.
+The Phillips curve is therefore the frontier of the trade-offs between inflation and unemployment that the government can use.||La courbe de Phillips est donc la frontière des arbitrages possibles entre inflation et chômage, dont l'État peut se servir.
+The Keynesian interpretation||L'interprétation keynésienne
+Keynesians see a possible trade-off between inflation and unemployment.||Les keynésiens y voient un arbitrage possible entre inflation et chômage.
+A fiscal stimulus has quantity effects (output, and therefore employment, rises) and price effects (prices rise): part of the stimulus is lost in higher prices.||Une relance budgétaire a des effets quantité (la production, et donc l'emploi, augmentent) et des effets prix (les prix montent) : une partie de la relance se perd dans la hausse des prix.
+The pursuit of full employment therefore comes at the price of higher inflation.||La recherche du plein emploi se paie donc d'une inflation plus forte.
+In the 1960s, Keynesians proposed inflationary monetary policies that would reduce unemployment.||Dans les années 1960, les keynésiens proposent des politiques monétaires inflationnistes censées réduire le chômage.
+The model reached its limits in the 1970s, with the oil shocks and stagflation: intervention only made unemployment worse.||Le modèle atteint ses limites dans les années 1970, avec les chocs pétroliers et la stagflation : l'intervention ne fait qu'aggraver le chômage.
+The monetarist interpretation||L'interprétation monétariste
+For monetarists, a fall in unemployment bought with higher inflation quickly leads to a further rise in unemployment, with even higher inflation:||Pour les monétaristes, une baisse du chômage obtenue par plus d'inflation mène vite à une nouvelle hausse du chômage, avec une inflation encore plus forte :
+to cut unemployment significantly, public spending must rise even more, which creates very high inflation;||pour réduire nettement le chômage, il faut augmenter encore plus les dépenses publiques, ce qui crée une très forte inflation ;
+employees adjust their expectations and demand pay rises;||les salariés ajustent leurs anticipations et réclament des hausses de salaire ;
+business costs rise: prices go up and output falls, so unemployment rises.||les coûts des entreprises augmentent : les prix montent et la production baisse, donc le chômage augmente.
+Expansionary policies may help employment in the short term but backfire in the long term, with more unemployment and more inflation. So monetary policy should be left not to a government but to an independent central bank seeking near-stable prices, such as the ECB.||Les politiques expansionnistes peuvent aider l'emploi à court terme mais se retournent contre lui à long terme, avec plus de chômage et plus d'inflation. La politique monétaire doit donc être confiée non pas à un gouvernement mais à une banque centrale indépendante qui recherche la quasi-stabilité des prix, comme la BCE.
+
+# ---------- chapter 5: the flashcards ----------
+A general and sustained increase in prices, resulting in a loss of purchasing power for money.||Une hausse générale et durable des prix, qui entraîne une perte de pouvoir d'achat de la monnaie.
+Inflation target of most industrialised countries||Objectif d'inflation de la plupart des pays industrialisés
+Less than 2%.||Moins de 2%.
+Money supply||Masse monétaire
+The money available in the economy, determined by central banks.||La monnaie disponible dans l'économie, déterminée par les banques centrales.
+MV = PY: money supply × velocity of money = price level × output.||MV = PY : masse monétaire × vitesse de circulation = niveau des prix × production.
+Quantity theory, with V and Y fixed||Théorie quantitative, avec V et Y fixes
+Any change in M leads to a proportionate change in P: the price level depends on the money supply.||Toute variation de M entraîne une variation proportionnelle de P : le niveau des prix dépend de la masse monétaire.
+r = i − π: the nominal interest rate minus the rate of inflation.||r = i − π : le taux d'intérêt nominal moins le taux d'inflation.
+Disinflation||Désinflation
+A reduction in inflation: prices still rise, but more slowly.||Une baisse de l'inflation : les prix montent encore, mais plus lentement.
+Deflation||Déflation
+A fall in prices: the inflation rate is negative.||Une baisse des prix : le taux d'inflation est négatif.
+Stagflation||Stagflation
+High inflation together with low growth, or even recession.||Une forte inflation accompagnée d'une faible croissance, voire d'une récession.
+Inflation above 50% per month, generally after exogenous shocks.||Une inflation supérieure à 50% par mois, en général après des chocs exogènes.
+The record hyperinflation||Le record d'hyperinflation
+Zimbabwe: 231,000,000% in 2008–2009, after the land reform.||Le Zimbabwe : 231,000,000% en 2008–2009, après la réforme agraire.
+How INSEE measures inflation||Comment l'INSEE mesure l'inflation
+With the consumer price index excluding tobacco (CPI): the average change in the prices of goods consumed by households.||Avec l'indice des prix à la consommation hors tabac (IPC) : la variation moyenne des prix des biens consommés par les ménages.
+(CPIₙ₊₁ − CPIₙ) / CPIₙ × 100.||(IPCₙ₊₁ − IPCₙ) / IPCₙ × 100.
+HICP||IPCH
+The consumer price index harmonised by Eurostat at European level.||L'indice des prix à la consommation harmonisé par Eurostat au niveau européen.
+Who suffers from poorly controlled inflation?||Qui souffre d'une inflation mal maîtrisée ?
+People with fixed pensions, banks with fixed-rate mortgages, and exports, which become less competitive.||Les personnes à pension fixe, les banques qui ont prêté à taux fixe pour l'immobilier, et les exportations, qui deviennent moins compétitives.
+Why can inflation slow growth?||Pourquoi l'inflation peut-elle ralentir la croissance ?
+Pessimistic agents: companies invest less, households consume less (unless inflation is correctly anticipated).||Des agents pessimistes : les entreprises investissent moins, les ménages consomment moins (sauf si l'inflation est bien anticipée).
+Demand-led, cost-push, through money, strategic.||Par la demande, par les coûts, monétaire, stratégique.
+Demand for essential goods exceeds supply and firms cannot or will not produce more at once; typical of periods of growth.||La demande de biens essentiels dépasse l'offre et les entreprises ne peuvent ou ne veulent pas produire plus tout de suite ; typique des périodes de croissance.
+How to curb demand-led inflation||Comment freiner l'inflation par la demande
+Reduce household consumption: raise interest rates (less credit) or reduce income (lower transfers, higher taxes).||Réduire la consommation des ménages : relever les taux d'intérêt (moins de crédit) ou réduire les revenus (moins de transferts, plus d'impôts).
+Rising production costs, passed on in higher prices or lower output: supply-side inflation.||La hausse des coûts de production, répercutée par des prix plus élevés ou une production plus faible : l'inflation par l'offre.
+Causes of cost-push inflation||Causes de l'inflation par les coûts
+Raw materials (oil), higher state taxation, dearer imports (imported inflation), higher wages.||Les matières premières (pétrole), une fiscalité plus lourde, des importations plus chères (inflation importée), des salaires plus élevés.
+Wage-price spiral||Spirale prix-salaires
+Pay rises → higher production costs → higher prices → lower purchasing power → new pay demands.||Hausses de salaire → coûts de production plus élevés → prix plus élevés → pouvoir d'achat plus faible → nouvelles revendications salariales.
+Money supply > money demand: more money means less value, and agents spend it.||Offre de monnaie > demande de monnaie : plus de monnaie, c'est moins de valeur, et les agents la dépensent.
+How the ECB limits the money in circulation||Comment la BCE limite la monnaie en circulation
+It increases the required reserves (less lending) or raises its interest rate.||Elle relève les réserves obligatoires (moins de crédit) ou son taux d'intérêt.
+Inflation the government tolerates or encourages: to reduce its debt, boost demand, discourage saving.||Une inflation que l'État tolère ou encourage : pour alléger sa dette, relancer la demande, décourager l'épargne.
+Administered prices||Prix administrés
+Prices set not by the market but by agents: firms in imperfect competition, or the State in some sectors.||Des prix fixés non par le marché mais par des agents : des entreprises en concurrence imparfaite, ou l'État dans certains secteurs.
+Phillips curve (1958)||Courbe de Phillips (1958)
+An empirical link between inflation and unemployment (UK, 1861–1957): the trade-offs the government can use.||Un lien empirique entre inflation et chômage (Royaume-Uni, 1861–1957) : les arbitrages dont l'État peut se servir.
+Keynesian reading of the Phillips curve||Lecture keynésienne de la courbe de Phillips
+A trade-off: full employment comes at the price of higher inflation.||Un arbitrage : le plein emploi se paie d'une inflation plus forte.
+Why the Keynesian trade-off failed in the 1970s||Pourquoi l'arbitrage keynésien a échoué dans les années 1970
+The oil shocks brought stagflation: intervention only made unemployment worse.||Les chocs pétroliers ont apporté la stagflation : l'intervention n'a fait qu'aggraver le chômage.
+Monetarist reading of the Phillips curve||Lecture monétariste de la courbe de Phillips
+Expectations adjust: lower unemployment bought with inflation leads to more unemployment and more inflation.||Les anticipations s'ajustent : une baisse du chômage obtenue par l'inflation mène à plus de chômage et plus d'inflation.
+Monetarists on monetary policy||Les monétaristes et la politique monétaire
+Leave it to an independent central bank seeking near-stable prices, such as the ECB.||La confier à une banque centrale indépendante qui recherche la quasi-stabilité des prix, comme la BCE.
+
+# ---------- chapter 5: the MCQ ----------
+Inflation is…||L'inflation est…
+a general and sustained increase in prices||une hausse générale et durable des prix
+a rise in the price of one product||la hausse du prix d'un seul produit
+a fall in the money supply||une baisse de la masse monétaire
+a rise in real GDP||une hausse du PIB réel
+Inflation is general (most prices) and sustained (it lasts): money loses purchasing power.||L'inflation est générale (la plupart des prix) et durable (elle dure) : la monnaie perd du pouvoir d'achat.
+Most industrialised countries target an inflation rate of…||La plupart des pays industrialisés visent un taux d'inflation…
+less than 2%||inférieur à 2%
+about 5%||d'environ 5%
+more than 10%||supérieur à 10%
+exactly 0%||d'exactement 0%
+Today most industrialised countries aim for inflation below 2%.||Aujourd'hui, la plupart des pays industrialisés visent une inflation inférieure à 2%.
+Who determines the money supply?||Qui détermine la masse monétaire ?
+Central banks||Les banques centrales
+Exporters||Les exportateurs
+The money supply, the money available in the economy, is determined by central banks.||La masse monétaire, la monnaie disponible dans l'économie, est déterminée par les banques centrales.
+In MV = PY, V stands for…||Dans MV = PY, V désigne…
+the velocity of money||la vitesse de circulation de la monnaie
+the value of output||la valeur de la production
+the volume of imports||le volume des importations
+the variable interest rate||le taux d'intérêt variable
+M is the money supply, V the velocity of money, P the price level and Y output.||M est la masse monétaire, V la vitesse de circulation de la monnaie, P le niveau des prix et Y la production.
+With V and Y fixed, the money supply rises by 10%. The price level…||Avec V et Y fixes, la masse monétaire augmente de 10%. Le niveau des prix…
+rises by 10%||augmente de 10%
+stays the same||ne change pas
+falls by 10%||baisse de 10%
+rises by 1%||augmente de 1%
+With V and Y fixed, any change in M leads to a proportionate change in P.||Avec V et Y fixes, toute variation de M entraîne une variation proportionnelle de P.
+M = 300, V = 4 and Y = 600. The price level P is:||M = 300, V = 4 et Y = 600. Le niveau des prix P est de :
+MV = PY, so P = MV / Y = 300 × 4 / 600 = 2.||MV = PY, donc P = MV / Y = 300 × 4 / 600 = 2.
+The nominal interest rate is 6% and inflation 4%. The real interest rate is:||Le taux d'intérêt nominal est de 6% et l'inflation de 4%. Le taux d'intérêt réel est de :
+A savings account pays 1% while inflation is 3%. The real interest rate is:||Un livret d'épargne rapporte 1% quand l'inflation est de 3%. Le taux d'intérêt réel est de :
+r = i − π = 1% − 3% = −2%: the savings lose purchasing power.||r = i − π = 1% − 3% = −2% : l'épargne perd du pouvoir d'achat.
+Prices still rise, but more slowly than last year. This is:||Les prix montent encore, mais moins vite que l'an dernier. C'est :
+disinflation||la désinflation
+deflation||la déflation
+stagflation||la stagflation
+hyperinflation||l'hyperinflation
+Disinflation is a reduction in inflation; deflation would be a fall in prices.||La désinflation est une baisse de l'inflation ; la déflation serait une baisse des prix.
+The inflation rate is negative. This is:||Le taux d'inflation est négatif. C'est :
+High inflation together with low growth or recession is called:||Une forte inflation accompagnée d'une faible croissance ou d'une récession s'appelle :
+Stagflation combines high inflation with low growth, or even recession.||La stagflation combine une forte inflation et une faible croissance, voire une récession.
+Hyperinflation is inflation above…||L'hyperinflation est une inflation supérieure à…
+50% per month||50% par mois
+2% per year||2% par an
+10% per year||10% par an
+50% per year||50% par an
+Hyperinflation means prices rise by more than 50% per month, generally after exogenous shocks.||L'hyperinflation, c'est une hausse des prix de plus de 50% par mois, en général après des chocs exogènes.
+Which country holds the hyperinflation record, 231,000,000% in 2008–2009?||Quel pays détient le record d'hyperinflation, 231,000,000% en 2008–2009 ?
+Russia||La Russie
+Ukraine||L'Ukraine
+Zimbabwe||Le Zimbabwe
+Venezuela||Le Venezuela
+Zimbabwe, following the land reform; Venezuela reached 130,000% in 2018.||Le Zimbabwe, après la réforme agraire ; le Venezuela a atteint 130,000% en 2018.
+To measure inflation, INSEE uses…||Pour mesurer l'inflation, l'INSEE utilise…
+the consumer price index excluding tobacco||l'indice des prix à la consommation hors tabac
+the growth rate of GDP||le taux de croissance du PIB
+the Human Development Index||l'indice de développement humain
+the unemployment rate||le taux de chômage
+The CPI excluding tobacco estimates the average change in the prices of goods consumed by households.||L'IPC hors tabac estime la variation moyenne des prix des biens consommés par les ménages.
+The CPI rises from 120 to 123. The inflation rate is:||L'IPC passe de 120 à 123. Le taux d'inflation est de :
+The HICP is…||L'IPCH est…
+the consumer price index harmonised by Eurostat||l'indice des prix à la consommation harmonisé par Eurostat
+a tax on consumption||un impôt sur la consommation
+the ECB's interest rate||le taux d'intérêt de la BCE
+a measure of growth||une mesure de la croissance
+Eurostat harmonises the consumer price index at European level.||Eurostat harmonise l'indice des prix à la consommation au niveau européen.
+Which of these is a cost of poorly controlled inflation?||Lequel de ces effets est un coût d'une inflation mal maîtrisée ?
+Exports fall as products become less competitive||Les exportations baissent car les produits deviennent moins compétitifs
+People with fixed pensions gain purchasing power||Les personnes à pension fixe gagnent du pouvoir d'achat
+Imports become less attractive to households||Les importations deviennent moins attractives pour les ménages
+Banks gain on fixed-rate mortgages||Les banques gagnent sur les prêts immobiliers à taux fixe
+Rising prices make products less competitive, so exports fall and imports become more attractive: the balance of payments worsens.||La hausse des prix rend les produits moins compétitifs : les exportations baissent et les importations deviennent plus attractives, la balance des paiements se dégrade.
+Pessimistic firms invest less and households consume less||Les entreprises, pessimistes, investissent moins et les ménages consomment moins
+It raises the money supply||Elle augmente la masse monétaire
+It always raises exports||Elle augmente toujours les exportations
+It lowers interest rates||Elle fait baisser les taux d'intérêt
+Unless it is correctly anticipated, companies invest less, which reduces future production, and households cut back on consumption.||Sauf si elle est bien anticipée, les entreprises investissent moins, ce qui réduit la production future, et les ménages réduisent leur consommation.
+Which is NOT one of the four causes of inflation in the course?||Laquelle n'est PAS l'une des quatre causes de l'inflation du cours ?
+A fall in the price of oil||Une baisse du prix du pétrole
+Increased demand||La hausse de la demande
+Rising production costs||La hausse des coûts de production
+An increase in the money supply||La hausse de la masse monétaire
+The four causes are demand, production costs, the money supply and market structures; cheaper oil lowers costs.||Les quatre causes sont la demande, les coûts de production, la masse monétaire et les structures de marché ; un pétrole moins cher fait baisser les coûts.
+To curb demand-led inflation, the government can…||Pour freiner l'inflation par la demande, l'État peut…
+raise interest rates||relever les taux d'intérêt
+lower interest rates||baisser les taux d'intérêt
+raise transfer income||augmenter les revenus de transfert
+cut taxes||baisser les impôts
+Higher interest rates restrict credit and reduce consumption, like lower transfer income or higher taxes.||Des taux d'intérêt plus élevés limitent le crédit et réduisent la consommation, comme moins de revenus de transfert ou plus d'impôts.
+A sharp rise in oil prices pushes prices up. This is:||Une forte hausse du prix du pétrole fait monter les prix. C'est :
+cost-push inflation||l'inflation par les coûts
+demand-led inflation||l'inflation par la demande
+strategic inflation||l'inflation stratégique
+Raw materials raise production costs, which firms pass on: cost-push, or supply-side, inflation.||Les matières premières augmentent les coûts de production, que les entreprises répercutent : l'inflation par les coûts, ou par l'offre.
+In the wage-price spiral, why does the company raise wages?||Dans la spirale prix-salaires, pourquoi l'entreprise augmente-t-elle les salaires ?
+To avoid strike action||Pour éviter une grève
+To cut its costs||Pour réduire ses coûts
+Because prices are falling||Parce que les prix baissent
+To export more||Pour exporter davantage
+Employees call for pay rises to defend their purchasing power; the company gives in to avoid strikes.||Les salariés réclament des hausses de salaire pour défendre leur pouvoir d'achat ; l'entreprise cède pour éviter les grèves.
+Inflation through money occurs when…||L'inflation monétaire apparaît quand…
+the money supply exceeds money demand||l'offre de monnaie dépasse la demande de monnaie
+money demand exceeds the money supply||la demande de monnaie dépasse l'offre de monnaie
+the ECB raises its interest rate||la BCE relève son taux d'intérêt
+required reserves rise||les réserves obligatoires augmentent
+More money means less value, and agents spend the money they hold.||Plus de monnaie, c'est moins de valeur, et les agents dépensent la monnaie qu'ils détiennent.
+To limit the money in circulation, the ECB can…||Pour limiter la monnaie en circulation, la BCE peut…
+increase the required reserves||relever les réserves obligatoires
+lower its interest rate||baisser son taux d'intérêt
+cut the required reserves||baisser les réserves obligatoires
+raise public spending||augmenter les dépenses publiques
+Higher required reserves restrict lending; the ECB can also raise its interest rate.||Des réserves obligatoires plus élevées limitent le crédit ; la BCE peut aussi relever son taux d'intérêt.
+The government lets inflation run to reduce the burden of its debt. This is:||L'État laisse filer l'inflation pour alléger le poids de sa dette. C'est :
+imported inflation||l'inflation importée
+The government deliberately tolerates inflation to reach an economic objective.||L'État tolère délibérément l'inflation pour atteindre un objectif économique.
+"Administered prices" are prices set…||Les « prix administrés » sont des prix fixés…
+by firms in imperfect competition or by the State||par des entreprises en concurrence imparfaite ou par l'État
+by supply and demand||par l'offre et la demande
+by Eurostat||par Eurostat
+by the ECB||par la BCE
+They are set not by the market but by one or more economic agents.||Ils ne sont pas fixés par le marché mais par un ou plusieurs agents économiques.
+The Phillips curve (1958) links…||La courbe de Phillips (1958) relie…
+inflation and unemployment||l'inflation et le chômage
+growth and investment||la croissance et l'investissement
+saving and the interest rate||l'épargne et le taux d'intérêt
+exports and imports||les exportations et les importations
+Phillips found an empirical link between inflation and unemployment in UK data from 1861 to 1957.||Phillips a trouvé un lien empirique entre inflation et chômage dans les données britanniques de 1861 à 1957.
+According to the Phillips analysis, when unemployment is low…||Selon l'analyse de Phillips, quand le chômage est faible…
+wages rise and push prices up||les salaires montent et poussent les prix à la hausse
+prices fall||les prix baissent
+wages fall||les salaires baissent
+inflation disappears||l'inflation disparaît
+Higher wages boost consumption and demand, which puts upward pressure on prices.||Des salaires plus élevés stimulent la consommation et la demande, ce qui pousse les prix à la hausse.
+For Keynesians, a fiscal stimulus…||Pour les keynésiens, une relance budgétaire…
+raises output and employment, but also prices||augmente la production et l'emploi, mais aussi les prix
+only raises prices||augmente seulement les prix
+only raises output||augmente seulement la production
+lowers prices||fait baisser les prix
+It has quantity effects and price effects: full employment comes at the price of higher inflation.||Elle a des effets quantité et des effets prix : le plein emploi se paie d'une inflation plus forte.
+For monetarists, cutting unemployment by accepting more inflation…||Pour les monétaristes, réduire le chômage en acceptant plus d'inflation…
+leads later to more unemployment and more inflation||mène ensuite à plus de chômage et plus d'inflation
+lowers unemployment for good||réduit le chômage pour de bon
+lowers inflation too||réduit aussi l'inflation
+has no effect at all||n'a aucun effet
+Employees adjust their expectations and demand pay rises; costs rise, output falls and unemployment rises.||Les salariés ajustent leurs anticipations et réclament des hausses de salaire ; les coûts montent, la production baisse et le chômage augmente.
+
+# ---------- chapter 5: the cases ----------
+A price index over four years: inflation rates, disinflation or deflation, and the real interest rate.||Un indice des prix sur quatre ans : taux d'inflation, désinflation ou déflation, et taux d'intérêt réel.
+The quantity theory of money||La théorie quantitative de la monnaie
+Use MV = PY to see what happens to prices when the central bank adds money.||Utilise MV = PY pour voir ce qui arrive aux prix quand la banque centrale ajoute de la monnaie.
+Causes of inflation and the Phillips curve||Les causes de l'inflation et la courbe de Phillips
+Name the cause behind each piece of news, then read unemployment and inflation over four years.||Trouve la cause derrière chaque nouvelle, puis lis le chômage et l'inflation sur quatre ans.
+A euro-area country's consumer price index over four years (year 1 = 100), and the interest rate its banks pay on savings.||L'indice des prix à la consommation d'un pays de la zone euro sur quatre ans (année 1 = 100), et le taux d'intérêt que ses banques versent sur l'épargne.
+A small economy's consumer price index over four years (year 1 = 100), and the interest rate of a savings account.||L'indice des prix à la consommation d'une petite économie sur quatre ans (année 1 = 100), et le taux d'intérêt d'un livret d'épargne.
+A country's consumer price index over four years (year 1 = 100), and the interest rate banks charge on loans.||L'indice des prix à la consommation d'un pays sur quatre ans (année 1 = 100), et le taux d'intérêt que les banques pratiquent sur les prêts.
+Interest rate on savings accounts||Taux d'intérêt des livrets d'épargne
+Interest rate of the savings account||Taux d'intérêt du livret d'épargne
+Interest rate on bank loans||Taux d'intérêt des prêts bancaires
+Consumer price index, year {0}||Indice des prix à la consommation, année {0}
+Inflation rate = (CPIₙ₊₁ − CPIₙ) / CPIₙ × 100 = {0}.||Taux d'inflation = (IPCₙ₊₁ − IPCₙ) / IPCₙ × 100 = {0}.
+Inflation rate from year {0} to year {1}||Taux d'inflation de l'année {0} à l'année {1}
+Between year 3 and year 4, the economy is in…||Entre l'année 3 et l'année 4, l'économie est en…
+rising inflation||inflation croissante
+Inflation goes up from {0} to {1}.||L'inflation monte de {0} à {1}.
+The inflation rate is negative ({0}): prices fall.||Le taux d'inflation est négatif ({0}) : les prix baissent.
+Inflation falls from {0} to {1}: prices still rise, but more slowly.||L'inflation baisse de {0} à {1} : les prix montent encore, mais plus lentement.
+Real interest rate in year 4||Taux d'intérêt réel de l'année 4
+Compared with the target of most industrialised countries (less than 2%), inflation in year 4 is…||Par rapport à l'objectif de la plupart des pays industrialisés (moins de 2%), l'inflation de l'année 4 est…
+above the target||au-dessus de l'objectif
+below the target||en dessous de l'objectif
+Inflation in year 4: {0}.||Inflation de l'année 4 : {0}.
+Price in year 4 of a basket of goods that cost {0} in year 1||Prix à l'année 4 d'un panier de biens qui coûtait {0} à l'année 1
+The index rose from 100 to {0}: {1}.||L'indice est passé de 100 à {0} : {1}.
+Rise in prices over the whole period, from year 1 to year 4||Hausse des prix sur toute la période, de l'année 1 à l'année 4
+(CPI₄ − CPI₁) / CPI₁ × 100 = {0}.||(IPC₄ − IPC₁) / IPC₁ × 100 = {0}.
+Between year 3 and year 4, a retired person whose pension stays the same in euros…||Entre l'année 3 et l'année 4, un retraité dont la pension ne change pas en euros…
+loses purchasing power||perd du pouvoir d'achat
+gains purchasing power||gagne du pouvoir d'achat
+keeps the same purchasing power||garde le même pouvoir d'achat
+Prices rise while the pension stays the same: inflation hurts people with fixed pensions.||Les prix montent alors que la pension ne change pas : l'inflation pénalise les personnes à pension fixe.
+Prices fall while the pension stays the same, so it buys a little more.||Les prix baissent alors que la pension ne change pas : elle permet d'acheter un peu plus.
+A central bank sets the money supply of a small economy. Output is measured at base-year prices, in billions of euros.||Une banque centrale fixe la masse monétaire d'une petite économie. La production est mesurée aux prix de l'année de base, en milliards d'euros.
+An island economy with its own currency: its central bank decides how much money circulates. Output is measured at base-year prices, in billions of euros.||Une économie insulaire avec sa propre monnaie : sa banque centrale décide de la quantité de monnaie en circulation. La production est mesurée aux prix de l'année de base, en milliards d'euros.
+A country's central bank has let the money supply grow fast this year. Output is measured at base-year prices, in billions of euros.||La banque centrale d'un pays a laissé la masse monétaire augmenter vite cette année. La production est mesurée aux prix de l'année de base, en milliards d'euros.
+The velocity of money stays the same.||La vitesse de circulation de la monnaie ne change pas.
+Money supply M||Masse monétaire M
+Velocity of money V||Vitesse de circulation de la monnaie V
+Output Y, at base-year prices||Production Y, aux prix de l'année de base
+Price level P||Niveau des prix P
+MV = PY, so P = MV / Y = {0}.||MV = PY, donc P = MV / Y = {0}.
+Money supply after a rise of {0}%||Masse monétaire après une hausse de {0} %
+New price level, with V and Y unchanged||Nouveau niveau des prix, avec V et Y inchangés
+Inflation rate over the year||Taux d'inflation sur l'année
+(P₂ − P₁) / P₁ × 100 = {0}: the same rise as the money supply.||(P₂ − P₁) / P₁ × 100 = {0} : la même hausse que la masse monétaire.
+Nominal output PY, before the rise||Production nominale PY, avant la hausse
+Money supply that would keep prices stable if output grew by {0}% instead||Masse monétaire qui garderait des prix stables si la production augmentait plutôt de {0} %
+With V and P fixed, M must grow like Y: M = PY / V = {0}.||Avec V et P fixes, M doit augmenter comme Y : M = PY / V = {0}.
+With V and Y fixed, after a rise in the money supply, the price level…||Avec V et Y fixes, après une hausse de la masse monétaire, le niveau des prix…
+rises in the same proportion||augmente dans la même proportion
+falls||baisse
+rises twice as fast||augmente deux fois plus vite
+MV = PY: with V and Y fixed, any change in M leads to a proportionate change in P.||MV = PY : avec V et Y fixes, toute variation de M entraîne une variation proportionnelle de P.
+raise the required reserves or its interest rate||relever les réserves obligatoires ou son taux d'intérêt
+Higher required reserves restrict lending, and a higher interest rate makes credit dearer.||Des réserves obligatoires plus élevées limitent le crédit, et un taux d'intérêt plus élevé rend le crédit plus cher.
+When the money supply exceeds money demand, prices rise because…||Quand l'offre de monnaie dépasse la demande de monnaie, les prix montent parce que…
+more money means less value, and agents spend it||plus de monnaie, c'est moins de valeur, et les agents la dépensent
+firms produce more||les entreprises produisent plus
+imports fall||les importations baissent
+More money is needed to buy a good, and firms raise their prices as agents spend the extra money: inflation through money.||Il faut plus de monnaie pour acheter un bien, et les entreprises montent leurs prix quand les agents dépensent la monnaie en trop : c'est l'inflation monétaire.
+inflation through money||l'inflation monétaire
+Oil prices jump, and firms pass the higher cost on to their customers.||Le prix du pétrole bondit, et les entreprises répercutent ce coût sur leurs clients.
+A rise in the price of raw materials raises production costs, which firms pass on in their prices: cost-push inflation.||La hausse du prix des matières premières augmente les coûts de production, que les entreprises répercutent dans leurs prix : l'inflation par les coûts.
+The price of imported goods rises sharply.||Le prix des biens importés augmente fortement.
+Dearer imports raise costs and prices: imported inflation, one of the causes of cost-push inflation.||Des importations plus chères augmentent les coûts et les prix : l'inflation importée, une des causes de l'inflation par les coûts.
+Trade unions win large pay rises, and firms raise their prices to cover them.||Les syndicats obtiennent de fortes hausses de salaire, et les entreprises augmentent leurs prix pour les couvrir.
+Higher wages raise production costs: cost-push inflation, which can turn into a wage-price spiral.||Des salaires plus élevés augmentent les coûts de production : l'inflation par les coûts, qui peut tourner à la spirale prix-salaires.
+The State raises the taxes paid by companies, and they raise their prices.||L'État augmente les impôts payés par les entreprises, et elles augmentent leurs prix.
+A higher level of state taxation raises production costs: cost-push inflation.||Une fiscalité de l'État plus lourde augmente les coûts de production : l'inflation par les coûts.
+In a boom, households want more of some essential goods than firms can produce right away.||En pleine expansion, les ménages veulent plus de certains biens essentiels que les entreprises ne peuvent en produire tout de suite.
+Demand exceeds supply and firms cannot increase production immediately: demand-led inflation.||La demande dépasse l'offre et les entreprises ne peuvent pas augmenter leur production tout de suite : l'inflation par la demande.
+Household spending surges in a period of strong growth, and firms cannot keep up.||Les dépenses des ménages s'envolent dans une période de forte croissance, et les entreprises ne suivent pas.
+Excess demand in a period of growth pushes prices up: demand-led inflation.||L'excès de demande dans une période de croissance fait monter les prix : l'inflation par la demande.
+The central bank lets the money supply grow much faster than the demand for money.||La banque centrale laisse la masse monétaire augmenter bien plus vite que la demande de monnaie.
+Money supply > money demand: more money means less value, and agents spend it: inflation through money.||Offre de monnaie > demande de monnaie : plus de monnaie, c'est moins de valeur, et les agents la dépensent : l'inflation monétaire.
+There is far more money in circulation than agents want to hold, and they spend it.||Il y a bien plus de monnaie en circulation que les agents ne veulent en garder, et ils la dépensent.
+Money supply > money demand: firms raise their prices as the extra money is spent: inflation through money.||Offre de monnaie > demande de monnaie : les entreprises montent leurs prix quand la monnaie en trop est dépensée : l'inflation monétaire.
+The government lets prices rise to reduce the burden of its debt.||L'État laisse les prix monter pour alléger le poids de sa dette.
+The government deliberately tolerates inflation to reach an economic objective: strategic inflation.||L'État tolère délibérément l'inflation pour atteindre un objectif économique : l'inflation stratégique.
+A company with almost no competitor raises its prices.||Une entreprise qui n'a presque pas de concurrent augmente ses prix.
+Its price is an administered price, set by a firm that benefits from imperfect competition: strategic inflation.||Son prix est un prix administré, fixé par une entreprise qui profite d'une concurrence imparfaite : l'inflation stratégique.
+The government tolerates higher inflation to discourage saving and encourage investment.||L'État tolère une inflation plus forte pour décourager l'épargne et encourager l'investissement.
+A country's unemployment and inflation rates over four years, and some news from its economy. What kind of inflation does each piece of news cause?||Les taux de chômage et d'inflation d'un pays sur quatre ans, et quelques nouvelles de son économie. Quel type d'inflation chaque nouvelle provoque-t-elle ?
+Year 1||Année 1
+Year 2||Année 2
+Year 3||Année 3
+Year 4||Année 4
+Unemployment||Chômage
+From year 1 to year 4, as unemployment fell, inflation…||De l'année 1 à l'année 4, pendant que le chômage baissait, l'inflation…
+rose, as the Phillips curve shows||a monté, comme le montre la courbe de Phillips
+fell||a baissé
+stayed the same||est restée la même
+Low unemployment pushes wages, consumption and then prices up: the trade-off of the Phillips curve.||Un chômage faible fait monter les salaires, la consommation puis les prix : l'arbitrage de la courbe de Phillips.
+In year 4, inflation and unemployment rise together. This is…||À l'année 4, l'inflation et le chômage montent ensemble. C'est…
+High inflation with low growth and rising unemployment: stagflation, as after the oil shocks of the 1970s.||Une forte inflation avec une faible croissance et un chômage en hausse : la stagflation, comme après les chocs pétroliers des années 1970.
+In year 4, prices fall and unemployment keeps rising. Why does deflation raise unemployment?||À l'année 4, les prix baissent et le chômage continue de monter. Pourquoi la déflation fait-elle monter le chômage ?
+Falling prices cut profits, so firms lay off staff||La baisse des prix réduit les profits, donc les entreprises licencient
+Wages rise too fast||Les salaires montent trop vite
+The money supply is too large||La masse monétaire est trop grande
+Falling prices cut companies' profits, and they lay off staff because the wage bill is too high to maintain profits.||La baisse des prix réduit les profits des entreprises, qui licencient parce que la masse salariale est trop lourde pour maintenir leurs profits.
+Change in the inflation rate from year 1 to year 4, in percentage points||Variation du taux d'inflation de l'année 1 à l'année 4, en points de pourcentage
+For a Keynesian, pushing unemployment even lower would…||Pour un keynésien, faire baisser encore plus le chômage…
+cost more inflation||coûterait plus d'inflation
+lower inflation too||réduirait aussi l'inflation
+have no effect on prices||n'aurait aucun effet sur les prix
+Keynesians see a trade-off: full employment comes at the price of higher inflation.||Les keynésiens voient un arbitrage : le plein emploi se paie d'une inflation plus forte.
+For a monetarist, an expansionary policy to cut unemployment leads in the long run to…||Pour un monétariste, une politique expansionniste pour réduire le chômage mène à long terme à…
+more inflation and more unemployment||plus d'inflation et plus de chômage
+lasting full employment||un plein emploi durable
+lower prices||des prix plus bas
+Employees adjust their expectations and demand pay rises; costs rise, prices rise and output falls, so unemployment rises again.||Les salariés ajustent leurs anticipations et réclament des hausses de salaire ; les coûts et les prix montent, la production baisse, donc le chômage remonte.
+raise interest rates or reduce household income||relever les taux d'intérêt ou réduire les revenus des ménages
+Higher interest rates restrict credit; lower transfer income or higher taxes reduce income and consumption.||Des taux d'intérêt plus élevés limitent le crédit ; moins de revenus de transfert ou plus d'impôts réduisent les revenus et la consommation.
+Monetarists want monetary policy to be run by…||Les monétaristes veulent confier la politique monétaire à…
+an independent central bank seeking stable prices||une banque centrale indépendante qui recherche des prix stables
+the government||l'État
+trade unions||les syndicats
+Expansionary policies backfire in the long run, so an independent central bank, such as the ECB, should seek near-stable prices.||Les politiques expansionnistes se retournent contre l'emploi à long terme : une banque centrale indépendante, comme la BCE, doit donc rechercher la quasi-stabilité des prix.
+
+# ---------- chapter 5: the Overview ----------
+How economic activity is measured, what drives consumption, saving and investment, where growth comes from, and what causes inflation. Learn each chapter, then practise with flashcards, MCQs and cases with new numbers every time.||Comment on mesure l'activité économique, ce qui guide la consommation, l'épargne et l'investissement, d'où vient la croissance, et ce qui cause l'inflation. Apprends chaque chapitre, puis entraîne-toi avec des fiches, des QCM et des cas aux chiffres nouveaux à chaque fois.
+Previous chapter||Chapitre précédent

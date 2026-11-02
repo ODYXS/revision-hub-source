@@ -1,0 +1,333 @@
+===== page 1 =====
+BUSINESS ECONOMICS
+MACROECONOMICS
+Chapter 5: Inﬂation and Money
+EDHEC BBA 
+2026/2027
+===== page 2 =====
+INTRODUCTION
+Business Economics
+1. From 1970 to 2020, the price of the daily New York 
+Times rose from 15c to $3, median price of houses sold 
+in the US rise from $23,500 to $327,100, average paid 
+production workers rose from $3.4 to $24 per hour 
+2. As seismologists learn much about plate tectonics by 
+studying earthquakes, economists learn much about 
+money and prices by studying how inﬂationary 
+periods begin and end
+===== page 3 =====
+1. Deﬁnition, 
+measurement and cost
+2. Causes of inﬂation
+3. The inﬂation/ 
+unemployment trade-off
+===== page 4 =====
+I. Deﬁnition, measurement and cost of inﬂation
+Business Economics
+• Inﬂation is a general and sustained 
+increase in prices, resulting in a loss of 
+purchasing power for money. 
+• Today, most industrialized countries have 
+an inﬂation target of less than 2%.
+===== page 5 =====
+I. Deﬁnition, measurement and cost of inﬂation
+Business Economics
+• Money supply : The money available in the economy
+• Money supply is determined by central banks
+• Quantity theory of money: Quantity of money 
+related to other economic variables such as prices 
+and income and how money affects the economy in 
+the long run
+===== page 6 =====
+I. Deﬁnition, measurement and cost of inﬂation
+Business Economics
+• M = money supply; V = velocity; P = Price level; Y = 
+output  
+MV=PY
+• With V and Y ﬁxed, any change in M leads to a 
+proportionate change in P, such as the price level 
+depends on money supply.
+===== page 7 =====
+I. Deﬁnition, measurement and cost of inﬂation
+Business Economics
+===== page 8 =====
+I. Deﬁnition, measurement and cost of inﬂation
+Business Economics
+===== page 9 =====
+I. Deﬁnition, measurement and cost of inﬂation
+Business Economics
+Inflation rate in Europe in 2026
+===== page 10 =====
+I. Deﬁnition, measurement and cost of inﬂation
+Business Economics
+Inflation in Europe since 2020
+Sous-titre
+===== page 11 =====
+Business Economics
+• Inﬂation impacts interest rates
+• Nominal interest rate vs real interest rate
+r = i – π
+• Where r is the real interest rate, i the nominal 
+interest rate and π the rate of inﬂation.
+I. Deﬁnition, measurement and cost of inﬂation
+===== page 12 =====
+Business Economics
+I. Deﬁnition, measurement and cost of inﬂation
+ • Disinﬂation refers to a reduction in inﬂation: the 
+country is experiencing a slowdown in price rises.
+• Deﬂation is a fall in prices: the inﬂation rate is 
+negative.
+• Stagﬂation is a speciﬁc situation in which an 
+economy experiences high inﬂation and low growth, 
+or even recession, at the same time.
+===== page 13 =====
+Business Economics
+I. Deﬁnition, measurement and cost of inﬂation
+ • Hyperinﬂation (>50% per month):
+▪It is generally the result of exogenous shocks: 
+• Oil shocks (up to 13% in France in 1973-74)
+• Fall of the Wall (2,500% in Russia in 1992, 10,000% in Ukraine in 
+1993)
+• Record: 231 000 000% in Zimbabwe in 2008-2009 following the 
+land reform...
+• Crisis in Venezuela: 130000% in 2018, 9600% in 2019, 3000% in 2020, 
+700% in 2021, 500% in 2022...
+• War in Ukraine: 16% in Russia and 22% in Ukraine
+===== page 14 =====
+Business Economics
+I. Deﬁnition, measurement and cost of inﬂation
+            Hyperinﬂation in Zimbabwe and 
+Venezuela
+“If you don’t get a bill collected in 48 hours, it isn’t worth collecting,
+===== page 15 =====
+Business Economics
+I. Deﬁnition, measurement and cost of inﬂation
+ • How to measure inﬂation? 
+• To assess the inﬂation rate, INSEE uses the 
+consumer price index excluding tobacco (CPI), 
+which is used to estimate the average change in 
+the prices of goods consumed by households 
+between two given periods:
+Inﬂation rate =
+===== page 16 =====
+Business Economics
+I. Deﬁnition, measurement and cost of inﬂation
+ HICP (CPI harmonised by Eurostat at European level)
+===== page 17 =====
+Business Economics
+I. Deﬁnition, measurement and cost of inﬂation
+ • Cost of inﬂation : Poorly controlled inflation can become 
+a serious problem for the economy:
+1. Has negative impact on people with ﬁxed pensions
+2. Could impact bank when interest rates for mortgage 
+is ﬁxed
+3. Worsening balance of payments :
+▪Products become less competitive if prices rise, and 
+exports fall
+▪Conversely, imported products will become more 
+advantageous for households
+===== page 18 =====
+Business Economics
+I. Deﬁnition, measurement and cost of inﬂation
+ Slower growth :
+• If households and businesses manage to 
+anticipate inﬂation correctly and adjust spending 
+and wages accordingly, the cost of inﬂation 
+should be relatively low.
+• But economic agents are pessimistic: 
+1. Companies are less inclined to invest, which 
+reduces future production
+2. Households are cutting back on 
+consumption...
+===== page 19 =====
+1. Deﬁnition, measurement 
+and cost
+2. Causes of inﬂation
+3. The inﬂation/ 
+unemployment trade-off
+===== page 20 =====
+Business Economics
+II. The causes of inﬂation
+ • Inﬂation has four possible causes: 
+1. Increased demand (demand-led inﬂation) 
+2. Rising production costs (cost-push inﬂation) 
+3. Increase in the money supply (inﬂation through 
+money)
+4. Market structures (strategic inﬂation)
+===== page 21 =====
+Business Economics
+II. The causes of inﬂation : Demand-led inﬂation
+• If demand for one or more essential commodities 
+exceeds supply, and companies are unable or 
+unwilling to increase production immediately, then 
+excess demand will lead to higher prices.
+• This type of inﬂation is generally associated with 
+periods of economic growth.
+• To curb this inﬂation, the government has to reduce 
+household consumption by raising interest rates (to 
+restrict access to credit) or by reducing income (lower 
+transfer income and/or higher taxes).
+===== page 22 =====
+Business Economics
+II. The causes of inﬂation : Cost inﬂation
+• If production costs rise, companies will try to pass 
+them on to consumers by selling their products at 
+higher prices and/or reducing the quantities 
+produced.
+• In this case, the contraction in supply can be the 
+cause of inﬂation (also known as supply-side 
+inﬂation).
+===== page 23 =====
+Business Economics
+II. The causes of inﬂation : Cost inﬂation
+• Cost inﬂation can have various causes:
+1. A rise in the price of raw materials (particularly oil)
+2. A higher level of state taxation
+3. An increase in the price of imported goods 
+(imported inﬂation)
+4. A rise in wage levels (under the inﬂuence of trade 
+unions in particular)
+===== page 24 =====
+Business Economics
+II. The causes of inﬂation : Cost inﬂation
+ Rising wages are also at the root of an inﬂationary spiral:
+Employees call 
+for pay rises to 
+defend their 
+purchasing 
+power
+The company 
+increases wages 
+to avoid strike 
+action.
+Cost of 
+production 
+increase
+Increase in sales 
+prices
+Fall in household 
+purchasing 
+power
+===== page 25 =====
+Business Economics
+II. The causes of inﬂation : Inﬂation through money
+• When the money supply is too large (money 
+supply > money demand), inﬂation occurs for 2 
+reasons:
+1.  More money means less value. More money is 
+then needed to buy a good.
+2. Agents holding money will use it and consume. 
+Companies will take advantage of this surge in 
+demand to raise their prices.
+===== page 26 =====
+Business Economics
+II. The causes of inﬂation : Inﬂation through money
+• To offset inﬂation through money, the 
+European Central Bank (ECB) must limit the 
+amount of money in circulation: 
+• It can increase the amount of required 
+reserves to restrict the possibility of 
+granting credit
+• It can increase the interest rate
+===== page 27 =====
+Business Economics
+II. The causes of inﬂation : Strategic Inﬂation
+• Government deliberately tolerates or encourages inﬂation to achieve 
+economic objectives.
+1. Reducing the burden of debt
+2. Boost demand/stimulate economic growth
+3. Discourage saving and encourage investment
+• The rise in prices can be explained by the conditions under which they 
+are formed on the markets
+• There are a number of "administered prices", i.e. prices set not by the 
+market but by one or more economic agents:
+1.  Certain companies, which beneﬁt from imperfect competition
+2.  The State, in certain economic sectors
+===== page 28 =====
+1. Deﬁnition, measurement 
+and cost
+2. Causes of inﬂation
+3. The inﬂation/ 
+unemployment trade-off
+===== page 29 =====
+Business Economics
+III. The inﬂation/unemployment Trade-Off
+ Phillips analysis
+• In 1958, Phillips proposed an empirical analysis linking 
+inﬂation and unemployment (his study was based on UK 
+statistics from 1861 to 1957).
+===== page 30 =====
+Business Economics
+III. The inﬂation/unemployment Trade-Off
+ • Explanations:
+1. When unemployment is low, wages tend to rise, which 
+boosts consumption. Higher demand increases 
+production and the need for labor, which in turn puts 
+upward pressure on prices.
+2. When unemployment is high, wages tend to stagnate 
+or fall, which reduces consumption. Lower demand 
+leads to slower production and less need for labor, 
+putting downward pressure on prices.
+===== page 31 =====
+Business Economics
+III. The inﬂation/unemployment Trade-Off
+ • Explanations:
+▪ When the inﬂation rate is negative (deﬂation), the 
+unemployment rate is even higher. Deﬂation means 
+that prices are falling, and so companies' proﬁts are 
+falling. Companies lay off staff because the wage bill is 
+too high to maintain proﬁts.
+ The Phillips curve is therefore the frontier of 
+arbitrage possibilities between inﬂation and 
+unemployment that the government can use.
+===== page 32 =====
+Business Economics
+III. The inﬂation/unemployment Trade-Off
+ The Keynesian interpretation of the Phillips curve
+• Keynesians see this as a possible trade-off between inﬂation 
+and unemployment:
+1.  For example, a ﬁscal stimulus policy has quantity effects (the level of 
+overall output and therefore the level of employment increases), but 
+also price effects (price rises): part of the stimulus is dissipated in higher 
+prices, reducing the quantity effect of the policy.
+2.  The pursuit of full employment therefore comes at the price of higher 
+inﬂation
+===== page 33 =====
+Business Economics
+III. The inﬂation/unemployment Trade-Off
+The Keynesian interpretation of the Phillips curve
+• In the 60s, Keynesians therefore proposed inﬂationary 
+monetary policies that would effectively reduce 
+unemployment.
+• This model reached its limits in the 70s with the oil shocks 
+and a period of stagﬂation in which intervention only 
+served to exacerbate unemployment.
+===== page 34 =====
+Business Economics
+III. The inﬂation/unemployment Trade-Off
+ Monetarists' interpretation of the Phillips curve
+• For monetarists, a reduction in unemployment achieved 
+by a rise in inﬂation will quickly lead to a further rise in 
+unemployment with a higher level of inﬂation:
+▪ Indeed, in order to reduce unemployment signiﬁcantly, 
+we need to increase public spending even more, and 
+therefore create very high inﬂation.
+▪ Employees will adjust their expectations and demand a 
+pay rise
+▪ Business costs are rising, so on the one hand prices are 
+rising, and on the other, output is falling, so 
+unemployment is rising.
+===== page 35 =====
+Business Economics
+III. The inﬂation/unemployment Trade-Off
+ Monetarists' interpretation of the Phillips curve
+• Expansionary economic policies may therefore stimulate 
+employment in the short term, but risk being 
+counter-productive in the long term by creating 
+unemployment and inﬂation.
+• Monetary policy should therefore not be entrusted to a 
+government but rather to an independent central bank 
+seeking to achieve quasi-stability in the price level (e.g. the 
+ECB).
+===== page 36 =====
+

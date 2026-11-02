@@ -94,7 +94,7 @@ SITES = [
    'Excel for the TOSA: questions and tasks in an Excel that runs in the browser, in the format of the exam (35 questions, 1 hour).', '%23107c41', 'X',
    {'APP': 'excel', 'NAME': 'Excel', 'COLOR': '#107c41', 'EMU_CSS': (ROOT / 'bs' / 'site' / 'xl.css').read_text(encoding='utf-8')}),
   ('macro.html', 'macro/site/m_head.html', ['macro/site/' + x for x in ['m1_data.js', 'm2_cases.js', 'm3_app.js']],
-   'Macroeconomics: chapters 2 to 4 of Business Economics in Learn, flashcards, an MCQ and cases with new numbers every time.', '%23b07a10', 'M'),
+   'Macroeconomics: chapters 2 to 5 of Business Economics in Learn, flashcards, an MCQ and cases with new numbers every time.', '%23b07a10', 'M'),
 ]
 ASK = {  # course id, display name, example questions for the Ask AI panel
   'ccs.html': ('ccs', 'Composition & Communication Skills', ['What makes a strong thesis statement?', 'When do I use "which" or "that"?', 'Comment structurer un bon paragraphe ?']),

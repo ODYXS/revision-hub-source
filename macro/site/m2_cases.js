@@ -182,6 +182,106 @@ function gnpCase() {
         kind === 'recession' ? 'Two quarters in a row of falling GDP: a recession, as INSEE defines it.' : kind === 'slowdown' ? 'GDP still grows, but more slowly each quarter: a slowdown.' : 'Growth is positive and speeding up.')]) };
 }
 
+/* ---------- measuring inflation: a consumer price index over four years ---------- */
+const sg = (x, dp = 1) => (x < 0 ? '−' : '') + n0(Math.abs(x), dp);   // a signed number, with a true minus
+const pc = (x, dp = 1) => sg(x, dp) + '%';
+const PRICES = [
+  { story: 'A euro-area country\'s consumer price index over four years (year 1 = 100), and the interest rate its banks pay on savings.', rate: 'Interest rate on savings accounts' },
+  { story: 'A small economy\'s consumer price index over four years (year 1 = 100), and the interest rate of a savings account.', rate: 'Interest rate of the savings account' },
+  { story: 'A country\'s consumer price index over four years (year 1 = 100), and the interest rate banks charge on loans.', rate: 'Interest rate on bank loans' },
+];
+function cpiCase() {
+  const pr = pickOne(PRICES), kind = pickOne(['disinflation', 'deflation', 'rising']), cp = x => x.toFixed(1), B = pickOne([50, 80, 120, 200, 250]);
+  let cpi, I, i;
+  do {   // the index is shown to one decimal, so the rates are worked out from the rounded index, as the student does
+    const a = rint(15, 60) / 10, b = kind === 'rising' ? a + rint(5, 20) / 10 : Math.max(0.8, a - rint(3, 10) / 10);
+    const c = kind === 'rising' ? b + rint(5, 20) / 10 : kind === 'deflation' ? -rint(3, 15) / 10 : Math.max(0.3, b - rint(5, 15) / 10);
+    cpi = [100]; [a, b, c].forEach(x => cpi.push(Math.round(cpi[cpi.length - 1] * (1 + x / 100) * 10) / 10));
+    I = [1, 2, 3].map(k => (cpi[k] - cpi[k - 1]) / cpi[k - 1] * 100); i = rint(2, 12) / 2;
+  } while ((kind === 'rising' ? I[2] < I[1] + 0.3 : kind === 'deflation' ? I[2] > -0.2 : I[2] < 0.2 || I[2] > I[1] - 0.3) || Math.abs(I[2] - 2) < 0.2);
+  const why = k => fill('Inflation rate = (CPIₙ₊₁ − CPIₙ) / CPIₙ × 100 = {0}.', `(${cp(cpi[k])} − ${cp(cpi[k - 1])}) / ${cp(cpi[k - 1])} × 100 = ${pc(I[k - 1])}`);
+  const rate = k => num(fill('Inflation rate from year {0} to year {1}', k, k + 1), I[k - 1], 1, '%', why(k));
+  const r = i - I[2];
+  const qs = [rate(1), rate(3),
+    choice('Between year 3 and year 4, the economy is in…', kind === 'rising' ? ['rising inflation', 'disinflation', 'deflation'] : kind === 'deflation' ? ['deflation', 'disinflation', 'rising inflation'] : ['disinflation', 'deflation', 'rising inflation'],
+      kind === 'rising' ? fill('Inflation goes up from {0} to {1}.', pc(I[1]), pc(I[2])) : kind === 'deflation' ? fill('The inflation rate is negative ({0}): prices fall.', pc(I[2]))
+        : fill('Inflation falls from {0} to {1}: prices still rise, but more slowly.', pc(I[1]), pc(I[2])))];
+  const pool = [rate(2),
+    num('Real interest rate in year 4', r, 1, '%', fill('r = i − π = {0}.', `${pc(i)} − ${I[2] < 0 ? '(' + pc(I[2]) + ')' : pc(I[2])} = ${pc(r)}`)),
+    choice('Compared with the target of most industrialised countries (less than 2%), inflation in year 4 is…', I[2] > 2 ? ['above the target', 'below the target'] : ['below the target', 'above the target'], fill('Inflation in year 4: {0}.', pc(I[2]))),
+    num(fill('Price in year 4 of a basket of goods that cost {0} in year 1', eur(B)), B * cpi[3] / 100, 2, '€', fill('The index rose from 100 to {0}: {1}.', cp(cpi[3]), `${eur(B)} × ${cp(cpi[3])} / 100 = ${eur(B * cpi[3] / 100, 2)}`)),
+    num('Rise in prices over the whole period, from year 1 to year 4', cpi[3] - 100, 1, '%', fill('(CPI₄ − CPI₁) / CPI₁ × 100 = {0}.', `(${cp(cpi[3])} − 100.0) / 100.0 × 100 = ${pc(cpi[3] - 100)}`)),
+    choice('Between year 3 and year 4, a retired person whose pension stays the same in euros…', I[2] > 0 ? ['loses purchasing power', 'gains purchasing power', 'keeps the same purchasing power'] : ['gains purchasing power', 'loses purchasing power', 'keeps the same purchasing power'],
+      I[2] > 0 ? 'Prices rise while the pension stays the same: inflation hurts people with fixed pensions.' : 'Prices fall while the pension stays the same, so it buys a little more.')];
+  return { story: [pr.story], data: [1, 2, 3, 4].map(y => [fill('Consumer price index, year {0}', y), cp(cpi[y - 1])]).concat([[pr.rate, pc(i)]]), qs: qs.concat(someOf(pool, 4)) };
+}
+
+/* ---------- the quantity theory of money: MV = PY ---------- */
+const BANKS = [
+  'A central bank sets the money supply of a small economy. Output is measured at base-year prices, in billions of euros.',
+  'An island economy with its own currency: its central bank decides how much money circulates. Output is measured at base-year prices, in billions of euros.',
+  'A country\'s central bank has let the money supply grow fast this year. Output is measured at base-year prices, in billions of euros.',
+];
+function qtmCase() {
+  const V = pickOne([2, 4, 5]), P = pickOne([1, 1.2, 1.5, 2]), Y = rint(5, 30) * 100, M = P * Y / V, m = pickOne([5, 8, 10, 12, 20, 25]), g = pickOne([2, 3, 4]);
+  const M2 = M * (1 + m / 100), P2 = M2 * V / Y;
+  const first = [
+    num('Price level P', P, 2, '', fill('MV = PY, so P = MV / Y = {0}.', `${n0(M, 1)} × ${V} / ${n0(Y)} = ${n0(P)}`)),
+    num(fill('Money supply after a rise of {0}%', m), M2, 1, '€ bn', fill('M × (1 + {0}%) = {1}.', m, `${n0(M, 1)} × ${n0(1 + m / 100)} = ${n0(M2, 1)}`)),
+    num('New price level, with V and Y unchanged', P2, 2, '', fill('P = MV / Y = {0}.', `${n0(M2, 1)} × ${V} / ${n0(Y)} = ${n0(P2, 3)}`)),
+    num('Inflation rate over the year', m, 1, '%', fill('(P₂ − P₁) / P₁ × 100 = {0}: the same rise as the money supply.', `(${n0(P2, 3)} − ${n0(P)}) / ${n0(P)} × 100 = ${m}%`))];
+  const pool = [
+    num('Nominal output PY, before the rise', M * V, 1, '€ bn', fill('PY = MV = {0}.', `${n0(M, 1)} × ${V} = ${n0(M * V, 1)}`)),
+    num(fill('Money supply that would keep prices stable if output grew by {0}% instead', g), M * (1 + g / 100), 1, '€ bn',
+      fill('With V and P fixed, M must grow like Y: M = PY / V = {0}.', `${n0(P)} × ${n0(Y * (1 + g / 100))} / ${V} = ${n0(M * (1 + g / 100), 1)}`)),
+    choice('With V and Y fixed, after a rise in the money supply, the price level…', ['rises in the same proportion', 'stays the same', 'falls', 'rises twice as fast'], 'MV = PY: with V and Y fixed, any change in M leads to a proportionate change in P.'),
+    choice('To limit the money in circulation, the ECB can…', ['raise the required reserves or its interest rate', 'lower its interest rate', 'cut the required reserves', 'raise public spending'], 'Higher required reserves restrict lending, and a higher interest rate makes credit dearer.'),
+    choice('When the money supply exceeds money demand, prices rise because…', ['more money means less value, and agents spend it', 'firms produce more', 'imports fall', 'wages fall'], 'More money is needed to buy a good, and firms raise their prices as agents spend the extra money: inflation through money.')];
+  return { story: [pickOne(BANKS), 'The velocity of money stays the same.'], data: [['Money supply M', bn(M)], ['Velocity of money V', n0(V)], ['Output Y, at base-year prices', bn(Y)]], qs: first.concat(someOf(pool, 3)) };
+}
+
+/* ---------- the causes of inflation and the Phillips curve ---------- */
+const CAUSES = ['demand-led inflation', 'cost-push inflation', 'inflation through money', 'strategic inflation'];
+const NEWS = [   // [the news, its cause in CAUSES, why]
+  ['Oil prices jump, and firms pass the higher cost on to their customers.', 1, 'A rise in the price of raw materials raises production costs, which firms pass on in their prices: cost-push inflation.'],
+  ['The price of imported goods rises sharply.', 1, 'Dearer imports raise costs and prices: imported inflation, one of the causes of cost-push inflation.'],
+  ['Trade unions win large pay rises, and firms raise their prices to cover them.', 1, 'Higher wages raise production costs: cost-push inflation, which can turn into a wage-price spiral.'],
+  ['The State raises the taxes paid by companies, and they raise their prices.', 1, 'A higher level of state taxation raises production costs: cost-push inflation.'],
+  ['In a boom, households want more of some essential goods than firms can produce right away.', 0, 'Demand exceeds supply and firms cannot increase production immediately: demand-led inflation.'],
+  ['Household spending surges in a period of strong growth, and firms cannot keep up.', 0, 'Excess demand in a period of growth pushes prices up: demand-led inflation.'],
+  ['The central bank lets the money supply grow much faster than the demand for money.', 2, 'Money supply > money demand: more money means less value, and agents spend it: inflation through money.'],
+  ['There is far more money in circulation than agents want to hold, and they spend it.', 2, 'Money supply > money demand: firms raise their prices as the extra money is spent: inflation through money.'],
+  ['The government lets prices rise to reduce the burden of its debt.', 3, 'The government deliberately tolerates inflation to reach an economic objective: strategic inflation.'],
+  ['A company with almost no competitor raises its prices.', 3, 'Its price is an administered price, set by a firm that benefits from imperfect competition: strategic inflation.'],
+  ['The government tolerates higher inflation to discourage saving and encourage investment.', 3, 'The government deliberately tolerates inflation to reach an economic objective: strategic inflation.'],
+];
+function causesCase() {
+  const news = someOf([0, 1, 2, 3], 3).map(c => pickOne(NEWS.filter(n => n[1] === c)))
+    .map(([q, c, why]) => choice(q, [CAUSES[c], ...CAUSES.filter((_, k) => k !== c)], why));
+  const kind = pickOne(['phillips', 'stagflation', 'deflation']), r1 = x => Math.round(x * 10) / 10;
+  let u = [rint(70, 110) / 10], p = [rint(5, 20) / 10];
+  for (let y = 1; y < 4; y++) {
+    const last = y === 3;
+    if (kind === 'deflation') { u.push(r1(u[y - 1] + rint(4, 10) / 10)); p.push(r1(p[y - 1] - rint(6, 10) / 10)); }
+    else if (kind === 'stagflation' && last) { u.push(r1(u[y - 1] + rint(10, 20) / 10)); p.push(r1(p[y - 1] + rint(25, 50) / 10)); }
+    else { u.push(r1(u[y - 1] - rint(5, 12) / 10)); p.push(r1(p[y - 1] + rint(5, 10) / 10)); }
+  }
+  if (kind === 'deflation' && p[3] >= -0.1) p[3] = r1(-rint(2, 8) / 10);   // year 4 is in deflation
+  const read = kind === 'phillips'
+    ? choice('From year 1 to year 4, as unemployment fell, inflation…', ['rose, as the Phillips curve shows', 'fell', 'stayed the same'], 'Low unemployment pushes wages, consumption and then prices up: the trade-off of the Phillips curve.')
+    : kind === 'stagflation'
+      ? choice('In year 4, inflation and unemployment rise together. This is…', ['stagflation', 'deflation', 'disinflation'], 'High inflation with low growth and rising unemployment: stagflation, as after the oil shocks of the 1970s.')
+      : choice('In year 4, prices fall and unemployment keeps rising. Why does deflation raise unemployment?', ['Falling prices cut profits, so firms lay off staff', 'Wages rise too fast', 'The money supply is too large'], 'Falling prices cut companies\' profits, and they lay off staff because the wage bill is too high to maintain profits.');
+  const change = num('Change in the inflation rate from year 1 to year 4, in percentage points', p[3] - p[0], 1, '', fill('{0} − {1} = {2} points.', pc(p[3]), pc(p[0]), sg(p[3] - p[0])));
+  const pool = [
+    choice('For a Keynesian, pushing unemployment even lower would…', ['cost more inflation', 'lower inflation too', 'have no effect on prices'], 'Keynesians see a trade-off: full employment comes at the price of higher inflation.'),
+    choice('For a monetarist, an expansionary policy to cut unemployment leads in the long run to…', ['more inflation and more unemployment', 'lasting full employment', 'lower prices'], 'Employees adjust their expectations and demand pay rises; costs rise, prices rise and output falls, so unemployment rises again.'),
+    choice('To curb demand-led inflation, the government can…', ['raise interest rates or reduce household income', 'lower interest rates', 'raise transfer income', 'cut taxes'], 'Higher interest rates restrict credit; lower transfer income or higher taxes reduce income and consumption.'),
+    choice('Monetarists want monetary policy to be run by…', ['an independent central bank seeking stable prices', 'the government', 'trade unions', 'INSEE'], 'Expansionary policies backfire in the long run, so an independent central bank, such as the ECB, should seek near-stable prices.')];
+  return { story: ['A country\'s unemployment and inflation rates over four years, and some news from its economy. What kind of inflation does each piece of news cause?'],
+    head: ['', 'Unemployment', 'Inflation'], data: [0, 1, 2, 3].map(y => [fill('Year {0}', y + 1), pc(u[y]), pc(p[y])]), qs: [change, read].concat(news, someOf(pool, 2)) };   // the table first, then the news
+}
+
 const CASES = [
   { id: 'gdp3', ch: 'c2', title: 'GDP, three ways', lead: 'Follow a product from the first firm to the household, then measure GDP by production, income and expenditure.', make: gdpCase },
   { id: 'flow', ch: 'c2', title: 'The accounting identity and the circular flow', lead: 'Rebuild GDP from its uses, find a missing figure, then the leakages and the injections of an open economy.', make: flowCase },
@@ -189,6 +289,9 @@ const CASES = [
   { id: 'mult', ch: 'c3', title: 'The Keynesian multiplier', lead: 'An investment plan, a propensity to consume: how much does national income rise?', make: multCase },
   { id: 'growth', ch: 'c4', title: 'Nominal and real growth', lead: 'Two goods, two years: separate the change in prices from the change in production.', make: growthCase },
   { id: 'gnp', ch: 'c4', title: 'GDP, GNP and the business cycle', lead: 'From GDP to GNP and GDP per capita, then read a series of quarterly figures.', make: gnpCase },
+  { id: 'cpi', ch: 'c5', title: 'Measuring inflation', lead: 'A price index over four years: inflation rates, disinflation or deflation, and the real interest rate.', make: cpiCase },
+  { id: 'qtm', ch: 'c5', title: 'The quantity theory of money', lead: 'Use MV = PY to see what happens to prices when the central bank adds money.', make: qtmCase },
+  { id: 'causes', ch: 'c5', title: 'Causes of inflation and the Phillips curve', lead: 'Name the cause behind each piece of news, then read unemployment and inflation over four years.', make: causesCase },
 ];
 // what the student typed, as a number: 1,250.5 · 1 250,5 · 1250,5 · 12.5% · €300 · −40 all work
 function parseNum(v) {

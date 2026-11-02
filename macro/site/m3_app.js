@@ -22,6 +22,8 @@ const chapTitle = id => CH[id].title;   // chapters are named by their title, as
 const KEY = 'macro-lab-v1';
 let S = { fc: {}, deck: 'all', chap: 'c2', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, cases: {}, open: null };
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+// chapter 5 came later (November 2026): an MCQ choice that had every earlier chapter ticked gets it too
+if (S.pick && ['c2', 'c3', 'c4'].every(id => S.pick.includes(id)) && !S.pick.includes('c5')) S.pick.push('c5');
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
 /* ================= shell ================= */
@@ -55,7 +57,7 @@ VIEWS.home = function () {
   return h('section', null,
     h('div', { class: 'rh-hero wide stack', id: 'hero' },
       h('h1', { text: 'Macroeconomics' }),
-      h('p', { text: 'How economic activity is measured, what drives consumption, saving and investment, and where growth comes from. Learn each chapter, then practise with flashcards, MCQs and cases with new numbers every time.' }),
+      h('p', { text: 'How economic activity is measured, what drives consumption, saving and investment, where growth comes from, and what causes inflation. Learn each chapter, then practise with flashcards, MCQs and cases with new numbers every time.' }),
       h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => go('learn') }, 'Start learning'),
         h('button', { class: 'btn', type: 'button', onclick: () => go('cases') }, 'Try a case'))),
     h('div', { class: 'progress' },
@@ -66,10 +68,85 @@ VIEWS.home = function () {
 };
 
 /* ================= LEARN ================= */
+// The chapters slide round without end, the open one always in the middle: the arrows, a drag or swipe, a sideways scroll
+// or the arrow keys open the chapter that comes to the middle, and a side card comes to the middle when tapped. The strip is
+// a ring of 2R + 1 cards around the open one (the cards past its neighbours are inert); --shift and --drag move it (m_head.html).
+// A slide opens the new chapter at once: the view is drawn again and the strip carries on from where the old one stood.
+const RING = 3, STILL = matchMedia('(prefers-reduced-motion: reduce)');
+let chapFrom = null;   // { n, off, focus }: the slide the redrawn strip finishes
+const ARROW = d => {   // the hub's chevrons
+  const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), path = document.createElementNS(ns, 'path');
+  svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); path.setAttribute('d', d); svg.append(path);
+  return svg;
+};
 VIEWS.learn = function () {
-  const c = CH[S.chap] || CHAPTERS[0];
-  const nav = h('div', { class: 'chapnav', role: 'group', 'aria-label': 'Chapters' }, CHAPTERS.map(x => h('button', { class: 'chapbtn', type: 'button', 'aria-pressed': String(x.id === c.id), onclick: () => { S.chap = x.id; save(); render(); } },
-    h('b', { text: x.title }))));
+  const c = CH[S.chap] || CHAPTERS[0], N = CHAPTERS.length, at = CHAPTERS.indexOf(c);
+  const track = h('div', { class: 'chapnav' }, Array.from({ length: 2 * RING + 1 }, (_, k) => {
+    const x = CHAPTERS[((at + k - RING) % N + N) % N];
+    return h('button', { class: 'chapbtn', type: 'button', 'data-ch': x.id, 'aria-pressed': String(k === RING), inert: Math.abs(k - RING) > 1,
+      onclick: () => slide(k - RING, k === RING ? null : 'mid') }, h('b', { text: x.title }));
+  }));
+  const view = h('div', { class: 'chapview', role: 'group', 'aria-label': 'Chapters' }, track);
+  const mid = () => track.children[RING], step = () => mid().offsetWidth + 10;   // a card and the gap (--gap)
+  function slide(n, focus) {   // n chapters on (back if negative); 0 brings a short drag back
+    n = Math.max(1 - RING, Math.min(RING - 1, n));
+    if (!n) { track.classList.add('sliding'); track.style.setProperty('--drag', '0px'); return; }
+    const r = mid().getBoundingClientRect(), v = view.getBoundingClientRect();   // where the middle card stands now, off its place
+    chapFrom = { n, off: r.left - v.left - (v.width - r.width) / 2, focus };
+    S.chap = CHAPTERS[((at + n) % N + N) % N].id; save(); render();
+  }
+  track.style.setProperty('--shift', RING);
+  if (chapFrom) {
+    const f = chapFrom; chapFrom = null;
+    if (!STILL.matches) {
+      track.style.setProperty('--shift', RING - f.n); track.style.setProperty('--drag', f.off + 'px');
+      queueMicrotask(() => {   // render() has put the view in the page by now: its first style is the old place
+        void track.offsetWidth; track.classList.add('sliding');
+        track.style.setProperty('--shift', RING); track.style.setProperty('--drag', '0px');
+      });
+    }
+    if (f.focus) queueMicrotask(() => (f.focus === 'mid' ? mid() : nav.querySelector(f.focus)).focus({ preventScroll: true }));
+  }
+  track.addEventListener('transitionend', e => { if (e.target === track) track.classList.remove('sliding'); });
+  let drag = null, dragged = false, wheelLast = 0, armed = true;
+  view.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    drag = { x: e.clientX, y: e.clientY, id: e.pointerId, moved: false, v: 0, lx: e.clientX, lt: performance.now() };
+  });
+  view.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moved) {
+      if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(e.clientY - drag.y)) return;
+      drag.moved = true; view.setPointerCapture(drag.id); view.classList.add('dragging'); track.classList.remove('sliding');
+    }
+    const now = performance.now(); drag.v = (e.clientX - drag.lx) / Math.max(now - drag.lt, 1); drag.lx = e.clientX; drag.lt = now;
+    const lim = (RING - 1) * step();
+    track.style.setProperty('--drag', Math.max(-lim, Math.min(lim, dx)) + 'px');
+  });
+  const endDrag = () => {
+    const d = drag; drag = null;
+    if (!d || !d.moved) return;
+    dragged = true; setTimeout(() => dragged = false, 0); view.classList.remove('dragging');
+    const v = performance.now() - d.lt > 90 ? 0 : d.v;   // a flick carries on one chapter at most (a hand that stopped does not)
+    slide(-Math.round((parseFloat(track.style.getPropertyValue('--drag')) || 0) / step() + Math.max(-1, Math.min(1, v * 0.35))));
+  };
+  view.addEventListener('pointerup', endDrag); view.addEventListener('pointercancel', endDrag);
+  view.addEventListener('click', e => { if (dragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+  view.addEventListener('wheel', e => {   // a sideways scroll (a trackpad swipe) moves one chapter; an up-and-down scroll is the page's
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    const now = performance.now(); if (now - wheelLast > 220) armed = true; wheelLast = now;
+    if (armed && Math.abs(e.deltaX) > 6) { armed = false; slide(Math.sign(e.deltaX)); }
+  }, { passive: false });
+  view.addEventListener('keydown', e => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (d) { e.preventDefault(); slide(d, 'mid'); }
+  });
+  const nav = h('div', { class: 'chapslide' }, view,
+    h('div', { class: 'dock lg chapdock' },
+      h('button', { class: 'chaparrow chapprev', type: 'button', 'aria-label': 'Previous chapter', onclick: () => slide(-1, '.chapprev') }, ARROW('M15 5l-7 7 7 7')),
+      h('button', { class: 'chaparrow chapnext', type: 'button', 'aria-label': 'Next chapter', onclick: () => slide(1, '.chapnext') }, ARROW('M9 5l7 7-7 7'))));
   const sec = s => h('article', { class: 'sheet lsec' },
     h('h3', { text: s.t }),
     (s.p || []).map(t => h('p', { text: t })),
@@ -204,7 +281,7 @@ VIEWS.cases = function () {
       h('small', { text: chapTitle(c.ch) }), h('h3', { text: c.title }), h('p', { text: c.lead }), S.cases[c.id] ? h('span', { class: 'best', text: `Best: ${S.cases[c.id].best}%` } ) : null))));
   const run = S.open, inst = run.inst, wrap = h('section', null);
   const isRight = (q, k) => q.kind === 'num' ? rightNum(q, run.given[k]) : run.given[k] === 0;
-  const fmtAns = q => q.unit === '€' ? eur(q.ans, q.dp) : q.unit === '€ bn' ? bn(q.ans) : q.unit === '%' ? n0(q.ans, q.dp) + '%' : n0(q.ans, q.dp);
+  const fmtAns = q => q.unit === '€' ? eur(q.ans, q.dp) : q.unit === '€ bn' ? bn(q.ans) : q.unit === '%' ? sg(q.ans, q.dp) + '%' : sg(q.ans, q.dp);
   function check() {
     run.checked = true; const ok = inst.qs.filter((q, k) => isRight(q, k)).length, p = Math.round(ok / inst.qs.length * 100);
     const best = Math.max(p, (S.cases[open.id] || {}).best || 0); S.cases[open.id] = { best, done: ((S.cases[open.id] || {}).done || 0) + 1 };
@@ -217,7 +294,8 @@ VIEWS.cases = function () {
     put(wrap,
       h('div', { class: 'row' }, h('button', { class: 'btn ghost small', type: 'button', onclick: () => { S.open = null; save(); render(); } }, 'All cases')),
       h('div', { class: 'stack' }, h('small', { class: 'muted', text: chapTitle(open.ch) }), h('h2', { text: open.title }), inst.story.map(t => h('p', { text: t }))),
-      h('table', { class: 'data' }, h('tbody', null, inst.data.map(([l, v]) => h('tr', null, h('td', { text: l }), h('td', { class: 'r', text: v }))))),
+      h('table', { class: 'data' }, inst.head ? h('thead', null, h('tr', null, inst.head.map(t => h('th', { text: t })))) : null,
+        h('tbody', null, inst.data.map(row => h('tr', null, row.map((t, i) => h('td', { class: i ? 'r' : null, text: t })))))),
       inst.qs.map((q, k) => {
         const res = run.checked ? h('div', { class: 'cq-res' }, h('span', { class: 'pill ' + (isRight(q, k) ? 'ok' : 'err'), text: isRight(q, k) ? 'Right' : 'Not quite' }),
           q.kind === 'num' && !isRight(q, k) ? h('span', null, 'Answer: ', h('span', { class: 'ans', text: fmtAns(q) })) : null,
