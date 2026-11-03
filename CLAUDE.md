@@ -252,6 +252,11 @@ notation (C₀, c, s, Yd, APC, APS, Y_R, k = 1 / (1 − c)); chapter 1 of the co
     Cloudflare variable. Empty `SUPABASE_URL`: "Accounts are not available right now" (also said when the project is paused).
   - The Continue with Google button follows Google's branding rules (white pill, `#747775` rim, the four-colour G, Roboto
     Medium for its letters only, loaded without blocking the page). Keep it so.
+  - **A secret on the dashboard** (asked on 3 November 2026): the arrow keys ↑ ↑ ↓ ↓ ← → ← → ↓ ↑, logged in on the
+    dashboard (not while typing in a field), open the review dialog's glass (`.fb-ov` / `.fb-dlg`, class `egg`) with "How did
+    you even get there?" in nine languages (`EGG_LINES` in `hub/hub.js`: the page's language as the title, then English or
+    French, Spanish, Italian, Russian, Arabic right to left, Hindi, Chinese, Korean), kept out of the translator
+    (`data-noi18n`). Escape, × or a click beside it closes it. Phones have no arrow keys: it is a keyboard secret.
   - **Delete my account** (dashboard): this site's progress first (`/api/progress` DELETE), then the account through the
     project's SQL function `delete_my_account` (`POST /rest/v1/rpc/…`, `docs/supabase/delete-account.sql`: deletes the
     caller only, no secret key). The account is shared with Nexus: the question before deleting says so.

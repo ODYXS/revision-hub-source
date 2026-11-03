@@ -300,10 +300,41 @@ async def phones_and_french(b):
     ok('La connexion avec Google' in await p.inner_text('#acctMsg'), f"French: the Google message ({await p.inner_text('#acctMsg')!r})")
     await p.context.close()
 
+# the dashboard's secret: ↑ ↑ ↓ ↓ ← → ← → ↓ ↑ opens a glass dialog asking, in nine languages, how you got there
+EGG = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp']
+EGG_STATE = """(() => { const o = document.querySelector('.egg'); return o ? [o.querySelector('h2').textContent, o.querySelector('h2').lang,
+    [...o.querySelectorAll('.egg-list li')].map(li => li.lang + (li.dir === 'rtl' ? ':rtl' : '')), document.activeElement.className, o.getAttribute('role')] : null; })()"""
+async def easter_egg(b):
+    p = await page(b)
+    await p.goto(BASE + '#account'); await p.wait_for_timeout(1400)
+    await p.locator('#acctBack').focus()
+    for k in EGG: await p.keyboard.press(k)
+    ok(await p.locator('.egg').count() == 0, 'the secret: nothing while logged out')
+    await p.click('#acctGoogle'); await p.wait_for_url('**/auth/v1/authorize?**')
+    await p.fill('[name=email]', 'egg@gmail.test'); await p.fill('[name=name]', 'Egg Hunter'); await p.click('#gContinue'); await p.wait_for_timeout(1800)
+    await p.locator('#dashOut').focus()
+    for k in EGG[:-1] + ['ArrowLeft']: await p.keyboard.press(k)
+    ok(await p.get_attribute('#account', 'data-auth') == 'in' and await p.locator('.egg').count() == 0, 'the secret: a wrong last arrow opens nothing')
+    for k in ['ArrowUp'] + EGG: await p.keyboard.press(k)   # extra presses before the sequence do not matter
+    await p.wait_for_timeout(900); r = await p.evaluate(EGG_STATE)
+    ok(r and r[0] == 'How did you even get there?' and r[1] == 'en' and r[2] == ['fr', 'es', 'it', 'ru', 'ar:rtl', 'hi', 'zh', 'ko'] and r[3] == 'fb-x' and r[4] == 'dialog',
+       f'the secret: the dialog, English first, then eight languages (Arabic right to left), focus on Close {r}')
+    ok((await p.evaluate("getComputedStyle(document.querySelector('.egg .fb-dlg')).backdropFilter")).startswith('blur'), 'the secret: the review dialog\'s glass')
+    await p.keyboard.press('Escape'); await p.wait_for_timeout(300)
+    ok(await p.locator('.egg').count() == 0 and await p.evaluate("[document.documentElement.dataset.view, document.activeElement.id]") == ['account', 'dashOut'],
+       'the secret: Escape closes it, the dashboard stays, focus comes back')
+    await p.goto(BASE + '?lang=fr#account'); await p.wait_for_timeout(1800); await p.locator('#dashOut').focus()
+    for k in EGG: await p.keyboard.press(k)
+    await p.wait_for_timeout(900); r = await p.evaluate(EGG_STATE)
+    ok(r and r[0] == 'Mais comment tu as fait pour arriver ici ?' and r[2][0] == 'en' and len(r[2]) == 8, f'the secret in French: French first, English among the others {r}')
+    await p.click('.egg', position={'x': 5, 'y': 5}); await p.wait_for_timeout(300)
+    ok(await p.locator('.egg').count() == 0, 'the secret: a click beside the dialog closes it')
+    await p.context.close()
+
 async def main():
     async with async_playwright() as pw:
         b = await pw.chromium.launch()
-        for t in (flow, google, delete_account, errors, time_counted, phones_and_french):
+        for t in (flow, google, delete_account, errors, time_counted, phones_and_french, easter_egg):
             if os.environ.get('ONLY') and t.__name__ not in os.environ['ONLY']: continue
             await t(b)
         await b.close()

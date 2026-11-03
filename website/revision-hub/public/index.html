@@ -1161,6 +1161,18 @@ button,a{font:inherit;color:inherit}
 .acct-terms input:focus-visible{outline:2px solid color-mix(in oklab, var(--ink) 75%, transparent);outline-offset:2px}
 .acct-legal{color:var(--ink);text-underline-offset:3px}
 .acct[data-mode="register"] .acct-gnote{display:none}   /* on Register the tick box says it */
+/* the dashboard's secret (↑ ↑ ↓ ↓ ← → ← → ↓ ↑, hub.js): the review dialog's glass, one question in nine languages,
+   the lines rising in one after the other */
+.egg .fb-dlg{width:min(560px,100%);gap:16px;padding:20px 22px 22px}
+.egg .fb-dlg-head h2{flex:1;margin:0;font:600 clamp(1.35rem,4.2vw,1.8rem)/1.2 var(--f-display);letter-spacing:-.02em;text-wrap:balance;animation:egg-in .7s var(--spring) both}
+.egg-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.egg-list li{display:flex;flex-direction:column;gap:3px;padding:10px 13px;border-radius:16px;background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);
+  animation:egg-in .6s var(--spring) both;animation-delay:calc(120ms + var(--i) * 70ms)}
+.egg-lang{font:600 .72rem var(--f-display);color:var(--muted)}
+.egg-list b{font-weight:600;font-size:.98rem;line-height:1.4}
+@keyframes egg-in{from{opacity:0;transform:translateY(10px) scale(.97)}}
+@media (max-width:480px){.egg-list{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.egg .fb-dlg-head h2,.egg-list li{animation:none}}
 
 /* logged out: the card; logged in: the dashboard (the note under them follows) */
 #account[data-auth="out"] .dash,#account[data-auth="in"] .acct,#account[data-auth="out"] .on-in,#account[data-auth="in"] .on-out{display:none}
@@ -2561,6 +2573,38 @@ void main(){
   addEventListener('rh:auth', showAuth);
   addEventListener('hashchange', () => { if (location.hash === '#account') showAuth(); });
   $('dashOut').addEventListener('click', async () => { dashMsg = ''; dashData = null; await RH.auth.logout(); setMode('login'); fld('email').focus(); });
+  // a secret on the dashboard (asked on 3 November 2026): ↑ ↑ ↓ ↓ ← → ← → ↓ ↑ opens the review dialog's glass with one
+  // question in nine languages, the page's own first. Each line is worded so that it does not guess who is reading
+  const EGG = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp'];
+  const EGG_LINES = [   // [language, its own name for itself, the question]
+    ['en', 'English', 'How did you even get there?'], ['fr', 'Français', 'Mais comment tu as fait pour arriver ici ?'],
+    ['es', 'Español', '¿Pero cómo llegaste hasta aquí?'], ['it', 'Italiano', 'Ma come hai fatto ad arrivare fin qui?'],
+    ['ru', 'Русский', 'Как вообще сюда можно попасть?'], ['ar', 'العربية', 'كيف وصلت إلى هنا أصلًا؟'],
+    ['hi', 'हिन्दी', 'यहाँ तक कोई पहुँचता कैसे है?'], ['zh', '中文', '你到底是怎么到这里来的？'], ['ko', '한국어', '도대체 여기까지 어떻게 온 거야?']];
+  let eggKeys = [];
+  addEventListener('keydown', e => {
+    if (root.dataset.view !== 'account' || acctView.dataset.auth !== 'in' || document.querySelector('.fb-ov') || e.target.closest?.('input, textarea, select')) return;
+    eggKeys = eggKeys.concat(e.key).slice(-EGG.length);
+    if (eggKeys.join() === EGG.join()) { eggKeys = []; egg(); }
+  });
+  function egg() {
+    const back = document.activeElement, mine = document.documentElement.lang === 'fr' ? 'fr' : 'en';
+    const close = () => { ov.remove(); document.removeEventListener('keydown', esc, true); removeEventListener('hashchange', close); back && back.focus && back.focus({ preventScroll: true }); };
+    const esc = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+    const line = ([lang, name, text], i) => {
+      const li = hd('li'); li.lang = lang; li.dir = lang === 'ar' ? 'rtl' : 'ltr'; li.style.setProperty('--i', i);
+      li.append(hd('span', 'egg-lang', name), hd('b', '', text)); return li;
+    };
+    const [first] = EGG_LINES.filter(l => l[0] === mine), title = hd('h2', '', first[2]), x = hd('button', 'fb-x', '×');
+    title.id = 'eggTitle'; title.lang = mine; title.dataset.noi18n = ''; x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.onclick = close;
+    const list = hd('ul', 'egg-list'); list.dataset.noi18n = ''; list.append(...EGG_LINES.filter(l => l[0] !== mine).map(line));
+    const head = hd('div', 'fb-dlg-head'), dlg = hd('div', 'fb-dlg'), ov = hd('div', 'fb-ov egg');
+    head.append(title, x); dlg.append(head, list); ov.append(dlg);
+    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'eggTitle');
+    ov.addEventListener('click', e => { if (e.target === ov) close(); });
+    document.addEventListener('keydown', esc, true); addEventListener('hashchange', close);
+    document.body.append(ov); x.focus();
+  }
   // Delete my saved progress, Delete my account: each asks first, in the page, under the two links
   let asking = null;
   function confirmFirst(btn, question, yesText, act) {
