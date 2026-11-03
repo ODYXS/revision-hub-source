@@ -239,6 +239,12 @@ notation (C₀, c, s, Yd, APC, APS, Y_R, k = 1 / (1 − c)); chapter 1 of the co
     (`scope=local`, so the partner site's session stays), and **Continue with Google** (Supabase's redirect flow with PKCE:
     the verifier waits in `rh-pkce-v1`, Google comes back to the hub with `?code=…`, traded at `/token?grant_type=pkce`).
     On localhost the page calls the dev server's own `/auth/v1`.
+  - **The terms of use are accepted to register** (asked on 3 November 2026): Register has a tick box ("I accept the terms
+    of use and I have read how my data is used", its links open Legal information at the section and Back returns to the
+    card); Create account and Continue with Google both wait for it. On Log in, a note under Continue with Google says a
+    new account accepts the terms. The account keeps the date in its metadata, `rh_terms` = `TERMS` in `hub/hub.js` (the
+    sign-up sends it; after Google, `PUT /user` saves it on an account that has none). `TERMS` and Legal information's
+    "Last updated" change together.
   - The e-mails link back to the hub with `#token_hash=…&type=email` / `…&type=recovery`. Nothing is used on load (mail
     scanners): the card asks "Confirm my account", and the reset link is checked only when the new password is saved.
   - `SUPABASE_URL` and `SUPABASE_KEY` (the publishable key, public by design; the secret key is never used) live in

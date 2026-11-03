@@ -17,9 +17,10 @@ async def page(b, w=1280, h=900, lang='en'):
     p = await c.new_page(); p.on('pageerror', lambda e: ERRS.append(str(e)))
     return p
 
-async def submit(p, mode, **f):
+async def submit(p, mode, terms=True, **f):   # registering ticks the terms box, unless terms=False
     await p.click(f'#acctMode [data-mode={mode}]') if mode in ('login', 'register') else None
     for k, v in f.items(): await p.fill(f'#acctForm [name={k}]', v)
+    if mode == 'register': await p.set_checked('#acctForm [name=terms]', terms)
     await p.click('#acctForm .acct-go'); await p.wait_for_timeout(500)
     return await p.inner_text('#acctMsg')
 
@@ -33,6 +34,9 @@ STATE = "[location.search, location.hash, document.getElementById('account').dat
 FIT = """(() => { const c = document.getElementById('acctCard').getBoundingClientRect(), g = document.getElementById('acctGoogle').getBoundingClientRect();
   return [document.documentElement.scrollWidth - innerWidth, c.left >= 0 && c.right <= innerWidth,
     !document.getElementById('acctGoogleRow').classList.contains('open') || (g.left >= c.left && g.right <= c.right && Math.round(g.height) === 48)]; })()"""
+# the logged-in account's metadata, as Supabase keeps it (rh_terms: the date of the terms of use accepted)
+META = "fetch('/auth/v1/user', { headers: { apikey: 'sb_publishable_dev', authorization: 'Bearer ' + JSON.parse(localStorage.getItem('rh-auth-v1')).at } }).then(r => r.json()).then(u => u.user_metadata)"
+TERMS = '2026-11-03'   # TERMS in hub/hub.js, the "Last updated" date of Legal information
 CONFIRMED = "(e => fetch('/auth/v1/token?grant_type=password', { method: 'POST', headers: { apikey: 'sb_publishable_dev', 'content-type': 'application/json' }, body: JSON.stringify({ email: e, password: 'a-good-password' }) }).then(r => r.json()).then(b => b.error_code || 'ok'))"
 
 async def flow(b):
@@ -46,6 +50,9 @@ async def flow(b):
     await p.click('#acctMode [data-mode=login]'); await p.wait_for_timeout(300)
     m = await submit(p, 'register', name='Ana Test', email='ana@example.test', password='short')
     ok('at least 8 characters' in m, f'register: a short password is refused before anything is sent ({m!r})')
+    m = await submit(p, 'register', terms=False, name='Ana Test', email='ana@example.test', password='a-good-password')
+    ok('Tick the box to accept the terms of use' in m and not [e for e in await log(p) if e['op'] == 'signup'] and await p.evaluate("document.activeElement.name") == 'terms',
+       f'register: without the terms ticked, nothing is sent and the box has the focus ({m!r})')
     m = await submit(p, 'register', name='Ana Test', email='ana@example.test', password='a-good-password')
     ok('ana@example.test' in m and await p.get_attribute('#acctCard', 'data-mode') == 'login', f'register: "open the link we sent" ({m!r})')
     m = await submit(p, 'login', email='ana@example.test', password='a-good-password')
@@ -65,6 +72,8 @@ async def flow(b):
     await p.click('#acctForm .acct-go'); await p.wait_for_timeout(1500)
     ok(await p.get_attribute('#account', 'data-auth') == 'in' and 'confirmed' in await p.inner_text('#dashSync'), 'Confirm my account: confirmed, and the dashboard opens with the welcome')
     ok('Ana Test' in await p.inner_text('#dashWho') and 'No results yet' in await p.inner_text('#dashRes'), 'dashboard: the name, and no results yet')
+    meta = await p.evaluate(META)
+    ok(meta.get('rh_terms') == TERMS and meta.get('full_name') == 'Ana Test', f'the account keeps the date of the terms it accepted {meta}')
     # a result recorded on a course page reaches the account
     await p.goto(BASE + 'accounting.html#overview'); await p.wait_for_timeout(700)
     await p.evaluate("RH.progress.record({ course: 'fa', mode: 'mcq', score: 15, max: 20 })"); await p.wait_for_timeout(500)
@@ -148,7 +157,20 @@ async def google(b):
     await p.click('#acctMode [data-mode=register]'); await p.wait_for_timeout(700)
     n = await p.evaluate("(e => [e.innerText, e.querySelector('a').href])(document.querySelector('#acctShareRow .acct-note'))")
     ok('also works on Nexus' in n[0] and 'Supabase, in the EU' in n[0] and n[1] == 'https://nexus-revision.com/', f'the notice names Nexus, linked, and who keeps the account {n}')
+    # Register: the terms tick box; Continue with Google waits for it too, and the note under Google is for Log in only
+    g = await p.evaluate("[getComputedStyle(document.querySelector('.acct-gnote')).display, document.getElementById('acctTermsRow').classList.contains('open'), document.querySelector('#acctForm [name=terms]').checked]")
+    await p.click('#acctGoogle'); await p.wait_for_timeout(300)
+    ok(g == ['none', True, False] and 'Tick the box' in await p.inner_text('#acctMsg') and '/authorize' not in p.url, f'Register: the tick box, unticked, no note under Google, and Google waits for the box {g}')
+    # the tick box's link opens Legal information at the terms; its Back comes back to the card as it was
+    await p.fill('#acctForm [name=name]', 'Kept Name'); await p.click('#acctTermsLink'); await p.wait_for_timeout(1600)
+    r = await p.evaluate("[document.documentElement.dataset.view, location.hash, Math.round(document.getElementById('lgTerms').getBoundingClientRect().top)]")
+    await p.click('#legalBack'); await p.wait_for_timeout(1700)
+    r2 = await p.evaluate("[document.documentElement.dataset.view, document.getElementById('acctCard').dataset.mode, document.querySelector('#acctForm [name=name]').value, document.activeElement.id]")
+    ok(r[:2] == ['legal', '#legal'] and 0 <= r[2] < 300 and r2 == ['account', 'register', 'Kept Name', 'acctTermsLink'],
+       f'the terms link opens Legal information at the terms, and Back returns to the card, typed name and focus kept {r} {r2}')
     await p.click('#acctMode [data-mode=login]'); await p.wait_for_timeout(300)
+    gn = await p.evaluate("(e => [getComputedStyle(e).display, e.innerText])(document.querySelector('.acct-gnote'))")
+    ok(gn[0] != 'none' and 'creates one' in gn[1] and 'terms of use' in gn[1], f'Log in: the note under Continue with Google says a new account accepts the terms {gn}')
     st = await p.evaluate("(s => [s.backgroundColor, s.borderTopColor, s.borderTopWidth, s.color, s.fontWeight])(getComputedStyle(document.getElementById('acctGoogle')))")
     ok(st == ['rgb(255, 255, 255)', 'rgb(116, 119, 117)', '1px', 'rgb(31, 31, 31)', '500'] and await p.locator('#acctGoogle svg path').count() == 4, f"the button follows Google's rules: white, #747775 rim, #1F1F1F medium text, the four-colour G {st}")
     # Continue with Google: Supabase's /authorize with an S256 challenge, the verifier kept for the way back
@@ -162,6 +184,8 @@ async def google(b):
     ok(r[0] == '' and r[1] == '#account' and r[2] == 'in' and r[5] is None and await p.evaluate("document.documentElement.dataset.view") == 'account',
        f'back from Google: no code left in the address, Account open, logged in, the verifier gone {r}')
     ok('Gaby Google' in await p.inner_text('#dashWho') and json.loads(await p.evaluate("localStorage.getItem('rh-auth-v1')")).keys() >= {'at', 'rt', 'exp', 'id', 'email', 'name'}, 'the dashboard greets the Google name; the session has the usual shape')
+    await p.wait_for_timeout(300); meta = await p.evaluate(META)
+    ok(meta.get('rh_terms') == TERMS and meta.get('full_name') == 'Gaby Google', f'a new Google account keeps the date of the terms (the note under the button) {meta}')
     await p.evaluate("RH.progress.record({ course: 'macro', mode: 'mcq', score: 8, max: 10 })"); await p.wait_for_timeout(600)
     # again, on a device with nothing saved: the same account, its results
     await p.click('#dashOut'); await p.wait_for_timeout(300); await p.evaluate("localStorage.removeItem('rh-history-v1')")

@@ -283,6 +283,12 @@ button,a{font:inherit;color:inherit}
 /* the shared login, under Create account */
 .acct-note{margin:0;text-align:center;font-size:.82rem;line-height:1.45;color:var(--muted);text-wrap:pretty}
 .acct-note a{color:var(--ink);text-underline-offset:3px}
+/* Register: the tick box that accepts the terms of use (its whole line ticks it; the links open Legal information) */
+.acct-terms{display:flex;align-items:flex-start;gap:10px;padding:2px 8px 0 14px;font-size:.86rem;line-height:1.45;color:color-mix(in oklab, var(--ink) 84%, transparent);cursor:pointer;text-wrap:pretty}
+.acct-terms input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--accent);cursor:pointer}
+.acct-terms input:focus-visible{outline:2px solid color-mix(in oklab, var(--ink) 75%, transparent);outline-offset:2px}
+.acct-legal{color:var(--ink);text-underline-offset:3px}
+.acct[data-mode="register"] .acct-gnote{display:none}   /* on Register the tick box says it */
 
 /* logged out: the card; logged in: the dashboard (the note under them follows) */
 #account[data-auth="out"] .dash,#account[data-auth="in"] .acct,#account[data-auth="out"] .on-in,#account[data-auth="in"] .on-out{display:none}

@@ -744,6 +744,10 @@ async def hub_legal_view(b, errs):
     notice = await p.evaluate("Object.fromEntries([...document.querySelectorAll('#lgNotice dt')].map(d => [d.textContent, d.nextElementSibling.textContent]))")
     ok(notice.get('Publisher', '').startswith('Zadig Colin') and notice.get('Contact') == 'support@revision-hub.fr' and re.search(r'^(Netlify|Cloudflare), Inc\., .+, United States$', notice.get('Host', ''))
        and notice.get("Host's website", '').startswith('www.'), f'Legal notice: publisher, contact and host (LEGAL_HOST in build_site.py) {notice}')
+    data = await p.evaluate("[...document.querySelectorAll('#lgData dt')].map(d => d.textContent)")
+    ok(data == ['On your device', 'Ask AI', 'Reviews', 'Accounts', 'Google sign-in', 'Hosting and fonts', 'Why, and on what basis', 'Outside the EU', 'Your rights']
+       and 'data controller' in await p.inner_text('#lgData') and 'tick a box' in await p.inner_text('#lgTerms'),
+       f'Your data: what is kept and where, why and on what basis, transfers, rights; the terms are ticked to register {data}')
     await p.click('.legal-toc [data-to=lgData]'); await p.wait_for_timeout(900)
     top = await p.evaluate("Math.round(document.getElementById('lgData').getBoundingClientRect().top)")
     ok(60 <= top <= 140 and await p.evaluate("location.hash") == '#legal', f'Legal information: a pill scrolls to its section and keeps the view open ({top} px)')

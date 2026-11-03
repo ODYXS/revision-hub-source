@@ -173,6 +173,7 @@ function standIn(req, res, body) {
         if (b.password === u.password) return fail(422, 'same_password', 'New password should be different from the old password.');
         u.password = b.password;
       }
+      if (b.data && typeof b.data === 'object') u.meta = Object.assign({}, u.meta, b.data);   // as Supabase: merged into the metadata
     }
     return send(200, pub(u));
   }

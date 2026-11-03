@@ -21,6 +21,8 @@ calls the same Supabase project, in the same way:
   one site does not log the person out of the other.
 - **The person's name** goes in user metadata as `full_name` (`data: { full_name }` at sign-up), so both sites greet them
   by the same name. Google sign-in fills it in by itself.
+- **`rh_terms` in user metadata** is the date of Revision Hub's terms of use the person accepted (since 3 November 2026):
+  leave it as it is. To record that someone accepted Nexus's own terms, use a key of your own (for example `nx_terms`).
 - **Accounts can be deleted** from Revision Hub's dashboard (Delete my account): the person's Supabase user is then
   gone on both sites. If your site keeps data under the user id, delete it when that user no longer exists. To offer the
   same button, call `POST /rest/v1/rpc/delete_my_account` with the person's token: the function is already in the project.

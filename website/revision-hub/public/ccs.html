@@ -753,9 +753,10 @@ html.rh[data-mood="day"]{--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;-
   const auth = {
     user, token, AuthError,
     // registering: Supabase e-mails a link to confirm the address. A reply with no identities is an address that already
-    // has a confirmed account (Supabase does not say so openly)
-    async signup(name, email, password) {
-      const b = await call('/signup' + back, send('POST', { email, password, data: { full_name: name } }));
+    // has a confirmed account (Supabase does not say so openly). terms: the date of the terms of use the person ticked,
+    // kept in the account's metadata as rh_terms (this site's own key: the partner site keeps its own)
+    async signup(name, email, password, terms) {
+      const b = await call('/signup' + back, send('POST', { email, password, data: Object.assign({ full_name: name }, terms ? { rh_terms: terms } : {}) }));
       if (b.access_token) { await signIn(b); return { confirm: false }; }
       const u = b.user || b;
       if (Array.isArray(u.identities) && !u.identities.length) throw new AuthError('exists', 'Already registered.');
@@ -770,17 +771,21 @@ html.rh[data-mood="day"]{--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;-
     async logout() { const s = session(); drop(AUTH); changed(); if (s && s.at && API) fetch(API + '/logout?scope=local', { method: 'POST', headers: { apikey: KEY, authorization: 'Bearer ' + s.at } }).catch(() => {}); },
     // Continue with Google: the code verifier waits in localStorage (rh-pkce-v1) while Supabase and Google do their part;
     // Google's answer comes back to the hub as ?code=…, which exchange() trades for a session
-    async google() {
+    // terms: the date of the terms of use accepted before leaving, saved on an account that holds none yet
+    async google(terms) {
       if (!API) throw new AuthError('off', 'No login service here.');
       const v = b64url(crypto.getRandomValues(new Uint8Array(32)));
       let c; try { c = b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v))); } catch (e) { throw new AuthError('google', 'No WebCrypto here.'); }
-      keep(PKCE, { v, t: Date.now() });
+      keep(PKCE, { v, t: Date.now(), terms });
       location.assign(API + '/authorize?' + new URLSearchParams({ provider: 'google', redirect_to: HOME, code_challenge: c, code_challenge_method: 's256' }));
     },
     async exchange(code) {   // the verifier is used once, whatever the answer
       const p = load(PKCE, null); drop(PKCE);
       if (!code || !p || !p.v) throw new AuthError('google', 'Google sign-in did not finish.');
-      return signIn(await call('/token?grant_type=pkce', send('POST', { auth_code: code, code_verifier: p.v })));
+      const t = await call('/token?grant_type=pkce', send('POST', { auth_code: code, code_verifier: p.v }));
+      const meta = (t.user && t.user.user_metadata) || {};   // Supabase merges the new key into the metadata
+      if (p.terms && !meta.rh_terms) call('/user', send('PUT', { data: { rh_terms: p.terms } }, t.access_token)).catch(() => {});
+      return signIn(t);
     },
     // Delete my account: this site's saved progress first (deleting it needs the account, to prove who asks), then the
     // account itself through the project's SQL function delete_my_account (docs/supabase/delete-account.sql), which can
@@ -1102,7 +1107,7 @@ html.i18n-wait body{visibility:hidden}
 .share-hub .lang-menu{left:0;right:auto}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="fa0163db8cd5">
+<script data-i18n data-ver="8ada9674e274">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.

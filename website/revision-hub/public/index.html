@@ -754,9 +754,10 @@ html.rh[data-mood="day"]{--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;-
   const auth = {
     user, token, AuthError,
     // registering: Supabase e-mails a link to confirm the address. A reply with no identities is an address that already
-    // has a confirmed account (Supabase does not say so openly)
-    async signup(name, email, password) {
-      const b = await call('/signup' + back, send('POST', { email, password, data: { full_name: name } }));
+    // has a confirmed account (Supabase does not say so openly). terms: the date of the terms of use the person ticked,
+    // kept in the account's metadata as rh_terms (this site's own key: the partner site keeps its own)
+    async signup(name, email, password, terms) {
+      const b = await call('/signup' + back, send('POST', { email, password, data: Object.assign({ full_name: name }, terms ? { rh_terms: terms } : {}) }));
       if (b.access_token) { await signIn(b); return { confirm: false }; }
       const u = b.user || b;
       if (Array.isArray(u.identities) && !u.identities.length) throw new AuthError('exists', 'Already registered.');
@@ -771,17 +772,21 @@ html.rh[data-mood="day"]{--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;-
     async logout() { const s = session(); drop(AUTH); changed(); if (s && s.at && API) fetch(API + '/logout?scope=local', { method: 'POST', headers: { apikey: KEY, authorization: 'Bearer ' + s.at } }).catch(() => {}); },
     // Continue with Google: the code verifier waits in localStorage (rh-pkce-v1) while Supabase and Google do their part;
     // Google's answer comes back to the hub as ?code=…, which exchange() trades for a session
-    async google() {
+    // terms: the date of the terms of use accepted before leaving, saved on an account that holds none yet
+    async google(terms) {
       if (!API) throw new AuthError('off', 'No login service here.');
       const v = b64url(crypto.getRandomValues(new Uint8Array(32)));
       let c; try { c = b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v))); } catch (e) { throw new AuthError('google', 'No WebCrypto here.'); }
-      keep(PKCE, { v, t: Date.now() });
+      keep(PKCE, { v, t: Date.now(), terms });
       location.assign(API + '/authorize?' + new URLSearchParams({ provider: 'google', redirect_to: HOME, code_challenge: c, code_challenge_method: 's256' }));
     },
     async exchange(code) {   // the verifier is used once, whatever the answer
       const p = load(PKCE, null); drop(PKCE);
       if (!code || !p || !p.v) throw new AuthError('google', 'Google sign-in did not finish.');
-      return signIn(await call('/token?grant_type=pkce', send('POST', { auth_code: code, code_verifier: p.v })));
+      const t = await call('/token?grant_type=pkce', send('POST', { auth_code: code, code_verifier: p.v }));
+      const meta = (t.user && t.user.user_metadata) || {};   // Supabase merges the new key into the metadata
+      if (p.terms && !meta.rh_terms) call('/user', send('PUT', { data: { rh_terms: p.terms } }, t.access_token)).catch(() => {});
+      return signIn(t);
     },
     // Delete my account: this site's saved progress first (deleting it needs the account, to prove who asks), then the
     // account itself through the project's SQL function delete_my_account (docs/supabase/delete-account.sql), which can
@@ -1150,6 +1155,12 @@ button,a{font:inherit;color:inherit}
 /* the shared login, under Create account */
 .acct-note{margin:0;text-align:center;font-size:.82rem;line-height:1.45;color:var(--muted);text-wrap:pretty}
 .acct-note a{color:var(--ink);text-underline-offset:3px}
+/* Register: the tick box that accepts the terms of use (its whole line ticks it; the links open Legal information) */
+.acct-terms{display:flex;align-items:flex-start;gap:10px;padding:2px 8px 0 14px;font-size:.86rem;line-height:1.45;color:color-mix(in oklab, var(--ink) 84%, transparent);cursor:pointer;text-wrap:pretty}
+.acct-terms input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--accent);cursor:pointer}
+.acct-terms input:focus-visible{outline:2px solid color-mix(in oklab, var(--ink) 75%, transparent);outline-offset:2px}
+.acct-legal{color:var(--ink);text-underline-offset:3px}
+.acct[data-mode="register"] .acct-gnote{display:none}   /* on Register the tick box says it */
 
 /* logged out: the card; logged in: the dashboard (the note under them follows) */
 #account[data-auth="out"] .dash,#account[data-auth="in"] .acct,#account[data-auth="out"] .on-in,#account[data-auth="in"] .on-out{display:none}
@@ -1321,7 +1332,7 @@ html.i18n-wait body{visibility:hidden}
 .share-hub .lang-menu{left:0;right:auto}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="fa0163db8cd5">
+<script data-i18n data-ver="8ada9674e274">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -1515,7 +1526,7 @@ html.i18n-wait body{visibility:hidden}
         <a class="pill lg" href="https://www.instagram.com/zadig.cln/" target="_blank" rel="noopener noreferrer" title="@zadig.cln"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Instagram</span></a>
       </nav>
       <div class="hub-share"><button class="pill lg" type="button" id="hubShare"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.3 10.7l7.4-4M8.3 13.3l7.4 4"/></svg><span>Share with classmates</span></button><span class="hubmsg" id="hubMsg" aria-live="polite"></span></div>
-      <p class="updated">Last updated 2 November 2026</p>
+      <p class="updated">Last updated 3 November 2026</p>
     </footer>
     <div class="legal-foot" data-anim>
       <p class="official">A student project to help with revision. Not an official EDHEC website.</p>
@@ -1561,29 +1572,33 @@ html.i18n-wait body{visibility:hidden}
       </article>
       <article class="legal-card" id="lgTerms" data-anim>
         <h3>Terms of use</h3>
-        <p>Using the hub means you accept these terms. The hub is free, and you need no account to use it.</p>
+        <p>Using the hub means you accept these terms. The hub is free, and you need no account to use it. To create an account, you tick a box to accept them.</p>
         <ul>
           <li>The hub helps you revise. It does not promise any grade or exam result.</li>
+          <li>The hub is free and offered as it is: its lessons and answers can contain mistakes, and it can change, pause or stop at any time.</li>
           <li>Ask AI answers come from an AI model and can be wrong. Do not type personal information into it.</li>
-          <li>Reviews are public as soon as they are posted. Spam, insults and links are removed. Write only what you are happy to see published; your first name is optional.</li>
-          <li>If you have an account, keep your password to yourself. You can delete your saved progress, or your whole account, at any time from your dashboard.</li>
+          <li>Reviews are not checked before they appear: they are public as soon as they are posted, with their date. Spam, insults and links are removed. Write only what you are happy to see published; your first name is optional.</li>
+          <li>An account is personal: use your own e-mail address, keep your password to yourself, and make only one. You can delete your saved progress, or your whole account, at any time from your dashboard.</li>
+          <li>The same account works on Nexus, the partner site, which has its own terms.</li>
+          <li>An account or a review that breaks these terms can be removed.</li>
           <li>Do not try to break, overload or copy the hub, its questions or its data.</li>
-          <li>The hub can change, pause or stop at any time.</li>
+          <li>These terms can change. The date at the bottom of this page shows the version in force, and your account keeps the date of the version you accepted.</li>
           <li>These terms follow French law.</li>
         </ul>
       </article>
       <article class="legal-card" id="lgData" data-anim>
         <h3>Your data</h3>
-        <p>The hub collects as little as it can. There is no advertising, no tracking cookie and no visitor statistics. Zadig Colin is responsible for the data described here.</p>
+        <p>The hub collects as little as it can. There is no advertising, no tracking cookie and no visitor statistics. Zadig Colin is responsible for the data described here (the data controller): write to support@revision-hub.fr.</p>
         <dl class="legal-dl">
-          <dt>On your device</dt><dd>Your scores, flashcards, Night / Day and language choices, and your number of Ask AI questions today are kept in your browser's storage. They stay on this device, unless you log in to an account.</dd>
+          <dt>On your device</dt><dd>Your scores, flashcards, Night / Day and language choices, your login and your number of Ask AI questions today are kept in your browser's storage. They stay on this device, unless you log in to an account. This storage only serves the hub's own features and is never used to track you, so it needs no consent banner.</dd>
           <dt>Ask AI</dt><dd>Your question and the conversation so far are sent to Groq, Inc. (United States), whose AI writes the answer. The hub does not keep them.</dd>
           <dt>Reviews</dt><dd>Your stars, your text, your first name if you give one and the course are stored with the host and shown to everyone, until the review is removed.</dd>
-          <dt>Accounts</dt><dd>Your name, e-mail and password are kept by the login service, Supabase, on its servers in Stockholm (Sweden). Your password goes straight to it: the hub never sees it. Its e-mails to you (to confirm your address or choose a new password) are sent through Gmail (Google). Your results and your time on the site are kept with the host under an account number, without your name or e-mail, until you delete them. Delete my account, on your dashboard, deletes your account and your saved progress. The same account also works on Nexus, the partner site, which keeps its own results.</dd>
+          <dt>Accounts</dt><dd>Your name, e-mail and password are kept by the login service, Supabase, on its servers in Stockholm (Sweden), with the date you accepted the terms of use. Your password goes straight to it: the hub never sees it. Its e-mails to you (to confirm your address or choose a new password) are sent through Gmail (Google). Your results and your time on the site are kept with the host under an account number, without your name or e-mail. All of it is kept until you delete it: Delete my account, on your dashboard, deletes your account and your saved progress. The same account also works on Nexus, the partner site, which keeps its own results.</dd>
           <dt>Google sign-in</dt><dd>If you choose Continue with Google, Google gives the login service your name, your e-mail address and your profile picture, and Google knows you signed in to the hub. The hub uses only your name and e-mail.</dd>
-          <dt>Hosting and fonts</dt><dd>The host named in the legal notice receives your IP address to send you the pages and to block abuse, such as too many requests in a minute. The fonts come from Google Fonts, which also receives your IP address.</dd>
-          <dt>Outside the EU</dt><dd>The host, Groq and Google are based in the United States. The host says it complies with the EU-U.S. Data Privacy Framework. Supabase is also based outside the EU, but it keeps the accounts in Sweden.</dd>
-          <dt>Your rights</dt><dd>You can ask to see, correct or delete your data, or object to its use: write to support@revision-hub.fr. You can also complain to the CNIL, the French data protection authority (www.cnil.fr).</dd>
+          <dt>Hosting and fonts</dt><dd>The host named in the legal notice receives your IP address to send you the pages. To block abuse, such as too many requests in a minute, the hub counts requests under a scrambled form of your address and forgets it after that minute. The fonts come from Google Fonts, which also receives your IP address.</dd>
+          <dt>Why, and on what basis</dt><dd>Your account, your saved progress, Ask AI and the account e-mails give you the service you ask for: their basis is these terms (GDPR, article 6(1)(b)). A review is posted because you choose to: its basis is your consent, which you can withdraw by asking for the review to be removed. Your IP address is used to send the pages, to block abuse and to load the fonts: the basis is the hub's legitimate interest in working safely (article 6(1)(f)). No decision about you is ever made automatically.</dd>
+          <dt>Outside the EU</dt><dd>The host, Groq and Google are based in the United States. The host and Google say they comply with the EU-U.S. Data Privacy Framework; Groq uses the European Commission's standard contractual clauses. Supabase is also based outside the EU, under the same clauses, but it keeps the accounts in Sweden.</dd>
+          <dt>Your rights</dt><dd>You can ask to see, correct or delete your data, to receive a copy of it, to limit its use or to object to it: write to support@revision-hub.fr, and you get an answer within a month. You can also complain to the CNIL, the French data protection authority (www.cnil.fr).</dd>
         </dl>
       </article>
       <article class="legal-card" id="lgRights" data-anim>
@@ -1603,7 +1618,7 @@ html.i18n-wait body{visibility:hidden}
         <p>Nothing is sold today: every part of the hub is free, and no payment can be made.</p>
         <p>Before any paid plan opens, its terms of sale will be published here: the seller's full details, the price, payment, cancellation and your right of withdrawal.</p>
       </article>
-      <p class="official" data-anim>Last updated: 2 November 2026</p>
+      <p class="official" data-anim>Last updated: 3 November 2026</p>
     </div>
   </div>
 </section>
@@ -1692,12 +1707,15 @@ html.i18n-wait body{visibility:hidden}
         <!-- Continue with Google, drawn to Google's rules: a white pill with a grey rim, Google's G, Roboto Medium -->
         <div class="acct-grow open" id="acctGoogleRow"><div class="acct-g">
           <button class="acct-google" id="acctGoogle" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continue with Google</span></button>
+          <p class="acct-note acct-gnote">No account yet? Continue with Google creates one, and you then accept the <a href="#legal" class="acct-legal" id="acctGTermsLink" data-to="lgTerms">terms of use</a>.</p>
           <p class="acct-or"><span>or</span></p>
         </div></div>
         <div class="acct-grow" id="acctNameRow" inert><label class="acct-f"><span>Name</span><input name="name" type="text" autocomplete="name" maxlength="60"></label></div>
         <div class="acct-grow open" id="acctEmailRow"><label class="acct-f"><span>E-mail</span><input name="email" type="email" autocomplete="email" maxlength="120"></label></div>
         <div class="acct-grow open" id="acctPassRow"><label class="acct-f"><span class="swap"><span class="on-login on-register">Password</span><span class="on-reset">New password</span></span><input name="password" type="password" autocomplete="current-password" maxlength="120"></label></div>
         <div class="acct-grow" id="acctPass2Row" inert><label class="acct-f"><span>New password, again</span><input name="password2" type="password" autocomplete="new-password" maxlength="120"></label></div>
+        <!-- Register only: the terms must be accepted to create an account (by e-mail or with Google) -->
+        <div class="acct-grow" id="acctTermsRow" inert><label class="acct-terms"><input name="terms" type="checkbox"><span>I accept the <a href="#legal" class="acct-legal" id="acctTermsLink" data-to="lgTerms">terms of use</a> and I have read <a href="#legal" class="acct-legal" id="acctDataLink" data-to="lgData">how my data is used</a>.</span></label></div>
         <button class="pill lg irid acct-go" type="submit"><span class="swap"><span class="on-login">Log in</span><span class="on-register">Create account</span><span class="on-forgot">Send me the link</span><span class="on-reset">Save the new password</span><span class="on-confirm">Confirm my account</span></span></button>
         <div class="acct-grow" id="acctShareRow" inert><p class="acct-note"><span>Your account also works on <a href="https://nexus-revision.com/" target="_blank" rel="noopener noreferrer">Nexus</a>.</span> <span>It is kept by Zadig Colin with Supabase, in the EU. Each site keeps its own progress.</span></p></div>
         <p class="acct-msg" id="acctMsg" role="status"></p>
@@ -2184,9 +2202,11 @@ void main(){
     else if (away !== (was !== 'hub')) melt = { t0: performance.now() + (away ? 0 : 250), dur: away ? 1000 : 1200, from: dis, to: away ? 1 : 0 };
     if (away) PANES[v].scrollTop = 0;
     wake();
-    // back from Legal information to Review & Contact: focus returns to the link that opened it
-    const to = was === 'legal' && v === 'more' ? 'legalLink' : away ? BACK[v] : OPENER[was];
-    if (!instant) setTimeout(() => $(to).focus({ preventScroll: to !== 'legalLink' }), reduce ? 0 : away ? 900 : 1400);
+    // back from Legal information: focus returns to the link that opened it (in Review & Contact, or on the account card)
+    const back = was === 'legal' ? (v === 'more' ? 'legalLink' : v === 'account' && legalFrom) : null;
+    if (was === 'legal') legalFrom = null;
+    const to = back || (away ? BACK[v] : OPENER[was]);
+    if (!instant) setTimeout(() => $(to).focus({ preventScroll: !back }), reduce ? 0 : away ? 900 : 1400);
   }
   // cascade order inside each view: in from the top, out from the bottom
   for (const k in PANES) {
@@ -2254,7 +2274,7 @@ void main(){
   }
   // #reviews is the Review & Contact view, #pricing the Pricing view, #account the Account view, #software Business
   // Software's Word / Excel, #legal the legal information: a link or a reload opens them, and the browser Back button closes them
-  let pushed = false;
+  let pushed = false, legalFrom = null;   // legalFrom: the account card's link that opened Legal information
   const viewOf = h => ({ '#reviews': 'more', '#pricing': pricingOn ? 'pricing' : 'hub', '#account': 'account', '#software': 'software', '#legal': 'legal' })[h] || 'hub';
   function openView(v) { if (root.dataset.view !== v) { pushed = true; location.hash = v; } }
   addEventListener('hashchange', () => {
@@ -2265,11 +2285,11 @@ void main(){
   for (const [id, v] of [['pricingLink', 'pricing'], ['accountLink', 'account'], ['legalLink', 'legal']])
     $(id).addEventListener('click', e => { e.preventDefault(); if (e.currentTarget.getAttribute('aria-disabled') !== 'true') openView(v); });
   // Legal information: each pill scrolls its section into view (a #hash would close the view)
-  legal.querySelector('.legal-toc').addEventListener('click', e => {
-    const b = e.target.closest('[data-to]'); if (!b) return;
-    const sec = $(b.dataset.to); sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  const toSection = id => {
+    const sec = $(id); sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     sec.setAttribute('tabindex', '-1'); sec.focus({ preventScroll: true });
-  });
+  };
+  legal.querySelector('.legal-toc').addEventListener('click', e => { const b = e.target.closest('[data-to]'); if (b) toSection(b.dataset.to); });
   // Enter Training (Word or Excel): as Enter course, the button bounces with its ring and droplets while the view lifts
   // away, then the training opens
   software.querySelectorAll('.sw-go').forEach(a => a.addEventListener('click', e => {
@@ -2309,14 +2329,17 @@ void main(){
   }
   const acctView = $('account'), acct = $('acctCard'), acctMode = $('acctMode'), acctMsg = $('acctMsg'), acctForm = $('acctForm');
   const fld = n => acctForm.elements[n];
-  const ROWS = { login: ['acctGoogleRow', 'acctEmailRow', 'acctPassRow'], register: ['acctGoogleRow', 'acctNameRow', 'acctEmailRow', 'acctPassRow', 'acctShareRow'], forgot: ['acctEmailRow'], reset: ['acctPassRow', 'acctPass2Row'], confirm: [] };
+  const ROWS = { login: ['acctGoogleRow', 'acctEmailRow', 'acctPassRow'], register: ['acctGoogleRow', 'acctNameRow', 'acctEmailRow', 'acctPassRow', 'acctTermsRow', 'acctShareRow'], forgot: ['acctEmailRow'], reset: ['acctPassRow', 'acctPass2Row'], confirm: [] };
+  // the terms of use in force (Legal information, "Last updated": change both together). Registering needs them ticked;
+  // the account keeps this date (rh_terms), and Continue with Google saves it on an account that has none yet
+  const TERMS = '2026-11-03';
   let resetting = false, busy = false;
   const say = (m, ...v) => { acctMsg.textContent = ''; requestAnimationFrame(() => { acctMsg.textContent = v.reduce((s, x, i) => s.replace('{' + i + '}', x), m); }); };   // said again on every try
   const setMode = (m, keepMsg) => {
     acct.dataset.mode = m;
     acctMode.classList.toggle('is-2', m === 'register');
     acctMode.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.mode === m)));
-    for (const id of ['acctGoogleRow', 'acctNameRow', 'acctEmailRow', 'acctPassRow', 'acctPass2Row', 'acctShareRow']) { const row = $(id); if (!row) continue; const on = ROWS[m].includes(id); row.inert = !on; row.classList.toggle('open', on); }
+    for (const id of ['acctGoogleRow', 'acctNameRow', 'acctEmailRow', 'acctPassRow', 'acctPass2Row', 'acctTermsRow', 'acctShareRow']) { const row = $(id); if (!row) continue; const on = ROWS[m].includes(id); row.inert = !on; row.classList.toggle('open', on); }
     fld('password').autocomplete = m === 'login' ? 'current-password' : 'new-password';
     if (!keepMsg) acctMsg.textContent = '';
   };
@@ -2334,13 +2357,21 @@ void main(){
     weak: 'Use at least 8 characters for your password.', same: 'Choose a password different from your old one.', email: 'This e-mail address cannot be used. Check it, or use another one.',
     expired: 'This link has expired or was already used. Ask for a new one.', busy: 'Too many tries. Wait a minute, then try again.',
     google: 'Google sign-in did not finish. Try again.', off: 'Accounts are not available right now. Try again later.',
-    network: 'No connection. Check your internet, then try again.', error: 'Something went wrong. Try again.' };
+    network: 'No connection. Check your internet, then try again.', error: 'Something went wrong. Try again.',
+    terms: 'Tick the box to accept the terms of use first.' };
   const working = on => { busy = on; acct.classList.toggle('busy', on); };
+  const termsMissing = () => { if (acct.dataset.mode !== 'register' || fld('terms').checked) return false; say(TELL.terms); fld('terms').focus(); return true; };
   // Continue with Google: the page leaves for Google (through Supabase) and comes back to ?code=…
   $('acctGoogle').addEventListener('click', async () => {
-    if (busy) return; working(true); say('Opening Google…');
-    try { await RH.auth.google(); } catch (err) { working(false); say(TELL[err.code] || TELL.google); }
+    if (busy || termsMissing()) return; working(true); say('Opening Google…');
+    try { await RH.auth.google(TERMS); } catch (err) { working(false); say(TELL[err.code] || TELL.google); }
   });
+  // the links beside the tick box and under Google open Legal information at their section; its Back comes back here,
+  // with what was typed still in place
+  acct.querySelectorAll('.acct-legal').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); legalFrom = a.id; openView('legal');
+    setTimeout(() => toSection(a.dataset.to), reduce ? 0 : 700);
+  }));
   acctForm.addEventListener('submit', async e => {
     e.preventDefault(); if (busy) return;
     const m = acct.dataset.mode, name = fld('name').value.trim(), email = fld('email').value.trim(), pw = fld('password').value, pw2 = fld('password2').value;
@@ -2348,12 +2379,13 @@ void main(){
     if (!['reset', 'confirm'].includes(m) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say('Type your e-mail address.'); fld('email').focus(); return; }
     if (!['forgot', 'confirm'].includes(m) && !pw) { say('Type your password.'); fld('password').focus(); return; }
     if ((m === 'register' || m === 'reset') && pw.length < 8) { say(TELL.weak); fld('password').focus(); return; }
+    if (termsMissing()) return;
     if (m === 'reset' && pw !== pw2) { say('The two passwords are not the same.'); fld('password2').focus(); return; }
     working(true); say('Working…');
     try {
       if (m === 'login') { await RH.auth.login(email, pw); fld('password').value = ''; }
       else if (m === 'register') {
-        const r = await RH.auth.signup(name, email, pw); fld('password').value = '';
+        const r = await RH.auth.signup(name, email, pw, TERMS); fld('password').value = ''; fld('terms').checked = false;
         if (r.confirm) { setMode('login', true); fld('email').value = email; say('Almost there: open the link we sent to {0} to confirm your account.', email); }
       }
       else if (m === 'forgot') { await RH.auth.recover(email); setMode('login', true); say('If this e-mail has an account, a link to choose a new password is on its way.'); }

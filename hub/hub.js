@@ -449,9 +449,11 @@ void main(){
     else if (away !== (was !== 'hub')) melt = { t0: performance.now() + (away ? 0 : 250), dur: away ? 1000 : 1200, from: dis, to: away ? 1 : 0 };
     if (away) PANES[v].scrollTop = 0;
     wake();
-    // back from Legal information to Review & Contact: focus returns to the link that opened it
-    const to = was === 'legal' && v === 'more' ? 'legalLink' : away ? BACK[v] : OPENER[was];
-    if (!instant) setTimeout(() => $(to).focus({ preventScroll: to !== 'legalLink' }), reduce ? 0 : away ? 900 : 1400);
+    // back from Legal information: focus returns to the link that opened it (in Review & Contact, or on the account card)
+    const back = was === 'legal' ? (v === 'more' ? 'legalLink' : v === 'account' && legalFrom) : null;
+    if (was === 'legal') legalFrom = null;
+    const to = back || (away ? BACK[v] : OPENER[was]);
+    if (!instant) setTimeout(() => $(to).focus({ preventScroll: !back }), reduce ? 0 : away ? 900 : 1400);
   }
   // cascade order inside each view: in from the top, out from the bottom
   for (const k in PANES) {
@@ -519,7 +521,7 @@ void main(){
   }
   // #reviews is the Review & Contact view, #pricing the Pricing view, #account the Account view, #software Business
   // Software's Word / Excel, #legal the legal information: a link or a reload opens them, and the browser Back button closes them
-  let pushed = false;
+  let pushed = false, legalFrom = null;   // legalFrom: the account card's link that opened Legal information
   const viewOf = h => ({ '#reviews': 'more', '#pricing': pricingOn ? 'pricing' : 'hub', '#account': 'account', '#software': 'software', '#legal': 'legal' })[h] || 'hub';
   function openView(v) { if (root.dataset.view !== v) { pushed = true; location.hash = v; } }
   addEventListener('hashchange', () => {
@@ -530,11 +532,11 @@ void main(){
   for (const [id, v] of [['pricingLink', 'pricing'], ['accountLink', 'account'], ['legalLink', 'legal']])
     $(id).addEventListener('click', e => { e.preventDefault(); if (e.currentTarget.getAttribute('aria-disabled') !== 'true') openView(v); });
   // Legal information: each pill scrolls its section into view (a #hash would close the view)
-  legal.querySelector('.legal-toc').addEventListener('click', e => {
-    const b = e.target.closest('[data-to]'); if (!b) return;
-    const sec = $(b.dataset.to); sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  const toSection = id => {
+    const sec = $(id); sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     sec.setAttribute('tabindex', '-1'); sec.focus({ preventScroll: true });
-  });
+  };
+  legal.querySelector('.legal-toc').addEventListener('click', e => { const b = e.target.closest('[data-to]'); if (b) toSection(b.dataset.to); });
   // Enter Training (Word or Excel): as Enter course, the button bounces with its ring and droplets while the view lifts
   // away, then the training opens
   software.querySelectorAll('.sw-go').forEach(a => a.addEventListener('click', e => {
@@ -574,14 +576,17 @@ void main(){
   }
   const acctView = $('account'), acct = $('acctCard'), acctMode = $('acctMode'), acctMsg = $('acctMsg'), acctForm = $('acctForm');
   const fld = n => acctForm.elements[n];
-  const ROWS = { login: ['acctGoogleRow', 'acctEmailRow', 'acctPassRow'], register: ['acctGoogleRow', 'acctNameRow', 'acctEmailRow', 'acctPassRow', 'acctShareRow'], forgot: ['acctEmailRow'], reset: ['acctPassRow', 'acctPass2Row'], confirm: [] };
+  const ROWS = { login: ['acctGoogleRow', 'acctEmailRow', 'acctPassRow'], register: ['acctGoogleRow', 'acctNameRow', 'acctEmailRow', 'acctPassRow', 'acctTermsRow', 'acctShareRow'], forgot: ['acctEmailRow'], reset: ['acctPassRow', 'acctPass2Row'], confirm: [] };
+  // the terms of use in force (Legal information, "Last updated": change both together). Registering needs them ticked;
+  // the account keeps this date (rh_terms), and Continue with Google saves it on an account that has none yet
+  const TERMS = '2026-11-03';
   let resetting = false, busy = false;
   const say = (m, ...v) => { acctMsg.textContent = ''; requestAnimationFrame(() => { acctMsg.textContent = v.reduce((s, x, i) => s.replace('{' + i + '}', x), m); }); };   // said again on every try
   const setMode = (m, keepMsg) => {
     acct.dataset.mode = m;
     acctMode.classList.toggle('is-2', m === 'register');
     acctMode.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.mode === m)));
-    for (const id of ['acctGoogleRow', 'acctNameRow', 'acctEmailRow', 'acctPassRow', 'acctPass2Row', 'acctShareRow']) { const row = $(id); if (!row) continue; const on = ROWS[m].includes(id); row.inert = !on; row.classList.toggle('open', on); }
+    for (const id of ['acctGoogleRow', 'acctNameRow', 'acctEmailRow', 'acctPassRow', 'acctPass2Row', 'acctTermsRow', 'acctShareRow']) { const row = $(id); if (!row) continue; const on = ROWS[m].includes(id); row.inert = !on; row.classList.toggle('open', on); }
     fld('password').autocomplete = m === 'login' ? 'current-password' : 'new-password';
     if (!keepMsg) acctMsg.textContent = '';
   };
@@ -599,13 +604,21 @@ void main(){
     weak: 'Use at least 8 characters for your password.', same: 'Choose a password different from your old one.', email: 'This e-mail address cannot be used. Check it, or use another one.',
     expired: 'This link has expired or was already used. Ask for a new one.', busy: 'Too many tries. Wait a minute, then try again.',
     google: 'Google sign-in did not finish. Try again.', off: 'Accounts are not available right now. Try again later.',
-    network: 'No connection. Check your internet, then try again.', error: 'Something went wrong. Try again.' };
+    network: 'No connection. Check your internet, then try again.', error: 'Something went wrong. Try again.',
+    terms: 'Tick the box to accept the terms of use first.' };
   const working = on => { busy = on; acct.classList.toggle('busy', on); };
+  const termsMissing = () => { if (acct.dataset.mode !== 'register' || fld('terms').checked) return false; say(TELL.terms); fld('terms').focus(); return true; };
   // Continue with Google: the page leaves for Google (through Supabase) and comes back to ?code=…
   $('acctGoogle').addEventListener('click', async () => {
-    if (busy) return; working(true); say('Opening Google…');
-    try { await RH.auth.google(); } catch (err) { working(false); say(TELL[err.code] || TELL.google); }
+    if (busy || termsMissing()) return; working(true); say('Opening Google…');
+    try { await RH.auth.google(TERMS); } catch (err) { working(false); say(TELL[err.code] || TELL.google); }
   });
+  // the links beside the tick box and under Google open Legal information at their section; its Back comes back here,
+  // with what was typed still in place
+  acct.querySelectorAll('.acct-legal').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); legalFrom = a.id; openView('legal');
+    setTimeout(() => toSection(a.dataset.to), reduce ? 0 : 700);
+  }));
   acctForm.addEventListener('submit', async e => {
     e.preventDefault(); if (busy) return;
     const m = acct.dataset.mode, name = fld('name').value.trim(), email = fld('email').value.trim(), pw = fld('password').value, pw2 = fld('password2').value;
@@ -613,12 +626,13 @@ void main(){
     if (!['reset', 'confirm'].includes(m) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say('Type your e-mail address.'); fld('email').focus(); return; }
     if (!['forgot', 'confirm'].includes(m) && !pw) { say('Type your password.'); fld('password').focus(); return; }
     if ((m === 'register' || m === 'reset') && pw.length < 8) { say(TELL.weak); fld('password').focus(); return; }
+    if (termsMissing()) return;
     if (m === 'reset' && pw !== pw2) { say('The two passwords are not the same.'); fld('password2').focus(); return; }
     working(true); say('Working…');
     try {
       if (m === 'login') { await RH.auth.login(email, pw); fld('password').value = ''; }
       else if (m === 'register') {
-        const r = await RH.auth.signup(name, email, pw); fld('password').value = '';
+        const r = await RH.auth.signup(name, email, pw, TERMS); fld('password').value = ''; fld('terms').checked = false;
         if (r.confirm) { setMode('login', true); fld('email').value = email; say('Almost there: open the link we sent to {0} to confirm your account.', email); }
       }
       else if (m === 'forgot') { await RH.auth.recover(email); setMode('login', true); say('If this e-mail has an account, a link to choose a new password is on its way.'); }
