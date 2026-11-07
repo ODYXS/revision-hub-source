@@ -124,7 +124,7 @@ EDHEC is the name of EDHEC Business School, and the course names refer to its pr
 The hub also uses open-source work:||Le hub utilise aussi des projets open source :
 Apache licence. It runs the spreadsheet in the Excel tasks.||Licence Apache. Il fait tourner le tableur des tâches Excel.
 MIT licence, by Microsoft. They draw the Word ribbon.||Licence MIT, de Microsoft. Elles dessinent le ruban de Word.
-SIL Open Font Licence. They are the hub's fonts.||Licence SIL OFL. Ce sont les polices du hub.
+SIL Open Font Licence. It is the hub's font.||Licence SIL OFL. C'est la police du hub.
 Nothing is sold today: every part of the hub is free, and no payment can be made.||Rien n'est vendu aujourd'hui : tout le hub est gratuit, et aucun paiement n'est possible.
 Before any paid plan opens, its terms of sale will be published here: the seller's full details, the price, payment, cancellation and your right of withdrawal.||Avant l'ouverture de toute offre payante, ses conditions générales de vente seront publiées ici : l'identité complète du vendeur, le prix, le paiement, la résiliation et ton droit de rétractation.
 Last updated: 3 November 2026||Dernière mise à jour : 3 novembre 2026

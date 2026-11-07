@@ -158,8 +158,7 @@ def ask_block(out):
     return (f'<style data-ask>\n{css}</style>\n<script data-ask data-course="{cid}" data-name="{html.escape(name)}" data-examples="{html.escape(json.dumps(ex, ensure_ascii=False))}">\n{js}</script>\n')
 RH_PAGES = {'index.html', 'accounting.html', 'ccs.html', 'sgc.html', 'word.html', 'excel.html', 'macro.html'}   # pages already on the liquid-glass base (<html class="rh">); the others keep their old look until migrated
 RH_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600'
-            '&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400;1,700&display=swap">\n')
+            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">\n')
 def base_block(out):
     css = (ROOT / 'base' / 'base.css').read_text(encoding='utf-8')
     js = (ROOT / 'base' / 'base.js').read_text(encoding='utf-8') + supabase_slot((ROOT / 'base' / 'progress.js').read_text(encoding='utf-8'), 'base/progress.js')

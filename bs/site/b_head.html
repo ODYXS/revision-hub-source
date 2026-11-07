@@ -3,7 +3,7 @@
 <style data-site>
 /* Business Software ({{NAME}}) on the liquid-glass base: the room with a glow of the software's colour at the top,
    content glass for the study surfaces. Word and Excel share this page; only the colour and the name change. */
-html.rh{--r:18px;--app:{{COLOR}}}
+html.rh{--r:var(--r-lg);--app:{{COLOR}}}
 html.rh[data-mood="night"]{
   --sheet:#181b28; --rule:rgba(255,255,255,.1); --rule-strong:rgba(255,255,255,.22);
   --accent:color-mix(in oklab, var(--app) 62%, #fff); --accent-soft:color-mix(in oklab, var(--app) 16%, transparent); --accent-fill:var(--app);
@@ -27,43 +27,43 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
 .wrap{max-width:1060px;margin:0 auto}
 .muted{color:var(--muted)}
-.stack{display:flex;flex-direction:column;gap:14px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stack{display:flex;flex-direction:column;gap:var(--sp-3)}
+.row{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center}
 .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 main{padding-top:22px}
-.view{display:flex;flex-direction:column;gap:22px}
-.view>section{display:flex;flex-direction:column;gap:22px}
+.view{display:flex;flex-direction:column;gap:var(--sp-5)}
+.view>section{display:flex;flex-direction:column;gap:var(--sp-5)}
 /* content glass: translucent fill and rim light, no backdrop blur */
 .sheet{background:var(--card);border:0;border-radius:var(--r);padding:20px;box-shadow:var(--shadow);min-width:0}
 /* buttons map onto the base pill: glass, or filled in the software's colour for the main action */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border:0;border-radius:999px;padding:9px 18px;cursor:pointer;
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:42px;border:0;border-radius:var(--r-pill);padding:9px 18px;cursor:pointer;
   font-family:var(--f-display);font-weight:600;font-size:.95rem;letter-spacing:-.01em;color:var(--ink);background:var(--glass);
-  box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--rule);transition:transform .5s var(--soft-spring), background-color .45s var(--ease), box-shadow .45s var(--ease)}
+  box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--rule);transition:transform var(--dur-2) var(--soft-spring), background-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease)}
 .btn:hover{background:var(--glass-hi);transform:translateY(-1px);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--rule-strong), 0 8px 20px -12px color-mix(in oklab, var(--accent) 70%, transparent)}
-.btn:active{transform:scale(.97);transition-duration:.15s}
+.btn:active{transform:scale(.97);transition-duration:var(--dur-1)}
 .btn.primary{background:var(--accent-fill);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 10px 24px -14px var(--accent-fill)}
 .btn.primary:hover{background:color-mix(in oklab, var(--accent-fill) 88%, #fff)}
 /* Overview: the hero, tinted in the software's colour like the hub cards, then one line of progress */
-.rh-hero{min-width:0;border-radius:28px;box-shadow:var(--card-shadow);
+.rh-hero{min-width:0;border-radius:var(--r-xl);box-shadow:var(--card-shadow);
   background:radial-gradient(120% 90% at 8% -10%, color-mix(in oklab, var(--app) var(--tint), transparent), transparent 60%),
     radial-gradient(90% 80% at 105% 110%, color-mix(in oklab, var(--app) calc(var(--tint) * .85), transparent), transparent 62%), var(--card)}
 .rh-hero h1{font-family:var(--f-display);font-weight:600;letter-spacing:-.045em;line-height:1}
-.rh-hero.wide{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(36px,7vw,72px) clamp(20px,5vw,56px) clamp(32px,6vw,60px);gap:18px}
+.rh-hero.wide{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(36px,7vw,72px) clamp(20px,5vw,56px) clamp(32px,6vw,60px);gap:var(--sp-4)}
 .rh-hero.wide h1{font-size:clamp(2.5rem,6.6vw,4.6rem)}
 .rh-hero.wide p{max-width:54ch;font-size:1.06rem}
-.rh-hero.wide .row{justify-content:center;gap:8px}
-.progress{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 22px;color:var(--muted);font-size:.95rem;text-align:center}
+.rh-hero.wide .row{justify-content:center;gap:var(--sp-2)}
+.progress{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--sp-2) var(--sp-5);color:var(--muted);font-size:.95rem;text-align:center}
 .progress b{font-family:var(--f-mono);font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
 /* the five TOSA levels, low to high: one bar that grows in the software's colour */
-.levels{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.levels li{display:flex;flex-direction:column;gap:2px;padding:12px 12px 10px;border-radius:12px;
+.levels{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--sp-2)}
+.levels li{display:flex;flex-direction:column;gap:var(--sp-1);padding:12px 12px 10px;border-radius:var(--r-md);
   background:color-mix(in oklab, var(--app) calc(8% + var(--n) * 12%), transparent);box-shadow:inset 0 0 0 1px var(--rule)}
 .levels li:nth-child(1){--n:0} .levels li:nth-child(2){--n:1} .levels li:nth-child(3){--n:2} .levels li:nth-child(4){--n:3} .levels li:nth-child(5){--n:4}
 .levels b{font-family:var(--f-display);font-weight:600;font-size:.98rem}
 .levels span{font-size:.85rem;color:var(--muted)}
-.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:14px}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:var(--sp-3)}
 .kgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.kcard{background:var(--card);border:0;box-shadow:var(--card-shadow);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.kcard{background:var(--card);border:0;box-shadow:var(--card-shadow);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .kcard p{font-size:.95rem;line-height:1.5}
 .official{color:var(--muted);font-size:.84rem;text-align:center}
 .soon{align-items:center;text-align:center;padding:clamp(28px,6vw,56px) 20px}
@@ -71,25 +71,25 @@ main{padding-top:22px}
 /* the MCQ and the Exam: a start page, one question at a time, then the score on the TOSA scale */
 .btn.ghost{background:transparent}.btn.small{min-height:34px;padding:5px 12px;font-size:.88rem}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.fact{background:var(--card);box-shadow:var(--card-shadow);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3)}
+.fact{background:var(--card);box-shadow:var(--card-shadow);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:var(--sp-1)}
 .fact b{font-family:var(--f-display);font-weight:600;font-size:1.7rem;letter-spacing:-.03em;color:var(--accent)}
 .fact span{color:var(--muted);font-size:.93rem;line-height:1.45}
 .note{text-align:center;font-size:.92rem}
-.tq{gap:16px}
-.tq-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.tq{gap:var(--sp-4)}
+.tq-head{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3)}
 .tq-head .qn{font-family:var(--f-display);font-weight:600;font-size:1.05rem}
 .tq-head .qd{font-size:.9rem}
 .tq-head .quit{margin-left:auto}
-.tq-head .confirm{flex-basis:100%;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--bad-soft);border:1px solid var(--bad);border-radius:12px;padding:8px 12px}
-.qclock{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.tq-head .confirm{flex-basis:100%;display:flex;gap:var(--sp-2);align-items:center;flex-wrap:wrap;background:var(--bad-soft);border:1px solid var(--bad);border-radius:var(--r-md);padding:8px 12px}
+.qclock{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:600;padding:3px 10px;border-radius:var(--r-pill);background:var(--accent-soft);color:var(--accent)}
 .qclock.low{background:var(--bad-soft);color:var(--bad)}
-.tq-q{background:var(--card);box-shadow:var(--card-shadow);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.tq-q{background:var(--card);box-shadow:var(--card-shadow);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:var(--sp-2)}
 .tq-kind{font-size:.82rem;font-weight:700;color:var(--accent)}
-.tq-text{font-family:var(--f-display);font-size:clamp(1.05rem,2.2vw,1.22rem);font-weight:560;line-height:1.4;letter-spacing:-.01em}
-.opts{display:grid;gap:8px}
-.opt{display:flex;align-items:center;gap:12px;text-align:left;border:0;border-radius:14px;padding:12px 14px;background:var(--card);box-shadow:var(--card-shadow);cursor:pointer;color:var(--ink);font:inherit;
-  transition:background-color .3s var(--ease), box-shadow .3s var(--ease)}
+.tq-text{font-family:var(--f-display);font-size:clamp(1.05rem,2.2vw,1.22rem);font-weight:600;line-height:1.4;letter-spacing:-.01em}
+.opts{display:grid;gap:var(--sp-2)}
+.opt{display:flex;align-items:center;gap:var(--sp-3);text-align:left;border:0;border-radius:var(--r-md);padding:12px 14px;background:var(--card);box-shadow:var(--card-shadow);cursor:pointer;color:var(--ink);font:inherit;
+  transition:background-color var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease)}
 .opt:hover{background:var(--glass-hi)}
 .opt .key{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-mono);font-size:.82rem;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--rule-strong)}
 .opt[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent), var(--card-shadow);background:var(--accent-soft)}
@@ -97,10 +97,10 @@ main{padding-top:22px}
 .emu-host{min-width:0}
 .zone-pick{min-height:1.5em}
 /* emulated software: said plainly under the window, on the start page and on the Overview */
-.emu-note{display:flex;gap:10px;align-items:flex-start;margin:0;padding:10px 14px;border-radius:12px;background:var(--accent-soft);color:var(--ink);font-size:.9rem;line-height:1.45}
+.emu-note{display:flex;gap:var(--sp-3);align-items:flex-start;margin:0;padding:10px 14px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--ink);font-size:.9rem;line-height:1.45}
 .emu-note::before{content:"i";flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:600 .78rem/1 var(--f-display);color:#fff;background:var(--accent-fill);margin-top:1px}
 .emu-note.center{max-width:720px;align-self:center;margin-inline:auto}
-.tq-foot{display:flex;justify-content:flex-end;gap:8px;position:sticky;bottom:12px;z-index:25;pointer-events:none}
+.tq-foot{display:flex;justify-content:flex-end;gap:var(--sp-2);position:sticky;bottom:12px;z-index:25;pointer-events:none}
 .tq-foot .btn{pointer-events:auto;box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--rule), 0 10px 26px -10px rgba(0,0,0,.45)}
 .tq-foot .btn:not(.primary){background:var(--sheet)}
 .fig{max-width:360px}
@@ -108,26 +108,26 @@ main{padding-top:22px}
 .figgrid th,.figgrid td{border:1px solid var(--rule-strong);padding:4px 10px;min-width:56px}
 .figgrid th{background:var(--accent-soft);color:var(--muted);font-weight:600;font-size:.8rem}
 .figgrid td.num{text-align:right;font-family:var(--f-mono)}
-.result h1{display:flex;align-items:baseline;justify-content:center;gap:4px}
+.result h1{display:flex;align-items:baseline;justify-content:center;gap:var(--sp-1)}
 .result h1 small{font-size:.35em;color:var(--muted);letter-spacing:0}
 .result .lvl{font-family:var(--f-display);font-weight:600;font-size:1.3rem}
-.scale{position:relative;display:flex;width:100%;max-width:720px;gap:3px;margin-top:10px}
-.scale .seg{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:8px;background:var(--accent-soft);font-size:.8rem;min-width:0}
+.scale{position:relative;display:flex;width:100%;max-width:720px;gap:var(--sp-1);margin-top:10px}
+.scale .seg{display:flex;flex-direction:column;align-items:center;gap:var(--sp-1);padding:8px 2px;border-radius:var(--r-sm);background:var(--accent-soft);font-size:.8rem;min-width:0}
 .scale .seg span{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .scale .seg small{color:var(--muted);font-size:.72rem}
 .scale .seg.on{background:var(--accent-fill);color:#fff}.scale .seg.on small{color:rgba(255,255,255,.85)}
 .scale .mark{position:absolute;top:-8px;bottom:-8px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
-.doms{display:flex;flex-direction:column;gap:10px}
-.dom{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) 4.5em;gap:12px;align-items:center}
-.dom .bar{height:8px;background:var(--rule);border-radius:99px;overflow:hidden}.dom .bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.doms{display:flex;flex-direction:column;gap:var(--sp-3)}
+.dom{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) 4.5em;gap:var(--sp-3);align-items:center}
+.dom .bar{height:8px;background:var(--rule);border-radius:var(--r-pill);overflow:hidden}.dom .bar i{display:block;height:100%;background:var(--accent);border-radius:var(--r-pill)}
 .dom b{text-align:right}
 .row.center{justify-content:center}
-.review{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.rv{background:var(--card);box-shadow:var(--card-shadow);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:6px}
-.rv-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.86rem}
+.review{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-3)}
+.rv{background:var(--card);box-shadow:var(--card-shadow);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:var(--sp-2)}
+.rv-head{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;font-size:.86rem}
 .rv-q{font-weight:600}
 .rv-why{color:var(--muted);font-size:.94rem}
-.pill{display:inline-flex;align-items:center;font-family:var(--f-mono);font-size:.72rem;font-weight:600;border-radius:999px;padding:2px 9px;border:1px solid currentColor;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;font-family:var(--f-mono);font-size:.72rem;font-weight:600;border-radius:var(--r-pill);padding:2px 9px;border:1px solid currentColor;white-space:nowrap}
 .pill.ok{color:var(--good);background:var(--good-soft)} .pill.err{color:var(--bad);background:var(--bad-soft)}
 .tw{overflow-x:auto}
 /* the emulated software */

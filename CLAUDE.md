@@ -124,13 +124,22 @@ nothing of the other layout is left behind) and clears only those. Each build al
 - **Theme:** one Night/Day choice for the whole site, `rh-theme-v1` = `night` or `day` (none: follow the system), applied as `data-mood` on `<html>`.
   On a first visit, a course's old `S.theme` (`light`/`dark`) seeds it; `S.theme` stays saved untouched. Keep both moods working.
 - **Shared base:** `build_site.py` inlines `base/base.css` and `base/base.js` at the top of every page. The pages in `RH_PAGES` (all four) get
-  `<html class="rh">` and the fonts (Geist, Geist Mono, Atkinson Hyperlegible Next); `RH.pick(select)` wraps a select as a glass pill
+  `<html class="rh">` and the font (Geist, the only typeface, weights 300 to 700); `RH.pick(select)` wraps a select as a glass pill
   (the CCS flashcard deck picker).
   - Base rules are written under `:where(.rh)`, so a site's own CSS wins at equal specificity.
   - Each site head keeps only its own component CSS, on the base tokens (`--room`, `--ink`, `--muted`, `--glass`, `--edge`, `--card`,
     `--card-shadow`, `--accent`, `--accent-fill`) plus its own per-mood tokens under `html.rh[data-mood]` (`--sheet`, `--rule`, `--good`, `--bad`, ...).
   - `--edge` is the glass rim. SGC's diagram colour is `--cld-edge`.
   - Study surfaces are content glass (`--card`, no backdrop blur); ledgers, diagrams and inputs sit on the opaque `--sheet`.
+- **Design system** (asked on 7 November 2026): one typeface, **Geist** (weights 300 to 700, `--w-*`; figures use tabular numerals
+  where a table once used a monospace face; Univer and the Word / Excel replicas keep Microsoft's own look), and one scale in
+  `base.css` that every site's CSS takes from: radii `--r-xs/sm/md/lg/xl/pill` (6, 10, 14, 20, 28, 999 px), borders `--bw`
+  (1 px), `--bw-strong` (2 px) and `--bw-rim` (the glass rim), spacing `--sp-1..6` (4, 8, 12, 16, 24, 32 px, used for gaps),
+  motion `--dur-1..4` (.2, .4, .7, 1.1 s), icons `--ic-sm/md/lg` (14, 18, 20 px) and shadows `--shadow-1..3` (the colour follows
+  Night / Day through `--sh`). New CSS uses these, not new numbers. The glass is about 70% frost (a 16 px blur, 12 px with the
+  lens) and 30% refraction (`#lgf`, a faint turbulence that `base.js` adds on Chromium, scale 9) plus the lit edge: a top line,
+  a bottom reflection, a glow inside the rim. The hub's card is padded 20 px (`bp` in `hub/hub.js`), 16 px of air over its
+  button, radius 28 px; Account and Pricing share equal cells so Night / Day sits at the exact middle of the top bar.
 - **Course shell:** each engine calls `RH.shell({ course, color, legacyTheme: S.theme, hero: '#hero' })` once, and `render()` ends with
   `shell.show(view, node)`: it marks the active tab, moves the dock bubble and lets the new view rise in when the tab changed
   (never inside a view, so nothing moves during a quiz). The header markup is the same on the three sites. `RH.shell` also

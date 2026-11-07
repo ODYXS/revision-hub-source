@@ -330,5 +330,17 @@
     };
   }
 
+  // The glass's lens, about a third of the effect (base.css's frost is the rest): a faint wave that bends the backdrop. Only
+  // Chromium applies an SVG filter to the live backdrop; elsewhere the glass is frost and rim alone. The filter is one hidden <svg>.
+  if (isRh && navigator.userAgentData && navigator.userAgentData.brands.some(b => /Chromium/.test(b.brand))) {
+    const lens = () => {
+      document.body.insertAdjacentHTML('afterbegin', '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="lgf" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">'
+        + '<feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="3" result="n"/><feGaussianBlur in="n" stdDeviation="3" result="nb"/>'
+        + '<feDisplacementMap in="SourceGraphic" in2="nb" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></svg>');
+      root.classList.add('refract');
+    };
+    document.body ? lens() : document.addEventListener('DOMContentLoaded', lens);
+  }
+
   window.RH = { theme, mountThemeControl, mountLangControl, bubble, scrollFades, go, arrival, shell, pick, reduced };
 })();

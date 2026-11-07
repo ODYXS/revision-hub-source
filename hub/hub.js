@@ -34,7 +34,6 @@
     const a = $('pricingLink'); a.setAttribute('aria-disabled', 'true'); a.title = 'Coming soon';
     if (location.hash === '#pricing') history.replaceState(history.state, '', location.pathname + location.search);
   }
-  if (navigator.userAgentData && navigator.userAgentData.brands.some(b => /Chromium/.test(b.brand))) root.classList.add('refract');
 
   const remembered = () => { try { return (JSON.parse(localStorage.getItem(LAST)) || {}).last; } catch (e) { return null; } };
   const remember = id => { try { localStorage.setItem(LAST, JSON.stringify({ last: id })); } catch (e) {} };
@@ -63,7 +62,7 @@
     const top = 14 + 44, T = short ? Math.max(40, Math.min(H * 0.12, 56)) : phone ? Math.min(Math.max(H * 0.12, 70), 112) : Math.min(Math.max(H * 0.15, 76), 160);
     let Wb = phone ? Math.min(W - 2 * Math.max(20, Math.min(W * 0.06, 28)), 380) : narrow ? Math.min(W * 0.64, 290) : Math.max(300, Math.min(W * 0.25, 400));
     const gap = phone ? (W - Wb) / 2 + 32 : narrow ? 10 : Math.max(22, W * 0.02);   // a phone's neighbours start 32 px off the screen
-    const below = short ? 14 + 50 + 12 : phone ? 22 + 50 + 12 + 46 + 16 : 22 + 50 + 16 + 48 + 16, under = short ? 14 : 22;
+    const below = short ? 14 + 50 + 12 : phone ? 24 + 50 + 12 + 46 + 16 : 24 + 50 + 16 + 48 + 16, under = short ? 14 : 24;
     const Hb = short ? Math.max(150, H - top - T - below - 4)
       : phone ? Math.max(190, Math.min(Wb * 0.76, H - top - T - below - 8))
       : Math.max(220, Math.min(Wb * (narrow ? 1.34 : 1.12), H - top - T - below - 8, H * 0.56));
@@ -73,7 +72,7 @@
     const x0 = Wb / 2 + gap, sMax = Math.max(cy, H - cy) * 1.12 / (Hb / 2);
     const titleFs = Math.round(Math.min(Math.max(Math.min(W * (narrow ? 0.135 : 0.085), T * 0.66), short ? 30 : 34), 104));
     const dockY = cy + Hb / 2 + under + 25;
-    return { W, H, Wb, Hb, cy, gap, x0, sMax, short, phone, R: Math.min(30, Wb * 0.1), pitch: Wb + gap, bp: Math.round(Math.max(14, Math.min(Wb * 0.06, 22))),
+    return { W, H, Wb, Hb, cy, gap, x0, sMax, short, phone, R: Math.min(28, Wb * 0.1), pitch: Wb + gap, bp: Math.round(Math.max(16, Math.min(Wb * 0.0625, 24))),
              titleY: top + shift + T * 0.48, titleFs, dockY, downY: dockY + 25 + 12 };
   }
   // DOM positions only: runs at once, before fonts and WebGL are ready
@@ -94,9 +93,9 @@
     if (line) out.push(line); return out;
   };
   const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); };
-  const titleFont = (c, fs) => { if ('letterSpacing' in c) c.letterSpacing = (-0.03 * fs) + 'px'; c.font = `560 ${fs}px "Geist"`; };
+  const titleFont = (c, fs) => { if ('letterSpacing' in c) c.letterSpacing = (-0.03 * fs) + 'px'; c.font = `600 ${fs}px "Geist"`; };
   const plainFont = c => { if ('letterSpacing' in c) c.letterSpacing = '0px'; };
-  const titleRoom = (h, bp) => h - bp - BTN_H - 10 - bp;   // height left above the button
+  const titleRoom = (h, bp) => h - bp - BTN_H - 16 - bp;   // height left above the button: the card's padding on top, 16 px of air over the button
   function titleSize(c, w, h, bp) {
     const inner = w * 0.84, room = titleRoom(h, bp);
     let fs = Math.round(Math.min(w * 0.15, 56));

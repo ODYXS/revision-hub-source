@@ -107,7 +107,7 @@ async def fa_views_on_base(b, errs):
             ok(not nested, f'{mood} #{v}: no glass card inside a glass card {nested[:3]}')
             if await p.locator('.jt td.n').count():
                 f = await p.evaluate("(() => { const s = getComputedStyle(document.querySelector('.jt td.n')); return [s.fontFamily, s.fontVariantNumeric, s.textAlign]; })()")
-                ok('Geist Mono' in f[0] and 'tabular-nums' in f[1] and f[2] == 'right', f'{mood} #{v}: amounts in Geist Mono, tabular, right-aligned {f}')
+                ok('Geist' in f[0] and 'Mono' not in f[0] and 'tabular-nums' in f[1] and f[2] == 'right', f'{mood} #{v}: amounts in Geist, tabular, right-aligned {f}')
                 for k in ('d', 'c'):
                     if await p.locator(f'.jt td.n.{k}').count():
                         col = await p.evaluate(f"getComputedStyle(document.querySelector('.jt td.n.{k}')).color")
@@ -829,7 +829,7 @@ async def hub_account_view(b, errs):
     await p.wait_for_timeout(1500); await settle(p)
     card = await p.evaluate("""(() => { const c = document.getElementById('acctCard'), s = getComputedStyle(c);
         return [+s.opacity, c.dataset.mode, [...c.querySelectorAll('input')].filter(i => i.offsetHeight > 30 && !i.closest('[inert]')).map(i => i.name), c.querySelector('.acct-go').classList.contains('irid'), s.borderRadius]; })()""")
-    ok(card[0] == 1 and card[1] == 'login' and card[2] == ['email', 'password'] and card[3] and card[4] == '30px',
+    ok(card[0] == 1 and card[1] == 'login' and card[2] == ['email', 'password'] and card[3] and card[4] == '28px',
        f'Account: one card like the course cards, Log in first (e-mail, password, an iridescent button) {card}')
     ok(await p.evaluate("document.activeElement.id") == 'acctBack', 'Account: focus on the way back')
     await p.click('#acctMode [data-mode=register]'); await p.wait_for_timeout(700)
