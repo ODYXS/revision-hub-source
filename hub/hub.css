@@ -27,7 +27,7 @@ button,a{font:inherit;color:inherit}
 .langdock .seg{z-index:3}
 /* on a computer the dock is a grid: Account and Pricing take equal cells either side of Night / Day, so the switch sits at the exact
    middle of a dock that is itself centred on the page, and the two sides weigh the same (the icon on one, the words on both) */
-@media (min-width:700px){
+@media (min-width:900px){   /* below it the French words and the icons leave no room to spare */
   .topdock{display:grid;grid-template-columns:1fr auto auto auto 1fr;align-items:center}
   .topdock>:is(.acct-link,.pricing){justify-content:center}
   .topdock>.acct-link{padding-inline:var(--sp-4)}
