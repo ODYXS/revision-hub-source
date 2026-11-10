@@ -1,5 +1,5 @@
-"""Macroeconomics (macro.html): the hub card opens it; Overview, Learn (four chapters), Flashcards, MCQ (a full run, the
-score, the reasons), Cases (each of the nine answered right, then wrong, with the working shown); results reach the dashboard's
+"""Macroeconomics (macro.html): the hub card opens it; Overview, Learn (six chapters), Flashcards, MCQ (a full run, the
+score, the reasons), Cases (each of the fifteen answered right, then wrong, with the working shown); results reach the dashboard's
 history; phones at 390 and 360 px never scroll sideways."""
 import os, sys, asyncio, json
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
@@ -31,17 +31,17 @@ async def views(b):
     await p.click('#hero .btn.primary'); await p.wait_for_timeout(300)
     ok(await p.evaluate('location.hash') == '#learn' and await p.inner_text('#app h2') == 'Representing economic activity', 'Start learning opens Learn; chapters are named by their title')
     ok('Chapter' not in await p.inner_text('.chapnav'), 'Learn: no chapter numbers')
-    ok(await p.evaluate(VIS) == 'c5 c2 c3' and abs(await p.evaluate(MID)) <= 1, f'Learn: the open chapter in the middle of three, the last one before it {await p.evaluate(VIS)}')
+    ok(await p.evaluate(VIS) == 'c7 c2 c3' and abs(await p.evaluate(MID)) <= 1, f'Learn: the open chapter in the middle of three, the last one before it {await p.evaluate(VIS)}')
     counts = [await p.locator('.lsec').count()]
-    for k in range(3):
+    for k in range(5):
         await p.click('.chapnext'); await p.wait_for_timeout(650); counts.append(await p.locator('.lsec').count())
-    ok(counts == [11, 14, 12, 18] and await p.locator('.formula').count() > 0, f'Learn: the sections of each chapter, with formulas {counts}')
-    ok(await p.inner_text('#app h2') == 'Inflation and money' and await p.evaluate(VIS) == 'c4 c5 c2' and abs(await p.evaluate(MID)) <= 1, f'Learn: the next arrow opens the next chapter, in the middle {await p.evaluate(MID)}')
+    ok(counts == [11, 14, 12, 18, 22, 28] and await p.locator('.formula').count() > 0, f'Learn: the sections of each chapter, with formulas {counts}')
+    ok(await p.inner_text('#app h2') == 'Economic policies' and await p.evaluate(VIS) == 'c6 c7 c2' and abs(await p.evaluate(MID)) <= 1, f'Learn: the next arrow opens the next chapter, in the middle {await p.evaluate(MID)}')
     await p.click('.chapnext'); await p.wait_for_timeout(650); a = await p.inner_text('#app h2')
     await p.click('.chapprev'); await p.wait_for_timeout(650); z = await p.inner_text('#app h2')
-    ok(a == 'Representing economic activity' and z == 'Inflation and money', f'Learn: round without end, after the last chapter the first, and back {a}, {z}')
+    ok(a == 'Representing economic activity' and z == 'Economic policies', f'Learn: round without end, after the last chapter the first, and back {a}, {z}')
     await p.click('.chapbtn:not([inert]) >> nth=0'); await p.wait_for_timeout(650)
-    ok(await p.inner_text('#app h2') == 'Economic growth' and abs(await p.evaluate(MID)) <= 1, 'Learn: a tap on a side card opens it, in the middle')
+    ok(await p.inner_text('#app h2') == 'Labor market' and abs(await p.evaluate(MID)) <= 1, 'Learn: a tap on a side card opens it, in the middle')
     w = await drag(p, -260)
     w = await drag(p, -w)
     ok(await p.inner_text('#app h2') == 'Representing economic activity' and abs(await p.evaluate(MID)) <= 1, f'Learn: a drag of one card opens the next chapter, in the middle {await p.inner_text("#app h2")}')
@@ -52,14 +52,18 @@ async def views(b):
     front = await p.inner_text('.fcard .front'); await p.click('.fcard'); await p.wait_for_timeout(80)
     ok(await p.locator('.fcard .back').count() == 1, 'Flashcards: a tap turns the card')
     await p.click('.row .btn.primary'); await p.wait_for_timeout(80)
-    ok('Known: 1 / 86' in await p.inner_text('#app'), 'Flashcards: Got it counts the card as known')
+    ok('Known: 1 / 168' in await p.inner_text('#app'), 'Flashcards: Got it counts the card as known')
     await p.click('.chip >> nth=3'); await p.wait_for_timeout(100)
     ok('/ 16' in await p.inner_text('#app'), 'Flashcards: the chapter 4 deck')
     await p.click('.chip >> nth=4'); await p.wait_for_timeout(100)
     ok('/ 31' in await p.inner_text('#app') and 'Inflation and money' in await p.inner_text('.fcard'), 'Flashcards: the chapter 5 deck, Inflation and money')
+    await p.click('.chip >> nth=5'); await p.wait_for_timeout(100)
+    ok('/ 35' in await p.inner_text('#app') and 'Labor market' in await p.inner_text('.fcard'), 'Flashcards: the chapter 6 deck, Labor market')
+    await p.click('.chip >> nth=6'); await p.wait_for_timeout(100)
+    ok('/ 47' in await p.inner_text('#app') and 'Economic policies' in await p.inner_text('.fcard'), 'Flashcards: the chapter 7 deck, Economic policies')
     # the MCQ: a run of 20, every answer right
     await p.click('.tab[data-view=mcq]'); await p.wait_for_timeout(200)
-    ok(await p.locator('.mcq-ch').count() == 4 and await p.locator('.mcq-len [aria-checked="true"]').inner_text() != '' and 'Start: 20 questions' in await p.inner_text('.mcq-go'), 'MCQ start: the chapters to tick, the length, the start button')
+    ok(await p.locator('.mcq-ch').count() == 6 and await p.locator('.mcq-len [aria-checked="true"]').inner_text() != '' and 'Start: 20 questions' in await p.inner_text('.mcq-go'), 'MCQ start: the chapters to tick, the length, the start button')
     await p.click('.mcq-ch >> nth=0'); await p.wait_for_timeout(80)
     ok(await p.get_attribute('.mcq-ch >> nth=0', 'aria-pressed') == 'false', 'MCQ start: a chapter can be left out')
     await p.click('.mcq-ch >> nth=0'); await p.click('.mcq-go'); await p.wait_for_timeout(200)
@@ -88,7 +92,7 @@ async def cases(b):
     await p.goto(BASE + 'macro.html#cases'); await p.wait_for_timeout(600)
     ids = await p.evaluate("[...document.querySelectorAll('.ccard')].map(c => c.dataset.case)")
     ok('Chapter' not in await p.inner_text('.cgrid'), 'Cases: chapters named by their title, no numbers')
-    ok(ids == ['gdp3', 'flow', 'keynes', 'mult', 'growth', 'gnp', 'cpi', 'qtm', 'causes'], f'Cases: nine cases {ids}')
+    ok(ids == ['gdp3', 'flow', 'keynes', 'mult', 'growth', 'gnp', 'cpi', 'qtm', 'causes', 'lfs', 'unemp', 'budget', 'fiscal', 'wedge', 'money'], f'Cases: fifteen cases {ids}')
     for cid in ids:
         await p.goto(BASE + 'macro.html#cases'); await p.wait_for_timeout(200)
         if await p.locator('text=All cases').count(): await p.click('text=All cases >> nth=0'); await p.wait_for_timeout(150)   # an open case is kept until you leave it
@@ -104,7 +108,7 @@ async def cases(b):
         await p.fill('.cq input >> nth=0', '123456789'); await p.click('.mq-foot .btn.primary'); await p.wait_for_timeout(250)
         ok(await p.locator('.cq.no').count() >= 1 and 'Answer:' in await p.inner_text('.cq >> nth=0'), f'Case {cid}: a wrong answer shows the right one and the working')
     h = await p.evaluate(HIST)
-    ok(len([a for a in h if a['m'] == 'case']) == 18, f'Cases: each check is in the dashboard history ({len(h)})')
+    ok(len([a for a in h if a['m'] == 'case']) == 30, f'Cases: each check is in the dashboard history ({len(h)})')
     # the same case opened again tells a different story or asks other questions
     seen = set()
     for k in range(8):
@@ -113,7 +117,7 @@ async def cases(b):
         await p.click('.mq-foot .btn.primary'); await p.wait_for_timeout(120)
     ok(len(seen) >= 3, f'Cases: a new version changes the story or the questions ({len(seen)} different in 8)')
     await p.goto(BASE + 'macro.html#home'); await p.wait_for_timeout(300)
-    ok('9 / 9 cases done' in await p.inner_text('.progress'), 'Overview: the cases done')
+    ok('15 / 15 cases done' in await p.inner_text('.progress'), 'Overview: the cases done')
     await p.context.close()
 
 async def hub_card(b):

@@ -22,8 +22,13 @@ const chapTitle = id => CH[id].title;   // chapters are named by their title, as
 const KEY = 'macro-lab-v1';
 let S = { fc: {}, deck: 'all', chap: 'c2', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, cases: {}, open: null };
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
-// chapter 5 came later (November 2026): an MCQ choice that had every earlier chapter ticked gets it too
-if (S.pick && ['c2', 'c3', 'c4'].every(id => S.pick.includes(id)) && !S.pick.includes('c5')) S.pick.push('c5');
+// chapters came later (5 in November 2026, then 6 and 7): an MCQ choice that had every earlier chapter ticked gets the new ones, once
+// (S.chs is the number of chapters the saved choice knew)
+if (S.pick && (S.chs || (S.pick.includes('c5') ? 4 : 3)) < CHAPTERS.length) {
+  const had = S.chs || (S.pick.includes('c5') ? 4 : 3);
+  CHAPTERS.slice(had).forEach((c, k) => { if (CHAPTERS.slice(0, had + k).every(x => S.pick.includes(x.id))) S.pick.push(c.id); });
+}
+S.chs = CHAPTERS.length;
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
 /* ================= shell ================= */

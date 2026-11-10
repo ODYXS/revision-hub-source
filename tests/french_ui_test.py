@@ -86,20 +86,20 @@ async def main():
             await p.wait_for_selector('.tq'); await p.click('.tq-foot .btn:not(.primary)')
         await p.wait_for_selector('.result'); await p.click('.result ~ .row .btn:not(.primary)'); await p.wait_for_timeout(300); await left(p, 'word result and corrections', seen)
         await p.context.close()
-        # ---------- Macroeconomics: every tab, the four chapters, every card, an MCQ answered and corrected, each case checked ----------
+        # ---------- Macroeconomics: every tab, the six chapters, every card, an MCQ answered and corrected, each case checked ----------
         p = await page(b)
         M = BASE + 'macro.html'
         await p.goto(M); await p.wait_for_timeout(1200); await left(p, 'macro overview', seen)
         await p.click('.ask-fab'); await p.wait_for_timeout(600); await left(p, 'macro ask', seen); await p.click('.ask-x'); await p.wait_for_timeout(600)
         await p.goto(M + '#learn'); await p.wait_for_timeout(500)
-        for k in range(4):   # the next arrow opens each chapter in turn
+        for k in range(6):   # the next arrow opens each chapter in turn
             if k: await p.click('.chapnext'); await p.wait_for_timeout(650)
             await left(p, f'macro learn chapter {k + 2}', seen)
         await p.goto(M + '#flash'); await p.wait_for_timeout(500)
-        for k in range(86):   # every card, front and back
+        for k in range(168):   # every card, front and back
             await p.click('.fcard'); await p.wait_for_timeout(15); await left(p, 'macro flashcards', seen); await p.click('.row.center .btn.primary'); await p.wait_for_timeout(15)
         await p.goto(M + '#mcq'); await p.wait_for_timeout(400); await left(p, 'macro mcq start', seen)
-        for ch in ('c2', 'c3', 'c4', 'c5'):   # one chapter at a time: a run of 30 shows its whole bank (30 at most), with the reasons
+        for ch in ('c2', 'c3', 'c4', 'c5', 'c6', 'c7'):   # one chapter at a time: a run of 30 shows its whole bank (30 at most), with the reasons
             await p.evaluate("id => { const s = JSON.parse(localStorage.getItem('macro-lab-v1') || '{}'); s.pick = [id]; s.mcq = null; localStorage.setItem('macro-lab-v1', JSON.stringify(s)); }", ch)
             await p.goto(M + '#mcq'); await p.reload(); await p.wait_for_timeout(400)   # a reload, so the page reads the chapter chosen
             await p.click('.mcq-len button >> nth=2'); await p.click('.mcq-go'); await p.wait_for_timeout(300); await left(p, 'macro mcq', seen)
@@ -108,7 +108,7 @@ async def main():
             if await p.locator('text=Voir seulement mes erreurs').count(): await p.click('text=Voir seulement mes erreurs'); await p.wait_for_timeout(100); await left(p, 'macro mcq mistakes', seen)
             await p.click('#hero .btn.primary'); await p.wait_for_timeout(300)
         await p.goto(M + '#cases'); await p.wait_for_timeout(400); await left(p, 'macro cases', seen)
-        for cid in ('gdp3', 'flow', 'keynes', 'mult', 'growth', 'gnp', 'cpi', 'qtm', 'causes'):
+        for cid in ('gdp3', 'flow', 'keynes', 'mult', 'growth', 'gnp', 'cpi', 'qtm', 'causes', 'lfs', 'unemp', 'budget', 'fiscal', 'wedge', 'money'):
             for rep in range(8):   # new versions: other stories, other questions
                 await p.goto(M + '#cases'); await p.wait_for_timeout(150)
                 if await p.locator('text=Tous les cas').count(): await p.click('text=Tous les cas >> nth=0'); await p.wait_for_timeout(150)

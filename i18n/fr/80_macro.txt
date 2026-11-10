@@ -723,7 +723,7 @@ Why is the APC falling when income rises?||Pourquoi la PMC baisse-t-elle quand l
 {0} million||{0} millions
 
 # ---------- the cases: templates (the numbers stay as they are) ----------
-It buys no input: VA = {0} − €0 = {0}.||Elle n'achète aucun intrant : VA = {0} − 0 € = {0}.
+It buys no input: VA = {0} − €0 = {1}.||Elle n'achète aucun intrant : VA = {0} − 0 € = {1}.
 Value added = sales − inputs = {0}.||Valeur ajoutée = ventes − intrants = {0}.
 GDP = the sum of value added = {0}.||PIB = somme des valeurs ajoutées = {0}.
 All sales = {0}: more than GDP.||Toutes les ventes = {0} : plus que le PIB.
@@ -1439,3 +1439,957 @@ Expansionary policies backfire in the long run, so an independent central bank, 
 # ---------- chapter 5: the Overview ----------
 How economic activity is measured, what drives consumption, saving and investment, where growth comes from, and what causes inflation. Learn each chapter, then practise with flashcards, MCQs and cases with new numbers every time.||Comment on mesure l'activité économique, ce qui guide la consommation, l'épargne et l'investissement, d'où vient la croissance, et ce qui cause l'inflation. Apprends chaque chapitre, puis entraîne-toi avec des fiches, des QCM et des cas aux chiffres nouveaux à chaque fois.
 Previous chapter||Chapitre précédent
+
+# ---------- chapters 6 (Labor market) and 7 (Economic policies), added in November 2026: Learn, the flashcards, the MCQ, the new cases ----------
+Labor market||Marché du travail
+How unemployment is defined and measured, its three forms, the policies against it, and the classical and Keynesian explanations.||Comment le chômage est défini et mesuré, ses trois formes, les politiques pour le combattre, et les explications classique et keynésienne.
+Why is unemployment a problem?||Pourquoi le chômage pose-t-il problème ?
+Unemployment results in a loss of incomes and production. Unemployment benefits create a safety net but do not fully replace lost wages, and not everyone receives benefits.||Le chômage entraîne une perte de revenus et de production. Les allocations chômage forment un filet de sécurité mais ne remplacent pas entièrement les salaires perdus, et tout le monde n'en bénéficie pas.
+It means a loss of human capital: prolonged unemployment permanently damages a person's job prospects by destroying human capital.||Il entraîne aussi une perte de capital humain : un chômage prolongé abîme durablement les perspectives d'emploi d'une personne en détruisant son capital humain.
+What unemployment is||Ce qu'est le chômage
+Unemployment is a situation in which a person is deprived of paid employment even though they have the physical and intellectual capacity to work, wish to do so, are available and are actively seeking work in order to receive an income and be integrated into society.||Le chômage est la situation d'une personne privée d'emploi rémunéré alors qu'elle a la capacité physique et intellectuelle de travailler, souhaite le faire, est disponible et cherche activement un emploi pour obtenir un revenu et s'intégrer dans la société.
+The working-age population and the labor force||La population en âge de travailler et la population active
+The population is divided into two groups: the working-age population, which is the number of people aged 16 years and older who are not in jail or hospital, and people too young to work (under 16 years of age) or unable to work.||La population se divise en deux groupes : la population en âge de travailler, c'est-à-dire les personnes de 16 ans et plus qui ne sont ni en prison ni à l'hôpital, et les personnes trop jeunes pour travailler (moins de 16 ans) ou incapables de travailler.
+The working-age population is divided into two groups: people in the labor force, who are employed or unemployed (looking for a job), and people not in the labor force: students, retired people and people not seeking work.||La population en âge de travailler se divise en deux groupes : les personnes dans la population active, qui sont en emploi ou au chômage (à la recherche d'un emploi), et les personnes hors de la population active : étudiants, retraités et personnes qui ne cherchent pas d'emploi.
+The labor force categories in the United States, May 2021:||Les catégories de la population active aux États-Unis, mai 2021 :
+Group||Groupe
+Millions||Millions
+Working-age population||Population en âge de travailler
+Labor force||Population active
+Employed||En emploi
+Unemployed||Au chômage
+Who counts as unemployed||Qui est considéré comme chômeur
+According to Eurostat, in the EU unemployed persons are persons aged 15 to 74 years who are:||Selon Eurostat, dans l'UE, les chômeurs sont les personnes de 15 à 74 ans qui sont :
+not employed;||sans emploi ;
+currently available for work and able to start in the next two weeks;||actuellement disponibles pour travailler et capables de commencer dans les deux semaines à venir ;
+actively seeking work: they took specific steps in the four-week period ending with the reference week to seek paid employment or self-employment, or found a job to start later, within a period of at most three months from the end of the reference week.||à la recherche active d'un emploi : elles ont entrepris des démarches précises au cours des quatre semaines qui se terminent avec la semaine de référence pour trouver un emploi salarié ou indépendant, ou ont trouvé un emploi qui commence plus tard, dans un délai de trois mois au plus à partir de la fin de la semaine de référence.
+Several institutions calculate a "standardised" unemployment rate: France Travail, the International Labor Office (ILO), the Bureau of Labor Statistics, the OECD, Eurostat… In France, the unemployment rate is calculated by dividing the number of unemployed people by the labor force.||Plusieurs institutions calculent un taux de chômage « standardisé » : France Travail, le Bureau international du travail (BIT), le Bureau américain des statistiques du travail (BLS), l'OCDE, Eurostat… En France, le taux de chômage se calcule en divisant le nombre de chômeurs par la population active.
+Three labor market indicators||Trois indicateurs du marché du travail
+The unemployment rate is the percentage of the labor force that is unemployed. The employment-to-population ratio is the percentage of the working-age population who have jobs. The labor force participation rate is the percentage of the working-age population who are members of the labor force.||Le taux de chômage est le pourcentage de la population active qui est au chômage. Le rapport emploi/population est le pourcentage de la population en âge de travailler qui a un emploi. Le taux d'activité est le pourcentage de la population en âge de travailler qui fait partie de la population active.
+Unemployment rate||Taux de chômage
+Unemployed ÷ labor force × 100||Chômeurs ÷ population active × 100
+Employment-to-population ratio||Rapport emploi/population
+Employment ÷ working-age population × 100||Emploi ÷ population en âge de travailler × 100
+Labor force participation rate||Taux d'activité
+Labor force ÷ working-age population × 100||Population active ÷ population en âge de travailler × 100
+Worked example: the United States, May 2021||Exemple chiffré : les États-Unis, mai 2021
+Labor force 161 million, unemployed 9 million||Population active 161 millions, chômeurs 9 millions
+Unemployment rate = 9 / 161 × 100 ≈ 5.6%||Taux de chômage = 9 / 161 × 100 ≈ 5.6%
+Employed 152 million, working-age population 261 million||En emploi 152 millions, population en âge de travailler 261 millions
+Employment-to-population ratio = 152 / 261 × 100 ≈ 58.2%||Rapport emploi/population = 152 / 261 × 100 ≈ 58.2%
+Labor force 161 million, working-age population 261 million||Population active 161 millions, population en âge de travailler 261 millions
+Participation rate = 161 / 261 × 100 ≈ 61.7%||Taux d'activité = 161 / 261 × 100 ≈ 61.7%
+Reading the indicators||Lire les indicateurs
+The slides give these figures for the United States:||Les diapositives donnent ces chiffres pour les États-Unis :
+Indicator||Indicateur
+Value||Valeur
+Unemployment rate, 2010 (14.6 million ÷ 153.7 million)||Taux de chômage, 2010 (14.6 millions ÷ 153.7 millions)
+Employment-to-population ratio, 2010 (139.1 million ÷ 237.7 million)||Rapport emploi/population, 2010 (139.1 millions ÷ 237.7 millions)
+Employment-to-population ratio, 2021 (156.1 million ÷ 263 million)||Rapport emploi/population, 2021 (156.1 millions ÷ 263 millions)
+Labor force participation rate, 2008 (154.6 million ÷ 233.8 million)||Taux d'activité, 2008 (154.6 millions ÷ 233.8 millions)
+The unemployment rate increases in a recession and reaches its peak value after the recession ends. In the US, the labor force participation rate and the employment-to-population ratio both trend upward before 2000 and downward after 2000.||Le taux de chômage augmente pendant une récession et atteint son sommet après la fin de la récession. Aux États-Unis, le taux d'activité et le rapport emploi/population ont tous deux augmenté avant 2000 et baissé après 2000.
+The three forms of unemployment||Les trois formes de chômage
+Today, unemployment is one of the least accepted manifestations of economic activity. It affects the entire economy, without exception, and has increased remarkably since the 1970s.||Aujourd'hui, le chômage est l'une des manifestations les moins acceptées de l'activité économique. Il touche toute l'économie, sans exception, et a considérablement augmenté depuis les années 1970.
+There are three forms of unemployment: frictional, structural and cyclical.||Il y a trois formes de chômage : frictionnel, structurel et conjoncturel.
+Frictional unemployment||Chômage frictionnel
+Jobs are constantly changing: some employees leave their job to find another that is more rewarding and/or better paid. They are then temporarily unemployed: this is a normal rotation of labor.||Les emplois changent constamment : certains salariés quittent leur poste pour en trouver un autre plus gratifiant et/ou mieux payé. Ils sont alors temporairement au chômage : c'est une rotation normale de la main-d'œuvre.
+It can also be the result of a lack of information on the labor market: supply and demand do not always match immediately.||Il peut aussi résulter d'un manque d'information sur le marché du travail : l'offre et la demande ne se rencontrent pas toujours immédiatement.
+Structural unemployment||Chômage structurel
+The structure of the economy changes: employment falls in one sector and rises in another. There are several reasons for this change:||La structure de l'économie change : l'emploi baisse dans un secteur et augmente dans un autre. Ce changement a plusieurs causes :
+a change in the structure of demand;||un changement de la structure de la demande ;
+a change in the qualifications required and/or a change in technology;||un changement des qualifications requises et/ou de la technologie ;
+seasonal industries.||les industries saisonnières.
+Structural unemployment often develops at the level of a sector of activity, but also at the geographical level. Frictional unemployment and structural unemployment are the two components of natural unemployment.||Le chômage structurel se développe souvent au niveau d'un secteur d'activité, mais aussi au niveau géographique. Le chômage frictionnel et le chômage structurel sont les deux composantes du chômage naturel.
+Cyclical unemployment||Chômage conjoncturel
+This type of unemployment results from a cyclical contraction of the economy or a recession. Potential growth is higher than actual growth, mainly because of insufficient spending. Unemployment is therefore caused by a deficiency in global demand.||Ce type de chômage résulte d'une contraction conjoncturelle de l'économie ou d'une récession. La croissance potentielle est supérieure à la croissance effective, surtout à cause d'une dépense insuffisante. Le chômage est donc causé par une insuffisance de la demande globale.
+Employment policies||Politiques de l'emploi
+The scale of unemployment has led governments in developed countries to introduce policies designed to improve the labor market situation. Whether passive, proactive, comprehensive or selective, these policies are now a priority for all governments.||L'ampleur du chômage a conduit les gouvernements des pays développés à mettre en place des politiques destinées à améliorer la situation du marché du travail. Passives, proactives, globales ou sélectives, ces politiques sont aujourd'hui une priorité pour tous les gouvernements.
+Passive policies||Politiques passives
+Their primary aim is to provide social support for the unemployed by paying compensation. They focus on providing financial support.||Leur but premier est d'apporter un soutien social aux chômeurs en leur versant une indemnisation. Elles se concentrent sur l'aide financière.
+Active policies||Politiques actives
+They act on the labor supply through vocational training, information, advice, etc.||Elles agissent sur l'offre de travail par la formation professionnelle, l'information, le conseil, etc.
+They are also based on the employment bonus, which should encourage the unemployed to choose a job rather than opt for minimum social benefits.||Elles reposent aussi sur la prime à l'emploi, qui doit encourager les chômeurs à choisir un emploi plutôt que les minima sociaux.
+They may also affect the demand for labor through subsidies for companies in difficulty, the creation of subsidized public-sector jobs, and exemptions from social security contributions or taxes for companies that create jobs.||Elles peuvent aussi agir sur la demande de travail par des aides aux entreprises en difficulté, la création d'emplois publics aidés et des exonérations de cotisations sociales ou d'impôts pour les entreprises qui créent des emplois.
+The classical model||Le modèle classique
+For the classics and neoclassics, labor is a commodity like any other, traded on a market like any other. The wage level is the result of the confrontation between labor supply, which comes from households, and labor demand, which comes from businesses.||Pour les classiques et les néoclassiques, le travail est une marchandise comme une autre, échangée sur un marché comme un autre. Le niveau du salaire résulte de la confrontation entre l'offre de travail, qui vient des ménages, et la demande de travail, qui vient des entreprises.
+The supply of labor increases with the wage: the higher the wage, the more likely households are to offer their labor. The demand for labor decreases with the wage: the higher the wage, the less the company wants to hire.||L'offre de travail augmente avec le salaire : plus le salaire est élevé, plus les ménages sont disposés à offrir leur travail. La demande de travail diminue avec le salaire : plus le salaire est élevé, moins l'entreprise veut embaucher.
+At the equilibrium point, there is full employment.||Au point d'équilibre, il y a plein emploi.
+Voluntary unemployment||Chômage volontaire
+Wages are the adjustment variable: their movements ensure a return to full employment. When the supply of labor increases (for example because of an influx of students into the labor market), the wage should fall from w₁ to w₂, since supply exceeds demand.||Les salaires sont la variable d'ajustement : leurs mouvements assurent le retour au plein emploi. Quand l'offre de travail augmente (par exemple à cause d'un afflux d'étudiants sur le marché du travail), le salaire doit baisser de w₁ à w₂, puisque l'offre dépasse la demande.
+The move from w₁ to w₂ causes "voluntary" unemployment: some jobseekers, prepared to work for a wage of w₁, prefer to remain idle if the wage is w₂.||Le passage de w₁ à w₂ crée un chômage « volontaire » : certains demandeurs d'emploi, prêts à travailler pour un salaire w₁, préfèrent rester inactifs si le salaire est w₂.
+For liberals, therefore, there can only be voluntary or frictional unemployment.||Pour les libéraux, il ne peut donc y avoir que du chômage volontaire ou frictionnel.
+Classical policies||Politiques classiques
+For liberals, it is the unions and/or governments who, by preventing wages from playing their role as an adjustment variable, cause the massive increase in unemployment. The only way to restore equilibrium (and therefore full employment) is to lower labor costs and/or wages.||Pour les libéraux, ce sont les syndicats et/ou les gouvernements qui, en empêchant les salaires de jouer leur rôle de variable d'ajustement, provoquent la forte hausse du chômage. Le seul moyen de rétablir l'équilibre (et donc le plein emploi) est de baisser le coût du travail et/ou les salaires.
+To combat unemployment, the cost of labor must be lowered:||Pour lutter contre le chômage, il faut baisser le coût du travail :
+either by reducing wages, in particular the minimum wage which, if it is higher than the equilibrium wage, prevents the labor market from returning to equilibrium;||soit en réduisant les salaires, en particulier le salaire minimum qui, s'il est supérieur au salaire d'équilibre, empêche le marché du travail de revenir à l'équilibre ;
+or by lowering employers' contributions, which would reduce the wage bill.||soit en baissant les cotisations patronales, ce qui réduirait la masse salariale.
+The Keynesian model||Le modèle keynésien
+The crisis of '29 shows that there can be massive unemployment that cannot be explained by excessively high labor costs. At that time, workers would have accepted work for the lowest wages, but they could not find any: the cause of unemployment lay in the low level of activity.||La crise de 29 montre qu'il peut y avoir un chômage massif qui ne s'explique pas par un coût du travail trop élevé. À l'époque, les travailleurs auraient accepté de travailler pour les salaires les plus bas, mais ils n'en trouvaient pas : la cause du chômage tenait au faible niveau d'activité.
+Keynes noted the existence of massive involuntary unemployment, which he explained by the weakness of demand.||Keynes a constaté l'existence d'un chômage involontaire massif, qu'il explique par la faiblesse de la demande.
+For Keynes, companies adjust their supply of jobs to the level of production they anticipate, according to the outlets they hope to find. It is therefore effective demand which, by determining the level of production, sets the level of employment.||Pour Keynes, les entreprises ajustent leur offre d'emplois au niveau de production qu'elles anticipent, selon les débouchés qu'elles espèrent trouver. C'est donc la demande effective qui, en déterminant le niveau de production, fixe le niveau de l'emploi.
+Involuntary unemployment||Chômage involontaire
+On the graph, the first bisector (GS = GD) describes all possible points of equilibrium. Let GD₁ be the effective demand anticipated by companies: the intersection of GD₁ and the bisector defines the effective equilibrium E₁.||Sur le graphique, la première bissectrice (OG = DG) décrit tous les points d'équilibre possibles. Soit DG₁ la demande effective anticipée par les entreprises : l'intersection de DG₁ et de la bissectrice définit l'équilibre effectif E₁.
+However, there is no guarantee that the output of this equilibrium (Y₁) is the output that will allow full employment (Y_fe). If it is not, the effective equilibrium differs from the full employment equilibrium, and there is therefore involuntary unemployment.||Mais rien ne garantit que la production de cet équilibre (Y₁) soit celle qui permettra le plein emploi (Y_fe). Si ce n'est pas le cas, l'équilibre effectif diffère de l'équilibre de plein emploi, et il y a donc un chômage involontaire.
+An underemployment equilibrium||Un équilibre de sous-emploi
+Strictly speaking, there is no longer a labor market: wages are not the equilibrium price between labor supply and demand, and there is no unemployment resulting from obstacles to the functioning of this market.||À proprement parler, il n'y a plus de marché du travail : les salaires ne sont pas le prix d'équilibre entre l'offre et la demande de travail, et il n'y a pas de chômage dû à des obstacles au fonctionnement de ce marché.
+The level of employment is set at macroeconomic level, outside the labor market: it is the result of effective demand. It is only when the level of employment is determined, from a level of production corresponding to effective demand, that wages are set.||Le niveau de l'emploi est fixé au niveau macroéconomique, en dehors du marché du travail : il résulte de la demande effective. C'est seulement quand le niveau de l'emploi est déterminé, à partir d'un niveau de production correspondant à la demande effective, que les salaires sont fixés.
+An underemployment equilibrium may therefore exist: a situation where effective demand is insufficient to ensure full employment.||Un équilibre de sous-emploi peut donc exister : une situation où la demande effective est insuffisante pour assurer le plein emploi.
+Keynesian reasoning||Le raisonnement keynésien
+In this context, a fall in wages would only increase unemployment, as a result of a fall in effective demand (any fall in wages leading to a fall in consumption). According to Keynes, the State therefore plays a fundamental role in lowering the unemployment rate.||Dans ce contexte, une baisse des salaires ne ferait qu'augmenter le chômage, à cause d'une baisse de la demande effective (toute baisse des salaires entraînant une baisse de la consommation). Pour Keynes, l'État joue donc un rôle fondamental pour faire baisser le taux de chômage.
+An increase in C and/or I and/or G leads to:||Une hausse de C et/ou de I et/ou de G entraîne :
+an increase in global demand (GD);||une hausse de la demande globale (DG) ;
+an increase in production;||une hausse de la production ;
+a rising demand for labor;||une demande de travail croissante ;
+lower unemployment.||un chômage plus faible.
+Keynesian employment policies||Politiques keynésiennes de l'emploi
+The government can take measures to promote consumption, investment and/or public spending:||Le gouvernement peut prendre des mesures pour favoriser la consommation, l'investissement et/ou les dépenses publiques :
+by lowering taxes to increase household disposable income;||en baissant les impôts pour augmenter le revenu disponible des ménages ;
+by increasing the minimum wage;||en augmentant le salaire minimum ;
+by redistributing larger allowances.||en redistribuant des allocations plus élevées.
+Three causes of unemployment||Trois causes du chômage
+Although there is no consensus among economists, there are three main causes of unemployment:||Même s'il n'y a pas de consensus parmi les économistes, il y a trois grandes causes du chômage :
+unemployment is due to excessive labor costs (an interpretation revived by globalisation and competition from low-wage countries);||le chômage est dû à un coût du travail excessif (une interprétation relancée par la mondialisation et la concurrence des pays à bas salaires) ;
+unemployment is due to an insufficient level of economic activity, because of a lack of demand;||le chômage est dû à un niveau d'activité économique insuffisant, faute de demande ;
+unemployment is the result of a mismatch between the structure of qualifications and job needs.||le chômage résulte d'un décalage entre la structure des qualifications et les besoins en emplois.
+Economic policies||Politiques économiques
+The government budget, fiscal policy and its multipliers, and monetary policy: how it works, its instruments and its limits.||Le budget de l'État, la politique budgétaire et ses multiplicateurs, et la politique monétaire : son fonctionnement, ses instruments et ses limites.
+The government budget||Le budget de l'État
+The government budget is the annual statement of the government's expenses and tax revenues. It has two purposes:||Le budget de l'État est le relevé annuel des dépenses et des recettes fiscales de l'État. Il a deux buts :
+to finance government programs and activities;||financer les programmes et les activités de l'État ;
+to achieve macroeconomic objectives.||atteindre des objectifs macroéconomiques.
+Fiscal policy is the use of the government budget to achieve macroeconomic objectives, such as full employment, sustained economic growth and price level stabilisation.||La politique budgétaire est l'usage du budget de l'État pour atteindre des objectifs macroéconomiques, comme le plein emploi, une croissance économique soutenue et la stabilisation du niveau des prix.
+Receipts and expenditures||Recettes et dépenses
+The budget combines receipts (income) and expenditures (outlays).||Le budget combine des recettes (revenus) et des dépenses (sorties).
+Receipts mostly come from personal income taxes, corporate income taxes and indirect taxes (for instance VAT). In the USA, personal income taxes are the largest source of receipts.||Les recettes viennent surtout de l'impôt sur le revenu des personnes, de l'impôt sur les sociétés et des impôts indirects (par exemple la TVA). Aux États-Unis, l'impôt sur le revenu des personnes est la première source de recettes.
+The main sources of expenses are transfer payments, wages of public servants, expenditure on goods and services, and debt interest.||Les principales sources de dépenses sont les transferts, les salaires des fonctionnaires, les dépenses en biens et services, et les intérêts de la dette.
+The budget balance||Le solde budgétaire
+Budget balance||Solde budgétaire
+Budget balance = receipts − expenses (outlays)||Solde budgétaire = recettes − dépenses (sorties)
+If receipts > expenses, the government has a budget surplus.||Si recettes > dépenses, l'État a un excédent budgétaire.
+If receipts < expenses, the government has a budget deficit.||Si recettes < dépenses, l'État a un déficit budgétaire.
+If receipts = expenses, the government has a balanced budget.||Si recettes = dépenses, l'État a un budget équilibré.
+Receipts €500 billion, expenses €540 billion||Recettes 500 milliards d'euros, dépenses 540 milliards d'euros
+Balance = 500 − 540 = −€40 billion: a deficit||Solde = 500 − 540 = −40 milliards d'euros : un déficit
+Receipts €520 billion, expenses €490 billion||Recettes 520 milliards d'euros, dépenses 490 milliards d'euros
+Balance = 520 − 490 = +€30 billion: a surplus||Solde = 520 − 490 = +30 milliards d'euros : un excédent
+Government debt||Dette publique
+Government debt is the total amount that the government has borrowed. It is the sum of past deficits minus past surpluses.||La dette publique est le montant total que l'État a emprunté. C'est la somme des déficits passés moins les excédents passés.
+Deficits of €40 billion and €30 billion in two years, then a surplus of €10 billion||Des déficits de 40 milliards d'euros et de 30 milliards d'euros sur deux ans, puis un excédent de 10 milliards d'euros
+Debt added = 40 + 30 − 10 = €60 billion||Dette ajoutée = 40 + 30 − 10 = 60 milliards d'euros
+Full employment and potential GDP||Plein emploi et PIB potentiel
+Equilibrium employment is full employment. The real GDP produced by the full-employment quantity of labor is potential GDP.||L'emploi d'équilibre est le plein emploi. Le PIB réel produit par la quantité de travail de plein emploi est le PIB potentiel.
+Effects of an income tax||Effets d'un impôt sur le revenu
+The supply of labor decreases, because the tax decreases the after-tax wage rate (and the incentive to work).||L'offre de travail diminue, car l'impôt réduit le salaire net d'impôt (et l'incitation à travailler).
+The before-tax real wage rate rises, but the after-tax real wage rate falls.||Le salaire réel avant impôt augmente, mais le salaire réel après impôt baisse.
+The quantity of labor employed decreases.||La quantité de travail employée diminue.
+When the quantity of labor employed decreases, potential GDP decreases: the supply-side effect of a rise in the income tax decreases potential GDP and decreases aggregate supply.||Quand la quantité de travail employée diminue, le PIB potentiel diminue : l'effet d'offre d'une hausse de l'impôt sur le revenu réduit le PIB potentiel et l'offre globale.
+The gap created between the before-tax and after-tax wage rates is called the tax wedge.||L'écart créé entre le salaire avant impôt et le salaire après impôt s'appelle le coin fiscal.
+The tax wedge||Le coin fiscal
+The tax wedge is the gap between the before-tax and after-tax wage rates. It can be measured as the share of the labor cost that goes to taxes and social contributions.||Le coin fiscal est l'écart entre le salaire avant impôt et le salaire après impôt. On peut le mesurer comme la part du coût du travail qui part en impôts et en cotisations sociales.
+Tax wedge||Coin fiscal
+(labor cost − net pay) / labor cost × 100||(coût du travail − salaire net) / coût du travail × 100
+An employer spends €35,000 a year on an employee, who receives €20,000 after taxes and social contributions||Un employeur dépense €35,000 par an pour un salarié, qui reçoit €20,000 après impôts et cotisations sociales
+Tax wedge = (35,000 − 20,000) / 35,000 × 100 = 42.9%||Coin fiscal = (35,000 − 20,000) / 35,000 × 100 = 42.9%
+So||Donc
+42.9% of the total labor cost goes to taxes and contributions||42.9% du coût total du travail part en impôts et en cotisations
+Taxes on consumption||Taxes sur la consommation
+Taxes on consumption expenditure add to the tax wedge: a tax on consumption raises the prices paid for goods and services, which is equivalent to a cut in the real wage rate.||Les taxes sur la consommation s'ajoutent au coin fiscal : une taxe sur la consommation relève les prix payés pour les biens et services, ce qui équivaut à une baisse du salaire réel.
+If the income tax rate is 25 percent and the tax rate on consumption expenditure is 10 percent, a dollar earned buys only 65 cents' worth of goods and services. The tax wedge is then 35 percent (the income tax rate plus the tax on consumption expenditure).||Si le taux de l'impôt sur le revenu est de 25% et celui de la taxe sur la consommation de 10%, un dollar gagné n'achète que 65 cents de biens et services. Le coin fiscal est alors de 35% (le taux de l'impôt sur le revenu plus la taxe sur la consommation).
+Tax revenues and the Laffer curve||Recettes fiscales et courbe de Laffer
+The relationship between the tax rate and the amount of tax revenue collected is called the Laffer curve.||La relation entre le taux d'imposition et le montant des recettes fiscales collectées s'appelle la courbe de Laffer.
+At the tax rate T*, tax revenue is maximised.||Au taux d'imposition T*, les recettes fiscales sont maximales.
+For a tax rate below T*, a rise in the tax rate increases tax revenue.||Pour un taux inférieur à T*, une hausse du taux augmente les recettes fiscales.
+For a tax rate above T*, a rise in the tax rate decreases tax revenue.||Pour un taux supérieur à T*, une hausse du taux diminue les recettes fiscales.
+Fiscal stimulus: automatic and discretionary||Relance budgétaire : automatique et discrétionnaire
+A fiscal stimulus is the use of fiscal policy to increase production and employment. It can be either automatic or discretionary.||Une relance budgétaire est l'usage de la politique budgétaire pour augmenter la production et l'emploi. Elle peut être automatique ou discrétionnaire.
+Automatic fiscal policy is a fiscal policy action triggered by the state of the economy with no government action.||La politique budgétaire automatique est une action budgétaire déclenchée par l'état de l'économie, sans action du gouvernement.
+Discretionary fiscal policy is a policy action that is initiated by the government.||La politique budgétaire discrétionnaire est une action décidée par le gouvernement.
+Automatic changes in the budget||Les variations automatiques du budget
+Two items in the government budget change automatically in response to the state of the economy:||Deux postes du budget de l'État varient automatiquement selon l'état de l'économie :
+Tax revenues: the government sets the tax rates, but the tax dollars people pay depend on rates and incomes, and incomes vary with real GDP. When real GDP increases in an expansion, tax revenues increase; when it decreases in a recession, they decrease.||Les recettes fiscales : l'État fixe les taux, mais les impôts payés dépendent des taux et des revenus, et les revenus varient avec le PIB réel. Quand le PIB réel augmente en expansion, les recettes fiscales augmentent ; quand il baisse en récession, elles baissent.
+Needs-tested spending: government expenditures for programs that pass a needs test, such as unemployment benefits. In an expansion, unemployment falls, so needs-tested spending decreases; in a recession, unemployment rises, so it increases.||Les dépenses sous condition de ressources : dépenses publiques pour des programmes qui passent un test de ressources, comme les allocations chômage. En expansion, le chômage baisse, donc ces dépenses diminuent ; en récession, le chômage monte, donc elles augmentent.
+In a recession, receipts decrease and outlays increase: the budget provides an automatic stimulus that helps shrink the recessionary gap (for example, a progressive taxation structure and unemployment insurance). In a boom, receipts increase and outlays decrease: the budget provides automatic restraint that helps shrink the inflationary gap.||En récession, les recettes diminuent et les dépenses augmentent : le budget apporte une relance automatique qui aide à réduire l'écart récessionniste (par exemple une fiscalité progressive et l'assurance chômage). En période de boom, les recettes augmentent et les dépenses diminuent : le budget apporte une retenue automatique qui aide à réduire l'écart inflationniste.
+Cyclical and structural balance||Solde conjoncturel et structurel
+The structural surplus or deficit is the budget balance that would occur if the economy were at full employment and real GDP were equal to potential GDP.||L'excédent ou le déficit structurel est le solde budgétaire qui existerait si l'économie était au plein emploi et si le PIB réel était égal au PIB potentiel.
+The cyclical surplus or deficit is the actual surplus or deficit minus the structural surplus or deficit. It is the surplus or deficit that occurs purely because real GDP does not equal potential GDP.||L'excédent ou le déficit conjoncturel est l'excédent ou le déficit effectif moins l'excédent ou le déficit structurel. C'est l'excédent ou le déficit qui apparaît uniquement parce que le PIB réel n'est pas égal au PIB potentiel.
+Examples, with potential GDP at $20 trillion:||Exemples, avec un PIB potentiel de 20,000 milliards de dollars :
+Budget||Budget
+Real GDP $19 trillion||PIB réel de 19,000 milliards de dollars
+A cyclical deficit||Un déficit conjoncturel
+Real GDP $21 trillion||PIB réel de 21,000 milliards de dollars
+A cyclical surplus||Un excédent conjoncturel
+Real GDP and potential GDP both $19 trillion||PIB réel et PIB potentiel tous deux de 19,000 milliards de dollars
+A structural deficit||Un déficit structurel
+Real GDP and potential GDP both $20 trillion||PIB réel et PIB potentiel tous deux de 20,000 milliards de dollars
+A balanced budget||Un budget équilibré
+Real GDP and potential GDP both $21 trillion||PIB réel et PIB potentiel tous deux de 21,000 milliards de dollars
+A structural surplus||Un excédent structurel
+In 2020, the US budget deficit was $3.13 trillion. The gap between the structural deficit and the actual deficit is the cyclical deficit.||En 2020, le déficit budgétaire américain était de 3,130 milliards de dollars. L'écart entre le déficit structurel et le déficit effectif est le déficit conjoncturel.
+Discretionary stimulus and the multipliers||Relance discrétionnaire et multiplicateurs
+Most discretionary fiscal stimulus focuses on its effects on aggregate demand. Changes in government expenditure and taxes change aggregate demand and have multiplier effects. The two main fiscal multipliers are the government expenditure multiplier and the tax multiplier.||La plupart des relances budgétaires discrétionnaires visent leurs effets sur la demande globale. Les variations des dépenses publiques et des impôts modifient la demande globale et ont des effets multiplicateurs. Les deux principaux multiplicateurs budgétaires sont le multiplicateur des dépenses publiques et le multiplicateur fiscal.
+The government expenditure multiplier||Le multiplicateur des dépenses publiques
+If government expenditure rises by ΔG, the planned-expenditure schedule shifts upward by ΔG. An increase in government purchases leads to an even greater increase in income: ΔY is larger than ΔG. The ratio ΔY / ΔG is the expenditure multiplier. It tells us how much income rises in response to a $1 increase in government purchases, and it is always larger than 1.||Si les dépenses publiques augmentent de ΔG, la courbe de dépenses prévues se déplace vers le haut de ΔG. Une hausse des achats publics entraîne une hausse encore plus grande du revenu : ΔY est supérieur à ΔG. Le rapport ΔY / ΔG est le multiplicateur de dépenses. Il indique de combien le revenu augmente pour 1 $ de hausse des achats publics, et il est toujours supérieur à 1.
+MPC is the marginal propensity to consume (the c of chapter 3).||La PMC est la propension marginale à consommer (le c du chapitre 3).
+Government expenditure multiplier||Multiplicateur des dépenses publiques
+ΔY / ΔG = 1 / (1 − MPC)||ΔY / ΔG = 1 / (1 − PMC)
+Government spending on new infrastructure: $10 million, MPC = 0.8||Dépenses publiques dans de nouvelles infrastructures : 10 millions de dollars, PMC = 0.8
+Workers receive $10 million and spend $8 million, which becomes $8 million of wages again, and so on||Les travailleurs reçoivent 10 millions de dollars et en dépensent 8 millions, qui redeviennent 8 millions de salaires, et ainsi de suite
+The tax multiplier||Le multiplicateur fiscal
+The tax multiplier is the quantitative effect of a change in taxes on aggregate demand. A decrease in taxes of ΔT raises planned expenditure by MPC × ΔT for any given level of income. The demand-side effects of a tax cut are likely to be smaller than an equivalent increase in government expenditure.||Le multiplicateur fiscal est l'effet quantitatif d'une variation des impôts sur la demande globale. Une baisse d'impôts de ΔT augmente les dépenses prévues de PMC × ΔT pour un niveau de revenu donné. Les effets sur la demande d'une baisse d'impôts sont probablement plus faibles que ceux d'une hausse équivalente des dépenses publiques.
+Tax multiplier||Multiplicateur fiscal
+ΔY / ΔT = − MPC / (1 − MPC)||ΔY / ΔT = − PMC / (1 − PMC)
+A government cuts taxes by $10 million, MPC = 0.8||Un gouvernement baisse les impôts de 10 millions de dollars, PMC = 0.8
+Tax multiplier = −0.8 / (1 − 0.8) = −4||Multiplicateur fiscal = −0.8 / (1 − 0.8) = −4
+The effect on income||L'effet sur le revenu
+ΔY = −4 × (−10) = +$40 million||ΔY = −4 × (−10) = +40 millions de dollars
+The government spending multiplier is greater than the tax multiplier: government spending directly injects money into the economy, causing an immediate increase in aggregate demand. A tax cut raises disposable income, but its impact on demand is weaker because of potential savings, debt repayment or other uses of the tax savings that do not lead to immediate consumption. Government spending is therefore typically seen as a more effective tool for stimulating the economy, especially in the short run.||Le multiplicateur des dépenses publiques est supérieur au multiplicateur fiscal : les dépenses publiques injectent directement de l'argent dans l'économie, ce qui accroît immédiatement la demande globale. Une baisse d'impôts augmente le revenu disponible, mais son effet sur la demande est plus faible à cause de l'épargne éventuelle, du remboursement de dettes ou d'autres usages des économies d'impôt qui n'entraînent pas de consommation immédiate. Les dépenses publiques sont donc généralement vues comme un outil plus efficace pour relancer l'économie, surtout à court terme.
+Fiscal policy and long-term effects||Politique budgétaire et effets à long terme
+In the long run, fiscal policy can have lasting effects on economic performance, especially when persistent budget deficits increase public debt.||À long terme, la politique budgétaire peut avoir des effets durables sur la performance économique, surtout quand des déficits budgétaires persistants font monter la dette publique.
+Investment gradually slows down: higher interest rates make borrowing more expensive, reducing the number of profitable investment projects.||L'investissement ralentit progressivement : des taux d'intérêt plus élevés renchérissent l'emprunt et réduisent le nombre de projets d'investissement rentables.
+Physical capital accumulates more slowly: weaker investment limits the growth of the economy's capital stock over time.||Le capital physique s'accumule plus lentement : un investissement plus faible limite la croissance du stock de capital de l'économie au fil du temps.
+Production grows at a slower pace: slower capital accumulation reduces firms' productive capacity and weakens long-term economic expansion.||La production croît plus lentement : une accumulation de capital plus lente réduit la capacité de production des entreprises et affaiblit l'expansion économique à long terme.
+Persistent budget deficits may reduce long-term economic growth by discouraging investment and slowing capital accumulation.||Des déficits budgétaires persistants peuvent réduire la croissance économique à long terme en décourageant l'investissement et en ralentissant l'accumulation de capital.
+Public debt challenges||Les défis de la dette publique
+When governments finance spending through borrowing, public debt increases. High levels of public debt may create several economic challenges:||Quand les États financent leurs dépenses par l'emprunt, la dette publique augmente. Un niveau élevé de dette publique peut créer plusieurs difficultés économiques :
+Higher debt servicing costs: governments must devote a larger share of tax revenues to paying interest.||Un coût du service de la dette plus élevé : les États doivent consacrer une plus grande part des recettes fiscales au paiement des intérêts.
+The crowding-out effect: government borrowing can reduce the availability of funds for private investment and push interest rates upward.||L'effet d'éviction : l'emprunt public peut réduire les fonds disponibles pour l'investissement privé et pousser les taux d'intérêt à la hausse.
+Reduced fiscal flexibility: highly indebted governments have less room to respond to future recessions or unexpected crises.||Une marge de manœuvre budgétaire réduite : les États très endettés ont moins de latitude pour réagir aux récessions futures ou aux crises imprévues.
+An intergenerational burden: future taxpayers may face higher taxes or lower public spending to finance today's debt.||Une charge intergénérationnelle : les contribuables futurs peuvent faire face à des impôts plus élevés ou à des dépenses publiques plus faibles pour financer la dette d'aujourd'hui.
+While borrowing can support the economy in the short run, excessive public debt may constrain future economic growth and policy choices.||Si l'emprunt peut soutenir l'économie à court terme, une dette publique excessive peut limiter la croissance économique et les choix de politique futurs.
+Debt sustainability||Soutenabilité de la dette
+A country's debt remains sustainable when economic growth is strong enough to support future debt repayments. Governments can improve debt sustainability by:||La dette d'un pays reste soutenable quand la croissance économique est assez forte pour supporter les remboursements futurs. Les États peuvent améliorer la soutenabilité de la dette en :
+encouraging economic growth through investment in infrastructure, education and innovation;||encourageant la croissance économique par l'investissement dans les infrastructures, l'éducation et l'innovation ;
+maintaining responsible fiscal policies by limiting persistent structural deficits;||menant des politiques budgétaires responsables, en limitant les déficits structurels persistants ;
+improving tax collection while ensuring an efficient allocation of public expenditure;||améliorant la collecte de l'impôt tout en assurant une allocation efficace des dépenses publiques ;
+keeping public debt at a level that maintains investors' confidence and limits financing costs.||maintenant la dette publique à un niveau qui préserve la confiance des investisseurs et limite les coûts de financement.
+Fiscal policy involves a trade-off. In the short run, expansionary fiscal policy can stimulate demand and reduce unemployment. In the long run, persistent deficits may increase public debt, reduce investment and slow economic growth. The challenge for governments is to balance short-term economic stabilisation with long-term fiscal sustainability.||La politique budgétaire suppose un arbitrage. À court terme, une politique budgétaire expansionniste peut stimuler la demande et réduire le chômage. À long terme, des déficits persistants peuvent accroître la dette publique, réduire l'investissement et ralentir la croissance économique. Le défi pour les États est d'équilibrer la stabilisation économique à court terme et la soutenabilité budgétaire à long terme.
+Monetary policy||Politique monétaire
+Monetary policy (MP) is a central instrument of economic regulation. It is implemented by the central bank (CB), whose primary objective is price stability.||La politique monétaire (PM) est un instrument central de régulation économique. Elle est mise en œuvre par la banque centrale (BC), dont l'objectif premier est la stabilité des prix.
+Changes in interest rates influence aggregate demand: the cost of borrowing affects consumption and investment decisions in the short term.||Les variations des taux d'intérêt influencent la demande globale : le coût de l'emprunt affecte les décisions de consommation et d'investissement à court terme.
+The effects vary over time: economic activity is stimulated in the short run, but the impact evolves as the transmission process unfolds.||Les effets varient dans le temps : l'activité économique est stimulée à court terme, mais l'impact évolue au fil de la transmission.
+Several transmission channels and policy instruments are involved: monetary policy operates primarily through interest rates, as well as through various monetary policy tools.||Plusieurs canaux de transmission et instruments de politique sont en jeu : la politique monétaire agit surtout par les taux d'intérêt, ainsi que par divers outils monétaires.
+Monetary policy has limitations, and credibility is essential: its effectiveness depends on the economic environment and on the expectations of households, firms and financial markets.||La politique monétaire a des limites, et la crédibilité est essentielle : son efficacité dépend de la situation économique et des anticipations des ménages, des entreprises et des marchés financiers.
+The transmission mechanism||Le mécanisme de transmission
+To understand how monetary policy affects the economy, we must first examine its transmission mechanism.||Pour comprendre comment la politique monétaire affecte l'économie, il faut d'abord examiner son mécanisme de transmission.
+The central bank adjusts its policy interest rates. These rates determine the cost at which commercial banks can borrow from the central bank.||La banque centrale ajuste ses taux directeurs. Ces taux déterminent le coût auquel les banques commerciales peuvent emprunter à la banque centrale.
+Policy rates influence the cost of credit: changes in policy rates are transmitted to the interest rates charged on loans to households and businesses.||Les taux directeurs influencent le coût du crédit : leurs variations se transmettent aux taux d'intérêt des prêts aux ménages et aux entreprises.
+Economic agents adjust their decisions: changes in borrowing costs affect households' consumption decisions and firms' investment decisions.||Les agents économiques ajustent leurs décisions : les variations du coût de l'emprunt affectent les décisions de consommation des ménages et d'investissement des entreprises.
+Monetary policy uses policy interest rates as its primary instrument to influence overall economic activity through the credit channel.||La politique monétaire utilise les taux directeurs comme principal instrument pour influencer l'activité économique globale par le canal du crédit.
+Short-term effects||Effets à court terme
+Once this mechanism is set in motion, an expansionary monetary policy (or, conversely, a contractionary one) has short-term effects on economic activity.||Une fois ce mécanisme enclenché, une politique monétaire expansionniste (ou, à l'inverse, restrictive) a des effets à court terme sur l'activité économique.
+Lower interest rates stimulate aggregate demand: cheaper borrowing encourages households and firms to take out more loans.||Des taux d'intérêt plus bas stimulent la demande globale : un emprunt moins cher encourage les ménages et les entreprises à contracter davantage de prêts.
+Investment increases: firms take advantage of more favorable financing conditions to undertake new investment projects.||L'investissement augmente : les entreprises profitent de conditions de financement plus favorables pour lancer de nouveaux projets d'investissement.
+Consumption rises: households borrow more and increase their spending on goods and services.||La consommation augmente : les ménages empruntent davantage et dépensent plus en biens et services.
+Under normal economic conditions, expansionary monetary policy has a relatively rapid impact: lower interest rates quickly stimulate aggregate demand through higher consumption and investment.||Dans des conditions économiques normales, une politique monétaire expansionniste a un effet relativement rapide : des taux d'intérêt plus bas stimulent vite la demande globale par une consommation et un investissement plus élevés.
+Long-term effects||Effets à long terme
+Following these initial effects, the economy gradually adjusts and eventually reaches its productive limits.||Après ces premiers effets, l'économie s'ajuste peu à peu et finit par atteindre ses limites productives.
+The economy moves closer to its potential output: production increases until it reaches the economy's productive capacity, determined by the available factors of production (physical capital, labor, etc.).||L'économie se rapproche de sa production potentielle : la production augmente jusqu'à atteindre la capacité productive de l'économie, déterminée par les facteurs de production disponibles (capital physique, travail, etc.).
+Inflationary pressures emerge: excess aggregate demand leads to upward pressure on prices and wages.||Des pressions inflationnistes apparaissent : un excès de demande globale tire les prix et les salaires vers le haut.
+Money is neutral in the long run: the initial monetary stimulus does not have a lasting effect on real output; it primarily affects the overall price level.||La monnaie est neutre à long terme : la stimulation monétaire initiale n'a pas d'effet durable sur la production réelle ; elle agit surtout sur le niveau général des prix.
+The effects of monetary policy on economic activity are temporary. In the long run, changes in monetary policy are reflected mainly in inflation rather than in sustained increases in real output.||Les effets de la politique monétaire sur l'activité économique sont temporaires. À long terme, les changements de politique monétaire se traduisent surtout par de l'inflation plutôt que par une hausse durable de la production réelle.
+Conventional instruments||Instruments conventionnels
+To influence the economy and achieve its objectives, the central bank uses a range of monetary policy instruments.||Pour influencer l'économie et atteindre ses objectifs, la banque centrale utilise toute une gamme d'instruments de politique monétaire.
+Open market operations manage liquidity: the central bank buys or sells government securities to increase or decrease the amount of money circulating in the economy.||Les opérations d'open market gèrent la liquidité : la banque centrale achète ou vend des titres publics pour augmenter ou diminuer la quantité de monnaie en circulation dans l'économie.
+Reserve requirements regulate bank lending: commercial banks are required to hold a proportion of their deposits as reserves at the central bank, which mechanically limits their capacity to create new loans.||Les réserves obligatoires encadrent le crédit bancaire : les banques commerciales doivent détenir une part de leurs dépôts en réserves auprès de la banque centrale, ce qui limite mécaniquement leur capacité à créer de nouveaux prêts.
+These conventional instruments influence both interest rates and the money supply, thereby affecting aggregate demand and, ultimately, overall economic activity.||Ces instruments conventionnels influencent à la fois les taux d'intérêt et la masse monétaire, et donc la demande globale et, en fin de compte, l'activité économique dans son ensemble.
+Example: the ECB and inflation, 2022–2024||Exemple : la BCE et l'inflation, 2022–2024
+Rising inflation prompted a strong response from the European Central Bank (ECB). Faced with persistently high inflation in 2022, the ECB sharply increased its policy interest rate through its main refinancing operations.||La hausse de l'inflation a provoqué une forte réaction de la Banque centrale européenne (BCE). Face à une inflation durablement élevée en 2022, la BCE a fortement relevé son taux directeur par ses opérations principales de refinancement.
+Higher interest rates reduced aggregate demand: households cut back on consumption, while businesses postponed investment as borrowing became more expensive.||Des taux d'intérêt plus élevés ont réduit la demande globale : les ménages ont réduit leur consommation, tandis que les entreprises ont reporté leurs investissements, l'emprunt devenant plus cher.
+The slowdown in aggregate demand helped ease inflationary pressures: lower spending reduced upward pressure on prices across the economy.||Le ralentissement de la demande globale a aidé à atténuer les pressions inflationnistes : une dépense plus faible a réduit la pression à la hausse sur les prix dans toute l'économie.
+Economic growth slowed: the restrictive monetary policy dampened economic activity as higher financing costs weighed on consumption and investment.||La croissance économique a ralenti : la politique monétaire restrictive a freiné l'activité économique, les coûts de financement plus élevés pesant sur la consommation et l'investissement.
+Unconventional instruments||Instruments non conventionnels
+When conventional monetary policy instruments become insufficient, particularly when interest rates approach the zero lower bound, the central bank resorts to unconventional measures.||Quand les instruments conventionnels de politique monétaire deviennent insuffisants, en particulier quand les taux d'intérêt approchent de la borne inférieure zéro, la banque centrale recourt à des mesures non conventionnelles.
+Quantitative easing (QE) increases liquidity: the central bank purchases large quantities of financial assets to inject liquidity into the banking system and support lending and economic activity.||L'assouplissement quantitatif (QE) accroît la liquidité : la banque centrale achète de grandes quantités d'actifs financiers pour injecter de la liquidité dans le système bancaire et soutenir le crédit et l'activité économique.
+Forward guidance shapes expectations: the central bank communicates its intended future path of monetary policy to influence the expectations and decisions of households, businesses and financial markets.||La communication prospective (forward guidance) façonne les anticipations : la banque centrale communique la trajectoire future prévue de sa politique monétaire pour influencer les anticipations et les décisions des ménages, des entreprises et des marchés financiers.
+Targeted refinancing operations provide funding to commercial banks: the central bank offers long-term loans to commercial banks under favorable conditions to encourage lending to the real economy and maintain supportive credit conditions.||Les opérations de refinancement ciblées apportent des financements aux banques commerciales : la banque centrale leur offre des prêts à long terme à des conditions favorables pour encourager le crédit à l'économie réelle et maintenir des conditions de crédit favorables.
+Unconventional monetary policy allows the central bank to stimulate the economy when conventional tools are no longer sufficient, particularly when policy interest rates can no longer be reduced significantly.||La politique monétaire non conventionnelle permet à la banque centrale de stimuler l'économie quand les outils conventionnels ne suffisent plus, en particulier quand les taux directeurs ne peuvent plus être sensiblement baissés.
+The limits of monetary policy||Les limites de la politique monétaire
+Despite the wide range of instruments available, the effectiveness of monetary policy depends heavily on the economic environment, the behavior of economic agents and the time required for policy transmission.||Malgré la grande diversité des instruments disponibles, l'efficacité de la politique monétaire dépend fortement de la situation économique, du comportement des agents économiques et du temps nécessaire à la transmission de la politique.
+A liquidity trap can reduce its effectiveness: when interest rates are already very low, pessimistic expectations may lead households and firms to hold cash rather than borrow, invest or spend.||Une trappe à liquidité peut réduire son efficacité : quand les taux d'intérêt sont déjà très bas, des anticipations pessimistes peuvent pousser les ménages et les entreprises à garder du cash plutôt qu'à emprunter, investir ou dépenser.
+Economic agents' expectations can weaken it: if households and businesses fear a future recession, they may reduce consumption and investment despite favorable borrowing conditions.||Les anticipations des agents économiques peuvent l'affaiblir : si les ménages et les entreprises craignent une récession future, ils peuvent réduire leur consommation et leur investissement malgré des conditions d'emprunt favorables.
+It operates with transmission lags: decisions taken by the central bank typically take several months to be fully transmitted to the real economy through the banking system, financial markets and spending decisions.||Elle agit avec des délais de transmission : les décisions de la banque centrale mettent généralement plusieurs mois à se transmettre pleinement à l'économie réelle par le système bancaire, les marchés financiers et les décisions de dépense.
+Ultimately, the effectiveness of monetary policy is constrained by market pessimism and transmission lags.||En définitive, l'efficacité de la politique monétaire est limitée par le pessimisme des marchés et par les délais de transmission.
+Example: low rates and weak growth, 2007–2015||Exemple : taux bas et croissance faible, 2007–2015
+Following the Global Financial Crisis, central banks sharply reduced policy interest rates to historically low levels in an effort to stimulate economic activity.||Après la crise financière mondiale, les banques centrales ont fortement baissé leurs taux directeurs, à des niveaux historiquement bas, pour stimuler l'activité économique.
+Despite these measures, economic growth remained persistently weak. Between 2007 and 2015, average GDP growth in the euro area was only around 0.5% per year, and GDP contracted again in 2012–2013, despite highly accommodative monetary conditions. Households and businesses remained reluctant to consume and invest, even though borrowing costs were exceptionally low.||Malgré ces mesures, la croissance économique est restée durablement faible. Entre 2007 et 2015, la croissance moyenne du PIB de la zone euro n'a été que d'environ 0.5% par an, et le PIB s'est de nouveau contracté en 2012–2013, malgré des conditions monétaires très accommodantes. Les ménages et les entreprises sont restés réticents à consommer et à investir, alors que les coûts d'emprunt étaient exceptionnellement bas.
+When confidence is low, reducing interest rates alone may not be sufficient to restore economic growth.||Quand la confiance est faible, baisser les taux d'intérêt ne suffit peut-être pas à relancer la croissance économique.
+Fiscal and monetary policy: key takeaways||Politiques budgétaire et monétaire : l'essentiel
+The transmission channels differ: fiscal policy influences the economy directly through government spending and taxation, whereas monetary policy operates indirectly by affecting the cost of borrowing and credit conditions.||Les canaux de transmission diffèrent : la politique budgétaire influence l'économie directement par les dépenses publiques et la fiscalité, tandis que la politique monétaire agit indirectement en affectant le coût de l'emprunt et les conditions de crédit.
+The stimulus is primarily a short-term effect: both temporarily support economic activity by stimulating consumption and investment, the main components of aggregate demand.||La relance est surtout un effet à court terme : toutes deux soutiennent temporairement l'activité économique en stimulant la consommation et l'investissement, principales composantes de la demande globale.
+Their effectiveness is constrained by structural factors: rising public debt, pessimistic expectations among households and firms, and the time lags involved in policy transmission.||Leur efficacité est limitée par des facteurs structurels : la hausse de la dette publique, les anticipations pessimistes des ménages et des entreprises, et les délais de transmission des politiques.
+In the long run, real factors determine economic growth: activity depends on the quantity and productivity of the factors of production. Fiscal policy is constrained by public debt sustainability, while monetary policy is constrained by inflationary pressures and the long-run neutrality of money.||À long terme, ce sont des facteurs réels qui déterminent la croissance économique : l'activité dépend de la quantité et de la productivité des facteurs de production. La politique budgétaire est limitée par la soutenabilité de la dette publique, tandis que la politique monétaire l'est par les pressions inflationnistes et la neutralité de la monnaie à long terme.
+A person without paid employment who is able to work, wishes to, is available and is actively seeking work, to receive an income and be integrated into society.||Une personne sans emploi rémunéré qui est capable de travailler, souhaite le faire, est disponible et cherche activement un emploi, pour obtenir un revenu et s'intégrer dans la société.
+It means lost incomes and production (benefits do not fully replace wages) and a loss of human capital.||Cela signifie une perte de revenus et de production (les allocations ne remplacent pas entièrement les salaires) et une perte de capital humain.
+People aged 16 and older who are not in jail or hospital.||Les personnes de 16 ans et plus qui ne sont ni en prison ni à l'hôpital.
+The working-age people who are employed or unemployed (looking for a job).||Les personnes en âge de travailler qui sont en emploi ou au chômage (à la recherche d'un emploi).
+Who is not in the labor force?||Qui est hors de la population active ?
+Students, retired people and people not seeking work.||Les étudiants, les retraités et les personnes qui ne cherchent pas d'emploi.
+Eurostat: who is unemployed?||Eurostat : qui est chômeur ?
+Persons aged 15 to 74 who are not employed, available to start within two weeks, and actively seeking work.||Les personnes de 15 à 74 ans sans emploi, disponibles pour commencer dans les deux semaines et à la recherche active d'un emploi.
+Unemployed ÷ labor force × 100.||Chômeurs ÷ population active × 100.
+Employment ÷ working-age population × 100.||Emploi ÷ population en âge de travailler × 100.
+Labor force ÷ working-age population × 100.||Population active ÷ population en âge de travailler × 100.
+The US labor force, May 2021||La population active américaine, mai 2021
+Population 331 million, working-age population 261, labor force 161, employed 152, unemployed 9.||Population 331 millions, population en âge de travailler 261, population active 161, en emploi 152, chômeurs 9.
+US unemployment rate in 2010||Taux de chômage américain en 2010
+14.6 million unemployed ÷ 153.7 million in the labor force = 9.5%.||14.6 millions de chômeurs ÷ 153.7 millions d'actifs = 9.5%.
+The unemployment rate in a recession||Le taux de chômage en récession
+It increases in a recession and reaches its peak value after the recession ends.||Il augmente pendant une récession et atteint son sommet après la fin de la récession.
+Frictional, structural and cyclical.||Frictionnel, structurel et conjoncturel.
+A normal rotation of labor: people between jobs, or supply and demand that do not match at once for lack of information.||Une rotation normale de la main-d'œuvre : des personnes entre deux emplois, ou une offre et une demande qui ne se rencontrent pas tout de suite faute d'information.
+The structure of the economy changes: demand, required qualifications or technology change, or industries are seasonal.||La structure de l'économie change : la demande, les qualifications requises ou la technologie évoluent, ou les industries sont saisonnières.
+Caused by a recession: actual growth is below potential growth because of insufficient spending (a deficiency in global demand).||Causé par une récession : la croissance effective est inférieure à la croissance potentielle à cause d'une dépense insuffisante (une insuffisance de la demande globale).
+Natural unemployment||Chômage naturel
+Frictional unemployment + structural unemployment.||Chômage frictionnel + chômage structurel.
+Passive employment policies||Politiques passives de l'emploi
+Social support for the unemployed by paying compensation.||Un soutien social aux chômeurs par le versement d'une indemnisation.
+Active employment policies||Politiques actives de l'emploi
+They act on labor supply (training, information, advice, employment bonus) and on labor demand (subsidies, subsidized public jobs, exemptions from contributions).||Elles agissent sur l'offre de travail (formation, information, conseil, prime à l'emploi) et sur la demande de travail (aides, emplois publics aidés, exonérations de cotisations).
+The classical view of labor||La vision classique du travail
+A commodity like any other, traded on a market like any other: the wage balances labor supply (households) and demand (businesses).||Une marchandise comme une autre, échangée sur un marché comme un autre : le salaire équilibre l'offre de travail (les ménages) et la demande (les entreprises).
+Labor supply in the classical model||L'offre de travail dans le modèle classique
+It increases with the wage.||Elle augmente avec le salaire.
+Labor demand in the classical model||La demande de travail dans le modèle classique
+It decreases as the wage rises.||Elle diminue quand le salaire augmente.
+Equilibrium of the classical labor market||Équilibre du marché du travail classique
+Full employment.||Le plein emploi.
+Some jobseekers, prepared to work at the wage w₁, prefer to remain idle when the wage falls to w₂.||Certains demandeurs d'emploi, prêts à travailler au salaire w₁, préfèrent rester inactifs quand le salaire tombe à w₂.
+What kinds of unemployment do liberals accept?||Quelles formes de chômage les libéraux admettent-ils ?
+Only voluntary or frictional unemployment.||Seulement le chômage volontaire ou frictionnel.
+Why is there massive unemployment for liberals?||Pourquoi y a-t-il un chômage massif pour les libéraux ?
+Unions and/or governments prevent wages from playing their role as an adjustment variable.||Les syndicats et/ou les gouvernements empêchent les salaires de jouer leur rôle de variable d'ajustement.
+Classical employment policies||Politiques classiques de l'emploi
+Lower the cost of labor: reduce wages (in particular the minimum wage, if it is above the equilibrium wage) or lower employers' contributions.||Baisser le coût du travail : réduire les salaires (en particulier le salaire minimum, s'il est supérieur au salaire d'équilibre) ou baisser les cotisations patronales.
+Keynes and the crisis of '29||Keynes et la crise de 29
+Massive involuntary unemployment, explained by the weakness of demand, not by excessive labor costs.||Un chômage involontaire massif, expliqué par la faiblesse de la demande et non par un coût du travail excessif.
+What sets employment for Keynes?||Qu'est-ce qui fixe l'emploi pour Keynes ?
+Effective demand determines the level of production, which sets the level of employment. Wages are set afterwards.||La demande effective détermine le niveau de production, qui fixe le niveau de l'emploi. Les salaires sont fixés ensuite.
+The output of the effective equilibrium (Y₁) is below the full-employment output (Y_fe).||La production de l'équilibre effectif (Y₁) est inférieure à la production de plein emploi (Y_fe).
+Underemployment equilibrium||Équilibre de sous-emploi
+A situation where effective demand is insufficient to ensure full employment.||Une situation où la demande effective est insuffisante pour assurer le plein emploi.
+More C, I or G → more global demand → more production → more demand for labor → lower unemployment.||Plus de C, de I ou de G → plus de demande globale → plus de production → plus de demande de travail → moins de chômage.
+Why would a fall in wages backfire (Keynes)?||Pourquoi une baisse des salaires se retournerait-elle contre l'objectif (Keynes) ?
+It lowers consumption and effective demand, so unemployment increases.||Elle réduit la consommation et la demande effective, donc le chômage augmente.
+Lower taxes (more disposable income), raise the minimum wage, redistribute larger allowances.||Baisser les impôts (plus de revenu disponible), augmenter le salaire minimum, redistribuer des allocations plus élevées.
+The three main causes of unemployment||Les trois grandes causes du chômage
+Excessive labor costs; an insufficient level of activity (lack of demand); a mismatch between qualifications and job needs.||Un coût du travail excessif ; un niveau d'activité insuffisant (manque de demande) ; un décalage entre les qualifications et les besoins en emplois.
+The two purposes of the government budget||Les deux buts du budget de l'État
+To finance government programs and activities, and to achieve macroeconomic objectives.||Financer les programmes et les activités de l'État, et atteindre des objectifs macroéconomiques.
+Fiscal policy||Politique budgétaire
+The use of the government budget to achieve macroeconomic objectives: full employment, sustained growth, price stability.||L'usage du budget de l'État pour atteindre des objectifs macroéconomiques : plein emploi, croissance soutenue, stabilité des prix.
+Main government receipts||Principales recettes de l'État
+Personal income taxes, corporate income taxes and indirect taxes (such as VAT).||L'impôt sur le revenu des personnes, l'impôt sur les sociétés et les impôts indirects (comme la TVA).
+Main government expenses||Principales dépenses de l'État
+Transfer payments, wages of public servants, expenditure on goods and services, and debt interest.||Les transferts, les salaires des fonctionnaires, les dépenses en biens et services, et les intérêts de la dette.
+Receipts − expenses (outlays).||Recettes − dépenses (sorties).
+Budget surplus, deficit, balanced budget||Excédent, déficit, budget équilibré
+Receipts > expenses; receipts < expenses; receipts = expenses.||Recettes > dépenses ; recettes < dépenses ; recettes = dépenses.
+The total amount the government has borrowed: the sum of past deficits minus past surpluses.||Le montant total que l'État a emprunté : la somme des déficits passés moins les excédents passés.
+Potential GDP||PIB potentiel
+The real GDP produced by the full-employment quantity of labor.||Le PIB réel produit par la quantité de travail de plein emploi.
+Effect of an income tax on labor||Effet d'un impôt sur le revenu sur le travail
+Labor supply falls (lower after-tax wage), employment falls, so potential GDP and aggregate supply fall.||L'offre de travail baisse (salaire après impôt plus faible), l'emploi baisse, donc le PIB potentiel et l'offre globale baissent.
+The gap between the before-tax and after-tax wage rates.||L'écart entre le salaire avant impôt et le salaire après impôt.
+Tax wedge, with €35,000 of labor cost and €20,000 of net pay||Coin fiscal, avec €35,000 de coût du travail et €20,000 de salaire net
+Taxes on consumption and the tax wedge||Taxes sur la consommation et coin fiscal
+They raise prices, which is equivalent to a cut in the real wage: income tax 25% + consumption tax 10% gives a wedge of 35%.||Elles font monter les prix, ce qui équivaut à une baisse du salaire réel : impôt sur le revenu de 25% + taxe sur la consommation de 10% donnent un coin de 35%.
+Laffer curve||Courbe de Laffer
+The relationship between the tax rate and the tax revenue collected.||La relation entre le taux d'imposition et les recettes fiscales collectées.
+Laffer curve: T*||Courbe de Laffer : T*
+The tax rate that maximises revenue. Below T* a rise in the rate increases revenue; above T* it decreases it.||Le taux d'imposition qui maximise les recettes. Sous T*, une hausse du taux augmente les recettes ; au-dessus de T*, elle les diminue.
+Fiscal stimulus||Relance budgétaire
+The use of fiscal policy to increase production and employment: automatic or discretionary.||L'usage de la politique budgétaire pour augmenter la production et l'emploi : automatique ou discrétionnaire.
+Automatic fiscal policy||Politique budgétaire automatique
+Triggered by the state of the economy, with no government action.||Déclenchée par l'état de l'économie, sans action du gouvernement.
+Discretionary fiscal policy||Politique budgétaire discrétionnaire
+A policy action initiated by the government.||Une action de politique décidée par le gouvernement.
+The two items that change automatically||Les deux postes qui varient automatiquement
+Tax revenues and needs-tested spending.||Les recettes fiscales et les dépenses sous condition de ressources.
+The budget in a recession||Le budget en récession
+Receipts fall and outlays rise: an automatic stimulus that helps shrink the recessionary gap.||Les recettes baissent et les dépenses augmentent : une relance automatique qui aide à réduire l'écart récessionniste.
+The budget in a boom||Le budget en période de boom
+Receipts rise and outlays fall: automatic restraint that helps shrink the inflationary gap.||Les recettes augmentent et les dépenses baissent : une retenue automatique qui aide à réduire l'écart inflationniste.
+Structural surplus or deficit||Excédent ou déficit structurel
+The budget balance that would occur at full employment, with real GDP equal to potential GDP.||Le solde budgétaire qui existerait au plein emploi, avec un PIB réel égal au PIB potentiel.
+Cyclical surplus or deficit||Excédent ou déficit conjoncturel
+The actual balance minus the structural balance: it occurs only because real GDP does not equal potential GDP.||Le solde effectif moins le solde structurel : il n'existe que parce que le PIB réel n'est pas égal au PIB potentiel.
+ΔY / ΔG = 1 / (1 − MPC), always larger than 1.||ΔY / ΔG = 1 / (1 − PMC), toujours supérieur à 1.
+ΔY / ΔT = − MPC / (1 − MPC).||ΔY / ΔT = − PMC / (1 − PMC).
+Multipliers with MPC = 0.8||Multiplicateurs avec PMC = 0.8
+Government expenditure: 5. Tax: −4.||Dépenses publiques : 5. Impôts : −4.
+Why is the spending multiplier larger than the tax multiplier?||Pourquoi le multiplicateur des dépenses est-il plus grand que le multiplicateur fiscal ?
+Spending injects money directly; part of a tax cut is saved, used to repay debt or otherwise not spent at once.||Les dépenses injectent directement de l'argent ; une partie d'une baisse d'impôts est épargnée, sert à rembourser des dettes ou n'est pas dépensée tout de suite.
+Long-term effect of persistent deficits||Effet à long terme des déficits persistants
+Higher interest rates slow investment and capital accumulation, so growth is slower.||Des taux d'intérêt plus élevés freinent l'investissement et l'accumulation de capital, donc la croissance est plus lente.
+Crowding-out effect||Effet d'éviction
+Government borrowing reduces the funds available for private investment and pushes interest rates up.||L'emprunt public réduit les fonds disponibles pour l'investissement privé et fait monter les taux d'intérêt.
+Challenges of high public debt||Difficultés d'une dette publique élevée
+Higher debt servicing costs, crowding out, less fiscal flexibility, an intergenerational burden.||Coût du service de la dette plus élevé, éviction, moindre marge de manœuvre budgétaire, charge intergénérationnelle.
+When is debt sustainable?||Quand la dette est-elle soutenable ?
+When economic growth is strong enough to support future debt repayments.||Quand la croissance économique est assez forte pour supporter les remboursements futurs.
+The fiscal trade-off||L'arbitrage budgétaire
+Short run: expansionary policy stimulates demand and cuts unemployment. Long run: persistent deficits raise debt, reduce investment and slow growth.||À court terme : une politique expansionniste stimule la demande et réduit le chômage. À long terme : des déficits persistants font monter la dette, réduisent l'investissement et ralentissent la croissance.
+Implemented by the central bank, whose primary objective is price stability; it operates mainly through interest rates.||Mise en œuvre par la banque centrale, dont l'objectif premier est la stabilité des prix ; elle agit surtout par les taux d'intérêt.
+Transmission mechanism||Mécanisme de transmission
+Policy rates → cost of credit for households and firms → consumption and investment decisions.||Taux directeurs → coût du crédit pour les ménages et les entreprises → décisions de consommation et d'investissement.
+Short-term effect of lower interest rates||Effet à court terme de taux d'intérêt plus bas
+Aggregate demand rises: more loans, more investment and more consumption.||La demande globale augmente : plus de prêts, plus d'investissement et plus de consommation.
+Long-term effect of monetary policy||Effet à long terme de la politique monétaire
+The economy reaches its potential output, inflationary pressures emerge, and money is neutral: the effect falls on prices, not real output.||L'économie atteint sa production potentielle, des pressions inflationnistes apparaissent, et la monnaie est neutre : l'effet porte sur les prix, pas sur la production réelle.
+Open market operations||Opérations d'open market
+The central bank buys or sells government securities to increase or decrease the money in circulation.||La banque centrale achète ou vend des titres publics pour augmenter ou diminuer la monnaie en circulation.
+Reserve requirements||Réserves obligatoires
+Banks must hold a share of their deposits as reserves at the central bank, which limits their capacity to create loans.||Les banques doivent détenir une part de leurs dépôts en réserves auprès de la banque centrale, ce qui limite leur capacité à créer des prêts.
+The ECB in 2022–2024||La BCE en 2022–2024
+Faced with high inflation, it sharply raised its policy rate: demand and growth slowed and inflationary pressures eased.||Face à une forte inflation, elle a fortement relevé son taux directeur : la demande et la croissance ont ralenti et les pressions inflationnistes se sont atténuées.
+When are unconventional instruments used?||Quand utilise-t-on les instruments non conventionnels ?
+When conventional tools are insufficient, particularly near the zero lower bound.||Quand les outils conventionnels ne suffisent pas, en particulier près de la borne inférieure zéro.
+Quantitative easing (QE)||Assouplissement quantitatif (QE)
+The central bank buys large quantities of financial assets to inject liquidity into the banking system.||La banque centrale achète de grandes quantités d'actifs financiers pour injecter de la liquidité dans le système bancaire.
+Forward guidance||Communication prospective (forward guidance)
+The central bank communicates its intended future path of policy to shape expectations.||La banque centrale communique la trajectoire future prévue de sa politique pour façonner les anticipations.
+Targeted refinancing operations||Opérations de refinancement ciblées
+Long-term loans to commercial banks under favorable conditions, to encourage lending to the real economy.||Des prêts à long terme aux banques commerciales à des conditions favorables, pour encourager le crédit à l'économie réelle.
+Liquidity trap||Trappe à liquidité
+Rates are already very low and pessimism leads agents to hold cash rather than borrow, invest or spend.||Les taux sont déjà très bas et le pessimisme pousse les agents à garder du cash plutôt qu'à emprunter, investir ou dépenser.
+Limits of monetary policy||Limites de la politique monétaire
+A liquidity trap, agents' expectations, and transmission lags of several months.||Une trappe à liquidité, les anticipations des agents et des délais de transmission de plusieurs mois.
+Euro area, 2007–2015||Zone euro, 2007–2015
+Policy rates were historically low, yet growth averaged only about 0.5% a year: low confidence limits monetary policy.||Les taux directeurs étaient historiquement bas, et pourtant la croissance n'a été que d'environ 0.5% par an : une faible confiance limite la politique monétaire.
+Fiscal vs monetary policy: the channel||Politiques budgétaire et monétaire : le canal
+Fiscal policy acts directly (spending and taxes); monetary policy acts indirectly (the cost of borrowing and credit).||La politique budgétaire agit directement (dépenses et impôts) ; la politique monétaire agit indirectement (le coût de l'emprunt et le crédit).
+What determines growth in the long run?||Qu'est-ce qui détermine la croissance à long terme ?
+The quantity and productivity of the factors of production: fiscal policy is limited by debt, monetary policy by inflation and the neutrality of money.||La quantité et la productivité des facteurs de production : la politique budgétaire est limitée par la dette, la politique monétaire par l'inflation et la neutralité de la monnaie.
+A person is counted as unemployed when they…||Une personne est comptée comme chômeur quand elle…
+have no job, are available and are actively seeking work||n'a pas d'emploi, est disponible et cherche activement un emploi
+have no job||n'a pas d'emploi
+receive unemployment benefits||touche des allocations chômage
+are over 16 and not working||a plus de 16 ans et ne travaille pas
+An unemployed person is able to work, wishes to, is available and actively seeks work.||Un chômeur est capable de travailler, souhaite le faire, est disponible et cherche activement un emploi.
+Who belongs to the working-age population?||Qui fait partie de la population en âge de travailler ?
+People aged 16 and older who are not in jail or hospital||Les personnes de 16 ans et plus qui ne sont ni en prison ni à l'hôpital
+Only people who have a job||Seulement les personnes qui ont un emploi
+Only people in the labor force||Seulement les personnes de la population active
+Everyone under 65||Tous ceux qui ont moins de 65 ans
+The population is split into the working-age population and people too young to work (under 16) or unable to work.||La population se divise en population en âge de travailler et personnes trop jeunes pour travailler (moins de 16 ans) ou incapables de travailler.
+The labor force is made up of…||La population active est composée…
+the employed and the unemployed||des personnes en emploi et des chômeurs
+the employed only||des personnes en emploi seulement
+the unemployed only||des chômeurs seulement
+the whole population||de toute la population
+The labor force is the working-age people who are employed or unemployed (looking for a job).||La population active est constituée des personnes en âge de travailler qui sont en emploi ou au chômage (à la recherche d'un emploi).
+In May 2021 the US labor force was 161 million and 152 million were employed. The number of unemployed was:||En mai 2021, la population active américaine était de 161 millions et 152 millions étaient en emploi. Le nombre de chômeurs était de :
+9 million||9 millions
+13 million||13 millions
+152 million||152 millions
+313 million||313 millions
+Labor force = employed + unemployed, so unemployed = 161 − 152 = 9 million.||Population active = en emploi + chômeurs, donc chômeurs = 161 − 152 = 9 millions.
+The unemployment rate is calculated as…||Le taux de chômage se calcule comme…
+unemployed ÷ labor force × 100||chômeurs ÷ population active × 100
+unemployed ÷ population × 100||chômeurs ÷ population × 100
+unemployed ÷ employed × 100||chômeurs ÷ personnes en emploi × 100
+unemployed ÷ working-age population × 100||chômeurs ÷ population en âge de travailler × 100
+The unemployment rate is the percentage of the labor force that is unemployed.||Le taux de chômage est le pourcentage de la population active qui est au chômage.
+The labor force is 200 million and 10 million are unemployed. The unemployment rate is:||La population active est de 200 millions et 10 millions sont au chômage. Le taux de chômage est de :
+The labor force is 153.7 million and 14.6 million are unemployed. The unemployment rate is:||La population active est de 153.7 millions et 14.6 millions sont au chômage. Le taux de chômage est de :
+The employment-to-population ratio is…||Le rapport emploi/population est…
+employment ÷ working-age population × 100||emploi ÷ population en âge de travailler × 100
+employment ÷ labor force × 100||emploi ÷ population active × 100
+labor force ÷ working-age population × 100||population active ÷ population en âge de travailler × 100
+It is the percentage of the working-age population who have jobs.||C'est le pourcentage de la population en âge de travailler qui a un emploi.
+Employment is 139.1 million and the working-age population is 237.7 million. The employment-to-population ratio is:||L'emploi est de 139.1 millions et la population en âge de travailler de 237.7 millions. Le rapport emploi/population est de :
+The labor force is 154.6 million and the working-age population 233.8 million. The labor force participation rate is:||La population active est de 154.6 millions et la population en âge de travailler de 233.8 millions. Le taux d'activité est de :
+An employee leaves a job to find a better-paid one and is out of work for a few weeks. This is…||Un salarié quitte son poste pour en trouver un mieux payé et reste sans emploi quelques semaines. C'est…
+frictional unemployment||du chômage frictionnel
+structural unemployment||du chômage structurel
+cyclical unemployment||du chômage conjoncturel
+involuntary unemployment in the Keynesian sense||du chômage involontaire au sens keynésien
+A normal rotation of labor: employees leave a job to find a more rewarding one and are temporarily unemployed.||Une rotation normale de la main-d'œuvre : des salariés quittent un poste pour en trouver un plus gratifiant et sont temporairement au chômage.
+A seasonal industry lays off its staff outside the season. This is…||Une industrie saisonnière licencie son personnel hors saison. C'est…
+voluntary unemployment||du chômage volontaire
+Seasonal industries are one of the reasons for structural unemployment.||Les industries saisonnières sont l'une des raisons du chômage structurel.
+A recession cuts spending, so firms produce less and lay people off. This is…||Une récession réduit la dépense, donc les entreprises produisent moins et licencient. C'est…
+natural unemployment||du chômage naturel
+Cyclical unemployment results from a contraction of the economy: a deficiency in global demand.||Le chômage conjoncturel résulte d'une contraction de l'économie : une insuffisance de la demande globale.
+Frictional and structural unemployment together make up…||Le chômage frictionnel et le chômage structurel forment ensemble…
+involuntary unemployment||le chômage involontaire
+Frictional unemployment and structural unemployment are the two components of natural unemployment.||Le chômage frictionnel et le chômage structurel sont les deux composantes du chômage naturel.
+A new technology makes some qualifications obsolete. This leads to…||Une nouvelle technologie rend certaines qualifications obsolètes. Cela entraîne…
+no unemployment||aucun chômage
+A change in the qualifications required and/or in technology is a cause of structural unemployment.||Un changement des qualifications requises et/ou de la technologie est une cause du chômage structurel.
+Cyclical unemployment is caused by…||Le chômage conjoncturel est causé par…
+a deficiency in global demand||une insuffisance de la demande globale
+a lack of information on the labor market||un manque d'information sur le marché du travail
+seasonal industries||les industries saisonnières
+workers changing jobs||des travailleurs qui changent d'emploi
+Potential growth is higher than actual growth, mainly because of insufficient spending.||La croissance potentielle est supérieure à la croissance effective, surtout à cause d'une dépense insuffisante.
+Why is prolonged unemployment costly for a person?||Pourquoi un chômage prolongé est-il coûteux pour une personne ?
+It destroys human capital and damages job prospects||Il détruit le capital humain et abîme les perspectives d'emploi
+It raises their wage||Il augmente son salaire
+It lowers the price of labor||Il baisse le prix du travail
+It increases their savings||Il augmente son épargne
+Prolonged unemployment permanently damages a person's job prospects by destroying human capital.||Un chômage prolongé abîme durablement les perspectives d'emploi d'une personne en détruisant son capital humain.
+Which is a passive employment policy?||Laquelle est une politique passive de l'emploi ?
+Paying unemployment compensation||Verser une indemnisation chômage
+Vocational training||La formation professionnelle
+Subsidized public-sector jobs||Les emplois publics aidés
+Exemptions from social security contributions for firms that hire||Les exonérations de cotisations sociales pour les entreprises qui embauchent
+Passive policies provide social support for the unemployed by paying compensation.||Les politiques passives apportent un soutien social aux chômeurs en leur versant une indemnisation.
+Vocational training for jobseekers is…||La formation professionnelle des demandeurs d'emploi est…
+an active policy acting on labor supply||une politique active agissant sur l'offre de travail
+a passive policy||une politique passive
+an active policy acting on labor demand||une politique active agissant sur la demande de travail
+a classical wage policy||une politique salariale classique
+Active policies act on the labor supply through vocational training, information, advice, etc.||Les politiques actives agissent sur l'offre de travail par la formation professionnelle, l'information, le conseil, etc.
+Exemptions from social security contributions for firms that create jobs act on…||Les exonérations de cotisations sociales pour les entreprises qui créent des emplois agissent sur…
+the demand for labor||la demande de travail
+the supply of labor||l'offre de travail
+the minimum wage||le salaire minimum
+unemployment benefits||les allocations chômage
+Subsidies, subsidized public jobs and exemptions from contributions act on the demand for labor.||Les aides, les emplois publics aidés et les exonérations de cotisations agissent sur la demande de travail.
+In the classical model, when the supply of labor increases, the wage…||Dans le modèle classique, quand l'offre de travail augmente, le salaire…
+rises||augmente
+is set by the State||est fixé par l'État
+Wages are the adjustment variable: supply exceeds demand, so the wage falls from w₁ to w₂.||Les salaires sont la variable d'ajustement : l'offre dépasse la demande, donc le salaire tombe de w₁ à w₂.
+At the equilibrium of the classical labor market, there is…||À l'équilibre du marché du travail classique, il y a…
+a budget surplus||un excédent budgétaire
+At equilibrium, labor supply (households) equals labor demand (businesses): full employment.||À l'équilibre, l'offre de travail (les ménages) est égale à la demande de travail (les entreprises) : plein emploi.
+For liberals, the unemployment that remains is…||Pour les libéraux, le chômage qui subsiste est…
+voluntary or frictional||volontaire ou frictionnel
+involuntary||involontaire
+cyclical||conjoncturel
+caused by weak effective demand||causé par une demande effective faible
+For liberals, there can only be voluntary or frictional unemployment.||Pour les libéraux, il ne peut y avoir que du chômage volontaire ou frictionnel.
+A classical policy against unemployment is…||Une politique classique contre le chômage est…
+lowering employers' contributions||la baisse des cotisations patronales
+raising the minimum wage||la hausse du salaire minimum
+raising allowances||la hausse des allocations
+cutting taxes to boost demand||la baisse des impôts pour relancer la demande
+To combat unemployment, the cost of labor must be lowered, for example by lowering employers' contributions.||Pour lutter contre le chômage, il faut baisser le coût du travail, par exemple en baissant les cotisations patronales.
+Keynes explained massive unemployment by…||Keynes expliquait le chômage massif par…
+the weakness of effective demand||la faiblesse de la demande effective
+excessive labor costs||un coût du travail excessif
+a mismatch of qualifications||un décalage entre les qualifications
+The crisis of '29: workers would have accepted the lowest wages, but could not find work. The cause was the low level of activity.||La crise de 29 : les travailleurs auraient accepté les salaires les plus bas, mais ne trouvaient pas de travail. La cause était le faible niveau d'activité.
+For Keynes, what sets the level of employment?||Pour Keynes, qu'est-ce qui fixe le niveau de l'emploi ?
+Effective demand, through the level of production||La demande effective, par le niveau de production
+The wage||Le salaire
+Labor supply||L'offre de travail
+The minimum wage||Le salaire minimum
+Companies adjust their supply of jobs to the level of production they anticipate: effective demand sets employment.||Les entreprises ajustent leur offre d'emplois au niveau de production qu'elles anticipent : la demande effective fixe l'emploi.
+In the Keynesian model, there is involuntary unemployment when…||Dans le modèle keynésien, il y a du chômage involontaire quand…
+the output of the effective equilibrium is below the full-employment output||la production de l'équilibre effectif est inférieure à la production de plein emploi
+workers refuse to work at the going wage||les travailleurs refusent de travailler au salaire en vigueur
+the wage is above the minimum wage||le salaire est supérieur au salaire minimum
+labor supply falls||l'offre de travail baisse
+If the effective equilibrium differs from the full employment equilibrium, there is involuntary unemployment.||Si l'équilibre effectif diffère de l'équilibre de plein emploi, il y a du chômage involontaire.
+An underemployment equilibrium is a situation where…||Un équilibre de sous-emploi est une situation où…
+effective demand is insufficient to ensure full employment||la demande effective est insuffisante pour assurer le plein emploi
+wages are too high for the market to clear||les salaires sont trop élevés pour que le marché s'équilibre
+there is a budget surplus||il y a un excédent budgétaire
+prices fall every year||les prix baissent chaque année
+Effective demand is insufficient to ensure full employment, so unemployment persists.||La demande effective est insuffisante pour assurer le plein emploi, donc le chômage persiste.
+According to Keynes, a fall in wages would…||Selon Keynes, une baisse des salaires…
+cut consumption and effective demand, and raise unemployment||réduirait la consommation et la demande effective, et ferait monter le chômage
+restore full employment||rétablirait le plein emploi
+raise production||augmenterait la production
+have no effect||n'aurait aucun effet
+Any fall in wages leads to a fall in consumption and so in effective demand.||Toute baisse des salaires entraîne une baisse de la consommation, donc de la demande effective.
+Which is a Keynesian employment policy?||Laquelle est une politique keynésienne de l'emploi ?
+Lowering taxes to raise household disposable income||Baisser les impôts pour augmenter le revenu disponible des ménages
+Cutting the minimum wage||Baisser le salaire minimum
+Lowering employers' contributions||Baisser les cotisations patronales
+Cutting allowances||Réduire les allocations
+The government can promote consumption, investment and public spending: lower taxes, a higher minimum wage, larger allowances.||Le gouvernement peut favoriser la consommation, l'investissement et les dépenses publiques : baisser les impôts, augmenter le salaire minimum, relever les allocations.
+The government budget has two purposes. One is to finance government programs; the other is to…||Le budget de l'État a deux buts. L'un est de financer les programmes publics ; l'autre est de…
+achieve macroeconomic objectives||atteindre des objectifs macroéconomiques
+set interest rates||fixer les taux d'intérêt
+create money||créer de la monnaie
+measure GDP||mesurer le PIB
+The budget finances programs and activities and is also used to achieve macroeconomic objectives.||Le budget finance les programmes et les activités, et sert aussi à atteindre des objectifs macroéconomiques.
+Fiscal policy is…||La politique budgétaire est…
+the use of the government budget to achieve macroeconomic objectives||l'usage du budget de l'État pour atteindre des objectifs macroéconomiques
+the central bank's control of interest rates||le contrôle des taux d'intérêt par la banque centrale
+the measurement of inflation||la mesure de l'inflation
+Its aims include full employment, sustained growth and price level stabilisation.||Ses buts comprennent le plein emploi, une croissance soutenue et la stabilisation du niveau des prix.
+Which is a main source of government receipts?||Laquelle est une source principale de recettes de l'État ?
+Personal income taxes||L'impôt sur le revenu des personnes
+Transfer payments||Les transferts
+Debt interest||Les intérêts de la dette
+Wages of public servants||Les salaires des fonctionnaires
+Receipts mostly come from personal income taxes, corporate income taxes and indirect taxes such as VAT.||Les recettes viennent surtout de l'impôt sur le revenu des personnes, de l'impôt sur les sociétés et des impôts indirects comme la TVA.
+Receipts are €500 billion and expenses €540 billion. The government has…||Les recettes sont de 500 milliards d'euros et les dépenses de 540 milliards d'euros. L'État a…
+a deficit of €40 billion||un déficit de 40 milliards d'euros
+a surplus of €40 billion||un excédent de 40 milliards d'euros
+a balanced budget||un budget équilibré
+a debt of €540 billion||une dette de 540 milliards d'euros
+Budget balance = receipts − expenses = 500 − 540 = −40: a deficit.||Solde budgétaire = recettes − dépenses = 500 − 540 = −40 : un déficit.
+Government debt is…||La dette publique est…
+the sum of past deficits minus past surpluses||la somme des déficits passés moins les excédents passés
+the deficit of the year||le déficit de l'année
+the sum of past receipts||la somme des recettes passées
+the gap between GDP and spending||l'écart entre le PIB et les dépenses
+It is the total amount the government has borrowed.||C'est le montant total que l'État a emprunté.
+A rise in the income tax changes labor supply and the after-tax wage as follows:||Une hausse de l'impôt sur le revenu modifie ainsi l'offre de travail et le salaire après impôt :
+labor supply falls and the after-tax wage falls||l'offre de travail baisse et le salaire après impôt baisse
+labor supply rises and the after-tax wage rises||l'offre de travail augmente et le salaire après impôt augmente
+labor supply falls and the after-tax wage rises||l'offre de travail baisse et le salaire après impôt augmente
+neither changes||ni l'un ni l'autre ne change
+The tax decreases the after-tax wage rate, and so the incentive to work.||L'impôt réduit le salaire net d'impôt, et donc l'incitation à travailler.
+An employer spends €35,000 a year on an employee, who receives €20,000 after taxes and contributions. The tax wedge is about:||Un employeur dépense €35,000 par an pour un salarié, qui reçoit €20,000 après impôts et cotisations. Le coin fiscal est d'environ :
+The income tax rate is 25% and the tax rate on consumption expenditure is 10%. The tax wedge is:||Le taux de l'impôt sur le revenu est de 25% et celui de la taxe sur la consommation de 10%. Le coin fiscal est de :
+Taxes on consumption add to the tax wedge: 25% + 10% = 35%, so a dollar earned buys only 65 cents' worth of goods.||Les taxes sur la consommation s'ajoutent au coin fiscal : 25% + 10% = 35%, donc un dollar gagné n'achète que 65 cents de biens.
+On the Laffer curve, for a tax rate below T*, a rise in the tax rate…||Sur la courbe de Laffer, pour un taux d'imposition inférieur à T*, une hausse du taux…
+increases tax revenue||augmente les recettes fiscales
+decreases tax revenue||diminue les recettes fiscales
+has no effect on revenue||n'a aucun effet sur les recettes
+always cuts the deficit to zero||ramène toujours le déficit à zéro
+Revenue is maximised at T*: below it, a higher rate raises revenue; above it, a higher rate lowers it.||Les recettes sont maximales à T* : en dessous, un taux plus élevé augmente les recettes ; au-dessus, il les diminue.
+In a recession, the budget provides…||En récession, le budget apporte…
+an automatic stimulus: receipts fall and outlays rise||une relance automatique : les recettes baissent et les dépenses augmentent
+an automatic restraint: receipts rise and outlays fall||une retenue automatique : les recettes augmentent et les dépenses baissent
+no effect on the economy||aucun effet sur l'économie
+a structural surplus||un excédent structurel
+Tax revenues fall and needs-tested spending (such as unemployment benefits) rises, which helps shrink the recessionary gap.||Les recettes fiscales baissent et les dépenses sous condition de ressources (comme les allocations chômage) augmentent, ce qui aide à réduire l'écart récessionniste.
+Potential GDP is $20 trillion and real GDP is $19 trillion. The budget deficit is…||Le PIB potentiel est de 20,000 milliards de dollars et le PIB réel de 19,000 milliards de dollars. Le déficit budgétaire est…
+structural||structurel
+zero||nul
+caused by the central bank||causé par la banque centrale
+It occurs purely because real GDP does not equal potential GDP: a cyclical deficit.||Il apparaît uniquement parce que le PIB réel n'est pas égal au PIB potentiel : un déficit conjoncturel.
+Real GDP and potential GDP are both $19 trillion and the budget is in deficit. The deficit is…||Le PIB réel et le PIB potentiel sont tous deux de 19,000 milliards de dollars et le budget est en déficit. Le déficit est…
+automatic||automatique
+At full employment, with real GDP equal to potential GDP, the deficit is structural.||Au plein emploi, avec un PIB réel égal au PIB potentiel, le déficit est structurel.
+The government expenditure multiplier is…||Le multiplicateur des dépenses publiques est…
+1 / (1 − MPC)||1 / (1 − PMC)
+− MPC / (1 − MPC)||− PMC / (1 − PMC)
+MPC / (1 − MPC)||PMC / (1 − PMC)
+1 − MPC||1 − PMC
+MPC = 0.8 and the government spends an extra €10 million. Income rises by:||PMC = 0.8 et l'État dépense 10 millions d'euros de plus. Le revenu augmente de :
+€50 million||50 millions d'euros
+€40 million||40 millions d'euros
+€10 million||10 millions d'euros
+€80 million||80 millions d'euros
+Multiplier = 1 / (1 − 0.8) = 5, so ΔY = 5 × 10 = 50.||Multiplicateur = 1 / (1 − 0.8) = 5, donc ΔY = 5 × 10 = 50.
+MPC = 0.8 and taxes are cut by €10 million. Income rises by about:||PMC = 0.8 et les impôts baissent de 10 millions d'euros. Le revenu augmente d'environ :
+Tax multiplier = −0.8 / (1 − 0.8) = −4, so ΔY = −4 × (−10) = +40.||Multiplicateur fiscal = −0.8 / (1 − 0.8) = −4, donc ΔY = −4 × (−10) = +40.
+Why is the government spending multiplier larger than the tax multiplier?||Pourquoi le multiplicateur des dépenses publiques est-il plus grand que le multiplicateur fiscal ?
+Spending injects money directly, while part of a tax cut is saved||Les dépenses injectent directement de l'argent, alors qu'une partie d'une baisse d'impôts est épargnée
+Households spend all of a tax cut||Les ménages dépensent toute la baisse d'impôts
+Taxes always fall less than spending rises||Les impôts baissent toujours moins que les dépenses n'augmentent
+Spending has no effect on demand||Les dépenses n'ont aucun effet sur la demande
+A tax cut raises disposable income, but part of it may be saved or used to repay debt instead of being spent.||Une baisse d'impôts augmente le revenu disponible, mais une partie peut être épargnée ou servir à rembourser des dettes au lieu d'être dépensée.
+The crowding-out effect is when…||L'effet d'éviction, c'est quand…
+government borrowing reduces the funds for private investment and pushes interest rates up||l'emprunt public réduit les fonds pour l'investissement privé et fait monter les taux d'intérêt
+the State sells its debt abroad||l'État vend sa dette à l'étranger
+firms hire more workers||les entreprises embauchent plus
+banks stop lending to the State||les banques cessent de prêter à l'État
+High public debt crowds out private investment through higher interest rates.||Une dette publique élevée évince l'investissement privé par des taux d'intérêt plus élevés.
+Who implements monetary policy, and what is its primary objective?||Qui met en œuvre la politique monétaire, et quel est son objectif premier ?
+The central bank; price stability||La banque centrale ; la stabilité des prix
+The government; full employment||Le gouvernement ; le plein emploi
+The central bank; full employment||La banque centrale ; le plein emploi
+The government; price stability||Le gouvernement ; la stabilité des prix
+Monetary policy is implemented by the central bank, whose primary objective is price stability.||La politique monétaire est mise en œuvre par la banque centrale, dont l'objectif premier est la stabilité des prix.
+The central bank's policy interest rates determine…||Les taux directeurs de la banque centrale déterminent…
+the cost at which commercial banks borrow from the central bank||le coût auquel les banques commerciales empruntent à la banque centrale
+the rate of income tax||le taux de l'impôt sur le revenu
+the budget balance||le solde budgétaire
+the wage rate||le taux de salaire
+Changes in policy rates are then transmitted to the interest rates on loans to households and businesses.||Les variations des taux directeurs se transmettent ensuite aux taux d'intérêt des prêts aux ménages et aux entreprises.
+In the short run, lower interest rates lead to…||À court terme, des taux d'intérêt plus bas entraînent…
+more consumption and investment, and so higher aggregate demand||plus de consommation et d'investissement, donc une demande globale plus élevée
+lower aggregate demand||une demande globale plus faible
+lower investment||un investissement plus faible
+Cheaper borrowing encourages households and firms to take out more loans.||Un emprunt moins cher encourage les ménages et les entreprises à contracter davantage de prêts.
+In the long run, an expansionary monetary policy mainly raises…||À long terme, une politique monétaire expansionniste fait surtout augmenter…
+the price level, because money is neutral||le niveau des prix, parce que la monnaie est neutre
+real output for good||la production réelle de façon durable
+potential GDP||le PIB potentiel
+employment for good||l'emploi de façon durable
+Money is neutral in the long run: the initial stimulus affects the price level, not real output.||La monnaie est neutre à long terme : la stimulation initiale agit sur le niveau des prix, pas sur la production réelle.
+Open market operations are when the central bank…||Les opérations d'open market, c'est quand la banque centrale…
+buys or sells government securities||achète ou vend des titres publics
+sets the VAT rate||fixe le taux de TVA
+changes the minimum wage||modifie le salaire minimum
+lends to the government for free||prête gratuitement à l'État
+It increases or decreases the amount of money circulating in the economy.||Elles augmentent ou diminuent la quantité de monnaie en circulation dans l'économie.
+Higher reserve requirements…||Des réserves obligatoires plus élevées…
+limit banks' capacity to create new loans||limitent la capacité des banques à créer de nouveaux prêts
+increase lending||augmentent le crédit
+lower taxes||baissent les impôts
+Banks must hold a larger proportion of their deposits as reserves at the central bank.||Les banques doivent détenir une plus grande part de leurs dépôts en réserves auprès de la banque centrale.
+In 2022, the ECB sharply raised its policy interest rate because of…||En 2022, la BCE a fortement relevé son taux directeur à cause…
+persistently high inflation||d'une inflation durablement élevée
+Higher rates reduced aggregate demand and helped ease inflationary pressures, at the cost of slower growth.||Des taux plus élevés ont réduit la demande globale et aidé à atténuer les pressions inflationnistes, au prix d'une croissance plus lente.
+Which is an unconventional monetary instrument?||Lequel est un instrument monétaire non conventionnel ?
+Quantitative easing||L'assouplissement quantitatif
+A change in income tax||Une modification de l'impôt sur le revenu
+QE, forward guidance and targeted refinancing operations are used when conventional tools are insufficient.||Le QE, la communication prospective et les opérations de refinancement ciblées sont utilisés quand les outils conventionnels ne suffisent pas.
+Forward guidance works by…||La communication prospective (forward guidance) agit en…
+communicating the future path of policy to shape expectations||communiquant la trajectoire future de la politique pour façonner les anticipations
+buying financial assets||achetant des actifs financiers
+lending to banks for several years||prêtant aux banques pour plusieurs années
+raising taxes||augmentant les impôts
+The central bank tries to influence the expectations and decisions of households, businesses and markets.||La banque centrale cherche à influencer les anticipations et les décisions des ménages, des entreprises et des marchés.
+A liquidity trap occurs when…||Une trappe à liquidité apparaît quand…
+rates are very low and agents hold cash rather than borrow, invest or spend||les taux sont très bas et les agents gardent du cash plutôt qu'emprunter, investir ou dépenser
+rates are very high||les taux sont très élevés
+banks have no reserves||les banques n'ont plus de réserves
+inflation is far above target||l'inflation est très au-dessus de la cible
+Pessimistic expectations limit the impact of monetary policy.||Des anticipations pessimistes limitent l'effet de la politique monétaire.
+Monetary policy decisions typically take…||Les décisions de politique monétaire mettent généralement…
+several months to be fully transmitted to the real economy||plusieurs mois à se transmettre pleinement à l'économie réelle
+a few minutes||quelques minutes
+one day||un jour
+no time at all||aucun temps
+They pass through the banking system, financial markets and spending decisions: transmission lags.||Elles passent par le système bancaire, les marchés financiers et les décisions de dépense : ce sont les délais de transmission.
+Euro area growth averaged only about 0.5% a year in 2007–2015 despite very low rates. This shows that…||La croissance de la zone euro n'a été que d'environ 0.5% par an en 2007–2015 malgré des taux très bas. Cela montre que…
+when confidence is low, cutting rates alone may not restore growth||quand la confiance est faible, baisser les taux ne suffit peut-être pas à relancer la croissance
+low rates always restore growth||des taux bas relancent toujours la croissance
+monetary policy has no instruments||la politique monétaire n'a aucun instrument
+fiscal policy has no limits||la politique budgétaire n'a aucune limite
+Households and businesses stayed reluctant to consume and invest even though borrowing costs were exceptionally low.||Les ménages et les entreprises sont restés réticents à consommer et à investir alors que les coûts d'emprunt étaient exceptionnellement bas.
+Which statement about fiscal and monetary policy is right?||Quelle affirmation sur les politiques budgétaire et monétaire est juste ?
+Fiscal policy acts directly through spending and taxes; monetary policy acts indirectly through the cost of borrowing||La politique budgétaire agit directement par les dépenses et les impôts ; la politique monétaire agit indirectement par le coût de l'emprunt
+Monetary policy acts directly through spending and taxes||La politique monétaire agit directement par les dépenses et les impôts
+Both act only in the long run||Les deux n'agissent qu'à long terme
+Neither has a limit||Aucune n'a de limite
+The transmission channels differ, and both mainly stimulate demand in the short run.||Les canaux de transmission diffèrent, et toutes deux stimulent surtout la demande à court terme.
+A country's labor force survey, in millions of people.||L'enquête sur la population active d'un pays, en millions de personnes.
+A national statistics office publishes its labor market figures, in millions of people.||Un institut de statistiques publie ses chiffres du marché du travail, en millions de personnes.
+A small economy's labor force survey for the year, in millions of people.||L'enquête sur la population active d'une petite économie pour l'année, en millions de personnes.
+Labor force, in millions||Population active, en millions
+Labor force = employed + unemployed = {0}.||Population active = en emploi + chômeurs = {0}.
+Unemployed ÷ labor force × 100 = {0}.||Chômeurs ÷ population active × 100 = {0}.
+Employment ÷ working-age population × 100 = {0}.||Emploi ÷ population en âge de travailler × 100 = {0}.
+Labor force ÷ working-age population × 100 = {0}.||Population active ÷ population en âge de travailler × 100 = {0}.
+People of working age who are not in the labor force, in millions||Personnes en âge de travailler hors de la population active, en millions
+Working-age population − labor force = {0}.||Population en âge de travailler − population active = {0}.
+A student who is not looking for a job is…||Un étudiant qui ne cherche pas d'emploi est…
+not in the labor force||hors de la population active
+unemployed||au chômage
+employed||en emploi
+in the labor force||dans la population active
+Students, retired people and people not seeking work are not in the labor force.||Les étudiants, les retraités et les personnes qui ne cherchent pas d'emploi sont hors de la population active.
+A person with no job, available to start and actively seeking work is…||Une personne sans emploi, disponible pour commencer et qui cherche activement un emploi est…
+unemployed, and so in the labor force||au chômage, donc dans la population active
+outside the working-age population||hors de la population en âge de travailler
+The unemployed are not employed, available for work and actively seeking it. They are part of the labor force.||Les chômeurs sont sans emploi, disponibles pour travailler et en recherche active. Ils font partie de la population active.
+Which indicator is the percentage of the working-age population who have jobs?||Quel indicateur est le pourcentage de la population en âge de travailler qui a un emploi ?
+The employment-to-population ratio||Le rapport emploi/population
+The unemployment rate||Le taux de chômage
+The labor force participation rate||Le taux d'activité
+The inflation rate||Le taux d'inflation
+In a recession, the unemployment rate usually…||En récession, le taux de chômage…
+rises, and reaches its peak after the recession ends||augmente, et atteint son sommet après la fin de la récession
+peaks before the recession starts||atteint son sommet avant le début de la récession
+stays unchanged||reste inchangé
+The unemployment rate increases in a recession and reaches its peak value after the recession ends.||Le taux de chômage augmente pendant une récession et atteint son sommet après la fin de la récession.
+Many employees quit to look for better-paid jobs and spend a few weeks between two jobs.||De nombreux salariés démissionnent pour chercher un emploi mieux payé et passent quelques semaines entre deux emplois.
+Employees who leave a job to find a more rewarding one are temporarily unemployed: a normal rotation of labor, so frictional unemployment.||Les salariés qui quittent un poste pour en trouver un plus gratifiant sont temporairement au chômage : une rotation normale de la main-d'œuvre, donc du chômage frictionnel.
+Vacancies and jobseekers exist, but they take time to find each other because information on the labor market is poor.||Des postes vacants et des demandeurs d'emploi existent, mais ils mettent du temps à se rencontrer parce que l'information sur le marché du travail est mauvaise.
+Supply and demand do not always match immediately for lack of information: frictional unemployment.||L'offre et la demande ne se rencontrent pas toujours immédiatement faute d'information : du chômage frictionnel.
+A sector shrinks as technology changes, and its workers lack the qualifications that growing sectors ask for.||Un secteur se réduit sous l'effet de la technologie, et ses travailleurs n'ont pas les qualifications que demandent les secteurs en croissance.
+A change in the qualifications required or in technology changes the structure of the economy: structural unemployment.||Un changement des qualifications requises ou de la technologie modifie la structure de l'économie : du chômage structurel.
+The demand for a product falls for good, while employment rises in another sector.||La demande d'un produit baisse durablement, tandis que l'emploi augmente dans un autre secteur.
+Employment falls in one sector and rises in another: the structure of demand changes, so structural unemployment.||L'emploi baisse dans un secteur et augmente dans un autre : la structure de la demande change, donc du chômage structurel.
+A seasonal industry lays off its staff outside the season.||Une industrie saisonnière licencie son personnel hors saison.
+A recession cuts spending, so firms produce less and lay off workers.||Une récession réduit la dépense, donc les entreprises produisent moins et licencient.
+A cyclical contraction of the economy causes cyclical unemployment: a deficiency in global demand.||Une contraction conjoncturelle de l'économie provoque du chômage conjoncturel : une insuffisance de la demande globale.
+Actual growth falls below potential growth because spending is insufficient.||La croissance effective tombe sous la croissance potentielle parce que la dépense est insuffisante.
+Potential growth is higher than actual growth, mainly because of insufficient spending: cyclical unemployment.||La croissance potentielle est supérieure à la croissance effective, surtout à cause d'une dépense insuffisante : du chômage conjoncturel.
+Paying unemployment compensation is…||Verser une indemnisation chômage est…
+Vocational training for the unemployed is…||La formation professionnelle des chômeurs est…
+a Keynesian policy only||seulement une politique keynésienne
+Subsidized public-sector jobs are…||Les emplois publics aidés sont…
+Subsidies, subsidized public-sector jobs and exemptions from contributions act on the demand for labor.||Les aides, les emplois publics aidés et les exonérations de cotisations agissent sur la demande de travail.
+For a classical economist, massive unemployment is caused by…||Pour un économiste classique, le chômage massif est causé par…
+wages kept from adjusting by unions or the State||des salaires empêchés de s'ajuster par les syndicats ou l'État
+weak effective demand||une demande effective faible
+a lack of money||un manque de monnaie
+rising productivity||une hausse de la productivité
+For liberals, unions and/or governments prevent wages from playing their role as an adjustment variable.||Pour les libéraux, les syndicats et/ou les gouvernements empêchent les salaires de jouer leur rôle de variable d'ajustement.
+A classical economist would fight unemployment by…||Un économiste classique lutterait contre le chômage en…
+lowering the cost of labor||baissant le coût du travail
+raising public spending||augmentant les dépenses publiques
+To restore full employment, the cost of labor must be lowered: wages, the minimum wage or employers' contributions.||Pour rétablir le plein emploi, il faut baisser le coût du travail : les salaires, le salaire minimum ou les cotisations patronales.
+For Keynes, unemployment is fought by…||Pour Keynes, on lutte contre le chômage en…
+promoting consumption, investment and public spending||favorisant la consommation, l'investissement et les dépenses publiques
+cutting wages||baissant les salaires
+cutting employers' contributions||baissant les cotisations patronales
+cutting the minimum wage||baissant le salaire minimum
+The government can lower taxes, increase the minimum wage and redistribute larger allowances.||Le gouvernement peut baisser les impôts, augmenter le salaire minimum et redistribuer des allocations plus élevées.
+In the Keynesian model, a general fall in wages would…||Dans le modèle keynésien, une baisse générale des salaires…
+cut consumption and effective demand, so unemployment rises||réduirait la consommation et la demande effective, donc le chômage augmenterait
+raise output||augmenterait la production
+cut involuntary unemployment||réduirait le chômage involontaire
+Any fall in wages leads to a fall in consumption, so to a fall in effective demand.||Toute baisse des salaires entraîne une baisse de la consommation, donc de la demande effective.
+A country's labor market, and some news from its economy. Which form of unemployment does each piece of news describe?||Le marché du travail d'un pays, et quelques nouvelles de son économie. Quelle forme de chômage décrit chaque nouvelle ?
+Unemployed, in millions||Chômeurs, en millions
+A government's budget for the year, in billions of euros.||Le budget d'un État pour l'année, en milliards d'euros.
+A country's public finances for the year, in billions of euros.||Les finances publiques d'un pays pour l'année, en milliards d'euros.
+The State's receipts and expenses for the year, in billions of euros.||Les recettes et les dépenses de l'État pour l'année, en milliards d'euros.
+Corporate income taxes||Impôt sur les sociétés
+Indirect taxes (such as VAT)||Impôts indirects (comme la TVA)
+Total receipts||Recettes totales
+Personal income taxes + corporate income taxes + indirect taxes = {0}.||Impôt sur le revenu des personnes + impôt sur les sociétés + impôts indirects = {0}.
+Transfers + wages + goods and services + debt interest = {0}.||Transferts + salaires + biens et services + intérêts de la dette = {0}.
+Budget balance = receipts − expenses = {0}.||Solde budgétaire = recettes − dépenses = {0}.
+The government has…||L'État a…
+a budget deficit||un déficit budgétaire
+Receipts exceed expenses: a surplus.||Les recettes dépassent les dépenses : un excédent.
+Expenses exceed receipts: a deficit.||Les dépenses dépassent les recettes : un déficit.
+Total expenses as a percentage of GDP||Dépenses totales en pourcentage du PIB
+Expenses ÷ GDP × 100 = {0}.||Dépenses ÷ PIB × 100 = {0}.
+Government debt at the end of the year||Dette publique en fin d'année
+Debt is the sum of past deficits minus past surpluses: debt at the start − balance = {0}.||La dette est la somme des déficits passés moins les excédents passés : dette au début − solde = {0}.
+Structural balance||Solde structurel
+The cyclical balance is the actual balance minus the structural balance, so structural = actual − cyclical = {0}.||Le solde conjoncturel est le solde effectif moins le solde structurel, donc structurel = effectif − conjoncturel = {0}.
+Which is the largest source of receipts here?||Quelle est ici la première source de recettes ?
+{0} brings in the most: {1}.||{0} rapporte le plus : {1}.
+In a recession, receipts and outlays…||En récession, les recettes et les dépenses…
+receipts fall and outlays rise: an automatic stimulus||les recettes baissent et les dépenses augmentent : une relance automatique
+receipts rise and outlays fall: an automatic restraint||les recettes augmentent et les dépenses baissent : une retenue automatique
+both rise||augmentent toutes les deux
+both stay the same||restent toutes les deux identiques
+Tax revenues fall and needs-tested spending, such as unemployment benefits, rises: the budget provides an automatic stimulus.||Les recettes fiscales baissent et les dépenses sous condition de ressources, comme les allocations chômage, augmentent : le budget apporte une relance automatique.
+The cyclical balance is {0}. Real GDP is…||Le solde conjoncturel est de {0}. Le PIB réel est…
+below potential GDP||inférieur au PIB potentiel
+above potential GDP||supérieur au PIB potentiel
+equal to potential GDP||égal au PIB potentiel
+A cyclical deficit occurs when real GDP is below potential GDP.||Un déficit conjoncturel apparaît quand le PIB réel est inférieur au PIB potentiel.
+A cyclical surplus occurs when real GDP is above potential GDP.||Un excédent conjoncturel apparaît quand le PIB réel est supérieur au PIB potentiel.
+The cyclical balance is the part of the balance that comes only from real GDP differing from potential GDP.||Le solde conjoncturel est la part du solde qui vient uniquement de l'écart entre le PIB réel et le PIB potentiel.
+Goods and services||Biens et services
+Government debt at the start of the year||Dette publique au début de l'année
+Cyclical balance||Solde conjoncturel
+A government plans to spend more on new infrastructure and to cut taxes. The marginal propensity to consume is MPC.||Un gouvernement prévoit de dépenser plus dans de nouvelles infrastructures et de baisser les impôts. La propension marginale à consommer est PMC.
+A government studies two ways to support demand: more public purchases or lower taxes. The marginal propensity to consume is MPC.||Un gouvernement étudie deux façons de soutenir la demande : plus d'achats publics ou moins d'impôts. La propension marginale à consommer est PMC.
+In a slowdown, a government considers a stimulus of public spending or a tax cut. The marginal propensity to consume is MPC.||En période de ralentissement, un gouvernement envisage une relance par la dépense publique ou une baisse d'impôts. La propension marginale à consommer est PMC.
+ΔY / ΔG = 1 / (1 − MPC) = {0}.||ΔY / ΔG = 1 / (1 − PMC) = {0}.
+ΔY / ΔT = − MPC / (1 − MPC) = {0}.||ΔY / ΔT = − PMC / (1 − PMC) = {0}.
+Rise in income from the increase in government spending||Hausse du revenu due à l'augmentation des dépenses publiques
+ΔY = multiplier × ΔG = {0}.||ΔY = multiplicateur × ΔG = {0}.
+Rise in income from the tax cut||Hausse du revenu due à la baisse d'impôts
+ΔY = tax multiplier × ΔT = {0}.||ΔY = multiplicateur fiscal × ΔT = {0}.
+Total rise in income if both measures are taken together||Hausse totale du revenu si les deux mesures sont prises ensemble
+The two effects add up: {0}.||Les deux effets s'additionnent : {0}.
+For the same amount of money, which has the larger effect on income?||Pour un même montant, laquelle a le plus d'effet sur le revenu ?
+The increase in government spending||L'augmentation des dépenses publiques
+The tax cut||La baisse d'impôts
+They have the same effect||Elles ont le même effet
+The government spending multiplier is greater than the tax multiplier: spending directly injects money into the economy.||Le multiplicateur des dépenses publiques est supérieur au multiplicateur fiscal : les dépenses injectent directement de l'argent dans l'économie.
+Spending injects money directly, while part of a tax cut is saved or used to repay debt||Les dépenses injectent directement de l'argent, alors qu'une partie d'une baisse d'impôts est épargnée ou sert à rembourser des dettes
+Taxes are always smaller than spending||Les impôts sont toujours plus petits que les dépenses
+A tax cut raises disposable income, but its impact on demand is weaker: part of it may not lead to immediate consumption.||Une baisse d'impôts augmente le revenu disponible, mais son effet sur la demande est plus faible : une partie peut ne pas se traduire par une consommation immédiate.
+A tax cut of ΔT raises planned expenditure by…||Une baisse d'impôts de ΔT augmente les dépenses prévues de…
+MPC × ΔT||PMC × ΔT
+(1 − MPC) × ΔT||(1 − PMC) × ΔT
+MPC × ΔG||PMC × ΔG
+A decrease in taxes of ΔT raises planned expenditure by MPC × ΔT for any given level of income.||Une baisse d'impôts de ΔT augmente les dépenses prévues de PMC × ΔT pour un niveau de revenu donné.
+always larger than 1||toujours supérieur à 1
+always smaller than 1||toujours inférieur à 1
+ΔY is larger than ΔG: the ratio is always larger than 1.||ΔY est supérieur à ΔG : le rapport est toujours supérieur à 1.
+Marginal propensity to consume (MPC)||Propension marginale à consommer (PMC)
+Increase in government spending||Augmentation des dépenses publiques
+Cut in taxes||Baisse des impôts
+An employer pays a salary, and the employee pays taxes on income and on consumption.||Un employeur verse un salaire, et le salarié paie des impôts sur son revenu et sur sa consommation.
+A firm hires an employee. Part of the labor cost goes to taxes and contributions, and spending is taxed too.||Une entreprise embauche un salarié. Une partie du coût du travail part en impôts et en cotisations, et les dépenses sont aussi taxées.
+A worker's pay is taxed before and after it is spent.||La rémunération d'un travailleur est taxée avant et après avoir été dépensée.
+Tax wedge on the labor cost||Coin fiscal sur le coût du travail
+(labor cost − net pay) / labor cost × 100 = {0}.||(coût du travail − salaire net) / coût du travail × 100 = {0}.
+Taxes and contributions per employee||Impôts et cotisations par salarié
+Labor cost − net pay = {0}.||Coût du travail − salaire net = {0}.
+Value, in cents, of the goods that one euro earned buys, after both taxes||Valeur, en centimes, des biens qu'un euro gagné permet d'acheter, après les deux taxes
+A euro earned buys only (100 − income tax − tax on consumption) cents' worth of goods: {0}.||Un euro gagné n'achète que (100 − impôt sur le revenu − taxe sur la consommation) centimes de biens : {0}.
+Tax wedge from the two tax rates||Coin fiscal à partir des deux taux
+Income tax rate + tax on consumption expenditure = {0}.||Taux de l'impôt sur le revenu + taxe sur la consommation = {0}.
+A rise in the income tax rate… the supply of labor.||Une hausse du taux de l'impôt sur le revenu… l'offre de travail.
+decreases||diminue
+increases||augmente
+does not change||ne change pas
+doubles||double
+When the quantity of labor employed decreases, potential GDP…||Quand la quantité de travail employée diminue, le PIB potentiel…
+The supply-side effect of a rise in the income tax decreases potential GDP and aggregate supply.||L'effet d'offre d'une hausse de l'impôt sur le revenu réduit le PIB potentiel et l'offre globale.
+A tax on consumption adds to the tax wedge because it…||Une taxe sur la consommation s'ajoute au coin fiscal parce qu'elle…
+raises prices, which is equivalent to a cut in the real wage||fait monter les prix, ce qui équivaut à une baisse du salaire réel
+raises the wage||fait monter le salaire
+raises labor supply||fait monter l'offre de travail
+A tax on consumption raises the prices paid for goods and services.||Une taxe sur la consommation relève les prix payés pour les biens et services.
+On the Laffer curve, tax revenue is maximised at…||Sur la courbe de Laffer, les recettes fiscales sont maximales…
+the tax rate T*||au taux d'imposition T*
+a rate of 100%||à un taux de 100%
+a rate of 0%||à un taux de 0%
+the highest rate possible||au taux le plus élevé possible
+At T*, tax revenue is maximised.||À T*, les recettes fiscales sont maximales.
+On the Laffer curve, above T*, a rise in the tax rate…||Sur la courbe de Laffer, au-dessus de T*, une hausse du taux d'imposition…
+has no effect on tax revenue||n'a aucun effet sur les recettes fiscales
+On the Laffer curve, below T*, a rise in the tax rate…||Sur la courbe de Laffer, en dessous de T*, une hausse du taux d'imposition…
+Labor cost paid by the employer||Coût du travail payé par l'employeur
+Net pay received by the employee||Salaire net reçu par le salarié
+Income tax rate||Taux de l'impôt sur le revenu
+Tax rate on consumption expenditure||Taux de la taxe sur la consommation
+open market operations||les opérations d'open market
+reserve requirements||les réserves obligatoires
+quantitative easing||l'assouplissement quantitatif
+forward guidance||la communication prospective
+targeted refinancing operations||les opérations de refinancement ciblées
+The central bank buys government securities to increase the money in circulation.||La banque centrale achète des titres publics pour augmenter la monnaie en circulation.
+Open market operations: the central bank buys or sells government securities to manage liquidity.||Opérations d'open market : la banque centrale achète ou vend des titres publics pour gérer la liquidité.
+The central bank sells government securities to reduce the money in circulation.||La banque centrale vend des titres publics pour réduire la monnaie en circulation.
+Open market operations: selling securities decreases the amount of money circulating in the economy.||Opérations d'open market : vendre des titres diminue la quantité de monnaie en circulation dans l'économie.
+The central bank requires banks to keep a larger share of their deposits as reserves.||La banque centrale exige des banques qu'elles gardent une plus grande part de leurs dépôts en réserves.
+Reserve requirements mechanically limit the banks' capacity to create new loans.||Les réserves obligatoires limitent mécaniquement la capacité des banques à créer de nouveaux prêts.
+With rates close to zero, the central bank buys large quantities of financial assets to inject liquidity.||Avec des taux proches de zéro, la banque centrale achète de grandes quantités d'actifs financiers pour injecter de la liquidité.
+Quantitative easing: an unconventional instrument that increases liquidity in the banking system.||Assouplissement quantitatif : un instrument non conventionnel qui accroît la liquidité du système bancaire.
+The central bank announces the path its policy is intended to follow, to shape what households and firms expect.||La banque centrale annonce la trajectoire que sa politique doit suivre, pour façonner les anticipations des ménages et des entreprises.
+Forward guidance shapes expectations by communicating the future path of monetary policy.||La communication prospective façonne les anticipations en communiquant la trajectoire future de la politique monétaire.
+The central bank offers banks long-term loans on favorable conditions, to encourage them to lend to the real economy.||La banque centrale offre aux banques des prêts à long terme à des conditions favorables, pour les encourager à prêter à l'économie réelle.
+Targeted refinancing operations provide funding to commercial banks under favorable conditions.||Les opérations de refinancement ciblées apportent des financements aux banques commerciales à des conditions favorables.
+The policy rate goes from {0} to {1}. This is…||Le taux directeur passe de {0} à {1}. C'est…
+a contractionary policy||une politique restrictive
+an expansionary policy||une politique expansionniste
+A higher policy rate makes credit dearer: a contractionary (restrictive) policy.||Un taux directeur plus élevé renchérit le crédit : une politique restrictive.
+A lower policy rate makes credit cheaper: an expansionary policy.||Un taux directeur plus bas rend le crédit moins cher : une politique expansionniste.
+Change in the policy rate from year 1 to year 3, in percentage points||Variation du taux directeur de l'année 1 à l'année 3, en points de pourcentage
+{0} − {1} = {2} points.||{0} − {1} = {2} points.
+Real policy rate in year 3||Taux directeur réel à l'année 3
+In the short run, the effect of this policy on aggregate demand is…||À court terme, l'effet de cette politique sur la demande globale est…
+lower: borrowing costs more, so consumption and investment fall||plus faible : l'emprunt coûte plus cher, donc la consommation et l'investissement baissent
+higher: borrowing costs less, so consumption and investment rise||plus élevé : l'emprunt coûte moins cher, donc la consommation et l'investissement augmentent
+none||nul
+Higher borrowing costs reduce households' consumption and firms' investment.||Un emprunt plus coûteux réduit la consommation des ménages et l'investissement des entreprises.
+Lower interest rates stimulate aggregate demand: cheaper borrowing encourages loans, consumption and investment.||Des taux d'intérêt plus bas stimulent la demande globale : un emprunt moins cher encourage le crédit, la consommation et l'investissement.
+In the long run, because money is neutral, the policy mainly affects…||À long terme, la monnaie étant neutre, la politique agit surtout sur…
+the price level, not real output||le niveau des prix, pas sur la production réelle
+potential output||la production potentielle
+The initial monetary stimulus has no lasting effect on real output: it primarily affects the overall price level.||La stimulation monétaire initiale n'a pas d'effet durable sur la production réelle : elle agit surtout sur le niveau général des prix.
+Rates are very low, but pessimistic agents hold cash rather than borrow or spend. This is…||Les taux sont très bas, mais des agents pessimistes gardent du cash plutôt qu'emprunter ou dépenser. C'est…
+a liquidity trap||une trappe à liquidité
+a transmission lag||un délai de transmission
+a reserve requirement||une réserve obligatoire
+When interest rates are already very low, pessimism can keep households and firms from borrowing, investing or spending.||Quand les taux d'intérêt sont déjà très bas, le pessimisme peut empêcher les ménages et les entreprises d'emprunter, d'investir ou de dépenser.
+The central bank's decisions take several months to reach the real economy. This is…||Les décisions de la banque centrale mettent plusieurs mois à atteindre l'économie réelle. C'est…
+neutrality of money||la neutralité de la monnaie
+Decisions take several months to be fully transmitted through the banking system, financial markets and spending decisions.||Les décisions mettent plusieurs mois à se transmettre pleinement par le système bancaire, les marchés financiers et les décisions de dépense.
+Households fear a recession and spend less despite cheap credit. This shows that…||Les ménages craignent une récession et dépensent moins malgré un crédit bon marché. Cela montre que…
+expectations can weaken monetary policy||les anticipations peuvent affaiblir la politique monétaire
+monetary policy always works||la politique monétaire fonctionne toujours
+credit is too dear||le crédit est trop cher
+the central bank has no instrument||la banque centrale n'a aucun instrument
+If households and businesses fear a future recession, they may reduce consumption and investment despite favorable borrowing conditions.||Si les ménages et les entreprises craignent une récession future, ils peuvent réduire leur consommation et leur investissement malgré des conditions d'emprunt favorables.
+A central bank's policy interest rate and the inflation rate over three years, and some of its decisions. Which instrument does each one use?||Le taux directeur d'une banque centrale et le taux d'inflation sur trois ans, et quelques-unes de ses décisions. Quel instrument chacune utilise-t-elle ?
+Policy interest rate||Taux directeur
+Year {0}||Année {0}
+
+# the six new cases of chapters 6 and 7 (their titles and leads)
+The labor force and its indicators||La population active et ses indicateurs
+From a labor force survey: the labor force, the unemployment rate, the employment-to-population ratio and the participation rate.||À partir d'une enquête sur la population active : la population active, le taux de chômage, le rapport emploi/population et le taux d'activité.
+Forms of unemployment and employment policies||Formes de chômage et politiques de l'emploi
+Name the form of unemployment behind each piece of news, then the policies and the classical and Keynesian readings.||Nommer la forme de chômage derrière chaque nouvelle, puis les politiques et les lectures classique et keynésienne.
+Receipts and expenses, the balance, the debt, and the structural and cyclical balance.||Recettes et dépenses, le solde, la dette, et le solde structurel et conjoncturel.
+Fiscal multipliers||Multiplicateurs budgétaires
+More public spending or a tax cut, a propensity to consume: how much does income rise?||Plus de dépenses publiques ou une baisse d'impôts, une propension à consommer : de combien le revenu augmente-t-il ?
+The tax wedge and the Laffer curve||Le coin fiscal et la courbe de Laffer
+From a labor cost and two tax rates to the tax wedge, then the effects of taxes on labor and revenue.||D'un coût du travail et de deux taux d'imposition au coin fiscal, puis les effets des impôts sur le travail et les recettes.
+Read a central bank's rates, name its instruments and the limits it meets.||Lire les taux d'une banque centrale, nommer ses instruments et les limites qu'elle rencontre.

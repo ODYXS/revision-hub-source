@@ -22,7 +22,7 @@ Contact: support@revision-hub.fr (an IONOS forwarding address to your Gmail; its
 | **Composition & Communication Skills** | Today, Learn (the key cards as chapters), flashcards, quiz and a 50-question mock MCQ (only the practice questions written for the site, none taken from the PDFs), essay trainer with thesis builder and timer. |
 | **SGC Loop Lab** (hidden for now) | Still built and online by link; the hub shows "Not available at the moment". Overview, causal diagrams with guided tours, a diagram builder and a loop trainer, key cards, flashcards, drills, quiz and mixed test, a timeline and the poverty lab. |
 | **Word and Excel** (Business Software) | TOSA training: MCQ and Exam of 35 adaptive questions; the tasks open in a Word built for the site (laid out like Microsoft 365 Word) or in Univer, a real spreadsheet, for Excel. Cases are on the way. |
-| **Macroeconomics** | Business Economics chapters 2 to 5 (5, Inflation and money, added in November 2026): Learn, flashcards, an MCQ on one page, and nine cases with new stories and numbers every time. |
+| **Macroeconomics** | Business Economics chapters 2 to 7 (5, Inflation and money, 6, Labor market, and 7, Economic policies, added in November 2026): Learn, flashcards, an MCQ on one page, and fifteen cases with new stories and numbers every time. |
 | **Financial Accounting** | Learn chapters (13) and **10 full cases**. Each case opens to a cover, then Start, then a split screen: case sheet on one side, answer sheet on the other, scored out of 100%. The MCQ is the exam exercise laid out the same way (a new company each time, its questions beside the case sheet, marked after Submit). Also spot the error with its calculator, and flashcards. |
 
 On every course site:

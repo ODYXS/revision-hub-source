@@ -1,0 +1,475 @@
+===== page 1 =====
+BUSINESS ECONOMICS
+MACROECONOMICS
+Chapter 6: Labor Market
+EDHEC BBA 
+2026/2027
+===== page 2 =====
+1. Deﬁnition and types of 
+unemployment
+2. Employment policies
+3. The classical model
+4. The Keynesian model
+===== page 3 =====
+INTRODUCTION
+Business Economics
+  Why unemployment is a problem?
+1. Unemployment results in a loss of incomes and 
+production - Unemployment beneﬁts create a safety net 
+but don’t fully replace lost wages + not everyone receives 
+beneﬁts 
+2. Loss of human capital : Prolonged unemployment 
+permanently damages a person’s job prospects by 
+destroying human capital.
+===== page 4 =====
+I. Deﬁnition and typology of unemployment
+Business Economics
+Deﬁnition
+Unemployment is a situation in which a 
+person is deprived of paid employment 
+even though he or she has the physical 
+and intellectual capacity to work, wishes 
+to do so, is available and is actively 
+seeking work in order to receive an 
+income and be integrated into society.
+===== page 5 =====
+I. Deﬁnition and typology of unemployment
+Business Economics
+The population is divided into two groups:
+1. The working-age population: the number of people aged 16 years and older 
+who are not in jail, hospital 
+2. People too young to work (under 16 years of age) or unable to work
+The working-age population is divided into two groups: 
+1. People in the labor force: employed and unemployed (looking for a job) 
+2. People not in the labor force: students, retired people and people not seeking 
+work
+===== page 6 =====
+I. Deﬁnition and typology of unemployment
+Business Economics
+Figure shows the labor force 
+categories, in May 2021 (USA): 
+Population: 331 million
+Working-age population: 261 million
+Labor force: 161 million
+Employed: 152 million
+Unemployed: 9 million
+===== page 7 =====
+I. Deﬁnition and typology of unemployment
+Business Economics
+•  According to Eurostat
+In EU, unemployed persons comprise persons aged 15 to 74 
+years who are: 
+1. not employed; 
+2. currently available for work and able to start in the next 
+two weeks
+3. actively seeking work, 
+i.e. had taken speciﬁc steps in the four-week period ending 
+with the reference week to seek paid employment or 
+self-employment or who found a job to start later, i.e. within a 
+period of at most three months from the end of the reference 
+week.
+===== page 8 =====
+I. Deﬁnition and typology of unemployment
+Business Economics
+• Several institutions calculate a “standardised” 
+unemployment rate (France Travail, ILO: 
+International labor Ofﬁce, The Bureau of Labor 
+Statistics, OECD, Eurostat, etc.).
+• In France, the unemployment rate is 
+calculated by dividing the number of 
+unemployed people by the labor force.
+===== page 9 =====
+I. Deﬁnition and typology of unemployment
+Business Economics
+Unemployment rate in France (INSEE)
+===== page 10 =====
+2023 
+(Source:Eurostat)
+Business Economics
+I. Deﬁnition and typology of unemployment
+===== page 11 =====
+I. Deﬁnition and typology of unemployment
+Business Economics
+===== page 12 =====
+I. Deﬁnition and typology of unemployment
+Unemployment rate in France (INSEE)
+Business Economics
+Employment rate by Age In France. (Source: 
+INSEE)
+===== page 13 =====
+I. Deﬁnition and typology of unemployment
+Business Economics
+•  Three Labor Market Indicators
+1) The unemployment rate
+2) The employment-to-population ratio 
+3) The labor force participation rate
+===== page 14 =====
+I. Deﬁnition and typology of unemployment
+Business Economics
+1) The unemployment rate
+• The unemployment rate is the percentage of the labor 
+force that is unemployed.
+• (Number of people unemployed ÷ labor force) × 100.
+• In 2010, the labor force was 153.7 million and 14.6 million 
+were unemployed, so the unemployment rate was 9.5%.
+• In 2021, the labor force was 161 million and 9.3 million 
+were unemployed, so the unemployment rate was 5.7%
+• The unemployment rate increases in a recession and 
+reaches its peak value after the recession ends
+===== page 15 =====
+I. Deﬁnition and typology of unemployment
+Business Economics
+1) The unemployment rate
+Unemployment rate: 1980–2010 in the US.
+The unemployment rate increases in a recession.
+(Source: Pearson)
+===== page 16 =====
+I. Deﬁnition and typology of unemployment
+Business Economics
+2) The Employment-to-population Ratio
+• The employment-to-population ratio is the percentage 
+of the working-age population who have jobs.
+• (Employment ÷ Working-age population) × 100.
+• In 2010, the employment was 139.1 million and the 
+working-age population was 237.7 million. The 
+employment-to-population ratio was 58.5 percent.
+• In 2021, the employment was 156.1 million and the 
+working age population was 263 million. The 
+employment-to-population ratio was 59.4 percent.
+===== page 17 =====
+I. Deﬁnition and typology of unemployment
+Business Economics
+3) The Labor Force Participation Rate
+• The labor force participation rate is the percentage 
+of the working-age population who are members of 
+the labor force.
+• (Labor force ÷ Working-age population) × 100.
+• In 2008, the labor force was 154.6 million and the 
+working-age population was 233.8 million. The labor 
+force participation rate was 66.1 percent. 
+• In 2021, the labor force was 161 million and the 
+working-age population was 261 million.The labor 
+force participation rate was 61.2 percent.
+===== page 18 =====
+I. Deﬁnition and typology of unemployment
+• Labor force participation rate and 
+employment-to-population ratio both trend upward 
+before 2000 and downward after 2000 in the US. 
+Business Economics(Source: Pearson)
+===== page 19 =====
+I. Deﬁnition and typology of unemployment
+Business Economics
+• Today, unemployment is one of the least 
+accepted manifestations of economic activity. It 
+affects the entire economy, without exception, 
+and has increased remarkably since the 1970s.
+• There are 3 forms of unemployment:
+1.  Frictional unemployment
+2.  Structural unemployment
+3.  Cyclical unemployment
+===== page 20 =====
+I. Deﬁnition and typology of unemployment
+Business Economics
+• Frictional unemployment :
+❑ Jobs are constantly changing: some employees are 
+leaving their job to ﬁnd another that is more rewarding 
+and/or better paid.
+•  In this case, the employees are temporarily 
+unemployed.
+•  This is a normal rotation of labor 
+❑ This type of unemployment can also be the result of a 
+lack of information on the labor market: supply and 
+demand do not always match immediately.
+===== page 21 =====
+I. Deﬁnition and typology of unemployment
+Business Economics
+• Structural unemployment :
+❑ The structure of the economy changes: employment 
+falls in one sector and rises in another
+❑ There are several reasons for this change:
+• A change in the structure of demand
+• A change in the qualiﬁcations required and/or a 
+change in technology
+• Seasonal industries
+===== page 22 =====
+I. Deﬁnition and typology of unemployment
+Business Economics
+  Structural unemployment often 
+develops at the level of a sector of 
+activity, but also at the geographical 
+level.
+ Frictional unemployment and structural 
+unemployment are the 2 components 
+of natural unemployment
+===== page 23 =====
+I. Deﬁnition and typology of unemployment
+Business Economics
+• Cyclical unemployment :
+❑ This type of unemployment results from a cyclical 
+contraction of the economy or a recession.
+❑ Potential growth is higher than actual growth, 
+mainly because of insufﬁcient spending
+❑ Unemployment is therefore caused by a deﬁciency 
+in the global demand
+===== page 24 =====
+1. Deﬁnition and types of 
+unemployment
+2. Employment policies
+3. The classical model
+4. The Keynesian model
+===== page 25 =====
+II. Employment Policies
+Business Economics
+• The scale of unemployment has led governments 
+in developed countries to introduce policies 
+designed to improve the labor market situation. 
+• Whether passive, proactive, comprehensive or 
+selective, these policies are now a priority for all 
+governments.
+===== page 26 =====
+II. Employment Policies
+Business Economics
+ Passive policies
+• Their primary aim is to provide social 
+support for the unemployed by paying 
+compensation.
+• Focus on providing ﬁnancial support.
+===== page 27 =====
+II. Employment Policies
+Business Economics
+Active policies
+• Act on the labor supply through vocational training, 
+information, advice, etc.
+• Also based on the employment bonus, which should 
+encourage the unemployed to choose a job rather 
+than opt for minimum social beneﬁts.
+• They may also impact on the demand for labor 
+through subsidies for companies in difﬁculty, the 
+creation of subsidized public-sector jobs, and 
+exemptions from social security contributions or 
+taxes for companies that create jobs.
+===== page 28 =====
+1. Deﬁnition and types of 
+unemployment
+2. Employment policies
+3. The classical model
+4. The Keynesian model
+===== page 29 =====
+III. The Classic model and voluntary unemployment
+Business Economics
+• For the classics and neoclassics, labor is a 
+commodity like any other, traded on a market 
+like any other.
+• Wage levels should be the result of a 
+confrontation between labor supply and 
+demand, with labor supply coming from 
+households and demand from businesses.
+===== page 30 =====
+III. The Classic model and voluntary unemployment
+Business Economics
+LS
+LD
+Quantity of work
+Salary
+Q1
+w1
+FE
+===== page 31 =====
+III. The Classic model and voluntary unemployment
+Business Economics
+• The supply of labor increases with the price: the 
+higher the wage, the more likely households 
+are to offer their labor.
+• Demand for labor decreases with price: the 
+higher the wage, the less the company wants 
+to hire. 
+• At equilibrium point E1, there is full 
+employment
+===== page 32 =====
+III. The Classic model and voluntary unemployment
+Business Economics
+ Voluntary unemployment
+• Wages are the adjustment variable: their 
+movements ensure a return to full employment
+• Thus, when the supply of labor increases (due, for 
+example, to an inﬂux of students into the labor 
+market), the level of wages should fall (w2) since 
+supply exceeds demand.
+===== page 33 =====
+III. The Classic model and voluntary unemployment
+Business Economics
+LS1
+LS2
+LD
+Quantity of work
+Salary
+Q1 Q2
+w1
+w2
+Unemployment
+===== page 34 =====
+III. The Classic model and voluntary unemployment
+Business Economics
+ Voluntary unemployment
+• The transition from w1 to w2 causes the emergence 
+of "voluntary" unemployment, as some jobseekers, 
+prepared to work for a wage of w1, prefer to remain 
+idle if the wage is w2.
+• For liberals, therefore, there can only be voluntary or 
+frictional unemployment.
+===== page 35 =====
+III. The Classic model and voluntary unemployment
+Business Economics
+ Classic policies
+• For liberals, it is the unions and/or governments who, by 
+preventing wages from playing their role as an 
+adjustment variable, are causing the massive increase in 
+unemployment.
+• The only way to restore equilibrium (and therefore full 
+employment) is to lower labor costs and/or wages.
+===== page 36 =====
+III. The Classic model and voluntary unemployment
+Business Economics
+Classic policies
+To combat unemployment, need to lower the cost of 
+labor:
+•  Either by reducing wages, in particular the minimum wage 
+which, if it is higher than the equilibrium wage, prevents the 
+labor market from returning to equilibrium. 
+•  Either by lowering employers' contributions, which would 
+reduce the wage bill
+===== page 37 =====
+1. Deﬁnition and types of 
+unemployment
+2. Employment policies
+3. The classical model
+4. The Keynesian model
+===== page 38 =====
+IV. The Keynesian model and involuntary 
+unemployment
+Business Economics
+• The crisis of '29 shows that there can be massive 
+unemployment that cannot be explained by excessively 
+high labor costs.
+• In fact, at that time, workers would have accepted work for 
+the lowest wages, but they couldn't ﬁnd any. 
+• The cause of unemployment then laid in the low level of 
+activity
+• Keynes noted the existence of massive involuntary 
+unemployment, which he explained by the weakness of 
+demand
+===== page 39 =====
+IV. The Keynesian model and involuntary 
+unemployment
+Business Economics
+The Keynesian model
+• For Keynes, companies adjust their supply of jobs to the 
+level of production they anticipate, according to the 
+outlets they hope to ﬁnd.
+• It is therefore effective demand which, by determining 
+the level of production, sets the level of employment.
+===== page 40 =====
+IV. The Keynesian model and involuntary 
+unemployment
+Business Economics
+GD
+Y
+GS=GD
+GD1
+E1
+Fee
+Y1 Yfe
+Unemploymen
+t
+===== page 41 =====
+IV. The Keynesian model and involuntary 
+unemployment
+Business Economics
+• The ﬁrst bisector describes all possible points of equilibrium 
+(GS=GD) 
+• Let GD1 be the effective demand anticipated by companies: the 
+intersection of GD1 and the bisector deﬁnes the effective 
+equilibrium (E1).
+• However, there is no guarantee that the output deﬁned by this 
+equilibrium (Y1) is the output that will allow full employment (Yfe). 
+• If this is not the case, the effective equilibrium is not equal to the 
+full employment equilibrium (FEE) and there is therefore 
+involuntary unemployment.
+===== page 42 =====
+IV. The Keynesian model and involuntary 
+unemployment
+Business Economics
+• Strictly speaking, there is no longer a labor 
+market: wages are not the equilibrium price 
+between labor supply and demand, and there is 
+no unemployment resulting from obstacles to the 
+functioning of this market.
+• The level of employment is set at macroeconomic 
+level, outside the labor market: it is the result of 
+effective demand
+===== page 43 =====
+IV. The Keynesian model and involuntary 
+unemployment
+Business Economics
+• It is only when the level of employment is 
+determined, based on a level of production 
+corresponding to effective demand, that wages 
+are set. 
+• An underemployment equilibrium may 
+therefore exist, i.e. a situation where effective 
+demand is insufﬁcient to ensure full 
+employment.
+===== page 44 =====
+IV. The Keynesian model and involuntary 
+unemployment
+Business Economics
+◆Keynesian reasoning 
+Increase in C 
+and/or I 
+and/or  G
+Increase in 
+GD
+Increase in 
+Production
+Rising 
+demand for 
+labor
+Lower 
+unemployment
+===== page 45 =====
+IV. The Keynesian model and involuntary 
+unemployment
+Business Economics
+• In this context, a fall in wages would only have the 
+effect of increasing unemployment, as a result of a 
+fall in effective demand (any fall in wages leading to 
+a fall in consumption).
+• According to Keynes, the State therefore plays a 
+fundamental role in lowering the unemployment 
+rate
+===== page 46 =====
+IV. The Keynesian model and involuntary 
+unemployment
+Business Economics
+Employment policies
+The government can therefore take measures to promote 
+consumption, investment and/or public spending:
+• by lowering taxes to increase household disposable 
+income
+• by increasing the minimum wage
+• by redistributing larger allowances
+===== page 47 =====
+Key Takeaways 
+Business Economics
+Although there is no consensus among economists, 
+there are 3 main causes of unemployment:
+1) Unemployment is due to excessive labor costs 
+(an interpretation revived by globalisation and 
+competition from low-wage countries)
+2) Unemployment is due to an insufﬁcient level of 
+economic activity, due to a lack of demand
+3) Unemployment is the result of a mismatch 
+between the structure of qualiﬁcations and job 
+needs
+===== page 48 =====
+

@@ -1,0 +1,635 @@
+===== page 1 =====
+BUSINESS ECONOMICS
+MACROECONOMICS
+Chapter 7: Economic Policies
+EDHEC BBA 
+2026/2027
+===== page 2 =====
+1. The Government 
+Budget
+2. Fiscal policy
+3. Monetary policy
+===== page 3 =====
+I. The Government Budget
+Business Economics
+• The Government  budget is the annual statement of the 
+government’s expenses and tax revenues. The budget 
+has two purposes:
+1. To ﬁnance government programs and activities 
+2. To achieve macroeconomic objectives 
+• Fiscal policy is the use of the government budget to 
+achieve macroeconomic objectives, such as full 
+employment, sustained economic growth, and price level 
+stabilisation
+===== page 4 =====
+I. The Government Budget
+Business Economics
+• Combination of Receipts (=income) and Expenditures 
+(=outlays)
+• Receipts mostly come from: Personal income taxes, 
+Corporate income taxes, Indirect taxes (eg. VAT) 
+• For instance, in USA, Personal income taxes are the largest 
+source of receipts
+• Main source of expenses are: transfer payment, wages of 
+public servants,expenditure on G&S, and debt interest
+===== page 5 =====
+I. The Government Budget
+Business Economics
+Distribution of federal government tax revenue in the US from 2019 to 2028 
+(Statistica 2024)
+===== page 6 =====
+I. The Government Budget
+Business Economics
+The Government Budget in France (Statistica 2024)
+===== page 7 =====
+I. The Government Budget
+Business Economics
+Budget balance = Receipts – Expenses (or outlays)
+• If Receipts > Expenses => the Government has a budget 
+surplus.
+• If Receipts < Expenses => the Government has a budget 
+deﬁcit.
+• If Receipts = Expenses => the Government has a balanced 
+budget.
+===== page 8 =====
+I. The Government Budget
+Business Economics
+Receipts, outlays, and the budget deficit when outlays exceed receipts and the budget 
+surplus when  receipt exceed outlays. (source: Pearson)
+===== page 9 =====
+Business Economics
+I. The Government Budget
+Figure shows outlays as a percentage of GDP (source Pearson)
+===== page 10 =====
+Business Economics
+I. The Government Budget
+• Government debt is the 
+total amount that the 
+government has 
+borrowed. 
+• It is the sum of past 
+deﬁcits minus past 
+surpluses. 
+Government’s debt in the U.S. as a 
+percentage of GDP.
+===== page 11 =====
+Business Economics
+I. The Government Budget
+• Figure illustrates full 
+employment and 
+potential GDP.
+• Equilibrium employment 
+is full employment. 
+• The real GDP produced by 
+the full-employment 
+quantity of labor is 
+potential GDP. 
+Full employment and potential GDP
+===== page 12 =====
+1. The Government 
+Budget
+2. Fiscal policy
+3. Monetary policy
+===== page 13 =====
+Business Economics
+II. Fiscal Policy
+Effects of an Income Tax
+• The Figure illustrates the 
+effects of an income tax 
+on the labor market.
+• The supply of labor 
+decreases because the tax 
+decreases the after- tax 
+wage rate (and the 
+incentive to work)
+===== page 14 =====
+Business Economics
+II. Fiscal Policy
+Effects of an Income Tax
+• The before-tax real wage 
+rate rises, but the after-tax 
+real wage rate falls. 
+• The quantity of labor 
+employed decreases. 
+• The gap created between 
+the before-tax and after-tax 
+wage rates is called the tax 
+wedge.
+===== page 15 =====
+Business Economics
+II. Fiscal Policy
+Tax wedge - Example
+• If an employer spends €35,000 annually on an employee, and 
+the employee receives €20,000 after taxes and social 
+contributions, the tax wedge is:
+• (35,000−20,000/35,000)*100=42,9%
+• This indicates that 42.9% of the total labor cost goes to taxes 
+and contributions.
+===== page 16 =====
+Business Economics
+II. Fiscal Policy
+Effects of an Income Tax
+• When the quantity of 
+labor employed 
+decreases, potential GDP 
+decreases. 
+• The supply-side effect of a 
+rise in the income tax 
+decreases potential GDP 
+and decreases aggregate 
+supply.
+===== page 17 =====
+Business Economics
+II. Fiscal Policy
+Taxes on consumption expenditure add to the tax wedge. 
+• The reason is that a tax on consumption raises the prices paid 
+for consumption goods and services and is equivalent to a cut 
+in the real wage rate. 
+• If the income tax rate is 25 percent and the tax rate on 
+consumption expenditure is 10 percent, a dollar earned buys 
+only 65 cents worth of goods and services. 
+• The tax wedge is 35 percent (Income tax rate + Tax on 
+consumption expenditure).
+===== page 18 =====
+Business Economics
+II. Fiscal Policy
+Effects of an Income Tax
+• Tax Revenues and the 
+Laffer Curve 
+• The relationship between 
+the tax rate and the 
+amount of tax revenue 
+collected is called the 
+Laffer curve. 
+•
+===== page 19 =====
+Business Economics
+II. Fiscal Policy
+Effects of an Income Tax
+• At the tax rate T*,
+tax revenue is maximized.
+• For a tax rate belowT*,
+a rise in the tax rate 
+increases tax revenue. 
+•  
+• For a tax rate aboveT*,
+a rise in the tax rate 
+decreases tax revenue. 
+•
+===== page 20 =====
+Business Economics
+II. Fiscal Policy
+• A ﬁscal stimulus is the use of ﬁscal policy to increase 
+production and employment. 
+• Fiscal stimulus can be either 
+• Automatic
+• Discretionary
+• Automatic ﬁscal policy is a ﬁscal policy action triggered by 
+the state of the economy with no government action.
+• Discretionary ﬁscal policy is a policy action that is initiated by 
+the government.
+===== page 21 =====
+Business Economics
+II. Fiscal Policy
+Two items in the government budget change automatically 
+in response to the state of the economy. 
+1. Tax revenues 
+2. Needs-tested spending (government expenditures for 
+programs that passes a needs test, such as 
+unemployment)
+===== page 22 =====
+Business Economics
+II. Fiscal Policy
+Automatic Changes in Tax Revenues 
+• The government sets the tax rates that people must pay. 
+• The tax dollars people pay depend on tax rates and incomes. 
+• But incomes vary with real GDP, so tax revenues depend on real GDP. 
+=> When real GDP increases in an expansion, tax revenues increase. 
+=> When real GDP decreases in a recession, tax revenues decrease.
+===== page 23 =====
+Business Economics
+II. Fiscal Policy
+Needs-Tested Spending
+• The government creates programmes that pay beneﬁts to qualiﬁed 
+people and businesses
+• These transfer payments depend on the economic state of the 
+economy
+• When the economy is in an expansion, unemployment falls, so 
+needs-tested spending decreases
+• When the economy is in a recession, unemployment rises, so 
+needs-tested spending increases
+===== page 24 =====
+Business Economics
+II. Fiscal Policy
+Automatic Changes in Needs-tested spending 
+• In a recession, receipts decrease, and outlays increase.
+=> the budget provides an automatic stimulus that helps shrink the 
+recessionary gap. (eg. Progressive taxation structure, unemployment 
+insurance)
+• In a boom, receipts increase and outlays decrease. 
+=> The budget provides automatic restraint that helps shrink the 
+inﬂationary gap.
+ 
+• When the economy is in an expansion, unemployment falls, so 
+needs-tested spending decreases. 
+• When the economy is in a recession, unemployment rises, so 
+needs-tested spending increases.
+===== page 25 =====
+Business Economics
+II. Fiscal Policy
+Cyclical and structural balance
+• The structural surplus or deﬁcit is the budget 
+balance that would occur if the economy were at 
+full employment and real GDP were equal to 
+potential GDP. 
+• The cyclical surplus or deﬁcit is the actual surplus 
+or deﬁcit minus the structural surplus or deﬁcit. 
+• That is, a cyclical surplus or deﬁcit is the surplus or 
+deﬁcit that occurs purely because real GDP does 
+not equal potential GDP. 
+•
+===== page 26 =====
+Business Economics
+II. Fiscal Policy
+Potential GDP is $20 
+trillion. 
+• If real GDP is $19 trillion, 
+the budget is in deﬁcit 
+and it is a cyclical 
+deﬁcit. 
+• If real GDP is $21 trillion, 
+the budget is in surplus 
+and it is a cyclical 
+surplus.
+===== page 27 =====
+Business Economics
+II. Fiscal Policy
+• If real GDP and potential 
+GDP are $19 trillion, the 
+budget is a deﬁcit and the 
+deﬁcit is a structural deﬁcit. 
+• If real GDP and potential 
+GDP are $20 trillion, the 
+budget is balanced. 
+• If real GDP and potential 
+GDP are $21 trillion, the 
+budget is a surplus and the 
+surplus is a structural 
+surplus.
+===== page 28 =====
+Business Economics
+II. Fiscal Policy
+• In 2020, the budget deﬁcit 
+was $3.13 trillion
+• The gap between the 
+structural deﬁcit and the 
+actual deﬁcit is the 
+cyclical deﬁcit.
+• US Structural Budget Balance in 
+2020
+• Cyclical deficit
+===== page 29 =====
+Business Economics
+II. Fiscal Policy
+Discretionary Fiscal Stimulus 
+• Most discretionary ﬁscal stimulus focuses on its effects 
+on aggregate demand. 
+Fiscal Stimulus and Aggregate Demand 
+• Changes in government expenditure and taxes change 
+aggregate demand and have multiplier effects. 
+• Two main ﬁscal multipliers are:
+1. Government expenditure multiplier
+2. Tax multiplier
+===== page 30 =====
+Business Economics
+II. Fiscal Policy
+• Changes in G (called ΔG) affect the economy. 
+• If government expenditure rise by ΔG, then the planned-expenditure schedule 
+shifts upward by ΔG. 
+• An increase in government purchases leads to an even greater increase in 
+income. That is, ΔY is larger than ΔG. 
+• The ratio ΔY/ΔG is called the expenditure multiplier; it tells us how much 
+income rises in response to a $1 increase in government purchases. 
+• It is always larger than 1.
+===== page 31 =====
+Business Economics
+II. Fiscal Policy
+• The government expenditure multiplier is the quantitative effect 
+of a change in government expenditure on real GDP. 
+• Because government expenditure is a component of aggregate 
+expenditure, an increase in government expenditure increases 
+real GDP. 
+• Government Expenditure Multiplier 
+• Expenditure Multiplier = 1 /(1−MPC)
+• 
+• Where: MPC is the Marginal Propensity to Consume. 
+•
+===== page 32 =====
+Business Economics
+II. Fiscal Policy
+• An increase in government 
+purchases of ΔG raises planned 
+expenditure by that amount for any 
+given level of income. 
+• The equilibrium moves from point 
+A to point B, and income rises from 
+Y1 to Y2. 
+• ΔY > ΔG  = Note that the increase in 
+income ΔY exceeds the increase in 
+government purchases ΔG. Thus, 
+ﬁscal policy has a multiplied effect 
+on income.
+===== page 33 =====
+Business Economics
+II. Fiscal Policy
+Government Expenditure Multiplier - Example
+• Government spending in new infrastructure: $10 million
+• $10 million wages to workers, on which they spend $8 
+million (MPC=0.8)
+• This spending again translates into $8 million wages, etc.
+• In this case, 
+• ΔY / ΔG =1/(1-MPC)= 5
+===== page 34 =====
+Business Economics
+II. Fiscal Policy
+Tax Multiplier
+• The tax multiplier is the quantitative effect of a change in taxes on 
+aggregate demand. 
+• The demand-side effects of a tax cut are likely to be smaller than an 
+equivalent increase in government expenditure. 
+Tax Multiplier = - MPC /(1−MPC)
+• 
+• Where: MPC is the marginal propensity to consume. 
+•
+===== page 35 =====
+Business Economics
+II. Fiscal Policy
+• A decrease in taxes of ΔT raises 
+planned expenditure by MPC × ΔT 
+for any given level of income. 
+• The equilibrium moves from point 
+A to point B, and income rises 
+from Y1 to Y2. Again, ﬁscal policy 
+has a multiplied effect on income.
+===== page 36 =====
+Business Economics
+II. Fiscal Policy
+Government Tax Multiplier - Example
+• Government cut in tax: $10 million
+• If the marginal propensity to consume is 0.8, 
+then the tax multiplier is 
+• ΔY / ΔT =-MPC/(1-MPC)=-4
+===== page 37 =====
+Business Economics
+II. Fiscal Policy and Long Term Effects
+In the long run, ﬁscal policy can have lasting effects on economic 
+performance, especially when persistent budget deﬁcits increase public 
+debt.
+• Investment gradually slows down: higher interest rates make borrowing 
+more expensive, reducing the number of proﬁtable investment projects.
+• Physical capital accumulates more slowly: weaker investment limits the 
+growth of the economy's capital stock over time.
+• Production grows at a slower pace: slower capital accumulation reduces 
+ﬁrms' productive capacity and weakens long-term economic expansion.
+Persistent budget deﬁcits may reduce long-term economic growth by 
+discouraging investment and slowing capital accumulation.
+===== page 38 =====
+Business Economics
+II. Fiscal Policy and Public Debt Challenges
+Fiscal Policy and Public Debt Challenges
+When governments ﬁnance spending through borrowing, public debt increases.
+High levels of public debt may create several economic challenges:
+• Higher debt servicing costs: governments must devote a larger share of tax 
+revenues to paying interest.
+• Crowding-out effect: government borrowing can reduce the availability of funds for 
+private investment and push interest rates upward.
+• Reduced ﬁscal ﬂexibility: highly indebted governments have less room to respond 
+to future recessions or unexpected crises.
+• Intergenerational burden: future taxpayers may face higher taxes or lower public 
+spending to ﬁnance today's debt.
+While borrowing can support the economy in the short run, excessive public debt 
+may constrain future economic growth and policy choices.
+===== page 39 =====
+Business Economics
+II. Fiscal Policy and Public Debt Challenges
+Debt Sustainability and Good Fiscal Management
+A country's debt remains sustainable when economic growth is strong enough to support future 
+debt repayments.
+Governments can improve debt sustainability by:
+• encouraging economic growth through investment in infrastructure, education, and 
+innovation;
+• maintaining responsible ﬁscal policies by limiting persistent structural deﬁcits;
+• improving tax collection while ensuring an efﬁcient allocation of public expenditure;
+• keeping public debt at a level that maintains investors' conﬁdence and limits ﬁnancing costs.
+Conclusion: Fiscal policy involves a trade-off:
+• In the short run: expansionary ﬁscal policy can stimulate demand and reduce unemployment.
+• In the long run: persistent deﬁcits may increase public debt, reduce investment, and slow 
+economic growth.
+The challenge for governments is to balance short-term economic stabilization with long-term 
+ﬁscal sustainability.
+===== page 40 =====
+Business Economics
+II. Fiscal Policy and European Fiscal Rules
+Monetary Policy: Mechanisms, Effects and Limitations
+Monetary policy (MP) is a central instrument of economic regulation. It is 
+implemented by the central bank (CB), whose primary objective is price 
+stability.
+• Changes in interest rates inﬂuence aggregate demand. The cost of 
+borrowing affects consumption and investment decisions in the short run.
+• The effects vary over time. Economic activity is stimulated in the short run, 
+but the effects evolve over time.
+• Monetary policy relies on transmission mechanisms and speciﬁc policy 
+instruments, particularly interest rates and other monetary tools.
+• Monetary policy has limitations, and credibility is essential. Its effectiveness 
+depends on economic conditions and the expectations of households and 
+ﬁrms
+===== page 41 =====
+Business Economics
+II. Fiscal Policy key takeaways
+• The Government spending multiplier is greater than the tax 
+multiplier 
+• This is because government spending directly injects money into 
+the economy, causing an immediate increase in aggregate 
+demand. 
+• In contrast, tax cuts increase disposable income, but their impact 
+on demand is weaker due to potential savings, debt repayment, or 
+other uses of the tax savings that do not lead to immediate 
+consumption.
+• Thus, government spending is typically seen as a more effective 
+tool for stimulating the economy, especially in the short run.
+•
+===== page 42 =====
+1. The Government 
+Budget
+2. Fiscal policy
+3. Monetary policy
+===== page 43 =====
+Business Economics
+III. Monetary policy : Introduction
+• Monetary policy (MP) is a central instrument of economic regulation. It is 
+implemented by the central bank (CB), whose primary objective is price stability.
+• Changes in interest rates inﬂuence aggregate demand. The cost of borrowing 
+affects consumption and investment decisions in the short term.
+• The effects vary over time. Economic activity is stimulated in the short run, but the 
+impact evolves as the transmission process unfolds.
+• Several transmission channels and policy instruments are involved. Monetary 
+policy operates primarily through interest rates, as well as through 
+various monetary policy tools.
+• Monetary policy has limitations, and credibility is essential. Its effectiveness 
+depends on the economic environment and on the expectations of households, 
+ﬁrms, and ﬁnancial markets.
+===== page 44 =====
+Business Economics
+III. Monetary policy: transmission
+• To understand how monetary policy affects the economy, we must ﬁrst 
+examine its transmission mechanism.
+• The central bank adjusts its policy interest rates. These rates determine the 
+cost at which commercial banks can borrow from the central bank.
+• Policy rates inﬂuence the cost of credit. Changes in policy rates are 
+transmitted to the interest rates charged on loans to households and 
+businesses.
+• Economic agents adjust their decisions. Changes in borrowing costs affect 
+households' consumption decisions and ﬁrms' investment decisions.
+• Monetary policy uses policy interest rates as its primary instrument to 
+inﬂuence overall economic activity through the credit channel.
+===== page 45 =====
+Business Economics
+III. Monetary policy: short-term effects
+• Once this transmission mechanism is set in motion, an expansionary monetary 
+policy (or, conversely, a contractionary monetary policy) has short-term effects on 
+economic activity.
+• Lower interest rates stimulate aggregate demand. Cheaper borrowing encourages 
+households and ﬁrms to take out more loans.
+• Investment increases. Firms take advantage of more favorable ﬁnancing conditions 
+to undertake new investment projects.
+• Consumption rises. Households borrow more and increase their spending on goods 
+and services.
+• Under normal economic conditions, expansionary monetary policy has a relatively 
+rapid impact. Lower interest rates quickly stimulate aggregate demand through 
+higher consumption and investment
+===== page 46 =====
+Business Economics
+III. Monetary policy: long-term effects
+• Following these initial effects, the economy gradually adjusts and eventually 
+reaches its productive limits.
+• The economy moves closer to its potential output. Production increases until it 
+reaches the economy's productive capacity, determined by the available factors of 
+production (physical capital, labor, etc.).
+• Inﬂationary pressures emerge. Excess aggregate demand leads to upward pressure 
+on prices and wages.
+• Money is neutral in the long run. The initial monetary stimulus does not have a 
+lasting effect on real output; instead, it primarily affects the overall price level.
+• The effects of monetary policy on economic activity are temporary. In the long run, 
+changes in monetary policy are reﬂected mainly in inﬂation rather than in sustained 
+increases in real output.
+===== page 47 =====
+Business Economics
+III. Monetary policy: Conventional Instruments
+• To inﬂuence the economy and achieve its objectives, the central bank uses a 
+range of monetary policy instruments.
+• Open market operations manage liquidity. The central bank buys or sells 
+government securities to increase or decrease the amount of money circulating in 
+the economy.
+• Reserve requirements regulate bank lending. Commercial banks are required to 
+hold a proportion of their deposits as reserves at the central bank, which 
+mechanically limits their capacity to create new loans.
+• These conventional instruments inﬂuence both interest rates and the money 
+supply, thereby affecting aggregate demand and, ultimately, overall economic 
+activity.
+===== page 48 =====
+Business Economics
+III. Monetary policy: Conventional Instruments
+Example: The ECB's Response to Inﬂation (2022–2024)
+ • Rising inﬂation prompted a strong response 
+from the European Central Bank (ECB). Faced 
+with persistently high inﬂation in 2022, the ECB 
+sharply increased its policy interest 
+rate through its main reﬁnancing operations.
+• Higher interest rates reduced aggregate 
+demand. Households cut back on 
+consumption, while businesses postponed 
+investment as borrowing became more 
+expensive.
+• The slowdown in aggregate demand helped 
+ease inﬂationary pressures. Lower spending 
+reduced upward pressure on prices across the 
+economy.
+• Economic growth slowed. The restrictive 
+monetary policy dampened economic activity 
+as higher ﬁnancing costs weighed on 
+consumption and investment.
+===== page 49 =====
+Business Economics
+III. Monetary policy: Unconventional Instruments
+When conventional monetary policy instruments become insufﬁcient—particularly when 
+interest rates approach the zero lower bound—the central bank resorts to unconventional 
+measures.
+• Quantitative Easing (QE) increases liquidity. The central bank purchases large quantities of 
+ﬁnancial assets to inject liquidity into the banking system and support lending and economic 
+activity.
+• Forward Guidance shapes expectations. The central bank communicates its intended future 
+path of monetary policy to inﬂuence the expectations and decisions of households, businesses, 
+and ﬁnancial markets.
+• Targeted reﬁnancing operations provide funding to commercial banks. The central bank 
+offers long-term loans to commercial banks under favorable conditions to encourage lending to 
+the real economy and maintain supportive credit conditions.
+ Unconventional monetary policy allows the central bank to stimulate the economy when 
+conventional tools are no longer sufﬁcient, particularly when policy interest rates can no 
+longer be reduced signiﬁcantly.
+===== page 50 =====
+Business Economics
+III. Monetary policy: Limits
+Despite the wide range of monetary policy instruments available, the effectiveness of 
+monetary policy depends heavily on the economic environment, the behavior of economic 
+agents, and the time required for policy transmission.
+• A liquidity trap can reduce the effectiveness of monetary policy. When interest rates are 
+already very low, pessimistic expectations may lead households and ﬁrms to hold cash rather 
+than borrow, invest, or spend, limiting the impact of monetary policy on economic activity.
+• Economic agents' expectations can weaken monetary policy. If households and businesses 
+fear a future recession, they may reduce consumption and investment despite favorable 
+borrowing conditions.
+• Monetary policy operates with transmission lags. Decisions taken by the central bank typically 
+take several months to be fully transmitted to the real economy through the banking system, 
+ﬁnancial markets, and spending decisions.
+ Ultimately, the effectiveness of monetary policy is constrained by market pessimism and 
+transmission lags.
+===== page 51 =====
+Business Economics
+III. Monetary policy: Limits
+• Following the Global Financial Crisis, central banks 
+sharply reduced policy interest rates. Policy rates fell 
+to historically low levels in an effort to stimulate 
+economic activity.
+• Despite these measures, economic growth remained 
+persistently weak. Between 2007 and 2015, average 
+GDP growth in the euro area was only around 0.5% per 
+year. The economy even experienced a second 
+downturn, with GDP contracting again in 2012–2013, 
+despite highly accommodative monetary 
+conditions.Weak conﬁdence limited the 
+effectiveness of monetary policy. 
+• Households and businesses remained reluctant to 
+consume and invest, even though borrowing costs 
+were exceptionally low.This period illustrates one of 
+the key limitations of monetary policy: when 
+conﬁdence is low, reducing interest rates alone may 
+not be sufﬁcient to restore economic growth.
+Evolution of the ECB Policy Interest Rate (2007–2015)
+===== page 52 =====
+Business Economics
+Fiscal and Monetary policy: Key Takeaways
+ The transmission channels differ. Fiscal policy inﬂuences the economy directly through 
+government spending and taxation, whereas monetary policy operates indirectly by 
+affecting the cost of borrowing and credit conditions.
+ The stimulus is primarily a short-term effect. Both ﬁscal and monetary policy 
+temporarily support economic activity by stimulating the main components of aggregate 
+demand—consumption and investment.
+ Their effectiveness is constrained by structural factors. The impact of these policies 
+may be limited by rising public debt, pessimistic expectations among households and 
+ﬁrms, and the time lags involved in policy transmission.
+ In the long run, real factors determine economic growth. Economic activity ultimately 
+depends on the quantity and productivity of the factors of production. Fiscal policy is 
+constrained by public debt sustainability, while monetary policy is constrained 
+by inﬂationary pressures and the long-run neutrality of money.
+===== page 53 =====
+

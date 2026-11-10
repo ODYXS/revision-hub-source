@@ -24,7 +24,7 @@ These are free revision websites for the EDHEC BBA1 courses, made by Zadig Colin
 | `word.html` | Word | Business Software, TOSA training for Word: Overview, Cases (placeholder for now), MCQ, Exam. MCQ and Exam: 35 adaptive TOSA questions; the tasks open in a Word built for the site (w1/w2: Word's title bar, ribbon with Fluent icons, File backstage, ruler, status bar, right-click menu, Font / Paragraph / Zoom dialogs), "find the command" in the same Word |
 | `excel.html` | Excel | The same page for Excel (one source, `bs/site/`, built twice). MCQ and Exam: 35 adaptive TOSA questions; the tasks open in Univer (a real spreadsheet), "find the command" in a copy of Excel's ribbon |
 | `accounting.html` | Financial Accounting | Journal entries, VAT, statements (IT-4U = the course case company): Overview, Learn, Full cases, Spot the error, MCQ, Flashcards |
-| `macro.html` | Macroeconomics | Business Economics, chapters 2 to 5 (the slides are in `course-material/macro/`; chapter 5, Inflation and money, added in November 2026): Overview, Learn (the chapters slide round without end, the open one always in the middle: arrows, drag or swipe, a sideways scroll, the arrow keys; three in view, one on phones with its neighbours peeking in), Flashcards, MCQ (on one page, chapters and length chosen), Cases (nine cases, each drawing one of several stories, new numbers and a changing set of questions) |
+| `macro.html` | Macroeconomics | Business Economics, chapters 2 to 7 (the slides are in `course-material/macro/`; chapter 5, Inflation and money, then 6, Labor market, and 7, Economic policies, added in November 2026): Overview, Learn (the chapters slide round without end, the open one always in the middle: arrows, drag or swipe, a sideways scroll, the arrow keys; three in view, one on phones with its neighbours peeking in), Flashcards, MCQ (on one page, chapters and length chosen), Cases (fifteen cases, each drawing one of several stories, new numbers and a changing set of questions) |
 
 ## Commands
 
@@ -89,7 +89,7 @@ dev/devserver.mjs      local stand-in for the host used by the tests: runs the l
                        start: dev/.d1-data/<port>.sqlite for Cloudflare, dev/.blobs-data/<port> for Netlify)
 tests/                 run_all.py + Playwright suites + fullcase_data_test.js (node)
 course-material/       text extracted from the course slides/PDFs (ccs: sessions 1-5 + grammar sheets; sgc: sessions 1-6;
-                       macro: chapters 2-5 of Business Economics, s2.txt to s5.txt)
+                       macro: chapters 2-7 of Business Economics, s2.txt to s7.txt)
 website/revision-hub/  BUILD OUTPUT, committed: what Cloudflare Pages deploys. Never edit by hand: the build overwrites it.
 ```
 
