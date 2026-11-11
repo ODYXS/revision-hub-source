@@ -460,3 +460,4 @@ November||Novembre
 December||Décembre
 31 December||31 décembre
 · {0}||· {0}
+Skip intro||Passer l'intro

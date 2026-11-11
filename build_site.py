@@ -227,6 +227,7 @@ def build():
         # it starts no Cloudflare deploy; a changed dictionary gets a new version, which browsers fetch again
         global I18N_VER; I18N_VER = hashlib.sha1(''.join(dicts).encode('utf-8')).hexdigest()[:12]
     shutil.copy(ROOT / 'fb' / 'reviews-admin.html', PUB / 'reviews-admin.html')
+    (PUB / 'intro').mkdir(); shutil.copy(ROOT / 'hub' / 'intro' / 'revision-hub-intro.mp4', PUB / 'intro' / 'revision-hub-intro.mp4')   # the hub's opening video (hub/intro.js)
     # Univer (Apache-2.0), the spreadsheet of the Excel tasks: bundled from node_modules (npm install), served from the site
     # itself (no CDN), loaded by excel.html only when a task needs it
     VEND = PUB / 'vendor'; VEND.mkdir()
@@ -257,6 +258,9 @@ def build():
     for part in ('css', 'js'):   # the room's own styles and script (hub/hub.css, hub/hub.js)
         key = '{{HUB_' + part.upper() + '}}'; assert hub.count(key) == 1
         hub = hub.replace(key, (ROOT / 'hub' / f'hub.{part}').read_text(encoding='utf-8'))
+    intro = ''   # the opening video: its style and its script, in the head so it covers the page from the first paint (hub/intro.js)
+    for tag, ext in (('style', 'css'), ('script', 'js')): intro += '<' + tag + '>\n' + (ROOT / 'hub' / ('intro.' + ext)).read_text(encoding='utf-8') + '</' + tag + '>\n'
+    assert hub.count('{{INTRO}}') == 1; hub = hub.replace('{{INTRO}}', intro)
     for key, v in zip(('{{ACCT_SHARED}}', '{{DATA_SHARED}}', '{{PARTNER_ATTR}}', '{{TERMS_SHARED}}', '{{BACK_MAIN}}'), shared_login() + (back_main(),)):
         assert hub.count(key) == 1, key; hub = hub.replace(key, v)
     (PUB / 'index.html').write_text(hub.replace('{{UPDATED}}', f'{today.day} {today.strftime("%B %Y")}').replace('{{ICON}}', hub_icon()).replace('{{YEAR}}', str(today.year)).replace('{{HOST}}', legal_host()).replace('{{JOINT}}', joint()).replace('</head>', analytics() + i18n_block() + '</head>').replace('</body>', fb_block('hub', 'all') + END + '</body>'), encoding='utf-8', newline='\n')
