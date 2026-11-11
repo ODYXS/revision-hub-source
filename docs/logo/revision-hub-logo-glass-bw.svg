@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><filter id="bw" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.55" intercept="-.16"/><feFuncG type="linear" slope="1.55" intercept="-.16"/><feFuncB type="linear" slope="1.55" intercept="-.16"/></feComponentTransfer></filter></defs><g filter="url(#bw)">
+<defs>
+<clipPath id="t"><rect width="64" height="64" rx="14"/></clipPath>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141c36"/><stop offset="1" stop-color="#0a0d1a"/></linearGradient>
+<radialGradient id="g1" cx="56" cy="6" r="34" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffb3e1" stop-opacity=".5"/><stop offset=".55" stop-color="#cdb4ff" stop-opacity=".16"/><stop offset="1" stop-color="#cdb4ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="g3" cx="10" cy="64" r="40" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#19c48a" stop-opacity=".72"/><stop offset=".5" stop-color="#0f9d6b" stop-opacity=".22"/><stop offset="1" stop-color="#0f9d6b" stop-opacity="0"/></radialGradient>
+<radialGradient id="g2" cx="4" cy="10" r="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9fe8ff" stop-opacity=".28"/><stop offset="1" stop-color="#9fe8ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="sheen" x1="0" y1="0" x2="1" y2=".55"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".46" stop-color="#fff" stop-opacity=".1"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="trim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".3" stop-color="#fff" stop-opacity=".12"/><stop offset=".58" stop-color="#fff" stop-opacity=".5"/><stop offset=".8" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient>
+<linearGradient id="rrim" x1="20" y1="15" x2="45" y2="49" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#e6f7ff" stop-opacity=".95"/></linearGradient>
+<linearGradient id="body" x1="0" y1="15" x2="0" y2="49" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".84"/><stop offset=".5" stop-color="#eef1ff" stop-opacity=".58"/><stop offset="1" stop-color="#d9f6ff" stop-opacity=".42"/></linearGradient>
+<filter id="soft" filterUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><feGaussianBlur stdDeviation="2.6"/></filter>
+<filter id="drop" filterUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><feGaussianBlur stdDeviation="1.3"/></filter>
+<filter id="frost" filterUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><feGaussianBlur stdDeviation="3"/><feColorMatrix type="saturate" values="1.9"/></filter>
+<path id="r" d="M23 45V19h9a7 7 0 0 1 0 14h-9m8 0 10 12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<mask id="in" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><use href="#r" stroke="#fff" stroke-width="5.4"/></mask>
+<mask id="hi" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><use href="#r" stroke="#fff" stroke-width="5.4"/><use href="#r" stroke="#000" stroke-width="5.4" transform="translate(1 1.2)"/></mask>
+<mask id="lo" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><use href="#r" stroke="#fff" stroke-width="5.4"/><use href="#r" stroke="#000" stroke-width="5.4" transform="translate(-.9 -1.1)"/></mask>
+<g id="room"><rect width="64" height="64" fill="url(#bg)"/><rect width="64" height="64" fill="url(#g2)"/><rect width="64" height="64" fill="url(#g1)"/><rect width="64" height="64" fill="url(#g3)"/></g>
+</defs>
+<g clip-path="url(#t)">
+<use href="#room"/>
+<rect width="64" height="64" fill="url(#sheen)"/>
+<use href="#r" stroke="#8fe3ff" stroke-opacity=".4" stroke-width="9" filter="url(#soft)" transform="translate(0 2.2)"/>
+<use href="#r" stroke="#000" stroke-opacity=".5" stroke-width="7" filter="url(#drop)" transform="translate(0 1.8)"/>
+<use href="#r" stroke="url(#rrim)" stroke-width="7"/>
+<g mask="url(#in)"><use href="#room" filter="url(#frost)" transform="translate(32 32) scale(1.18) translate(-32 -33)"/><rect width="64" height="64" fill="url(#body)"/></g>
+<use href="#r" stroke="#fff" stroke-opacity=".95" stroke-width="5.4" mask="url(#hi)"/>
+<use href="#r" stroke="#c9f3ff" stroke-opacity=".75" stroke-width="5.4" mask="url(#lo)"/>
+</g>
+<rect x=".6" y=".6" width="62.8" height="62.8" rx="13.4" fill="none" stroke="url(#trim)" stroke-width="1.2"/>
+</g></svg>
