@@ -511,12 +511,14 @@ void main(){
   const returning = root.classList.contains('rh-returning');
   if (returning) {
     dis = 1;
-    requestAnimationFrame(() => requestAnimationFrame(() => {
+    const settle = () => requestAnimationFrame(() => requestAnimationFrame(() => {
       root.classList.remove('rh-returning');
       const v = viewOf(location.hash);
       if (v !== 'hub') showView(v);
       else { melt = { t0: performance.now() + 250, dur: 1200, from: 1, to: 0 }; wake(); }
     }));
+    // the opening video (hub/intro.js) holds the hub melted behind it; when it ends the hub settles the same way
+    if (root.classList.contains('intro-on')) addEventListener('rh-intro-end', settle, { once: true }); else settle();
   }
   // #reviews is the Review & Contact view, #pricing the Pricing view, #account the Account view, #software Business
   // Software's Word / Excel, #legal the legal information: a link or a reload opens them, and the browser Back button closes them

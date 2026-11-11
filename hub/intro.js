@@ -15,11 +15,14 @@
   ov.id = 'introOv';
   v.muted = true; v.defaultMuted = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('aria-hidden', 'true'); v.src = 'intro/revision-hub-intro.mp4';
   skip.type = 'button'; skip.className = 'intro-skip'; skip.textContent = 'Skip intro';
-  ov.append(v, skip); root.classList.add('intro-on'); root.append(ov);
+  // the hub waits behind the video exactly as it does when coming back from a course (.rh-returning: room melted, controls
+  // away); when the video ends it settles the same way while the video melts off (hub.js listens for rh-intro-end)
+  ov.append(v, skip); root.classList.add('intro-on', 'rh-returning'); root.append(ov);
   let gone = false, started = false;
   const done = () => {
     if (gone) return; gone = true;
     ov.classList.add('out'); root.classList.remove('intro-on');
+    dispatchEvent(new Event('rh-intro-end'));
     removeEventListener('keydown', key, true);
     setTimeout(() => ov.remove(), 900);
   };
