@@ -580,7 +580,7 @@ void main(){
   const ROWS = { login: ['acctGoogleRow', 'acctEmailRow', 'acctPassRow'], register: ['acctGoogleRow', 'acctNameRow', 'acctEmailRow', 'acctPassRow', 'acctTermsRow', 'acctShareRow'], forgot: ['acctEmailRow'], reset: ['acctPassRow', 'acctPass2Row'], confirm: [] };
   // the terms of use in force (Legal information, "Last updated": change both together). Registering needs them ticked;
   // the account keeps this date (rh_terms), and Continue with Google saves it on an account that has none yet
-  const TERMS = '2026-11-03';
+  const TERMS = '2026-11-12';
   let resetting = false, busy = false;
   const say = (m, ...v) => { acctMsg.textContent = ''; requestAnimationFrame(() => { acctMsg.textContent = v.reduce((s, x, i) => s.replace('{' + i + '}', x), m); }); };   // said again on every try
   const setMode = (m, keepMsg) => {

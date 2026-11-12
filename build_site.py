@@ -124,9 +124,9 @@ compatibility_date = "2025-09-01"
 
 # D1, bound as DB: the reviews, the account progress and the per-IP request counts (the functions make the tables)
 {d1}
-# Secrets go in the dashboard (Settings > Variables and Secrets, type Secret), never here: GROQ_API_KEY (Ask AI, Explain) and
-# REVIEWS_ADMIN_KEY (deleting reviews, 12+ characters). The accounts' Supabase address and publishable key need no
-# variable: the build writes them into the functions (SUPABASE_URL, SUPABASE_KEY in build_site.py).
+# Secrets go in the dashboard (Settings > Variables and Secrets, type Secret), never here: GEMINI_API_KEY and GROQ_API_KEY
+# (Ask AI, Explain: Gemini first, Groq when it fails) and REVIEWS_ADMIN_KEY (deleting reviews, 12+ characters). The
+# accounts' Supabase address and publishable key need no variable: the build writes them into the functions (SUPABASE_URL, SUPABASE_KEY in build_site.py).
 '''
 NETLIFY_TOML = '''# Netlify settings for the revision sites
 [build]
@@ -180,7 +180,7 @@ def hub_icon():   # hub/icon.svg as a data: URL, single quotes so it sits in hre
 OWNED = ('public', 'functions', 'wrangler.toml', 'netlify', 'netlify.toml', 'package.json')   # what the build writes, for either host
 def BUILT(f):  # files produced by this build (skips .git, node_modules, .netlify, .wrangler)
     return f.relative_to(OUT).parts[0] in OWNED
-# The server side: one host-neutral module per function (ask/ask.mjs, ask/grade.mjs with their Groq call ask/groq.mjs,
+# The server side: one host-neutral module per function (ask/ask.mjs, ask/grade.mjs with their AI call ask/groq.mjs,
 # fb/reviews.mjs, acct/progress.mjs with its user check acct/auth.mjs), wrapped by the host's own functions and storage (host/cloudflare/, host/netlify/).
 SHARED = ['ask/groq.mjs', 'ask/ask.mjs', 'ask/grade.mjs', 'fb/reviews.mjs', 'acct/progress.mjs', 'acct/auth.mjs']
 def copy_shared(f, lib):   # the user check gets the Supabase project baked in; the others are copied as they are

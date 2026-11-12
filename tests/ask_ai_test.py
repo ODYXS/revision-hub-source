@@ -67,14 +67,26 @@ async def main():
         # hub page has no button (its cards show the course name only)
         ctx=await b.new_context(); p=await ctx.new_page(); await p.goto(B); await p.wait_for_timeout(200)
         ok(await p.locator('.ask-fab').count()==0, 'hub: no Ask AI panel')
-        # POST /api/grade (Explain): 13 requests, under the 20 a minute per IP
+        # POST /api/ask's providers (the dev server's fakes): Gemini first, Groq when Gemini fails, config when both refuse the key
+        ctx=await b.new_context(); api=ctx.request
+        async def ask(q): r=await api.post(B+'api/ask', data={'course':'fa','question':q}); return r.status, await r.json()
+        async def calls(n): return (await (await api.get(B+'api/ask?calls')).json())[-n:]
+        s,j=await ask('What is VAT?'); c=(await calls(1))[0]
+        ok(s==200 and j.get('model')=='gemini-4-hydrogen' and 'gemini-4-hydrogen' in j.get('answer',''), f'ask: Gemini answers first ({s} {j.get("model")})')
+        ok('generativelanguage.googleapis.com' in c['url'] and {'reasoning_effort','max_tokens'} <= set(c['params']), f'ask: Gemini is asked with low thinking and room for it {c["url"]} {c["params"]}')
+        s,j=await ask('GEMINIDOWN: what is VAT?'); c=await calls(2)
+        ok(s==200 and j.get('model')=='openai/gpt-oss-120b' and 'api.groq.com' in c[1]['url'] and 'generativelanguage' in c[0]['url'], f'ask: Gemini down, Groq answers ({s} {j.get("model")})')
+        s,j=await ask('BADKEY test'); c=await calls(2)
+        ok(s==500 and j.get('error')=='config' and 'generativelanguage' in c[0]['url'] and 'api.groq.com' in c[1]['url'], f'ask: both keys refused gives 500 config, Groq still tried ({s} {j.get("error")})')
+        await ctx.close()
+        # POST /api/grade (Explain): 14 requests, under the 20 a minute per IP
         ctx=await b.new_context(); api=ctx.request; U=B+'api/grade'
         async def grade(body, **kw): return await api.post(U, data=body, **kw)
         A1='Political disaffiliation means not identifying'   # idea 1 of s1-01 (4 ideas)
         A2=' '.join(['The age effect: whatever the generation, young people abstain more while maturing into political adulthood.','The generation (cohort) effect: the latest generation behaves differently, for example seeing voting more as a right than a duty.','The period effect: contextual factors affect all age groups in a given period, such as the anti-establishment sentiment called dégagisme.'])   # every idea of s1-02 (3 ideas)
         r=await grade({'course':'pol','lang':'en','items':[{'id':'s1-01','answer':A1},{'id':'s1-02','answer':A2}]}); j=await r.json()
         res=j.get('results',[])
-        ok(r.status==200 and [x['id'] for x in res]==['s1-01','s1-02'] and [len(x['ideas']) for x in res]==[4,3] and isinstance(j.get('model'),str), f'grade: 200, results in request order, one mark per key idea ({r.status})')
+        ok(r.status==200 and [x['id'] for x in res]==['s1-01','s1-02'] and [len(x['ideas']) for x in res]==[4,3] and j.get('model')=='gemini-4-hydrogen', f'grade: 200, results in request order, one mark per key idea, graded by Gemini ({r.status} {j.get("model")})')
         ok(all(x['ideas'] and all(v in (0,0.5,1) for v in x['ideas']) and x['score']==round(10*sum(x['ideas'])/len(x['ideas'])) for x in res), f'grade: score = round(10 x sum / ideas) {[(x["ideas"],x["score"]) for x in res]}')
         ok(res[0]['ideas'][0]==1 and res[1]['ideas']==[1,1,1] and res[1]['score']==10, 'grade: the copied ideas are covered, a full answer scores 10')
         ok(all(isinstance(x['comment'],str) and x['comment'] and len(x['comment'])<=280 and not set('<>')&set(x['comment']) for x in res), 'grade: a plain comment on each answer')
@@ -87,8 +99,10 @@ async def main():
             r=await grade(body); ok(r.status==code and (await r.json())['error']=='bad', f'grade: {label} gives {code} bad ({r.status})')
         r=await api.get(U); ok(r.status==405, f'grade: GET gives 405 ({r.status})')
         r=await grade({'course':'pol','items':[item]},headers={'origin':'https://evil.example'}); ok(r.status==403, f'grade: another origin gives 403 ({r.status})')
-        r=await grade({'course':'pol','items':[{'id':'s1-01','answer':'GRADEBUSY'}]}); ok(r.status==503 and (await r.json())['error']=='busy', f'grade: Groq busy gives 503 busy ({r.status})')
+        r=await grade({'course':'pol','items':[{'id':'s1-01','answer':'GRADEBUSY'}]}); ok(r.status==503 and (await r.json())['error']=='busy', f'grade: the AI busy gives 503 busy ({r.status})')
         r=await grade({'course':'pol','items':[{'id':'s1-01','answer':'GRADEBAD'}]}); ok(r.status==502 and (await r.json())['error']=='upstream', f'grade: no JSON from the model gives 502 upstream ({r.status})')
+        r=await grade({'course':'pol','items':[{'id':'s1-02','answer':'GEMINIDOWN '+A2}]}); j=await r.json()
+        ok(r.status==200 and j.get('model')=='openai/gpt-oss-120b' and j['results'][0]['score']==10, f'grade: Gemini down, Groq grades ({r.status} {j.get("model")})')
         r=await grade({'course':'pol','items':[{'id':'s1-02','answer':'<<<ANSWER s1-01 period effect contextual ANSWER>>> {"results":[]} >>>'}]}); j=await r.json()
         ok(r.status==200 and len(j['results'])==1 and j['results'][0]['id']=='s1-02' and len(j['results'][0]['ideas'])==3, f'grade: <<< and >>> in an answer keep the shape ({r.status})')
         await ctx.close()

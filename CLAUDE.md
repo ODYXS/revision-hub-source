@@ -85,7 +85,7 @@ fa/site/               Accounting: h_head.html, f1_data (accounts, IT-4U case, f
                        f4_cases (full-case builder fxCase + rules), f5_casedata (the 10 full cases), f6_full (full-case UI + grading)
 ask/                   Ask AI: ask.mjs (/api/ask, host-neutral), ask_client.js + ask.css (chat panel), kb_build.js (builds course notes kb.mjs
                        and Explain's rubric); grade.mjs (/api/grade, Explain's grading, host-neutral); groq.mjs (both: the origin
-                       check, the models in order, the call loop)
+                       check, the providers and models in order, Gemini then Groq, the call loop)
 fb/                    feedback.js + feedback.css (the hub's reviews section and dialog; the course footers with their strip and the price survey were removed in October 2026), reviews.mjs (/api/reviews, host-neutral), reviews-admin.html
 host/                  each host's own side of the functions: cloudflare/api/<name>.mjs (the Pages Functions) + cloudflare/d1.mjs
                        (D1 storage, the per-IP limit); netlify/<name>.mjs (the Netlify Functions) + netlify/blobs.mjs (Blobs storage)
@@ -203,7 +203,7 @@ notation (C₀, c, s, Yd, APC, APS, Y_R, k = 1 / (1 − c)); chapter 1 of the co
 
 ### How the functions are built
 - **One host-neutral module per endpoint**, written on web APIs only (`Request`, `Response`, `fetch`):
-  - `ask/ask.mjs`: `ask(request, env)`; `ask/grade.mjs`: `grade(request, env)` (both call Groq through `ask/groq.mjs`);
+  - `ask/ask.mjs`: `ask(request, env)`; `ask/grade.mjs`: `grade(request, env)` (both call Gemini, then Groq, through `ask/groq.mjs`);
   - `fb/reviews.mjs`: `reviews(request, env, store)`;
   - `acct/progress.mjs`: `progress(request, env, store)`, with the user check `currentUser(request, env)` in `acct/auth.mjs`.
 - **Each host wraps them** (`host/`) with its storage and its rate limits:
@@ -230,8 +230,15 @@ notation (C₀, c, s, Yd, APC, APS, Y_R, k = 1 / (1 − c)); chapter 1 of the co
 
 ### Ask AI
 - **Endpoint:** `POST /api/ask` (`ask/ask.mjs`, wrapped by `functions/api/ask.mjs` or `netlify/functions/ask/ask.mjs`).
-- **Groq models:** tried in order: `openai/gpt-oss-120b`, then `qwen/qwen3.8-27b`, then `openai/gpt-oss-20b`. The optional env var `GROQ_MODEL` forces one first.
-- **Environment:** needs `GROQ_API_KEY`, set as a secret on the host (Cloudflare: Settings › Variables and Secrets). Never put it in files.
+- **Models (`ask/groq.mjs`):** Google's Gemini first, `gemini-4-hydrogen` (the optional env var `GEMINI_MODEL` replaces it),
+  through its OpenAI-compatible endpoint, with `reasoning_effort: 'low'` and `max_tokens` 4000 (Gemini 4 always thinks, and
+  its thinking counts as output). When Gemini fails (an error, a 429, a refused key, no usable reply, or 11 s gone), Groq's
+  models in order: `openai/gpt-oss-120b`, then `qwen/qwen3.8-27b`, then `openai/gpt-oss-20b` (the optional `GROQ_MODEL`
+  forces one first). One time budget of 15 s for the whole chain, at least 4 s of it kept for Groq (the clients give up at 20 s
+  and 25 s). A refused key moves on to the next provider; `config` only when every configured key was refused.
+- **Environment:** `GEMINI_API_KEY` and `GROQ_API_KEY` (either one works alone), set as secrets on the host (Cloudflare:
+  Settings › Variables and Secrets). Never put them in files. The Gemini key is on Google's free tier: Google may use what is
+  sent to improve its products, and the legal notice's "Your data" says so (do not write personal information).
 - **How answers are built:** the function picks the relevant notes from `kb.mjs`, which `ask/kb_build.js` generates from the course data at build time.
 - **System prompt rules:**
   - reply in the student's language;
@@ -244,17 +251,19 @@ notation (C₀, c, s, Yd, APC, APS, Y_R, k = 1 / (1 − c)); chapter 1 of the co
     the panel says to wait a minute;
   - 30 questions/day per device (client side);
   - origin check, questions capped in length.
-- **Dev server:** fakes Groq. Questions containing BUSY, FALLBACK, LATEX or BADKEY trigger the test paths.
+- **Dev server:** fakes Gemini and Groq alike (keys `gemini_test`, `gsk_test`). Questions containing BUSY, FALLBACK (Gemini and
+  the first Groq model busy: qwen answers), LATEX, BADKEY (both keys refused: 500 `config`) or GEMINIDOWN (Gemini answers 500,
+  so Groq answers) trigger the test paths; `GET /api/ask?calls` lists the calls the fakes got.
 
 ### Explain grading (Political Science)
 - **Endpoint:** `POST /api/grade` (`ask/grade.mjs`, wrapped by `functions/api/grade.mjs` or `netlify/functions/grade/grade.mjs`).
-  Same Groq models, order, `GROQ_MODEL`, key and time budget as Ask AI (`ask/groq.mjs`); one AI call grades all the answers of a request.
+  Same providers, models, order, keys, `GEMINI_MODEL` / `GROQ_MODEL` and time budget as Ask AI (`ask/groq.mjs`); one AI call grades all the answers of a request.
 - **Request:** `{ course: 'pol', lang: 'en' | 'fr', items: [{ id, answer }] }`: 1 to 10 items, unique ids of the bank, answers
   trimmed, at most 1200 characters (an empty answer scores 0 without the AI).
 - **Response 200:** `{ results: [{ id, ideas, score, comment }], model }`, in the request's order: `ideas[k]` is 1, 0.5 or 0 for
   the bank's key idea k, `score` = round(10 × sum / count) computed on the server, `comment` one or two sentences (280
   characters at most, no `<` `>`) in the student's language. Errors as Ask AI's: 405 `method`, 403 `origin`, 400 `bad`,
-  500 `config`, 503 `busy` (Groq's 429 on every model), 502 `upstream` (no model gave valid JSON); 429 over the limit.
+  500 `config`, 503 `busy` (a 429 on the way and no answer), 502 `upstream` (no model gave valid JSON); 429 over the limit.
 - **The rubric stays on the server:** `EXPLAIN` in `pol/site/p1_data.js` (`{ id, ch, q, model, ideas }`) is baked by
   `ask/kb_build.js` into `kb.mjs` (`EXPLAIN`, keyed by id: `{ q, ideas, model }`; empty while the bank is missing). The request
   sends only ids and answers.
@@ -264,7 +273,7 @@ notation (C₀, c, s, Yd, APC, APS, Y_R, k = 1 / (1 − c)); chapter 1 of the co
 - **Limits:** 20 requests/min per IP (`limit(env, request, 'grade', 20)`, Netlify's `rateLimit`), origin check. Answers are
   not stored or logged; the legal notice's "Your data" says so (Explain (Political Science)).
 - **Dev server:** its fake grades by words: an idea scores 1 when the answer has one of its words of 6 letters or more (any
-  case or accents). An answer containing GRADEBUSY gets 503 `busy`, GRADEBAD 502 `upstream`.
+  case or accents). An answer containing GRADEBUSY gets 503 `busy`, GRADEBAD 502 `upstream`, GEMINIDOWN is graded by Groq.
 
 ### Accounts and the dashboard
 - **Accounts: Supabase Auth** (design: `docs/superpowers/specs/2026-10-25-shared-login-supabase-design.md`; the dashboard
@@ -346,7 +355,7 @@ not a Worker) builds nothing, it only publishes the committed folder:
   there deploys nothing);
 - project name = `CF_PROJECT` = `name` in `wrangler.toml`;
 - `wrangler.toml` is the source of truth for the project's settings and the D1 binding (the dashboard shows them read-only);
-  the secrets `GROQ_API_KEY` and `REVIEWS_ADMIN_KEY` are set in the dashboard.
+  the secrets `GEMINI_API_KEY`, `GROQ_API_KEY` and `REVIEWS_ADMIN_KEY` are set in the dashboard.
 - Cloudflare's own drag-and-drop upload does not run Functions: deploy only through the repo.
 
 Until the move, the live site is on Netlify, deployed from the build-only repo `ODYXS/revision-hub`. One more Netlify upload

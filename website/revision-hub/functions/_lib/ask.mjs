@@ -1,6 +1,6 @@
-// Ask AI: POST /api/ask  →  answers a revision question with Groq. The host's own function calls ask(request, env)
-// (host/cloudflare/api/ask.mjs, host/netlify/ask.mjs). env holds GROQ_API_KEY, a secret set on the host and never in the
-// site files, and the optional GROQ_MODEL, tried first (the call itself: groq.mjs).
+// Ask AI: POST /api/ask  →  answers a revision question with Gemini, or Groq when Gemini fails. The host's own function
+// calls ask(request, env) (host/cloudflare/api/ask.mjs, host/netlify/ask.mjs). env holds GEMINI_API_KEY and GROQ_API_KEY,
+// secrets set on the host and never in the site files, and the optional GEMINI_MODEL and GROQ_MODEL (the call itself: groq.mjs).
 import { KB, ACCOUNTS, FR_ACCOUNTS } from './kb.mjs';
 import { chat, fail, foreign, json } from './groq.mjs';
 
@@ -101,7 +101,7 @@ function systemPrompt(course, notes) {
 export async function ask(req, env) {
   if (req.method !== 'POST') return fail(405, 'method', 'Use POST.');
   if (foreign(req)) return fail(403, 'origin', 'Not allowed.');
-  if (!env.GROQ_API_KEY) return fail(500, 'config', 'The assistant is not set up yet: the GROQ_API_KEY secret is missing on the host.');
+  if (!env.GEMINI_API_KEY && !env.GROQ_API_KEY) return fail(500, 'config', 'The assistant is not set up yet: the GEMINI_API_KEY and GROQ_API_KEY secrets are missing on the host.');
   let body; try { body = await req.json(); } catch (e) { return fail(400, 'bad', 'Invalid request.'); }
   const course = String(body && body.course || '');
   const question = String(body && body.question || '').trim();
@@ -116,7 +116,7 @@ export async function ask(req, env) {
   const messages = [{ role: 'system', content: systemPrompt(course, notes) }, ...history, { role: 'user', content: question }];
   const r = await chat(env, messages);
   if (r.out) return json(200, { answer: r.out, model: r.model });
-  if (r.error === 'config') return fail(500, 'config', 'The Groq key was refused. Check the GROQ_API_KEY secret on the host.');
+  if (r.error === 'config') return fail(500, 'config', 'The AI keys were refused. Check the GEMINI_API_KEY and GROQ_API_KEY secrets on the host.');
   return r.error === 'busy' ? fail(503, 'busy', 'The assistant has reached its free limit for the moment. Try again in a minute (or tomorrow if it keeps happening).')
     : fail(502, 'upstream', 'The AI service did not answer. Try again in a moment.');
 }

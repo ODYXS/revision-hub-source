@@ -113,6 +113,8 @@ reviews, account progress) don't run from it.
 |---|---|---|
 | Root directory `website/revision-hub`, no build command, output `public`, branch `main`, watch path `website/revision-hub/*`, no previews | Builds | To set when the project is created |
 | `GROQ_API_KEY` (secret) | Variables and Secrets, type Secret | To add (a new key). It lives only here, never in a file |
+| `GEMINI_API_KEY` (secret) | same place, type Secret | To add (Google AI Studio, free tier; asked first by Ask AI and Explain). It lives only here, never in a file |
+| `GEMINI_MODEL` | same place | Leave unset: `gemini-4-hydrogen` |
 | `GROQ_MODEL` | same place | Leave unset: the function has its own list of models |
 | `REVIEWS_ADMIN_KEY` (12+ characters, secret) | same place | Optional. Needed to delete reviews at `/reviews-admin.html` |
 | D1 database `revision-hub` (reviews, progress, request counts) | Storage & databases → D1; its id in `CF_D1_ID` | Created 1 November; the functions make the tables |

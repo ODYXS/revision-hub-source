@@ -1,5 +1,5 @@
-// Explain: POST /api/grade  →  grades students' open answers with Groq, generous on wording, strict on each question's
-// key ideas. The host's own function calls grade(request, env) (host/cloudflare/api/grade.mjs, host/netlify/grade.mjs).
+// Explain: POST /api/grade  →  grades students' open answers with Gemini (Groq when Gemini fails), generous on wording,
+// strict on each question's key ideas. The host's own function calls grade(request, env) (host/cloudflare/api/grade.mjs, host/netlify/grade.mjs).
 // The rubric (question, key ideas, model answer) is EXPLAIN in kb.mjs, built from pol/site/p1_data.js: never the request's.
 //   request  { course: 'pol', lang: 'en' | 'fr', items: [{ id, answer }] }   (1 to 10 items, answers up to 1200 characters)
 //   200      { results: [{ id, ideas: [0 | 0.5 | 1, ...], score: 0 to 10, comment }], model }
@@ -44,7 +44,7 @@ function readReply(text, asked) {
 export async function grade(req, env) {
   if (req.method !== 'POST') return fail(405, 'method', 'Use POST.');
   if (foreign(req)) return fail(403, 'origin', 'Not allowed.');
-  if (!env.GROQ_API_KEY) return fail(500, 'config', 'Grading is not set up yet: the GROQ_API_KEY secret is missing on the host.');
+  if (!env.GEMINI_API_KEY && !env.GROQ_API_KEY) return fail(500, 'config', 'Grading is not set up yet: the GEMINI_API_KEY and GROQ_API_KEY secrets are missing on the host.');
   const raw = await req.text();
   if (raw.length > MAX_BODY) return fail(400, 'bad', 'Too much at once.');
   let body; try { body = JSON.parse(raw); } catch (e) { return fail(400, 'bad', 'Invalid request.'); }
@@ -66,7 +66,7 @@ export async function grade(req, env) {
   if (asked.length) {
     const r = await chat(env, [{ role: 'system', content: systemPrompt(course, lang) }, { role: 'user', content: list.filter(x => x.answer).map(x => block(x.id, x.answer)).join('\n\n') }],
       { temperature: 0.2, tokens: { oss: 2400, other: 1600 }, read: t => readReply(t, asked) });
-    if (r.error === 'config') return fail(500, 'config', 'The Groq key was refused. Check the GROQ_API_KEY secret on the host.');
+    if (r.error === 'config') return fail(500, 'config', 'The AI keys were refused. Check the GEMINI_API_KEY and GROQ_API_KEY secrets on the host.');
     if (r.error === 'busy') return fail(503, 'busy', 'The grading has reached its free limit for the moment. Try again in a minute (or tomorrow if it keeps happening).');
     if (r.error) return fail(502, 'upstream', 'The AI service did not answer. Try again in a moment.');
     got = r.out; model = r.model;

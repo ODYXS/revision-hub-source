@@ -36,7 +36,7 @@ FIT = """(() => { const c = document.getElementById('acctCard').getBoundingClien
     !document.getElementById('acctGoogleRow').classList.contains('open') || (g.left >= c.left && g.right <= c.right && Math.round(g.height) === 48)]; })()"""
 # the logged-in account's metadata, as Supabase keeps it (rh_terms: the date of the terms of use accepted)
 META = "fetch('/auth/v1/user', { headers: { apikey: 'sb_publishable_dev', authorization: 'Bearer ' + JSON.parse(localStorage.getItem('rh-auth-v1')).at } }).then(r => r.json()).then(u => u.user_metadata)"
-TERMS = '2026-11-03'   # TERMS in hub/hub.js, the "Last updated" date of Legal information
+TERMS = '2026-11-12'   # TERMS in hub/hub.js, the "Last updated" date of Legal information
 CONFIRMED = "(e => fetch('/auth/v1/token?grant_type=password', { method: 'POST', headers: { apikey: 'sb_publishable_dev', 'content-type': 'application/json' }, body: JSON.stringify({ email: e, password: 'a-good-password' }) }).then(r => r.json()).then(b => b.error_code || 'ok'))"
 
 async def flow(b):

@@ -4,7 +4,7 @@
 //   Cloudflare Pages (functions/): the Pages Functions, with D1 stood in by a SQLite file (node:sqlite, Node 22.13+), so
 //     their SQL and the per-IP limits run as written;
 //   Netlify (netlify/functions/): the Netlify Functions on a local Blobs store (Netlify's rate limits are not applied).
-// Either way Groq is FAKE (no API key, no cost), each start gets an empty store of its own (one per port, so servers side by
+// Either way the AI (Gemini, then Groq) is FAKE (no API key, no cost), each start gets an empty store of its own (one per port, so servers side by
 // side never empty each other's), and it stands in for Supabase Auth at /auth/v1: the accounts, Google sign-in (a local
 // page plays Google), and the login service the progress function asks (the e-mailed links are read at /auth/v1/__mail).
 // Survey posts are recorded at /__forms.
@@ -16,15 +16,20 @@ import http from 'node:http'; import fs from 'node:fs'; import path from 'node:p
 const HERE = path.dirname(fileURLToPath(import.meta.url)), PROJECT = path.join(HERE, '..');
 const ROOT = path.resolve(process.argv[2] || path.join(PROJECT, 'website', 'revision-hub')), PORT = +process.argv[3] || 8766;
 const imp = f => import(pathToFileURL(f).href);
+process.env.GEMINI_API_KEY = process.env.GEMINI_API_KEY || 'gemini_test';
 process.env.GROQ_API_KEY = process.env.GROQ_API_KEY || 'gsk_test';
+// both providers answer alike; GEMINIDOWN makes Gemini fail (500) so Groq answers, FALLBACK makes Gemini and Groq's first
+// model busy so the second answers, BADKEY makes both refuse the key
 const realFetch = globalThis.fetch; globalThis.CALLS = [];
 globalThis.fetch = async (url, opt) => {
-  if (!String(url).includes('api.groq.com')) return realFetch(url, opt);
+  const gemini = String(url).includes('generativelanguage.googleapis.com');
+  if (!gemini && !String(url).includes('api.groq.com')) return realFetch(url, opt);
   const b = JSON.parse(opt.body); const q = b.messages[b.messages.length - 1].content;
-  CALLS.push({ model: b.model, q, sys: b.messages[0].content, n: b.messages.length, params: Object.keys(b) });
+  CALLS.push({ url: String(url), model: b.model, q, sys: b.messages[0].content, n: b.messages.length, params: Object.keys(b) });
+  if (gemini && q.includes('GEMINIDOWN')) return new Response('{"error":{"message":"internal"}}', { status: 500 });
   if (b.messages[0].content.includes('RH-GRADE v1')) return fakeGrade(q);
   if (q.includes('BUSY')) return new Response('{"error":{"message":"rate"}}', { status: 429 });
-  if (q.includes('FALLBACK') && b.model === 'openai/gpt-oss-120b') return new Response('{"error":{"message":"rate"}}', { status: 429 });
+  if (q.includes('FALLBACK') && (gemini || b.model === 'openai/gpt-oss-120b')) return new Response('{"error":{"message":"rate"}}', { status: 429 });
   if (q.includes('LATEX')) return new Response(JSON.stringify({ choices: [{ message: { content: 'Cost of the asset **excluding recoverable VAT** minus any residual value.\n\n- **Step 2 – Annual depreciation**\n\n\\[\n\\text{Annual Depreciation}= \\frac{\\text{Cost – Residual Value}}{\\text{Useful life (years)}}\n\\]\n\n- **Step 3 – Monthly depreciation**\n\n\\[\n\\text{Monthly Depreciation}= \\frac{\\text{Annual Depreciation}}{12}\n\\]\n\nInline: \\( 12{,}000 \\times 20\\% = 2{,}400 \\) and $$\\frac{12\\,000}{3} = 4\\,000$$ cost $5 only.' } }] }), { status: 200 });
   if (q.includes('BADKEY')) return new Response('{}', { status: 401 });
   const notes = (b.messages[0].content.split('COURSE NOTES:')[1] || '').trim().split('\n').slice(0, 2).map(l => '- ' + l.slice(0, 80)).join('\n');
@@ -71,7 +76,7 @@ async function cloudflare() {
   for (const f of [file, file + '-wal', file + '-shm', file + '-journal']) fs.rmSync(f, { force: true });
   const warn = process.emitWarning; process.emitWarning = (w, ...a) => String(w).includes('SQLite') ? undefined : warn.call(process, w, ...a);
   const { DatabaseSync } = await import('node:sqlite');
-  const env = { GROQ_API_KEY: process.env.GROQ_API_KEY, REVIEWS_ADMIN_KEY: process.env.REVIEWS_ADMIN_KEY, RH_AUTH_URL: process.env.RH_AUTH_URL, RH_AUTH_KEY: process.env.RH_AUTH_KEY, DB: d1(new DatabaseSync(file)) };
+  const env = { GEMINI_API_KEY: process.env.GEMINI_API_KEY, GROQ_API_KEY: process.env.GROQ_API_KEY, REVIEWS_ADMIN_KEY: process.env.REVIEWS_ADMIN_KEY, RH_AUTH_URL: process.env.RH_AUTH_URL, RH_AUTH_KEY: process.env.RH_AUTH_KEY, DB: d1(new DatabaseSync(file)) };
   const fn = async name => {
     const m = await imp(path.join(ROOT, 'functions', 'api', name + '.mjs'));
     return request => (m['onRequest' + request.method[0] + request.method.slice(1).toLowerCase()] || m.onRequest)({ request, env, params: {}, data: {}, waitUntil() {}, next: () => new Response('nf', { status: 404 }) });
