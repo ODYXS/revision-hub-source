@@ -22,6 +22,7 @@ globalThis.fetch = async (url, opt) => {
   if (!String(url).includes('api.groq.com')) return realFetch(url, opt);
   const b = JSON.parse(opt.body); const q = b.messages[b.messages.length - 1].content;
   CALLS.push({ model: b.model, q, sys: b.messages[0].content, n: b.messages.length, params: Object.keys(b) });
+  if (b.messages[0].content.includes('RH-GRADE v1')) return fakeGrade(q);
   if (q.includes('BUSY')) return new Response('{"error":{"message":"rate"}}', { status: 429 });
   if (q.includes('FALLBACK') && b.model === 'openai/gpt-oss-120b') return new Response('{"error":{"message":"rate"}}', { status: 429 });
   if (q.includes('LATEX')) return new Response(JSON.stringify({ choices: [{ message: { content: 'Cost of the asset **excluding recoverable VAT** minus any residual value.\n\n- **Step 2 – Annual depreciation**\n\n\\[\n\\text{Annual Depreciation}= \\frac{\\text{Cost – Residual Value}}{\\text{Useful life (years)}}\n\\]\n\n- **Step 3 – Monthly depreciation**\n\n\\[\n\\text{Monthly Depreciation}= \\frac{\\text{Annual Depreciation}}{12}\n\\]\n\nInline: \\( 12{,}000 \\times 20\\% = 2{,}400 \\) and $$\\frac{12\\,000}{3} = 4\\,000$$ cost $5 only.' } }] }), { status: 200 });
@@ -32,6 +33,21 @@ globalThis.fetch = async (url, opt) => {
 
 **Answer** (${b.model}) to: ${q}\n\nKey notes used:\n${notes}${table}\n\nAI can make <b>mistakes</b> & check.` } }] }), { status: 200 });
 };
+// Explain's grading (the system prompt starts RH-GRADE v1): an idea counts 1 when the answer has one of its words of 6
+// letters or more (any case, any accents), else 0. GRADEBUSY in an answer: a 429 (503 busy); GRADEBAD: no JSON (502).
+function fakeGrade(q) {
+  if (q.includes('GRADEBUSY')) return new Response('{"error":{"message":"rate"}}', { status: 429 });
+  const say = content => new Response(JSON.stringify({ choices: [{ message: { content } }] }), { status: 200 });
+  if (q.includes('GRADEBAD')) return say('Sorry, I cannot grade these answers.');
+  const plain = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const results = q.split('\n\nQUESTION ').map(b => {   // the blocks of ask/grade.mjs: QUESTION id: …, KEY IDEAS, MODEL ANSWER, <<<ANSWER id … ANSWER>>>
+    const id = b.replace(/^QUESTION /, '').split(':')[0], answer = plain((b.match(/<<<ANSWER \S+\n([\s\S]*)\nANSWER>>>/) || [])[1] || '');
+    const ideas = [...(b.split('KEY IDEAS:\n')[1] || '').split('\nMODEL ANSWER:')[0].matchAll(/^\d+\. (.*)$/gm)]
+      .map(m => plain(m[1]).split(/[^a-z]+/).filter(w => w.length >= 6).some(w => answer.includes(w)) ? 1 : 0);
+    return { id, ideas, comment: 'Local preview: no AI key here, so this is a fixed test grading (the real site asks the AI).' };
+  });
+  return say('Here is the grading:\n' + JSON.stringify({ results }));
+}
 process.env.REVIEWS_ADMIN_KEY = 'admin-key-123456';
 // the login service the functions ask: the real project when RH_AUTH_URL is set, else the stand-in below
 const REAL = (process.env.RH_AUTH_URL || '').replace(/\/$/, '');
@@ -60,7 +76,7 @@ async function cloudflare() {
     const m = await imp(path.join(ROOT, 'functions', 'api', name + '.mjs'));
     return request => (m['onRequest' + request.method[0] + request.method.slice(1).toLowerCase()] || m.onRequest)({ request, env, params: {}, data: {}, waitUntil() {}, next: () => new Response('nf', { status: 404 }) });
   };
-  return { ask: await fn('ask'), reviews: await fn('reviews'), progress: await fn('progress') };
+  return { ask: await fn('ask'), grade: await fn('grade'), reviews: await fn('reviews'), progress: await fn('progress') };
 }
 // Netlify: each /api/<name> is netlify/functions/<name>/<name>.mjs, on a Blobs server
 async function netlify() {
@@ -70,7 +86,7 @@ async function netlify() {
   const bs = new BlobsServer({ directory: DATA, token: 'tok' }); const { port: bport } = await bs.start();
   setEnvironmentContext({ edgeURL: 'http://localhost:' + bport, uncachedEdgeURL: 'http://localhost:' + bport, siteID: 'site1', token: 'tok' });
   const fn = async name => (await imp(path.join(ROOT, 'netlify', 'functions', name, name + '.mjs'))).default;
-  return { ask: await fn('ask'), reviews: await fn('reviews'), progress: await fn('progress') };
+  return { ask: await fn('ask'), grade: await fn('grade'), reviews: await fn('reviews'), progress: await fn('progress') };
 }
 const API = CLOUDFLARE ? await cloudflare() : await netlify();
 // Supabase Auth (GoTrue) at /auth/v1, as the site uses it: signup (a confirmation e-mail), token (password, refresh_token
@@ -236,7 +252,7 @@ globalThis.FORMS = [];
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
 http.createServer(async (req, res) => {
   if (req.url.startsWith('/api/ask') && req.url.includes('calls')) { res.end(JSON.stringify(CALLS)); return; }
-  const api = ['ask', 'reviews', 'progress'].find(n => req.url.startsWith('/api/' + n));
+  const api = ['ask', 'grade', 'reviews', 'progress'].find(n => req.url.startsWith('/api/' + n));
   if (api) {   // the request as the host hands it over (Cloudflare's cf-connecting-ip: the caller's address)
     const chunks = []; for await (const c of req) chunks.push(c);
     const r = await API[api](new Request('http://localhost:' + PORT + req.url, { method: req.method, headers: { ...req.headers, 'cf-connecting-ip': req.socket.remoteAddress },

@@ -227,7 +227,7 @@ async def enter_is_a_link(b, errs):
         ok(False, 'Ctrl+click opens the course in a new tab, the hub stays (no new tab)')
         if 'accounting' in p.url: await p.goto(BASE); await p.wait_for_timeout(900)   # the click navigated this tab instead
     await p.click('#prev'); await p.wait_for_timeout(1300)
-    ok(await p.evaluate("document.getElementById('enterBtn').hidden"), 'no link on a course that is not open yet (Political Science)')
+    ok(await p.evaluate("[document.getElementById('enterBtn').hidden, document.getElementById('enterBtn').getAttribute('href')]") == [False, 'polsci.html'], 'Enter course on Political Science opens polsci.html')
     await p.click('#next'); await p.wait_for_timeout(1300)
     ok(await p.get_attribute('#enterBtn', 'href') == 'accounting.html' and not await p.evaluate("document.getElementById('enterBtn').hidden"), 'the link follows the middle card')
     await ctx.close()

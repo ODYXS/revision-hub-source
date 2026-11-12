@@ -1,4 +1,4 @@
-"""Build the hostable website folder: index.html (hub) + ccs.html + sgc.html + accounting.html + word.html + excel.html + macro.html
+"""Build the hostable website folder: index.html (hub) + ccs.html + sgc.html + accounting.html + word.html + excel.html + macro.html + polsci.html
 
 Usage: python build_site.py   (needs Python 3.10+, Node.js on PATH and `npm install` done once: the build bundles Univer)
 Output, laid out for DEPLOY_HOST:
@@ -103,12 +103,15 @@ SITES = [
    {'APP': 'excel', 'NAME': 'Excel', 'COLOR': '#107c41', 'EMU_CSS': (ROOT / 'bs' / 'site' / 'xl.css').read_text(encoding='utf-8')}),
   ('macro.html', 'macro/site/m_head.html', ['macro/site/' + x for x in ['m1_data.js', 'm2_cases.js', 'm3_app.js']],
    'Macroeconomics: chapters 2 to 7 of Business Economics in Learn, flashcards, an MCQ and cases with new numbers every time.', '%23b07a10', 'M'),
+  ('polsci.html', 'pol/site/p_head.html', ['pol/site/' + x for x in ['p1_data.js', 'p3_app.js']],
+   'Political Science: young people\'s relationship with politics and the meanings of "politics", in Learn, flashcards and an MCQ.', '%233d5cff', 'P'),
 ]
 ASK = {  # course id, display name, example questions for the Ask AI panel
   'ccs.html': ('ccs', 'Composition & Communication Skills', ['What makes a strong thesis statement?', 'When do I use "which" or "that"?', 'Comment structurer un bon paragraphe ?']),
   'sgc.html': ('sgc', 'Societal and Global Challenges', ['What is the difference between a reinforcing and a balancing loop?', 'Explain the Doughnut model simply.', "C'est quoi les limites planétaires ?"]),
   'accounting.html': ('fa', 'Financial Accounting', ['How do I record a sale on credit with VAT?', 'Quelle est la différence entre Input VAT et Output VAT ?', 'How do I calculate monthly depreciation?']),
   'macro.html': ('macro', 'Macroeconomics', ['How does the Keynesian multiplier work?', 'Quelle est la différence entre PIB nominal et PIB réel ?', 'Why is the APC falling when income rises?']),
+  'polsci.html': ('pol', 'Political Science', ['What is the substitution thesis?', 'Quelle est la différence entre effet d\'âge et effet de génération ?', 'Why do politicians use strategic ambiguity?']),
 }
 def wrangler_toml():
     d1 = (f'[[d1_databases]]\nbinding = "DB"\ndatabase_name = "revision-hub"\ndatabase_id = "{CF_D1_ID}"\n' if CF_D1_ID else
@@ -121,7 +124,7 @@ compatibility_date = "2025-09-01"
 
 # D1, bound as DB: the reviews, the account progress and the per-IP request counts (the functions make the tables)
 {d1}
-# Secrets go in the dashboard (Settings > Variables and Secrets, type Secret), never here: GROQ_API_KEY (Ask AI) and
+# Secrets go in the dashboard (Settings > Variables and Secrets, type Secret), never here: GROQ_API_KEY (Ask AI, Explain) and
 # REVIEWS_ADMIN_KEY (deleting reviews, 12+ characters). The accounts' Supabase address and publishable key need no
 # variable: the build writes them into the functions (SUPABASE_URL, SUPABASE_KEY in build_site.py).
 '''
@@ -156,7 +159,7 @@ def ask_block(out):
     cid, name, ex = ASK[out]
     css = (ROOT / 'ask' / 'ask.css').read_text(encoding='utf-8'); js = (ROOT / 'ask' / 'ask_client.js').read_text(encoding='utf-8')
     return (f'<style data-ask>\n{css}</style>\n<script data-ask data-course="{cid}" data-name="{html.escape(name)}" data-examples="{html.escape(json.dumps(ex, ensure_ascii=False))}">\n{js}</script>\n')
-RH_PAGES = {'index.html', 'accounting.html', 'ccs.html', 'sgc.html', 'word.html', 'excel.html', 'macro.html'}   # pages already on the liquid-glass base (<html class="rh">); the others keep their old look until migrated
+RH_PAGES = {'index.html', 'accounting.html', 'ccs.html', 'sgc.html', 'word.html', 'excel.html', 'macro.html', 'polsci.html'}   # pages already on the liquid-glass base (<html class="rh">); the others keep their old look until migrated
 RH_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">\n')
 def base_block(out):
@@ -177,9 +180,9 @@ def hub_icon():   # hub/icon.svg as a data: URL, single quotes so it sits in hre
 OWNED = ('public', 'functions', 'wrangler.toml', 'netlify', 'netlify.toml', 'package.json')   # what the build writes, for either host
 def BUILT(f):  # files produced by this build (skips .git, node_modules, .netlify, .wrangler)
     return f.relative_to(OUT).parts[0] in OWNED
-# The server side: one host-neutral module per function (ask/ask.mjs, fb/reviews.mjs, acct/progress.mjs with its user
-# check acct/auth.mjs), wrapped by the host's own functions and storage (host/cloudflare/, host/netlify/).
-SHARED = ['ask/ask.mjs', 'fb/reviews.mjs', 'acct/progress.mjs', 'acct/auth.mjs']
+# The server side: one host-neutral module per function (ask/ask.mjs, ask/grade.mjs with their Groq call ask/groq.mjs,
+# fb/reviews.mjs, acct/progress.mjs with its user check acct/auth.mjs), wrapped by the host's own functions and storage (host/cloudflare/, host/netlify/).
+SHARED = ['ask/groq.mjs', 'ask/ask.mjs', 'ask/grade.mjs', 'fb/reviews.mjs', 'acct/progress.mjs', 'acct/auth.mjs']
 def copy_shared(f, lib):   # the user check gets the Supabase project baked in; the others are copied as they are
     if f == 'acct/auth.mjs': (lib / 'auth.mjs').write_text(supabase_slot((ROOT / f).read_text(encoding='utf-8'), f), encoding='utf-8', newline='\n')
     else: shutil.copy(ROOT / f, lib)
@@ -194,11 +197,11 @@ def functions():
     else:   # Netlify Functions: netlify/functions/<name>/<name>.mjs, their shared modules in netlify/lib/
         LIB = OUT / 'netlify' / 'lib'; LIB.mkdir(parents=True)
         for f in SHARED + ['host/netlify/blobs.mjs']: copy_shared(f, LIB)
-        for name in ['ask', 'reviews', 'progress']:
+        for name in ['ask', 'grade', 'reviews', 'progress']:
             fn = OUT / 'netlify' / 'functions' / name; fn.mkdir(parents=True); shutil.copy(ROOT / 'host' / 'netlify' / f'{name}.mjs', fn)
         (OUT / 'netlify.toml').write_text(NETLIFY_TOML, encoding='utf-8', newline='\n')
         (OUT / 'package.json').write_text(PACKAGE_JSON, encoding='utf-8', newline='\n')
-    subprocess.run(['node', str(ROOT / 'ask' / 'kb_build.js'), str(LIB / 'kb.mjs')], check=True)   # Ask AI's course notes
+    subprocess.run(['node', str(ROOT / 'ask' / 'kb_build.js'), str(LIB / 'kb.mjs')], check=True)   # Ask AI's course notes, Explain's rubric
 def build():
     assert DEPLOY_HOST in ('cloudflare', 'netlify'), DEPLOY_HOST
     # clear only what the build owns (both hosts' layouts), so a git clone in OUT (its .git folder) survives

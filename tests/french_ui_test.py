@@ -115,6 +115,51 @@ async def main():
                 await p.click(f'.ccard[data-case={cid}]'); await p.wait_for_timeout(250); await left(p, f'macro case {cid}', seen)
                 await p.click('.mq-foot .btn.primary'); await p.wait_for_timeout(250); await left(p, f'macro case {cid} checked', seen)
         await p.context.close()
+        # ---------- Political Science: every tab, both sessions, Explain runs (AI graded and self-graded), an MCQ per session answered and corrected ----------
+        p = await page(b)
+        P = BASE + 'polsci.html'
+        await p.goto(P); await p.wait_for_timeout(1200); await left(p, 'pol overview', seen)
+        await p.click('.ask-fab'); await p.wait_for_timeout(600); await left(p, 'pol ask', seen); await p.click('.ask-x'); await p.wait_for_timeout(600)
+        await p.click('.rh-acts [data-share-open]'); await p.wait_for_timeout(200); await left(p, 'pol share', seen); await p.keyboard.press('Escape')
+        await p.goto(P + '#learn'); await p.wait_for_timeout(500)
+        for k in range(2):   # the next arrow opens the second session
+            if k: await p.click('.chapnext'); await p.wait_for_timeout(650)
+            await left(p, f'pol learn session {k + 1}', seen)
+        # Explain: the start page, a 10-question run per session graded by the dev server's fake (RH-GRADE v1), its results with the
+        # ideas and model answers, then the self-grading path (GRADEBUSY in an answer: the grader answers 429, the page falls back)
+        await p.goto(P + '#explain'); await p.wait_for_timeout(500); await left(p, 'pol explain start', seen)
+        async def explain_run(ch, n, first=''):   # a run of n questions of session ch, every answer typed in French
+            await p.evaluate("([id, n]) => { const s = JSON.parse(localStorage.getItem('pol-lab-v1') || '{}'); s.exPick = [id]; s.exLen = n; s.ex = null; localStorage.setItem('pol-lab-v1', JSON.stringify(s)); }", [ch, n])
+            await p.goto(P + '#explain'); await p.reload(); await p.wait_for_selector('.mcq-go'); await left(p, f'pol explain start {ch}', seen)
+            await p.click('.mcq-go'); await p.wait_for_selector('.ex-ans')
+            for k in range(n): await p.locator('.ex-ans').nth(k).fill((first if k == 0 else '') + 'Réponse courte : politics, désaffiliation, abstention, génération.')
+            await left(p, f'pol explain {ch} answers', seen)
+            await p.click('.mq-foot .btn.primary')
+        for ch in ('s1', 's2'):
+            await explain_run(ch, 10)
+            await p.wait_for_selector('.ex-ideas'); await p.evaluate("document.querySelectorAll('details').forEach(d => d.open = true)")
+            ok(await p.locator('.mq .pill').count() == 10 and await p.locator('.ex-ideas li').count() > 10, f'French Explain {ch}: ten graded answers with their ideas')
+            ok(not await p.evaluate("[...document.querySelectorAll('.vh')].some(e => /^(Covered|Partly|Missing)/.test(e.textContent))"), f'French Explain {ch}: the idea marks are in French')
+            await left(p, f'pol explain {ch} results', seen)
+            await p.click('#hero .row .btn:not(.primary)'); await p.wait_for_timeout(100); await left(p, f'pol explain {ch} weak answers', seen)
+            await p.click('.row.center .btn.primary'); await p.wait_for_timeout(200)
+        await explain_run('s1', 3, 'GRADEBUSY ')   # the fake grader is busy: self-grading, in French
+        await p.wait_for_selector('.ex-ideas input'); await p.evaluate("document.querySelectorAll('details').forEach(d => d.open = true)")
+        await left(p, 'pol explain self-grading', seen)
+        await p.locator('.ex-ideas input').first.check(); await p.click('.row.center .btn.primary'); await p.wait_for_selector('.pill')
+        ok(await p.locator('#hero .ex-note').count() == 1, 'French Explain: self-graded results')
+        await left(p, 'pol explain self-graded results', seen)
+        await p.click('.row.center .btn.primary'); await p.wait_for_timeout(200)
+        await p.goto(P + '#mcq'); await p.wait_for_timeout(400); await left(p, 'pol mcq start', seen)
+        for ch in ('s1', 's2'):   # one session at a time: a run of 30 shows its whole bank (30 questions), with the reasons
+            await p.evaluate("id => { const s = JSON.parse(localStorage.getItem('pol-lab-v1') || '{}'); s.pick = [id]; s.mcq = null; localStorage.setItem('pol-lab-v1', JSON.stringify(s)); }", ch)
+            await p.goto(P + '#mcq'); await p.reload(); await p.wait_for_timeout(400)   # a reload, so the page reads the session chosen
+            await p.click('.mcq-len button >> nth=2'); await p.click('.mcq-go'); await p.wait_for_timeout(300); await left(p, 'pol mcq', seen)
+            await p.click('.mq-foot .btn.primary'); await p.wait_for_timeout(150); await left(p, 'pol mcq confirm', seen)
+            await p.click('.confirm .btn:not(.ghost)'); await p.wait_for_timeout(300); await left(p, 'pol mcq corrected', seen)
+            if await p.locator('text=Voir seulement mes erreurs').count(): await p.click('text=Voir seulement mes erreurs'); await p.wait_for_timeout(100); await left(p, 'pol mcq mistakes', seen)
+            await p.click('#hero .btn.primary'); await p.wait_for_timeout(300)
+        await p.context.close()
         # ---------- Financial Accounting ----------
         p = await page(b)
         F = BASE + 'accounting.html'
@@ -169,12 +214,12 @@ async def main():
             await p.evaluate("document.querySelectorAll('details').forEach(d => d.open = true)")
             await left(p, f'case {i + 1} corrections', seen)
         rest = sorted(seen.items(), key=lambda x: x[1])
-        ok(not rest, f'no English left on the hub, Word, Excel, Macroeconomics and Financial Accounting ({len(rest)} texts)')
+        ok(not rest, f'no English left on the hub, Word, Excel, Macroeconomics, Political Science and Financial Accounting ({len(rest)} texts)')
         for t, where in rest[:40]: print(f'   [{where}] {t[:160]}')
         await p.context.close()
         # ---------- phones: the French texts are longer ----------
         for w in (390, 360):
-            for url in (BASE, BASE + '#pricing', BASE + '#account', BASE + '#software', BASE + '#legal', BASE + 'word.html', BASE + 'excel.html', BASE + 'macro.html', BASE + 'macro.html#learn', BASE + 'macro.html#cases', F, F + '#learn', F + '#full', F + '#mcq', F + '#spot', F + '#flash'):
+            for url in (BASE, BASE + '#pricing', BASE + '#account', BASE + '#software', BASE + '#legal', BASE + 'word.html', BASE + 'excel.html', BASE + 'macro.html', BASE + 'macro.html#learn', BASE + 'macro.html#cases', BASE + 'polsci.html', BASE + 'polsci.html#learn', BASE + 'polsci.html#explain', BASE + 'polsci.html#mcq', F, F + '#learn', F + '#full', F + '#mcq', F + '#spot', F + '#flash'):
                 p = await page(b, w, 800); await p.goto(url); await p.wait_for_timeout(900)
                 over = await p.evaluate("document.documentElement.scrollWidth - innerWidth")
                 brand = await p.evaluate("(e => e ? e.scrollWidth - e.clientWidth : 0)(document.querySelector('.rh-brand b'))")

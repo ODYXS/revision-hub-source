@@ -9,8 +9,8 @@
 // and minutes.
 import { accountsOpen, currentUser } from './auth.mjs';
 
-const COURSES = ['fa', 'word', 'excel', 'macro', 'ccs', 'sgc', 'hub'];
-const MODES = ['mcq', 'exam', 'case', 'quiz', 'test'];
+const COURSES = ['fa', 'word', 'excel', 'macro', 'pol', 'ccs', 'sgc', 'hub'];
+const MODES = ['mcq', 'exam', 'case', 'quiz', 'test', 'explain'];
 const MAX_ATT = 2000, MAX_DAYS = 400, MAX_DEVICES = 12, MAX_BODY = 300_000;
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const fail = (status, error, message) => json(status, { error, message });

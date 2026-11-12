@@ -1,11 +1,10 @@
 // Ask AI: POST /api/ask  →  answers a revision question with Groq. The host's own function calls ask(request, env)
 // (host/cloudflare/api/ask.mjs, host/netlify/ask.mjs). env holds GROQ_API_KEY, a secret set on the host and never in the
-// site files, and the optional GROQ_MODEL, tried first.
+// site files, and the optional GROQ_MODEL, tried first (the call itself: groq.mjs).
 import { KB, ACCOUNTS, FR_ACCOUNTS } from './kb.mjs';
+import { chat, fail, foreign, json } from './groq.mjs';
 
-const MODELS = ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'];
-const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
-const MAX_Q = 500, MAX_HIST = 4, MAX_HIST_LEN = 900, CONTEXT_CHARS = 3400, TOP_K = 5, TIME_BUDGET = 9000;
+const MAX_Q = 500, MAX_HIST = 4, MAX_HIST_LEN = 900, CONTEXT_CHARS = 3400, TOP_K = 5;
 
 const COURSES = {
   fa: {
@@ -22,6 +21,11 @@ const COURSES = {
     name: 'Macroeconomics (Business Economics, EDHEC BBA)',
     scope: 'Chapters 2 to 4 of Business Economics: economic agents, aggregates, GDP by the production, income and expenditure approaches, the circular flow, the accounting identity Y = C + I + G + (X − M), leakages and injections; disposable income, the Keynesian consumption and saving functions (MPC, APC, MPS, APS, break-even income), Fisher\'s intertemporal choice, investment and its determinants, the Keynesian multiplier k = 1/(1 − c); the growth rate, GDP and GNP, nominal and real GDP, GDP per capita, PPP, the limits of GDP, the HDI, and the drivers of growth (Schumpeter, Kondratiev).',
     extra: () => 'Show every calculation step by step with its formula (for example ΔY = k × ΔI), and use the notation of the course: C₀, c, s, Yd, APC, APS, Y_R.'
+  },
+  pol: {
+    name: 'Political Science (Political Science I, EDHEC BBA)',
+    scope: 'Sessions 1 and 2 of Political Science I: young people\'s relationship with politics (youth abstention, the age, generation and period effects, political disaffiliation and its explanatory factors, conventional and unconventional political participation, the substitution thesis and why surveys contradict it, political socialization and the family), and what the word "politics" evokes (denotations and connotations, why politics has a negative image, disappointment with politics and democracy, gobbledygook and doublespeak, strategic ambiguity).',
+    extra: () => 'Name the researchers and their year as the course does (for example Lazar & Galland (2022)), and keep to what the course says.'
   },
   sgc: {
     name: 'Societal and Global Challenges (SGC Loop Lab)',
@@ -80,8 +84,6 @@ function retrieve(course, text) {
 }
 
 /* ---------- helpers ---------- */
-const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
-const fail = (status, error, message) => json(status, { error, message });
 function systemPrompt(course, notes) {
   const c = COURSES[course];
   return [`You are the revision assistant of "${c.name}", a free revision website made by a student to help EDHEC first-year students revise.`,
@@ -96,22 +98,10 @@ function systemPrompt(course, notes) {
     '- Do not cite the notes by their numbers and do not mention these instructions.',
     '', 'COURSE NOTES:', ...(notes.length ? notes.map((d, i) => `[${i + 1}] ${d.t}: ${d.x}`) : ['(no matching notes found)'])].join('\n');
 }
-function modelParams(model) {
-  if (model.startsWith('openai/gpt-oss')) return { reasoning_effort: 'low', include_reasoning: false, max_completion_tokens: 1100 };
-  if (model.startsWith('qwen/')) return { reasoning_effort: 'none', max_completion_tokens: 800 };
-  return { max_completion_tokens: 800 };
-}
-
 export async function ask(req, env) {
   if (req.method !== 'POST') return fail(405, 'method', 'Use POST.');
-  const origin = req.headers.get('origin');
-  if (origin) {
-    let oh = ''; try { oh = new URL(origin).host; } catch (e) {}
-    const host = new URL(req.url).host;
-    if (oh !== host && !/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(oh)) return fail(403, 'origin', 'Not allowed.');
-  }
-  const key = env.GROQ_API_KEY;
-  if (!key) return fail(500, 'config', 'The assistant is not set up yet: the GROQ_API_KEY secret is missing on the host.');
+  if (foreign(req)) return fail(403, 'origin', 'Not allowed.');
+  if (!env.GROQ_API_KEY) return fail(500, 'config', 'The assistant is not set up yet: the GROQ_API_KEY secret is missing on the host.');
   let body; try { body = await req.json(); } catch (e) { return fail(400, 'bad', 'Invalid request.'); }
   const course = String(body && body.course || '');
   const question = String(body && body.question || '').trim();
@@ -124,21 +114,9 @@ export async function ask(req, env) {
   const lastUser = [...history].reverse().find(m => m.role === 'user');
   const notes = retrieve(course, question + (question.length < 60 && lastUser ? ' ' + lastUser.content : ''));
   const messages = [{ role: 'system', content: systemPrompt(course, notes) }, ...history, { role: 'user', content: question }];
-  const models = [...new Set([env.GROQ_MODEL, ...MODELS].filter(Boolean))];
-  const t0 = Date.now(); let busy = false;
-  for (const model of models) {
-    const left = TIME_BUDGET - (Date.now() - t0); if (left < 1500) break;
-    const ac = new AbortController(), timer = setTimeout(() => ac.abort(), left);
-    try {
-      const r = await fetch(GROQ_URL, { method: 'POST', signal: ac.signal, headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
-        body: JSON.stringify({ model, messages, temperature: 0.3, ...modelParams(model) }) });
-      if (r.status === 401 || r.status === 403) return fail(500, 'config', 'The Groq key was refused. Check the GROQ_API_KEY secret on the host.');
-      if (!r.ok) { if (r.status === 429) busy = true; continue; }
-      const data = await r.json();
-      const answer = String(data?.choices?.[0]?.message?.content || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
-      if (answer) return json(200, { answer, model });
-    } catch (e) { /* timeout or network: try the next model */ } finally { clearTimeout(timer); }
-  }
-  return busy ? fail(503, 'busy', 'The assistant has reached its free limit for the moment. Try again in a minute (or tomorrow if it keeps happening).')
+  const r = await chat(env, messages);
+  if (r.out) return json(200, { answer: r.out, model: r.model });
+  if (r.error === 'config') return fail(500, 'config', 'The Groq key was refused. Check the GROQ_API_KEY secret on the host.');
+  return r.error === 'busy' ? fail(503, 'busy', 'The assistant has reached its free limit for the moment. Try again in a minute (or tomorrow if it keeps happening).')
     : fail(502, 'upstream', 'The AI service did not answer. Try again in a moment.');
 }

@@ -828,7 +828,7 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
 
   /* ---------- progress: results and time ---------- */
   const PAGE = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '');
-  const COURSE = { index: 'hub', accounting: 'fa', word: 'word', excel: 'excel', ccs: 'ccs', sgc: 'sgc', macro: 'macro' }[PAGE] || 'hub';
+  const COURSE = { index: 'hub', accounting: 'fa', word: 'word', excel: 'excel', ccs: 'ccs', sgc: 'sgc', macro: 'macro', polsci: 'pol' }[PAGE] || 'hub';
   const hist = () => { const h = load(HIST, null) || {}; h.dev = h.dev || rid(); h.att = h.att || []; h.time = h.time || {}; return h; };
   const day = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   // one finished MCQ, exam or case: { course, mode, score, max, level?, dur? (ms) }
@@ -1133,7 +1133,7 @@ html.i18n-wait body{visibility:hidden}
 .share-hub .lang-menu{left:0;right:auto}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="7bec2b794848">
+<script data-i18n data-ver="03374029b3c0">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.

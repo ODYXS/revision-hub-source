@@ -593,8 +593,8 @@ async def hub_wip_courses(b, errs):
         await p.click(btn); await p.wait_for_timeout(1300)
         live = await p.inner_text('#live')
         if name == 'Political Science':
-            ok(name in live and 'work in progress for now' in live.lower() and await p.evaluate("document.getElementById('enterBtn').hidden"),
-               f'hub: {name} says "Work in progress for now", with no Enter course ({live})')
+            ok(name in live and await p.evaluate("[document.getElementById('enterBtn').hidden, document.getElementById('enterBtn').getAttribute('href')]") == [False, 'polsci.html'],
+               f'hub: {name} has Enter course, which opens polsci.html ({live})')
         if name == 'Business Software':
             ok(await p.evaluate("[document.getElementById('enterBtn').hidden, document.getElementById('enterBtn').getAttribute('href')]") == [False, '#software'],
                'hub: Business Software has Enter course, which opens Word / Excel')
@@ -604,7 +604,7 @@ async def hub_wip_courses(b, errs):
     b2 = await b.browser_type.launch(args=['--disable-webgl', '--disable-3d-apis'])
     p = await b2.new_page(); await p.goto(BASE); await p.wait_for_timeout(600)
     r = await p.evaluate("[...document.querySelectorAll('.hub-flat .flat-card')].map(c => [c.querySelector('h2').textContent, c.querySelector('.pill').textContent, c.querySelector('.pill').disabled === true])")
-    ok(r == [['Political Science', 'Work in progress for now', True], ['Financial Accounting', 'Enter course', False], ['Business Software', 'Enter course', False], ['Macroeconomics', 'Enter course', False]],
+    ok(r == [['Political Science', 'Enter course', False], ['Financial Accounting', 'Enter course', False], ['Business Software', 'Enter course', False], ['Macroeconomics', 'Enter course', False]],
        f'no WebGL: the four cards and their buttons {r}')
     await b2.close()
 
@@ -745,7 +745,7 @@ async def hub_legal_view(b, errs):
     ok(notice.get('Publisher', '').startswith('Zadig Colin') and notice.get('Contact') == 'support@revision-hub.fr' and re.search(r'^(Netlify|Cloudflare), Inc\., .+, United States$', notice.get('Host', ''))
        and notice.get("Host's website", '').startswith('www.'), f'Legal notice: publisher, contact and host (LEGAL_HOST in build_site.py) {notice}')
     data = await p.evaluate("[...document.querySelectorAll('#lgData dt')].map(d => d.textContent)")
-    ok(data == ['On your device', 'Ask AI', 'Reviews', 'Accounts', 'Google sign-in', 'Hosting and fonts', 'Why, and on what basis', 'Outside the EU', 'Your rights']
+    ok(data == ['On your device', 'Ask AI', 'Explain (Political Science)', 'Reviews', 'Accounts', 'Google sign-in', 'Hosting and fonts', 'Why, and on what basis', 'Outside the EU', 'Your rights']
        and 'data controller' in await p.inner_text('#lgData') and 'tick a box' in await p.inner_text('#lgTerms'),
        f'Your data: what is kept and where, why and on what basis, transfers, rights; the terms are ticked to register {data}')
     await p.click('.legal-toc [data-to=lgData]'); await p.wait_for_timeout(900)
@@ -1039,7 +1039,7 @@ async def course_legal_foot(b, errs):
     # every course page ends like Review & Contact: the disclaimer, the copyright and Legal information (the hub's #legal view)
     for w in (1280, 390, 360):
         p = await page(b, w, 800)
-        for site in ('accounting.html', 'word.html', 'excel.html', 'macro.html'):
+        for site in ('accounting.html', 'word.html', 'excel.html', 'macro.html', 'polsci.html'):
             await p.goto(BASE + site); await p.wait_for_timeout(600)
             await p.evaluate("scrollTo(0, document.documentElement.scrollHeight)"); await p.wait_for_timeout(150)
             r = await p.evaluate("""(f => { if (!f) return null; const a = f.querySelector('a'), ar = a.getBoundingClientRect(), fab = document.querySelector('.ask-fab'), br = fab && !fab.hidden ? fab.getBoundingClientRect() : null;

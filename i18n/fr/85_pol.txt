@@ -1,0 +1,808 @@
+# Political Science (polsci.html): the course content of pol/site/p1_data.js (Learn, the flashcards, the MCQ), then the
+# few page texts that are new. Quotes are translated from the slides; names with years, French terms and figures stay as they are.
+Political Science I||Science politique I
+Sessions||Séances
+Previous session||Séance précédente
+Next session||Séance suivante
+All sessions||Toutes les séances
+Young people's relationship with politics and what the word "politics" evokes, session by session. Learn each session, then practise with flashcards and an MCQ.||Le rapport des jeunes à la politique et ce qu'évoque le mot « politique », séance par séance. Apprends chaque séance, puis entraîne-toi avec les fiches et un QCM.
+Young people's relationship with politics||Le rapport des jeunes à la politique
+Why political science matters for business students, and how researchers explain young people's abstention, disaffiliation and forms of participation.||Pourquoi la science politique compte pour des étudiants en école de commerce, et comment les chercheurs expliquent l'abstention, la désaffiliation et les formes de participation des jeunes.
+Why political science matters for business students||Pourquoi la science politique compte pour les étudiants en école de commerce
+The main objective of the course is to give students the fundamental knowledge and understanding of political science. This matters for business school students because business and politics are closely linked.||L'objectif principal du cours est de donner aux étudiants les connaissances et la compréhension fondamentales de la science politique. Cela compte pour des étudiants en école de commerce parce que le monde des affaires et la politique sont étroitement liés.
+Four links between business and politics||Quatre liens entre les entreprises et la politique
+Policy decisions (laws, regulations, etc.) have a direct impact on businesses.||Les décisions politiques (lois, réglementations, etc.) ont un impact direct sur les entreprises.
+Geopolitical tensions affect businesses, particularly those that operate on a global scale.||Les tensions géopolitiques touchent les entreprises, en particulier celles qui opèrent à l'échelle mondiale.
+Businesses are political actors in their own right.||Les entreprises sont elles-mêmes des acteurs politiques.
+Political science helps develop skills that are useful for business management.||La science politique aide à développer des compétences utiles pour la gestion d'une entreprise.
+Business and politics are closely linked, so a business student needs political science.||Les entreprises et la politique sont étroitement liées : un étudiant en commerce a donc besoin de science politique.
+The course and its evaluation||Le cours et son évaluation
+The course has nine two-hour sessions, 18 hours in all, alternating between full-cohort and half-cohort classes.||Le cours compte neuf séances de deux heures, soit 18 heures au total, en alternant cours en promotion entière et en demi-promotion.
+Four main objectives||Quatre objectifs principaux
+Reflect on young people's relationship to politics and see how political scientists work and think (sessions 1-2).||Réfléchir au rapport des jeunes à la politique et voir comment les politistes travaillent et raisonnent (séances 1-2).
+Gain fundamental knowledge of "politics" and "political science" (sessions 2-3).||Acquérir des connaissances fondamentales sur la « politique » et la « science politique » (séances 2-3).
+Master key concepts such as state, government, nation, authority, power and legitimacy (sessions 3-6).||Maîtriser des concepts clés comme l'État, le gouvernement, la nation, l'autorité, le pouvoir et la légitimité (séances 3-6).
+Understand what an "ideology" is and know two classical ideologies, liberalism and conservatism (sessions 5-9).||Comprendre ce qu'est une « idéologie » et connaître deux idéologies classiques, le libéralisme et le conservatisme (séances 5-9).
+Evaluation||Évaluation
+Share of the grade||Part de la note
+What is expected||Ce qui est attendu
+Group assignment (session 6)||Travail de groupe (séance 6)
+Listen actively to sessions 1-5 and review their slides.||Écouter activement les séances 1-5 et réviser leurs diapositives.
+Individual exam organized by the Hub||Examen individuel organisé par le Hub
+Master all the content (sessions 1-9), define the key concepts and understand insights from empirical research.||Maîtriser tout le contenu (séances 1-9), définir les concepts clés et comprendre les apports de la recherche empirique.
+Youth abstention in elections||L'abstention des jeunes aux élections
+Young people generally abstain from voting more than older people do. In France, 18- to 24-year-olds who did not vote, compared with the average of registered voters:||Les jeunes s'abstiennent en général plus que leurs aînés. En France, part des 18-24 ans qui n'ont pas voté, comparée à la moyenne des inscrits :
+Election||Élection
+Young people (18-24) who did not vote||Jeunes (18-24 ans) qui n'ont pas voté
+Average||Moyenne
+2022 presidential election, second round||Élection présidentielle de 2022, second tour
+2024 European Parliament elections||Élections européennes de 2024
+2026 municipal elections||Élections municipales de 2026
+In each election, young people abstained clearly more than the average.||À chaque élection, les jeunes se sont nettement plus abstenus que la moyenne.
+The hypothetico-deductive approach||La démarche hypothético-déductive
+Asking why young people abstain more than their elders starts a "hypothetico-deductive" line of reasoning, one of the main research methods in political science.||Se demander pourquoi les jeunes s'abstiennent plus que leurs aînés engage un raisonnement « hypothético-déductif », l'une des principales méthodes de recherche en science politique.
+The approach has two steps: formulate hypotheses about human behavior based on fundamental principles, then collect data and test these hypotheses.||La démarche comporte deux étapes : formuler des hypothèses sur le comportement humain à partir de principes fondamentaux, puis recueillir des données et tester ces hypothèses.
+Hypotheses first, then data to test them.||D'abord des hypothèses, puis des données pour les tester.
+Three effects behind young voters' abstention||Trois effets derrière l'abstention des jeunes électeurs
+Three main "effects" may explain the increased abstention of young voters.||Trois grands « effets » peuvent expliquer la hausse de l'abstention des jeunes électeurs.
+Effect||Effet
+Idea||Idée
+Age effect||Effet d'âge
+Whatever their generation, young people abstain more as they mature into political adulthood: finishing studies, finding work, settling down, perhaps starting a family. Anne Muxel calls this period the moratoire civique. It has become longer from one generation to the next.||Quelle que soit leur génération, les jeunes s'abstiennent davantage à mesure qu'ils entrent dans l'âge adulte politique : fin des études, recherche d'un emploi, installation, peut-être fondation d'une famille. Anne Muxel appelle cette période le moratoire civique. Elle s'est allongée d'une génération à l'autre.
+Generation (or cohort) effect||Effet de génération (ou de cohorte)
+The latest generation votes differently: 46% of people under 35 see voting as more of a "right" than a "duty", against 23% of people over 65. It also shows a growing political disaffiliation.||La dernière génération vote différemment : 46% des moins de 35 ans voient le vote davantage comme un « droit » que comme un « devoir », contre 23% des plus de 65 ans. Elle montre aussi une désaffiliation politique croissante.
+Period effect||Effet de période
+Contextual factors affect all age groups in a given period, for example the general anti-establishment sentiment of the late 2010s and early 2020s, called dégagisme.||Des facteurs contextuels touchent toutes les classes d'âge à une période donnée, par exemple le sentiment antisystème général de la fin des années 2010 et du début des années 2020, appelé dégagisme.
+Age, generation, period: three different ways to explain the same abstention.||Âge, génération, période : trois façons différentes d'expliquer la même abstention.
+Political disaffiliation||La désaffiliation politique
+Political disaffiliation (désaffiliation politique) is a lack of identification with political ideologies and parties. It is the focus of the next slides, based on the Institut Montaigne survey of 18-24 year olds (2022).||La désaffiliation politique est un manque d'identification aux idéologies et aux partis politiques. C'est l'objet des diapositives suivantes, fondées sur l'enquête de l'Institut Montaigne auprès des 18-24 ans (2022).
+An overall picture emerges [...]: the impressive political disaffiliation of a large proportion of young people. We use the term "political disaffiliation" to describe the fact that a significant proportion of young people do not identify with any political party or political tendency, either because they are unaware of them, because they are not interested in them, or perhaps because they reject them.||Un tableau d'ensemble se dessine [...] : l'impressionnante désaffiliation politique d'une large part des jeunes. Nous employons le terme « désaffiliation politique » pour décrire le fait qu'une part importante des jeunes ne s'identifie à aucun parti ni à aucune tendance politique, soit parce qu'ils les ignorent, soit parce qu'ils ne s'y intéressent pas, soit peut-être parce qu'ils les rejettent.
+Disaffiliation: not identifying with any party or political tendency.||Désaffiliation : ne s'identifier à aucun parti ni à aucune tendance politique.
+Three explanatory factors of disaffiliation||Trois facteurs explicatifs de la désaffiliation
+The survey compares young people (18-24) with their parents (46-56) and baby boomers (67-76). Three factors explain disaffiliation.||L'enquête compare les jeunes (18-24 ans) à leurs parents (46-56 ans) et aux baby-boomers (67-76 ans). Trois facteurs expliquent la désaffiliation.
+Factor||Facteur
+Figures||Chiffres
+1. Greater lack of knowledge of politics||1. Une plus grande méconnaissance de la politique
+43% of young people have no clear enough idea to position themselves on the left-right scale. 55% cannot indicate a party preference: 36% say they do not know enough about the parties and 19% say none of them corresponds to their views.||43% des jeunes n'ont pas d'idée assez claire pour se positionner sur l'échelle gauche-droite. 55% ne peuvent pas indiquer de préférence partisane : 36% disent ne pas assez connaître les partis et 19% disent qu'aucun ne correspond à leurs opinions.
+2. Higher distrust in current political leaders and institutions||2. Une défiance plus forte envers les dirigeants et les institutions politiques actuels
+70% of young people think political leaders are corrupt (67% of parents, 57% of baby boomers). 66% think it is useful to vote (68% of parents, 76% of baby boomers). Across Europe, only 6% of young people think their political system works well and needs no change.||70% des jeunes pensent que les dirigeants politiques sont corrompus (67% des parents, 57% des baby-boomers). 66% pensent qu'il est utile de voter (68% des parents, 76% des baby-boomers). Dans toute l'Europe, seuls 6% des jeunes pensent que leur système politique fonctionne bien et n'a pas besoin de changement.
+3. Lower faith in representative democracy||3. Une moindre confiance dans la démocratie représentative
+15% of young people are not attached to democracy (11% of parents, 6% of baby boomers). Across Europe, 57% of young people prefer democracy to other forms of government and 21% favor an authoritarian form (TUI Stiftung, Jugendstudie 2025, 16-26 year olds in the EU).||15% des jeunes ne sont pas attachés à la démocratie (11% des parents, 6% des baby-boomers). Dans toute l'Europe, 57% des jeunes préfèrent la démocratie aux autres formes de gouvernement et 21% sont favorables à une forme autoritaire (TUI Stiftung, Jugendstudie 2025, 16-26 ans dans l'UE).
+Less knowledge, more distrust, less faith in democracy.||Moins de connaissances, plus de défiance, moins de confiance dans la démocratie.
+The questionnaire effect||L'effet d'imposition
+The researchers had been struck by the ignorance of the political system among high school students (Galland & Muxel, La tentation radicale, 2018). So they added a "no clear idea" option to the left-right question and a "don't know enough about these parties" option to the party question.||Les chercheurs avaient été frappés par la méconnaissance du système politique chez les lycéens (Galland & Muxel, La tentation radicale, 2018). Ils ont donc ajouté une option « pas d'idée claire » à la question gauche-droite et une option « ne connaît pas assez ces partis » à la question sur les partis.
+To avoid a questionnaire effect [note: effet d'imposition], that could lead some respondents to choose an item without really knowing what it represents, we added a response option "you don't have a clear enough idea to take a position" [...].||Pour éviter un effet de questionnaire [note : effet d'imposition], qui pourrait conduire certains répondants à choisir une modalité sans vraiment savoir ce qu'elle représente, nous avons ajouté une modalité de réponse « vous n'avez pas une idée assez claire pour vous positionner » [...].
+Without a "no idea" option, some people would pick an answer they do not really understand.||Sans option « pas d'idée », certaines personnes choisiraient une réponse qu'elles ne comprennent pas vraiment.
+Not overgeneralizing||Ne pas trop généraliser
+Younger generations are more likely to abstain and to disaffiliate, but it is important not to overgeneralize. Two points:||Les jeunes générations s'abstiennent et se désaffilient davantage, mais il faut éviter de trop généraliser. Deux points :
+Young people (ages 18-29) do not form a homogeneous group with similar political behavior.||Les jeunes (18-29 ans) ne forment pas un groupe homogène aux comportements politiques similaires.
+Not voting or being disaffiliated is not the same as general "political disengagement" or "political apathy", attitudes often attributed to young people.||Ne pas voter ou être désaffilié n'est pas la même chose qu'un « désengagement politique » ou une « apathie politique » général, des attitudes souvent attribuées aux jeunes.
+Young people are not all alike, and abstaining is not apathy.||Les jeunes ne sont pas tous pareils, et s'abstenir n'est pas être apathique.
+Young people are not a homogeneous group||Les jeunes ne forment pas un groupe homogène
+The likelihood of not voting and of being politically disaffiliated depends strongly on four things: level of education, social background, cultural background and gender.||La probabilité de ne pas voter et d'être politiquement désaffilié dépend fortement de quatre éléments : le niveau d'études, l'origine sociale, l'origine culturelle et le genre.
+In the Institut Montaigne survey (overall: 43% not positioned on the left-right scale, 55% close to no party or without opinion), men are less disaffiliated than women (37% and 50%, against 49% and 61%). The more books in the parents' home, the lower the figures.||Dans l'enquête de l'Institut Montaigne (ensemble : 43% non positionnés sur l'échelle gauche-droite, 55% proches d'aucun parti ou sans opinion), les hommes sont moins désaffiliés que les femmes (37% et 50%, contre 49% et 61%). Plus il y a de livres chez les parents, plus les chiffres sont faibles.
+Number of books in parents' homes||Nombre de livres au domicile des parents
+Not positioned on the left-right scale||Non positionnés sur l'échelle gauche-droite
+Close to no party or without opinion||Proches d'aucun parti ou sans opinion
+None||Aucun
+Between 1 and 30||Entre 1 et 30
+Between 31 and 100||Entre 31 et 100
+Between 101 and 200||Entre 101 et 200
+More than 200||Plus de 200
+Education, social and cultural background and gender all change political behavior.||Le niveau d'études, l'origine sociale et culturelle et le genre modifient tous le comportement politique.
+Disaffiliation by diploma and social origin||La désaffiliation selon le diplôme et l'origine sociale
+The higher the diploma, the lower the disaffiliation. Social origin matters too: 54% of young people from families not working or unemployed without a high school diploma are not positioned on the left-right scale, against 36% when the parents are managers (cadres) with a high school diploma.||Plus le diplôme est élevé, plus la désaffiliation est faible. L'origine sociale compte aussi : 54% des jeunes issus de familles sans emploi ou au chômage et sans baccalauréat ne sont pas positionnés sur l'échelle gauche-droite, contre 36% lorsque les parents sont cadres et titulaires du baccalauréat.
+Highest diploma obtained||Diplôme le plus élevé obtenu
+Middle school diploma (brevet des collèges) or lower||Brevet des collèges ou moins
+Vocational qualification (CAP or BEP)||Diplôme professionnel (CAP ou BEP)
+Vocational baccalaureate (bac pro) or equivalent diploma||Baccalauréat professionnel ou diplôme équivalent
+General baccalaureate||Baccalauréat général
+Two-year post-secondary diploma||Diplôme de niveau bac+2
+Bachelor's degree, master's degree or higher||Licence, master ou plus
+Overall||Ensemble
+Disaffiliation falls step by step as the diploma rises: from 58% to 33% not positioned.||La désaffiliation recule à mesure que le diplôme monte : de 58% à 33% de non-positionnés.
+The family and intimate politicization||La famille et la politisation intime
+The family remains a key place where political attitudes are formed. Anne Muxel (2022) calls it the place of "intimate politicization".||La famille reste un lieu clé de formation des attitudes politiques. Anne Muxel (2022) y voit le lieu de la « politisation intime ».
+The family plays a role in shaping political identities and civic practices. Parents who take their children to the polls clearly influence their future electoral participation. [...] The family is a microcosm of democracy where [...] ideas are confronted, and voting options are [...] discussed. It is the place of what I call intimate politicization [...].||La famille joue un rôle dans la construction des identités politiques et des pratiques civiques. Les parents qui emmènent leurs enfants voter influencent nettement leur future participation électorale. [...] La famille est un microcosme de la démocratie où [...] les idées se confrontent et où les choix de vote sont [...] discutés. C'est le lieu de ce que j'appelle la politisation intime [...].
+The family gives first political reference points.||La famille donne les premiers repères politiques.
+Political participation||La participation politique
+Political participation is "any activity that shapes, affects, or involves the political sphere" (EU-Council of Europe Youth Partnership, 2019). Researchers distinguish conventional and unconventional forms.||La participation politique est « toute activité qui façonne, affecte ou implique la sphère politique » (Partenariat pour la jeunesse UE-Conseil de l'Europe, 2019). Les chercheurs distinguent des formes conventionnelles et non conventionnelles.
+Conventional forms||Formes conventionnelles
+Voting.||Voter.
+Becoming a member of a political party.||Adhérer à un parti politique.
+Participating in the activities of political parties (or their youth wings).||Participer aux activités des partis politiques (ou de leurs organisations de jeunesse).
+Standing in elections.||Se présenter aux élections.
+Unconventional forms of participation||Formes non conventionnelles de participation
+Joining loose interest groups.||Rejoindre des groupes d'intérêt informels.
+Sharing political information or opinions on social media.||Partager des informations ou des opinions politiques sur les réseaux sociaux.
+Participating in social movements (including youth movements), demonstrations, strikes, collective boycotts, petitions, etc.||Participer à des mouvements sociaux (y compris des mouvements de jeunes), des manifestations, des grèves, des boycotts collectifs, des pétitions, etc.
+"Individualized" forms such as veganism or individual buying or boycotting.||Des formes « individualisées » comme le véganisme ou les achats et boycotts individuels.
+Unconventional participation, social issues and the paradox||Participation non conventionnelle, enjeux sociaux et paradoxe
+A closer look shows that young people seem more willing to engage in unconventional forms of participation. In France, 24% of young people say they are "absolutely" willing to protest to defend their ideas, and 56% say they are "absolutely" or "somewhat" willing.||En y regardant de plus près, les jeunes semblent plus disposés à s'engager dans des formes de participation non conventionnelles. En France, 24% des jeunes se disent « tout à fait » prêts à manifester pour défendre leurs idées, et 56% se disent « tout à fait » ou « plutôt » prêts à le faire.
+Young people also have an above-average interest in social issues, such as violence against women, racism, terrorism, world hunger, ecology and inequalities.||Les jeunes ont aussi un intérêt supérieur à la moyenne pour les enjeux sociaux, comme les violences faites aux femmes, le racisme, le terrorisme, la faim dans le monde, l'écologie et les inégalités.
+This leads to an apparent paradox, explained in session 2: young people seem to reject conventional forms of participation increasingly, even as they are interested in a number of social issues.||Cela conduit à un paradoxe apparent, expliqué à la séance 2 : les jeunes semblent rejeter de plus en plus les formes conventionnelles de participation, alors même qu'ils s'intéressent à un certain nombre d'enjeux sociaux.
+Not apathetic: willing to protest and concerned by social issues.||Pas apathiques : prêts à manifester et préoccupés par les enjeux sociaux.
+What the word "politics" evokes||Ce qu'évoque le mot « politique »
+Can the "substitution thesis" explain young people's paradox, and why does the word "politics" so often sound negative?||La « thèse de la substitution » peut-elle expliquer le paradoxe des jeunes, et pourquoi le mot « politique » sonne-t-il si souvent négatif ?
+The paradox||Le paradoxe
+Young people show high abstention rates, widespread political disaffiliation and weaker attachment to the principle of democratic government. At the same time they show greater concern about certain social issues and a stronger tendency to engage in unconventional forms of participation.||Les jeunes montrent des taux d'abstention élevés, une désaffiliation politique répandue et un attachement plus faible au principe du gouvernement démocratique. En même temps, ils se montrent plus préoccupés par certains enjeux sociaux et plus enclins à s'engager dans des formes de participation non conventionnelles.
+How can we explain this apparent paradox?||Comment expliquer ce paradoxe apparent ?
+The substitution thesis||La thèse de la substitution
+One possible explanation is the "substitution thesis": young people care about social and environmental issues but are disappointed with the way representative democracy works, so they choose unconventional forms of participation.||Une explication possible est la « thèse de la substitution » : les jeunes se soucient des enjeux sociaux et environnementaux mais sont déçus du fonctionnement de la démocratie représentative, et choisissent donc des formes de participation non conventionnelles.
+The chain: concern about issues such as inequality and environmental degradation, then disappointment with the results of conventional participation, then replacement of conventional participation by protest-based participation and demands for more direct democracy.||L'enchaînement : préoccupation pour des enjeux comme les inégalités et la dégradation de l'environnement, puis déception face aux résultats de la participation conventionnelle, puis remplacement de la participation conventionnelle par une participation protestataire et des demandes de démocratie plus directe.
+[...] the 2010s have also seen increased participation by younger generations through more direct, alternative, or protest-based forms of action. [...] some young people regularly remind us that they are not just "tomorrow's citizens in training," a role in which they are too often confined by institutions.||[...] les années 2010 ont aussi vu une participation accrue des jeunes générations par des formes d'action plus directes, alternatives ou protestataires. [...] certains jeunes nous rappellent régulièrement qu'ils ne sont pas seulement des « citoyens de demain en formation », rôle dans lequel les institutions les cantonnent trop souvent.
+Substitution: unconventional participation replaces conventional participation.||Substitution : la participation non conventionnelle remplace la participation conventionnelle.
+Why surveys contradict the thesis||Pourquoi les enquêtes contredisent la thèse
+Young people do not see conventional and unconventional participation as mutually exclusive. 67% of young people who are "absolutely" ready to protest believe that voting is useful.||Les jeunes ne voient pas la participation conventionnelle et non conventionnelle comme s'excluant mutuellement. 67% des jeunes « tout à fait » prêts à manifester pensent que voter est utile.
+Willingness to demonstrate also increases with attachment to representative democracy: 53% of young people who are "absolutely" ready to protest consider it "absolutely important" to live in a democratically governed country.||La disposition à manifester augmente aussi avec l'attachement à la démocratie représentative : 53% des jeunes « tout à fait » prêts à manifester jugent « tout à fait important » de vivre dans un pays gouverné démocratiquement.
+If the thesis were true, young people willing to protest should turn away from voting and from democracy. Neither is the case.||Si la thèse était vraie, les jeunes prêts à manifester devraient se détourner du vote et de la démocratie. Ce n'est le cas ni de l'un ni de l'autre.
+We are therefore seeing the emergence of the idea that young people are divided into two groups: The first group is actively involved in all forms of political action and engagement, whether conventional or not. The second group is distancing itself from all forms of political engagement or participation.||Nous voyons donc émerger l'idée que les jeunes se divisent en deux groupes : le premier est activement impliqué dans toutes les formes d'action et d'engagement politiques, conventionnelles ou non. Le second prend ses distances avec toutes les formes d'engagement ou de participation politique.
+Two groups of young people, not a switch from voting to protest.||Deux groupes de jeunes, et non un passage du vote à la protestation.
+The family as a major agent of political socialization||La famille, un agent majeur de socialisation politique
+Political socialization is the process by which people acquire political values, beliefs and attitudes. The family remains a major agent of it.||La socialisation politique est le processus par lequel les individus acquièrent des valeurs, des croyances et des attitudes politiques. La famille en reste un agent majeur.
+Young people from families with high cultural capital, or whose parents are involved in community activities, are more likely to say they are absolutely willing to protest.||Les jeunes issus de familles à fort capital culturel, ou dont les parents s'investissent dans la vie associative, disent plus souvent être tout à fait prêts à manifester.
+This effect is particularly strong for family cultural capital: all other things being equal, children whose parents have more than 200 books at home are almost twice as likely to be absolutely willing to protest as those whose parents have no books at home. This effect is purely cultural, since social background in the strict sense is controlled for and has no significant effect.||Cet effet est particulièrement fort pour le capital culturel familial : toutes choses égales par ailleurs, les enfants dont les parents ont plus de 200 livres à la maison sont presque deux fois plus susceptibles d'être tout à fait prêts à manifester que ceux dont les parents n'ont aucun livre. Cet effet est purement culturel, puisque l'origine sociale au sens strict est contrôlée et n'a pas d'effet significatif.
+Cultural capital counts, not only social background.||Le capital culturel compte, pas seulement l'origine sociale.
+Other agents: municipal communism and school mobilisation||Autres agents : le communisme municipal et la mobilisation scolaire
+In 20th century France, "municipal communism" was an important framework for young people's political socialization in communist working-class strongholds, particularly in the Parisian "red belt" (banlieues rouges). Traditional forms of worker engagement channeled through the Communist Party and its organizations are in decline.||Dans la France du XXe siècle, le « communisme municipal » a été un cadre important de socialisation politique des jeunes dans les bastions ouvriers communistes, en particulier dans la « ceinture rouge » parisienne (les banlieues rouges). Les formes traditionnelles d'engagement ouvrier, canalisées par le Parti communiste et ses organisations, sont en déclin.
+The slides ask whether the high school and university demonstrations of October 2026 will contribute to the political socialization of the youngest members of Gen Z. In an AFP article (7 October 2026), Chayma, 18, who was not sure she would vote, changed her mind: "one extra vote can make a difference".||Les diapositives se demandent si les manifestations lycéennes et étudiantes d'octobre 2026 contribueront à la socialisation politique des plus jeunes membres de la génération Z. Dans un article de l'AFP (7 octobre 2026), Chayma, 18 ans, qui n'était pas sûre de voter, a changé d'avis : « une voix de plus peut faire la différence ».
+At an age when people begin to form political opinions and a worldview, experiencing a high-school movement (...) marks a stage in politicisation.||À un âge où l'on commence à se forger des opinions politiques et une vision du monde, vivre un mouvement lycéen (...) marque une étape dans la politisation.
+Living a movement as a teenager can be a stage in politicization.||Vivre un mouvement à l'adolescence peut être une étape de la politisation.
+Denotations and connotations of "politics"||Dénotations et connotations de « politique »
+The term "politics" has different denotations: people define it in different ways. There is a "definitional controversy" around two questions.||Le terme « politique » a différentes dénotations : chacun le définit à sa manière. Il existe une « controverse définitionnelle » autour de deux questions.
+The scope of politics: in which spaces and institutions does politics take place, and what types of activity does it include?||La portée de la politique : dans quels espaces et quelles institutions la politique se déroule-t-elle, et quels types d'activité inclut-elle ?
+The universal nature of politics: does politics necessarily exist in every society?||Le caractère universel de la politique : la politique existe-t-elle nécessairement dans toute société ?
+Connotation||Connotation
+Meaning||Sens
+Pejorative (the most common)||Péjorative (la plus courante)
+Evokes intrigue and base motives.||Évoque l'intrigue et les motifs bas.
+"The mayor's support for the environmental cause is just hypocritical. It's all just politics!"||« Le soutien du maire à la cause environnementale est purement hypocrite. Tout ça, c'est de la politique ! »
+Positive (less often)||Positive (plus rare)
+Refers to someone astute or skilled in communication.||Désigne une personne habile ou douée pour la communication.
+"What a shrewd politician he is!"||« Quel fin politique ! »
+Five reasons for the negative image of politics||Cinq raisons de l'image négative de la politique
+Several factors may explain the largely negative connotations of the term today.||Plusieurs facteurs peuvent expliquer les connotations largement négatives du terme aujourd'hui.
+Disappointment with the results of political action.||La déception face aux résultats de l'action politique.
+Disappointment with prevailing political practices: elites accused of corruption, being out of touch, inconsistency or self-interest, and of using vague language ("gobbledygook", langue de bois).||La déception face aux pratiques politiques dominantes : des élites accusées de corruption, de déconnexion, d'incohérence ou d'intérêt personnel, et d'user d'un langage vague (« langue de bois »).
+Exploitation and amplification of this disappointment by some media outlets and by "populist" movements and parties.||L'exploitation et l'amplification de cette déception par certains médias et par des mouvements et partis « populistes ».
+The influence of liberal ideology: by stressing the need to limit and control power, it fostered distrust of politicians.||L'influence de l'idéologie libérale : en insistant sur la nécessité de limiter et de contrôler le pouvoir, elle a nourri la défiance envers les responsables politiques.
+A limited understanding of how political institutions work and why they exist, and of the difficulties politicians face in office.||Une compréhension limitée du fonctionnement des institutions politiques et de leur raison d'être, et des difficultés que rencontrent les responsables politiques au pouvoir.
+Disappointment is unavoidable||La déception est inévitable
+Some political theorists argue that disappointment in politics is unavoidable. For Sleat (2013), pluralism makes all values contentious, so any decision is unsatisfactory to those who hold different views, and the success of some values comes at the expense of others.||Certains théoriciens politiques soutiennent que la déception envers la politique est inévitable. Pour Sleat (2013), le pluralisme rend toutes les valeurs contestables, si bien que toute décision est insatisfaisante pour ceux qui ont d'autres points de vue, et que le succès de certaines valeurs se fait aux dépens d'autres.
+Democracies in particular inevitably disappoint. For Schnapper (2024), the ideal of free and equal citizens dealing rationally with common affairs can never be fully realized, so citizens judge democracy as not democratic enough or as too democratic.||Les démocraties, en particulier, déçoivent inévitablement. Pour Schnapper (2024), l'idéal de citoyens libres et égaux traitant rationnellement des affaires communes ne peut jamais être pleinement réalisé, de sorte que les citoyens jugent la démocratie pas assez démocratique ou trop démocratique.
+Politics will always require us to live according to some values, principles and laws with which we disagree. Accepting that in politics one will never have things all one's own way [...] is therefore part of a realistic and mature attitude to political life.||La politique exigera toujours que nous vivions selon des valeurs, des principes et des lois avec lesquels nous sommes en désaccord. Accepter qu'en politique on n'aura jamais tout comme on le veut [...] fait donc partie d'une attitude réaliste et mûre face à la vie politique.
+In a pluralist society someone is always disappointed.||Dans une société pluraliste, quelqu'un est toujours déçu.
+Democracy makes promises it cannot keep||La démocratie fait des promesses qu'elle ne peut pas tenir
+Tavoillot (2019) says democracy can only disappoint because it makes endless promises that can never be fulfilled: we will never be completely free, absolutely equal or constantly fraternal. The real astonishment is that democracy works at all.||Tavoillot (2019) affirme que la démocratie ne peut que décevoir parce qu'elle fait des promesses sans fin qui ne peuvent jamais être tenues : nous ne serons jamais complètement libres, absolument égaux ni constamment fraternels. Le vrai étonnement est que la démocratie fonctionne.
+The idea goes back at least to Alexis de Tocqueville, who observed the "restiveness", "inconstancy" and "agitation" generated by democracies.||L'idée remonte au moins à Alexis de Tocqueville, qui observait l'« inquiétude », l'« inconstance » et l'« agitation » engendrées par les démocraties.
+In democratic peoples, men easily obtain a certain equality; they cannot attain the equality they desire. [...] the desire for equality always becomes more insatiable as equality is greater.||Chez les peuples démocratiques, les hommes parviennent aisément à une certaine égalité ; ils ne sauraient atteindre celle qu'ils désirent. [...] le désir d'égalité devient toujours plus insatiable à mesure que l'égalité est plus grande.
+The more equal a society is, the less bearable the remaining inequalities are.||Plus une société est égalitaire, moins les inégalités qui subsistent sont supportables.
+Gobbledygook||La langue de bois
+Politicians are often accused of "gobbledygook" (langue de bois): vague and evasive rhetoric. The term first appeared in 1944, in a memo by a Texas congressman: "Stay off the gobbledygook language. It only fouls people up."||On accuse souvent les responsables politiques de « langue de bois » : une rhétorique vague et évasive. Le terme anglais « gobbledygook » est apparu en 1944, dans une note d'un élu texan : « Finissez-en avec le charabia (gobbledygook). Il ne fait qu'embrouiller les gens. »
+Dictionaries define it as "wordy and generally unintelligible jargon" (Merriam-Webster) or "language that sounds important and official but is difficult to understand" (Cambridge Dictionary).||Les dictionnaires la définissent comme un « jargon verbeux et généralement inintelligible » (Merriam-Webster) ou un « langage qui paraît important et officiel mais qui est difficile à comprendre » (Cambridge Dictionary).
+William Lutz (1989) identified gobbledygook (or "bureaucratese") as one of four main forms of political "doublespeak", language that obscures or distorts the meaning of words. The others are euphemism, jargon and inflated language. Unlike most definitions today, Lutz distinguishes gobbledygook from jargon.||William Lutz (1989) a identifié la langue de bois (ou « jargon bureaucratique », « bureaucratese ») comme l'une des quatre grandes formes de « double langage » politique, un langage qui obscurcit ou déforme le sens des mots. Les autres sont l'euphémisme, le jargon et le langage enflé. Contrairement à la plupart des définitions actuelles, Lutz distingue la langue de bois du jargon.
+If our leaders do not speak clearly to us, then we, the people, from whom all power ultimately derives, cannot have the requisite knowledge and understanding upon which to make important decisions.||Si nos dirigeants ne nous parlent pas clairement, alors nous, le peuple, de qui tout pouvoir émane en dernier ressort, ne pouvons pas avoir la connaissance et la compréhension nécessaires pour prendre des décisions importantes.
+Unclear language endangers citizens' ability to make informed decisions.||Un langage peu clair met en danger la capacité des citoyens à prendre des décisions éclairées.
+Why politicians stay vague||Pourquoi les responsables politiques restent vagues
+Social sciences can help understand why politicians often avoid being specific. There are several possible reasons, other than bad intentions.||Les sciences sociales peuvent aider à comprendre pourquoi les responsables politiques évitent souvent d'être précis. Il y a plusieurs raisons possibles, autres que les mauvaises intentions.
+Strategic ambiguity [...] can preserve future options. Disclosure of information in unequivocal terms limits options and may prematurely endanger plans.||L'ambiguïté stratégique [...] peut préserver des options futures. Divulguer des informations en termes sans équivoque limite les options et peut mettre en danger des plans de façon prématurée.
+They are sometimes pressured to voice opinions on topics outside their area of expertise (Frankfurt, 1988).||Ils sont parfois poussés à donner leur avis sur des sujets qui échappent à leur domaine d'expertise (Frankfurt, 1988).
+They have become used to the "discursive conventions" of professional politics (Fairclough, 2013).||Ils se sont habitués aux « conventions discursives » de la politique professionnelle (Fairclough, 2013).
+They must use "strategic ambiguity" to appeal to different groups of voters with diverse expectations, keep room for manoeuvre, and avoid later accusations of inconsistency if promises are not kept (Eisenberg, 1984).||Ils doivent recourir à l'« ambiguïté stratégique » pour séduire des électeurs divers aux attentes variées, garder une marge de manœuvre et éviter d'être accusés plus tard d'incohérence si les promesses ne sont pas tenues (Eisenberg, 1984).
+Ambiguity can be a strategy, not only a fault.||L'ambiguïté peut être une stratégie, pas seulement un défaut.
+Strategic ambiguity and the clarity dilemma||L'ambiguïté stratégique et le dilemme de la clarté
+For Sleat (2013), politicians must paint pictures of the future that appeal to values everyone accepts in principle (freedom, equality, tolerance) while leaving their content unspecified, so as not to alienate those who interpret them differently. Politics requires at best partial disclosure.||Pour Sleat (2013), les responsables politiques doivent dessiner des images de l'avenir qui font appel à des valeurs que tous acceptent en principe (liberté, égalité, tolérance) tout en laissant leur contenu imprécis, afin de ne pas s'aliéner ceux qui les interprètent différemment. La politique exige au mieux une divulgation partielle.
+The slides ask whether François Hollande's 2012 promise to "reverse the unemployment trend" was an example of insufficient strategic ambiguity. Politicians must constantly balance clarity and ambiguity.||Les diapositives se demandent si la promesse de François Hollande en 2012 d'« inverser la courbe du chômage » était un exemple d'ambiguïté stratégique insuffisante. Les responsables politiques doivent sans cesse arbitrer entre clarté et ambiguïté.
+Option||Option
+Underlying risks||Risques sous-jacents
+Clarity||Clarté
+Alienating part of their potential electorate or political partners; closing off possible political options for the future; accusations of inconsistency or failure to keep promises.||S'aliéner une partie de leur électorat potentiel ou de leurs partenaires politiques ; fermer des options politiques possibles pour l'avenir ; être accusé d'incohérence ou de ne pas tenir ses promesses.
+Ambiguity||Ambiguïté
+Confusing potential voters or political partners; accusations of unclear statements ("gobbledygook"); raising suspicion of hidden intentions.||Dérouter les électeurs ou partenaires politiques potentiels ; être accusé de tenir des propos peu clairs (« langue de bois ») ; faire naître le soupçon d'intentions cachées.
+Populist blunt language||Le langage cru des populistes
+In the past decade some politicians and "populist" movements have used very offensive and unconventional language, often contradicted by their actions, and yet they win elections. Is it because their way of speaking contrasts with gobbledygook?||Au cours de la dernière décennie, certains responsables politiques et mouvements « populistes » ont employé un langage très offensant et non conventionnel, souvent contredit par leurs actes, et pourtant ils gagnent des élections. Est-ce parce que leur façon de parler contraste avec la langue de bois ?
+There is no doublespeak with Trump: he says everything he thinks. He pulls no punches and makes no attempt to please both sides [...]. Trump's bluntness breaks with the political tradition of polished discourse and gobbledygook.||Avec Trump, il n'y a pas de double langage : il dit tout ce qu'il pense. Il ne mâche pas ses mots et ne cherche pas à plaire aux deux camps [...]. La franchise brutale de Trump rompt avec la tradition politique du discours policé et de la langue de bois.
+Bluntness is the opposite of gobbledygook, and it can win votes.||La franchise brutale est le contraire de la langue de bois, et elle peut faire gagner des voix.
+Policy decisions affect businesses; geopolitical tensions affect them; businesses are political actors; political science builds skills useful for management.||Les décisions politiques touchent les entreprises ; les tensions géopolitiques les touchent ; les entreprises sont des acteurs politiques ; la science politique développe des compétences utiles pour la gestion.
+How many sessions does the course have?||Combien de séances compte le cours ?
+Nine two-hour sessions, 18 hours in all, alternating full-cohort and half-cohort classes.||Neuf séances de deux heures, soit 18 heures au total, en alternant cours en promotion entière et en demi-promotion.
+Group assignment: session and weight||Travail de groupe : séance et poids
+Session 6, 25% of the grade.||Séance 6, 25% de la note.
+Individual exam: weight and content||Examen individuel : poids et contenu
+75% of the grade; all the content of sessions 1-9, with a focus on defining key concepts and understanding empirical research.||75% de la note ; tout le contenu des séances 1-9, avec un accent sur la définition des concepts clés et la compréhension de la recherche empirique.
+Key concepts of sessions 3-6||Concepts clés des séances 3-6
+State, government, nation, authority, power and legitimacy.||L'État, le gouvernement, la nation, l'autorité, le pouvoir et la légitimité.
+Two classical ideologies of the course||Deux idéologies classiques du cours
+Liberalism and conservatism (sessions 5-9).||Le libéralisme et le conservatisme (séances 5-9).
+French 18-24 who did not vote, 2022 presidential election, second round||Jeunes Français de 18-24 ans qui n'ont pas voté, élection présidentielle de 2022, second tour
+41%, against an average of 28.01% of registered voters.||41%, contre une moyenne de 28.01% des inscrits.
+18-24 who did not vote, 2024 European Parliament elections||18-24 ans qui n'ont pas voté, élections européennes de 2024
+60%, against an average of 48.5%.||60%, contre une moyenne de 48.5%.
+18-24 who did not vote, 2026 municipal elections||18-24 ans qui n'ont pas voté, élections municipales de 2026
+56%, against an average of 44%.||56%, contre une moyenne de 44%.
+Hypothetico-deductive approach||Démarche hypothético-déductive
+A research method: formulate hypotheses about human behavior based on fundamental principles, then collect data and test them.||Une méthode de recherche : formuler des hypothèses sur le comportement humain à partir de principes fondamentaux, puis recueillir des données et les tester.
+Whatever their generation, young people abstain more while maturing into political adulthood (studies, work, settling down, family).||Quelle que soit leur génération, les jeunes s'abstiennent davantage en entrant dans l'âge adulte politique (études, travail, installation, famille).
+Anne Muxel's name for the period of maturation into political adulthood, which has become longer from one generation to the next.||Nom donné par Anne Muxel à la période de maturation vers l'âge adulte politique, devenue plus longue d'une génération à l'autre.
+The latest generation votes differently: it sees voting more as a right than a duty and shows growing political disaffiliation.||La dernière génération vote différemment : elle voit le vote davantage comme un droit que comme un devoir et montre une désaffiliation politique croissante.
+Right or duty: the figures||Droit ou devoir : les chiffres
+46% of people under 35 see voting as more of a "right" than a "duty", against 23% of people over 65.||46% des moins de 35 ans voient le vote davantage comme un « droit » que comme un « devoir », contre 23% des plus de 65 ans.
+Contextual factors that affect all age groups during a specific period.||Des facteurs contextuels qui touchent toutes les classes d'âge pendant une période précise.
+The general anti-establishment sentiment of the late 2010s and early 2020s, an example of a period effect.||Le sentiment antisystème général de la fin des années 2010 et du début des années 2020, un exemple d'effet de période.
+Not identifying with any political party or tendency, because of being unaware of them, uninterested or rejecting them.||Ne s'identifier à aucun parti ni à aucune tendance politique, par méconnaissance, désintérêt ou rejet.
+The French term for political disaffiliation.||Le terme français correspondant à « political disaffiliation » dans les diapositives en anglais.
+Who defined political disaffiliation in the slides, and from which survey?||Qui a défini la désaffiliation politique dans les diapositives, et à partir de quelle enquête ?
+Lazar & Galland (2022), in the Institut Montaigne survey of 18-24 year olds.||Lazar & Galland (2022), dans l'enquête de l'Institut Montaigne auprès des 18-24 ans.
+Greater lack of knowledge of politics, higher distrust in leaders and institutions, lower faith in representative democracy.||Une plus grande méconnaissance de la politique, une défiance plus forte envers les dirigeants et les institutions, une moindre confiance dans la démocratie représentative.
+Young people with no clear idea of their left-right position||Jeunes sans idée claire de leur position gauche-droite
+Young people who cannot indicate a party preference||Jeunes qui ne peuvent indiquer de préférence partisane
+55%: 36% do not know enough about the parties and 19% say none corresponds to their views.||55% : 36% ne connaissent pas assez les partis et 19% disent qu'aucun ne correspond à leurs opinions.
+Young people who think political leaders are corrupt||Jeunes qui pensent que les dirigeants politiques sont corrompus
+70%, against 67% of parents and 57% of baby boomers.||70%, contre 67% des parents et 57% des baby-boomers.
+Young people who think it is useful to vote||Jeunes qui pensent qu'il est utile de voter
+66%, against 68% of parents and 76% of baby boomers.||66%, contre 68% des parents et 76% des baby-boomers.
+Young Europeans who think their political system works well||Jeunes Européens qui pensent que leur système politique fonctionne bien
+Only 6% (TUI Stiftung, Jugendstudie 2025).||Seulement 6% (TUI Stiftung, Jugendstudie 2025).
+Young people not attached to democracy||Jeunes non attachés à la démocratie
+15%, against 11% of parents and 6% of baby boomers.||15%, contre 11% des parents et 6% des baby-boomers.
+Young Europeans who prefer democracy, and who favor an authoritarian government||Jeunes Européens qui préfèrent la démocratie, et qui sont favorables à un gouvernement autoritaire
+57% prefer democracy; 21% favor an authoritarian form of government.||57% préfèrent la démocratie ; 21% sont favorables à une forme de gouvernement autoritaire.
+Questionnaire effect (effet d'imposition)||Effet de questionnaire (effet d'imposition)
+Respondents choose an answer without really knowing what it represents.||Les répondants choisissent une réponse sans savoir vraiment ce qu'elle représente.
+How did the researchers limit the questionnaire effect?||Comment les chercheurs ont-ils limité l'effet de questionnaire ?
+They added a "no clear enough idea" option on the left-right scale and a "don't know enough about these parties" option.||Ils ont ajouté une option « pas d'idée assez claire » sur l'échelle gauche-droite et une option « ne connaît pas assez ces partis ».
+Two points not to overgeneralize||Deux points à ne pas trop généraliser
+Young people are not a homogeneous group; not voting or being disaffiliated is not the same as political apathy.||Les jeunes ne forment pas un groupe homogène ; ne pas voter ou être désaffilié n'est pas la même chose que l'apathie politique.
+Four factors that shape young people's political behavior||Quatre facteurs qui façonnent le comportement politique des jeunes
+Level of education, social background, cultural background and gender.||Le niveau d'études, l'origine sociale, l'origine culturelle et le genre.
+Overall figures of the Institut Montaigne survey||Chiffres d'ensemble de l'enquête de l'Institut Montaigne
+43% not positioned on the left-right scale; 55% close to no party or without opinion.||43% non positionnés sur l'échelle gauche-droite ; 55% proches d'aucun parti ou sans opinion.
+Young people with no books in parents' homes, not positioned on the left-right scale||Jeunes sans livre au domicile des parents, non positionnés sur l'échelle gauche-droite
+54%, against 33% where there are more than 200 books.||54%, contre 33% lorsqu'il y a plus de 200 livres.
+Men and women: not positioned on the left-right scale||Hommes et femmes : non positionnés sur l'échelle gauche-droite
+Men 37%, women 49%.||Hommes 37%, femmes 49%.
+Intimate politicization||Politisation intime
+Anne Muxel's term for the family as the place where people form their political identity and position themselves in or outside the political arena.||Expression d'Anne Muxel pour la famille comme lieu où l'on forge son identité politique et où l'on se positionne dans l'arène politique ou en dehors.
+"Any activity that shapes, affects, or involves the political sphere" (EU-Council of Europe Youth Partnership, 2019).||« Toute activité qui façonne, affecte ou implique la sphère politique » (Partenariat pour la jeunesse UE-Conseil de l'Europe, 2019).
+Conventional forms of participation||Formes conventionnelles de participation
+Voting, joining a party, taking part in party activities or youth wings, standing in elections.||Voter, adhérer à un parti, participer aux activités des partis ou de leurs organisations de jeunesse, se présenter aux élections.
+Loose interest groups, sharing opinions on social media, social movements, demonstrations, strikes, boycotts, petitions, individualized forms such as veganism.||Groupes d'intérêt informels, partage d'opinions sur les réseaux sociaux, mouvements sociaux, manifestations, grèves, boycotts, pétitions, formes individualisées comme le véganisme.
+Willingness to protest to defend one's ideas||Disposition à manifester pour défendre ses idées
+24% of young people "absolutely" willing; 56% "absolutely" or "somewhat" willing.||24% des jeunes « tout à fait » prêts ; 56% « tout à fait » ou « plutôt » prêts.
+The paradox announced for session 2||Le paradoxe annoncé pour la séance 2
+Young people seem to reject conventional participation increasingly, even as they are interested in a number of social issues.||Les jeunes semblent rejeter de plus en plus la participation conventionnelle, alors même qu'ils s'intéressent à un certain nombre d'enjeux sociaux.
+Substitution thesis||Thèse de la substitution
+Young people care about social and environmental issues but are disappointed with representative democracy, so they choose unconventional participation.||Les jeunes se soucient des enjeux sociaux et environnementaux mais sont déçus de la démocratie représentative, et choisissent donc la participation non conventionnelle.
+Who argued the substitution thesis?||Qui a défendu la thèse de la substitution ?
+Vincent Tiberj (Lardeux & Tiberj, 2021).||Vincent Tiberj (Lardeux & Tiberj, 2021).
+Steps of the substitution thesis||Étapes de la thèse de la substitution
+Concern about issues, disappointment with conventional participation, replacement by protest and demands for more direct democracy.||Préoccupation pour des enjeux, déception face à la participation conventionnelle, remplacement par la protestation et des demandes de démocratie plus directe.
+Young people "absolutely" ready to protest who think voting is useful||Jeunes « tout à fait » prêts à manifester qui pensent que voter est utile
+Young people "absolutely" ready to protest who find democracy "absolutely important"||Jeunes « tout à fait » prêts à manifester qui jugent la démocratie « tout à fait importante »
+If the substitution thesis were true...||Si la thèse de la substitution était vraie...
+Young people willing to protest should turn away from voting; Lazar & Galland find this is not the case.||Les jeunes prêts à manifester devraient se détourner du vote ; Lazar & Galland constatent que ce n'est pas le cas.
+Lazar & Galland's two groups of young people||Les deux groupes de jeunes de Lazar & Galland
+One group is active in all forms of participation, conventional or not; the other distances itself from all forms of engagement.||Un groupe est actif dans toutes les formes de participation, conventionnelles ou non ; l'autre prend ses distances avec toutes les formes d'engagement.
+Political socialization||Socialisation politique
+The process by which people acquire political values, beliefs and attitudes.||Le processus par lequel les individus acquièrent des valeurs, des croyances et des attitudes politiques.
+Major agent of political socialization||Agent majeur de socialisation politique
+The family.||La famille.
+The 200 books effect||L'effet des 200 livres
+Children whose parents have more than 200 books are almost twice as likely to be absolutely willing to protest as those with no books at home.||Les enfants dont les parents ont plus de 200 livres sont presque deux fois plus susceptibles d'être tout à fait prêts à manifester que ceux qui n'ont aucun livre à la maison.
+Why is the books effect "purely cultural"?||Pourquoi l'effet des livres est-il « purement culturel » ?
+Social background in the strict sense is controlled for and has no significant effect.||L'origine sociale au sens strict est contrôlée et n'a pas d'effet significatif.
+Author of pioneering work on the political socialization of children.||Autrice de travaux pionniers sur la socialisation politique des enfants.
+Municipal communism||Communisme municipal
+In 20th century France, an important framework of youth political socialization in communist working-class strongholds, such as the Parisian "red belt".||Dans la France du XXe siècle, un cadre important de socialisation politique des jeunes dans les bastions ouvriers communistes, comme la « ceinture rouge » parisienne.
+Sociologist: living a high-school movement marks a stage in politicization.||Sociologue : vivre un mouvement lycéen marque une étape de la politisation.
+Denotation of "politics"||Dénotation de « politique »
+The meaning people give the term; they define it in different ways.||Le sens que les gens donnent au terme ; ils le définissent de différentes façons.
+Definitional controversy: two questions||Controverse définitionnelle : deux questions
+The scope of politics, and the universal nature of politics.||La portée de la politique et le caractère universel de la politique.
+Scope of politics||Portée de la politique
+In which spaces and institutions politics takes place, and what types of activity it includes.||Dans quels espaces et quelles institutions la politique se déroule, et quels types d'activité elle inclut.
+Universal nature of politics||Caractère universel de la politique
+Whether politics necessarily exists in every society.||Si la politique existe nécessairement dans toute société.
+Pejorative connotation of politics||Connotation péjorative de la politique
+Evokes intrigue and base motives: "It's all just politics!"||Évoque l'intrigue et les motifs bas : « Tout ça, c'est de la politique ! »
+Positive connotation of politics||Connotation positive de la politique
+Refers to someone astute or skilled in communication: "What a shrewd politician he is!"||Désigne une personne habile ou douée pour la communication : « Quel fin politique ! »
+Disappointment with results, disappointment with practices, media and populist exploitation, liberal ideology's distrust of power, and limited understanding of institutions.||La déception face aux résultats, la déception face aux pratiques, l'exploitation par les médias et les populistes, la défiance de l'idéologie libérale envers le pouvoir, et une compréhension limitée des institutions.
+How did liberal ideology feed distrust of politicians?||Comment l'idéologie libérale a-t-elle nourri la défiance envers les responsables politiques ?
+By stressing the need to limit and control power, it fostered suspicion that politicians put their own interests first.||En insistant sur la nécessité de limiter et de contrôler le pouvoir, elle a nourri le soupçon que les responsables politiques placent leurs propres intérêts en premier.
+Disappointment is unavoidable because of pluralism: all values are contentious and any decision displeases those who disagree.||La déception est inévitable à cause du pluralisme : toutes les valeurs sont contestables et toute décision mécontente ceux qui ne sont pas d'accord.
+The ideal of free and equal citizens dealing rationally with common affairs can never be fully realized, so democracy always seems not democratic enough or too democratic.||L'idéal de citoyens libres et égaux traitant rationnellement des affaires communes ne peut jamais être pleinement réalisé, si bien que la démocratie semble toujours pas assez démocratique ou trop démocratique.
+Democracy can only disappoint because it makes endless promises; the astonishing thing is that it works at all.||La démocratie ne peut que décevoir parce qu'elle fait des promesses sans fin ; l'étonnant est qu'elle fonctionne.
+Democratic peoples cannot attain the equality they desire; the desire for equality grows more insatiable as equality grows.||Les peuples démocratiques ne peuvent atteindre l'égalité qu'ils désirent ; le désir d'égalité devient plus insatiable à mesure que l'égalité augmente.
+Gobbledygook (langue de bois)||Langue de bois (gobbledygook)
+Vague, evasive, wordy and hard to understand rhetoric that sounds important and official.||Une rhétorique vague, évasive, verbeuse et difficile à comprendre, qui paraît importante et officielle.
+When did "gobbledygook" first appear?||Quand le terme « gobbledygook » est-il apparu pour la première fois ?
+In 1944, in a memo by a Texas congressman.||En 1944, dans une note d'un élu texan.
+Doublespeak||Double langage
+Language that obscures or distorts the meaning of words; Lutz (1989) popularized the term.||Un langage qui obscurcit ou déforme le sens des mots ; Lutz (1989) a popularisé le terme.
+Lutz's four forms of doublespeak||Les quatre formes de double langage selon Lutz
+Gobbledygook (bureaucratese), euphemism, jargon and inflated language.||La langue de bois (« bureaucratese »), l'euphémisme, le jargon et le langage enflé.
+Why does Lutz criticize gobbledygook?||Pourquoi Lutz critique-t-il la langue de bois ?
+It endangers citizens' ability to make informed decisions.||Elle met en danger la capacité des citoyens à prendre des décisions éclairées.
+Politicians are pressured to voice opinions on topics outside their area of expertise.||Les responsables politiques sont poussés à donner leur avis sur des sujets qui échappent à leur domaine d'expertise.
+Politicians are used to the "discursive conventions" of professional politics.||Les responsables politiques sont habitués aux « conventions discursives » de la politique professionnelle.
+Strategic ambiguity (Eisenberg, 1984)||Ambiguïté stratégique (Eisenberg, 1984)
+Being deliberately ambiguous to appeal to different voters, keep room for manoeuvre and avoid accusations of inconsistency.||Être délibérément ambigu pour séduire différents électeurs, garder une marge de manœuvre et éviter les accusations d'incohérence.
+Strategic ambiguity: why a necessity for Sleat?||Ambiguïté stratégique : pourquoi une nécessité pour Sleat ?
+Politicians must appeal to shared values while leaving their content unspecified so as not to alienate those who interpret them differently.||Les responsables politiques doivent faire appel à des valeurs partagées tout en laissant leur contenu imprécis, afin de ne pas s'aliéner ceux qui les interprètent différemment.
+Hollande 2012 example||Exemple de Hollande en 2012
+His promise to "reverse the unemployment trend": a possible case of insufficient strategic ambiguity.||Sa promesse d'« inverser la courbe du chômage » : un cas possible d'ambiguïté stratégique insuffisante.
+Risks of clarity||Risques de la clarté
+Alienating voters or partners, closing off future options, and accusations of inconsistency or failure to keep promises.||S'aliéner des électeurs ou des partenaires, fermer des options futures et être accusé d'incohérence ou de ne pas tenir ses promesses.
+Risks of ambiguity||Risques de l'ambiguïté
+Confusing voters or partners, accusations of gobbledygook, and suspicion of hidden intentions.||Dérouter les électeurs ou les partenaires, être accusé de langue de bois et faire naître le soupçon d'intentions cachées.
+Viennot (2020) on Trump||Viennot (2020) sur Trump
+No doublespeak: he says everything he thinks, which breaks with polished discourse and gobbledygook.||Pas de double langage : il dit tout ce qu'il pense, ce qui rompt avec le discours policé et la langue de bois.
+How is the grade split in this course?||Comment la note est-elle répartie dans ce cours ?
+A group assignment worth 25% and an individual exam worth 75%.||Un travail de groupe à 25% et un examen individuel à 75%.
+A group assignment worth 50% and an individual exam worth 50%.||Un travail de groupe à 50% et un examen individuel à 50%.
+A group assignment worth 75% and an individual exam worth 25%.||Un travail de groupe à 75% et un examen individuel à 25%.
+A group assignment worth 40% and an individual exam worth 60%.||Un travail de groupe à 40% et un examen individuel à 60%.
+The slides give 25% for the group assignment (session 6) and 75% for the individual exam organized by the Hub.||Les diapositives donnent 25% pour le travail de groupe (séance 6) et 75% pour l'examen individuel organisé par le Hub.
+Which statement is one of the four links between business and politics?||Quelle affirmation est l'un des quatre liens entre les entreprises et la politique ?
+Policy decisions such as laws and regulations directly affect businesses.||Les décisions politiques comme les lois et les réglementations touchent directement les entreprises.
+Businesses stay neutral and apart from the political sphere.||Les entreprises restent neutres et à l'écart de la sphère politique.
+Geopolitical tensions affect only governments and never businesses.||Les tensions géopolitiques ne touchent que les gouvernements et jamais les entreprises.
+Political science helps businesses only in their legal departments.||La science politique n'aide les entreprises que dans leurs services juridiques.
+The slides say policy decisions have a direct impact on businesses, and that businesses are themselves political actors.||Les diapositives disent que les décisions politiques ont un impact direct sur les entreprises, et que les entreprises sont elles-mêmes des acteurs politiques.
+In the second round of the 2022 presidential election, what share of French 18-24 year olds did not vote?||Au second tour de l'élection présidentielle de 2022, quelle part des Français de 18-24 ans n'a pas voté ?
+28%, against an average of 41% of registered voters.||28%, contre une moyenne de 41% des inscrits.
+60%, against an average of 48.5% of registered voters.||60%, contre une moyenne de 48.5% des inscrits.
+56%, against an average of 44% of registered voters.||56%, contre une moyenne de 44% des inscrits.
+The slide gives 41% of 18-24 year olds against 28.01% on average.||La diapositive donne 41% des 18-24 ans contre 28.01% en moyenne.
+What share of young people in this age group did not vote in the 2024 European Parliament elections?||Quelle part des jeunes de cette tranche d'âge n'a pas voté aux élections européennes de 2024 ?
+41%, against an average of 28.01%.||41%, contre une moyenne de 28.01%.
+48.5%, against an average of 60%.||48.5%, contre une moyenne de 60%.
+The slide reports 60% abstention among young people against an average of 48.5%.||La diapositive indique 60% d'abstention chez les jeunes contre une moyenne de 48.5%.
+In the 2026 municipal elections, how many young people (18-24) did not vote?||Aux élections municipales de 2026, combien de jeunes (18-24 ans) n'ont pas voté ?
+44%, against an average of 56%.||44%, contre une moyenne de 56%.
+The slide gives 56% for young people and 44% on average.||La diapositive donne 56% pour les jeunes et 44% en moyenne.
+What is the hypothetico-deductive approach?||Qu'est-ce que la démarche hypothético-déductive ?
+Formulating hypotheses based on fundamental principles, then collecting data to test them.||Formuler des hypothèses à partir de principes fondamentaux, puis recueillir des données pour les tester.
+Collecting data first, then deriving general principles from it without any hypothesis.||Recueillir d'abord des données, puis en tirer des principes généraux sans aucune hypothèse.
+Describing political institutions one by one without testing any explanation.||Décrire les institutions politiques une par une sans tester aucune explication.
+Interviewing experts and adopting the opinion most of them share.||Interroger des experts et adopter l'opinion que la plupart partagent.
+The slide defines two steps: formulate hypotheses about human behavior, then collect data and test them.||La diapositive définit deux étapes : formuler des hypothèses sur le comportement humain, puis recueillir des données et les tester.
+What does the age effect say about young voters?||Que dit l'effet d'âge sur les jeunes électeurs ?
+Whatever their generation, young people abstain more while maturing into political adulthood.||Quelle que soit leur génération, les jeunes s'abstiennent davantage en entrant dans l'âge adulte politique.
+Only the current generation of young people abstains more than their elders.||Seule la génération actuelle de jeunes s'abstient plus que ses aînés.
+Young people abstain more because of a general anti-establishment mood.||Les jeunes s'abstiennent davantage à cause d'un climat antisystème général.
+Young people abstain more because they reject all political parties.||Les jeunes s'abstiennent davantage parce qu'ils rejettent tous les partis politiques.
+The age effect applies to every generation: studies, work, settling down and family come first.||L'effet d'âge s'applique à toutes les générations : les études, le travail, l'installation et la famille passent d'abord.
+Which researcher calls the period of maturation into political adulthood the "moratoire civique"?||Quel chercheur appelle « moratoire civique » la période de maturation vers l'âge adulte politique ?
+The slide credits Anne Muxel of Cevipof (CNRS/Sciences Po) with this term.||La diapositive attribue ce terme à Anne Muxel du Cevipof (CNRS/Sciences Po).
+What does the generation (cohort) effect show about voting?||Que montre l'effet de génération (de cohorte) sur le vote ?
+46% of people under 35 see voting as more of a right than a duty, against 23% of people over 65.||46% des moins de 35 ans voient le vote davantage comme un droit que comme un devoir, contre 23% des plus de 65 ans.
+23% of people under 35 see voting as more of a right than a duty, against 46% of people over 65.||23% des moins de 35 ans voient le vote davantage comme un droit que comme un devoir, contre 46% des plus de 65 ans.
+46% of people under 35 never vote, against 23% of people over 65.||46% des moins de 35 ans ne votent jamais, contre 23% des plus de 65 ans.
+46% of people over 65 see voting as a right, against 23% of people under 35.||46% des plus de 65 ans voient le vote comme un droit, contre 23% des moins de 35 ans.
+The slide gives 46% of under-35s against 23% of over-65s who see voting as a right rather than a duty.||La diapositive donne 46% des moins de 35 ans contre 23% des plus de 65 ans qui voient le vote comme un droit plutôt que comme un devoir.
+What is "dégagisme" an example of?||De quoi le « dégagisme » est-il un exemple ?
+A period effect: a general anti-establishment sentiment of the late 2010s and early 2020s.||D'un effet de période : un sentiment antisystème général de la fin des années 2010 et du début des années 2020.
+An age effect: young people moving away from politics while they study.||D'un effet d'âge : des jeunes qui s'éloignent de la politique pendant leurs études.
+A generation effect: a new approach to voting in the latest cohort.||D'un effet de génération : une nouvelle approche du vote dans la dernière cohorte.
+A questionnaire effect: respondents choosing an answer they do not understand.||D'un effet de questionnaire : des répondants qui choisissent une réponse qu'ils ne comprennent pas.
+The slides cite dégagisme as the example of a period effect that affects all age groups.||Les diapositives citent le dégagisme comme exemple d'effet de période qui touche toutes les classes d'âge.
+How do Lazar & Galland define political disaffiliation?||Comment Lazar & Galland définissent-ils la désaffiliation politique ?
+Not identifying with any party or political tendency, whether through ignorance, lack of interest or rejection.||Ne s'identifier à aucun parti ni à aucune tendance politique, par ignorance, désintérêt ou rejet.
+Refusing to vote in all elections because of a deliberate boycott.||Refuser de voter à toutes les élections par boycott délibéré.
+Leaving a political party that one had joined before.||Quitter un parti politique que l'on avait rejoint auparavant.
+Being loyal to one party and rejecting every other one.||Être fidèle à un parti et rejeter tous les autres.
+The quotation describes people who do not identify with any party or tendency because they are unaware, uninterested or reject them.||La citation décrit des personnes qui ne s'identifient à aucun parti ni à aucune tendance parce qu'elles les ignorent, ne s'y intéressent pas ou les rejettent.
+What share of young people have no clear enough idea to position themselves on the left-right scale?||Quelle part des jeunes n'a pas d'idée assez claire pour se positionner sur l'échelle gauche-droite ?
+The slide says 43% (55% cannot indicate a party preference, 36% do not know enough about the parties and 19% say none fits).||La diapositive indique 43% (55% ne peuvent indiquer de préférence partisane, 36% ne connaissent pas assez les partis et 19% disent qu'aucun ne leur convient).
+Of the 55% of young people with no party preference, how many say they do not know enough about the parties?||Parmi les 55% de jeunes sans préférence partisane, combien disent ne pas assez connaître les partis ?
+The slide splits the 55% into 36% who do not know enough about the parties and 19% who say none corresponds to their views.||La diapositive répartit les 55% entre 36% qui ne connaissent pas assez les partis et 19% qui disent qu'aucun ne correspond à leurs opinions.
+What share of young people believe that political leaders are corrupt?||Quelle part des jeunes croit que les dirigeants politiques sont corrompus ?
+57%, against 67% of parents and 70% of baby boomers.||57%, contre 67% des parents et 70% des baby-boomers.
+The slide gives 70% for young people, 67% for parents and 57% for baby boomers.||La diapositive donne 70% pour les jeunes, 67% pour les parents et 57% pour les baby-boomers.
+What share of young people think it is useful to vote?||Quelle part des jeunes pense qu'il est utile de voter ?
+76%, against 68% of parents and 66% of baby boomers.||76%, contre 68% des parents et 66% des baby-boomers.
+57%, against 21% of those favoring authoritarian government.||57%, contre 21% de ceux qui sont favorables à un gouvernement autoritaire.
+The slide gives 66% of young people, 68% of parents and 76% of baby boomers.||La diapositive donne 66% des jeunes, 68% des parents et 76% des baby-boomers.
+Across Europe, how many young people think their country's political system works well and needs no change?||Dans toute l'Europe, combien de jeunes pensent que leur système politique national fonctionne bien et n'a pas besoin de changement ?
+Only 6%||Seulement 6%
+Around 21%||Environ 21%
+About 57%||Environ 57%
+Nearly 70%||Près de 70%
+The TUI Stiftung survey (Jugendstudie 2025, 16-26 year olds in the EU) gives only 6%.||L'enquête TUI Stiftung (Jugendstudie 2025, 16-26 ans dans l'UE) donne seulement 6%.
+What share of young people say they are not attached to democracy?||Quelle part des jeunes dit ne pas être attachée à la démocratie ?
+6%, against 11% of parents and 15% of baby boomers.||6%, contre 11% des parents et 15% des baby-boomers.
+21%, against 11% of parents and 6% of baby boomers.||21%, contre 11% des parents et 6% des baby-boomers.
+57%, against 11% of parents and 15% of baby boomers.||57%, contre 11% des parents et 15% des baby-boomers.
+The slide gives 15% of young people, 11% of parents and 6% of baby boomers.||La diapositive donne 15% des jeunes, 11% des parents et 6% des baby-boomers.
+In the European survey, what share of young people prefer democracy and what share favor an authoritarian government?||Dans l'enquête européenne, quelle part des jeunes préfère la démocratie et quelle part est favorable à un gouvernement autoritaire ?
+57% prefer democracy and 21% favor an authoritarian form.||57% préfèrent la démocratie et 21% sont favorables à une forme autoritaire.
+21% prefer democracy and 57% favor an authoritarian form.||21% préfèrent la démocratie et 57% sont favorables à une forme autoritaire.
+70% prefer democracy and 15% favor an authoritarian form.||70% préfèrent la démocratie et 15% sont favorables à une forme autoritaire.
+66% prefer democracy and 6% favor an authoritarian form.||66% préfèrent la démocratie et 6% sont favorables à une forme autoritaire.
+The slide reports a narrow majority (57%) for democracy and around one-fifth (21%) for authoritarian government.||La diapositive indique une courte majorité (57%) pour la démocratie et environ un cinquième (21%) pour un gouvernement autoritaire.
+Why did the researchers add a "no clear enough idea" option to their questions?||Pourquoi les chercheurs ont-ils ajouté une option « pas d'idée assez claire » à leurs questions ?
+To avoid a questionnaire effect, where respondents pick an item without knowing what it represents.||Pour éviter un effet de questionnaire, où les répondants choisissent une réponse sans savoir ce qu'elle représente.
+To measure how much time respondents needed to answer each question.||Pour mesurer le temps dont les répondants avaient besoin pour répondre à chaque question.
+To make sure all respondents placed themselves on the left-right scale.||Pour s'assurer que tous les répondants se placent sur l'échelle gauche-droite.
+To reduce the number of respondents who criticize political parties.||Pour réduire le nombre de répondants qui critiquent les partis politiques.
+Lazar & Galland wanted to avoid the effet d'imposition, which pushes people to choose an item they do not understand.||Lazar & Galland voulaient éviter l'effet d'imposition, qui pousse les gens à choisir une réponse qu'ils ne comprennent pas.
+Which of these is a mistake the slides warn against?||Contre laquelle de ces erreurs les diapositives mettent-elles en garde ?
+Confusing not voting or disaffiliation with general political apathy.||Confondre le fait de ne pas voter ou la désaffiliation avec l'apathie politique générale.
+Treating abstention as a possible effect of age and period.||Traiter l'abstention comme un effet possible de l'âge et de la période.
+Testing hypotheses with data about young voters.||Tester des hypothèses avec des données sur les jeunes électeurs.
+Comparing young people with their parents and baby boomers.||Comparer les jeunes à leurs parents et aux baby-boomers.
+The second point of "not overgeneralizing" is that abstention and disaffiliation are not general political disengagement.||Le second point de « ne pas trop généraliser » est que l'abstention et la désaffiliation ne sont pas un désengagement politique général.
+Which list gives the four factors that strongly shape young people's political behavior?||Quelle liste donne les quatre facteurs qui façonnent fortement le comportement politique des jeunes ?
+Level of education, income, religion and place of residence.||Le niveau d'études, le revenu, la religion et le lieu de résidence.
+Age, social background, party membership and gender.||L'âge, l'origine sociale, l'adhésion à un parti et le genre.
+Cultural background, political interest, family size and diploma.||L'origine culturelle, l'intérêt pour la politique, la taille de la famille et le diplôme.
+The slide lists education, social background, cultural background and gender.||La diapositive énumère le niveau d'études, l'origine sociale, l'origine culturelle et le genre.
+In the Institut Montaigne survey, what share of men and women are not positioned on the left-right scale?||Dans l'enquête de l'Institut Montaigne, quelle part des hommes et des femmes n'est pas positionnée sur l'échelle gauche-droite ?
+Men 49%, women 37%.||Hommes 49%, femmes 37%.
+Men 43%, women 55%.||Hommes 43%, femmes 55%.
+Men 50%, women 61%.||Hommes 50%, femmes 61%.
+The gender table gives 37% for men and 49% for women (overall 43%).||Le tableau par genre donne 37% pour les hommes et 49% pour les femmes (ensemble 43%).
+What happens to disaffiliation as the number of books in parents' homes increases?||Que devient la désaffiliation lorsque le nombre de livres au domicile des parents augmente ?
+It falls: 54% are not positioned with no books, 33% with more than 200 books.||Elle recule : 54% ne sont pas positionnés sans livres, 33% avec plus de 200 livres.
+It rises: 33% are not positioned with no books, 54% with more than 200 books.||Elle augmente : 33% ne sont pas positionnés sans livres, 54% avec plus de 200 livres.
+It stays at the overall level of 43% whatever the number of books.||Elle reste au niveau d'ensemble de 43% quel que soit le nombre de livres.
+It falls only for the share close to no party, not for the left-right scale.||Elle ne recule que pour la part proche d'aucun parti, pas pour l'échelle gauche-droite.
+The table shows the "not positioned" share falling from 54% (no books) to 33% (more than 200).||Le tableau montre la part des « non positionnés » passant de 54% (aucun livre) à 33% (plus de 200).
+What does Muxel call the role of the family in shaping how people position themselves in the political arena?||Comment Muxel appelle-t-elle le rôle de la famille dans la façon dont on se positionne dans l'arène politique ?
+Civic moratorium||Moratoire civique
+Cultural capital effect||Effet de capital culturel
+In the quotation, Muxel calls the family "the place of what I call intimate politicization".||Dans la citation, Muxel appelle la famille « le lieu de ce que j'appelle la politisation intime ».
+How does the EU-Council of Europe Youth Partnership define political participation?||Comment le Partenariat pour la jeunesse UE-Conseil de l'Europe définit-il la participation politique ?
+Any activity that shapes, affects, or involves the political sphere.||Toute activité qui façonne, affecte ou implique la sphère politique.
+Voting in elections and joining political parties.||Voter aux élections et adhérer à des partis politiques.
+Any activity organized by a political party or its youth wing.||Toute activité organisée par un parti politique ou son organisation de jeunesse.
+Expressing a political opinion in public or on social media.||Exprimer une opinion politique en public ou sur les réseaux sociaux.
+The 2019 definition is broad, so it includes unconventional forms as well as conventional ones.||La définition de 2019 est large : elle inclut donc les formes non conventionnelles comme les formes conventionnelles.
+Which of these is an unconventional form of political participation?||Laquelle de ces formes est une forme non conventionnelle de participation politique ?
+Participating in the activities of a party's youth wing.||Participer aux activités de l'organisation de jeunesse d'un parti.
+The slides list social media sharing among unconventional forms; the others are conventional.||Les diapositives classent le partage sur les réseaux sociaux parmi les formes non conventionnelles ; les autres sont conventionnelles.
+How many young people in France say they are "absolutely" willing to protest to defend their ideas?||Combien de jeunes en France se disent « tout à fait » prêts à manifester pour défendre leurs idées ?
+24%, and 56% are "absolutely" or "somewhat" willing.||24%, et 56% sont « tout à fait » ou « plutôt » prêts.
+56%, and 24% are "absolutely" or "somewhat" willing.||56%, et 24% sont « tout à fait » ou « plutôt » prêts.
+67%, and 53% are "absolutely" or "somewhat" willing.||67%, et 53% sont « tout à fait » ou « plutôt » prêts.
+41%, and 28% are "absolutely" or "somewhat" willing.||41%, et 28% sont « tout à fait » ou « plutôt » prêts.
+The slide explains: 24% absolutely willing, 56% subtotal for absolutely or somewhat.||La diapositive l'explique : 24% tout à fait prêts, 56% au total pour « tout à fait » ou « plutôt ».
+According to Muxel (2022), what clearly influences children's future electoral participation?||Selon Muxel (2022), qu'est-ce qui influence nettement la participation électorale future des enfants ?
+Parents who take their children to the polls.||Des parents qui emmènent leurs enfants voter.
+Parents who avoid talking about politics at home.||Des parents qui évitent de parler de politique à la maison.
+Parents who belong to a political party.||Des parents qui appartiennent à un parti politique.
+Parents who send their children to political youth wings.||Des parents qui envoient leurs enfants dans des organisations de jeunesse politiques.
+The quotation states that parents who take their children to the polls clearly influence their future electoral participation.||La citation affirme que les parents qui emmènent leurs enfants voter influencent nettement leur future participation électorale.
+What is the apparent paradox announced for session 2?||Quel est le paradoxe apparent annoncé pour la séance 2 ?
+Young people seem to reject conventional participation while being interested in social issues.||Les jeunes semblent rejeter la participation conventionnelle tout en s'intéressant aux enjeux sociaux.
+Young people vote more than their elders yet distrust political leaders.||Les jeunes votent plus que leurs aînés mais se défient des dirigeants politiques.
+Young people know more about politics than older people yet abstain more.||Les jeunes en savent plus sur la politique que les plus âgés mais s'abstiennent davantage.
+Young people are more attached to democracy yet protest less.||Les jeunes sont plus attachés à la démocratie mais manifestent moins.
+The outlook slide states this paradox, to be examined in session 2.||La diapositive de perspectives énonce ce paradoxe, à examiner à la séance 2.
+In which session is the group assignment, and what is expected for it?||À quelle séance a lieu le travail de groupe, et qu'attend-on de lui ?
+Session 6; active listening to sessions 1-5 and review of their slides.||Séance 6 ; écoute active des séances 1-5 et révision de leurs diapositives.
+Session 9; mastery of all slides from sessions 1-9.||Séance 9 ; maîtrise de toutes les diapositives des séances 1-9.
+Session 1; a reflection on one's relationship with politics.||Séance 1 ; une réflexion sur son rapport à la politique.
+Session 3; a definition of political science and political commentary.||Séance 3 ; une définition de la science politique et un commentaire politique.
+The evaluation slide places the group assignment in session 6, based on sessions 1-5.||La diapositive d'évaluation place le travail de groupe à la séance 6, à partir des séances 1-5.
+What is the "substitution thesis"?||Qu'est-ce que la « thèse de la substitution » ?
+Young people, disappointed with representative democracy, replace conventional participation with unconventional participation.||Les jeunes, déçus de la démocratie représentative, remplacent la participation conventionnelle par une participation non conventionnelle.
+Young people replace their parents' political ideas with the ideas of their teachers.||Les jeunes remplacent les idées politiques de leurs parents par celles de leurs enseignants.
+Young people stop voting because they lack knowledge of political parties.||Les jeunes cessent de voter parce qu'ils connaissent mal les partis politiques.
+Young people replace unconventional participation with voting as they age.||Les jeunes remplacent la participation non conventionnelle par le vote en vieillissant.
+The slide defines it as disappointment with representative democracy leading to protest-based participation.||La diapositive la définit comme une déception envers la démocratie représentative qui conduit à une participation protestataire.
+Which political scientist is associated with the substitution thesis in the slides?||Quel politiste est associé à la thèse de la substitution dans les diapositives ?
+The slides say Tiberj (Lardeux & Tiberj, 2021) seems to support the argument, and Lazar & Galland discuss it.||Les diapositives disent que Tiberj (Lardeux & Tiberj, 2021) semble soutenir l'argument, et que Lazar & Galland le discutent.
+Among young people "absolutely" ready to protest, what share think voting is useful?||Parmi les jeunes « tout à fait » prêts à manifester, quelle part pense que voter est utile ?
+The 2022 table says 67% of young people absolutely ready to protest believe voting is useful.||Le tableau de 2022 indique que 67% des jeunes tout à fait prêts à manifester pensent que voter est utile.
+What share of young people absolutely ready to protest consider it "absolutely important" to live in a democracy?||Quelle part des jeunes tout à fait prêts à manifester juge « tout à fait important » de vivre en démocratie ?
+The slide shows willingness to demonstrate rising with attachment to representative democracy, with 53% for the "absolutely" group.||La diapositive montre la disposition à manifester qui augmente avec l'attachement à la démocratie représentative, avec 53% pour le groupe « tout à fait ».
+Why do Lazar & Galland reject the substitution thesis?||Pourquoi Lazar & Galland rejettent-ils la thèse de la substitution ?
+If it were true, young people willing to protest would turn away from voting, but they do not.||Si elle était vraie, les jeunes prêts à manifester se détourneraient du vote, mais ce n'est pas le cas.
+Because young people do not take part in unconventional forms of participation.||Parce que les jeunes ne participent pas aux formes de participation non conventionnelles.
+Because young people who protest have no interest in social issues.||Parce que les jeunes qui manifestent ne s'intéressent pas aux enjeux sociaux.
+Because young people who protest vote less than those who never protest.||Parce que les jeunes qui manifestent votent moins que ceux qui ne manifestent jamais.
+Their data show that willingness to protest goes with attachment to democracy and to voting.||Leurs données montrent que la disposition à manifester va de pair avec l'attachement à la démocratie et au vote.
+What conclusion do Lazar & Galland draw about young people?||Quelle conclusion Lazar & Galland tirent-ils sur les jeunes ?
+They are divided into two groups: one active in all forms of participation, one distancing itself from all.||Ils se divisent en deux groupes : l'un actif dans toutes les formes de participation, l'autre qui prend ses distances avec toutes.
+They are divided into two groups: one that votes only and one that only protests.||Ils se divisent en deux groupes : l'un qui ne fait que voter et l'autre qui ne fait que manifester.
+They form one group that is gradually replacing voting with protest.||Ils forment un seul groupe qui remplace peu à peu le vote par la protestation.
+They form one group that is indifferent to politics and to social issues.||Ils forment un seul groupe indifférent à la politique et aux enjeux sociaux.
+The quotation describes an engaged group and a disengaged group, not a switch between forms.||La citation décrit un groupe engagé et un groupe désengagé, et non un passage d'une forme à l'autre.
+What is political socialization?||Qu'est-ce que la socialisation politique ?
+The process by which people join a political party and its youth wing.||Le processus par lequel les individus rejoignent un parti politique et son organisation de jeunesse.
+The process by which citizens choose between conventional and unconventional participation.||Le processus par lequel les citoyens choisissent entre participation conventionnelle et non conventionnelle.
+The process by which governments inform citizens about their rights.||Le processus par lequel les gouvernements informent les citoyens de leurs droits.
+The slide defines it as the acquisition of political values, beliefs and attitudes, with the family as a major agent.||La diapositive la définit comme l'acquisition de valeurs, de croyances et d'attitudes politiques, la famille en étant un agent majeur.
+According to Lazar & Galland, how much more willing to protest are children whose parents have more than 200 books?||Selon Lazar & Galland, dans quelle mesure les enfants dont les parents ont plus de 200 livres sont-ils plus disposés à manifester ?
+Almost twice as likely as those whose parents have no books at home.||Presque deux fois plus que ceux dont les parents n'ont aucun livre à la maison.
+About ten times as likely as those whose parents have no books at home.||Environ dix fois plus que ceux dont les parents n'ont aucun livre à la maison.
+Slightly less likely than those whose parents have no books at home.||Légèrement moins que ceux dont les parents n'ont aucun livre à la maison.
+Equally likely as those whose parents have no books at home.||Autant que ceux dont les parents n'ont aucun livre à la maison.
+The quotation says "almost twice as likely", all other things being equal.||La citation dit « presque deux fois plus », toutes choses égales par ailleurs.
+Why do the authors call the books effect "purely cultural"?||Pourquoi les auteurs qualifient-ils l'effet des livres de « purement culturel » ?
+It appears only among children from wealthy families.||Il n'apparaît que chez les enfants de familles aisées.
+It disappears once parents' community involvement is taken into account.||Il disparaît dès que l'on tient compte de l'engagement associatif des parents.
+It depends on the number of books children read themselves.||Il dépend du nombre de livres que les enfants lisent eux-mêmes.
+The quotation says social background is controlled for and has no significant effect.||La citation dit que l'origine sociale est contrôlée et n'a pas d'effet significatif.
+Whose pioneering work on the political socialization of children do the authors mention?||Les auteurs mentionnent les travaux pionniers de qui sur la socialisation politique des enfants ?
+Lazar & Galland refer to Annick Percheron to explain intense exchanges in families with high cultural capital.||Lazar & Galland renvoient à Annick Percheron pour expliquer les échanges intenses dans les familles à fort capital culturel.
+What was "municipal communism" in 20th century France?||Qu'était le « communisme municipal » dans la France du XXe siècle ?
+A framework of political socialization for young people in communist working-class strongholds.||Un cadre de socialisation politique pour les jeunes dans les bastions ouvriers communistes.
+A reform that gave communist parties control of all national ministries.||Une réforme qui donnait aux partis communistes le contrôle de tous les ministères nationaux.
+A system of workers' councils inside French businesses.||Un système de conseils ouvriers au sein des entreprises françaises.
+A youth movement that organized school demonstrations.||Un mouvement de jeunesse qui organisait des manifestations scolaires.
+The slide says it was an important framework of youth political socialization, particularly in the Parisian red belt.||La diapositive dit que c'était un cadre important de socialisation politique des jeunes, en particulier dans la ceinture rouge parisienne.
+What does Camille Peugny say about living a high-school movement?||Que dit Camille Peugny de la vie d'un mouvement lycéen ?
+It marks a stage in politicization when people start forming political opinions.||Cela marque une étape de la politisation quand on commence à se forger des opinions politiques.
+It discourages young people from voting in later elections.||Cela décourage les jeunes de voter aux élections suivantes.
+It has no effect on how young people see politics.||Cela n'a aucun effet sur la façon dont les jeunes voient la politique.
+It matters only for students who already belong to a union.||Cela ne compte que pour les élèves qui appartiennent déjà à un syndicat.
+The quotation says it marks a stage in politicization at an age when worldviews begin to form.||La citation dit que cela marque une étape de la politisation à un âge où les visions du monde commencent à se former.
+What are the two questions of the "definitional controversy" around politics?||Quelles sont les deux questions de la « controverse définitionnelle » autour de la politique ?
+The scope of politics and the universal nature of politics.||La portée de la politique et le caractère universel de la politique.
+The origin of politics and the legitimacy of politics.||L'origine de la politique et la légitimité de la politique.
+The cost of politics and the usefulness of politics.||Le coût de la politique et l'utilité de la politique.
+The role of the state and the role of ideology.||Le rôle de l'État et le rôle de l'idéologie.
+The slide says the controversy centers on scope (where and what) and universal nature (in every society).||La diapositive dit que la controverse porte sur la portée (où et quoi) et le caractère universel (dans toute société).
+What does the "universal nature" of politics ask?||Que demande le « caractère universel » de la politique ?
+Whether politics is the same in all democracies.||Si la politique est la même dans toutes les démocraties.
+Whether all citizens take part in politics.||Si tous les citoyens participent à la politique.
+Whether politics applies to all areas of life.||Si la politique s'applique à tous les domaines de la vie.
+The slide phrases it as: does politics necessarily exist in every society?||La diapositive le formule ainsi : la politique existe-t-elle nécessairement dans toute société ?
+What does the pejorative connotation of "politics" evoke?||Qu'évoque la connotation péjorative de « politique » ?
+Intrigue and base motives.||L'intrigue et les motifs bas.
+Skill in communication.||L'habileté en communication.
+Disagreement between several parties.||Le désaccord entre plusieurs partis.
+The organization of public services.||L'organisation des services publics.
+The slide gives "It's all just politics!" as an example, evoking intrigue and base motives.||La diapositive donne « Tout ça, c'est de la politique ! » comme exemple, évoquant l'intrigue et les motifs bas.
+When is "politics" used with a positive connotation?||Quand « politique » est-il employé avec une connotation positive ?
+When referring to someone astute or skilled in communication.||Quand il désigne une personne habile ou douée pour la communication.
+When referring to someone who defends the common good.||Quand il désigne une personne qui défend le bien commun.
+When referring to someone who respects the law strictly.||Quand il désigne une personne qui respecte strictement la loi.
+When referring to someone who avoids all conflict.||Quand il désigne une personne qui évite tout conflit.
+The slide's example is "What a shrewd politician he is!".||L'exemple de la diapositive est « Quel fin politique ! ».
+How can liberal ideology contribute to the negative image of politics?||Comment l'idéologie libérale peut-elle contribuer à l'image négative de la politique ?
+By stressing the need to limit and control power, it fostered distrust of politicians.||En insistant sur la nécessité de limiter et de contrôler le pouvoir, elle a nourri la défiance envers les responsables politiques.
+By promising that politicians would end all social inequalities.||En promettant que les responsables politiques mettraient fin à toutes les inégalités sociales.
+By praising politicians who speak in vague and formulaic terms.||En louant les responsables politiques qui parlent en termes vagues et stéréotypés.
+By asking citizens to leave politics entirely to experts.||En demandant aux citoyens de laisser entièrement la politique aux experts.
+The slide says liberalism's emphasis on limiting power helped foster suspicion that politicians abuse their power.||La diapositive dit que l'insistance du libéralisme sur la limitation du pouvoir a contribué à nourrir le soupçon que les responsables politiques abusent de leur pouvoir.
+Which is listed among the reasons for the negative image of politics?||Laquelle de ces raisons figure parmi celles de l'image négative de la politique ?
+Exploitation of disappointment by some media outlets and "populist" movements.||L'exploitation de la déception par certains médias et mouvements « populistes ».
+The lack of media coverage of political decisions.||Le manque de couverture médiatique des décisions politiques.
+The refusal of citizens to take part in elections.||Le refus des citoyens de participer aux élections.
+The decline of communist parties in the 20th century.||Le déclin des partis communistes au XXe siècle.
+The slides list media and populist exploitation and amplification of disappointment.||Les diapositives citent l'exploitation médiatique et populiste et l'amplification de la déception.
+Why does Sleat (2013) say disappointment in politics is unavoidable?||Pourquoi Sleat (2013) dit-il que la déception envers la politique est inévitable ?
+Under pluralism, all values are contentious, so any decision displeases those who hold different views.||Sous le pluralisme, toutes les valeurs sont contestables, si bien que toute décision mécontente ceux qui ont d'autres points de vue.
+Politicians choose their values without consulting the people.||Les responsables politiques choisissent leurs valeurs sans consulter le peuple.
+Citizens lack the knowledge to judge political decisions.||Les citoyens n'ont pas les connaissances pour juger les décisions politiques.
+Democracy gives too much power to a single majority.||La démocratie donne trop de pouvoir à une seule majorité.
+Sleat explains that no ideal is shared by all, so any decision is unsatisfactory to some.||Sleat explique qu'aucun idéal n'est partagé par tous, si bien que toute décision est insatisfaisante pour certains.
+What does Sleat say is part of a realistic and mature attitude to political life?||Que dit Sleat qui relève d'une attitude réaliste et mûre face à la vie politique ?
+Accepting that one will never have things all one's own way.||Accepter qu'on n'aura jamais tout comme on le veut.
+Voting only for parties that share all one's values.||Ne voter que pour des partis qui partagent toutes ses valeurs.
+Refusing to live under laws one disagrees with.||Refuser de vivre sous des lois avec lesquelles on est en désaccord.
+Waiting for a political ideal that all citizens share.||Attendre un idéal politique que tous les citoyens partagent.
+The quotation says politics always requires living by values and laws we disagree with.||La citation dit que la politique exige toujours de vivre selon des valeurs et des lois avec lesquelles nous sommes en désaccord.
+What is the real astonishment about democracy, according to Tavoillot (2019)?||Quel est le vrai étonnement à propos de la démocratie, selon Tavoillot (2019) ?
+That it can work at all.||Qu'elle puisse fonctionner.
+That it still disappoints after so many reforms.||Qu'elle déçoive encore après tant de réformes.
+That so many citizens refuse to vote.||Que tant de citoyens refusent de voter.
+That it makes promises it can keep.||Qu'elle fasse des promesses qu'elle peut tenir.
+Tavoillot says democracy can only disappoint, so the astonishing thing is that it works at all.||Tavoillot dit que la démocratie ne peut que décevoir, si bien que l'étonnant est qu'elle fonctionne.
+Why does Schnapper (2024) say citizens judge democracy as not democratic enough or too democratic?||Pourquoi Schnapper (2024) dit-elle que les citoyens jugent la démocratie pas assez démocratique ou trop démocratique ?
+The ideal of free and equal citizens dealing rationally with common affairs can never be fully realized.||L'idéal de citoyens libres et égaux traitant rationnellement des affaires communes ne peut jamais être pleinement réalisé.
+Democratic governments keep breaking the promises written in their constitutions.||Les gouvernements démocratiques ne cessent de violer les promesses inscrites dans leurs constitutions.
+Citizens know too little about how democratic institutions work.||Les citoyens connaissent trop mal le fonctionnement des institutions démocratiques.
+Populist movements amplify every small failure of democracy.||Les mouvements populistes amplifient chaque petit échec de la démocratie.
+Schnapper says citizens judge democracy by its own values, and that ideal is never and cannot ever be fully realized.||Schnapper dit que les citoyens jugent la démocratie à l'aune de ses propres valeurs, et que cet idéal n'est jamais et ne peut jamais être pleinement réalisé.
+What does De Tocqueville (1835) say about the desire for equality?||Que dit De Tocqueville (1835) du désir d'égalité ?
+It becomes more insatiable as equality is greater.||Il devient plus insatiable à mesure que l'égalité est plus grande.
+It fades once a people reaches a certain freedom.||Il s'estompe dès qu'un peuple atteint une certaine liberté.
+It disappears when inequality becomes the common law.||Il disparaît quand l'inégalité devient la loi commune.
+It is satisfied once all conditions are made equal.||Il est satisfait dès que toutes les conditions sont rendues égales.
+The quotation says the desire for equality always becomes more insatiable as equality grows.||La citation dit que le désir d'égalité devient toujours plus insatiable à mesure que l'égalité grandit.
+Which form of doublespeak does Lutz (1989) distinguish from "gobbledygook"?||Quelle forme de double langage Lutz (1989) distingue-t-il de la « langue de bois » ?
+Jargon||Le jargon
+Newspeak||La novlangue
+Rhetoric||La rhétorique
+Propaganda||La propagande
+The slide says Lutz's four forms are gobbledygook, euphemism, jargon and inflated language, and he separates it from jargon.||La diapositive dit que les quatre formes de Lutz sont la langue de bois, l'euphémisme, le jargon et le langage enflé, et qu'il la distingue du jargon.
+When did the term "gobbledygook" first appear?||Quand le terme « gobbledygook » est-il apparu pour la première fois ?
+In 1944||En 1944
+In 1989||En 1989
+In 1835||En 1835
+In 1984||En 1984
+The slide says it first appeared in 1944, in a memo by a Texas congressman.||La diapositive dit qu'il est apparu pour la première fois en 1944, dans une note d'un élu texan.
+It makes political speeches too long to broadcast.||Elle rend les discours politiques trop longs pour être diffusés.
+It hides politicians' personal wealth from the media.||Elle cache le patrimoine personnel des responsables politiques aux médias.
+It helps populist movements win more elections.||Elle aide les mouvements populistes à gagner plus d'élections.
+Lutz says that if leaders do not speak clearly, the people lack the knowledge to make important decisions.||Lutz dit que si les dirigeants ne parlent pas clairement, le peuple n'a pas les connaissances pour prendre des décisions importantes.
+According to Frankfurt (1988), why are politicians sometimes vague?||Selon Frankfurt (1988), pourquoi les responsables politiques sont-ils parfois vagues ?
+They are pressured to voice opinions on topics outside their expertise.||Ils sont poussés à donner leur avis sur des sujets qui échappent à leur expertise.
+They are trained to avoid all media interviews.||Ils sont formés pour éviter toutes les interviews dans les médias.
+They are afraid of being corrected by their opponents.||Ils ont peur d'être corrigés par leurs adversaires.
+They believe voters prefer short and clear statements.||Ils pensent que les électeurs préfèrent des déclarations courtes et claires.
+The slide gives Frankfurt for the pressure to comment on topics outside politicians' area of expertise.||La diapositive cite Frankfurt pour la pression de commenter des sujets hors du domaine d'expertise des responsables politiques.
+What does Fairclough (2013) explain about politicians' vague language?||Qu'explique Fairclough (2013) à propos du langage vague des responsables politiques ?
+They are used to the discursive conventions of professional politics.||Ils sont habitués aux conventions discursives de la politique professionnelle.
+They choose vague words to hide corrupt intentions.||Ils choisissent des mots vagues pour cacher des intentions corrompues.
+They apply a strategy designed to confuse the media.||Ils appliquent une stratégie conçue pour dérouter les médias.
+They copy the bluntness of populist leaders.||Ils copient la franchise brutale des dirigeants populistes.
+The slide says politicians are accustomed to the discursive conventions common in professional politics.||La diapositive dit que les responsables politiques sont accoutumés aux conventions discursives courantes dans la politique professionnelle.
+What is a risk of ambiguity in political communication?||Quel est un risque de l'ambiguïté dans la communication politique ?
+Raising suspicion of having hidden intentions.||Faire naître le soupçon d'avoir des intentions cachées.
+Closing off possible political options for the future.||Fermer des options politiques possibles pour l'avenir.
+Alienating part of the potential electorate.||S'aliéner une partie de l'électorat potentiel.
+Accusations of failure to keep promises.||Être accusé de ne pas tenir ses promesses.
+The table lists suspicion of hidden intentions, confusion and accusations of gobbledygook as risks of ambiguity; the others are risks of clarity.||Le tableau cite le soupçon d'intentions cachées, la confusion et les accusations de langue de bois comme risques de l'ambiguïté ; les autres sont des risques de la clarté.
+How does Viennot (2020) describe Donald Trump's way of speaking?||Comment la façon de parler de Donald Trump est-elle décrite par Viennot (2020) ?
+No doublespeak: he says everything he thinks, breaking with gobbledygook.||Pas de double langage : il dit tout ce qu'il pense, rompant avec la langue de bois.
+Heavy doublespeak: he hides his thoughts behind euphemisms.||Double langage appuyé : il cache sa pensée derrière des euphémismes.
+Traditional discourse: he follows the polished conventions of politics.||Discours traditionnel : il suit les conventions policées de la politique.
+Strategic ambiguity: he pleases both sides to keep civil peace.||Ambiguïté stratégique : il plaît aux deux camps pour préserver la paix civile.
+Viennot says Trump pulls no punches and does not follow the conventions of traditional political discourse.||Viennot dit que Trump ne mâche pas ses mots et ne suit pas les conventions du discours politique traditionnel.
+What is the substitution thesis?||Qu'est-ce que la thèse de la substitution ?
+Why do politicians use strategic ambiguity?||Pourquoi les responsables politiques recourent-ils à l'ambiguïté stratégique ?
+
+# Explain (open questions graded by AI): the page texts, then the bank (EXPLAIN in pol/site/p1_data.js): question, model answer, key ideas
+
+Explain||Expliquer
+Practise with Explain||S'entraîner avec Expliquer
+Young people's relationship with politics and what the word "politics" evokes, session by session. Learn each session, then practise with open questions graded by AI and an MCQ.||Le rapport des jeunes à la politique et ce qu'évoque le mot « politique », séance par séance. Apprends chaque séance, puis entraîne-toi avec des questions ouvertes corrigées par une IA et un QCM.
+best Explain||meilleur Expliquer
+Answer in your own words. An AI checks the key ideas of the course, not the exact words, and grades each answer out of 10.||Réponds avec tes propres mots. Une IA vérifie les idées clés du cours, pas les mots exacts, et note chaque réponse sur 10.
+questions||questions
+tests graded||tests notés
+Covered:||Couvert :
+Partly:||En partie :
+Missing:||Manquant :
+No answer||Pas de réponse
+Model answer||Réponse modèle
+Very good. Read the model answers to lock it in.||Très bien. Lis les réponses modèles pour bien fixer tout ça.
+Good start. Check the ideas you missed.||Bon début. Regarde les idées que tu as manquées.
+Keep going: read the model answers, then go back to Learn.||Continue : lis les réponses modèles, puis retourne dans Apprendre.
+Self-graded||Auto-évalué
+New test||Nouveau test
+Show only my weak answers||Voir seulement mes réponses faibles
+Leave this test||Quitter ce test
+The daily AI limit is reached, so grade yourself: tick the key ideas your answer covers.||La limite quotidienne de l'IA est atteinte : note-toi toi-même en cochant les idées clés que ta réponse couvre.
+The AI grader is not available right now, so grade yourself: tick the key ideas your answer covers.||La correction par l'IA n'est pas disponible pour le moment : note-toi toi-même en cochant les idées clés que ta réponse couvre.
+See my grade||Voir ma note
+Grading…||Correction…
+
+What is political disaffiliation, and what three factors explain it among young people?||Qu'est-ce que la désaffiliation politique, et quels trois facteurs l'expliquent chez les jeunes ?
+Political disaffiliation means not identifying with any political party or tendency, because people are unaware of them, uninterested or reject them. The Institut Montaigne survey explains it by three factors: young people know less about politics, so many cannot place themselves on the left-right scale or name a party; they distrust current leaders and institutions more; and they have lower faith in representative democracy.||La désaffiliation politique, c'est ne s'identifier à aucun parti ni à aucune tendance politique, parce qu'on les ignore, qu'on ne s'y intéresse pas ou qu'on les rejette. L'enquête de l'Institut Montaigne l'explique par trois facteurs : les jeunes connaissent moins la politique, donc beaucoup ne peuvent pas se placer sur l'échelle gauche-droite ni nommer un parti ; ils se défient davantage des dirigeants et des institutions actuels ; et ils ont moins confiance dans la démocratie représentative.
+Political disaffiliation means not identifying with any political party or political tendency.||La désaffiliation politique, c'est ne s'identifier à aucun parti ni à aucune tendance politique.
+A first factor is a greater lack of knowledge of politics, for example not being able to position oneself on the left-right scale.||Un premier facteur est une plus grande méconnaissance de la politique, par exemple ne pas pouvoir se positionner sur l'échelle gauche-droite.
+A second factor is higher distrust in current political leaders and institutions, for example seeing leaders as corrupt.||Un deuxième facteur est une défiance plus forte envers les dirigeants et les institutions politiques actuels, par exemple les juger corrompus.
+A third factor is lower faith in representative democracy than among parents and baby boomers.||Un troisième facteur est une moindre confiance dans la démocratie représentative que chez les parents et les baby-boomers.
+Explain the three effects (age, generation, period) that may explain young voters' abstention, and what each one means.||Explique les trois effets (âge, génération, période) qui peuvent expliquer l'abstention des jeunes électeurs, et ce que signifie chacun.
+The age effect says that, whatever their generation, young people abstain more while they mature into political adulthood: studies, work, settling down. The generation (or cohort) effect says the latest generation votes differently, for instance seeing voting more as a right than a duty, and is more disaffiliated. The period effect says contextual factors affect all age groups at a given time, such as the anti-establishment mood called dégagisme.||L'effet d'âge dit que, quelle que soit leur génération, les jeunes s'abstiennent davantage pendant qu'ils entrent dans l'âge adulte politique : études, travail, installation. L'effet de génération (ou de cohorte) dit que la dernière génération vote différemment, par exemple en voyant le vote davantage comme un droit que comme un devoir, et qu'elle est plus désaffiliée. L'effet de période dit que des facteurs contextuels touchent toutes les classes d'âge à un moment donné, comme le climat antisystème appelé dégagisme.
+The age effect: whatever the generation, young people abstain more while maturing into political adulthood.||L'effet d'âge : quelle que soit la génération, les jeunes s'abstiennent davantage pendant qu'ils entrent dans l'âge adulte politique.
+The generation (cohort) effect: the latest generation behaves differently, for example seeing voting more as a right than a duty.||L'effet de génération (cohorte) : la dernière génération se comporte différemment, par exemple en voyant le vote davantage comme un droit que comme un devoir.
+The period effect: contextual factors affect all age groups in a given period, such as the anti-establishment sentiment called dégagisme.||L'effet de période : des facteurs contextuels touchent toutes les classes d'âge à une période donnée, comme le sentiment antisystème appelé dégagisme.
+Why do political scientists use the hypothetico-deductive approach, and how does it work when explaining young people's abstention?||Pourquoi les politistes utilisent-ils la démarche hypothético-déductive, et comment fonctionne-t-elle pour expliquer l'abstention des jeunes ?
+Asking why young people abstain more than their elders starts a hypothetico-deductive line of reasoning, one of the main research methods in political science. First the researcher formulates hypotheses about human behavior based on fundamental principles, such as the age, generation and period effects. Then the researcher collects data and tests these hypotheses against it.||Se demander pourquoi les jeunes s'abstiennent plus que leurs aînés engage un raisonnement hypothético-déductif, l'une des principales méthodes de recherche en science politique. Le chercheur formule d'abord des hypothèses sur le comportement humain à partir de principes fondamentaux, comme les effets d'âge, de génération et de période. Puis il recueille des données et teste ces hypothèses avec elles.
+It is one of the main research methods in political science, used for questions such as why young people abstain more.||C'est l'une des principales méthodes de recherche en science politique, utilisée pour des questions comme : pourquoi les jeunes s'abstiennent-ils davantage ?
+The first step is to formulate hypotheses about human behavior based on fundamental principles.||La première étape consiste à formuler des hypothèses sur le comportement humain à partir de principes fondamentaux.
+The second step is to collect data and use it to test the hypotheses.||La deuxième étape consiste à recueillir des données et à les utiliser pour tester les hypothèses.
+Why should we not say that young people are indifferent to politics? Give the two points the course makes and support them.||Pourquoi ne faut-il pas dire que les jeunes sont indifférents à la politique ? Donne les deux points du cours et appuie-les.
+First, young people aged 18 to 29 are not a homogeneous group: education, social background, cultural background and gender strongly shape their behavior, and disaffiliation falls as the diploma rises. Second, not voting or being disaffiliated is not the same as political apathy: 56% of young people in France are willing to protest, and they care about social issues such as racism, ecology and inequalities.||D'abord, les jeunes de 18 à 29 ans ne forment pas un groupe homogène : le niveau d'études, l'origine sociale, l'origine culturelle et le genre façonnent fortement leur comportement, et la désaffiliation diminue à mesure que le diplôme s'élève. Ensuite, ne pas voter ou être désaffilié n'est pas de l'apathie politique : 56% des jeunes en France sont prêts à manifester, et ils se soucient de questions sociales comme le racisme, l'écologie et les inégalités.
+Young people do not form a homogeneous group with similar political behavior.||Les jeunes ne forment pas un groupe homogène aux comportements politiques semblables.
+Education level, social background, cultural background and gender strongly shape whether young people vote or are disaffiliated.||Le niveau d'études, l'origine sociale, l'origine culturelle et le genre déterminent fortement si les jeunes votent ou sont désaffiliés.
+Not voting or being disaffiliated is not the same as general political disengagement or apathy.||Ne pas voter ou être désaffilié n'est pas la même chose qu'un désengagement ou une apathie politique générale.
+Many young people are willing to protest and are interested in social issues, so they are not apathetic.||Beaucoup de jeunes sont prêts à manifester et s'intéressent aux questions sociales : ils ne sont donc pas apathiques.
+Compare conventional and unconventional forms of political participation, with examples, and say which ones young people seem to favor.||Compare les formes conventionnelles et non conventionnelles de participation politique, avec des exemples, et dis lesquelles les jeunes semblent préférer.
+Political participation is any activity that shapes, affects or involves the political sphere. Conventional forms include voting, joining a party, taking part in its activities and standing in elections. Unconventional forms include loose interest groups, sharing political opinions on social media, demonstrations, strikes, boycotts, petitions and individualized forms such as veganism. Young people seem more willing to engage in the unconventional forms, for example protest.||La participation politique est toute activité qui façonne, touche ou concerne la sphère politique. Les formes conventionnelles comprennent voter, adhérer à un parti, participer à ses activités et se présenter aux élections. Les formes non conventionnelles comprennent les groupes d'intérêt informels, le partage d'opinions politiques sur les réseaux sociaux, les manifestations, les grèves, les boycotts, les pétitions et des formes individualisées comme le véganisme. Les jeunes semblent plus disposés à s'engager dans les formes non conventionnelles, par exemple la protestation.
+Political participation is defined broadly as any activity that shapes, affects or involves the political sphere.||La participation politique est définie largement comme toute activité qui façonne, touche ou concerne la sphère politique.
+Conventional forms are tied to parties and elections: voting, party membership, party activities and standing for election.||Les formes conventionnelles sont liées aux partis et aux élections : voter, adhérer à un parti, participer à ses activités et se présenter à une élection.
+Unconventional forms include demonstrations, strikes, petitions, boycotts, social media sharing and individualized choices such as veganism.||Les formes non conventionnelles comprennent les manifestations, les grèves, les pétitions, les boycotts, le partage sur les réseaux sociaux et les choix individualisés comme le véganisme.
+Young people seem more willing to engage in unconventional forms than conventional ones.||Les jeunes semblent plus disposés à s'engager dans les formes non conventionnelles que dans les formes conventionnelles.
+How does family background shape young people's political behavior?||Comment le milieu familial façonne-t-il le comportement politique des jeunes ?
+For Anne Muxel the family is the place of intimate politicization, where political identities and civic habits are first formed. Parents who take their children to the polls clearly influence their later voting, and the family is a small democracy where ideas are confronted and voting options discussed. Cultural background also matters: the more books in the parents' home, the lower the disaffiliation.||Pour Anne Muxel, la famille est le lieu de la politisation intime, où se forment d'abord les identités politiques et les habitudes civiques. Les parents qui emmènent leurs enfants aux urnes influencent nettement leur vote futur, et la famille est une petite démocratie où les idées s'affrontent et où les options de vote se discutent. Le milieu culturel compte aussi : plus il y a de livres chez les parents, plus la désaffiliation est faible.
+The family remains a key place where political attitudes and identities are formed, which Muxel (2022) calls intimate politicization.||La famille reste un lieu clé où se forment les attitudes et les identités politiques, ce que Muxel (2022) appelle la politisation intime.
+Parents who take their children to the polls clearly influence their future electoral participation.||Les parents qui emmènent leurs enfants aux urnes influencent nettement leur future participation électorale.
+In the family ideas are confronted and voting options discussed, like a microcosm of democracy.||Dans la famille, les idées s'affrontent et les options de vote se discutent, comme dans un microcosme de la démocratie.
+The more books there are in the parents' home, the lower young people's political disaffiliation.||Plus il y a de livres chez les parents, plus la désaffiliation politique des jeunes est faible.
+What is the questionnaire effect, and how did the Institut Montaigne survey try to avoid it?||Qu'est-ce que l'effet d'imposition de problématique (questionnaire effect), et comment l'enquête de l'Institut Montaigne a-t-elle essayé de l'éviter ?
+The questionnaire effect (effet d'imposition) happens when respondents pick an answer without really knowing what it represents. The researchers had been struck by the ignorance of the political system among high school students. To avoid the effect they added a "no clear enough idea" option to the left-right question and a "don't know enough about these parties" option to the party question.||L'effet d'imposition de problématique (questionnaire effect, effet d'imposition) se produit quand des répondants choisissent une réponse sans vraiment savoir ce qu'elle représente. Les chercheurs avaient été frappés par l'ignorance du système politique chez les lycéens. Pour éviter l'effet, ils ont ajouté une option « pas d'idée assez claire » à la question gauche-droite et une option « ne connaît pas assez ces partis » à la question sur les partis.
+The questionnaire effect is when respondents choose an item without really knowing what it represents.||L'effet d'imposition de problématique se produit quand des répondants choisissent un item sans vraiment savoir ce qu'il représente.
+Researchers were struck by how little high school students know about the political system.||Les chercheurs avaient été frappés de voir à quel point les lycéens connaissent peu le système politique.
+They added a "no clear idea" option on the left-right scale and a "don't know enough" option on the party question.||Ils ont ajouté une option « pas d'idée claire » sur l'échelle gauche-droite et une option « ne connaît pas assez » sur la question des partis.
+Why does political science matter for business students?||Pourquoi la science politique compte-t-elle pour des étudiants en école de commerce ?
+Business and politics are closely linked. Laws and regulations have a direct impact on businesses, and geopolitical tensions affect them, especially those operating globally. Businesses are also political actors in their own right. Finally, political science helps develop skills that are useful for business management.||Les entreprises et la politique sont étroitement liées. Les lois et les réglementations ont un impact direct sur les entreprises, et les tensions géopolitiques les touchent, surtout celles qui opèrent à l'échelle mondiale. Les entreprises sont aussi des acteurs politiques à part entière. Enfin, la science politique aide à développer des compétences utiles pour la gestion d'une entreprise.
+Policy decisions such as laws and regulations have a direct impact on businesses.||Les décisions politiques comme les lois et les réglementations ont un impact direct sur les entreprises.
+Political science develops skills that are useful for business management.||La science politique développe des compétences utiles pour la gestion d'une entreprise.
+How do education, social origin and gender affect young people's political disaffiliation?||Comment le niveau d'études, l'origine sociale et le genre influencent-ils la désaffiliation politique des jeunes ?
+Disaffiliation depends strongly on these factors. The higher the diploma, the lower the disaffiliation: 58% of those with a middle school diploma or less are not positioned on the left-right scale, against 33% of those with a bachelor's degree or more. Social origin matters too, as young people from non-working families are more disaffiliated than those whose parents are managers. Men are less disaffiliated than women.||La désaffiliation dépend fortement de ces facteurs. Plus le diplôme est élevé, plus la désaffiliation est faible : 58% de ceux qui ont un diplôme de collège ou moins ne se positionnent pas sur l'échelle gauche-droite, contre 33% de ceux qui ont une licence ou plus. L'origine sociale compte aussi, car les jeunes issus de familles sans emploi sont plus désaffiliés que ceux dont les parents sont cadres. Les hommes sont moins désaffiliés que les femmes.
+The higher the diploma young people hold, the lower their political disaffiliation.||Plus le diplôme des jeunes est élevé, plus leur désaffiliation politique est faible.
+Social origin matters: young people from families not working or unemployed are more disaffiliated than children of managers.||L'origine sociale compte : les jeunes issus de familles sans activité ou au chômage sont plus désaffiliés que les enfants de cadres.
+Men are less politically disaffiliated than women.||Les hommes sont moins désaffiliés politiquement que les femmes.
+Explain the age effect and the moratoire civique, and say how the age effect differs from the generation effect.||Explique l'effet d'âge et le moratoire civique, et dis en quoi l'effet d'âge diffère de l'effet de génération.
+The age effect says that young people of any generation abstain more as they go through the transition to adulthood: finishing studies, finding work, settling down, perhaps starting a family. Anne Muxel calls this period the moratoire civique, and it has become longer from one generation to the next. The generation effect is different: it says the newest generation itself votes differently from earlier ones.||L'effet d'âge dit que les jeunes de toute génération s'abstiennent davantage lors du passage à l'âge adulte : fin des études, recherche d'un emploi, installation, peut-être fondation d'une famille. Anne Muxel appelle cette période le moratoire civique, et elle s'est allongée d'une génération à l'autre. L'effet de génération est différent : il dit que la nouvelle génération elle-même vote différemment des précédentes.
+The age effect: young people of every generation abstain more while finishing studies, finding work and settling down.||L'effet d'âge : les jeunes de chaque génération s'abstiennent davantage pendant qu'ils terminent leurs études, trouvent un emploi et s'installent.
+Anne Muxel calls this period of maturation into political adulthood the moratoire civique.||Anne Muxel appelle cette période de maturation vers l'âge adulte politique le moratoire civique.
+The moratoire civique has become longer from one generation to the next.||Le moratoire civique s'est allongé d'une génération à l'autre.
+The generation effect differs because the latest generation as a whole votes differently, whatever its age.||L'effet de génération diffère parce que la dernière génération dans son ensemble vote différemment, quel que soit son âge.
+How do young people's distrust of politics and attitudes to democracy compare with those of their parents and baby boomers?||En quoi la défiance des jeunes envers la politique et leurs attitudes envers la démocratie se comparent-elles à celles de leurs parents et des baby-boomers ?
+Young people are more distrustful: 70% of them think political leaders are corrupt, against 67% of parents and 57% of baby boomers. They are a little less convinced that voting is useful, and they are less attached to democracy: 15% say they are not attached to it, against 6% of baby boomers. Across Europe only 6% think their system works well, and about a fifth favor an authoritarian form of government.||Les jeunes sont plus méfiants : 70% d'entre eux pensent que les dirigeants politiques sont corrompus, contre 67% des parents et 57% des baby-boomers. Ils sont un peu moins convaincus de l'utilité du vote, et moins attachés à la démocratie : 15% disent ne pas y être attachés, contre 6% des baby-boomers. Dans toute l'Europe, seuls 6% pensent que leur système fonctionne bien, et environ un cinquième est favorable à une forme autoritaire de gouvernement.
+Young people are more likely than their parents and baby boomers to think political leaders are corrupt.||Les jeunes sont plus nombreux que leurs parents et les baby-boomers à penser que les dirigeants politiques sont corrompus.
+Fewer young people than older generations think it is useful to vote.||Moins de jeunes que de personnes plus âgées pensent qu'il est utile de voter.
+Young people are less attached to democracy than their parents and baby boomers.||Les jeunes sont moins attachés à la démocratie que leurs parents et les baby-boomers.
+Across Europe few young people think their political system works well, and about a fifth favor an authoritarian government.||Dans toute l'Europe, peu de jeunes pensent que leur système politique fonctionne bien, et environ un cinquième est favorable à un gouvernement autoritaire.
+What is the apparent paradox in young people's relationship with politics that session 1 announces?||Quel est le paradoxe apparent dans le rapport des jeunes à la politique qu'annonce la séance 1 ?
+Young people abstain more than their elders and many are disaffiliated, so they seem to reject conventional forms of participation increasingly. Yet they are willing to protest to defend their ideas (24% absolutely, 56% at least somewhat) and they show an above-average interest in social issues such as racism, ecology and inequalities.||Les jeunes s'abstiennent plus que leurs aînés et beaucoup sont désaffiliés, donc ils semblent rejeter de plus en plus les formes conventionnelles de participation. Pourtant, ils sont prêts à manifester pour défendre leurs idées (24% tout à fait, 56% au moins plutôt) et ils montrent un intérêt supérieur à la moyenne pour les questions sociales comme le racisme, l'écologie et les inégalités.
+Young people abstain more and are more politically disaffiliated, so they seem to reject conventional participation increasingly.||Les jeunes s'abstiennent davantage et sont plus désaffiliés politiquement, donc ils semblent rejeter de plus en plus la participation conventionnelle.
+Many young people are willing to protest to defend their ideas.||Beaucoup de jeunes sont prêts à manifester pour défendre leurs idées.
+Young people show an above-average interest in social issues such as racism, ecology and inequalities.||Les jeunes montrent un intérêt supérieur à la moyenne pour les questions sociales comme le racisme, l'écologie et les inégalités.
+What is the substitution thesis, and how does it try to explain the paradox of young people's participation?||Qu'est-ce que la thèse de la substitution, et comment essaie-t-elle d'expliquer le paradoxe de la participation des jeunes ?
+The substitution thesis, supported by Lardeux & Tiberj (2021), says young people care about social and environmental issues but are disappointed with how representative democracy works. As a result they turn away from conventional participation and choose protest-based forms of action, together with demands for more direct democracy.||La thèse de la substitution, défendue par Lardeux & Tiberj (2021), dit que les jeunes se soucient des enjeux sociaux et environnementaux mais sont déçus du fonctionnement de la démocratie représentative. Ils se détournent donc de la participation conventionnelle et choisissent des formes d'action protestataires, avec des demandes de démocratie plus directe.
+Young people care about social and environmental issues such as inequality and environmental degradation.||Les jeunes se soucient d'enjeux sociaux et environnementaux comme les inégalités et la dégradation de l'environnement.
+They are disappointed with the results of representative democracy and conventional participation.||Ils sont déçus des résultats de la démocratie représentative et de la participation conventionnelle.
+So unconventional, protest-based participation replaces conventional participation, along with demands for more direct democracy.||La participation non conventionnelle, protestataire, remplace donc la participation conventionnelle, avec des demandes de démocratie plus directe.
+Why do surveys contradict the substitution thesis?||Pourquoi les enquêtes contredisent-elles la thèse de la substitution ?
+Young people do not see conventional and unconventional participation as exclusive. Among those who are absolutely ready to protest, 67% believe voting is useful, and 53% consider it absolutely important to live in a democracy. If the thesis were true, those willing to protest should turn away from voting and from democracy, but neither is the case.||Les jeunes ne voient pas la participation conventionnelle et non conventionnelle comme exclusives l'une de l'autre. Parmi ceux qui sont tout à fait prêts à manifester, 67% croient que voter est utile, et 53% jugent tout à fait important de vivre en démocratie. Si la thèse était vraie, ceux qui sont prêts à manifester devraient se détourner du vote et de la démocratie, mais ce n'est le cas ni de l'un ni de l'autre.
+Young people do not treat conventional and unconventional participation as mutually exclusive.||Les jeunes ne traitent pas la participation conventionnelle et non conventionnelle comme mutuellement exclusives.
+Most young people who are absolutely ready to protest still believe that voting is useful.||La plupart des jeunes qui sont tout à fait prêts à manifester croient encore que voter est utile.
+Willingness to demonstrate rises with attachment to representative democracy.||La disposition à manifester augmente avec l'attachement à la démocratie représentative.
+If the thesis were true, protesters would turn away from voting and democracy, which the data do not show.||Si la thèse était vraie, les manifestants se détourneraient du vote et de la démocratie, ce que les données ne montrent pas.
+According to Lazar & Galland, how are young people divided into two groups, and how does this differ from the substitution thesis?||Selon Lazar & Galland, comment les jeunes se répartissent-ils en deux groupes, et en quoi cela diffère-t-il de la thèse de la substitution ?
+Lazar & Galland (2022) find that young people are divided into two groups. The first is actively involved in all forms of political action, conventional or not. The second distances itself from all forms of political engagement. So young people do not switch from voting to protest: the divide is between the engaged and the disengaged.||Lazar & Galland (2022) constatent que les jeunes se répartissent en deux groupes. Le premier est activement impliqué dans toutes les formes d'action politique, conventionnelles ou non. Le second prend ses distances avec toutes les formes d'engagement politique. Les jeunes ne passent donc pas du vote à la protestation : la fracture sépare les engagés des désengagés.
+One group of young people is actively involved in all forms of political action, conventional or not.||Un groupe de jeunes est activement impliqué dans toutes les formes d'action politique, conventionnelles ou non.
+The other group distances itself from all forms of political engagement and participation.||L'autre groupe prend ses distances avec toutes les formes d'engagement et de participation politiques.
+The divide is between engaged and disengaged young people, not a shift from voting to protest.||La fracture sépare les jeunes engagés et désengagés, et non un passage du vote à la protestation.
+What is political socialization, and how does the family act as one of its agents?||Qu'est-ce que la socialisation politique, et comment la famille en est-elle l'un des agents ?
+Political socialization is the process by which people acquire political values, beliefs and attitudes, and the family remains a major agent of it. Young people from families with high cultural capital, or whose parents are involved in community activities, are more willing to protest. Children whose parents have over 200 books are almost twice as likely to be willing to protest as those with no books, and Lazar & Galland say this effect is purely cultural, as social background is controlled for.||La socialisation politique est le processus par lequel les gens acquièrent des valeurs, des croyances et des attitudes politiques, et la famille en reste un agent majeur. Les jeunes issus de familles à fort capital culturel, ou dont les parents s'impliquent dans la vie associative, sont plus disposés à manifester. Les enfants dont les parents ont plus de 200 livres sont presque deux fois plus susceptibles d'être prêts à manifester que ceux qui n'en ont aucun, et Lazar & Galland disent que cet effet est purement culturel, car l'origine sociale est contrôlée.
+Political socialization is the process by which people acquire political values, beliefs and attitudes.||La socialisation politique est le processus par lequel les gens acquièrent des valeurs, des croyances et des attitudes politiques.
+The family remains a major agent of political socialization.||La famille reste un agent majeur de la socialisation politique.
+Young people with high family cultural capital or community-active parents are more willing to protest.||Les jeunes à fort capital culturel familial ou dont les parents sont actifs dans la vie associative sont plus disposés à manifester.
+The effect is purely cultural: social background in the strict sense has no significant effect once controlled for.||L'effet est purement culturel : l'origine sociale au sens strict n'a pas d'effet significatif une fois contrôlée.
+Besides the family, what other agents of political socialization does the course mention? Explain municipal communism and high-school mobilization.||Outre la famille, quels autres agents de socialisation politique le cours mentionne-t-il ? Explique le communisme municipal et la mobilisation au lycée.
+In 20th century France, municipal communism was an important framework for young people's socialization in communist working-class strongholds such as the Parisian red belt, but worker engagement through the Communist Party is now in decline. Today mobilization at high school can play a similar role: Camille Peugny says living a high-school movement marks a stage in politicization at the age when opinions form.||Dans la France du XXe siècle, le communisme municipal était un cadre important de socialisation des jeunes dans les bastions ouvriers communistes comme la banlieue rouge parisienne, mais l'engagement ouvrier par le Parti communiste est aujourd'hui en déclin. Aujourd'hui, la mobilisation au lycée peut jouer un rôle semblable : Camille Peugny dit que vivre un mouvement lycéen marque une étape de la politisation à l'âge où les opinions se forment.
+Municipal communism was an important framework of political socialization in communist working-class strongholds, such as the Parisian red belt.||Le communisme municipal était un cadre important de socialisation politique dans les bastions ouvriers communistes, comme la banlieue rouge parisienne.
+Worker engagement channeled through the Communist Party and its organizations is in decline.||L'engagement ouvrier canalisé par le Parti communiste et ses organisations est en déclin.
+Camille Peugny: experiencing a high-school movement marks a stage in politicization at the age when opinions begin to form.||Camille Peugny : vivre un mouvement lycéen marque une étape de la politisation à l'âge où les opinions commencent à se former.
+Explain the difference between the denotations and the connotations of "politics", including the definitional controversy.||Explique la différence entre les dénotations et les connotations de « politique », y compris la controverse définitionnelle.
+Denotations are the meanings people give to the term: they define politics in different ways, hence a definitional controversy about its scope (which spaces, institutions and activities) and its universal nature (whether every society has politics). Connotations are the feelings attached to the word. The most common is pejorative, evoking intrigue and base motives; a less common positive one describes someone astute or skilled in communication.||Les dénotations sont les sens que les gens donnent au terme : ils définissent la politique de façons différentes, d'où une controverse définitionnelle sur son étendue (quels espaces, institutions et activités) et sur son caractère universel (si toute société a de la politique). Les connotations sont les sentiments attachés au mot. La plus courante est péjorative, évoquant l'intrigue et les basses motivations ; une connotation positive, moins courante, décrit une personne habile ou douée pour la communication.
+Denotation is the meaning people give to politics: they define it in different ways, which creates a definitional controversy.||La dénotation est le sens que les gens donnent à la politique : ils la définissent de façons différentes, ce qui crée une controverse définitionnelle.
+The controversy concerns the scope of politics and whether politics necessarily exists in every society.||La controverse porte sur l'étendue de la politique et sur la question de savoir si elle existe nécessairement dans toute société.
+The most common connotation is pejorative: politics evokes intrigue and base motives.||La connotation la plus courante est péjorative : la politique évoque l'intrigue et les basses motivations.
+A less common positive connotation refers to someone astute or skilled in communication.||Une connotation positive, moins courante, renvoie à une personne habile ou douée pour la communication.
+Give the reasons why the word "politics" has a largely negative image today.||Donne les raisons pour lesquelles le mot « politique » a aujourd'hui une image largement négative.
+People are disappointed with the results of political action and with prevailing practices, such as elites accused of corruption, self-interest or vague language. Some media outlets and populist movements exploit and amplify this disappointment. Liberal ideology, by stressing the need to limit and control power, fostered distrust of politicians. Finally, many people have a limited understanding of how institutions work and of the difficulties politicians face.||Les gens sont déçus des résultats de l'action politique et des pratiques courantes, comme des élites accusées de corruption, d'intérêt personnel ou de langage vague. Certains médias et mouvements populistes exploitent et amplifient cette déception. L'idéologie libérale, en insistant sur la nécessité de limiter et de contrôler le pouvoir, a nourri la défiance envers les responsables politiques. Enfin, beaucoup de gens comprennent mal le fonctionnement des institutions et les difficultés que rencontrent les responsables politiques.
+People are disappointed with the results of political action and with practices such as corruption, self-interest and vague language.||Les gens sont déçus des résultats de l'action politique et de pratiques comme la corruption, l'intérêt personnel et le langage vague.
+Some media outlets and populist movements and parties exploit and amplify this disappointment.||Certains médias et mouvements et partis populistes exploitent et amplifient cette déception.
+Liberal ideology stresses limiting and controlling power, which fostered distrust of politicians.||L'idéologie libérale insiste sur la limitation et le contrôle du pouvoir, ce qui a nourri la défiance envers les responsables politiques.
+Many people have a limited understanding of how political institutions work and of politicians' difficulties in office.||Beaucoup de gens comprennent mal le fonctionnement des institutions politiques et les difficultés des responsables politiques en poste.
+Why is disappointment with politics and democracy unavoidable according to Sleat, Schnapper, Tavoillot and Tocqueville?||Pourquoi la déception envers la politique et la démocratie est-elle inévitable selon Sleat, Schnapper, Tavoillot et Tocqueville ?
+For Sleat (2013), in a pluralist society all values are contentious, so any decision displeases those who hold other views. Schnapper (2024) adds that the ideal of free and equal citizens dealing rationally with common affairs can never be fully realized. Tavoillot (2019) says democracy makes endless promises it cannot keep, and Tocqueville (1835) noted that the more equal a society becomes, the more insatiable the desire for equality is.||Pour Sleat (2013), dans une société pluraliste toutes les valeurs sont contestées, donc toute décision déplaît à ceux qui ont d'autres opinions. Schnapper (2024) ajoute que l'idéal de citoyens libres et égaux traitant rationnellement des affaires communes ne peut jamais être pleinement réalisé. Tavoillot (2019) dit que la démocratie fait des promesses sans fin qu'elle ne peut tenir, et Tocqueville (1835) notait que plus une société devient égale, plus le désir d'égalité est insatiable.
+Sleat (2013): pluralism makes all values contentious, so any decision is unsatisfactory to those who hold different views.||Sleat (2013) : le pluralisme rend toutes les valeurs contestées, donc toute décision est insatisfaisante pour ceux qui ont des opinions différentes.
+Schnapper (2024): the ideal of free and equal citizens reasoning together can never be fully realized, so democracy seems lacking.||Schnapper (2024) : l'idéal de citoyens libres et égaux raisonnant ensemble ne peut jamais être pleinement réalisé, donc la démocratie semble toujours manquer quelque chose.
+Tavoillot (2019): democracy makes endless promises of freedom, equality and fraternity that can never be fulfilled.||Tavoillot (2019) : la démocratie fait des promesses sans fin de liberté, d'égalité et de fraternité qui ne peuvent jamais être tenues.
+Tocqueville (1835): the desire for equality grows more insatiable as equality increases, so people stay unsatisfied.||Tocqueville (1835) : le désir d'égalité devient plus insatiable à mesure que l'égalité augmente, donc les gens restent insatisfaits.
+What is gobbledygook, and why does Lutz see it as a problem for citizens?||Qu'est-ce que la langue de bois (gobbledygook), et pourquoi Lutz y voit-il un problème pour les citoyens ?
+Gobbledygook (langue de bois) is vague, wordy and evasive language that sounds important and official but is hard to understand. William Lutz (1989) treats it as one of four forms of political doublespeak, with euphemism, jargon and inflated language, and he distinguishes it from jargon. For Lutz, if leaders do not speak clearly, citizens lack the knowledge and understanding needed to make important decisions.||La langue de bois (gobbledygook) est un langage vague, verbeux et évasif qui paraît important et officiel mais qui est difficile à comprendre. William Lutz (1989) y voit l'une des quatre formes de double langage, avec l'euphémisme, le jargon et le langage enflé, et il la distingue du jargon. Pour Lutz, si les dirigeants ne parlent pas clairement, les citoyens manquent des connaissances et de la compréhension nécessaires pour prendre des décisions importantes.
+Gobbledygook is vague, evasive language that sounds important and official but is difficult to understand.||La langue de bois est un langage vague et évasif qui paraît important et officiel mais qui est difficile à comprendre.
+Lutz (1989) counts it as one of four forms of doublespeak, with euphemism, jargon and inflated language.||Lutz (1989) la compte parmi les quatre formes de double langage, avec l'euphémisme, le jargon et le langage enflé.
+Lutz warns that unclear language leaves citizens without the knowledge to make important decisions.||Lutz avertit qu'un langage peu clair prive les citoyens des connaissances nécessaires pour prendre des décisions importantes.
+Why do politicians often stay vague, other than bad intentions?||Pourquoi les responsables politiques restent-ils souvent vagues, en dehors des mauvaises intentions ?
+Politicians are sometimes pressured to voice opinions on topics outside their expertise (Frankfurt, 1988). They are also used to the discursive conventions of professional politics (Fairclough, 2013). Finally, they may use strategic ambiguity (Eisenberg, 1984): staying vague lets them appeal to different groups of voters, keep room for manoeuvre and avoid later accusations of inconsistency.||Les responsables politiques sont parfois poussés à donner leur avis sur des sujets qui échappent à leur expertise (Frankfurt, 1988). Ils sont aussi habitués aux conventions discursives de la politique professionnelle (Fairclough, 2013). Enfin, ils peuvent recourir à l'ambiguïté stratégique (Eisenberg, 1984) : rester vague leur permet de s'adresser à différents groupes d'électeurs, de garder une marge de manœuvre et d'éviter plus tard des accusations d'incohérence.
+They are pressured to give opinions on subjects outside their area of expertise (Frankfurt, 1988).||Ils sont poussés à donner leur avis sur des sujets qui échappent à leur domaine d'expertise (Frankfurt, 1988).
+They have become used to the discursive conventions of professional politics (Fairclough, 2013).||Ils se sont habitués aux conventions discursives de la politique professionnelle (Fairclough, 2013).
+Strategic ambiguity lets them appeal to voters with different expectations and keep their options open (Eisenberg, 1984).||L'ambiguïté stratégique leur permet de s'adresser à des électeurs aux attentes différentes et de garder leurs options ouvertes (Eisenberg, 1984).
+Ambiguity also protects them from later accusations of inconsistency if promises are not kept.||L'ambiguïté les protège aussi d'accusations ultérieures d'incohérence si les promesses ne sont pas tenues.
+Explain strategic ambiguity and the dilemma between clarity and ambiguity that politicians face.||Explique l'ambiguïté stratégique et le dilemme entre clarté et ambiguïté auquel font face les responsables politiques.
+For Sleat (2013), politicians must paint a future that appeals to values everyone accepts, such as freedom and equality, while leaving their content unspecified so as not to alienate those who interpret them differently. Clarity risks alienating voters or partners, closing off future options and accusations of inconsistency. Ambiguity risks confusing voters, accusations of gobbledygook and suspicion of hidden intentions.||Pour Sleat (2013), les responsables politiques doivent dessiner un avenir qui fait appel à des valeurs que tous acceptent, comme la liberté et l'égalité, tout en laissant leur contenu imprécis pour ne pas s'aliéner ceux qui les interprètent différemment. La clarté risque de s'aliéner des électeurs ou des partenaires, de fermer des options futures et d'attirer des accusations d'incohérence. L'ambiguïté risque de brouiller les électeurs, d'attirer des accusations de langue de bois et de faire soupçonner des intentions cachées.
+Sleat: politicians appeal to shared values while leaving their content unspecified, so as not to alienate people who interpret them differently.||Sleat : les responsables politiques font appel à des valeurs partagées tout en laissant leur contenu imprécis, pour ne pas s'aliéner ceux qui les interprètent différemment.
+Clarity risks alienating part of the electorate or partners, closing off future options and accusations of inconsistency.||La clarté risque de s'aliéner une partie de l'électorat ou des partenaires, de fermer des options futures et d'attirer des accusations d'incohérence.
+Ambiguity risks confusing voters, accusations of gobbledygook and suspicion that the politician hides intentions.||L'ambiguïté risque de brouiller les électeurs, d'attirer des accusations de langue de bois et de faire soupçonner le responsable politique de cacher des intentions.
+Why might populist blunt language win votes, according to the course?||Pourquoi le langage cru des populistes pourrait-il faire gagner des voix, selon le cours ?
+Some politicians and populist movements have used very offensive, unconventional language, often contradicted by their actions, and still won elections. A possible explanation is that their way of speaking contrasts with gobbledygook. Viennot (2020) says Trump has no doublespeak: he says everything he thinks, which breaks with polished political discourse.||Certains responsables politiques et mouvements populistes ont utilisé un langage très offensant et peu conventionnel, souvent contredit par leurs actes, et ont pourtant gagné des élections. Une explication possible est que leur façon de parler contraste avec la langue de bois. Viennot (2020) dit que Trump n'a pas de double langage : il dit tout ce qu'il pense, ce qui rompt avec le discours politique policé.
+Some populist politicians use very offensive and unconventional language, often contradicted by their actions, and yet win elections.||Certains responsables populistes utilisent un langage très offensant et peu conventionnel, souvent contredit par leurs actes, et gagnent pourtant des élections.
+Their bluntness may appeal because it contrasts with the gobbledygook of traditional politicians.||Leur franchise brutale peut séduire parce qu'elle contraste avec la langue de bois des responsables politiques traditionnels.
+Viennot (2020): Trump says everything he thinks, with no doublespeak, breaking with polished discourse.||Viennot (2020) : Trump dit tout ce qu'il pense, sans double langage, rompant avec le discours policé.

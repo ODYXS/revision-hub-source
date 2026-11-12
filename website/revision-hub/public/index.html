@@ -829,7 +829,7 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
 
   /* ---------- progress: results and time ---------- */
   const PAGE = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '');
-  const COURSE = { index: 'hub', accounting: 'fa', word: 'word', excel: 'excel', ccs: 'ccs', sgc: 'sgc', macro: 'macro' }[PAGE] || 'hub';
+  const COURSE = { index: 'hub', accounting: 'fa', word: 'word', excel: 'excel', ccs: 'ccs', sgc: 'sgc', macro: 'macro', polsci: 'pol' }[PAGE] || 'hub';
   const hist = () => { const h = load(HIST, null) || {}; h.dev = h.dev || rid(); h.att = h.att || []; h.time = h.time || {}; return h; };
   const day = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   // one finished MCQ, exam or case: { course, mode, score, max, level?, dur? (ms) }
@@ -941,7 +941,7 @@ html.intro-on{overflow:hidden}
 })();
 </script>
 
-<meta name="description" content="Interactive revision sites for EDHEC courses: Financial Accounting now, Political Science and Business Software on the way.">
+<meta name="description" content="Interactive revision sites for EDHEC courses: Political Science, Financial Accounting, Business Software and Macroeconomics.">
 <meta property="og:title" content="Revision Hub">
 <meta property="og:description" content="Full cases, MCQs, flashcards and exercises for EDHEC courses. Free, works on phone and computer.">
 <meta property="og:type" content="website">
@@ -1433,7 +1433,7 @@ html.i18n-wait body{visibility:hidden}
 .share-hub .lang-menu{left:0;right:auto}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="7bec2b794848">
+<script data-i18n data-ver="03374029b3c0">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -1620,7 +1620,7 @@ html.i18n-wait body{visibility:hidden}
         <a class="pill lg" href="https://www.instagram.com/zadig.cln/" target="_blank" rel="noopener noreferrer" title="@zadig.cln"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Instagram</span></a>
       </nav>
       <div class="hub-share"><button class="pill lg" type="button" id="hubShare"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.3 10.7l7.4-4M8.3 13.3l7.4 4"/></svg><span>Share with classmates</span></button><span class="hubmsg" id="hubMsg" aria-live="polite"></span></div>
-      <p class="updated">Last updated 11 November 2026</p>
+      <p class="updated">Last updated 12 November 2026</p>
     </footer>
     <div class="legal-foot" data-anim>
       <p class="official">A student project to help with revision. Not an official EDHEC website.</p>
@@ -1686,6 +1686,7 @@ html.i18n-wait body{visibility:hidden}
         <dl class="legal-dl">
           <dt>On your device</dt><dd>Your scores, flashcards, Night / Day and language choices, your login and your number of Ask AI questions today are kept in your browser's storage. They stay on this device, unless you log in to an account. This storage only serves the hub's own features and is never used to track you, so it needs no consent banner.</dd>
           <dt>Ask AI</dt><dd>Your question and the conversation so far are sent to Groq, Inc. (United States), whose AI writes the answer. The hub does not keep them.</dd>
+          <dt>Explain (Political Science)</dt><dd>Your written answers are sent to Groq, Inc. (United States), whose AI grades them against the course's key ideas. The hub does not keep them; your grades stay on your device and, logged in, in your progress.</dd>
           <dt>Reviews</dt><dd>Your stars, your text, your first name if you give one and the course are stored with the host and shown to everyone, until the review is removed.</dd>
           <dt>Accounts</dt><dd>Your name, e-mail and password are kept by the login service, Supabase, on its servers in Stockholm (Sweden), with the date you accepted the terms of use. Your password goes straight to it: the hub never sees it. Its e-mails to you (to confirm your address or choose a new password) are sent through Gmail (Google). Your results and your time on the site are kept with the host under an account number, without your name or e-mail. All of it is kept until you delete it: Delete my account, on your dashboard, deletes your account and your saved progress. The same account also works on Nexus, the partner site, which keeps its own results.</dd>
           <dt>Google sign-in</dt><dd>If you choose Continue with Google, Google gives the login service your name, your e-mail address and your profile picture, and Google knows you signed in to the hub. The hub uses only your name and e-mail.</dd>
@@ -1854,7 +1855,7 @@ html.i18n-wait body{visibility:hidden}
   const COURSES = [
     // Political Science and Business Software take the places of CCS and SGC; ccs.html and sgc.html stay online, unlinked.
     // An href starting with # opens a view of the hub (Business Software: Word or Excel) instead of a page.
-    { id: 'pol', course: 'Political Science', color: '#3d5cff', href: null, soon: 'Work in progress for now' },
+    { id: 'pol', course: 'Political Science', color: '#3d5cff', href: 'polsci.html' },
     { id: 'fa', course: 'Financial Accounting', color: '#0f9d6b', href: 'accounting.html' },
     { id: 'bs', course: 'Business Software', color: '#c23a7c', href: '#software' },
     { id: 'macro', course: 'Macroeconomics', color: '#d99a1e', href: 'macro.html' },
@@ -2498,9 +2499,9 @@ void main(){
   });
 
   /* ---------- the dashboard: time on the site and results over time, read from RH.progress ---------- */
-  const COURSE_NAME = { fa: 'Financial Accounting', word: 'Word', excel: 'Excel', macro: 'Macroeconomics', ccs: 'Composition & Communication Skills', sgc: 'Societal and Global Challenges', hub: 'Hub' };
-  const MODE_NAME = { mcq: 'MCQ', exam: 'Exam', case: 'Case', quiz: 'Practice quiz', test: 'Mixed test' };
-  const SERIES = { mcq: 1, exam: 2, case: 3, quiz: 2, test: 3 };   // a test type keeps its colour on every course
+  const COURSE_NAME = { fa: 'Financial Accounting', word: 'Word', excel: 'Excel', macro: 'Macroeconomics', pol: 'Political Science', ccs: 'Composition & Communication Skills', sgc: 'Societal and Global Challenges', hub: 'Hub' };
+  const MODE_NAME = { mcq: 'MCQ', exam: 'Exam', case: 'Case', quiz: 'Practice quiz', test: 'Mixed test', explain: 'Explain' };
+  const SERIES = { mcq: 1, exam: 2, case: 3, quiz: 2, test: 3, explain: 2 };   // a test type keeps its colour on every course
   const NS = 'http://www.w3.org/2000/svg';
   const sv = (tag, at = {}, ...kids) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); for (const k of kids) if (k != null) e.append(k); return e; };
   const hd = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -2519,7 +2520,7 @@ void main(){
   const hover = (el, value, label) => { el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', value + ', ' + label);
     for (const ev of ['pointerenter', 'focus']) el.addEventListener(ev, () => showTip(el, value, label)); for (const ev of ['pointerleave', 'blur']) el.addEventListener(ev, hideTip); };
   // each course's colour and letter, for its badge (identity only: the charts keep the validated palette)
-  const TINT = { fa: ['#0f9d6b', 'FA'], word: ['#2b5fc4', 'W'], excel: ['#107c41', 'E'], macro: ['#d99a1e', 'M'], ccs: ['#5b6cff', 'C'], sgc: ['#c23a7c', 'S'], hub: ['#7a8199', 'H'] };
+  const TINT = { fa: ['#0f9d6b', 'FA'], word: ['#2b5fc4', 'W'], excel: ['#107c41', 'E'], macro: ['#d99a1e', 'M'], pol: ['#3d5cff', 'P'], ccs: ['#5b6cff', 'C'], sgc: ['#c23a7c', 'S'], hub: ['#7a8199', 'H'] };
   const ICON = {
     week: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
     all: '<path d="M6.5 3.5h11M6.5 20.5h11M8 3.5v2.2a4 4 0 0 0 1.6 3.2L12 11l2.4-2.1A4 4 0 0 0 16 5.7V3.5M8 20.5v-2.2a4 4 0 0 1 1.6-3.2L12 13l2.4 2.1a4 4 0 0 1 1.6 3.2v2.2"/>',
@@ -2638,7 +2639,7 @@ void main(){
     $('dashTotal').replaceChildren(figure(null, span(days(0, 14))), hd('span', null, 'in 14 days'));
     timeChart($('dashTime'), v.time); byCourse($('dashBy'), v.time);
     const per = {}; for (const a of v.att) (per[a.c] ||= []).push(a);
-    const cards = ['fa', 'word', 'excel', 'macro', 'ccs', 'sgc'].filter(c => per[c]).map(c => resultCard(c, per[c].sort((a, b) => a.t - b.t)));
+    const cards = ['fa', 'word', 'excel', 'macro', 'pol', 'ccs', 'sgc'].filter(c => per[c]).map(c => resultCard(c, per[c].sort((a, b) => a.t - b.t)));
     $('dashRes').replaceChildren(...(cards.length ? cards.map(k => k.card) : [hd('p', 'dash-empty', 'No results yet. Finish an MCQ, an exam or a case: it shows here.')]));
     for (const k of cards) k.draw();
     $('dashSync').textContent = dashMsg || (v.synced ? 'Saved to your account: every device you log in on adds up here.' : 'Not synced right now: this shows this device only. It syncs when you are back online.');

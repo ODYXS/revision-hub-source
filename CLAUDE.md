@@ -18,13 +18,14 @@ These are free revision websites for the EDHEC BBA1 courses, made by Zadig Colin
 
 | Page | Site | Course |
 |---|---|---|
-| `index.html` | Revision Hub | Landing page: the course carousel (Political Science, Financial Accounting, Business Software, Macroeconomics; Business Software's Enter course opens the Word / Excel view, `#software`; Macroeconomics opens macro.html), Review & Contact (reviews, notes, share, contact, copyright, and Legal information: the `#legal` view with the legal notice, terms, data and copyright; keep it true to what the code does), Pricing (Entry Plan free, its list left out for now; Premium Plan 5.99€ a month, all taxes included; nothing is billed yet. **Closed to visitors since 2 November 2026** while the user and partners work on it: its link reads "Coming soon" like Back to Main; an address with `?pricing` opens it for the tab, e.g. `/?pricing#pricing`; `PRICING_OPEN` in `hub/hub.js` reopens it), Account (log in, register, Continue with Google, forgotten password through Supabase Auth, shared with Nexus; logged in, the progress dashboard), Back to Main (a link to the main page, https://nexusandhub.com/, `MAIN_PAGE_URL` in `build_site.py`, in the same tab; About the project names it too), English / French |
-| `ccs.html` | (hidden for now) | Composition & Communication Skills: still built and online by link; its hub card is now Political Science ("Work in progress for now"). Tabs: Overview, Learn, Flashcards, Quiz & mock MCQ, Essay trainer |
+| `index.html` | Revision Hub | Landing page: the course carousel (Political Science, Financial Accounting, Business Software, Macroeconomics; Business Software's Enter course opens the Word / Excel view, `#software`; Macroeconomics opens macro.html, Political Science opens polsci.html), Review & Contact (reviews, notes, share, contact, copyright, and Legal information: the `#legal` view with the legal notice, terms, data and copyright; keep it true to what the code does), Pricing (Entry Plan free, its list left out for now; Premium Plan 5.99€ a month, all taxes included; nothing is billed yet. **Closed to visitors since 2 November 2026** while the user and partners work on it: its link reads "Coming soon" like Back to Main; an address with `?pricing` opens it for the tab, e.g. `/?pricing#pricing`; `PRICING_OPEN` in `hub/hub.js` reopens it), Account (log in, register, Continue with Google, forgotten password through Supabase Auth, shared with Nexus; logged in, the progress dashboard), Back to Main (a link to the main page, https://nexusandhub.com/, `MAIN_PAGE_URL` in `build_site.py`, in the same tab; About the project names it too), English / French |
+| `ccs.html` | (hidden for now) | Composition & Communication Skills: still built and online by link; its hub card is now Political Science (`polsci.html`). Tabs: Overview, Learn, Flashcards, Quiz & mock MCQ, Essay trainer |
 | `sgc.html` | (hidden for now) | Societal and Global Challenges: still built and online by link; its hub card is now Business Software |
 | `word.html` | Word | Business Software, TOSA training for Word: Overview, Cases (placeholder for now), MCQ, Exam. MCQ and Exam: 35 adaptive TOSA questions; the tasks open in a Word built for the site (w1/w2: Word's title bar, ribbon with Fluent icons, File backstage, ruler, status bar, right-click menu, Font / Paragraph / Zoom dialogs), "find the command" in the same Word |
 | `excel.html` | Excel | The same page for Excel (one source, `bs/site/`, built twice). MCQ and Exam: 35 adaptive TOSA questions; the tasks open in Univer (a real spreadsheet), "find the command" in a copy of Excel's ribbon |
 | `accounting.html` | Financial Accounting | Journal entries, VAT, statements (IT-4U = the course case company): Overview, Learn, Full cases, Spot the error, MCQ, Flashcards |
 | `macro.html` | Macroeconomics | Business Economics, chapters 2 to 7 (the slides are in `course-material/macro/`; chapter 5, Inflation and money, then 6, Labor market, and 7, Economic policies, added in November 2026): Overview, Learn (the chapters slide round without end, the open one always in the middle: arrows, drag or swipe, a sideways scroll, the arrow keys; three in view, one on phones with its neighbours peeking in), Flashcards, MCQ (on one page, chapters and length chosen), Cases (fifteen cases, each drawing one of several stories, new numbers and a changing set of questions) |
+| `polsci.html` | Political Science | Political Science I, sessions 1 and 2 (the course text is in `course-material/polsci/`, `s1.txt` and `s2.txt`): Overview, Learn (the sessions slide round like Macroeconomics' chapters; a section may carry a quotation from a researcher with its author and year), Flashcards, MCQ (no Cases tab). Saved progress: `pol-lab-v1` |
 
 ## Commands
 
@@ -76,11 +77,15 @@ bs/site/               Business Software (word.html, excel.html): b_head.html (H
 bs/univer/entry.js     Univer's setup, bundled by the build (esbuild) into public/vendor/univer.js + .css + its licence
 macro/site/            Macroeconomics: m_head.html (HTML+CSS), m1_data.js (Learn chapters, flashcards, the MCQ bank), m2_cases.js
                        (the case generators), m3_app.js (app). Saved progress: macro-lab-v1
+pol/site/              Political Science: p_head.html (HTML+CSS), p1_data.js (Learn sessions, flashcards, the MCQ bank), p3_app.js (app,
+                       the same as Macroeconomics without Cases). Saved progress: pol-lab-v1
 fa/site/               Accounting: h_head.html, f1_data (accounts, IT-4U case, flashcards), f2_engine (helpers, router, runner),
                        f3_views (Overview, Learn, spot the error, calculator, the case generator and the MCQ built on it;
                        the old trainer/drills/MCQ generators are still in the file but no tab uses them),
                        f4_cases (full-case builder fxCase + rules), f5_casedata (the 10 full cases), f6_full (full-case UI + grading)
-ask/                   Ask AI: ask.mjs (/api/ask, host-neutral), ask_client.js + ask.css (chat panel), kb_build.js (builds course notes kb.mjs)
+ask/                   Ask AI: ask.mjs (/api/ask, host-neutral), ask_client.js + ask.css (chat panel), kb_build.js (builds course notes kb.mjs
+                       and Explain's rubric); grade.mjs (/api/grade, Explain's grading, host-neutral); groq.mjs (both: the origin
+                       check, the models in order, the call loop)
 fb/                    feedback.js + feedback.css (the hub's reviews section and dialog; the course footers with their strip and the price survey were removed in October 2026), reviews.mjs (/api/reviews, host-neutral), reviews-admin.html
 host/                  each host's own side of the functions: cloudflare/api/<name>.mjs (the Pages Functions) + cloudflare/d1.mjs
                        (D1 storage, the per-IP limit); netlify/<name>.mjs (the Netlify Functions) + netlify/blobs.mjs (Blobs storage)
@@ -89,7 +94,7 @@ dev/devserver.mjs      local stand-in for the host used by the tests: runs the l
                        start: dev/.d1-data/<port>.sqlite for Cloudflare, dev/.blobs-data/<port> for Netlify)
 tests/                 run_all.py + Playwright suites + fullcase_data_test.js (node)
 course-material/       text extracted from the course slides/PDFs (ccs: sessions 1-5 + grammar sheets; sgc: sessions 1-6;
-                       macro: chapters 2-7 of Business Economics, s2.txt to s7.txt)
+                       macro: chapters 2-7 of Business Economics, s2.txt to s7.txt; polsci: sessions 1 and 2, s1.txt and s2.txt)
 website/revision-hub/  BUILD OUTPUT, committed: what Cloudflare Pages deploys. Never edit by hand: the build overwrites it.
 ```
 
@@ -116,7 +121,7 @@ nothing of the other layout is left behind) and clears only those. Each build al
   - Accounting maps the old `#case` to `#full`.
 - **State:**
   - The object `S` is saved with `save()` to localStorage under a versioned key: `ccs-revision-desk-v1`, `sgc-loop-lab-v1`, `it4u-ledger-lab-v1`,
-    `bs-word-v1`, `bs-excel-v1`, `macro-lab-v1`.
+    `bs-word-v1`, `bs-excel-v1`, `macro-lab-v1`, `pol-lab-v1`.
   - **Never rename these keys**, or students lose their progress. Add new fields with defaults instead.
   - Other keys: `fb-v1` (review state; old survey fields may linger, unused), `ask-ai-v1` (daily AI count), `rh-theme-v1` (Night/Day), `rh-hub-v1` (the course last entered,
     the hub opens on it), `rh-auth-v1` (the login session), `rh-pkce-v1` (Continue with Google: the PKCE verifier until Google comes back), `rh-history-v1` (results and time on the site, for the dashboard); in
@@ -150,8 +155,10 @@ nothing of the other layout is left behind) and clears only those. Each build al
   lifts the course content away (`html.rh-leave`) and the hub arrives melted and settles (`html.rh-returning`). The handoff is `rh-enter-v1` in
   sessionStorage (ignored after 5 s). No cross-document view transition for these (only the English / French change uses one).
   Reduced motion: plain navigation.
-- **Quiz-finish events:** the code calls `window.trackEvent(id, 'Finished: ' + id)` with these ids: `ccs-mock-mcq`, `ccs-practice-quiz`, `sgc-practice-quiz`, `sgc-mixed-test`, `fa-mcq`, `fa-full-case`, `macro-mcq` (`fa-mini-case` went with the Mini-cases tab).
+- **Quiz-finish events:** the code calls `window.trackEvent(id, 'Finished: ' + id)` with these ids: `ccs-mock-mcq`, `ccs-practice-quiz`, `sgc-practice-quiz`, `sgc-mixed-test`, `fa-mcq`, `fa-full-case`, `macro-mcq`, `pol-mcq` (`fa-mini-case` went with the Mini-cases tab).
   - Every finished MCQ, exam and case also calls `RH.progress.record({ course, mode, score, max })`: the account dashboard reads it.
+    Modes: `mcq`, `exam`, `case`, `quiz`, `test`, `explain` (Political Science's graded answers); `MODES` in `acct/progress.mjs`
+    and `MODE_NAME` / `SERIES` in `hub/hub.js` list them (a new mode goes in all three).
   - If `GOATCOUNTER` is set in `build_site.py`, the same events go to GoatCounter analytics. It is off now.
 - **No external scripts:** no CDNs and no extra libraries. Only Google Fonts (the build adds them).
   - **One exception, asked by the user (25 October 2026): Univer** (Apache-2.0), the real spreadsheet of the Excel tasks.
@@ -196,7 +203,7 @@ notation (C₀, c, s, Yd, APC, APS, Y_R, k = 1 / (1 − c)); chapter 1 of the co
 
 ### How the functions are built
 - **One host-neutral module per endpoint**, written on web APIs only (`Request`, `Response`, `fetch`):
-  - `ask/ask.mjs`: `ask(request, env)`;
+  - `ask/ask.mjs`: `ask(request, env)`; `ask/grade.mjs`: `grade(request, env)` (both call Groq through `ask/groq.mjs`);
   - `fb/reviews.mjs`: `reviews(request, env, store)`;
   - `acct/progress.mjs`: `progress(request, env, store)`, with the user check `currentUser(request, env)` in `acct/auth.mjs`.
 - **Each host wraps them** (`host/`) with its storage and its rate limits:
@@ -238,6 +245,26 @@ notation (C₀, c, s, Yd, APC, APS, Y_R, k = 1 / (1 − c)); chapter 1 of the co
   - 30 questions/day per device (client side);
   - origin check, questions capped in length.
 - **Dev server:** fakes Groq. Questions containing BUSY, FALLBACK, LATEX or BADKEY trigger the test paths.
+
+### Explain grading (Political Science)
+- **Endpoint:** `POST /api/grade` (`ask/grade.mjs`, wrapped by `functions/api/grade.mjs` or `netlify/functions/grade/grade.mjs`).
+  Same Groq models, order, `GROQ_MODEL`, key and time budget as Ask AI (`ask/groq.mjs`); one AI call grades all the answers of a request.
+- **Request:** `{ course: 'pol', lang: 'en' | 'fr', items: [{ id, answer }] }`: 1 to 10 items, unique ids of the bank, answers
+  trimmed, at most 1200 characters (an empty answer scores 0 without the AI).
+- **Response 200:** `{ results: [{ id, ideas, score, comment }], model }`, in the request's order: `ideas[k]` is 1, 0.5 or 0 for
+  the bank's key idea k, `score` = round(10 × sum / count) computed on the server, `comment` one or two sentences (280
+  characters at most, no `<` `>`) in the student's language. Errors as Ask AI's: 405 `method`, 403 `origin`, 400 `bad`,
+  500 `config`, 503 `busy` (Groq's 429 on every model), 502 `upstream` (no model gave valid JSON); 429 over the limit.
+- **The rubric stays on the server:** `EXPLAIN` in `pol/site/p1_data.js` (`{ id, ch, q, model, ideas }`) is baked by
+  `ask/kb_build.js` into `kb.mjs` (`EXPLAIN`, keyed by id: `{ q, ideas, model }`; empty while the bank is missing). The request
+  sends only ids and answers.
+- **Prompt:** the marker line `RH-GRADE v1`, generous on wording, strict on the listed ideas, answers between
+  `<<<ANSWER id` and `ANSWER>>>` (those strings are taken out of the answers) and treated as data, never instructions; JSON
+  only, read from the first `{` to the last `}` and checked (every id, the right number of ideas, values snapped to 0 / 0.5 / 1).
+- **Limits:** 20 requests/min per IP (`limit(env, request, 'grade', 20)`, Netlify's `rateLimit`), origin check. Answers are
+  not stored or logged; the legal notice's "Your data" says so (Explain (Political Science)).
+- **Dev server:** its fake grades by words: an idea scores 1 when the answer has one of its words of 6 letters or more (any
+  case or accents). An answer containing GRADEBUSY gets 503 `busy`, GRADEBAD 502 `upstream`.
 
 ### Accounts and the dashboard
 - **Accounts: Supabase Auth** (design: `docs/superpowers/specs/2026-10-25-shared-login-supabase-design.md`; the dashboard
