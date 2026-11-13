@@ -927,6 +927,7 @@ html.intro-on{overflow:hidden}
 // a link to a view (#legal…), not when coming back from a course or changing the language (rh-enter-v1), not with reduced
 // motion or Save-Data, and not in the tests (navigator.webdriver). An address with ?intro plays it anyway. A tap, Escape,
 // Enter, Space or the Skip button ends it; if the video cannot start within 3 s, the page simply opens.
+// The build adds ?v=<the video's hash> to v.src below, so browsers fetch a new video at once instead of a copy they kept.
 (() => {
   const root = document.documentElement, KEY = 'rh-intro-v1', force = /[?&]intro\b/.test(location.search);
   let seen = false, handoff = false;
