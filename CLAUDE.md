@@ -54,7 +54,7 @@ base/                  the shared look of every page: base.css (tokens, liquid g
                        progress.js (RH.auth: Supabase Auth's API, Google sign-in included; RH.progress: results and time on
                        the site, synced to the account)
 hub_template.html      the hub page ({{UPDATED}} = build date; {{HUB_CSS}} / {{HUB_JS}} = hub/hub.css and hub/hub.js; {{ICON}} =
-                       hub/icon.svg, the tab icon: a glass R, centred, on the night room, inlined as a data: URL)
+                       hub/icon.svg, the tab icon: the E1 logo, black on a light tab bar and white on a dark one, inlined as a data: URL)
 hub/                   the hub room: WebGL carousel of the course cards (flat glass cards without WebGL), Review & Contact, Pricing,
                        Account (the log-in card and, logged in, the dashboard and its charts). Back to Main sits in the top-left
                        corner, as wide as English / French in the other corner (under 900 px it says Main), Account first in
@@ -156,7 +156,8 @@ nothing of the other layout is left behind) and clears only those. Each build al
   a bottom reflection, a glow inside the rim. The hub's card is padded 20 px (`bp` in `hub/hub.js`), 16 px of air over its
   button, radius 28 px; Account and Pricing share equal cells so Night / Day sits at the exact middle of the top bar.
   The logo (13 November 2026) is E1: a solid black and white R with the H of Hub cut into it, the H's uprights running the
-  full height like two reeds (`docs/logo/revision-hub-logo-e1-*`; the 2.4 s intro video, `hub/intro/revision-hub-intro.mp4`, shows it).
+  full height like two reeds (`docs/logo/revision-hub-logo-e1-*`; the hub's tab icon; the 2.4 s intro video, `hub/intro/revision-hub-intro.mp4`, shows it:
+  the build adds `?v=<its hash>` to its address, so a new video replaces the old one at once in browsers that kept it).
 - **Course shell:** each engine calls `RH.shell({ course, color, legacyTheme: S.theme, hero: '#hero' })` once, and `render()` ends with
   `shell.show(view, node)`: it marks the active tab, moves the dock bubble and lets the new view rise in when the tab changed
   (never inside a view, so nothing moves during a quiz). The header markup is the same on the three sites. `RH.shell` also

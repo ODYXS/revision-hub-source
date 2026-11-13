@@ -263,6 +263,9 @@ def build():
         hub = hub.replace(key, (ROOT / 'hub' / f'hub.{part}').read_text(encoding='utf-8'))
     intro = ''   # the opening video: its style and its script, in the head so it covers the page from the first paint (hub/intro.js)
     for tag, ext in (('style', 'css'), ('script', 'js')): intro += '<' + tag + '>\n' + (ROOT / 'hub' / ('intro.' + ext)).read_text(encoding='utf-8') + '</' + tag + '>\n'
+    # the video's address carries its own hash, so a new video is fetched at once (browsers keep the old one for 4 hours)
+    vid = 'intro/revision-hub-intro.mp4'; ver = hashlib.md5((ROOT / 'hub' / vid).read_bytes()).hexdigest()[:8]
+    assert intro.count("'" + vid + "'") == 1; intro = intro.replace("'" + vid + "'", f"'{vid}?v={ver}'")
     assert hub.count('{{INTRO}}') == 1; hub = hub.replace('{{INTRO}}', intro)
     for key, v in zip(('{{ACCT_SHARED}}', '{{DATA_SHARED}}', '{{PARTNER_ATTR}}', '{{TERMS_SHARED}}', '{{BACK_MAIN}}'), shared_login() + (back_main(),)):
         assert hub.count(key) == 1, key; hub = hub.replace(key, v)
