@@ -163,6 +163,9 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
 :where(.rh) .seg[role="radiogroup"]{position:relative;box-shadow:none;display:grid;grid-template-columns:1fr 1fr;flex-wrap:nowrap;gap:0;padding:0;border:0;border-radius:var(--r-pill);background:none}
 :where(.rh) .seg[role="radiogroup"] .thumb{position:absolute;inset:0 auto 0 0;width:50%;border-radius:var(--r-pill);background:var(--ink);transition:transform var(--dur-3) var(--ease)}
 :where(.rh) .seg[role="radiogroup"]:is(.is-day,.is-2) .thumb{transform:translateX(100%)}
+:where(.rh) .seg.mode{touch-action:pan-y}   /* Night / Day: its thumb can be slid sideways (base.js) */
+:where(.rh) .seg.mode.sliding{cursor:grabbing}
+:where(.rh) .seg.mode.sliding .thumb{transition:none}
 /* English / French: the full names, or EN / FR where room is short */
 :where(.rh) .seg.lang .ln-s{display:none}
 @media (max-width:600px){:where(.rh) .seg.lang .ln-l{display:none}:where(.rh) .seg.lang .ln-s{display:inline}}
@@ -389,7 +392,7 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
   const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
   function mountThemeControl(host) {
     const seg = document.createElement('div');
-    seg.className = 'seg'; seg.setAttribute('role', 'radiogroup'); seg.setAttribute('aria-label', 'Theme');
+    seg.className = 'seg mode'; seg.setAttribute('role', 'radiogroup'); seg.setAttribute('aria-label', 'Theme');
     seg.innerHTML = '<span class="thumb" aria-hidden="true"></span>' +
       `<button type="button" role="radio" data-mood="night" aria-label="Night">${MOON}<span class="seg-t">Night</span></button>` +
       `<button type="button" role="radio" data-mood="day" aria-label="Day">${SUN}<span class="seg-t">Day</span></button>`;
@@ -399,7 +402,24 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
       seg.classList.toggle('is-day', m === 'day');
       btns.forEach(b => b.setAttribute('aria-checked', b.dataset.mood === m ? 'true' : 'false'));
     };
-    seg.addEventListener('click', e => { const b = e.target.closest('button[data-mood]'); if (b) theme.set(b.dataset.mood); });
+    // the thumb can also be slid: drag across the control and the mood follows the thumb as it crosses the middle
+    const thumb = seg.querySelector('.thumb');
+    let drag = null, slid = false;
+    seg.addEventListener('pointerdown', e => { if (!e.button) drag = { x: e.clientX, half: seg.offsetWidth / 2, from: mood() === 'day' ? 1 : 0, moved: false }; });
+    seg.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (!drag.moved) { if (Math.abs(dx) < 4) return; drag.moved = true; seg.classList.add('sliding'); try { seg.setPointerCapture(e.pointerId); } catch (_) {} }
+      const t = Math.max(0, Math.min(1, drag.from + dx / drag.half));
+      thumb.style.transform = `translateX(${t * 100}%)`;
+      const m = t > 0.5 ? 'day' : 'night'; if (m !== mood()) theme.set(m);
+    });
+    const end = () => { if (!drag) return; slid = drag.moved; drag = null; seg.classList.remove('sliding'); thumb.style.transform = ''; };
+    seg.addEventListener('pointerup', end); seg.addEventListener('pointercancel', end);
+    seg.addEventListener('click', e => {
+      if (slid) { slid = false; return; }   // the slide already chose
+      const b = e.target.closest('button[data-mood]'); if (b) theme.set(b.dataset.mood);
+    });
     seg.addEventListener('keydown', e => {
       const m = e.key === 'ArrowLeft' ? 'night' : e.key === 'ArrowRight' ? 'day' : null;
       if (!m) return;
@@ -902,7 +922,7 @@ html.intro-on{overflow:hidden}
 @media (prefers-reduced-motion:reduce){#introOv{transition:none}}
 </style>
 <script>
-// The hub's opening: the liquid-glass logo video (hub/intro/revision-hub-intro.mp4, 3.15 s) plays over the page, then melts
+// The hub's opening: the liquid-glass logo video (hub/intro/revision-hub-intro.mp4, 2.4 s, the E1 mark) plays over the page, then melts
 // away into the hub. A demo, not live (asked on 10 November 2026). It plays once for a tab, on the bare address only: not on
 // a link to a view (#legal…), not when coming back from a course or changing the language (rh-enter-v1), not with reduced
 // motion or Save-Data, and not in the tests (navigator.webdriver). An address with ?intro plays it anyway. A tap, Escape,
@@ -960,7 +980,13 @@ button,a{font:inherit;color:inherit}
 /* Account, Night / Day and Pricing: one dock shared by every view; Back to Main in the top-left corner, English / French
    in the top-right corner */
 .topdock{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:var(--sp-1);padding:4px;border-radius:var(--r-pill);
-  width:max-content;white-space:nowrap}   /* left:50% leaves it half the screen to size itself in: it takes its own width */
+  width:max-content;white-space:nowrap;box-sizing:border-box;justify-content:space-between}   /* left:50% leaves it half the screen to size itself in: it takes its own width */
+/* hub.js gives it the width of the card's Enter course button when its controls fit there: first without the words Night
+   and Day (.tight), then Account and Pricing as their icons alone (.tighter); if they still don't, it keeps its own width */
+.topdock.tight .seg-t{display:none}
+.topdock.tight .seg[role="radiogroup"] button{padding:7px 10px}
+.topdock.tighter :is(.acct-link,.pricing){padding-inline:var(--sp-2);gap:0}
+.topdock.tighter :is(.acct-link,.pricing) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .theme-host{display:contents}
 .topdock .seg{z-index:3}
 .sep{position:relative;z-index:3;width:1px;height:20px;background:color-mix(in oklab, var(--ink) 18%, transparent);margin:0 2px}
@@ -973,16 +999,23 @@ button,a{font:inherit;color:inherit}
 :is(.langdock,.maindock){position:fixed;top:max(14px,env(safe-area-inset-top));z-index:30;padding:4px;border-radius:var(--r-pill);
   background:color-mix(in oklab, var(--room) 62%, transparent)}   /* they sit over the bright edge of the side cards */
 .langdock{right:max(16px,env(safe-area-inset-right))}
-.maindock{left:max(16px,env(safe-area-inset-left))}
-:is(.acct-link,.back-main){gap:var(--sp-2);padding-left:11px}
-:is(.acct-link,.back-main) svg{width:var(--ic-md);height:var(--ic-md);flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.maindock{left:max(16px,env(safe-area-inset-left));box-sizing:border-box}
+:is(.acct-link,.back-main,.pricing){gap:var(--sp-2);padding-left:11px}
+.pricing{flex-direction:row-reverse;padding:7px 11px 7px 14px}   /* its icon after its word, mirroring Account (not in the phones' capsule) */
+/* Back to Main is always as wide as English / French beside it (hub.js sets the dock's width), so the two corners match;
+   under 900 px, where English / French become EN / FR, it says Main */
+.maindock .back-main{justify-content:center;width:100%;box-sizing:border-box;padding-inline:var(--sp-2)}
+.back-main .bm-s{display:none}
+:is(.acct-link,.back-main,.pricing) svg{width:var(--ic-md);height:var(--ic-md);flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 :is([data-view="pricing"] .pricing,[data-view="account"] .acct-link){background-color:color-mix(in oklab, var(--accent) 22%, transparent)}   /* the view that is open */
 .langdock .seg{z-index:3}
 /* on a computer the dock is a grid: Account and Pricing take equal cells either side of Night / Day, so the switch sits at the exact
    middle of a dock that is itself centred on the page, and the two sides weigh the same (the icon on one, the words on both) */
+/* at every width (the phones' capsule aside): Account and Pricing take two equal cells whatever their words (minmax(0, 1fr):
+   the wider one does not take more), each centred in its own, with Night / Day between them */
+.topdock{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto minmax(0,1fr);align-items:center}
+.topdock>:is(.acct-link,.pricing){justify-content:center}
 @media (min-width:900px){   /* below it the French words and the icons leave no room to spare */
-  .topdock{display:grid;grid-template-columns:1fr auto auto auto 1fr;align-items:center}
-  .topdock>:is(.acct-link,.pricing){justify-content:center}
   .topdock>.acct-link{padding-inline:var(--sp-4)}
   .topdock>.pricing{padding-inline:var(--sp-4)}
 }
@@ -993,25 +1026,32 @@ button,a{font:inherit;color:inherit}
   .topdock .seg[role="radiogroup"] button{padding:7px 10px}
   .langdock .seg.lang .ln-l{display:none}
   .langdock .seg.lang .ln-s{display:inline}
+  .back-main .bm-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* still its full name */
+  .back-main .bm-s{display:inline}
 }
 /* the three docks stand on their own; on phones .hubbar gathers them into one capsule */
 .hubbar{display:contents}
 .hubbar::before{content:none}
-/* phones (under 700 px, the hub's phone layout): one capsule in the middle, as wide as what it holds. Every control is
-   34 px tall, the icons and the two switches' options 34 px wide, with a hairline between each (as in the top bar on a
-   computer). Back to Main and Account keep their icons */
+/* phones (under 700 px, the hub's phone layout): one capsule in the middle, as wide as the card's Enter course button
+   (--btn-w, hub.js), or as wide as what it holds if that is more. Its controls and the hairlines between them spread
+   evenly across it, at least 4 px apart; every control is --cs tall, the icons and the two switches' options --cs wide.
+   Back to Main and Account keep their icons */
 @media (max-width:699px){
-  .hubbar{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;
-    width:max-content;max-width:calc(100% - 20px);padding:4px;border-radius:var(--r-pill)}
+  .hubbar{--cs:32px;position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;
+    justify-content:space-between;gap:var(--sp-1);box-sizing:border-box;width:var(--btn-w,max-content);min-width:max-content;max-width:calc(100% - 20px);padding:4px;border-radius:var(--r-pill)}
   .hubbar::before{content:""}
-  .hubbar>*{position:static;transform:none;width:auto;display:flex;align-items:center;gap:0;padding:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .hubbar>*{display:contents}   /* their controls and hairlines are the capsule's own items, so the spacing is even */
   .hubbar>*::before{display:none}
-  .hubbar>:not(:last-child)::after,.topdock .sep{content:"";position:relative;z-index:3;flex:none;width:1px;height:18px;margin:0 4px;background:color-mix(in oklab, var(--ink) 18%, transparent)}
+  .hubbar>:not(:last-child)::after,.topdock .sep{content:"";position:relative;z-index:3;flex:none;width:1px;height:18px;margin:0;background:color-mix(in oklab, var(--ink) 18%, transparent)}
   :is(.back-main,.acct-link) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* still their names */
-  :is(.back-main,.acct-link){width:34px;height:34px;padding:0;justify-content:center}
-  .pricing{height:34px;padding:0 10px}
-  .hubbar .seg[role="radiogroup"] button{width:34px;height:34px;padding:0}
+  :is(.back-main,.acct-link){width:var(--cs);height:var(--cs);padding:0;justify-content:center}
+  .pricing{height:var(--cs);padding:0 8px}
+  .pricing svg{display:none}
+  .hubbar .seg{z-index:3}
+  .hubbar .seg[role="radiogroup"] button{width:var(--cs);height:var(--cs);padding:0}
+  .hubbar .back-main{width:var(--cs);padding:0}   /* not the corner's own width (.maindock .back-main) */
 }
+@media (max-width:374px){.hubbar{--cs:30px;gap:3px}.hubbar .pricing{padding:0 6px}}   /* the smallest phones: the bar still fits the button's width */
 
 /* ---------- view 1: the room ---------- */
 .stage{position:fixed;inset:0;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
@@ -1070,12 +1110,12 @@ button,a{font:inherit;color:inherit}
 .ind{position:absolute;left:0;top:50%;width:26px;height:10px;margin:-5px 0 0 -13px;border-radius:var(--r-pill);pointer-events:none;will-change:transform;
   background:linear-gradient(90deg, var(--c1,#0f9d6b), var(--c2,#7fe0bd));
   box-shadow:0 0 16px -1px var(--c1,#0f9d6b), 0 0 4px var(--c2,#7fe0bd), inset 0 1px 1px rgba(255,255,255,.7), inset 0 -1px 2px rgba(0,0,0,.15)}
-.stage>.down{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));margin:0 auto;width:max-content;z-index:6}
-/* a phone held upright: right under the dock, so nothing sits in the bottom corners (Netlify's badge) */
-.stage.phone>.down{top:var(--down-y);bottom:auto}
+.stage>.down{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));margin:0 auto;width:var(--btn-w,max-content);z-index:6}   /* as wide as Enter course */
+/* a phone held upright: */
+.stage.phone>.down{bottom:max(20px,calc(env(safe-area-inset-bottom) + 12px));width:var(--btn-w)}   /* low on the screen, as wide as Enter course */
 /* short screens (a phone turned sideways): the dock and Review & Contact share one centred row under the card */
 .stage.short>.dock{left:calc(50% - 92px)}
-.stage.short>.down{left:calc(50% + 39px);right:auto;top:var(--dock-y);bottom:auto;margin:-23px 0 0}
+.stage.short>.down{left:calc(50% + 39px);right:auto;top:var(--dock-y);bottom:auto;margin:-23px 0 0;width:max-content}
 
 /* no WebGL: the same room with flat glass cards side by side, each with its own button */
 .hub-flat{display:none}
@@ -1433,7 +1473,7 @@ html.i18n-wait body{visibility:hidden}
 .share-hub .lang-menu{left:0;right:auto}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="3cd891459ebf">
+<script data-i18n data-ver="a3857bfca977">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -1577,13 +1617,13 @@ html.i18n-wait body{visibility:hidden}
 <body>
 
 <div class="hubbar lg">
-<div class="maindock lg"><a class="back-main" href="https://nexusandhub.com/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg><span>Back to Main</span></a></div>
+<div class="maindock lg"><a class="back-main" href="https://nexusandhub.com/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg><span class="bm-l">Back to Main</span><span class="bm-s" aria-hidden="true">Main</span></a></div>
 <nav class="topdock lg" aria-label="Site menu">
   <a class="acct-link" id="accountLink" href="#account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.4" r="3.7"/><path d="M4.8 19.6c1.3-3.4 4.1-5.2 7.2-5.2s5.9 1.8 7.2 5.2"/></svg><span>Account</span></a>
   <span class="sep" aria-hidden="true"></span>
   <div class="theme-host" id="themeHost"></div>
   <span class="sep" aria-hidden="true"></span>
-  <a class="pricing" id="pricingLink" href="#pricing">Pricing</a>
+  <a class="pricing" id="pricingLink" href="#pricing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Pricing</span></a>
 </nav>
 <div class="langdock lg" id="langHost"></div>
 </div>
@@ -1620,7 +1660,7 @@ html.i18n-wait body{visibility:hidden}
         <a class="pill lg" href="https://www.instagram.com/zadig.cln/" target="_blank" rel="noopener noreferrer" title="@zadig.cln"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Instagram</span></a>
       </nav>
       <div class="hub-share"><button class="pill lg" type="button" id="hubShare"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.3 10.7l7.4-4M8.3 13.3l7.4 4"/></svg><span>Share with classmates</span></button><span class="hubmsg" id="hubMsg" aria-live="polite"></span></div>
-      <p class="updated">Last updated 12 November 2026</p>
+      <p class="updated">Last updated 13 November 2026</p>
     </footer>
     <div class="legal-foot" data-anim>
       <p class="official">A student project to help with revision. Not an official EDHEC website.</p>
@@ -1870,6 +1910,9 @@ html.i18n-wait body{visibility:hidden}
   const N = COURSES.length, PAD = 48, BTN_H = 48;
   const root = document.documentElement, stage = $('stage'), more = $('more'), pricing = $('pricing'), account = $('account'), software = $('software'), legal = $('legal'), cv = $('gl'), enterBtn = $('enterBtn'), live = $('live'), flatRow = $('flat');
   const reduce = RH.reduced;
+  // fluted glass behind the cards on both sides of the room, rings round the card on phones (asked on 13 November 2026):
+  // its reeds' width in px (half that on phones) and how strongly each bends the light behind it
+  const FLUTE = { w: 40, k: 0.6 };
   root.dataset.view = 'hub';
   // Pricing is closed to visitors while the user and partners work on it (asked on 2 November 2026): its link stays in
   // the bar but reads "Coming soon" and opens nothing, and #pricing shows the room. An address with
@@ -1904,7 +1947,7 @@ html.i18n-wait body{visibility:hidden}
   // A short screen (a phone turned sideways) gets a smaller card, a smaller title, and the dock and
   // Review & Contact side by side on one row under the card.
   // A phone held upright shows one wide, compact card at a time (its name only, as on bigger screens): the others wait
-  // just past the screen edges and slide in with a swipe. Review & Contact sits right under the dock, clear of the bottom corners.
+  // just past the screen edges and slide in with a swipe. Review & Contact sits low on the screen, as wide as Enter course.
   function geom() {
     const W = innerWidth, H = innerHeight, narrow = W < 700, short = H < 540 && W > H, phone = narrow && !short;
     const top = 14 + 44, T = short ? Math.max(40, Math.min(H * 0.12, 56)) : phone ? Math.min(Math.max(H * 0.12, 70), 112) : Math.min(Math.max(H * 0.15, 76), 160);
@@ -1930,6 +1973,7 @@ html.i18n-wait body{visibility:hidden}
     const st = stage.style;
     st.setProperty('--title-y', G.titleY + 'px'); st.setProperty('--title-fs', G.titleFs + 'px');
     st.setProperty('--dock-y', G.dockY + 'px'); st.setProperty('--down-y', G.downY + 'px'); st.setProperty('--cy', G.cy + 'px'); st.setProperty('--bp', G.bp + 'px');
+    root.style.setProperty('--btn-w', (G.Wb - 2 * G.bp) + 'px');   // the Enter course button: the phones' top bar and Review & Contact take its width
     st.setProperty('--wb', G.Wb + 'px'); st.setProperty('--hb', G.Hb + 'px'); st.setProperty('--gap', G.gap + 'px'); st.setProperty('--r', G.R + 'px');
     Object.assign($('hit').style, { left: (G.W - G.Wb) / 2 + 'px', top: (G.cy - G.Hb / 2) + 'px', width: G.Wb + 'px', height: G.Hb + 'px' });
   }
@@ -1999,7 +2043,7 @@ html.i18n-wait body{visibility:hidden}
   // ---------- WebGL ----------
   const FS_BODY = `
 uniform vec2 uRes; uniform float uDpr, uTs, uCy, uWb, uHb, uR, uX0, uSMax, uPitch, uN, uOff, uTime, uVel, uPad, uDay, uMix, uDis, uPop;
-uniform vec2 uCell, uAtlas, uPopC; uniform sampler2D uTexN, uTexD; uniform vec3 uRoom, uGlow;
+uniform vec2 uCell, uAtlas, uPopC; uniform sampler2D uTexN, uTexD; uniform vec3 uRoom, uGlow, uFl; uniform float uRing;
 float baseLod;
 float slotX(vec2 s, out float i){ float x = s.x + uOff; float k = floor((x + uPitch*0.5)/uPitch); i = mod(k, uN); return x - k*uPitch; }
 float boxSd(float lx, float ly){ vec2 q = abs(vec2(lx, ly)) - vec2(uWb, uHb)*0.5 + uR; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uR; }
@@ -2017,9 +2061,34 @@ vec4 strip(vec2 s, float bias, float aa){
   float cov = clamp(0.5 - boxSd(lx, s.y)/aa, 0.0, 1.0);
   return tint(c/uAtlas, baseLod + bias)*cov;
 }
+// how far q is out into the reeds, in px, and how far they reach: straight reeds from uFl.x off the middle on both sides,
+// or (uRing, phones held upright, with no room beside the card) rings that follow the middle card's outline from uFl.x off it
+float flDist(vec2 q){ return uRing > 0.5 ? boxSd(q.x, q.y) - uFl.x : abs(q.x) - uFl.x; }
+float flSpan(){ return max(uRing > 0.5 ? max(uCy, uRes.y - uCy) - uHb*0.5 - uFl.x : uRes.x*0.5 - uFl.x, 1.0); }
+float hash(vec2 v){ return fract(sin(dot(v, vec2(12.9898, 78.233)))*43758.5453); }
+// how much light is behind the reeds at q: none where they start, full at the screen's edge, its edge a slow wave
+float lightAt(vec2 q){
+  float side = uRing > 0.5 ? q.x/uRes.x : q.x < 0.0 ? -1.0 : 1.0;   // rings run across the middle: no seam there
+  float o = clamp(flDist(q)/flSpan(), 0.0, 1.0);
+  float y = q.y/uRes.y;
+  float wave = sin(y*3.4 + o*2.6 + uTime*0.22 + side*1.3) + 0.45*sin(y*7.3 - uTime*0.31 + o*4.0 - side);
+  return smoothstep(0.0, 0.8, o)*(0.3 + 0.7*smoothstep(-0.7, 0.9, wave));
+}
 void main(){
   vec2 fc = vec2(gl_FragCoord.x, uRes.y*uDpr - gl_FragCoord.y)/uDpr;
   vec2 p = fc - vec2(uRes.x*0.5, uCy);
+  // fluted glass behind the cards: reeds uFl.y wide (straight on both sides, or rings round the card on phones,
+  // see flDist), every one a small cylinder lens that mirrors and squeezes the room behind it (uFl.z: how strongly). They
+  // grow in over half their reach (fw), so the clear middle melts into them. fn points outward across the reeds; pb is
+  // where the room is seen through them.
+  vec2 pb = p, fn = vec2(p.x < 0.0 ? -1.0 : 1.0, 0.0); float fw = 0.0, ft = 0.0, lens = 0.0;
+  if (uFl.x > 0.0) {
+    float fe = flDist(p);
+    fw = smoothstep(0.0, max(uFl.y*2.5, flSpan()*0.5), fe);
+    ft = fract(max(fe, 0.0)/uFl.y) - 0.5;
+    if (uRing > 0.5) fn = normalize(vec2(flDist(p + vec2(1.0, 0.0)) - flDist(p - vec2(1.0, 0.0)), flDist(p + vec2(0.0, 1.0)) - flDist(p - vec2(0.0, 1.0))) + 1e-5);
+    lens = sin(3.14159*ft)*uFl.y*uFl.z*fw; pb -= fn*lens;
+  }
   float ax = abs(p.x), side = p.x < 0.0 ? -1.0 : 1.0;
   float span = max(uRes.x*0.5 - uX0, 1.0);
   float uu = max(ax - uX0, 0.0)/span, u = clamp(uu, 0.0, 1.0);
@@ -2034,6 +2103,7 @@ void main(){
   // uDis melts the whole room, the middle card included, when the reviews open
   float d = max(smoothstep(uX0 - gapW*0.5, uX0 + 36.0, ax), uDis);
   float w = (0.35*d + u*u + uDis*0.9)*(1.0 + uVel*1.4);
+  if (uFl.x > 0.0) w *= 0.4;   // with the reeds, the cards' liquid wobble is calmer
   s.x += (sin(p.y*0.021 + uTime*1.3 + p.x*0.004)*5.5 + sin(p.y*0.047 - uTime*1.9)*2.0)*w;
   s.y += sin(p.x*0.017 - uTime*0.9 + p.y*0.006)*4.5*w;
   // Enter course splash: a ring of liquid runs out from the click point across the room
@@ -2069,14 +2139,33 @@ void main(){
   float rim = (line*(0.2 + 0.55*lit) + inner*0.045)*(1.0 - uDis*0.6)*step(0.5, uTs);
   float shade = line*(1.0 - lit)*0.08*uDay*step(0.5, uTs);
   float caus = pow(0.5 + 0.5*sin(p.y*0.028 + sin(p.x*0.018 + uTime*0.8)*2.2 + uTime*0.6), 10.0)*u*0.05*col.a;
-  vec2 q = p/vec2(uRes.x*0.46, uRes.y*0.42);
+  vec2 q = pb/vec2(uRes.x*0.46, uRes.y*0.42);
   float glow = exp(-dot(q, q)*1.3);
-  vec3 bg = mix(uRoom, uGlow, glow*mix(0.36, 0.24, uDay));
+  vec3 bg = mix(uRoom, uGlow, glow*mix(0.36, 0.24, uDay)), bg0 = bg;
+  if (fw > 0.0) {
+    // behind the reeds: the course colour rises from the screen's edges and fades, duller and dimmer, towards the middle;
+    // each channel is seen through a slightly different lens (the rainbow fringes of real glass)
+    vec3 I = vec3(lightAt(pb + fn*lens*0.14), lightAt(pb), lightAt(pb - fn*lens*0.14));
+    float o = smoothstep(0.0, 1.0, clamp(flDist(p)/flSpan(), 0.0, 1.0));
+    vec3 grey = vec3(dot(uGlow, vec3(0.3, 0.59, 0.11)));
+    vec3 tone = mix(mix(grey, uGlow, 0.3 + 0.7*o), mix(uGlow, vec3(1.0), 0.3), I*I*0.7);
+    bg = mix(mix(bg, tone, I*0.95), mix(bg, mix(tone, vec3(1.0), 0.3), I*0.5), uDay);
+    // the reeds' own light: lit in their middle, darker at their sides, a fine bright line where two meet, a little grain
+    float prof = cos(3.14159*ft);
+    float hair = 1.0 - smoothstep(0.0, 1.3, (0.5 - abs(ft))*uFl.y);
+    float spec = pow(clamp(1.0 - abs(ft + 0.18*fn.x)*3.0, 0.0, 1.0), 4.0);
+    bg *= mix(1.0, mix(0.42 + 0.72*prof, 0.84 + 0.2*prof, uDay), fw);
+    bg += fw*(hair*mix(0.08, 0.12, uDay) + spec*mix(0.05, 0.08, uDay)*(0.4 + I.g)) + (hash(fc) - 0.5)*0.035*fw;
+  }
+  if (uFl.x > 0.0) {   // with the reeds: the glass cards less see-through, and the reeds' light kept out from behind them
+    float a2 = min(1.0, col.a*1.3); col.rgb *= a2/max(col.a, 1e-3); col.a = a2;
+    bg = mix(bg, bg0, clamp(col.a*1.5, 0.0, 1.0));
+  }
   vec3 outc = bg*(1.0 - col.a) + col.rgb + vec3(rim + caus - shade + popLight);
   outc = mix(outc, uRoom, uDis*0.55);
   FRAG = vec4(outc, 1.0);
 }`;
-  const UNIFORMS = ['uRes', 'uDpr', 'uTs', 'uCy', 'uWb', 'uHb', 'uR', 'uX0', 'uSMax', 'uPitch', 'uN', 'uOff', 'uTime', 'uVel', 'uPad', 'uDay', 'uMix', 'uDis', 'uPop', 'uPopC', 'uCell', 'uAtlas', 'uTexN', 'uTexD', 'uRoom', 'uGlow'];
+  const UNIFORMS = ['uRes', 'uDpr', 'uTs', 'uCy', 'uWb', 'uHb', 'uR', 'uX0', 'uSMax', 'uPitch', 'uN', 'uOff', 'uTime', 'uVel', 'uPad', 'uDay', 'uMix', 'uDis', 'uPop', 'uPopC', 'uCell', 'uAtlas', 'uTexN', 'uTexD', 'uRoom', 'uGlow', 'uFl', 'uRing'];
   const atlases = { night: document.createElement('canvas'), day: document.createElement('canvas') };
   let gl = null, U = {}, texs = null, ready = false, atlasTs = 1;
 
@@ -2150,6 +2239,8 @@ void main(){
     gl.uniform2f(U.uRes, G.W, G.H); gl.uniform1f(U.uDpr, cv.width / G.W);
     gl.uniform1f(U.uCy, G.cy); gl.uniform1f(U.uWb, G.Wb); gl.uniform1f(U.uHb, G.Hb); gl.uniform1f(U.uR, G.R); gl.uniform1f(U.uX0, G.x0);
     gl.uniform1f(U.uSMax, G.sMax); gl.uniform1f(U.uPitch, G.pitch); gl.uniform1f(U.uN, N);
+    gl.uniform3f(U.uFl, G.phone ? 6 : G.Wb / 2 + G.gap / 2, FLUTE.w * (G.phone ? 0.45 : 1), FLUTE.k);
+    gl.uniform1f(U.uRing, G.phone ? 1 : 0);   // a phone has no room beside its card: there the reeds ring it
   }
 
   // ---------- no WebGL: flat glass cards ----------
@@ -2736,6 +2827,33 @@ void main(){
   });
   RH.mountThemeControl($('themeHost'));
   RH.mountLangControl($('langHost'));
+  // Back to Main takes the width of English / French, whatever the language and the screen (not in the phones' capsule)
+  {
+    const lang = $('langHost'), main = document.querySelector('.maindock'), capsule = matchMedia('(max-width:699px)');
+    const fit = () => { main.style.width = capsule.matches ? '' : lang.offsetWidth + 'px'; };
+    if (main && window.ResizeObserver) new ResizeObserver(fit).observe(lang);
+    capsule.addEventListener('change', fit); fit();
+    // the middle of the top bar takes the width of Enter course too (the phones' capsule does in hub.css), dropping words
+    // until its controls fit (.tight: Night / Day as icons, .tighter: Account and Pricing too); when they never do, it keeps its own width
+    const bar = document.querySelector('.topdock');
+    const fitBar = () => {
+      bar.classList.remove('tight', 'tighter'); bar.style.width = '';
+      if (capsule.matches || !G) return;
+      bar.style.width = (G.Wb - 2 * G.bp) + 'px';
+      // too narrow: the bar overflows, or Account's or Pricing's words overflow their equal cells
+      // a word fits when it, the icon (18 px) and the gap (8 px) leave 2 px of air each side in its cell; layout widths,
+      // not screen ones, since the page's arrival animation moves the bar while this runs
+      const spills = e => { const t = e.querySelector('span'); return t.offsetWidth > 1 && t.offsetWidth + 18 + 8 + 4 > e.clientWidth; };
+      const over = () => bar.scrollWidth > bar.clientWidth + 1 || spills($('accountLink')) || spills($('pricingLink'));
+      for (const c of ['tight', 'tighter']) { if (!over()) break; bar.classList.add(c); }
+      if (over()) { bar.classList.remove('tight', 'tighter'); bar.style.width = ''; }
+    };
+    if (window.ResizeObserver) { const ro = new ResizeObserver(() => requestAnimationFrame(fitBar)); [...bar.children].forEach(k => ro.observe(k)); }
+    addEventListener('resize', () => setTimeout(fitBar, 160)); capsule.addEventListener('change', fitBar); fitBar();   // after place() (120 ms)
+    // again once the fonts and the translation are in: the words' widths change then
+    if (document.fonts) document.fonts.ready.then(fitBar);
+    addEventListener('load', fitBar); addEventListener('i18n:ready', fitBar);
+  }
 
   // ---------- render loop: follows the screen's refresh rate; sleeps once the room is still or melted ----------
   const K = 46, C = 2 * Math.sqrt(K), NROOM = unit(MOODS.night.room), DROOM = unit(MOODS.day.room);

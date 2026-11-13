@@ -158,6 +158,9 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
 :where(.rh) .seg[role="radiogroup"]{position:relative;box-shadow:none;display:grid;grid-template-columns:1fr 1fr;flex-wrap:nowrap;gap:0;padding:0;border:0;border-radius:var(--r-pill);background:none}
 :where(.rh) .seg[role="radiogroup"] .thumb{position:absolute;inset:0 auto 0 0;width:50%;border-radius:var(--r-pill);background:var(--ink);transition:transform var(--dur-3) var(--ease)}
 :where(.rh) .seg[role="radiogroup"]:is(.is-day,.is-2) .thumb{transform:translateX(100%)}
+:where(.rh) .seg.mode{touch-action:pan-y}   /* Night / Day: its thumb can be slid sideways (base.js) */
+:where(.rh) .seg.mode.sliding{cursor:grabbing}
+:where(.rh) .seg.mode.sliding .thumb{transition:none}
 /* English / French: the full names, or EN / FR where room is short */
 :where(.rh) .seg.lang .ln-s{display:none}
 @media (max-width:600px){:where(.rh) .seg.lang .ln-l{display:none}:where(.rh) .seg.lang .ln-s{display:inline}}

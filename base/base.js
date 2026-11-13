@@ -39,7 +39,7 @@
   const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
   function mountThemeControl(host) {
     const seg = document.createElement('div');
-    seg.className = 'seg'; seg.setAttribute('role', 'radiogroup'); seg.setAttribute('aria-label', 'Theme');
+    seg.className = 'seg mode'; seg.setAttribute('role', 'radiogroup'); seg.setAttribute('aria-label', 'Theme');
     seg.innerHTML = '<span class="thumb" aria-hidden="true"></span>' +
       `<button type="button" role="radio" data-mood="night" aria-label="Night">${MOON}<span class="seg-t">Night</span></button>` +
       `<button type="button" role="radio" data-mood="day" aria-label="Day">${SUN}<span class="seg-t">Day</span></button>`;
@@ -49,7 +49,24 @@
       seg.classList.toggle('is-day', m === 'day');
       btns.forEach(b => b.setAttribute('aria-checked', b.dataset.mood === m ? 'true' : 'false'));
     };
-    seg.addEventListener('click', e => { const b = e.target.closest('button[data-mood]'); if (b) theme.set(b.dataset.mood); });
+    // the thumb can also be slid: drag across the control and the mood follows the thumb as it crosses the middle
+    const thumb = seg.querySelector('.thumb');
+    let drag = null, slid = false;
+    seg.addEventListener('pointerdown', e => { if (!e.button) drag = { x: e.clientX, half: seg.offsetWidth / 2, from: mood() === 'day' ? 1 : 0, moved: false }; });
+    seg.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (!drag.moved) { if (Math.abs(dx) < 4) return; drag.moved = true; seg.classList.add('sliding'); try { seg.setPointerCapture(e.pointerId); } catch (_) {} }
+      const t = Math.max(0, Math.min(1, drag.from + dx / drag.half));
+      thumb.style.transform = `translateX(${t * 100}%)`;
+      const m = t > 0.5 ? 'day' : 'night'; if (m !== mood()) theme.set(m);
+    });
+    const end = () => { if (!drag) return; slid = drag.moved; drag = null; seg.classList.remove('sliding'); thumb.style.transform = ''; };
+    seg.addEventListener('pointerup', end); seg.addEventListener('pointercancel', end);
+    seg.addEventListener('click', e => {
+      if (slid) { slid = false; return; }   // the slide already chose
+      const b = e.target.closest('button[data-mood]'); if (b) theme.set(b.dataset.mood);
+    });
     seg.addEventListener('keydown', e => {
       const m = e.key === 'ArrowLeft' ? 'night' : e.key === 'ArrowRight' ? 'day' : null;
       if (!m) return;

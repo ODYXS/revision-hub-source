@@ -672,9 +672,15 @@ async def hub_pricing_closed(b, errs):
 async def hub_back_to_main(b, errs):
     p = await page(b, 1280); await p.goto(BASE); await p.wait_for_timeout(900)
     r = await p.evaluate("""(() => { const d = document.querySelector('.topdock'), kids = [...d.children].filter(e => !e.classList.contains('sep')), bm = document.querySelector('.back-main');
-        return [!!bm.closest('.maindock'), Math.round(bm.getBoundingClientRect().left) <= 24, kids.indexOf(d.querySelector('.acct-link')), bm.textContent.trim(), bm.tagName, bm.getAttribute('href'), bm.target]; })()""")
+        return [!!bm.closest('.maindock'), Math.round(bm.getBoundingClientRect().left) <= 24, kids.indexOf(d.querySelector('.acct-link')), bm.querySelector('.bm-l').textContent.trim(), bm.tagName, bm.getAttribute('href'), bm.target]; })()""")
     ok(r == [True, True, 0, 'Back to Main', 'A', 'https://nexusandhub.com/', ''], f'hub: "Back to Main" in the top-left corner, a link to the main page (MAIN_PAGE_URL), Account first in the top bar {r}')
     await p.route('https://nexusandhub.com/**', lambda route: route.fulfill(body='the main page', content_type='text/html'))   # the test never leaves the machine
+    for w, lang in ((1280, 'en'), (1280, 'fr'), (800, 'en'), (800, 'fr')):   # the two corners always match
+        q = await page(b, w); await q.goto(BASE + '?lang=' + lang); await q.wait_for_timeout(900)
+        m, l = await q.evaluate("[document.querySelector('.maindock').offsetWidth, document.querySelector('.langdock').offsetWidth]")
+        fits = await q.evaluate("(a => a.scrollWidth <= a.clientWidth + 1)(document.querySelector('.back-main'))")
+        ok(m == l and fits, f'hub {w} px {lang}: Back to Main is as wide as English / French ({m} / {l}), its name fits')
+        await q.context.close()
     await p.click('.maindock .back-main'); await p.wait_for_timeout(600)
     ok(p.url == 'https://nexusandhub.com/' and len(p.context.pages) == 1, f'hub: Back to Main opens the main page in the same tab {p.url}')
     await p.context.close()
@@ -684,14 +690,15 @@ BAR_BUTTONS = """(() => { const a = document.querySelector('.acct-link').getBoun
     return [a.left, Math.min(a.top, b.top), b.right, Math.max(a.bottom, b.bottom)]; })()"""
 
 # phones: Back to Main, Account, Night / Day, Pricing and EN / FR on one bar with one gap between them; one card on the screen
-# (its neighbours start past the edges); Review & Contact right under the dock, clear of the bottom corners
+# (its neighbours start past the edges); Review & Contact low on the screen; the bar and Review & Contact as wide as Enter course
 PHONE_HUB = """(() => { const R = s => document.querySelector(s).getBoundingClientRect(), t = R('.hubbar'), row = ['.back-main', '.acct-link', '.topdock .seg', '.pricing', '.langdock .seg'].map(R),
     card = R('#hit'), d = R('.stage>.dock'), dn = R('#down'), gap = parseFloat(document.getElementById('stage').style.getPropertyValue('--gap')), gaps = row.slice(1).map((x, i) => x.left - row[i].right);
   return { oneBar: row.every(x => Math.abs(x.top + x.height / 2 - (t.top + t.height / 2)) < 2 && x.left >= t.left && x.right <= t.right),
-           evenGaps: Math.min(...gaps) >= 8 && Math.max(...gaps) - Math.min(...gaps) <= 2,
+           evenGaps: Math.min(...gaps) >= (innerWidth < 375 ? 6 : 8) && Math.max(...gaps) - Math.min(...gaps) <= 2,   // the smallest phones: a tighter bar, as wide as Enter course
            fits: t.left >= 0 && t.right <= innerWidth && document.documentElement.scrollWidth <= innerWidth,
            oneCard: card.left >= 16 && innerWidth / 2 + card.width / 2 + gap >= innerWidth + 16, compact: card.height < card.width,
-           down: dn.top >= d.bottom && dn.top - d.bottom <= 20 && innerHeight - dn.bottom >= 64 }; })()"""
+           down: dn.top >= d.bottom + 12 && innerHeight - dn.bottom >= 12 && innerHeight - dn.bottom <= 40,
+           asWide: [t, dn].every(x => Math.abs(x.width - (card.width - 2 * parseFloat(document.getElementById('stage').style.getPropertyValue('--bp')))) <= 1.5) }; })()"""
 
 async def hub_phone_layout(b, errs):
     for w, hgt in ((390, 844), (360, 740), (360, 640)):

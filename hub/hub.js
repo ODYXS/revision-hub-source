@@ -22,6 +22,9 @@
   const N = COURSES.length, PAD = 48, BTN_H = 48;
   const root = document.documentElement, stage = $('stage'), more = $('more'), pricing = $('pricing'), account = $('account'), software = $('software'), legal = $('legal'), cv = $('gl'), enterBtn = $('enterBtn'), live = $('live'), flatRow = $('flat');
   const reduce = RH.reduced;
+  // fluted glass behind the cards on both sides of the room, rings round the card on phones (asked on 13 November 2026):
+  // its reeds' width in px (half that on phones) and how strongly each bends the light behind it
+  const FLUTE = { w: 40, k: 0.6 };
   root.dataset.view = 'hub';
   // Pricing is closed to visitors while the user and partners work on it (asked on 2 November 2026): its link stays in
   // the bar but reads "Coming soon" and opens nothing, and #pricing shows the room. An address with
@@ -56,7 +59,7 @@
   // A short screen (a phone turned sideways) gets a smaller card, a smaller title, and the dock and
   // Review & Contact side by side on one row under the card.
   // A phone held upright shows one wide, compact card at a time (its name only, as on bigger screens): the others wait
-  // just past the screen edges and slide in with a swipe. Review & Contact sits right under the dock, clear of the bottom corners.
+  // just past the screen edges and slide in with a swipe. Review & Contact sits low on the screen, as wide as Enter course.
   function geom() {
     const W = innerWidth, H = innerHeight, narrow = W < 700, short = H < 540 && W > H, phone = narrow && !short;
     const top = 14 + 44, T = short ? Math.max(40, Math.min(H * 0.12, 56)) : phone ? Math.min(Math.max(H * 0.12, 70), 112) : Math.min(Math.max(H * 0.15, 76), 160);
@@ -82,6 +85,7 @@
     const st = stage.style;
     st.setProperty('--title-y', G.titleY + 'px'); st.setProperty('--title-fs', G.titleFs + 'px');
     st.setProperty('--dock-y', G.dockY + 'px'); st.setProperty('--down-y', G.downY + 'px'); st.setProperty('--cy', G.cy + 'px'); st.setProperty('--bp', G.bp + 'px');
+    root.style.setProperty('--btn-w', (G.Wb - 2 * G.bp) + 'px');   // the Enter course button: the phones' top bar and Review & Contact take its width
     st.setProperty('--wb', G.Wb + 'px'); st.setProperty('--hb', G.Hb + 'px'); st.setProperty('--gap', G.gap + 'px'); st.setProperty('--r', G.R + 'px');
     Object.assign($('hit').style, { left: (G.W - G.Wb) / 2 + 'px', top: (G.cy - G.Hb / 2) + 'px', width: G.Wb + 'px', height: G.Hb + 'px' });
   }
@@ -151,7 +155,7 @@
   // ---------- WebGL ----------
   const FS_BODY = `
 uniform vec2 uRes; uniform float uDpr, uTs, uCy, uWb, uHb, uR, uX0, uSMax, uPitch, uN, uOff, uTime, uVel, uPad, uDay, uMix, uDis, uPop;
-uniform vec2 uCell, uAtlas, uPopC; uniform sampler2D uTexN, uTexD; uniform vec3 uRoom, uGlow;
+uniform vec2 uCell, uAtlas, uPopC; uniform sampler2D uTexN, uTexD; uniform vec3 uRoom, uGlow, uFl; uniform float uRing;
 float baseLod;
 float slotX(vec2 s, out float i){ float x = s.x + uOff; float k = floor((x + uPitch*0.5)/uPitch); i = mod(k, uN); return x - k*uPitch; }
 float boxSd(float lx, float ly){ vec2 q = abs(vec2(lx, ly)) - vec2(uWb, uHb)*0.5 + uR; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uR; }
@@ -169,9 +173,34 @@ vec4 strip(vec2 s, float bias, float aa){
   float cov = clamp(0.5 - boxSd(lx, s.y)/aa, 0.0, 1.0);
   return tint(c/uAtlas, baseLod + bias)*cov;
 }
+// how far q is out into the reeds, in px, and how far they reach: straight reeds from uFl.x off the middle on both sides,
+// or (uRing, phones held upright, with no room beside the card) rings that follow the middle card's outline from uFl.x off it
+float flDist(vec2 q){ return uRing > 0.5 ? boxSd(q.x, q.y) - uFl.x : abs(q.x) - uFl.x; }
+float flSpan(){ return max(uRing > 0.5 ? max(uCy, uRes.y - uCy) - uHb*0.5 - uFl.x : uRes.x*0.5 - uFl.x, 1.0); }
+float hash(vec2 v){ return fract(sin(dot(v, vec2(12.9898, 78.233)))*43758.5453); }
+// how much light is behind the reeds at q: none where they start, full at the screen's edge, its edge a slow wave
+float lightAt(vec2 q){
+  float side = uRing > 0.5 ? q.x/uRes.x : q.x < 0.0 ? -1.0 : 1.0;   // rings run across the middle: no seam there
+  float o = clamp(flDist(q)/flSpan(), 0.0, 1.0);
+  float y = q.y/uRes.y;
+  float wave = sin(y*3.4 + o*2.6 + uTime*0.22 + side*1.3) + 0.45*sin(y*7.3 - uTime*0.31 + o*4.0 - side);
+  return smoothstep(0.0, 0.8, o)*(0.3 + 0.7*smoothstep(-0.7, 0.9, wave));
+}
 void main(){
   vec2 fc = vec2(gl_FragCoord.x, uRes.y*uDpr - gl_FragCoord.y)/uDpr;
   vec2 p = fc - vec2(uRes.x*0.5, uCy);
+  // fluted glass behind the cards: reeds uFl.y wide (straight on both sides, or rings round the card on phones,
+  // see flDist), every one a small cylinder lens that mirrors and squeezes the room behind it (uFl.z: how strongly). They
+  // grow in over half their reach (fw), so the clear middle melts into them. fn points outward across the reeds; pb is
+  // where the room is seen through them.
+  vec2 pb = p, fn = vec2(p.x < 0.0 ? -1.0 : 1.0, 0.0); float fw = 0.0, ft = 0.0, lens = 0.0;
+  if (uFl.x > 0.0) {
+    float fe = flDist(p);
+    fw = smoothstep(0.0, max(uFl.y*2.5, flSpan()*0.5), fe);
+    ft = fract(max(fe, 0.0)/uFl.y) - 0.5;
+    if (uRing > 0.5) fn = normalize(vec2(flDist(p + vec2(1.0, 0.0)) - flDist(p - vec2(1.0, 0.0)), flDist(p + vec2(0.0, 1.0)) - flDist(p - vec2(0.0, 1.0))) + 1e-5);
+    lens = sin(3.14159*ft)*uFl.y*uFl.z*fw; pb -= fn*lens;
+  }
   float ax = abs(p.x), side = p.x < 0.0 ? -1.0 : 1.0;
   float span = max(uRes.x*0.5 - uX0, 1.0);
   float uu = max(ax - uX0, 0.0)/span, u = clamp(uu, 0.0, 1.0);
@@ -186,6 +215,7 @@ void main(){
   // uDis melts the whole room, the middle card included, when the reviews open
   float d = max(smoothstep(uX0 - gapW*0.5, uX0 + 36.0, ax), uDis);
   float w = (0.35*d + u*u + uDis*0.9)*(1.0 + uVel*1.4);
+  if (uFl.x > 0.0) w *= 0.4;   // with the reeds, the cards' liquid wobble is calmer
   s.x += (sin(p.y*0.021 + uTime*1.3 + p.x*0.004)*5.5 + sin(p.y*0.047 - uTime*1.9)*2.0)*w;
   s.y += sin(p.x*0.017 - uTime*0.9 + p.y*0.006)*4.5*w;
   // Enter course splash: a ring of liquid runs out from the click point across the room
@@ -221,14 +251,33 @@ void main(){
   float rim = (line*(0.2 + 0.55*lit) + inner*0.045)*(1.0 - uDis*0.6)*step(0.5, uTs);
   float shade = line*(1.0 - lit)*0.08*uDay*step(0.5, uTs);
   float caus = pow(0.5 + 0.5*sin(p.y*0.028 + sin(p.x*0.018 + uTime*0.8)*2.2 + uTime*0.6), 10.0)*u*0.05*col.a;
-  vec2 q = p/vec2(uRes.x*0.46, uRes.y*0.42);
+  vec2 q = pb/vec2(uRes.x*0.46, uRes.y*0.42);
   float glow = exp(-dot(q, q)*1.3);
-  vec3 bg = mix(uRoom, uGlow, glow*mix(0.36, 0.24, uDay));
+  vec3 bg = mix(uRoom, uGlow, glow*mix(0.36, 0.24, uDay)), bg0 = bg;
+  if (fw > 0.0) {
+    // behind the reeds: the course colour rises from the screen's edges and fades, duller and dimmer, towards the middle;
+    // each channel is seen through a slightly different lens (the rainbow fringes of real glass)
+    vec3 I = vec3(lightAt(pb + fn*lens*0.14), lightAt(pb), lightAt(pb - fn*lens*0.14));
+    float o = smoothstep(0.0, 1.0, clamp(flDist(p)/flSpan(), 0.0, 1.0));
+    vec3 grey = vec3(dot(uGlow, vec3(0.3, 0.59, 0.11)));
+    vec3 tone = mix(mix(grey, uGlow, 0.3 + 0.7*o), mix(uGlow, vec3(1.0), 0.3), I*I*0.7);
+    bg = mix(mix(bg, tone, I*0.95), mix(bg, mix(tone, vec3(1.0), 0.3), I*0.5), uDay);
+    // the reeds' own light: lit in their middle, darker at their sides, a fine bright line where two meet, a little grain
+    float prof = cos(3.14159*ft);
+    float hair = 1.0 - smoothstep(0.0, 1.3, (0.5 - abs(ft))*uFl.y);
+    float spec = pow(clamp(1.0 - abs(ft + 0.18*fn.x)*3.0, 0.0, 1.0), 4.0);
+    bg *= mix(1.0, mix(0.42 + 0.72*prof, 0.84 + 0.2*prof, uDay), fw);
+    bg += fw*(hair*mix(0.08, 0.12, uDay) + spec*mix(0.05, 0.08, uDay)*(0.4 + I.g)) + (hash(fc) - 0.5)*0.035*fw;
+  }
+  if (uFl.x > 0.0) {   // with the reeds: the glass cards less see-through, and the reeds' light kept out from behind them
+    float a2 = min(1.0, col.a*1.3); col.rgb *= a2/max(col.a, 1e-3); col.a = a2;
+    bg = mix(bg, bg0, clamp(col.a*1.5, 0.0, 1.0));
+  }
   vec3 outc = bg*(1.0 - col.a) + col.rgb + vec3(rim + caus - shade + popLight);
   outc = mix(outc, uRoom, uDis*0.55);
   FRAG = vec4(outc, 1.0);
 }`;
-  const UNIFORMS = ['uRes', 'uDpr', 'uTs', 'uCy', 'uWb', 'uHb', 'uR', 'uX0', 'uSMax', 'uPitch', 'uN', 'uOff', 'uTime', 'uVel', 'uPad', 'uDay', 'uMix', 'uDis', 'uPop', 'uPopC', 'uCell', 'uAtlas', 'uTexN', 'uTexD', 'uRoom', 'uGlow'];
+  const UNIFORMS = ['uRes', 'uDpr', 'uTs', 'uCy', 'uWb', 'uHb', 'uR', 'uX0', 'uSMax', 'uPitch', 'uN', 'uOff', 'uTime', 'uVel', 'uPad', 'uDay', 'uMix', 'uDis', 'uPop', 'uPopC', 'uCell', 'uAtlas', 'uTexN', 'uTexD', 'uRoom', 'uGlow', 'uFl', 'uRing'];
   const atlases = { night: document.createElement('canvas'), day: document.createElement('canvas') };
   let gl = null, U = {}, texs = null, ready = false, atlasTs = 1;
 
@@ -302,6 +351,8 @@ void main(){
     gl.uniform2f(U.uRes, G.W, G.H); gl.uniform1f(U.uDpr, cv.width / G.W);
     gl.uniform1f(U.uCy, G.cy); gl.uniform1f(U.uWb, G.Wb); gl.uniform1f(U.uHb, G.Hb); gl.uniform1f(U.uR, G.R); gl.uniform1f(U.uX0, G.x0);
     gl.uniform1f(U.uSMax, G.sMax); gl.uniform1f(U.uPitch, G.pitch); gl.uniform1f(U.uN, N);
+    gl.uniform3f(U.uFl, G.phone ? 6 : G.Wb / 2 + G.gap / 2, FLUTE.w * (G.phone ? 0.45 : 1), FLUTE.k);
+    gl.uniform1f(U.uRing, G.phone ? 1 : 0);   // a phone has no room beside its card: there the reeds ring it
   }
 
   // ---------- no WebGL: flat glass cards ----------
@@ -888,6 +939,33 @@ void main(){
   });
   RH.mountThemeControl($('themeHost'));
   RH.mountLangControl($('langHost'));
+  // Back to Main takes the width of English / French, whatever the language and the screen (not in the phones' capsule)
+  {
+    const lang = $('langHost'), main = document.querySelector('.maindock'), capsule = matchMedia('(max-width:699px)');
+    const fit = () => { main.style.width = capsule.matches ? '' : lang.offsetWidth + 'px'; };
+    if (main && window.ResizeObserver) new ResizeObserver(fit).observe(lang);
+    capsule.addEventListener('change', fit); fit();
+    // the middle of the top bar takes the width of Enter course too (the phones' capsule does in hub.css), dropping words
+    // until its controls fit (.tight: Night / Day as icons, .tighter: Account and Pricing too); when they never do, it keeps its own width
+    const bar = document.querySelector('.topdock');
+    const fitBar = () => {
+      bar.classList.remove('tight', 'tighter'); bar.style.width = '';
+      if (capsule.matches || !G) return;
+      bar.style.width = (G.Wb - 2 * G.bp) + 'px';
+      // too narrow: the bar overflows, or Account's or Pricing's words overflow their equal cells
+      // a word fits when it, the icon (18 px) and the gap (8 px) leave 2 px of air each side in its cell; layout widths,
+      // not screen ones, since the page's arrival animation moves the bar while this runs
+      const spills = e => { const t = e.querySelector('span'); return t.offsetWidth > 1 && t.offsetWidth + 18 + 8 + 4 > e.clientWidth; };
+      const over = () => bar.scrollWidth > bar.clientWidth + 1 || spills($('accountLink')) || spills($('pricingLink'));
+      for (const c of ['tight', 'tighter']) { if (!over()) break; bar.classList.add(c); }
+      if (over()) { bar.classList.remove('tight', 'tighter'); bar.style.width = ''; }
+    };
+    if (window.ResizeObserver) { const ro = new ResizeObserver(() => requestAnimationFrame(fitBar)); [...bar.children].forEach(k => ro.observe(k)); }
+    addEventListener('resize', () => setTimeout(fitBar, 160)); capsule.addEventListener('change', fitBar); fitBar();   // after place() (120 ms)
+    // again once the fonts and the translation are in: the words' widths change then
+    if (document.fonts) document.fonts.ready.then(fitBar);
+    addEventListener('load', fitBar); addEventListener('i18n:ready', fitBar);
+  }
 
   // ---------- render loop: follows the screen's refresh rate; sleeps once the room is still or melted ----------
   const K = 46, C = 2 * Math.sqrt(K), NROOM = unit(MOODS.night.room), DROOM = unit(MOODS.day.room);

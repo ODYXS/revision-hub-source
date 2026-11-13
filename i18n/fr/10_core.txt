@@ -27,6 +27,7 @@ Review & Contact||Avis et contact
 Reviews and contact||Avis et contact
 Back to Course||Retour aux cours
 Back to Main||Retour à l'accueil
+Main||Accueil
 Site menu||Menu du site
 Pricing||Tarifs
 Always up to date||Toujours à jour

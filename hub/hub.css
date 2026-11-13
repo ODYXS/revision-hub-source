@@ -7,7 +7,13 @@ button,a{font:inherit;color:inherit}
 /* Account, Night / Day and Pricing: one dock shared by every view; Back to Main in the top-left corner, English / French
    in the top-right corner */
 .topdock{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:var(--sp-1);padding:4px;border-radius:var(--r-pill);
-  width:max-content;white-space:nowrap}   /* left:50% leaves it half the screen to size itself in: it takes its own width */
+  width:max-content;white-space:nowrap;box-sizing:border-box;justify-content:space-between}   /* left:50% leaves it half the screen to size itself in: it takes its own width */
+/* hub.js gives it the width of the card's Enter course button when its controls fit there: first without the words Night
+   and Day (.tight), then Account and Pricing as their icons alone (.tighter); if they still don't, it keeps its own width */
+.topdock.tight .seg-t{display:none}
+.topdock.tight .seg[role="radiogroup"] button{padding:7px 10px}
+.topdock.tighter :is(.acct-link,.pricing){padding-inline:var(--sp-2);gap:0}
+.topdock.tighter :is(.acct-link,.pricing) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .theme-host{display:contents}
 .topdock .seg{z-index:3}
 .sep{position:relative;z-index:3;width:1px;height:20px;background:color-mix(in oklab, var(--ink) 18%, transparent);margin:0 2px}
@@ -20,16 +26,23 @@ button,a{font:inherit;color:inherit}
 :is(.langdock,.maindock){position:fixed;top:max(14px,env(safe-area-inset-top));z-index:30;padding:4px;border-radius:var(--r-pill);
   background:color-mix(in oklab, var(--room) 62%, transparent)}   /* they sit over the bright edge of the side cards */
 .langdock{right:max(16px,env(safe-area-inset-right))}
-.maindock{left:max(16px,env(safe-area-inset-left))}
-:is(.acct-link,.back-main){gap:var(--sp-2);padding-left:11px}
-:is(.acct-link,.back-main) svg{width:var(--ic-md);height:var(--ic-md);flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.maindock{left:max(16px,env(safe-area-inset-left));box-sizing:border-box}
+:is(.acct-link,.back-main,.pricing){gap:var(--sp-2);padding-left:11px}
+.pricing{flex-direction:row-reverse;padding:7px 11px 7px 14px}   /* its icon after its word, mirroring Account (not in the phones' capsule) */
+/* Back to Main is always as wide as English / French beside it (hub.js sets the dock's width), so the two corners match;
+   under 900 px, where English / French become EN / FR, it says Main */
+.maindock .back-main{justify-content:center;width:100%;box-sizing:border-box;padding-inline:var(--sp-2)}
+.back-main .bm-s{display:none}
+:is(.acct-link,.back-main,.pricing) svg{width:var(--ic-md);height:var(--ic-md);flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 :is([data-view="pricing"] .pricing,[data-view="account"] .acct-link){background-color:color-mix(in oklab, var(--accent) 22%, transparent)}   /* the view that is open */
 .langdock .seg{z-index:3}
 /* on a computer the dock is a grid: Account and Pricing take equal cells either side of Night / Day, so the switch sits at the exact
    middle of a dock that is itself centred on the page, and the two sides weigh the same (the icon on one, the words on both) */
+/* at every width (the phones' capsule aside): Account and Pricing take two equal cells whatever their words (minmax(0, 1fr):
+   the wider one does not take more), each centred in its own, with Night / Day between them */
+.topdock{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto minmax(0,1fr);align-items:center}
+.topdock>:is(.acct-link,.pricing){justify-content:center}
 @media (min-width:900px){   /* below it the French words and the icons leave no room to spare */
-  .topdock{display:grid;grid-template-columns:1fr auto auto auto 1fr;align-items:center}
-  .topdock>:is(.acct-link,.pricing){justify-content:center}
   .topdock>.acct-link{padding-inline:var(--sp-4)}
   .topdock>.pricing{padding-inline:var(--sp-4)}
 }
@@ -40,25 +53,32 @@ button,a{font:inherit;color:inherit}
   .topdock .seg[role="radiogroup"] button{padding:7px 10px}
   .langdock .seg.lang .ln-l{display:none}
   .langdock .seg.lang .ln-s{display:inline}
+  .back-main .bm-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* still its full name */
+  .back-main .bm-s{display:inline}
 }
 /* the three docks stand on their own; on phones .hubbar gathers them into one capsule */
 .hubbar{display:contents}
 .hubbar::before{content:none}
-/* phones (under 700 px, the hub's phone layout): one capsule in the middle, as wide as what it holds. Every control is
-   34 px tall, the icons and the two switches' options 34 px wide, with a hairline between each (as in the top bar on a
-   computer). Back to Main and Account keep their icons */
+/* phones (under 700 px, the hub's phone layout): one capsule in the middle, as wide as the card's Enter course button
+   (--btn-w, hub.js), or as wide as what it holds if that is more. Its controls and the hairlines between them spread
+   evenly across it, at least 4 px apart; every control is --cs tall, the icons and the two switches' options --cs wide.
+   Back to Main and Account keep their icons */
 @media (max-width:699px){
-  .hubbar{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;
-    width:max-content;max-width:calc(100% - 20px);padding:4px;border-radius:var(--r-pill)}
+  .hubbar{--cs:32px;position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;
+    justify-content:space-between;gap:var(--sp-1);box-sizing:border-box;width:var(--btn-w,max-content);min-width:max-content;max-width:calc(100% - 20px);padding:4px;border-radius:var(--r-pill)}
   .hubbar::before{content:""}
-  .hubbar>*{position:static;transform:none;width:auto;display:flex;align-items:center;gap:0;padding:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .hubbar>*{display:contents}   /* their controls and hairlines are the capsule's own items, so the spacing is even */
   .hubbar>*::before{display:none}
-  .hubbar>:not(:last-child)::after,.topdock .sep{content:"";position:relative;z-index:3;flex:none;width:1px;height:18px;margin:0 4px;background:color-mix(in oklab, var(--ink) 18%, transparent)}
+  .hubbar>:not(:last-child)::after,.topdock .sep{content:"";position:relative;z-index:3;flex:none;width:1px;height:18px;margin:0;background:color-mix(in oklab, var(--ink) 18%, transparent)}
   :is(.back-main,.acct-link) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* still their names */
-  :is(.back-main,.acct-link){width:34px;height:34px;padding:0;justify-content:center}
-  .pricing{height:34px;padding:0 10px}
-  .hubbar .seg[role="radiogroup"] button{width:34px;height:34px;padding:0}
+  :is(.back-main,.acct-link){width:var(--cs);height:var(--cs);padding:0;justify-content:center}
+  .pricing{height:var(--cs);padding:0 8px}
+  .pricing svg{display:none}
+  .hubbar .seg{z-index:3}
+  .hubbar .seg[role="radiogroup"] button{width:var(--cs);height:var(--cs);padding:0}
+  .hubbar .back-main{width:var(--cs);padding:0}   /* not the corner's own width (.maindock .back-main) */
 }
+@media (max-width:374px){.hubbar{--cs:30px;gap:3px}.hubbar .pricing{padding:0 6px}}   /* the smallest phones: the bar still fits the button's width */
 
 /* ---------- view 1: the room ---------- */
 .stage{position:fixed;inset:0;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
@@ -117,12 +137,12 @@ button,a{font:inherit;color:inherit}
 .ind{position:absolute;left:0;top:50%;width:26px;height:10px;margin:-5px 0 0 -13px;border-radius:var(--r-pill);pointer-events:none;will-change:transform;
   background:linear-gradient(90deg, var(--c1,#0f9d6b), var(--c2,#7fe0bd));
   box-shadow:0 0 16px -1px var(--c1,#0f9d6b), 0 0 4px var(--c2,#7fe0bd), inset 0 1px 1px rgba(255,255,255,.7), inset 0 -1px 2px rgba(0,0,0,.15)}
-.stage>.down{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));margin:0 auto;width:max-content;z-index:6}
-/* a phone held upright: right under the dock, so nothing sits in the bottom corners (Netlify's badge) */
-.stage.phone>.down{top:var(--down-y);bottom:auto}
+.stage>.down{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));margin:0 auto;width:var(--btn-w,max-content);z-index:6}   /* as wide as Enter course */
+/* a phone held upright: */
+.stage.phone>.down{bottom:max(20px,calc(env(safe-area-inset-bottom) + 12px));width:var(--btn-w)}   /* low on the screen, as wide as Enter course */
 /* short screens (a phone turned sideways): the dock and Review & Contact share one centred row under the card */
 .stage.short>.dock{left:calc(50% - 92px)}
-.stage.short>.down{left:calc(50% + 39px);right:auto;top:var(--dock-y);bottom:auto;margin:-23px 0 0}
+.stage.short>.down{left:calc(50% + 39px);right:auto;top:var(--dock-y);bottom:auto;margin:-23px 0 0;width:max-content}
 
 /* no WebGL: the same room with flat glass cards side by side, each with its own button */
 .hub-flat{display:none}

@@ -1,4 +1,4 @@
-// The hub's opening: the liquid-glass logo video (hub/intro/revision-hub-intro.mp4, 3.15 s) plays over the page, then melts
+// The hub's opening: the liquid-glass logo video (hub/intro/revision-hub-intro.mp4, 2.4 s, the E1 mark) plays over the page, then melts
 // away into the hub. A demo, not live (asked on 10 November 2026). It plays once for a tab, on the bare address only: not on
 // a link to a view (#legal…), not when coming back from a course or changing the language (rh-enter-v1), not with reduced
 // motion or Save-Data, and not in the tests (navigator.webdriver). An address with ?intro plays it anyway. A tap, Escape,

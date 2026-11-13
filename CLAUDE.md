@@ -57,11 +57,19 @@ hub_template.html      the hub page ({{UPDATED}} = build date; {{HUB_CSS}} / {{H
                        hub/icon.svg, the tab icon: a glass R, centred, on the night room, inlined as a data: URL)
 hub/                   the hub room: WebGL carousel of the course cards (flat glass cards without WebGL), Review & Contact, Pricing,
                        Account (the log-in card and, logged in, the dashboard and its charts). Back to Main sits in the top-left
-                       corner, Account first in the top bar: always on one line (under 900 px Night / Day as icons and EN / FR).
-                       Under 700 px: .hubbar gathers the three into one centred capsule, 34 px controls with a hairline between
-                       each (Back to Main and Account as icons); held
-                       upright (G.phone): one compact card at a time (the others wait off the screen), its name only (no line
-                       under it: the user's choice), and Review & Contact under the dock
+                       corner, as wide as English / French in the other corner (under 900 px it says Main), Account first in
+                       the top bar: always on one line (under 900 px Night / Day as icons and EN / FR). The top bar's middle
+                       (Account, Night / Day, Pricing) and Review & Contact are as wide as the card's Enter course button
+                       (`--btn-w`, asked on 13 November 2026): Account and Pricing take equal cells, each with its icon (Pricing's
+                       after its word); where the words don't fit, Night / Day show icons, then Account and Pricing too, centred.
+                       Under 700 px: .hubbar gathers the three into one centred capsule as wide as Enter course, its controls
+                       (32 px, 30 px under 375 px) spread evenly with a hairline between each (Back to Main and Account as
+                       icons); held upright (G.phone): one compact card at a time (the others wait off the screen), its name only
+                       (no line under it: the user's choice), and Review & Contact low on the screen.
+                       The room behind the cards is fluted glass (13 November 2026, the WebGL shader in hub.js, `FLUTE`):
+                       vertical reeds on both sides that fade in from the clear middle, each a small lens over the course
+                       colour, which is strongest at the screen's edges; on phones the reeds are rings that follow the card's
+                       outline. The cards are kept a little more opaque over it, their wobble calmer
 acct/                  progress.mjs (/api/progress: the dashboard's data per user, host-neutral), auth.mjs (currentUser: the
                        user check, the one place that knows the login service)
 ccs/site/              CCS: p1_head.html (HTML+CSS), p2_data1-5.js (content), p3_app.js (app)
@@ -128,6 +136,8 @@ nothing of the other layout is left behind) and clears only those. Each build al
     sessionStorage `rh-enter-v1` (page transitions) and `rh-preview-v1` (`pricing`: the Pricing preview, set by `?pricing`).
 - **Theme:** one Night/Day choice for the whole site, `rh-theme-v1` = `night` or `day` (none: follow the system), applied as `data-mood` on `<html>`.
   On a first visit, a course's old `S.theme` (`light`/`dark`) seeds it; `S.theme` stays saved untouched. Keep both moods working.
+  The Night / Day pill (`RH.mountThemeControl`, `.seg.mode`) is clicked, or its thumb slid sideways: the mood follows the thumb
+  as it crosses the middle (asked on 13 November 2026).
 - **Shared base:** `build_site.py` inlines `base/base.css` and `base/base.js` at the top of every page. The pages in `RH_PAGES` (all four) get
   `<html class="rh">` and the font (Geist, the only typeface, weights 300 to 700); `RH.pick(select)` wraps a select as a glass pill
   (the CCS flashcard deck picker).
@@ -145,6 +155,8 @@ nothing of the other layout is left behind) and clears only those. Each build al
   lens) and 30% refraction (`#lgf`, a faint turbulence that `base.js` adds on Chromium, scale 9) plus the lit edge: a top line,
   a bottom reflection, a glow inside the rim. The hub's card is padded 20 px (`bp` in `hub/hub.js`), 16 px of air over its
   button, radius 28 px; Account and Pricing share equal cells so Night / Day sits at the exact middle of the top bar.
+  The logo (13 November 2026) is E1: a solid black and white R with the H of Hub cut into it, the H's uprights running the
+  full height like two reeds (`docs/logo/revision-hub-logo-e1-*`; the 2.4 s intro video, `hub/intro/revision-hub-intro.mp4`, shows it).
 - **Course shell:** each engine calls `RH.shell({ course, color, legacyTheme: S.theme, hero: '#hero' })` once, and `render()` ends with
   `shell.show(view, node)`: it marks the active tab, moves the dock bubble and lets the new view rise in when the tab changed
   (never inside a view, so nothing moves during a quiz). The header markup is the same on the three sites. `RH.shell` also

@@ -60,7 +60,7 @@ def joint():
 # button that reads "Coming soon" and opens nothing
 def back_main():
     icon = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/>'
-            '<path d="M10 20v-5.5h4V20"/></svg><span>Back to Main</span>')
+            '<path d="M10 20v-5.5h4V20"/></svg><span class="bm-l">Back to Main</span><span class="bm-s" aria-hidden="true">Main</span>')   # the short name where room is short (hub.css)
     return (f'<a class="back-main" href="{html.escape(MAIN_PAGE_URL, quote=True)}">{icon}</a>' if MAIN_PAGE_URL
             else f'<button class="back-main" type="button" aria-disabled="true" title="Coming soon">{icon}</button>')
 # the shared login: the notice under Register ({{ACCT_SHARED}}), its line in Your data ({{DATA_SHARED}}), the partner
@@ -266,7 +266,8 @@ def build():
     assert hub.count('{{INTRO}}') == 1; hub = hub.replace('{{INTRO}}', intro)
     for key, v in zip(('{{ACCT_SHARED}}', '{{DATA_SHARED}}', '{{PARTNER_ATTR}}', '{{TERMS_SHARED}}', '{{BACK_MAIN}}'), shared_login() + (back_main(),)):
         assert hub.count(key) == 1, key; hub = hub.replace(key, v)
-    (PUB / 'index.html').write_text(hub.replace('{{UPDATED}}', f'{today.day} {today.strftime("%B %Y")}').replace('{{ICON}}', hub_icon()).replace('{{YEAR}}', str(today.year)).replace('{{HOST}}', legal_host()).replace('{{JOINT}}', joint()).replace('</head>', analytics() + i18n_block() + '</head>').replace('</body>', fb_block('hub', 'all') + END + '</body>'), encoding='utf-8', newline='\n')
+    hub = hub.replace('{{UPDATED}}', f'{today.day} {today.strftime("%B %Y")}').replace('{{ICON}}', hub_icon()).replace('{{YEAR}}', str(today.year)).replace('{{HOST}}', legal_host()).replace('{{JOINT}}', joint()).replace('</head>', analytics() + i18n_block() + '</head>').replace('</body>', fb_block('hub', 'all') + END + '</body>')
+    (PUB / 'index.html').write_text(hub, encoding='utf-8', newline='\n')
     z = OUT.with_name(OUT.name + '.zip')
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
         for f in sorted(OUT.rglob('*')):
