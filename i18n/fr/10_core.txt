@@ -464,3 +464,10 @@ December||Décembre
 31 December||31 décembre
 · {0}||· {0}
 Skip intro||Passer l'intro
+About||À propos
+Who we are||Qui sommes-nous
+Two students,||Deux étudiants,
+two||deux
+labs.||labs.
+We are Christo and Zadig, two EDHEC BBA1 students on the English track in Lille. We split the courses between us and each built a free revision lab, in our own style. Nexus Hub is the front door: pick a subject, it opens the lab that covers it.||Nous sommes Christo et Zadig, deux étudiants en BBA1 à l'EDHEC, dans le parcours anglais à Lille. Nous nous sommes partagé les cours et chacun a construit son lab de révision gratuit, à sa façon. Nexus Hub est la porte d'entrée : choisis une matière, il ouvre le lab qui la couvre.
+Visit Nexus Hub||Aller sur Nexus Hub

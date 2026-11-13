@@ -37,7 +37,7 @@ async def hub_page(b, errs):
     ok('Business Software' in await p.inner_text('#live'), 'next turns to Business Software')
     await p.click('.seg [data-mood=day]'); await p.wait_for_timeout(100)
     ok(await p.evaluate("localStorage.getItem('rh-theme-v1')") == 'day', 'Day saved for the whole site')
-    ok(await p.locator('.pricing').count() == 1, 'Pricing on the hub')
+    ok(await p.locator('.about-link').count() == 1, 'About on the hub')
     await p.evaluate("localStorage.setItem('rh-hub-v1', JSON.stringify({last:'fa'}))"); await p.reload(); await p.wait_for_timeout(900)
     ok(await p.get_attribute('#enterBtn', 'aria-label') == 'Enter Financial Accounting', 'hub reopens on the last course')
     await p.click('#enterBtn'); await p.wait_for_url('**/accounting.html', timeout=3000)

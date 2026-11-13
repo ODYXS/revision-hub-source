@@ -18,7 +18,7 @@ These are free revision websites for the EDHEC BBA1 courses, made by Zadig Colin
 
 | Page | Site | Course |
 |---|---|---|
-| `index.html` | Revision Hub | Landing page: the course carousel (Political Science, Financial Accounting, Business Software, Macroeconomics; Business Software's Enter course opens the Word / Excel view, `#software`; Macroeconomics opens macro.html, Political Science opens polsci.html), Review & Contact (reviews, notes, share, contact, copyright, and Legal information: the `#legal` view with the legal notice, terms, data and copyright; keep it true to what the code does), Pricing (Entry Plan free, its list left out for now; Premium Plan 5.99€ a month, all taxes included; nothing is billed yet. **Closed to visitors since 2 November 2026** while the user and partners work on it: its link reads "Coming soon" like Back to Main; an address with `?pricing` opens it for the tab, e.g. `/?pricing#pricing`; `PRICING_OPEN` in `hub/hub.js` reopens it), Account (log in, register, Continue with Google, forgotten password through Supabase Auth, shared with Nexus; logged in, the progress dashboard), Back to Main (a link to the main page, https://nexusandhub.com/, `MAIN_PAGE_URL` in `build_site.py`, in the same tab; About the project names it too), English / French |
+| `index.html` | Revision Hub | Landing page: the course carousel (Political Science, Financial Accounting, Business Software, Macroeconomics; Business Software's Enter course opens the Word / Excel view, `#software`; Macroeconomics opens macro.html, Political Science opens polsci.html), Review & Contact (reviews, notes, share, contact, copyright, and Legal information: the `#legal` view with the legal notice, terms, data and copyright; keep it true to what the code does), Pricing (Entry Plan free, its list left out for now; Premium Plan 5.99€ a month, all taxes included; nothing is billed yet. **Closed to visitors since 2 November 2026** while the user and partners work on it: it has no link in the top bar for now (About, `#about`, holds its slot: "Who we are" in one glass card, with a Visit Nexus Hub pill to `MAIN_PAGE_URL`, `{{MAIN_URL}}` in the template); an address with `?pricing` opens it for the tab, e.g. `/?pricing#pricing`; `PRICING_OPEN` in `hub/hub.js` reopens it), Account (log in, register, Continue with Google, forgotten password through Supabase Auth, shared with Nexus; logged in, the progress dashboard), Back to Main (a link to the main page, https://nexusandhub.com/, `MAIN_PAGE_URL` in `build_site.py`, in the same tab; About the project names it too), English / French |
 | `ccs.html` | (hidden for now) | Composition & Communication Skills: still built and online by link; its hub card is now Political Science (`polsci.html`). Tabs: Overview, Learn, Flashcards, Quiz & mock MCQ, Essay trainer |
 | `sgc.html` | (hidden for now) | Societal and Global Challenges: still built and online by link; its hub card is now Business Software |
 | `word.html` | Word | Business Software, TOSA training for Word: Overview, Cases (placeholder for now), MCQ, Exam. MCQ and Exam: 35 adaptive TOSA questions; the tasks open in a Word built for the site (w1/w2: Word's title bar, ribbon with Fluent icons, File backstage, ruler, status bar, right-click menu, Font / Paragraph / Zoom dialogs), "find the command" in the same Word |
@@ -55,13 +55,13 @@ base/                  the shared look of every page: base.css (tokens, liquid g
                        the site, synced to the account)
 hub_template.html      the hub page ({{UPDATED}} = build date; {{HUB_CSS}} / {{HUB_JS}} = hub/hub.css and hub/hub.js; {{ICON}} =
                        hub/icon.svg, the tab icon: the E1 logo, black on a light tab bar and white on a dark one, inlined as a data: URL)
-hub/                   the hub room: WebGL carousel of the course cards (flat glass cards without WebGL), Review & Contact, Pricing,
+hub/                   the hub room: WebGL carousel of the course cards (flat glass cards without WebGL), Review & Contact, About, Pricing (no link in the bar, behind `?pricing`),
                        Account (the log-in card and, logged in, the dashboard and its charts). Back to Main sits in the top-left
                        corner, as wide as English / French in the other corner (under 900 px it says Main), Account first in
                        the top bar: always on one line (under 900 px Night / Day as icons and EN / FR). The top bar's middle
-                       (Account, Night / Day, Pricing) and Review & Contact are as wide as the card's Enter course button
-                       (`--btn-w`, asked on 13 November 2026): Account and Pricing take equal cells, each with its icon (Pricing's
-                       after its word); where the words don't fit, Night / Day show icons, then Account and Pricing too, centred.
+                       (Account, Night / Day, About) and Review & Contact are as wide as the card's Enter course button
+                       (`--btn-w`, asked on 13 November 2026): Account and About take equal cells, each with its icon (About's
+                       after its word); where the words don't fit, Night / Day show icons, then Account and About too, centred.
                        Under 700 px: .hubbar gathers the three into one centred capsule as wide as Enter course, its controls
                        (32 px, 30 px under 375 px) spread evenly with a hairline between each (Back to Main and Account as
                        icons); held upright (G.phone): one compact card at a time (the others wait off the screen), its name only
@@ -154,7 +154,7 @@ nothing of the other layout is left behind) and clears only those. Each build al
   Night / Day through `--sh`). New CSS uses these, not new numbers. The glass is about 70% frost (a 16 px blur, 12 px with the
   lens) and 30% refraction (`#lgf`, a faint turbulence that `base.js` adds on Chromium, scale 9) plus the lit edge: a top line,
   a bottom reflection, a glow inside the rim. The hub's card is padded 20 px (`bp` in `hub/hub.js`), 16 px of air over its
-  button, radius 28 px; Account and Pricing share equal cells so Night / Day sits at the exact middle of the top bar.
+  button, radius 28 px; Account and About share equal cells so Night / Day sits at the exact middle of the top bar.
   The logo (13 November 2026) is E1: a solid black and white R with the H of Hub cut into it, the H's uprights running the
   full height like two reeds (`docs/logo/revision-hub-logo-e1-*`; the hub's tab icon; the 2.4 s intro video, `hub/intro/revision-hub-intro.mp4`, shows it:
   the build adds `?v=<its hash>` to its address, so a new video replaces the old one at once in browsers that kept it).

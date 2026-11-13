@@ -20,21 +20,20 @@
   };
   const LAST = 'rh-hub-v1';
   const N = COURSES.length, PAD = 48, BTN_H = 48;
-  const root = document.documentElement, stage = $('stage'), more = $('more'), pricing = $('pricing'), account = $('account'), software = $('software'), legal = $('legal'), cv = $('gl'), enterBtn = $('enterBtn'), live = $('live'), flatRow = $('flat');
+  const root = document.documentElement, stage = $('stage'), more = $('more'), pricing = $('pricing'), about = $('about'), account = $('account'), software = $('software'), legal = $('legal'), cv = $('gl'), enterBtn = $('enterBtn'), live = $('live'), flatRow = $('flat');
   const reduce = RH.reduced;
   // fluted glass behind the cards on both sides of the room, rings round the card on phones (asked on 13 November 2026):
   // its reeds' width in px (half that on phones) and how strongly each bends the light behind it
   const FLUTE = { w: 40, k: 0.6 };
   root.dataset.view = 'hub';
-  // Pricing is closed to visitors while the user and partners work on it (asked on 2 November 2026): its link stays in
-  // the bar but reads "Coming soon" and opens nothing, and #pricing shows the room. An address with
+  // Pricing is closed to visitors while the user and partners work on it (asked on 2 November 2026): it has no link in the
+  // bar for now (About holds the slot) and #pricing shows the room. An address with
   // ?pricing opens it for the rest of the visit in that tab (rh-preview-v1). PRICING_OPEN = true opens it to everyone.
   const PRICING_OPEN = false;
   const pricingOn = PRICING_OPEN || (() => { try {
     if (new URLSearchParams(location.search).has('pricing')) sessionStorage.setItem('rh-preview-v1', 'pricing');
     return sessionStorage.getItem('rh-preview-v1') === 'pricing'; } catch (e) { return false; } })();
   if (!pricingOn) {
-    const a = $('pricingLink'); a.setAttribute('aria-disabled', 'true'); a.title = 'Coming soon';
     if (location.hash === '#pricing') history.replaceState(history.state, '', location.pathname + location.search);
   }
 
@@ -483,9 +482,9 @@ void main(){
     if (Math.abs(dx) > G.Wb / 2 + G.gap / 2) step(Math.sign(dx));
   }, true);
 
-  // ---------- views: the room melts, Review & Contact, Pricing or Account surfaces on top (no page scroll in between) ----------
-  const PANES = { more, pricing, account, software, legal }, BACK = { more: 'backUp', pricing: 'priceBack', account: 'acctBack', software: 'swBack', legal: 'legalBack' };
-  const OPENER = { more: 'down', pricing: 'pricingLink', account: 'accountLink', software: 'enterBtn', legal: 'down' };   // where focus goes back to
+  // ---------- views: the room melts, Review & Contact, About, Pricing or Account surfaces on top (no page scroll in between) ----------
+  const PANES = { more, pricing, about, account, software, legal }, BACK = { more: 'backUp', pricing: 'priceBack', about: 'aboutBack', account: 'acctBack', software: 'swBack', legal: 'legalBack' };
+  const OPENER = { more: 'down', pricing: 'down', about: 'aboutLink', account: 'accountLink', software: 'enterBtn', legal: 'down' };   // where focus goes back to
   function showView(v, instant) {
     const was = root.dataset.view;
     if (was === v) return;
@@ -574,14 +573,14 @@ void main(){
   // #reviews is the Review & Contact view, #pricing the Pricing view, #account the Account view, #software Business
   // Software's Word / Excel, #legal the legal information: a link or a reload opens them, and the browser Back button closes them
   let pushed = false, legalFrom = null;   // legalFrom: the account card's link that opened Legal information
-  const viewOf = h => ({ '#reviews': 'more', '#pricing': pricingOn ? 'pricing' : 'hub', '#account': 'account', '#software': 'software', '#legal': 'legal' })[h] || 'hub';
+  const viewOf = h => ({ '#reviews': 'more', '#pricing': pricingOn ? 'pricing' : 'hub', '#about': 'about', '#account': 'account', '#software': 'software', '#legal': 'legal' })[h] || 'hub';
   function openView(v) { if (root.dataset.view !== v) { pushed = true; location.hash = v; } }
   addEventListener('hashchange', () => {
     if (!pricingOn && location.hash === '#pricing') history.replaceState(history.state, '', location.pathname + location.search);   // closed
     showView(viewOf(location.hash));
   });
   $('down').onclick = () => { pushed = true; location.hash = 'reviews'; };
-  for (const [id, v] of [['pricingLink', 'pricing'], ['accountLink', 'account'], ['legalLink', 'legal']])
+  for (const [id, v] of [['aboutLink', 'about'], ['accountLink', 'account'], ['legalLink', 'legal']])
     $(id).addEventListener('click', e => { e.preventDefault(); if (e.currentTarget.getAttribute('aria-disabled') !== 'true') openView(v); });
   // Legal information: each pill scrolls its section into view (a #hash would close the view)
   const toSection = id => {
@@ -946,17 +945,17 @@ void main(){
     if (main && window.ResizeObserver) new ResizeObserver(fit).observe(lang);
     capsule.addEventListener('change', fit); fit();
     // the middle of the top bar takes the width of Enter course too (the phones' capsule does in hub.css), dropping words
-    // until its controls fit (.tight: Night / Day as icons, .tighter: Account and Pricing too); when they never do, it keeps its own width
+    // until its controls fit (.tight: Night / Day as icons, .tighter: Account and About too); when they never do, it keeps its own width
     const bar = document.querySelector('.topdock');
     const fitBar = () => {
       bar.classList.remove('tight', 'tighter'); bar.style.width = '';
       if (capsule.matches || !G) return;
       bar.style.width = (G.Wb - 2 * G.bp) + 'px';
-      // too narrow: the bar overflows, or Account's or Pricing's words overflow their equal cells
+      // too narrow: the bar overflows, or Account's or About's words overflow their equal cells
       // a word fits when it, the icon (18 px) and the gap (8 px) leave 2 px of air each side in its cell; layout widths,
       // not screen ones, since the page's arrival animation moves the bar while this runs
       const spills = e => { const t = e.querySelector('span'); return t.offsetWidth > 1 && t.offsetWidth + 18 + 8 + 4 > e.clientWidth; };
-      const over = () => bar.scrollWidth > bar.clientWidth + 1 || spills($('accountLink')) || spills($('pricingLink'));
+      const over = () => bar.scrollWidth > bar.clientWidth + 1 || spills($('accountLink')) || spills($('aboutLink'));
       for (const c of ['tight', 'tighter']) { if (!over()) break; bar.classList.add(c); }
       if (over()) { bar.classList.remove('tight', 'tighter'); bar.style.width = ''; }
     };

@@ -55,6 +55,7 @@ async def main():
         await p.goto(BASE + '#reviews'); await p.wait_for_timeout(1500); await left(p, 'hub reviews', seen)
         await p.locator('#reviews .fb-btn').first.click(); await p.wait_for_timeout(300); await left(p, 'review dialog', seen)
         await p.keyboard.press('Escape'); await p.goto(BASE + '#pricing'); await p.wait_for_timeout(1500); await left(p, 'pricing', seen)
+        await p.goto(BASE + '#about'); await p.wait_for_timeout(1500); await left(p, 'about', seen)
         await p.goto(BASE + '#software'); await p.wait_for_timeout(1500); await left(p, 'word / excel', seen)
         await p.goto(BASE + '#legal'); await p.wait_for_timeout(1500); await left(p, 'legal information', seen)
         await p.goto(BASE + '#account'); await p.wait_for_timeout(1500); await left(p, 'account', seen)
@@ -219,7 +220,7 @@ async def main():
         await p.context.close()
         # ---------- phones: the French texts are longer ----------
         for w in (390, 360):
-            for url in (BASE, BASE + '#pricing', BASE + '#account', BASE + '#software', BASE + '#legal', BASE + 'word.html', BASE + 'excel.html', BASE + 'macro.html', BASE + 'macro.html#learn', BASE + 'macro.html#cases', BASE + 'polsci.html', BASE + 'polsci.html#learn', BASE + 'polsci.html#explain', BASE + 'polsci.html#mcq', F, F + '#learn', F + '#full', F + '#mcq', F + '#spot', F + '#flash'):
+            for url in (BASE, BASE + '#pricing', BASE + '#about', BASE + '#account', BASE + '#software', BASE + '#legal', BASE + 'word.html', BASE + 'excel.html', BASE + 'macro.html', BASE + 'macro.html#learn', BASE + 'macro.html#cases', BASE + 'polsci.html', BASE + 'polsci.html#learn', BASE + 'polsci.html#explain', BASE + 'polsci.html#mcq', F, F + '#learn', F + '#full', F + '#mcq', F + '#spot', F + '#flash'):
                 p = await page(b, w, 800); await p.goto(url); await p.wait_for_timeout(900)
                 over = await p.evaluate("document.documentElement.scrollWidth - innerWidth")
                 brand = await p.evaluate("(e => e ? e.scrollWidth - e.clientWidth : 0)(document.querySelector('.rh-brand b'))")

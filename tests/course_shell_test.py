@@ -622,7 +622,7 @@ async def settle(p, timeout=8000):
 
 async def hub_pricing_view(b, errs):
     p = await page(b, 1280); await p.goto(BASE); await p.wait_for_timeout(900)
-    await p.click('.topdock .pricing'); await p.wait_for_timeout(300)
+    await p.evaluate("location.hash = 'pricing'"); await p.wait_for_timeout(300)   # no link in the bar for now
     r = await p.evaluate(f"[document.documentElement.dataset.view, location.hash, {LIFT}(document.querySelector('.stage > .title')), +getComputedStyle(document.querySelector('#pricing .plan')).opacity]")
     ok(r[0] == 'pricing' and r[1] == '#pricing' and r[2] and r[3] < 1, f'Pricing: the hub controls lift away first, like Review & Contact {r}')
     await p.wait_for_timeout(1500); await settle(p)
@@ -650,24 +650,40 @@ async def hub_pricing_view(b, errs):
         ok(r[0] and r[1] and r[2] <= 0, f'Pricing {w} px: the plans stack and fit the screen {r}')
         await p.context.close()
 
-async def hub_pricing_closed(b, errs):
-    # closed to visitors while the user and partners work on it: the link stays, reads "Coming soon" and opens nothing
+async def hub_about_view(b, errs):
+    # About holds Pricing's slot in the bar; Pricing has no link, and stays behind ?pricing
     p = await page(b, 1280, pricing=False); await p.goto(BASE); await p.wait_for_timeout(900)
-    r = await p.evaluate("(a => [a.textContent.trim(), a.getAttribute('aria-disabled'), a.title, getComputedStyle(a).cursor])(document.getElementById('pricingLink'))")
-    ok(r == ['Pricing', 'true', 'Coming soon', 'default'], f'Pricing closed: the link stays in the bar, "Coming soon", not active {r}')
-    await p.click('.topdock .pricing', force=True); await p.wait_for_timeout(600)
-    ok(await p.evaluate("[document.documentElement.dataset.view, location.hash]") == ['hub', ''], 'Pricing closed: a click opens nothing')
+    r = await p.evaluate("(a => [a.textContent.trim(), a.getAttribute('href'), !!a.querySelector('svg'), document.getElementById('pricingLink')])(document.getElementById('aboutLink'))")
+    ok(r == ['About', '#about', True, None], f'About: the link with its icon is in the bar, Pricing has none {r}')
+    await p.click('#aboutLink'); await p.wait_for_timeout(300)
+    r = await p.evaluate(f"[document.documentElement.dataset.view, location.hash, {LIFT}(document.querySelector('.stage > .title')), +getComputedStyle(document.querySelector('#about .about-card')).opacity]")
+    ok(r[0] == 'about' and r[1] == '#about' and r[2] and r[3] < 1, f'About: the hub controls lift away first, like Review & Contact {r}')
+    await p.wait_for_timeout(1500); await settle(p)
+    r = await p.evaluate("""(() => { const h = document.querySelector('#about h2'), n = document.getElementById('aboutNexus');
+        return [document.querySelector('#about .eyebrow span').textContent, h.textContent, getComputedStyle(h.querySelector('b')).fontWeight, getComputedStyle(h.querySelector('.lite')).fontWeight,
+          getComputedStyle(h.querySelector('em')).color != getComputedStyle(h).color, n.getAttribute('href'), n.target, getComputedStyle(document.querySelector('.acct-link')).backgroundColor != getComputedStyle(document.getElementById('aboutLink')).backgroundColor]; })()""")
+    ok(r[:6] == ['Who we are', 'Two students, two labs.', '700', '300', True, 'https://nexusandhub.com/'] and r[6] == '', f'About: the eyebrow, the headline in two weights with an accent word, the Nexus Hub link in the same tab {r}')
+    ok(await p.evaluate("document.activeElement.id") == 'aboutBack', 'About: focus on the way back')
+    await p.click('#aboutBack'); await p.wait_for_timeout(1600)
+    ok(await p.evaluate("[document.documentElement.dataset.view, location.hash, document.activeElement.id]") == ['hub', '', 'aboutLink'], 'About: Back to Course returns to the room, focus on the link')
+    await p.click('#aboutLink'); await p.wait_for_timeout(900)
+    await p.keyboard.press('Escape'); await p.wait_for_timeout(2200)
+    r = await p.evaluate("[document.documentElement.dataset.view, document.activeElement.id]")
+    ok(r == ['hub', 'aboutLink'], f'About: Escape closes it, focus on the link {r}')
+    await p.click('#aboutLink'); await p.wait_for_timeout(900); await p.go_back(); await p.wait_for_timeout(900)
+    ok(await p.evaluate("document.documentElement.dataset.view") == 'hub', 'About: the browser Back closes it')
+    # Pricing closed: no link, #pricing shows the room; the preview (?pricing) opens it
     await p.goto(BASE + '#pricing'); await p.wait_for_timeout(900)
     ok(await p.evaluate("[document.documentElement.dataset.view, location.hash, !!document.getElementById('pricing').inert]") == ['hub', '', True],
        'Pricing closed: a link to #pricing shows the room')
-    # the preview: ?pricing opens it, and it stays open for the rest of the visit in that tab
     await p.goto(BASE + '?pricing#pricing'); await p.wait_for_timeout(900)
-    ok(await p.evaluate("document.documentElement.dataset.view") == 'pricing', 'Pricing preview: ?pricing opens it')
-    await p.goto(BASE); await p.wait_for_timeout(900)
-    await p.click('.topdock .pricing'); await p.wait_for_timeout(600)
-    ok(await p.evaluate("[document.documentElement.dataset.view, document.getElementById('pricingLink').hasAttribute('aria-disabled')]") == ['pricing', False],
-       'Pricing preview: then the link opens it for the rest of the visit')
+    ok(await p.evaluate("document.documentElement.dataset.view") == 'pricing', 'Pricing preview: ?pricing#pricing still opens it')
     await p.context.close()
+    for w in (390, 360):
+        p = await page(b, w, 800); await p.goto(BASE + '#about'); await p.wait_for_timeout(900)
+        r = await p.evaluate("[document.documentElement.scrollWidth - innerWidth, document.getElementById('about').scrollWidth - innerWidth]")
+        ok(r[0] <= 0 and r[1] <= 0, f'About {w} px: no sideways scroll {r}')
+        await p.context.close()
 
 async def hub_back_to_main(b, errs):
     p = await page(b, 1280); await p.goto(BASE); await p.wait_for_timeout(900)
@@ -685,13 +701,13 @@ async def hub_back_to_main(b, errs):
     ok(p.url == 'https://nexusandhub.com/' and len(p.context.pages) == 1, f'hub: Back to Main opens the main page in the same tab {p.url}')
     await p.context.close()
 
-# the top bar's own buttons, Account to Pricing (on phones Back to Main and English / French sit on the same glass, at its ends)
-BAR_BUTTONS = """(() => { const a = document.querySelector('.acct-link').getBoundingClientRect(), b = document.querySelector('.pricing').getBoundingClientRect();
+# the top bar's own buttons, Account to About (on phones Back to Main and English / French sit on the same glass, at its ends)
+BAR_BUTTONS = """(() => { const a = document.querySelector('.acct-link').getBoundingClientRect(), b = document.querySelector('.about-link').getBoundingClientRect();
     return [a.left, Math.min(a.top, b.top), b.right, Math.max(a.bottom, b.bottom)]; })()"""
 
-# phones: Back to Main, Account, Night / Day, Pricing and EN / FR on one bar with one gap between them; one card on the screen
+# phones: Back to Main, Account, Night / Day, About and EN / FR on one bar with one gap between them; one card on the screen
 # (its neighbours start past the edges); Review & Contact low on the screen; the bar and Review & Contact as wide as Enter course
-PHONE_HUB = """(() => { const R = s => document.querySelector(s).getBoundingClientRect(), t = R('.hubbar'), row = ['.back-main', '.acct-link', '.topdock .seg', '.pricing', '.langdock .seg'].map(R),
+PHONE_HUB = """(() => { const R = s => document.querySelector(s).getBoundingClientRect(), t = R('.hubbar'), row = ['.back-main', '.acct-link', '.topdock .seg', '.about-link', '.langdock .seg'].map(R),
     card = R('#hit'), d = R('.stage>.dock'), dn = R('#down'), gap = parseFloat(document.getElementById('stage').style.getPropertyValue('--gap')), gaps = row.slice(1).map((x, i) => x.left - row[i].right);
   return { oneBar: row.every(x => Math.abs(x.top + x.height / 2 - (t.top + t.height / 2)) < 2 && x.left >= t.left && x.right <= t.right),
            evenGaps: Math.min(...gaps) >= (innerWidth < 375 ? 6 : 8) && Math.max(...gaps) - Math.min(...gaps) <= 2,   // the smallest phones: a tighter bar, as wide as Enter course
@@ -729,7 +745,7 @@ async def hub_top_one_line(b, errs):
     for w in (360, 430, 600, 699, 700, 768, 820, 899, 900, 1024, 1280):
         for lang in ('en', 'fr'):
             p = await page(b, w, 820); await p.goto(BASE + '?lang=' + lang); await p.wait_for_timeout(700)
-            for view in ('', 'reviews', 'pricing', 'account', 'software', 'legal'):
+            for view in ('', 'reviews', 'pricing', 'about', 'account', 'software', 'legal'):
                 if view: await p.evaluate(f"location.hash = '{view}'"); await p.wait_for_timeout(150)
                 r = await p.evaluate(TOP_ROW)
                 if not (r['line'] and r['apart'] and r['inside'] and r['over'] <= 0): bad.append((w, lang, view or 'hub', r))
@@ -969,7 +985,7 @@ async def lang_switch_morph(b, errs):
     p = await page(b, 1280); await p.add_init_script(MORPH_REC); await p.goto(BASE + '#pricing'); await p.wait_for_timeout(1500)
     swap, m = await switch(p, 'fr')
     ok(swap[0] and swap[1] >= 5 and m['vt'] and m.get('named', 0) >= 5, f'language change, hub: a view transition, the text boxes paired on both pages (old {swap}, new {m.get("named")})')
-    ok(m['lang'] == 'fr' and 'Compte' in m['bar'] and 'Tarifs' in m['bar'] and m['hidden'] == 'visible' and m['frost'] == 'none',
+    ok(m['lang'] == 'fr' and 'Compte' in m['bar'] and 'À propos' in m['bar'] and m['hidden'] == 'visible' and m['frost'] == 'none',
        f'language change, hub: the new page is French from its first paint, with no frost over it {[m["lang"], m["bar"], m["hidden"], m["frost"]]}')
     ok(m['after'] == 0 and 'rh-lang' not in m['cls'] and m['url'] == '#pricing' and m['view'] == 'pricing',
        f'language change, hub: then the names are cleared, ?lang= leaves the address and Pricing is still open {[m["after"], m["cls"], m["url"], m["view"]]}')
@@ -1099,7 +1115,7 @@ CHECKS = [shell_api, no_view_motion_inside_a_quiz, active_tab_fully_visible, scr
           overview_hero_and_progress,
           fa_mcq_phone_context, fa_mcq_foot_clear_of_ask, fa_mcq_focus_and_labels, fa_mcq_generator_version, fa_mcq_cards_no_stripe,
           fa_spot_result_links, no_removed_features_in_copy, ccs_headline_one_line, ccs_deck_picker,
-          hub_wip_courses, hub_pricing_view, hub_pricing_closed, hub_back_to_main, hub_phone_layout, hub_top_one_line, hub_legal_view, lang_switch_everywhere, courses_without_footer, course_legal_foot, ask_icon_centred, ask_close_smooth,
+          hub_wip_courses, hub_pricing_view, hub_about_view, hub_back_to_main, hub_phone_layout, hub_top_one_line, hub_legal_view, lang_switch_everywhere, courses_without_footer, course_legal_foot, ask_icon_centred, ask_close_smooth,
           hub_account_view, hub_account_holds_still, lang_switch_blur, lang_switch_morph, bs_training]
 
 if os.environ.get('ONLY'): CHECKS = [c for c in CHECKS if c.__name__ in os.environ['ONLY'].split(',')]   # ONLY=name,name runs just those checks

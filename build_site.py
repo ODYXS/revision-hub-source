@@ -269,6 +269,7 @@ def build():
     assert hub.count('{{INTRO}}') == 1; hub = hub.replace('{{INTRO}}', intro)
     for key, v in zip(('{{ACCT_SHARED}}', '{{DATA_SHARED}}', '{{PARTNER_ATTR}}', '{{TERMS_SHARED}}', '{{BACK_MAIN}}'), shared_login() + (back_main(),)):
         assert hub.count(key) == 1, key; hub = hub.replace(key, v)
+    assert hub.count('{{MAIN_URL}}') == 1; hub = hub.replace('{{MAIN_URL}}', html.escape(MAIN_PAGE_URL, quote=True))   # About's Visit Nexus Hub pill
     hub = hub.replace('{{UPDATED}}', f'{today.day} {today.strftime("%B %Y")}').replace('{{ICON}}', hub_icon()).replace('{{YEAR}}', str(today.year)).replace('{{HOST}}', legal_host()).replace('{{JOINT}}', joint()).replace('</head>', analytics() + i18n_block() + '</head>').replace('</body>', fb_block('hub', 'all') + END + '</body>')
     (PUB / 'index.html').write_text(hub, encoding='utf-8', newline='\n')
     z = OUT.with_name(OUT.name + '.zip')

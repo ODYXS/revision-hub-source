@@ -986,39 +986,39 @@ button,a{font:inherit;color:inherit}
    and Day (.tight), then Account and Pricing as their icons alone (.tighter); if they still don't, it keeps its own width */
 .topdock.tight .seg-t{display:none}
 .topdock.tight .seg[role="radiogroup"] button{padding:7px 10px}
-.topdock.tighter :is(.acct-link,.pricing){padding-inline:var(--sp-2);gap:0}
-.topdock.tighter :is(.acct-link,.pricing) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.topdock.tighter :is(.acct-link,.about-link){padding-inline:var(--sp-2);gap:0}
+.topdock.tighter :is(.acct-link,.about-link) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .theme-host{display:contents}
 .topdock .seg{z-index:3}
 .sep{position:relative;z-index:3;width:1px;height:20px;background:color-mix(in oklab, var(--ink) 18%, transparent);margin:0 2px}
-.pricing,.back-main,.acct-link{position:relative;z-index:3;border:0;color:inherit;cursor:pointer;display:flex;align-items:center;padding:7px 14px;border-radius:var(--r-pill);text-decoration:none;font-family:var(--f-display);font-weight:600;font-size:.88rem;
+.about-link,.back-main,.acct-link{position:relative;z-index:3;border:0;color:inherit;cursor:pointer;display:flex;align-items:center;padding:7px 14px;border-radius:var(--r-pill);text-decoration:none;font-family:var(--f-display);font-weight:600;font-size:.88rem;
   background-color:transparent;background-image:linear-gradient(105deg, transparent 38%, rgba(255,255,255,.28) 50%, transparent 62%);
   background-size:280% 100%;background-position:115% 0;background-repeat:no-repeat;
   transition:background-color var(--dur-3) var(--ease), background-position var(--dur-4) var(--ease), color var(--dur-3) var(--ease)}
-.pricing:hover,.back-main:hover,.acct-link:hover{background-color:color-mix(in oklab, var(--accent) 22%, transparent);background-position:-15% 0}
-:is(.back-main,.pricing)[aria-disabled="true"]{cursor:default}   /* not active yet (Pricing: closed to visitors for now) */
+.about-link:hover,.back-main:hover,.acct-link:hover{background-color:color-mix(in oklab, var(--accent) 22%, transparent);background-position:-15% 0}
+:is(.back-main)[aria-disabled="true"]{cursor:default}   /* not active yet (Back to Main without an address) */
 :is(.langdock,.maindock){position:fixed;top:max(14px,env(safe-area-inset-top));z-index:30;padding:4px;border-radius:var(--r-pill);
   background:color-mix(in oklab, var(--room) 62%, transparent)}   /* they sit over the bright edge of the side cards */
 .langdock{right:max(16px,env(safe-area-inset-right))}
 .maindock{left:max(16px,env(safe-area-inset-left));box-sizing:border-box}
-:is(.acct-link,.back-main,.pricing){gap:var(--sp-2);padding-left:11px}
-.pricing{flex-direction:row-reverse;padding:7px 11px 7px 14px}   /* its icon after its word, mirroring Account (not in the phones' capsule) */
+:is(.acct-link,.back-main,.about-link){gap:var(--sp-2);padding-left:11px}
+.about-link{flex-direction:row-reverse;padding:7px 11px 7px 14px}   /* its icon after its word, mirroring Account (not in the phones' capsule) */
 /* Back to Main is always as wide as English / French beside it (hub.js sets the dock's width), so the two corners match;
    under 900 px, where English / French become EN / FR, it says Main */
 .maindock .back-main{justify-content:center;width:100%;box-sizing:border-box;padding-inline:var(--sp-2)}
 .back-main .bm-s{display:none}
-:is(.acct-link,.back-main,.pricing) svg{width:var(--ic-md);height:var(--ic-md);flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-:is([data-view="pricing"] .pricing,[data-view="account"] .acct-link){background-color:color-mix(in oklab, var(--accent) 22%, transparent)}   /* the view that is open */
+:is(.acct-link,.back-main,.about-link) svg{width:var(--ic-md);height:var(--ic-md);flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+:is([data-view="about"] .about-link,[data-view="account"] .acct-link){background-color:color-mix(in oklab, var(--accent) 22%, transparent)}   /* the view that is open */
 .langdock .seg{z-index:3}
 /* on a computer the dock is a grid: Account and Pricing take equal cells either side of Night / Day, so the switch sits at the exact
    middle of a dock that is itself centred on the page, and the two sides weigh the same (the icon on one, the words on both) */
 /* at every width (the phones' capsule aside): Account and Pricing take two equal cells whatever their words (minmax(0, 1fr):
    the wider one does not take more), each centred in its own, with Night / Day between them */
 .topdock{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto minmax(0,1fr);align-items:center}
-.topdock>:is(.acct-link,.pricing){justify-content:center}
+.topdock>:is(.acct-link,.about-link){justify-content:center}
 @media (min-width:900px){   /* below it the French words and the icons leave no room to spare */
   .topdock>.acct-link{padding-inline:var(--sp-4)}
-  .topdock>.pricing{padding-inline:var(--sp-4)}
+  .topdock>.about-link{padding-inline:var(--sp-4)}
 }
 /* The three always share one line. Under 900 px, Night / Day keep their icons and English / French become EN / FR (the
    whole words need about 780 px) */
@@ -1044,22 +1044,20 @@ button,a{font:inherit;color:inherit}
   .hubbar>*{display:contents}   /* their controls and hairlines are the capsule's own items, so the spacing is even */
   .hubbar>*::before{display:none}
   .hubbar>:not(:last-child)::after,.topdock .sep{content:"";position:relative;z-index:3;flex:none;width:1px;height:18px;margin:0;background:color-mix(in oklab, var(--ink) 18%, transparent)}
-  :is(.back-main,.acct-link) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* still their names */
-  :is(.back-main,.acct-link){width:var(--cs);height:var(--cs);padding:0;justify-content:center}
-  .pricing{height:var(--cs);padding:0 8px}
-  .pricing svg{display:none}
+  :is(.back-main,.acct-link,.about-link) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* still their names */
+  :is(.back-main,.acct-link,.about-link){width:var(--cs);height:var(--cs);padding:0;justify-content:center}
   .hubbar .seg{z-index:3}
   .hubbar .seg[role="radiogroup"] button{width:var(--cs);height:var(--cs);padding:0}
   .hubbar .back-main{width:var(--cs);padding:0}   /* not the corner's own width (.maindock .back-main) */
 }
-@media (max-width:374px){.hubbar{--cs:30px;gap:3px}.hubbar .pricing{padding:0 6px}}   /* the smallest phones: the bar still fits the button's width */
+@media (max-width:374px){.hubbar{--cs:30px;gap:3px}}   /* the smallest phones: the bar still fits the button's width */
 
 /* ---------- view 1: the room ---------- */
 .stage{position:fixed;inset:0;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
 .stage.dragging{cursor:grabbing}
 .stage:focus-visible{outline:none}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;transform-origin:50% var(--cy,50%);transition:transform var(--dur-4) var(--glide) .15s}
-:is([data-view="more"],[data-view="pricing"],[data-view="account"],[data-view="software"],[data-view="legal"]) #gl{transform:scale(1.13);transition:transform var(--dur-4) var(--glide)}
+:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"]) #gl{transform:scale(1.13);transition:transform var(--dur-4) var(--glide)}
 .title{position:absolute;left:50%;top:var(--title-y,150px);transform:translate(-50%,-50%);z-index:5;margin:0;pointer-events:none;white-space:nowrap;
   font-family:var(--f-display);font-weight:600;letter-spacing:-.045em;font-size:var(--title-fs,96px);line-height:1}
 
@@ -1139,12 +1137,12 @@ button,a{font:inherit;color:inherit}
   transition:opacity var(--dur-3) var(--ease) var(--back,0s), translate var(--dur-4) var(--ease) var(--back,0s), filter var(--dur-3) var(--ease) var(--back,0s)}
 .stage>.title{--back:.7s} .stage>.hit,.stage>.hub-flat{--back:.78s} .stage>.dock{--back:.86s} .stage>.down{--back:.92s}
 /* Pricing, Account, Word / Excel, Enter course (.rh-leaving) and the arrival from a course (.rh-returning, then settling back) use the same movement */
-:is([data-view="more"],[data-view="pricing"],[data-view="account"],[data-view="software"],[data-view="legal"],.rh-leaving,.rh-returning) .stage>:is(.title,.dock,.down,.hit,.hub-flat){
+:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],.rh-leaving,.rh-returning) .stage>:is(.title,.dock,.down,.hit,.hub-flat){
   opacity:0;filter:blur(6px);pointer-events:none;transition-duration:var(--dur-2),var(--dur-2),var(--dur-2)}
-:is([data-view="more"],[data-view="pricing"],[data-view="account"],[data-view="software"],[data-view="legal"],.rh-leaving,.rh-returning) .stage>.title{translate:0 -42px;transition-delay:0s}
-:is([data-view="more"],[data-view="pricing"],[data-view="account"],[data-view="software"],[data-view="legal"],.rh-leaving,.rh-returning) .stage>:is(.hit,.hub-flat){translate:0 -18px;transition-delay:.04s}
-:is([data-view="more"],[data-view="pricing"],[data-view="account"],[data-view="software"],[data-view="legal"],.rh-leaving,.rh-returning) .stage>.dock{translate:0 26px;transition-delay:.08s}
-:is([data-view="more"],[data-view="pricing"],[data-view="account"],[data-view="software"],[data-view="legal"],.rh-leaving,.rh-returning) .stage>.down{translate:0 40px;transition-delay:.12s}
+:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],.rh-leaving,.rh-returning) .stage>.title{translate:0 -42px;transition-delay:0s}
+:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],.rh-leaving,.rh-returning) .stage>:is(.hit,.hub-flat){translate:0 -18px;transition-delay:.04s}
+:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],.rh-leaving,.rh-returning) .stage>.dock{translate:0 26px;transition-delay:.08s}
+:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],.rh-leaving,.rh-returning) .stage>.down{translate:0 40px;transition-delay:.12s}
 /* arriving already melted, and restoring from the history: no transition */
 :is(.rh-returning,.rh-instant) .stage>*{transition:none!important}
 .rh-instant :is(#gl,.more,.more [data-anim]){transition:none!important}
@@ -1153,11 +1151,11 @@ button,a{font:inherit;color:inherit}
 .more{position:fixed;inset:0;z-index:20;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;visibility:hidden;
   padding:max(76px,calc(env(safe-area-inset-top) + 66px)) 0 40px;transition:visibility 0s linear .85s;
   scrollbar-gutter:stable both-edges}   /* a view that starts to scroll (Register's longer card) keeps its place: no sideways jump */
-:is([data-view="more"] #more,[data-view="pricing"] #pricing,[data-view="account"] #account,[data-view="software"] #software,[data-view="legal"] #legal){visibility:visible;transition:visibility 0s}
+:is([data-view="more"] #more,[data-view="pricing"] #pricing,[data-view="about"] #about,[data-view="account"] #account,[data-view="software"] #software,[data-view="legal"] #legal){visibility:visible;transition:visibility 0s}
 .more-in{display:flex;flex-direction:column;align-items:center;gap:var(--sp-5);min-height:100%;padding:0 16px}
 .more [data-anim]{opacity:0;translate:0 26px;scale:.97;
   transition:opacity var(--dur-2) var(--ease) calc(var(--k,0) * 35ms), translate var(--dur-3) var(--ease) calc(var(--k,0) * 35ms), scale var(--dur-3) var(--ease) calc(var(--k,0) * 35ms)}
-:is([data-view="more"] #more,[data-view="pricing"] #pricing,[data-view="account"] #account,[data-view="software"] #software,[data-view="legal"] #legal) [data-anim]{opacity:1;translate:0 0;scale:1;
+:is([data-view="more"] #more,[data-view="pricing"] #pricing,[data-view="about"] #about,[data-view="account"] #account,[data-view="software"] #software,[data-view="legal"] #legal) [data-anim]{opacity:1;translate:0 0;scale:1;
   transition:opacity var(--dur-3) var(--ease) calc(.5s + var(--i,0) * 70ms), translate var(--dur-4) var(--spring) calc(.5s + var(--i,0) * 70ms), scale var(--dur-4) var(--spring) calc(.5s + var(--i,0) * 70ms)}
 .reviews-slot{width:100%;display:flex;flex-direction:column;align-items:center}
 /* the old hub's three notes: one quiet row, no glass of its own */
@@ -1207,6 +1205,18 @@ button,a{font:inherit;color:inherit}
   .legal-dl{grid-template-columns:minmax(0,1fr);gap:var(--sp-1)}
   .legal-dl dd+dt{margin-top:10px}
 }
+
+/* About: who we are, centred and airy; the headline's two halves differ in weight, its last word takes the accent */
+.about-card{display:flex;flex-direction:column;align-items:center;gap:var(--sp-5);width:min(720px,100%);box-sizing:border-box;padding:var(--sp-5) var(--sp-4);border-radius:var(--r-xl);box-shadow:var(--shadow-2)}
+@media (min-width:700px){.about-card{padding:var(--sp-6)}}
+.about-head{display:flex;flex-direction:column;align-items:center;gap:var(--sp-4);text-align:center}
+.eyebrow{margin:0;display:flex;align-items:center;gap:var(--sp-3);color:var(--muted);font-weight:500;font-size:.78rem;letter-spacing:.3em;text-transform:uppercase}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.about-head h2{margin:0;font-family:var(--f-display);font-size:clamp(2.1rem,8vw,4rem);line-height:1.04;letter-spacing:-.04em;max-width:11em;text-wrap:balance}
+.about-head h2 b{font-weight:700;letter-spacing:-.05em}
+.about-head h2 .lite{font-weight:300}
+.about-head h2 em{font-style:normal;color:var(--accent)}
+.about-text{margin:0;color:var(--muted);max-width:60ch;line-height:1.6}
 
 /* Pricing: two plans drawn like the course cards; the Premium one has the iridescent rim */
 .price-head{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);text-align:center}
@@ -1455,7 +1465,7 @@ html.rh-view-out #software [data-anim]{opacity:0;filter:blur(6px);translate:0 -1
 @media (prefers-reduced-motion:reduce){
   #gl,.more,.more [data-anim],.stage>*,.enter-btn,.swap>*,.acct-grow,.acct .seg.acct-mode :is(.thumb,button){transition:none!important}
   .dash.intro *{animation:none!important}
-  :is([data-view="more"],[data-view="pricing"],[data-view="account"],[data-view="software"],[data-view="legal"]) #gl{transform:none}
+  :is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"]) #gl{transform:none}
 }
 
 </style>
@@ -1474,7 +1484,7 @@ html.i18n-wait body{visibility:hidden}
 .share-hub .lang-menu{left:0;right:auto}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="a3857bfca977">
+<script data-i18n data-ver="28d4975dd3e3">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -1624,7 +1634,8 @@ html.i18n-wait body{visibility:hidden}
   <span class="sep" aria-hidden="true"></span>
   <div class="theme-host" id="themeHost"></div>
   <span class="sep" aria-hidden="true"></span>
-  <a class="pricing" id="pricingLink" href="#pricing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span>Pricing</span></a>
+  <!-- Pricing comes back in this slot when it opens (PRICING_OPEN in hub.js); #pricing is still there, behind ?pricing -->
+  <a class="about-link" id="aboutLink" href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.2"/><path d="M12 7.8v.1"/></svg><span>About</span></a>
 </nav>
 <div class="langdock lg" id="langHost"></div>
 </div>
@@ -1755,6 +1766,20 @@ html.i18n-wait body{visibility:hidden}
         <p>Before any paid plan opens, its terms of sale will be published here: the seller's full details, the price, payment, cancellation and your right of withdrawal.</p>
       </article>
       <p class="official" data-anim>Last updated: 12 November 2026</p>
+    </div>
+  </div>
+</section>
+
+<section class="more" id="about" aria-label="About" inert>
+  <div class="more-in">
+    <button class="pill lg irid" id="aboutBack" type="button" data-anim><span>Back to Course</span></button>
+    <div class="about-card lg" data-anim>
+    <div class="about-head">
+      <p class="eyebrow"><i aria-hidden="true"></i><span>Who we are</span></p>
+      <h2><b>Two students,</b> <span class="lite">two <em>labs.</em></span></h2>
+      <p class="about-text">We are Christo and Zadig, two EDHEC BBA1 students on the English track in Lille. We split the courses between us and each built a free revision lab, in our own style. Nexus Hub is the front door: pick a subject, it opens the lab that covers it.</p>
+    </div>
+    <a class="pill lg irid" id="aboutNexus" href="https://nexusandhub.com/"><span>Visit Nexus Hub</span></a>
     </div>
   </div>
 </section>
@@ -1909,21 +1934,20 @@ html.i18n-wait body{visibility:hidden}
   };
   const LAST = 'rh-hub-v1';
   const N = COURSES.length, PAD = 48, BTN_H = 48;
-  const root = document.documentElement, stage = $('stage'), more = $('more'), pricing = $('pricing'), account = $('account'), software = $('software'), legal = $('legal'), cv = $('gl'), enterBtn = $('enterBtn'), live = $('live'), flatRow = $('flat');
+  const root = document.documentElement, stage = $('stage'), more = $('more'), pricing = $('pricing'), about = $('about'), account = $('account'), software = $('software'), legal = $('legal'), cv = $('gl'), enterBtn = $('enterBtn'), live = $('live'), flatRow = $('flat');
   const reduce = RH.reduced;
   // fluted glass behind the cards on both sides of the room, rings round the card on phones (asked on 13 November 2026):
   // its reeds' width in px (half that on phones) and how strongly each bends the light behind it
   const FLUTE = { w: 40, k: 0.6 };
   root.dataset.view = 'hub';
-  // Pricing is closed to visitors while the user and partners work on it (asked on 2 November 2026): its link stays in
-  // the bar but reads "Coming soon" and opens nothing, and #pricing shows the room. An address with
+  // Pricing is closed to visitors while the user and partners work on it (asked on 2 November 2026): it has no link in the
+  // bar for now (About holds the slot) and #pricing shows the room. An address with
   // ?pricing opens it for the rest of the visit in that tab (rh-preview-v1). PRICING_OPEN = true opens it to everyone.
   const PRICING_OPEN = false;
   const pricingOn = PRICING_OPEN || (() => { try {
     if (new URLSearchParams(location.search).has('pricing')) sessionStorage.setItem('rh-preview-v1', 'pricing');
     return sessionStorage.getItem('rh-preview-v1') === 'pricing'; } catch (e) { return false; } })();
   if (!pricingOn) {
-    const a = $('pricingLink'); a.setAttribute('aria-disabled', 'true'); a.title = 'Coming soon';
     if (location.hash === '#pricing') history.replaceState(history.state, '', location.pathname + location.search);
   }
 
@@ -2372,9 +2396,9 @@ void main(){
     if (Math.abs(dx) > G.Wb / 2 + G.gap / 2) step(Math.sign(dx));
   }, true);
 
-  // ---------- views: the room melts, Review & Contact, Pricing or Account surfaces on top (no page scroll in between) ----------
-  const PANES = { more, pricing, account, software, legal }, BACK = { more: 'backUp', pricing: 'priceBack', account: 'acctBack', software: 'swBack', legal: 'legalBack' };
-  const OPENER = { more: 'down', pricing: 'pricingLink', account: 'accountLink', software: 'enterBtn', legal: 'down' };   // where focus goes back to
+  // ---------- views: the room melts, Review & Contact, About, Pricing or Account surfaces on top (no page scroll in between) ----------
+  const PANES = { more, pricing, about, account, software, legal }, BACK = { more: 'backUp', pricing: 'priceBack', about: 'aboutBack', account: 'acctBack', software: 'swBack', legal: 'legalBack' };
+  const OPENER = { more: 'down', pricing: 'down', about: 'aboutLink', account: 'accountLink', software: 'enterBtn', legal: 'down' };   // where focus goes back to
   function showView(v, instant) {
     const was = root.dataset.view;
     if (was === v) return;
@@ -2463,14 +2487,14 @@ void main(){
   // #reviews is the Review & Contact view, #pricing the Pricing view, #account the Account view, #software Business
   // Software's Word / Excel, #legal the legal information: a link or a reload opens them, and the browser Back button closes them
   let pushed = false, legalFrom = null;   // legalFrom: the account card's link that opened Legal information
-  const viewOf = h => ({ '#reviews': 'more', '#pricing': pricingOn ? 'pricing' : 'hub', '#account': 'account', '#software': 'software', '#legal': 'legal' })[h] || 'hub';
+  const viewOf = h => ({ '#reviews': 'more', '#pricing': pricingOn ? 'pricing' : 'hub', '#about': 'about', '#account': 'account', '#software': 'software', '#legal': 'legal' })[h] || 'hub';
   function openView(v) { if (root.dataset.view !== v) { pushed = true; location.hash = v; } }
   addEventListener('hashchange', () => {
     if (!pricingOn && location.hash === '#pricing') history.replaceState(history.state, '', location.pathname + location.search);   // closed
     showView(viewOf(location.hash));
   });
   $('down').onclick = () => { pushed = true; location.hash = 'reviews'; };
-  for (const [id, v] of [['pricingLink', 'pricing'], ['accountLink', 'account'], ['legalLink', 'legal']])
+  for (const [id, v] of [['aboutLink', 'about'], ['accountLink', 'account'], ['legalLink', 'legal']])
     $(id).addEventListener('click', e => { e.preventDefault(); if (e.currentTarget.getAttribute('aria-disabled') !== 'true') openView(v); });
   // Legal information: each pill scrolls its section into view (a #hash would close the view)
   const toSection = id => {
@@ -2835,17 +2859,17 @@ void main(){
     if (main && window.ResizeObserver) new ResizeObserver(fit).observe(lang);
     capsule.addEventListener('change', fit); fit();
     // the middle of the top bar takes the width of Enter course too (the phones' capsule does in hub.css), dropping words
-    // until its controls fit (.tight: Night / Day as icons, .tighter: Account and Pricing too); when they never do, it keeps its own width
+    // until its controls fit (.tight: Night / Day as icons, .tighter: Account and About too); when they never do, it keeps its own width
     const bar = document.querySelector('.topdock');
     const fitBar = () => {
       bar.classList.remove('tight', 'tighter'); bar.style.width = '';
       if (capsule.matches || !G) return;
       bar.style.width = (G.Wb - 2 * G.bp) + 'px';
-      // too narrow: the bar overflows, or Account's or Pricing's words overflow their equal cells
+      // too narrow: the bar overflows, or Account's or About's words overflow their equal cells
       // a word fits when it, the icon (18 px) and the gap (8 px) leave 2 px of air each side in its cell; layout widths,
       // not screen ones, since the page's arrival animation moves the bar while this runs
       const spills = e => { const t = e.querySelector('span'); return t.offsetWidth > 1 && t.offsetWidth + 18 + 8 + 4 > e.clientWidth; };
-      const over = () => bar.scrollWidth > bar.clientWidth + 1 || spills($('accountLink')) || spills($('pricingLink'));
+      const over = () => bar.scrollWidth > bar.clientWidth + 1 || spills($('accountLink')) || spills($('aboutLink'));
       for (const c of ['tight', 'tighter']) { if (!over()) break; bar.classList.add(c); }
       if (over()) { bar.classList.remove('tight', 'tighter'); bar.style.width = ''; }
     };
