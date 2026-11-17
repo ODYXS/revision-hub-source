@@ -96,6 +96,7 @@ async def main():
         for k in range(6):   # the next arrow opens each chapter in turn
             if k: await p.click('.chapnext'); await p.wait_for_timeout(650)
             await left(p, f'macro learn chapter {k + 2}', seen)
+        await p.goto(M + '#formulas'); await p.wait_for_timeout(500); await left(p, 'macro formulas', seen)
         await p.goto(M + '#flash'); await p.wait_for_timeout(500)
         for k in range(168):   # every card, front and back
             await p.click('.fcard'); await p.wait_for_timeout(15); await left(p, 'macro flashcards', seen); await p.click('.row.center .btn.primary'); await p.wait_for_timeout(15)
@@ -220,7 +221,7 @@ async def main():
         await p.context.close()
         # ---------- phones: the French texts are longer ----------
         for w in (390, 360):
-            for url in (BASE, BASE + '#pricing', BASE + '#about', BASE + '#account', BASE + '#software', BASE + '#legal', BASE + 'word.html', BASE + 'excel.html', BASE + 'macro.html', BASE + 'macro.html#learn', BASE + 'macro.html#cases', BASE + 'polsci.html', BASE + 'polsci.html#learn', BASE + 'polsci.html#explain', BASE + 'polsci.html#mcq', F, F + '#learn', F + '#full', F + '#mcq', F + '#spot', F + '#flash'):
+            for url in (BASE, BASE + '#pricing', BASE + '#about', BASE + '#account', BASE + '#software', BASE + '#legal', BASE + 'word.html', BASE + 'excel.html', BASE + 'macro.html', BASE + 'macro.html#learn', BASE + 'macro.html#formulas', BASE + 'macro.html#cases', BASE + 'polsci.html', BASE + 'polsci.html#learn', BASE + 'polsci.html#explain', BASE + 'polsci.html#mcq', F, F + '#learn', F + '#full', F + '#mcq', F + '#spot', F + '#flash'):
                 p = await page(b, w, 800); await p.goto(url); await p.wait_for_timeout(900)
                 over = await p.evaluate("document.documentElement.scrollWidth - innerWidth")
                 brand = await p.evaluate("(e => e ? e.scrollWidth - e.clientWidth : 0)(document.querySelector('.rh-brand b'))")

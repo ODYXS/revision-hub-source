@@ -20,7 +20,7 @@ const chapTitle = id => CH[id].title;   // chapters are named by their title, as
 
 /* ================= storage (per-viewer convenience) ================= */
 const KEY = 'macro-lab-v1';
-let S = { fc: {}, deck: 'all', chap: 'c2', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, cases: {}, open: null };
+let S = { fc: {}, deck: 'all', chap: 'c2', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, cases: {}, open: null, fchap: 'all' };
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
 // chapters came later (5 in November 2026, then 6 and 7): an MCQ choice that had every earlier chapter ticked gets the new ones, once
 // (S.chs is the number of chapters the saved choice knew)
@@ -54,7 +54,7 @@ VIEWS.home = function () {
   const resetBtn = h('button', { class: 'btn ghost small', type: 'button', onclick: () => {
     if (confirmBox) return;
     confirmBox = h('span', { class: 'confirm' }, 'Erase your progress on this device?',
-      h('button', { class: 'btn small', type: 'button', onclick: () => { S = { fc: {}, deck: 'all', chap: 'c2', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, cases: {}, open: null }; save(); render(); } }, 'Erase'),
+      h('button', { class: 'btn small', type: 'button', onclick: () => { S = { fc: {}, deck: 'all', chap: 'c2', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, cases: {}, open: null, fchap: 'all' }; save(); render(); } }, 'Erase'),
       h('button', { class: 'btn small ghost', type: 'button', onclick: () => { confirmBox.remove(); confirmBox = null; } }, 'Cancel'));
     resetBtn.after(confirmBox);
   } }, 'Reset progress');
@@ -155,7 +155,7 @@ VIEWS.learn = function () {
   const sec = s => h('article', { class: 'sheet lsec' },
     h('h3', { text: s.t }),
     (s.p || []).map(t => h('p', { text: t })),
-    s.f ? h('div', { class: 'formulas' }, s.f.map(([l, f]) => h('div', { class: 'formula' }, h('span', { text: l }), h('b', { text: f })))) : null,
+    s.f ? h('div', { class: 'formulas' }, s.f.map(([l, f]) => h('div', { class: 'formula' }, h('span', { text: l }), h('b', null, eqNode(f))))) : null,
     s.lh ? h('p', { class: 'lh', text: s.lh }) : null,
     s.list ? h('ul', null, s.list.map(t => h('li', { text: t }))) : null,
     s.table ? h('div', { class: 'tw' }, h('table', { class: 'ltable' }, h('thead', null, h('tr', null, s.table.head.map(t => h('th', { text: t })))),
@@ -169,6 +169,41 @@ VIEWS.learn = function () {
     c.sections.map(sec),
     h('div', { class: 'row center' },
       i < CHAPTERS.length - 1 ? h('button', { class: 'btn primary', type: 'button', onclick: () => { S.chap = CHAPTERS[i + 1].id; save(); render(); } }, 'Next chapter') : h('button', { class: 'btn primary', type: 'button', onclick: () => go('flash') }, 'Practise with the flashcards')));
+};
+
+/* An equation line with every " / " drawn as a stacked fraction. An operand is a (bracketed group), its brackets dropped, or a run
+   of characters without spaces: the data brackets multi-word operands. The whole line is the aria-label, read in one piece. */
+const eqNode = text => {
+  const kids = []; const g = t => t.replace(/× /g, '×' + String.fromCharCode(160)); let s = text, m;
+  while ((m = / \/ /.exec(s))) {
+    const e = m.index, r = e + m[0].length;
+    let l, num, j, den;
+    if (s[e - 1] === ')') { l = e - 1; for (let d = 0; l >= 0; l--) { if (s[l] === ')') d++; else if (s[l] === '(' && --d === 0) break; } num = s.slice(l + 1, e - 1); }
+    else { l = s.slice(0, e).search(/\S+$/); num = s.slice(l, e); }
+    if (s[r] === '(') { j = r; for (let d = 0; j < s.length; j++) { if (s[j] === '(') d++; else if (s[j] === ')' && --d === 0) break; } den = s.slice(r + 1, j); j++; }
+    else { den = s.slice(r).match(/^[^\s,]+/)[0]; j = r + den.length; }
+    const frac = h('span', { class: 'frac' }, h('span', { class: 'num', text: num }), h('span', { class: 'den', text: den }));
+    // a trailing "× 100" stays with its fraction, so it never drops onto a line of its own
+    const tail = s.slice(j).match(/^ × \S+/);
+    kids.push(g(s.slice(0, l)), tail ? h('span', { class: 'eq-g' }, frac, g(tail[0])) : frac);
+    s = s.slice(j + (tail ? tail[0].length : 0));
+  }
+  return h('span', { class: 'eq', role: 'math', 'aria-label': text }, kids, g(s));
+};
+
+/* ================= FORMULAS: every equation of the course, by chapter ================= */
+VIEWS.formulas = function () {
+  const pick = CH[S.fchap] ? S.fchap : 'all';
+  const card = f => h('article', { class: 'sheet fcell' },
+    h('h4', { text: f.name }), h('div', { class: 'feq' }, eqNode(f.eq)), h('p', { class: 'why', text: f.why }),
+    f.ex ? h('p', { class: 'fex' }, h('small', { text: 'Example' }), h('span', { text: f.ex })) : null);
+  return h('section', null,
+    h('div', { class: 'stack' }, h('h2', { text: 'Formulas' }),
+      h('p', { class: 'muted', text: 'Every equation of the course in one place, with a line on what it means. Read the line under the equation, then check it on the example.' })),
+    h('div', { class: 'chip-row', role: 'group', 'aria-label': 'Chapters' }, [['all', 'All chapters'], ...CHAPTERS.map(c => [c.id, c.title])].map(([id, t]) =>
+      h('button', { class: 'chip', type: 'button', 'aria-pressed': String(pick === id), onclick: () => { S.fchap = id; save(); render(); } }, t))),
+    FORMULAS.filter(g => pick === 'all' || g.ch === pick).map(g => h('div', { class: 'stack fgroup', 'data-ch': g.ch },
+      h('h3', { text: chapTitle(g.ch) }), h('div', { class: 'fgrid' }, g.items.map(card)))));
 };
 
 /* ================= FLASHCARDS ================= */

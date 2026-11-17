@@ -1006,8 +1006,23 @@ main{padding-top:22px}
 .lsec .lh{font-weight:600}
 .formulas{display:flex;flex-direction:column;gap:var(--sp-2);background:var(--sheet);border-radius:var(--r-md);padding:12px 14px;box-shadow:inset 0 0 0 1px var(--rule)}
 .formula{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:var(--sp-1) var(--sp-3);align-items:baseline}
-.formula span{color:var(--muted);font-size:.9rem}
+.formula>span{color:var(--muted);font-size:.9rem}
 .formula b{font-family:var(--f-mono);font-weight:600;font-size:.98rem;overflow-wrap:anywhere}
+/* stacked fractions in every equation (eqNode): the line between numerator and denominator is the ink, a fraction never breaks inside */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .2em;line-height:1.25;text-align:center;white-space:nowrap}
+.eq-g{white-space:nowrap}
+.frac .num{padding:0 .3em .1em}
+.frac .den{padding:.1em .3em 0;border-top:var(--bw) solid currentColor}
+/* Formulas: every equation of the course as a card, the equation on the sheet and its meaning under it */
+.fgroup>h3{font-size:1.3rem}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:var(--sp-3)}
+.fcell{display:flex;flex-direction:column;gap:var(--sp-3)}
+.fcell h4{margin:0;font:600 1.02rem/1.3 var(--f-display)}
+.feq{margin:0;background:var(--sheet);border-radius:var(--r-md);padding:12px 14px;box-shadow:inset 0 0 0 1px var(--rule);font-family:var(--f-mono);font-weight:600;font-size:1.08rem;line-height:1.45;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.fcell .why{margin:0;color:var(--muted);line-height:1.5}
+.fex{margin:0;display:flex;flex-direction:column;gap:2px;font-size:.92rem;line-height:1.45}
+.fex small{color:var(--accent);font-weight:600}
+.fex span{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .example{background:var(--sheet);border-radius:var(--r-md);padding:12px 14px;box-shadow:inset 0 0 0 1px var(--rule);display:flex;flex-direction:column;gap:var(--sp-2)}
 .example h4{margin:0;font:600 .95rem var(--f-display);color:var(--accent)}
 .example,.lsec .tw{min-width:0;max-width:100%}
@@ -1125,7 +1140,7 @@ html.i18n-wait body{visibility:hidden}
 .share-hub .lang-menu{left:0;right:auto}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="28d4975dd3e3">
+<script data-i18n data-ver="3ec2e86eb8ee">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -1276,6 +1291,7 @@ html.i18n-wait body{visibility:hidden}
   <nav class="tabs dock lg" role="tablist" id="tabs" aria-label="Sections">
     <button class="tab" role="tab" data-view="home">Overview</button>
     <button class="tab" role="tab" data-view="learn">Learn</button>
+    <button class="tab" role="tab" data-view="formulas">Formulas</button>
     <button class="tab" role="tab" data-view="flash">Flashcards</button>
     <button class="tab" role="tab" data-view="mcq">MCQ</button>
     <button class="tab" role="tab" data-view="cases">Cases</button>
@@ -1505,7 +1521,7 @@ const CHAPTERS = [
         list: ['not employed;', 'currently available for work and able to start in the next two weeks;', 'actively seeking work: they took specific steps in the four-week period ending with the reference week to seek paid employment or self-employment, or found a job to start later, within a period of at most three months from the end of the reference week.'],
         key: 'Several institutions calculate a "standardised" unemployment rate: France Travail, the International Labor Office (ILO), the Bureau of Labor Statistics, the OECD, Eurostat… In France, the unemployment rate is calculated by dividing the number of unemployed people by the labor force.' },
       { t: 'Three labor market indicators', p: ['The unemployment rate is the percentage of the labor force that is unemployed. The employment-to-population ratio is the percentage of the working-age population who have jobs. The labor force participation rate is the percentage of the working-age population who are members of the labor force.'],
-        f: [['Unemployment rate', 'Unemployed ÷ labor force × 100'], ['Employment-to-population ratio', 'Employment ÷ working-age population × 100'], ['Labor force participation rate', 'Labor force ÷ working-age population × 100']],
+        f: [['Unemployment rate', '(Number of unemployed) / (labor force) × 100'], ['Employment-to-population ratio', 'Employment / (working-age population) × 100'], ['Labor force participation rate', 'Labor force / (working-age population) × 100']],
         ex: { t: 'Worked example: the United States, May 2021', rows: [['Labor force 161 million, unemployed 9 million', 'Unemployment rate = 9 / 161 × 100 ≈ 5.6%'], ['Employed 152 million, working-age population 261 million', 'Employment-to-population ratio = 152 / 261 × 100 ≈ 58.2%'], ['Labor force 161 million, working-age population 261 million', 'Participation rate = 161 / 261 × 100 ≈ 61.7%']] } },
       { t: 'Reading the indicators', p: ['The slides give these figures for the United States:'],
         table: { head: ['Indicator', 'Value'], rows: [['Unemployment rate, 2010 (14.6 million ÷ 153.7 million)', '9.5%'], ['Employment-to-population ratio, 2010 (139.1 million ÷ 237.7 million)', '58.5%'], ['Employment-to-population ratio, 2021 (156.1 million ÷ 263 million)', '59.4%'], ['Labor force participation rate, 2008 (154.6 million ÷ 233.8 million)', '66.1%']] },
@@ -1553,7 +1569,7 @@ const CHAPTERS = [
       { t: 'Effects of an income tax', list: ['The supply of labor decreases, because the tax decreases the after-tax wage rate (and the incentive to work).', 'The before-tax real wage rate rises, but the after-tax real wage rate falls.', 'The quantity of labor employed decreases.', 'When the quantity of labor employed decreases, potential GDP decreases: the supply-side effect of a rise in the income tax decreases potential GDP and decreases aggregate supply.'],
         key: 'The gap created between the before-tax and after-tax wage rates is called the tax wedge.' },
       { t: 'The tax wedge', p: ['The tax wedge is the gap between the before-tax and after-tax wage rates. It can be measured as the share of the labor cost that goes to taxes and social contributions.'],
-        f: [['Tax wedge', '(labor cost − net pay) / labor cost × 100']],
+        f: [['Tax wedge', '(labor cost − net pay) / (labor cost) × 100']],
         ex: { t: 'Worked example', rows: [['An employer spends €35,000 a year on an employee, who receives €20,000 after taxes and social contributions', 'Tax wedge = (35,000 − 20,000) / 35,000 × 100 = 42.9%'], ['So', '42.9% of the total labor cost goes to taxes and contributions']] } },
       { t: 'Taxes on consumption', p: ['Taxes on consumption expenditure add to the tax wedge: a tax on consumption raises the prices paid for goods and services, which is equivalent to a cut in the real wage rate.', 'If the income tax rate is 25 percent and the tax rate on consumption expenditure is 10 percent, a dollar earned buys only 65 cents\' worth of goods and services. The tax wedge is then 35 percent (the income tax rate plus the tax on consumption expenditure).'] },
       { t: 'Tax revenues and the Laffer curve', p: ['The relationship between the tax rate and the amount of tax revenue collected is called the Laffer curve.'],
@@ -1610,6 +1626,58 @@ const CHAPTERS = [
         key: 'When confidence is low, reducing interest rates alone may not be sufficient to restore economic growth.' },
       { t: 'Fiscal and monetary policy: key takeaways', list: ['The transmission channels differ: fiscal policy influences the economy directly through government spending and taxation, whereas monetary policy operates indirectly by affecting the cost of borrowing and credit conditions.', 'The stimulus is primarily a short-term effect: both temporarily support economic activity by stimulating consumption and investment, the main components of aggregate demand.', 'Their effectiveness is constrained by structural factors: rising public debt, pessimistic expectations among households and firms, and the time lags involved in policy transmission.', 'In the long run, real factors determine economic growth: activity depends on the quantity and productivity of the factors of production. Fiscal policy is constrained by public debt sustainability, while monetary policy is constrained by inflationary pressures and the long-run neutrality of money.'] },
     ] },
+];
+
+/* ================= Formulas: every equation of the course, with a line on what it means ================= */
+// { ch, items: [{ name, eq, why, ex? }] }: eq in the slides' notation, why = what it means and how to use or remember it,
+// ex = one worked line with small numbers. The equations that Learn shows use the same text, so the two agree.
+const FORMULAS = [
+  { ch: 'c2', items: [
+    { name: 'Value added', eq: 'VA = output − intermediate consumption', why: 'What a firm adds itself: its sales minus what it bought from other firms. Counting only value added stops the same value being counted twice.', ex: 'The jeweller sells for €400,000 and bought gold for €100,000: VA = 400,000 − 100,000 = €300,000.' },
+    { name: 'GDP, production approach', eq: 'GDP = Σ value added', why: 'Add up the value added of every firm. The total equals the value of the final goods.', ex: 'VA₁ + VA₂ = 100,000 + 300,000 = €400,000.' },
+    { name: 'GDP, income approach', eq: 'GDP = wages + profits', why: 'All value added is paid out as income to the factors of production: wages to labor, profits to capital.', ex: '125,000 + 275,000 = €400,000.' },
+    { name: 'GDP, expenditure approach', eq: 'Y = C + I + G + (X − M)', why: 'Add every final purchase: households, firms, the State and net exports. Remember it as C, I, G, then exports minus imports.', ex: 'C = 400,000 and I = G = X − M = 0, so Y = €400,000.' },
+    { name: 'Supply equals demand', eq: 'Y + M = C + I + G + X', why: 'Total supply (home output Y plus imports M) equals total demand. Move M to the right and you get the expenditure approach.' },
+    { name: 'Net foreign demand', eq: 'Net foreign demand = X − M', why: 'The balance of foreign trade in goods and services. Positive is a foreign surplus, negative a foreign deficit. C + I + G is domestic demand.', ex: 'X = 120 and M = 150: X − M = −30, a deficit.' },
+    { name: 'Leakages', eq: 'W = S + T + M', why: 'Income that escapes the circular flow: it is saved, taxed or spent on imports.', ex: 'S = 10, T = 15, M = 5: W = 30.' },
+    { name: 'Injections', eq: 'J = I + G + X', why: 'Demand for firms that does not come from households: investment, public spending and exports.', ex: 'I = 12, G = 15, X = 8: J = 35.' },
+    { name: 'Leakages and injections rarely match', eq: 'I ≠ S, M ≠ X, and G < T or G > T', why: 'Saving and investment are decided by different people, trade is rarely balanced, and the government can run a surplus (G < T) or spend more in a recession (G > T).' }] },
+  { ch: 'c3', items: [
+    { name: 'Disposable income', eq: 'Yd = Y − T', why: 'Income left after taxes: what households really have to spend or save.', ex: 'Y = 1,000 and T = 200: Yd = 800.' },
+    { name: 'The two uses of disposable income', eq: 'Yd = C + S', why: 'Every euro of disposable income is either consumed or saved.', ex: 'Yd = 800 with C = 700: S = 100.' },
+    { name: 'Keynes\'s law', eq: '0 < ΔC < ΔY', why: 'When income rises, consumption rises too, but by less than the income.', ex: 'Income up by 100, consumption up by 80.' },
+    { name: 'Marginal propensity to consume', eq: 'c = ΔC / ΔYd, with 0 < c < 1', why: 'Of each extra euro of income, the share that is spent.', ex: 'ΔYd = 100 and ΔC = 80: c = 0.8.' },
+    { name: 'Consumption function', eq: 'C = C₀ + c·Yd', why: 'C₀ is the consumption households keep even with no income; on top of it they spend the share c of their income.', ex: 'C₀ = 2,000, c = 0.8, Yd = 10,000: C = 2,000 + 0.8 × 10,000 = 10,000.' },
+    { name: 'Average propensity to consume', eq: 'APC = C / Yd', why: 'The share of all disposable income that is spent (the MPC is about the extra euro). It falls as income rises.', ex: 'C₀ = 2,000, c = 0.8, Yd = 8,000: C = 8,400, so APC = 8,400 / 8,000 = 1.05.' },
+    { name: 'Saving function', eq: 'S = Yd − C = s·Yd − C₀', why: 'Saving is what is left after consumption. It is negative at low incomes: households dissave.', ex: 'Yd = 15,000, s = 0.2, C₀ = 2,000: S = 0.2 × 15,000 − 2,000 = 1,000.' },
+    { name: 'Marginal propensity to save', eq: 's = 1 − c, so c + s = 1', why: 'Of each extra euro, what is not spent is saved: the MPC and the MPS always add up to 1.', ex: 'c = 0.75, so s = 0.25.' },
+    { name: 'Average propensity to save', eq: 'APS = S / Yd = 1 − APC', why: 'The share of disposable income that is saved. APC + APS = 1, and the APS rises with income.', ex: 'Yd = 15,000 and S = 1,000: APS = 1,000 / 15,000 ≈ 0.07.' },
+    { name: 'Break-even income', eq: 'Y_R = C₀ / (1 − c) = C₀ / s', why: 'The income at which saving is zero. Below it households dissave, above it they save.', ex: 'C₀ = 2,000 and s = 0.2: Y_R = 2,000 / 0.2 = 10,000.' },
+    { name: 'The multiplier', eq: 'k = 1 / (1 − c) = 1 / s > 1', why: 'Each euro of new spending becomes income, and part of it is spent again, and so on. The more households spend (high c), the larger k.', ex: 'c = 0.75, so s = 0.25 and k = 1 / 0.25 = 4.' },
+    { name: 'Change in income', eq: 'ΔY = k × ΔI', why: 'A change in investment changes national income by k times as much.', ex: 'k = 4 and ΔI = 10 billion: ΔY = 40 billion.' },
+    { name: 'Investment function', eq: 'I = f(i), with ∂I/∂i < 0', why: 'Investment depends on the interest rate, the cost of financing a project: when i rises, investment falls.' }] },
+  { ch: 'c4', items: [
+    { name: 'Growth rate', eq: 'Growth rate = (GDPₙ₊₁ − GDPₙ) / GDPₙ × 100', why: 'The change in GDP from one period to the next, as a percentage of the earlier GDP.', ex: 'GDP goes from 2,000 to 2,060: (2,060 − 2,000) / 2,000 × 100 = 3%.' },
+    { name: 'GNP', eq: 'GNP = GDP + income received by national factors from the rest of the world − income paid to foreign factors', why: 'GDP counts what is produced inside the country. GNP counts what the country\'s own factors of production earn, wherever they work.', ex: 'GDP = 1,000, income received 60, income paid 40: GNP = 1,000 + 60 − 40 = 1,020.' },
+    { name: 'GDP per capita', eq: 'GDP per capita = GDP / population', why: 'GDP per inhabitant: it lets you compare countries of different sizes, but it is only an average and hides inequality.', ex: 'GDP = 600 billion and population = 10 million: 60,000 per person.' }] },
+  { ch: 'c5', items: [
+    { name: 'Quantity equation', eq: 'MV = PY', why: 'M is the money supply, V its velocity, P the price level and Y output. With V and Y fixed, prices move in proportion to the money supply.', ex: 'M = 500, V = 4, Y = 1,000: MV = 2,000 = P × 1,000, so P = 2.' },
+    { name: 'The price level', eq: 'P = MV / Y', why: 'The same equation solved for P: more money chasing the same output means higher prices.', ex: 'M rises by 10% to 550: P = 550 × 4 / 1,000 = 2.2, up 10%.' },
+    { name: 'Inflation rate', eq: 'Inflation rate = (CPIₙ₊₁ − CPIₙ) / CPIₙ × 100', why: 'The percentage change of the consumer price index between two periods.', ex: 'The CPI goes from 112.0 to 114.8: (114.8 − 112.0) / 112.0 × 100 = 2.5%.' },
+    { name: 'Real interest rate', eq: 'r = i − π', why: 'The nominal rate i minus inflation π: what a saver or lender really earns once prices have risen.', ex: 'i = 5% and π = 3%: r = 2%.' }] },
+  { ch: 'c6', items: [
+    { name: 'Unemployment rate', eq: '(Number of unemployed) / (labor force) × 100', why: 'The percentage of the labor force that is unemployed. It rises in a recession.', ex: '14.6 million unemployed in a labor force of 153.7 million: 9.5%.' },
+    { name: 'Employment-to-population ratio', eq: 'Employment / (working-age population) × 100', why: 'The percentage of the working-age population who have a job. Watch the base: it is the whole working-age population.', ex: '139.1 million employed out of 237.7 million: 58.5%.' },
+    { name: 'Labor force participation rate', eq: 'Labor force / (working-age population) × 100', why: 'The percentage of the working-age population who are in the labor force, employed or looking for a job.', ex: 'A labor force of 154.6 million out of 233.8 million: 66.1%.' }] },
+  { ch: 'c7', items: [
+    { name: 'Budget balance', eq: 'Budget balance = receipts − expenses (outlays)', why: 'Receipts above expenses is a surplus, below is a deficit, equal is a balanced budget.', ex: 'Receipts 500 and expenses 540 (billion): balance = −40, a deficit.' },
+    { name: 'Government debt', eq: 'Debt = past deficits − past surpluses', why: 'Debt is the total the government has borrowed: the sum of past deficits minus past surpluses.', ex: 'Deficits of 40 and 30, a surplus of 10 (billion): debt = 40 + 30 − 10 = 60.' },
+    { name: 'Tax wedge', eq: '(labor cost − net pay) / (labor cost) × 100', why: 'The gap between what the employer pays and what the employee receives, as a share of the labor cost.', ex: '(35,000 − 20,000) / 35,000 × 100 = 42.9%.' },
+    { name: 'Tax wedge with a tax on consumption', eq: 'Tax wedge = income tax rate + tax rate on consumption', why: 'A tax on consumption raises prices, which is like a cut in the real wage, so it adds to the wedge.', ex: '25% + 10% = 35%: a dollar earned buys only 65 cents of goods.' },
+    { name: 'Cyclical balance', eq: 'Cyclical balance = actual balance − structural balance', why: 'The structural balance is what the budget would be at potential GDP. The rest of the surplus or deficit comes only from the economy being above or below it.', ex: 'Actual balance −5 and structural balance −2: cyclical balance = −5 − (−2) = −3.' },
+    { name: 'Government expenditure multiplier', eq: 'ΔY / ΔG = 1 / (1 − MPC)', why: 'Income rises by more than the extra public spending, so the multiplier is always above 1. MPC is the c of chapter 3.', ex: 'MPC = 0.8: 1 / (1 − 0.8) = 5, so $10 million of spending raises income by $50 million.' },
+    { name: 'Tax multiplier', eq: 'ΔY / ΔT = − MPC / (1 − MPC)', why: 'The minus sign: a tax cut raises income, a tax rise lowers it. It is smaller than the spending multiplier because households save part of a tax cut.', ex: 'MPC = 0.8: −0.8 / 0.2 = −4, so a $10 million tax cut raises income by $40 million.' },
+    { name: 'First round of a tax cut', eq: 'Planned expenditure rises by MPC × ΔT', why: 'For a tax cut of ΔT, households spend only the share MPC of it. That first round is then multiplied.', ex: 'ΔT = 10 and MPC = 0.8: spending rises by 8 in the first round.' }] }
 ];
 
 // flashcards: [chapter, front, back]
@@ -2430,7 +2498,7 @@ const chapTitle = id => CH[id].title;   // chapters are named by their title, as
 
 /* ================= storage (per-viewer convenience) ================= */
 const KEY = 'macro-lab-v1';
-let S = { fc: {}, deck: 'all', chap: 'c2', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, cases: {}, open: null };
+let S = { fc: {}, deck: 'all', chap: 'c2', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, cases: {}, open: null, fchap: 'all' };
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
 // chapters came later (5 in November 2026, then 6 and 7): an MCQ choice that had every earlier chapter ticked gets the new ones, once
 // (S.chs is the number of chapters the saved choice knew)
@@ -2464,7 +2532,7 @@ VIEWS.home = function () {
   const resetBtn = h('button', { class: 'btn ghost small', type: 'button', onclick: () => {
     if (confirmBox) return;
     confirmBox = h('span', { class: 'confirm' }, 'Erase your progress on this device?',
-      h('button', { class: 'btn small', type: 'button', onclick: () => { S = { fc: {}, deck: 'all', chap: 'c2', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, cases: {}, open: null }; save(); render(); } }, 'Erase'),
+      h('button', { class: 'btn small', type: 'button', onclick: () => { S = { fc: {}, deck: 'all', chap: 'c2', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, cases: {}, open: null, fchap: 'all' }; save(); render(); } }, 'Erase'),
       h('button', { class: 'btn small ghost', type: 'button', onclick: () => { confirmBox.remove(); confirmBox = null; } }, 'Cancel'));
     resetBtn.after(confirmBox);
   } }, 'Reset progress');
@@ -2565,7 +2633,7 @@ VIEWS.learn = function () {
   const sec = s => h('article', { class: 'sheet lsec' },
     h('h3', { text: s.t }),
     (s.p || []).map(t => h('p', { text: t })),
-    s.f ? h('div', { class: 'formulas' }, s.f.map(([l, f]) => h('div', { class: 'formula' }, h('span', { text: l }), h('b', { text: f })))) : null,
+    s.f ? h('div', { class: 'formulas' }, s.f.map(([l, f]) => h('div', { class: 'formula' }, h('span', { text: l }), h('b', null, eqNode(f))))) : null,
     s.lh ? h('p', { class: 'lh', text: s.lh }) : null,
     s.list ? h('ul', null, s.list.map(t => h('li', { text: t }))) : null,
     s.table ? h('div', { class: 'tw' }, h('table', { class: 'ltable' }, h('thead', null, h('tr', null, s.table.head.map(t => h('th', { text: t })))),
@@ -2579,6 +2647,41 @@ VIEWS.learn = function () {
     c.sections.map(sec),
     h('div', { class: 'row center' },
       i < CHAPTERS.length - 1 ? h('button', { class: 'btn primary', type: 'button', onclick: () => { S.chap = CHAPTERS[i + 1].id; save(); render(); } }, 'Next chapter') : h('button', { class: 'btn primary', type: 'button', onclick: () => go('flash') }, 'Practise with the flashcards')));
+};
+
+/* An equation line with every " / " drawn as a stacked fraction. An operand is a (bracketed group), its brackets dropped, or a run
+   of characters without spaces: the data brackets multi-word operands. The whole line is the aria-label, read in one piece. */
+const eqNode = text => {
+  const kids = []; const g = t => t.replace(/× /g, '×' + String.fromCharCode(160)); let s = text, m;
+  while ((m = / \/ /.exec(s))) {
+    const e = m.index, r = e + m[0].length;
+    let l, num, j, den;
+    if (s[e - 1] === ')') { l = e - 1; for (let d = 0; l >= 0; l--) { if (s[l] === ')') d++; else if (s[l] === '(' && --d === 0) break; } num = s.slice(l + 1, e - 1); }
+    else { l = s.slice(0, e).search(/\S+$/); num = s.slice(l, e); }
+    if (s[r] === '(') { j = r; for (let d = 0; j < s.length; j++) { if (s[j] === '(') d++; else if (s[j] === ')' && --d === 0) break; } den = s.slice(r + 1, j); j++; }
+    else { den = s.slice(r).match(/^[^\s,]+/)[0]; j = r + den.length; }
+    const frac = h('span', { class: 'frac' }, h('span', { class: 'num', text: num }), h('span', { class: 'den', text: den }));
+    // a trailing "× 100" stays with its fraction, so it never drops onto a line of its own
+    const tail = s.slice(j).match(/^ × \S+/);
+    kids.push(g(s.slice(0, l)), tail ? h('span', { class: 'eq-g' }, frac, g(tail[0])) : frac);
+    s = s.slice(j + (tail ? tail[0].length : 0));
+  }
+  return h('span', { class: 'eq', role: 'math', 'aria-label': text }, kids, g(s));
+};
+
+/* ================= FORMULAS: every equation of the course, by chapter ================= */
+VIEWS.formulas = function () {
+  const pick = CH[S.fchap] ? S.fchap : 'all';
+  const card = f => h('article', { class: 'sheet fcell' },
+    h('h4', { text: f.name }), h('div', { class: 'feq' }, eqNode(f.eq)), h('p', { class: 'why', text: f.why }),
+    f.ex ? h('p', { class: 'fex' }, h('small', { text: 'Example' }), h('span', { text: f.ex })) : null);
+  return h('section', null,
+    h('div', { class: 'stack' }, h('h2', { text: 'Formulas' }),
+      h('p', { class: 'muted', text: 'Every equation of the course in one place, with a line on what it means. Read the line under the equation, then check it on the example.' })),
+    h('div', { class: 'chip-row', role: 'group', 'aria-label': 'Chapters' }, [['all', 'All chapters'], ...CHAPTERS.map(c => [c.id, c.title])].map(([id, t]) =>
+      h('button', { class: 'chip', type: 'button', 'aria-pressed': String(pick === id), onclick: () => { S.fchap = id; save(); render(); } }, t))),
+    FORMULAS.filter(g => pick === 'all' || g.ch === pick).map(g => h('div', { class: 'stack fgroup', 'data-ch': g.ch },
+      h('h3', { text: chapTitle(g.ch) }), h('div', { class: 'fgrid' }, g.items.map(card)))));
 };
 
 /* ================= FLASHCARDS ================= */

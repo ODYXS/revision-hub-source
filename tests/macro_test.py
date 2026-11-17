@@ -26,7 +26,7 @@ async def views(b):
     p = await page(b)
     await p.goto(BASE + 'macro.html'); await p.wait_for_timeout(800)
     tabs = await p.evaluate("[...document.querySelectorAll('.tab')].map(t => t.textContent)")
-    ok(tabs == ['Overview', 'Learn', 'Flashcards', 'MCQ', 'Cases'], f'five tabs {tabs}')
+    ok(tabs == ['Overview', 'Learn', 'Formulas', 'Flashcards', 'MCQ', 'Cases'], f'six tabs {tabs}')
     ok('Macroeconomics' in await p.inner_text('#hero') and await p.locator('.progress').count() == 1 and await p.locator('.kcard').count() == 0, 'Overview: the hero and the progress line, as on the other courses')
     await p.click('#hero .btn.primary'); await p.wait_for_timeout(300)
     ok(await p.evaluate('location.hash') == '#learn' and await p.inner_text('#app h2') == 'Representing economic activity', 'Start learning opens Learn; chapters are named by their title')
@@ -36,6 +36,7 @@ async def views(b):
     for k in range(5):
         await p.click('.chapnext'); await p.wait_for_timeout(650); counts.append(await p.locator('.lsec').count())
     ok(counts == [11, 14, 12, 18, 22, 28] and await p.locator('.formula').count() > 0, f'Learn: the sections of each chapter, with formulas {counts}')
+    ok(await p.locator('.formula .frac').count() > 3 and await p.evaluate("[...document.querySelectorAll('.formula b')].every(b => !/ [\/÷] /.test(b.textContent))"), 'Learn: the formula sheets show their divisions as stacked fractions')
     ok(await p.inner_text('#app h2') == 'Economic policies' and await p.evaluate(VIS) == 'c6 c7 c2' and abs(await p.evaluate(MID)) <= 1, f'Learn: the next arrow opens the next chapter, in the middle {await p.evaluate(MID)}')
     await p.click('.chapnext'); await p.wait_for_timeout(650); a = await p.inner_text('#app h2')
     await p.click('.chapprev'); await p.wait_for_timeout(650); z = await p.inner_text('#app h2')
@@ -47,6 +48,19 @@ async def views(b):
     ok(await p.inner_text('#app h2') == 'Representing economic activity' and abs(await p.evaluate(MID)) <= 1, f'Learn: a drag of one card opens the next chapter, in the middle {await p.inner_text("#app h2")}')
     await drag(p, 40)
     ok(await p.inner_text('#app h2') == 'Representing economic activity' and abs(await p.evaluate(MID)) <= 1, 'Learn: a short drag goes back and opens nothing')
+    # formulas: a card per equation, grouped by chapter, one chapter at a time
+    await p.click('.tab[data-view=formulas]'); await p.wait_for_timeout(300)
+    per = await p.evaluate("[...document.querySelectorAll('.fgroup')].map(g => [g.dataset.ch, g.querySelectorAll('.fcell').length])")
+    ok([c for c, _ in per] == ['c2', 'c3', 'c4', 'c5', 'c6', 'c7'] and all(n > 0 for _, n in per), f'Formulas: every chapter has its cards {per}')
+    ok(await p.evaluate("[...document.querySelectorAll('.fcell')].every(c => c.querySelector('.feq').textContent.trim() && c.querySelector('.why').textContent.trim())"), 'Formulas: every card has an equation and its explanation')
+    ok(await p.locator('.feq .frac').count() > 10 and await p.evaluate("[...document.querySelectorAll('.feq')].every(e => !/ [\/÷] /.test(e.textContent))"), 'Formulas: every division is a stacked fraction')
+    ok(await p.evaluate("(() => { const f = [...document.querySelectorAll('.fcell')].find(c => c.querySelector('h4').textContent === 'The multiplier').querySelector('.frac'); return f.querySelector('.num').textContent + '|' + f.querySelector('.den').textContent; })()") == '1|1 − c', 'Formulas: k = 1 / (1 − c) has 1 above 1 − c')
+    await p.click('.chip >> nth=5'); await p.wait_for_timeout(200)
+    ok(await p.evaluate("[...document.querySelectorAll('.fgroup')].map(g => g.dataset.ch).join()") == 'c6' and await p.locator('.fcell').count() == dict(per)['c6'], 'Formulas: a chapter pill shows only that chapter')
+    await p.reload(); await p.wait_for_timeout(400)
+    ok(await p.locator('.fgroup').count() == 1, 'Formulas: the chapter chosen is remembered')
+    await p.click('.chip >> nth=0'); await p.wait_for_timeout(200)
+    ok(await p.locator('.fgroup').count() == 6, 'Formulas: All chapters shows them all again')
     # flashcards
     await p.click('.tab[data-view=flash]'); await p.wait_for_timeout(200)
     front = await p.inner_text('.fcard .front'); await p.click('.fcard'); await p.wait_for_timeout(80)
@@ -133,7 +147,7 @@ async def phones(b):
     for w in (390, 360):
         p = await page(b, w, 800)
         bad = []
-        for v in ('home', 'learn', 'flash', 'mcq', 'cases'):
+        for v in ('home', 'learn', 'formulas', 'flash', 'mcq', 'cases'):
             await p.goto(BASE + 'macro.html#' + v); await p.wait_for_timeout(300)
             if v == 'mcq':
                 o = await p.evaluate('document.documentElement.scrollWidth - innerWidth')

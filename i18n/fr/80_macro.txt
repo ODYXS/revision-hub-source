@@ -1467,11 +1467,11 @@ Several institutions calculate a "standardised" unemployment rate: France Travai
 Three labor market indicators||Trois indicateurs du marché du travail
 The unemployment rate is the percentage of the labor force that is unemployed. The employment-to-population ratio is the percentage of the working-age population who have jobs. The labor force participation rate is the percentage of the working-age population who are members of the labor force.||Le taux de chômage est le pourcentage de la population active qui est au chômage. Le rapport emploi/population est le pourcentage de la population en âge de travailler qui a un emploi. Le taux d'activité est le pourcentage de la population en âge de travailler qui fait partie de la population active.
 Unemployment rate||Taux de chômage
-Unemployed ÷ labor force × 100||Chômeurs ÷ population active × 100
+(Number of unemployed) / (labor force) × 100||(Nombre de chômeurs) / (population active) × 100
 Employment-to-population ratio||Rapport emploi/population
-Employment ÷ working-age population × 100||Emploi ÷ population en âge de travailler × 100
+Employment / (working-age population) × 100||Emploi / (population en âge de travailler) × 100
 Labor force participation rate||Taux d'activité
-Labor force ÷ working-age population × 100||Population active ÷ population en âge de travailler × 100
+Labor force / (working-age population) × 100||Population active / (population en âge de travailler) × 100
 Worked example: the United States, May 2021||Exemple chiffré : les États-Unis, mai 2021
 Labor force 161 million, unemployed 9 million||Population active 161 millions, chômeurs 9 millions
 Unemployment rate = 9 / 161 × 100 ≈ 5.6%||Taux de chômage = 9 / 161 × 100 ≈ 5.6%
@@ -1587,7 +1587,7 @@ The gap created between the before-tax and after-tax wage rates is called the ta
 The tax wedge||Le coin fiscal
 The tax wedge is the gap between the before-tax and after-tax wage rates. It can be measured as the share of the labor cost that goes to taxes and social contributions.||Le coin fiscal est l'écart entre le salaire avant impôt et le salaire après impôt. On peut le mesurer comme la part du coût du travail qui part en impôts et en cotisations sociales.
 Tax wedge||Coin fiscal
-(labor cost − net pay) / labor cost × 100||(coût du travail − salaire net) / coût du travail × 100
+(labor cost − net pay) / (labor cost) × 100||(coût du travail − salaire net) / (coût du travail) × 100
 An employer spends €35,000 a year on an employee, who receives €20,000 after taxes and social contributions||Un employeur dépense €35,000 par an pour un salarié, qui reçoit €20,000 après impôts et cotisations sociales
 Tax wedge = (35,000 − 20,000) / 35,000 × 100 = 42.9%||Coin fiscal = (35,000 − 20,000) / 35,000 × 100 = 42.9%
 So||Donc
@@ -2393,3 +2393,117 @@ More public spending or a tax cut, a propensity to consume: how much does income
 The tax wedge and the Laffer curve||Le coin fiscal et la courbe de Laffer
 From a labor cost and two tax rates to the tax wedge, then the effects of taxes on labor and revenue.||D'un coût du travail et de deux taux d'imposition au coin fiscal, puis les effets des impôts sur le travail et les recettes.
 Read a central bank's rates, name its instruments and the limits it meets.||Lire les taux d'une banque centrale, nommer ses instruments et les limites qu'elle rencontre.
+
+# ---------- the Formulas tab (added November 2026): every equation of the course with a line on what it means ----------
+Formulas||Formules
+Example||Exemple
+Every equation of the course in one place, with a line on what it means. Read the line under the equation, then check it on the example.||Toutes les équations du cours au même endroit, avec une ligne sur ce qu'elles veulent dire. Lis la ligne sous l'équation, puis vérifie-la sur l'exemple.
+What a firm adds itself: its sales minus what it bought from other firms. Counting only value added stops the same value being counted twice.||Ce qu'une entreprise ajoute elle-même : ses ventes moins ce qu'elle a acheté aux autres entreprises. Ne compter que la valeur ajoutée évite de compter deux fois la même valeur.
+The jeweller sells for €400,000 and bought gold for €100,000: VA = 400,000 − 100,000 = €300,000.||Le bijoutier vend pour €400,000 et a acheté l'or €100,000 : VA = 400,000 − 100,000 = €300,000.
+GDP, production approach||PIB, approche par la production
+GDP = Σ value added||PIB = Σ valeur ajoutée
+Add up the value added of every firm. The total equals the value of the final goods.||Additionne la valeur ajoutée de chaque entreprise. Le total est égal à la valeur des biens finals.
+GDP, income approach||PIB, approche par les revenus
+All value added is paid out as income to the factors of production: wages to labor, profits to capital.||Toute la valeur ajoutée est versée en revenus aux facteurs de production : des salaires au travail, des profits au capital.
+GDP, expenditure approach||PIB, approche par les dépenses
+Add every final purchase: households, firms, the State and net exports. Remember it as C, I, G, then exports minus imports.||Additionne tous les achats finals : ménages, entreprises, État et exportations nettes. Retiens C, I, G, puis les exportations moins les importations.
+C = 400,000 and I = G = X − M = 0, so Y = €400,000.||C = 400,000 et I = G = X − M = 0, donc Y = €400,000.
+Supply equals demand||L'offre égale la demande
+Total supply (home output Y plus imports M) equals total demand. Move M to the right and you get the expenditure approach.||L'offre totale (la production Y du pays plus les importations M) égale la demande totale. Passe M à droite et tu obtiens l'approche par les dépenses.
+Net foreign demand||Demande extérieure nette
+Net foreign demand = X − M||Demande extérieure nette = X − M
+The balance of foreign trade in goods and services. Positive is a foreign surplus, negative a foreign deficit. C + I + G is domestic demand.||Le solde du commerce extérieur de biens et services. Positif : un excédent extérieur ; négatif : un déficit extérieur. C + I + G est la demande intérieure.
+X = 120 and M = 150: X − M = −30, a deficit.||X = 120 et M = 150 : X − M = −30, un déficit.
+Income that escapes the circular flow: it is saved, taxed or spent on imports.||Le revenu qui sort du circuit : il est épargné, imposé ou dépensé en importations.
+S = 10, T = 15, M = 5: W = 30.||S = 10, T = 15, M = 5 : W = 30.
+Demand for firms that does not come from households: investment, public spending and exports.||La demande adressée aux entreprises qui ne vient pas des ménages : investissement, dépenses publiques et exportations.
+I = 12, G = 15, X = 8: J = 35.||I = 12, G = 15, X = 8 : J = 35.
+Leakages and injections rarely match||Fuites et injections sont rarement égales
+I ≠ S, M ≠ X, and G < T or G > T||I ≠ S, M ≠ X, et G < T ou G > T
+Saving and investment are decided by different people, trade is rarely balanced, and the government can run a surplus (G < T) or spend more in a recession (G > T).||L'épargne et l'investissement sont décidés par des agents différents, les échanges sont rarement équilibrés, et l'État peut dégager un excédent (G < T) ou dépenser plus en récession (G > T).
+Income left after taxes: what households really have to spend or save.||Le revenu qui reste après les impôts : ce que les ménages ont vraiment à dépenser ou à épargner.
+Y = 1,000 and T = 200: Yd = 800.||Y = 1,000 et T = 200 : Yd = 800.
+The two uses of disposable income||Les deux emplois du revenu disponible
+Every euro of disposable income is either consumed or saved.||Chaque euro de revenu disponible est soit consommé, soit épargné.
+Yd = 800 with C = 700: S = 100.||Yd = 800 avec C = 700 : S = 100.
+Keynes's law||La loi de Keynes
+When income rises, consumption rises too, but by less than the income.||Quand le revenu augmente, la consommation augmente aussi, mais de moins que le revenu.
+Income up by 100, consumption up by 80.||Le revenu augmente de 100, la consommation de 80.
+Of each extra euro of income, the share that is spent.||Sur chaque euro de revenu en plus, la part qui est dépensée.
+ΔYd = 100 and ΔC = 80: c = 0.8.||ΔYd = 100 et ΔC = 80 : c = 0.8.
+C₀ is the consumption households keep even with no income; on top of it they spend the share c of their income.||C₀ est la consommation que les ménages gardent même sans revenu ; en plus, ils dépensent la part c de leur revenu.
+C₀ = 2,000, c = 0.8, Yd = 10,000: C = 2,000 + 0.8 × 10,000 = 10,000.||C₀ = 2,000, c = 0.8, Yd = 10,000 : C = 2,000 + 0.8 × 10,000 = 10,000.
+The share of all disposable income that is spent (the MPC is about the extra euro). It falls as income rises.||La part de tout le revenu disponible qui est dépensée (la propension marginale porte sur l'euro supplémentaire). Elle baisse quand le revenu augmente.
+C₀ = 2,000, c = 0.8, Yd = 8,000: C = 8,400, so APC = 8,400 / 8,000 = 1.05.||C₀ = 2,000, c = 0.8, Yd = 8,000 : C = 8,400, donc PMC = 8,400 / 8,000 = 1.05.
+Saving is what is left after consumption. It is negative at low incomes: households dissave.||L'épargne est ce qui reste après la consommation. Elle est négative aux faibles revenus : les ménages désépargnent.
+Yd = 15,000, s = 0.2, C₀ = 2,000: S = 0.2 × 15,000 − 2,000 = 1,000.||Yd = 15,000, s = 0.2, C₀ = 2,000 : S = 0.2 × 15,000 − 2,000 = 1,000.
+Of each extra euro, what is not spent is saved: the MPC and the MPS always add up to 1.||Sur chaque euro en plus, ce qui n'est pas dépensé est épargné : la propension marginale à consommer et la propension marginale à épargner font toujours 1 ensemble.
+c = 0.75, so s = 0.25.||c = 0.75, donc s = 0.25.
+The share of disposable income that is saved. APC + APS = 1, and the APS rises with income.||La part du revenu disponible qui est épargnée. PMC + PME = 1, et la PME augmente avec le revenu.
+Yd = 15,000 and S = 1,000: APS = 1,000 / 15,000 ≈ 0.07.||Yd = 15,000 et S = 1,000 : PME = 1,000 / 15,000 ≈ 0.07.
+The income at which saving is zero. Below it households dissave, above it they save.||Le revenu pour lequel l'épargne est nulle. En dessous, les ménages désépargnent ; au-dessus, ils épargnent.
+C₀ = 2,000 and s = 0.2: Y_R = 2,000 / 0.2 = 10,000.||C₀ = 2,000 et s = 0.2 : Y_R = 2,000 / 0.2 = 10,000.
+Each euro of new spending becomes income, and part of it is spent again, and so on. The more households spend (high c), the larger k.||Chaque euro de dépense nouvelle devient un revenu, dont une partie est dépensée à son tour, et ainsi de suite. Plus les ménages dépensent (c élevé), plus k est grand.
+c = 0.75, so s = 0.25 and k = 1 / 0.25 = 4.||c = 0.75, donc s = 0.25 et k = 1 / 0.25 = 4.
+A change in investment changes national income by k times as much.||Une variation de l'investissement modifie le revenu national k fois plus.
+k = 4 and ΔI = 10 billion: ΔY = 40 billion.||k = 4 et ΔI = 10 milliards : ΔY = 40 milliards.
+Investment depends on the interest rate, the cost of financing a project: when i rises, investment falls.||L'investissement dépend du taux d'intérêt, le coût de financement d'un projet : quand i monte, l'investissement baisse.
+The change in GDP from one period to the next, as a percentage of the earlier GDP.||La variation du PIB d'une période à la suivante, en pourcentage du PIB de départ.
+GDP goes from 2,000 to 2,060: (2,060 − 2,000) / 2,000 × 100 = 3%.||Le PIB passe de 2,000 à 2,060 : (2,060 − 2,000) / 2,000 × 100 = 3%.
+GDP counts what is produced inside the country. GNP counts what the country's own factors of production earn, wherever they work.||Le PIB compte ce qui est produit à l'intérieur du pays. Le PNB compte ce que gagnent les facteurs de production du pays, où qu'ils travaillent.
+GDP = 1,000, income received 60, income paid 40: GNP = 1,000 + 60 − 40 = 1,020.||PIB = 1,000, revenus reçus 60, revenus versés 40 : PNB = 1,000 + 60 − 40 = 1,020.
+GDP per inhabitant: it lets you compare countries of different sizes, but it is only an average and hides inequality.||Le PIB par habitant : il permet de comparer des pays de tailles différentes, mais ce n'est qu'une moyenne et il cache les inégalités.
+GDP = 600 billion and population = 10 million: 60,000 per person.||PIB = 600 milliards et population = 10 millions : 60,000 par personne.
+M is the money supply, V its velocity, P the price level and Y output. With V and Y fixed, prices move in proportion to the money supply.||M est la masse monétaire, V sa vitesse de circulation, P le niveau des prix et Y la production. Avec V et Y fixes, les prix évoluent proportionnellement à la masse monétaire.
+M = 500, V = 4, Y = 1,000: MV = 2,000 = P × 1,000, so P = 2.||M = 500, V = 4, Y = 1,000 : MV = 2,000 = P × 1,000, donc P = 2.
+The price level||Le niveau des prix
+The same equation solved for P: more money chasing the same output means higher prices.||La même équation résolue pour P : plus de monnaie pour la même production, c'est des prix plus élevés.
+M rises by 10% to 550: P = 550 × 4 / 1,000 = 2.2, up 10%.||M augmente de 10% à 550 : P = 550 × 4 / 1,000 = 2.2, soit +10%.
+The percentage change of the consumer price index between two periods.||La variation en pourcentage de l'indice des prix à la consommation entre deux périodes.
+The CPI goes from 112.0 to 114.8: (114.8 − 112.0) / 112.0 × 100 = 2.5%.||L'IPC passe de 112.0 à 114.8 : (114.8 − 112.0) / 112.0 × 100 = 2.5%.
+The nominal rate i minus inflation π: what a saver or lender really earns once prices have risen.||Le taux nominal i moins l'inflation π : ce que gagne vraiment un épargnant ou un prêteur une fois les prix montés.
+i = 5% and π = 3%: r = 2%.||i = 5% et π = 3% : r = 2%.
+The percentage of the labor force that is unemployed. It rises in a recession.||Le pourcentage de la population active qui est au chômage. Il augmente en récession.
+14.6 million unemployed in a labor force of 153.7 million: 9.5%.||14.6 millions de chômeurs pour une population active de 153.7 millions : 9.5%.
+The percentage of the working-age population who have a job. Watch the base: it is the whole working-age population.||Le pourcentage de la population en âge de travailler qui a un emploi. Attention à la base : c'est toute la population en âge de travailler.
+139.1 million employed out of 237.7 million: 58.5%.||139.1 millions d'actifs occupés sur 237.7 millions : 58.5%.
+The percentage of the working-age population who are in the labor force, employed or looking for a job.||Le pourcentage de la population en âge de travailler qui fait partie de la population active, en emploi ou à la recherche d'un emploi.
+A labor force of 154.6 million out of 233.8 million: 66.1%.||Une population active de 154.6 millions sur 233.8 millions : 66.1%.
+Receipts above expenses is a surplus, below is a deficit, equal is a balanced budget.||Des recettes supérieures aux dépenses : un excédent ; inférieures : un déficit ; égales : un budget équilibré.
+Receipts 500 and expenses 540 (billion): balance = −40, a deficit.||Recettes 500 et dépenses 540 (milliards) : solde = −40, un déficit.
+Government debt||Dette publique
+Debt = past deficits − past surpluses||Dette = déficits passés − excédents passés
+Debt is the total the government has borrowed: the sum of past deficits minus past surpluses.||La dette est le total que l'État a emprunté : la somme des déficits passés moins les excédents passés.
+Deficits of 40 and 30, a surplus of 10 (billion): debt = 40 + 30 − 10 = 60.||Des déficits de 40 et 30, un excédent de 10 (milliards) : dette = 40 + 30 − 10 = 60.
+The gap between what the employer pays and what the employee receives, as a share of the labor cost.||L'écart entre ce que paie l'employeur et ce que reçoit le salarié, en part du coût du travail.
+Tax wedge with a tax on consumption||Coin fiscal avec un impôt sur la consommation
+Tax wedge = income tax rate + tax rate on consumption||Coin fiscal = taux de l'impôt sur le revenu + taux de l'impôt sur la consommation
+A tax on consumption raises prices, which is like a cut in the real wage, so it adds to the wedge.||Un impôt sur la consommation fait monter les prix, ce qui revient à baisser le salaire réel : il s'ajoute donc au coin fiscal.
+25% + 10% = 35%: a dollar earned buys only 65 cents of goods.||25% + 10% = 35% : un dollar gagné n'achète que 65 cents de biens.
+Cyclical balance||Solde conjoncturel
+Cyclical balance = actual balance − structural balance||Solde conjoncturel = solde effectif − solde structurel
+The structural balance is what the budget would be at potential GDP. The rest of the surplus or deficit comes only from the economy being above or below it.||Le solde structurel est le solde du budget au PIB potentiel. Le reste de l'excédent ou du déficit vient seulement de ce que l'économie est au-dessus ou en dessous.
+Actual balance −5 and structural balance −2: cyclical balance = −5 − (−2) = −3.||Solde effectif −5 et solde structurel −2 : solde conjoncturel = −5 − (−2) = −3.
+Income rises by more than the extra public spending, so the multiplier is always above 1. MPC is the c of chapter 3.||Le revenu augmente de plus que la dépense publique en plus, donc le multiplicateur est toujours supérieur à 1. La PMC est le c du chapitre 3.
+MPC = 0.8: 1 / (1 − 0.8) = 5, so $10 million of spending raises income by $50 million.||PMC = 0.8 : 1 / (1 − 0.8) = 5, donc 10 millions de dollars de dépenses font monter le revenu de 50 millions de dollars.
+The minus sign: a tax cut raises income, a tax rise lowers it. It is smaller than the spending multiplier because households save part of a tax cut.||Le signe moins : une baisse d'impôt fait monter le revenu, une hausse le fait baisser. Il est plus petit que le multiplicateur des dépenses, car les ménages épargnent une partie d'une baisse d'impôt.
+MPC = 0.8: −0.8 / 0.2 = −4, so a $10 million tax cut raises income by $40 million.||PMC = 0.8 : −0.8 / 0.2 = −4, donc une baisse d'impôt de 10 millions de dollars fait monter le revenu de 40 millions de dollars.
+First round of a tax cut||Premier tour d'une baisse d'impôt
+Planned expenditure rises by MPC × ΔT||La dépense prévue augmente de PMC × ΔT
+For a tax cut of ΔT, households spend only the share MPC of it. That first round is then multiplied.||Pour une baisse d'impôt de ΔT, les ménages n'en dépensent que la part PMC. Ce premier tour est ensuite multiplié.
+ΔT = 10 and MPC = 0.8: spending rises by 8 in the first round.||ΔT = 10 et PMC = 0.8 : la dépense augmente de 8 au premier tour.
+Growth rate =||Taux de croissance =
+Inflation rate =||Taux d'inflation =
+GDP per capita =||PIB par habitant =
+GDPₙ₊₁ − GDPₙ||PIBₙ₊₁ − PIBₙ
+GDPₙ||PIBₙ
+CPIₙ₊₁ − CPIₙ||IPCₙ₊₁ − IPCₙ
+CPIₙ||IPCₙ
+population||population
+, with 0 < c < 1||, avec 0 < c < 1
+Number of unemployed||Nombre de chômeurs
+labor force||population active
+Employment||Emploi
+working-age population||population en âge de travailler
+labor cost − net pay||coût du travail − salaire net
+labor cost||coût du travail

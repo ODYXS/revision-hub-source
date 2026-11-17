@@ -101,8 +101,23 @@ main{padding-top:22px}
 .lsec .lh{font-weight:600}
 .formulas{display:flex;flex-direction:column;gap:var(--sp-2);background:var(--sheet);border-radius:var(--r-md);padding:12px 14px;box-shadow:inset 0 0 0 1px var(--rule)}
 .formula{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:var(--sp-1) var(--sp-3);align-items:baseline}
-.formula span{color:var(--muted);font-size:.9rem}
+.formula>span{color:var(--muted);font-size:.9rem}
 .formula b{font-family:var(--f-mono);font-weight:600;font-size:.98rem;overflow-wrap:anywhere}
+/* stacked fractions in every equation (eqNode): the line between numerator and denominator is the ink, a fraction never breaks inside */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .2em;line-height:1.25;text-align:center;white-space:nowrap}
+.eq-g{white-space:nowrap}
+.frac .num{padding:0 .3em .1em}
+.frac .den{padding:.1em .3em 0;border-top:var(--bw) solid currentColor}
+/* Formulas: every equation of the course as a card, the equation on the sheet and its meaning under it */
+.fgroup>h3{font-size:1.3rem}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:var(--sp-3)}
+.fcell{display:flex;flex-direction:column;gap:var(--sp-3)}
+.fcell h4{margin:0;font:600 1.02rem/1.3 var(--f-display)}
+.feq{margin:0;background:var(--sheet);border-radius:var(--r-md);padding:12px 14px;box-shadow:inset 0 0 0 1px var(--rule);font-family:var(--f-mono);font-weight:600;font-size:1.08rem;line-height:1.45;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.fcell .why{margin:0;color:var(--muted);line-height:1.5}
+.fex{margin:0;display:flex;flex-direction:column;gap:2px;font-size:.92rem;line-height:1.45}
+.fex small{color:var(--accent);font-weight:600}
+.fex span{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .example{background:var(--sheet);border-radius:var(--r-md);padding:12px 14px;box-shadow:inset 0 0 0 1px var(--rule);display:flex;flex-direction:column;gap:var(--sp-2)}
 .example h4{margin:0;font:600 .95rem var(--f-display);color:var(--accent)}
 .example,.lsec .tw{min-width:0;max-width:100%}
@@ -214,6 +229,7 @@ main{padding-top:22px}
   <nav class="tabs dock lg" role="tablist" id="tabs" aria-label="Sections">
     <button class="tab" role="tab" data-view="home">Overview</button>
     <button class="tab" role="tab" data-view="learn">Learn</button>
+    <button class="tab" role="tab" data-view="formulas">Formulas</button>
     <button class="tab" role="tab" data-view="flash">Flashcards</button>
     <button class="tab" role="tab" data-view="mcq">MCQ</button>
     <button class="tab" role="tab" data-view="cases">Cases</button>
