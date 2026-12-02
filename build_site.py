@@ -12,7 +12,6 @@ Output, laid out for DEPLOY_HOST:
 import datetime, hashlib, html, json, pathlib, re, shutil, subprocess, urllib.parse, zipfile
 ROOT = pathlib.Path(__file__).parent
 # ---- settings: fill these in, then rebuild ----
-WEBSITE_URL = 'https://revision-hub.fr/'   # the site's own domain, on Cloudflare  (used by copies opened outside the website)
 GOATCOUNTER = ''   # your GoatCounter code, e.g. 'zadig-revision'  (turns on the private visitor dashboard)
 # the host named in the hub's Legal information (#legal): moving the site to another host is this one word.
 # Each host: its name and postal address, its phone ('' when it publishes none) and its website, from its own privacy page.
@@ -59,10 +58,12 @@ def joint():
 # Back to Main, in the hub's top-left corner ({{BACK_MAIN}}): a link to the main page, in the same tab; without one, a
 # button that reads "Coming soon" and opens nothing
 def back_main():
-    icon = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/>'
-            '<path d="M10 20v-5.5h4V20"/></svg><span class="bm-l">Back to Main</span><span class="bm-s" aria-hidden="true">Main</span>')   # the short name where room is short (hub.css)
-    return (f'<a class="back-main" href="{html.escape(MAIN_PAGE_URL, quote=True)}">{icon}</a>' if MAIN_PAGE_URL
-            else f'<button class="back-main" type="button" aria-disabled="true" title="Coming soon">{icon}</button>')
+    # inside a hub view the same pill reads Back (hub.js): its home and arrow icons and its words sit one over the other
+    icon = ('<i class="bm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>'
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></i>'
+            '<span class="bm-w"><span class="bm-l">Back to Main</span><span class="bm-s" aria-hidden="true">Main</span><span class="bm-b" aria-hidden="true">Back</span></span>')   # the short name where room is short (hub.css)
+    return (f'<a class="back-main" id="backMain" href="{html.escape(MAIN_PAGE_URL, quote=True)}">{icon}</a>' if MAIN_PAGE_URL
+            else f'<button class="back-main" id="backMain" type="button" aria-disabled="true" title="Coming soon">{icon}</button>')
 # the shared login: the notice under Register ({{ACCT_SHARED}}), its line in Your data ({{DATA_SHARED}}), the partner
 # that Delete my account names ({{PARTNER_ATTR}}) and its line in the terms of use ({{TERMS_SHARED}}), only while
 # SHARED_LOGIN is on. The partner's name is a link of its own, so each text piece around it has its own French line.
@@ -79,11 +80,13 @@ SUPABASE_SLOT = "{ url: '', key: '' }"
 def supabase_slot(code, name):
     assert code.count(SUPABASE_SLOT) == 1, f'{name}: the Supabase placeholder must appear once'
     return code.replace(SUPABASE_SLOT, '{ url: ' + json.dumps(SUPABASE_URL.rstrip('/')) + ', key: ' + json.dumps(SUPABASE_KEY) + ' }')
-def analytics():
+def analytics():   # counts only after "Accept all" in the cookie pill (RH.cookies, base/cookies.js); the script is not even loaded before
     if not GOATCOUNTER: return ''
-    return ('<script>window.trackEvent=function(p,t){var n=0,i=setInterval(function(){if(window.goatcounter&&window.goatcounter.count){clearInterval(i);'
-            'window.goatcounter.count({path:p,title:t||p,event:true})}else if(++n>50)clearInterval(i)},100)};</script>'
-            f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>')
+    return ('<script>(function(){var on=function(){return window.RH&&RH.cookies&&RH.cookies.analytics()},load=function(){if(!on()||document.querySelector("script[data-goatcounter]"))return;'
+            f'var s=document.createElement("script");s.async=true;s.setAttribute("data-goatcounter","https://{GOATCOUNTER}.goatcounter.com/count");s.src="https://gc.zgo.at/count.js";document.head.appendChild(s)}};'
+            'load();window.addEventListener("rh:cookies",load);'
+            'window.trackEvent=function(p,t){if(!on())return;var n=0,i=setInterval(function(){if(window.goatcounter&&window.goatcounter.count){clearInterval(i);'
+            'window.goatcounter.count({path:p,title:t||p,event:true})}else if(++n>50)clearInterval(i)},100)}})();</script>')
 OUT = ROOT / 'website' / ('revision-hub' if DEPLOY_HOST == 'cloudflare' else 'revision-hub-netlify')
 HUB_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>'
 SITES = [
@@ -92,7 +95,7 @@ SITES = [
   ('sgc.html', 'sgc/site/h_head.html', ['sgc/site/' + x for x in ['d1_diagrams.js','d2_content.js','d3_practice.js','d4_more.js','e1_engine.js','e2_causal.js','e3_views.js']],
    'Societal and Global Challenges: causal diagrams with guided tours, key cards, flashcards, drills, quiz, timeline and poverty lab.', '%237a1f48', 'S'),
   ('accounting.html', 'fa/site/h_head.html', ['fa/site/' + x for x in ['f1_data.js','f2_engine.js','f3_views.js','f4_cases.js','f5_casedata.js','f6_full.js']],
-   'Financial Accounting: the rules chapter by chapter, ten full exam-style cases scored out of 100%, spot the error, an exam-format MCQ and flashcards.', '%231f6b45', 'A'),
+   'Financial Accounting: the rules chapter by chapter, thirteen full exam-style cases scored out of 100%, spot the error, an exam-format MCQ and flashcards.', '%231f6b45', 'A'),
   # Business Software: Word and Excel are one page built twice; {{APP}} {{NAME}} {{COLOR}} {{EMU_CSS}} are filled in for
   # each, and each page carries only its own software (the test engine, then its emulator and its question bank)
   ('word.html', 'bs/site/b_head.html', ['bs/site/' + x for x in ['b1_data.js', 'b3_adapt.js', 'w1_model.js', 'w0_icons.js', 'w2_ui.js', 'w3_bank.js', 'b4_test.js', 'b2_app.js']],
@@ -102,16 +105,16 @@ SITES = [
    'Excel for the TOSA: questions and tasks in an Excel that runs in the browser, in the format of the exam (35 questions, 1 hour).', '%23107c41', 'X',
    {'APP': 'excel', 'NAME': 'Excel', 'COLOR': '#107c41', 'EMU_CSS': (ROOT / 'bs' / 'site' / 'xl.css').read_text(encoding='utf-8')}),
   ('macro.html', 'macro/site/m_head.html', ['macro/site/' + x for x in ['m1_data.js', 'm2_cases.js', 'm3_app.js']],
-   'Macroeconomics: chapters 2 to 7 of Business Economics in Learn, flashcards, an MCQ and cases with new numbers every time.', '%23b07a10', 'M'),
+   'Macroeconomics: chapters 2 to 8 of Business Economics in Learn, flashcards, an MCQ and cases with new numbers every time.', '%23b07a10', 'M'),
   ('polsci.html', 'pol/site/p_head.html', ['pol/site/' + x for x in ['p1_data.js', 'p3_app.js']],
-   'Political Science: young people\'s relationship with politics and the meanings of "politics", in Learn, flashcards and an MCQ.', '%233d5cff', 'P'),
+   'Political Science: young people\'s relationship with politics, what "politics" and "political science" are, and the concepts of state, government, nation, power, authority and legitimacy, in Learn, flashcards, Explain and an MCQ.', '%233d5cff', 'P'),
 ]
 ASK = {  # course id, display name, example questions for the Ask AI panel
   'ccs.html': ('ccs', 'Composition & Communication Skills', ['What makes a strong thesis statement?', 'When do I use "which" or "that"?', 'Comment structurer un bon paragraphe ?']),
   'sgc.html': ('sgc', 'Societal and Global Challenges', ['What is the difference between a reinforcing and a balancing loop?', 'Explain the Doughnut model simply.', "C'est quoi les limites planétaires ?"]),
   'accounting.html': ('fa', 'Financial Accounting', ['How do I record a sale on credit with VAT?', 'Quelle est la différence entre Input VAT et Output VAT ?', 'How do I calculate monthly depreciation?']),
   'macro.html': ('macro', 'Macroeconomics', ['How does the Keynesian multiplier work?', 'Quelle est la différence entre PIB nominal et PIB réel ?', 'Why is the APC falling when income rises?']),
-  'polsci.html': ('pol', 'Political Science', ['What is the substitution thesis?', 'Quelle est la différence entre effet d\'âge et effet de génération ?', 'Why do politicians use strategic ambiguity?']),
+  'polsci.html': ('pol', 'Political Science', ['What is the substitution thesis?', 'Quelle est la différence entre un État et une nation ?', 'What is the difference between power and authority?']),
 }
 def wrangler_toml():
     d1 = (f'[[d1_databases]]\nbinding = "DB"\ndatabase_name = "revision-hub"\ndatabase_id = "{CF_D1_ID}"\n' if CF_D1_ID else
@@ -165,7 +168,8 @@ RH_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link re
 def base_block(out):
     css = (ROOT / 'base' / 'base.css').read_text(encoding='utf-8')
     js = (ROOT / 'base' / 'base.js').read_text(encoding='utf-8') + supabase_slot((ROOT / 'base' / 'progress.js').read_text(encoding='utf-8'), 'base/progress.js')
-    return f'<style data-base>\n{css}</style>\n<script data-base>\n{js}</script>\n' + (RH_FONTS if out in RH_PAGES else '')
+    ck_css = (ROOT / 'base' / 'cookies.css').read_text(encoding='utf-8'); ck_js = (ROOT / 'base' / 'cookies.js').read_text(encoding='utf-8')   # the cookie pill, on every page
+    return f'<style data-base>\n{css}{ck_css}</style>\n<script data-base>\n{js}</script>\n<script data-cookies>\n{ck_js}</script>\n' + (RH_FONTS if out in RH_PAGES else '')
 # the last element of every page's body, after all its scripts: after a change of language the browser holds the first
 # paint until it is read (base.js), so the English / French morph starts from the whole page, translated
 END = '<i id="rh-end" hidden></i>\n'
@@ -251,7 +255,6 @@ def build():
                 f'<meta name="description" content="{desc}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">'
                 f'<link rel="icon" href="{icon(color, letter)}">'
                 '<style>@media (max-width:400px){#themeBtn{font-size:0!important;padding:5px 9px!important;line-height:1}#themeBtn::before{content:"\\25D0";font-size:.95rem}}</style>')
-        if WEBSITE_URL: body = body.replace('<footer class="site-foot"', f'<footer class="site-foot" data-site-url="{WEBSITE_URL}"', 1)
         page = '<!doctype html>\n' + html_tag(out) + '\n<head>\n' + meta + base_block(out) + analytics() + '\n' + headpart + i18n_block() + '</head>\n<body>\n' + body + '<script data-site>\n' + code + '</script>\n' + (ask_block(out) + fb_block('site', ASK[out][0]) if out in ASK else '') + END + '</body>\n</html>\n'
         (PUB / out).write_text(page, encoding='utf-8', newline='\n')
     today = datetime.date.today()

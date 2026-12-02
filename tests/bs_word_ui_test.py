@@ -128,8 +128,9 @@ async def run_all(b):
     for i in range(35):
         await p.wait_for_selector('.tq'); await p.wait_for_timeout(80)
         await p.evaluate(RIGHT); await p.wait_for_timeout(40)
-        await p.click('.tq-foot .btn.primary'); await p.wait_for_timeout(100)
-    await p.wait_for_selector('.result'); score = int(await p.inner_text('.result h1 .num'))
+        await p.click('.tq-foot .btn.primary'); await p.wait_for_selector('.tq-fb', timeout=10000)   # Validate: the feedback shows
+        if i < 34: await p.click('.tq-foot .btn.primary'); await p.wait_for_timeout(100)   # Next question
+    await p.click('.tq-head .quit'); await p.wait_for_selector('.result'); score = int(await p.inner_text('.result h1 .num'))
     ok(score >= 876 and 'Expert' in await p.inner_text('.result'), f'a full Word MCQ answered right reaches Expert ({score})')
     await p.context.close()
 

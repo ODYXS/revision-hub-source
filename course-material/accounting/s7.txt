@@ -1,0 +1,26 @@
+8592 - ACCOUNTING FOR MANAGERS: FINANCIAL ACCOUNTING 1
+Session 7 - Unearned Revenues and Inventory (transcribed from Session-7.pdf, 5 slides)
+
+Slide 2: Unearned Revenues
+Same "Adjustments" diagram as Session 6 (source: Cambridge Business Publishers, 2021), with the box "Unearned Revenues" highlighted.
+Unearned revenues: Cash received from customers before any services or goods are provided.
+
+Slide 3: What is an INVENTORY and WHERE DOES IT APPEAR?
+Inventory can be of:
+  - Raw-materials; or
+  - Work-in-progress; or
+  - Merchandises; or
+  - Finished products.
+Inventory appears on the Balance Sheet as a Current Asset.
+Inventory is absent from the Balance Sheet of a Service Company.
+
+Slide 4: INVENTORY and COST OF GOODS SOLD (COGS)
+Flow diagram, top to bottom:
+  BEGINNING BALANCE OF INVENTORY (goods left with the company at the beginning of the period)   [Balance Sheet]
+  + NEW PURCHASES
+  = GOODS AVAILABLE FOR SALE
+  - GOODS SOLD (COGS)   [Income Statement]
+  = CLOSING BALANCE OF INVENTORY (goods left with the company at the end of the period)   [Balance Sheet]
+
+Slides 1 and 5: title slide (session number 7) and the EDHEC closing slide (no course content).
+The slides give no journal entries, no numbers and no rule for VAT on unearned revenues or inventory.

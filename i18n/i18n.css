@@ -9,5 +9,4 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button:hover,.lang-menu button:focus-visible{background:var(--accent-soft,var(--pencil-soft,var(--ccs-soft,#eef)));outline:none}
 .lang-menu button[aria-checked="true"]{font-weight:700}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
-.share-hub .lang-menu{left:0;right:auto}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}

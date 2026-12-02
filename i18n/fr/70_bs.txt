@@ -39,12 +39,12 @@ Expert||Expert
 What the exam covers||Ce que couvre l'examen
 How the training works||Comment fonctionne l'entraînement
 Real tasks in {0}, step by step.||Des tâches réelles dans {0}, pas à pas.
-The exam format without a timer: 35 questions, some of them tasks in the software.||Le format de l'examen sans chrono : 35 questions, dont certaines sont des manipulations dans le logiciel.
+Open practice in the exam format: questions keep coming, the answer shows after each one, and you finish whenever you want.||Entraînement libre au format de l'examen : les questions s'enchaînent, la réponse s'affiche après chacune, et tu termines quand tu veux.
 The full mock exam: 35 questions in 1 hour, then your score out of 1000 and your level.||L'examen blanc complet : 35 questions en 1 heure, puis ton score sur 1000 et ton niveau.
 Cases are on the way||Les cas arrivent bientôt
 Real tasks in {0}, step by step. They arrive soon.||Des tâches réelles dans {0}, pas à pas. Elles arrivent bientôt.
 The MCQ is on the way||Le QCM arrive bientôt
-35 questions in the TOSA format, without a timer, some of them tasks in {0}. It arrives in the next update.||35 questions au format TOSA, sans chrono, dont certaines sont des manipulations dans {0}. Il arrive dans la prochaine mise à jour.
+Open practice in the TOSA format, some of the questions tasks in {0}. It arrives in the next update.||Entraînement libre au format TOSA, dont certaines questions sont des manipulations dans {0}. Il arrive dans la prochaine mise à jour.
 The exam is on the way||L'examen arrive bientôt
 The full mock exam: 35 questions in 1 hour, some of them tasks in {0}, then your score out of 1000. It arrives in the next update.||L'examen blanc complet : 35 questions en 1 heure, dont certaines sont des manipulations dans {0}, puis ton score sur 1000. Il arrive dans la prochaine mise à jour.
 

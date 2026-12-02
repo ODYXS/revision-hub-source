@@ -105,7 +105,6 @@ Input VAT is recoverable: it is SUBTRACTED. The payable is the difference.||La T
 Reversed: Output VAT has a credit balance, so you DEBIT it to close it, and the payable is a credit.||Inversé : la TVA collectée a un solde créditeur, donc on la DÉBITE pour la solder, et la dette est au crédit.
 Profit before tax is €{0}; income tax (25%) is due next year.||Le résultat avant impôt est de {0} € ; l'impôt sur les sociétés (25%) est dû l'année prochaine.
 25% × {0} = {1}, owed to the tax authority.||25% × {0} = {1}, dus à l'administration fiscale.
-A tax debt is Income Tax Payable; Accounts Payable is for suppliers.||Une dette d'impôt va en impôt à payer ; les dettes fournisseurs sont pour les fournisseurs.
 The tax rate is 25% (20% is VAT).||Le taux d'impôt est de 25% (20%, c'est la TVA).
 Two partners found the company: €{0} in cash and land worth €{1}.||Deux associés fondent l'entreprise : {0} € en trésorerie et un terrain d'une valeur de {1} €.
 Both contributions are assets; Capital is their total.||Les deux apports sont des actifs ; le capital social est leur total.
@@ -120,7 +119,6 @@ Paying a debt to the State.||Payer une dette envers l'État.
 VAT is not an expense: the company only passes it on to the State.||La TVA n'est pas une charge : l'entreprise ne fait que la reverser à l'État.
 Reversed: cash goes down (credit) and the debt goes down (debit).||Inversé : la trésorerie baisse (crédit) et la dette baisse (débit).
 The company pays the €{0} of income tax recorded at the last year-end.||L'entreprise paie les {0} € d'impôt sur les sociétés enregistrés à la dernière clôture.
-The expense was recorded at year-end; paying clears Income Tax Payable.||La charge a été enregistrée à la clôture ; payer solde l'impôt à payer.
 The tax expense was already recorded at year-end: recording it again counts it twice.||La charge d'impôt a déjà été enregistrée à la clôture : l'enregistrer à nouveau la compte deux fois.
 Services are invoiced for €{0} (VAT incl.); the customer will pay next month.||Des prestations sont facturées {0} € TTC ; le client paiera le mois prochain.
 Revenue {0} + Output VAT {1}; the customer owes {2}.||Chiffre d'affaires {0} + TVA collectée {1} ; le client doit {2}.
@@ -129,3 +127,32 @@ Revenue excludes VAT: the VAT part (÷ 6) is Output VAT.||Le chiffre d'affaires 
 A partner contributes equipment worth €{0} to the company (no VAT).||Un associé apporte à l'entreprise un équipement d'une valeur de {0} € (sans TVA).
 An owner's contribution increases Capital.||L'apport d'un propriétaire augmente le capital social.
 The partner is an owner, not a lender: credit Capital.||L'associé est un propriétaire, pas un prêteur : crédite le capital social.
+
+# ---------- sessions 5 to 7: prepaid expenses, unearned revenues, inventory ----------
+The company pays {0} months of rent in advance: €{1} per month (VAT excl.). The months have not started yet.||L'entreprise paie {0} mois de loyer d'avance : {1} € HT par mois. Les mois n'ont pas encore commencé.
+{0} × {1} = {2} excl. VAT: an asset (Prepaid Expenses) until the months are used; VAT {3}.||{0} × {1} = {2} HT : un actif (charges constatées d'avance) tant que les mois ne sont pas consommés ; TVA {3}.
+The months have not been used yet, so this is not an expense yet: it is an asset, Prepaid Expenses.||Les mois ne sont pas encore consommés : ce n'est donc pas encore une charge, c'est un actif, les charges constatées d'avance.
+Recoverable VAT is not part of the prepayment: put it in Input VAT.||La TVA récupérable ne fait pas partie du paiement d'avance : mets-la en TVA déductible.
+Year-end: the company paid €{0} for twelve months of insurance (no VAT). {1} months have been used. Record the adjustment.||Clôture : l'entreprise a payé {0} € pour douze mois d'assurance (sans TVA). {1} mois ont été consommés. Enregistre la régularisation.
+{0} ÷ 12 × {1} = {2} moves from the asset to the expense. No cash moves.||{0} ÷ 12 × {1} = {2} passe de l'actif à la charge. Aucune trésorerie ne bouge.
+The cash was paid earlier: the adjustment credits Prepaid Expenses, not Cash.||L'argent a été payé plus tôt : la régularisation crédite les charges constatées d'avance, pas la trésorerie.
+Only {0} of the 12 months have been used: {1} ÷ 12 × {2}.||Seuls {0} des 12 mois ont été consommés : {1} ÷ 12 × {2}.
+Reversed: the expense is a debit and the asset falls with a credit.||Inversé : la charge est un débit et l'actif baisse par un crédit.
+A customer pays €{0} (VAT excl.) in advance for services that will be provided over the next twelve months.||Un client paie {0} € HT d'avance pour des services qui seront fournis pendant les douze mois suivants.
+Cash {0} received: {1} is a liability (Unearned Revenues) until the service is given, and the VAT {2} is owed to the State.||{0} encaissés : {1} sont une dette (produits constatés d'avance) tant que le service n'est pas rendu, et la TVA de {2} est due à l'État.
+Nothing has been provided yet, so nothing is earned: the credit goes to Unearned Revenues, a liability, not to Revenue.||Rien n'a encore été fourni, donc rien n'est gagné : le crédit va aux produits constatés d'avance, une dette, et non au chiffre d'affaires.
+Year-end: a customer paid €{0} for twelve months of service. {1} months have been served. Record the adjustment.||Clôture : un client a payé {0} € pour douze mois de service. {1} mois ont été servis. Enregistre la régularisation.
+{0} ÷ 12 × {1} = {2} is now earned: it moves from the liability to revenue. No cash moves.||{0} ÷ 12 × {1} = {2} est maintenant gagné : cela passe de la dette au produit. Aucune trésorerie ne bouge.
+The cash came in earlier: the adjustment debits Unearned Revenues, not Cash.||L'argent est entré plus tôt : la régularisation débite les produits constatés d'avance, pas la trésorerie.
+Only {0} of the 12 months are earned: {1} ÷ 12 × {2}.||Seuls {0} des 12 mois sont gagnés : {1} ÷ 12 × {2}.
+Reversed: the liability falls with a debit and revenue increases with a credit.||Inversé : la dette baisse par un débit et le produit augmente par un crédit.
+The company buys goods to resell for €{0} (VAT excl.), on account.||L'entreprise achète à crédit des marchandises à revendre pour {0} € HT.
+Goods held for sale are an asset (Inventory) at cost excl. VAT; the supplier is owed the VAT-incl. amount.||Les biens détenus pour la vente sont un actif (stocks) à leur coût HT ; le fournisseur est dû du montant TTC.
+The goods are not sold yet: they are Inventory, an asset. Cost of Goods Sold comes only when they are sold.||Les biens ne sont pas encore vendus : ce sont des stocks, un actif. Le coût d'achat des marchandises vendues n'apparaît qu'à la vente.
+Recoverable VAT is not part of the cost of the goods: put it in Input VAT.||La TVA récupérable ne fait pas partie du coût des biens : mets-la en TVA déductible.
+Year-end: goods available for sale cost €{0} and a stock count shows goods costing €{1} still in stock. Record the cost of the goods sold.||Clôture : les biens disponibles à la vente ont coûté {0} € et un inventaire montre des biens de {1} € de coût encore en stock. Enregistre le coût des biens vendus.
+COGS = {0} − {1} = {2}: it leaves Inventory and becomes an expense.||CMV = {0} − {1} = {2} : cela sort des stocks et devient une charge.
+That is the stock still held: the goods sold are the goods available for sale minus the closing inventory.||C'est le stock encore détenu : les biens vendus sont les biens disponibles à la vente moins le stock final.
+Reversed: the cost of the goods sold is an expense (debit) and Inventory falls (credit).||Inversé : le coût des biens vendus est une charge (débit) et les stocks baissent (crédit).
+A tax debt is Other Liabilities; Accounts Payable is for suppliers.||Une dette d'impôt va en autres dettes ; les dettes fournisseurs sont pour les fournisseurs.
+The expense was recorded at year-end; paying clears Other Liabilities.||La charge a été enregistrée à la clôture ; payer solde les autres dettes.

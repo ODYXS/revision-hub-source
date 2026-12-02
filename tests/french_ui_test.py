@@ -93,15 +93,15 @@ async def main():
         await p.goto(M); await p.wait_for_timeout(1200); await left(p, 'macro overview', seen)
         await p.click('.ask-fab'); await p.wait_for_timeout(600); await left(p, 'macro ask', seen); await p.click('.ask-x'); await p.wait_for_timeout(600)
         await p.goto(M + '#learn'); await p.wait_for_timeout(500)
-        for k in range(6):   # the next arrow opens each chapter in turn
+        for k in range(7):   # the next arrow opens each chapter in turn
             if k: await p.click('.chapnext'); await p.wait_for_timeout(650)
             await left(p, f'macro learn chapter {k + 2}', seen)
         await p.goto(M + '#formulas'); await p.wait_for_timeout(500); await left(p, 'macro formulas', seen)
         await p.goto(M + '#flash'); await p.wait_for_timeout(500)
-        for k in range(168):   # every card, front and back
+        for k in range(215):   # every card, front and back
             await p.click('.fcard'); await p.wait_for_timeout(15); await left(p, 'macro flashcards', seen); await p.click('.row.center .btn.primary'); await p.wait_for_timeout(15)
         await p.goto(M + '#mcq'); await p.wait_for_timeout(400); await left(p, 'macro mcq start', seen)
-        for ch in ('c2', 'c3', 'c4', 'c5', 'c6', 'c7'):   # one chapter at a time: a run of 30 shows its whole bank (30 at most), with the reasons
+        for ch in ('c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8'):   # one chapter at a time: a run of 30 shows its whole bank (30 at most), with the reasons
             await p.evaluate("id => { const s = JSON.parse(localStorage.getItem('macro-lab-v1') || '{}'); s.pick = [id]; s.mcq = null; localStorage.setItem('macro-lab-v1', JSON.stringify(s)); }", ch)
             await p.goto(M + '#mcq'); await p.reload(); await p.wait_for_timeout(400)   # a reload, so the page reads the chapter chosen
             await p.click('.mcq-len button >> nth=2'); await p.click('.mcq-go'); await p.wait_for_timeout(300); await left(p, 'macro mcq', seen)
@@ -122,9 +122,8 @@ async def main():
         P = BASE + 'polsci.html'
         await p.goto(P); await p.wait_for_timeout(1200); await left(p, 'pol overview', seen)
         await p.click('.ask-fab'); await p.wait_for_timeout(600); await left(p, 'pol ask', seen); await p.click('.ask-x'); await p.wait_for_timeout(600)
-        await p.click('.rh-acts [data-share-open]'); await p.wait_for_timeout(200); await left(p, 'pol share', seen); await p.keyboard.press('Escape')
         await p.goto(P + '#learn'); await p.wait_for_timeout(500)
-        for k in range(2):   # the next arrow opens the second session
+        for k in range(4):   # the next arrow opens the second session
             if k: await p.click('.chapnext'); await p.wait_for_timeout(650)
             await left(p, f'pol learn session {k + 1}', seen)
         # Explain: the start page, a 10-question run per session graded by the dev server's fake (RH-GRADE v1), its results with the
@@ -167,7 +166,6 @@ async def main():
         F = BASE + 'accounting.html'
         await p.goto(F); await p.wait_for_timeout(1200); await left(p, 'overview', seen)
         await p.click('.ask-fab'); await p.wait_for_timeout(600); await left(p, 'ask', seen); await p.click('.ask-x'); await p.wait_for_timeout(600)
-        await p.click('.rh-acts [data-share-open]'); await p.wait_for_timeout(200); await left(p, 'share', seen); await p.keyboard.press('Escape')
         await p.goto(F + '#learn'); await p.wait_for_timeout(800); await left(p, 'learn', seen)
         await p.goto(F + '#flash'); await p.wait_for_timeout(600)
         for _ in range(8): await p.keyboard.press('Space'); await p.wait_for_timeout(60); await left(p, 'flashcards', seen); await p.keyboard.press('3'); await p.wait_for_timeout(60)

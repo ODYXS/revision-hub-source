@@ -49,20 +49,23 @@
       seg.classList.toggle('is-day', m === 'day');
       btns.forEach(b => b.setAttribute('aria-checked', b.dataset.mood === m ? 'true' : 'false'));
     };
-    // the thumb can also be slid: drag across the control and the mood follows the thumb as it crosses the middle
+    // the thumb can also be slid: a press squeezes it toward the other side (.press), a drag moves it with resistance (RESIST,
+    // a rubber band, not 1:1) and the mood follows the thumb as it crosses the middle; on release it springs into place
+    const RESIST = reduced ? 1 : 0.45;
     const thumb = seg.querySelector('.thumb');
     let drag = null, slid = false;
-    seg.addEventListener('pointerdown', e => { if (!e.button) drag = { x: e.clientX, half: seg.offsetWidth / 2, from: mood() === 'day' ? 1 : 0, moved: false }; });
+    seg.addEventListener('pointerdown', e => { if (e.button) return; drag = { x: e.clientX, half: seg.offsetWidth / 2, from: mood() === 'day' ? 1 : 0, moved: false }; if (!reduced) seg.classList.add('press'); });
     seg.addEventListener('pointermove', e => {
       if (!drag) return;
       const dx = e.clientX - drag.x;
-      if (!drag.moved) { if (Math.abs(dx) < 4) return; drag.moved = true; seg.classList.add('sliding'); try { seg.setPointerCapture(e.pointerId); } catch (_) {} }
-      const t = Math.max(0, Math.min(1, drag.from + dx / drag.half));
+      if (!drag.moved) { if (Math.abs(dx) < 4) return; drag.moved = true; seg.classList.remove('press'); seg.classList.add('sliding'); try { seg.setPointerCapture(e.pointerId); } catch (_) {} }
+      const t = Math.max(0, Math.min(1, drag.from + dx * RESIST / drag.half));
       thumb.style.transform = `translateX(${t * 100}%)`;
       const m = t > 0.5 ? 'day' : 'night'; if (m !== mood()) theme.set(m);
     });
-    const end = () => { if (!drag) return; slid = drag.moved; drag = null; seg.classList.remove('sliding'); thumb.style.transform = ''; };
+    const end = () => { if (!drag) return; slid = drag.moved; drag = null; seg.classList.remove('press', 'sliding'); thumb.style.transform = ''; };
     seg.addEventListener('pointerup', end); seg.addEventListener('pointercancel', end);
+    seg.addEventListener('pointerleave', () => { if (drag && !drag.moved) end(); });   // pressed, then left sideways without sliding
     seg.addEventListener('click', e => {
       if (slid) { slid = false; return; }   // the slide already chose
       const b = e.target.closest('button[data-mood]'); if (b) theme.set(b.dataset.mood);
@@ -247,7 +250,7 @@
   const handoff = o => { try { sessionStorage.setItem(ENTER, JSON.stringify({ course: o.course, to: o.to || 'course', lang: o.lang, vt: o.vt, scroll: o.scroll, t: Date.now() })); } catch (e) {} };
   let leavingT = 0;
   function go(href, o = {}) {
-    if (o.course) try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: o.course })); } catch (e) {}
+    if (o.course && RH.cookies.canRemember()) try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: o.course })); } catch (e) {}   // the last course is optional storage: only after the cookie choice allows it
     if (reduced) { location.href = href; return; }
     handoff(o);
     if (o.delay == null) root.classList.add('rh-leave');   // a course page: its content lifts away (the hub plays its own melt)
@@ -289,6 +292,15 @@
       if (arrival.to !== 'hub') setTimeout(() => root.classList.remove('rh-arrive'), 1700);   // the hub settles from .rh-returning itself
     }
   }
+  // A first load stays under a veil of the room's colour (html.rh-veil, base.css) until the fonts are in, so nothing shifts
+  // when they arrive; then it fades out once (rhUnveil: course pages call it from RH.shell, the hub from hub.js once its
+  // geometry and first frame are ready). Never more than 1.2 s; none with reduced motion, nor when a page transition or a
+  // language change has its own arrival.
+  if (isRh && !reduced && !/rh-(returning|lang|arrive)/.test(root.className)) {
+    root.classList.add('rh-veil');
+    window.rhUnveil = () => { if (!root.classList.contains('rh-veil')) return; root.classList.add('rh-unveil'); root.classList.remove('rh-veil'); setTimeout(() => root.classList.remove('rh-unveil'), 600); };
+    setTimeout(window.rhUnveil, Math.max(0, 1200 - performance.now()));   // 1.2 s from the start of the navigation
+  }
   // back to this page through the history: undo what leaving did
   addEventListener('pageshow', e => { if (!e.persisted) return; clearTimeout(leavingT); root.classList.remove('rh-leave', 'rh-lang-out'); });
 
@@ -314,7 +326,9 @@
     if (host) { mountLangControl(host); mountThemeControl(host); }
     const jelly = tabs && bubble(tabs);
     if (tabs) scrollFades(tabs);
-    try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: hub || course })); } catch (e) {}
+    if (window.rhUnveil && document.fonts) Promise.all(['400 16px "Geist"', '600 16px "Geist"', '700 16px "Geist"'].map(f => document.fonts.load(f))).catch(() => {})
+      .then(() => document.fonts.ready).then(() => requestAnimationFrame(() => requestAnimationFrame(window.rhUnveil)));
+    if (RH.cookies.canRemember()) try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: hub || course })); } catch (e) {}
     if (app && !document.querySelector('.rh-foot')) {
       const foot = document.createElement('footer');
       foot.className = 'rh-foot';

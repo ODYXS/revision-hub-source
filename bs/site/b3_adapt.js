@@ -1,7 +1,9 @@
 /* ================= the adaptive test: which question comes next, and the score out of 1000 =================
    Like the Tosa (35 questions, adaptive, Item Response Theory), in a simple form: the estimate starts at 450 and moves like
    an Elo rating after each answer; the next question is the unused one closest in difficulty to the estimate, the four
-   domains taking turns and the question types keeping the exam's mix (mostly tasks, then MCQs and "click the command"). */
+   domains taking turns and the question types keeping the exam's mix (mostly tasks, then MCQs and "click the command").
+   The Exam stops at 35. The MCQ (practice) has no end: questions keep coming, none twice until the whole bank has been
+   seen, then the bank starts over; finishing counts only the questions answered. */
 const ADAPT = (() => {
   const N = 35;
   const DIFF = [200, 450, 640, 800, 940];   // Beginner, Basic, Productive, Advanced, Expert
@@ -14,8 +16,8 @@ const ADAPT = (() => {
 
   function start(mode, seed = Date.now() % 1e9) { return { mode, seed, ids: [], ans: [], est: 450, t0: Date.now(), done: false }; }
   function next(run, bank) {
-    const i = run.ids.length; if (i >= N) return null;
-    const used = new Set(run.ids), rand = rng(run.seed + i * 7919);
+    const i = run.ids.length, open = run.mode === 'mcq'; if (!open && i >= N) return null;
+    const used = new Set(open ? run.ids.slice(i - i % bank.length) : run.ids), rand = rng(run.seed + i * 7919);
     const dom = (i + run.seed) % 4;
     const count = { task: 0, mcq: 0, zone: 0 }; run.ids.forEach(id => { const q = bank.find(x => x.id === id); if (q) count[q.type]++; });
     const wants = Object.keys(MIX).sort((a, b) => (MIX[b] * (i + 1) - count[b]) - (MIX[a] * (i + 1) - count[a]));
@@ -37,7 +39,7 @@ const ADAPT = (() => {
   }
   // the end: questions not reached (time out) count as wrong, at the student's current level
   function finish(run) {
-    for (let i = run.ids.length; i < N; i++) run.est = clamp(run.est - K(i) * 0.5);
+    if (run.mode !== 'mcq') for (let i = run.ids.length; i < N; i++) run.est = clamp(run.est - K(i) * 0.5);
     run.done = true; return run;
   }
   const LEVELS = [['Beginner', 1, 350], ['Basic', 351, 550], ['Productive', 551, 725], ['Advanced', 726, 875], ['Expert', 876, 1000]];

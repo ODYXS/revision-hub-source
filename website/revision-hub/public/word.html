@@ -165,6 +165,9 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
 :where(.rh) .seg.mode{touch-action:pan-y}   /* Night / Day: its thumb can be slid sideways (base.js) */
 :where(.rh) .seg.mode.sliding{cursor:grabbing}
 :where(.rh) .seg.mode.sliding .thumb{transition:none}
+:where(.rh) .seg.mode .thumb{transform-origin:0 50%;transition:transform var(--dur-3) var(--soft-spring), scale var(--dur-2) var(--ease)}   /* it settles with a small overshoot */
+:where(.rh) .seg.mode.is-day .thumb{transform-origin:200% 50%}   /* the squeeze keeps the thumb's own side: 200% is where the day thumb ends */
+:where(.rh) .seg.mode.press .thumb{scale:1.08 1}
 /* English / French: the full names, or EN / FR where room is short */
 :where(.rh) .seg.lang .ln-s{display:none}
 @media (max-width:600px){:where(.rh) .seg.lang .ln-l{display:none}:where(.rh) .seg.lang .ln-s{display:inline}}
@@ -197,6 +200,9 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
 :where(.rh) .tabs.dock::before{content:none}
 :where(.rh) .tabs.dock{box-shadow:inset 0 1px 0 var(--edge), inset 0 0 0 1.2px color-mix(in oklab, var(--edge) 42%, transparent), 0 10px 30px -14px rgba(0,0,0,.45)}
 @media (max-width:820px){:where(.rh) .rh-brand span{display:none}}
+/* first load: a veil of the room's colour until the fonts and the layout are in (base.js), then one fade */
+html.rh-veil::before,html.rh-unveil::before{content:"";position:fixed;inset:0;z-index:2147482000;background:var(--room);pointer-events:none}
+html.rh-unveil::before{opacity:0;transition:opacity var(--dur-2) var(--ease)}
 /* short screens (a phone turned sideways): the top bar and the tabs share one row, so the page keeps its height */
 @media (max-height:500px){
   :where(.rh) .top{flex-direction:row;justify-content:center;gap:var(--sp-2);max-width:1060px;margin-inline:auto;padding:max(6px,env(safe-area-inset-top,0px)) 0 4px}
@@ -207,7 +213,7 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
   :where(.rh) .tabs.dock{flex:0 1 auto;min-width:0;padding:4px}
   :where(.rh) .tabs .tab{padding:7px 12px 11px;line-height:1.3}
 }
-/* phones: the top bar keeps icons for All courses, Share and Night/Day */
+/* phones: the top bar keeps icons for All courses and Night/Day */
 @media (max-width:560px){
   :where(.rh) .rh-top .pill{padding:8px 11px}
   :where(.rh) .rh-top .rh-t,:where(.rh) .rh-top .sb-t,:where(.rh) .rh-top .seg-t{display:none}
@@ -223,26 +229,6 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
   :where(.rh) .rh-top .seg[role="radiogroup"] button{padding:7px 7px}
   :where(.rh) .rh-brand b{font-size:.8rem}
 }
-/* dialogs (floating glass, nearly opaque so text stays easy to read) and the share dialog of the course sites */
-:where(.rh) .share-ov{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;
-  background:color-mix(in oklab, var(--room) 55%, transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-:where(.rh) .share-ov[hidden]{display:none}
-:where(.rh) .share-box{width:min(460px,100%);padding:20px;display:flex;flex-direction:column;gap:var(--sp-3);color:var(--ink);border-radius:var(--r-xl);
-  background:color-mix(in oklab, var(--solid) 88%, transparent);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);
-  box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair), 0 24px 60px -20px rgba(0,0,0,.55)}
-:where(.rh) .share-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3)}
-:where(.rh) .share-head b{font-family:var(--f-display);font-weight:600;letter-spacing:-.02em;font-size:1.15rem}
-:where(.rh) .share-x{width:36px;height:36px;flex:none;border:0;border-radius:var(--r-pill);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer}
-:where(.rh) .share-box p{margin:0;color:var(--muted);font-size:.93rem}
-:where(.rh) .share-row{display:flex;gap:var(--sp-2);min-width:0}
-:where(.rh) .share-row input{flex:1 1 auto;min-width:0;font-family:var(--f-mono);font-size:16px;border:1px solid var(--hair);border-radius:var(--r-md);padding:8px 10px;background:var(--solid);color:var(--ink)}
-:where(.rh) .share-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:42px;padding:9px 16px;border:0;border-radius:var(--r-pill);white-space:nowrap;cursor:pointer;text-decoration:none;
-  font-family:var(--f-display);font-weight:600;color:var(--ink);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);transition:background-color var(--dur-2) var(--ease), transform var(--dur-2) var(--soft-spring)}
-:where(.rh) .share-btn:hover{background:var(--glass-hi);transform:translateY(-1px)}
-:where(.rh) .share-btn.main{background:var(--accent-fill);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
-:where(.rh) .share-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:var(--sp-2)}
-:where(.rh) .share-msg{min-height:1.2em;font-size:.88rem;font-weight:600;color:var(--good,var(--ink))}
-@media (max-width:480px){:where(.rh) .share-row{flex-direction:column}}
 
 /* foot of the course pages (RH.shell): the disclaimer, the copyright and a quiet link to the hub's Legal information,
    as under the hub's contact. The bottom padding keeps it clear of the floating Ask AI button at the end of the page */
@@ -348,6 +334,109 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
   :where(.rh) :is(a,button).pill,:where(.rh) .seg[role="radiogroup"] .thumb,:where(.rh) .seg[role="radiogroup"] button{transition:none}
   :where(.rh) :is(a,button).pill:hover{transform:none}
 }
+/* Cookie consent (base/cookies.js): one glass surface pinned to the bottom RIGHT that morphs between a bar (first visit), a panel and a round reopen dot.
+   Sizes and radius are animated by cookies.js (WAAPI); this file holds the three resting shapes and their faces. The dot is the Ask AI bubble's height,
+   radius and offset (mirrored: Ask AI is bottom left). Tokens only; nothing animates at rest. */
+html.rh{--ck-b:max(16px,env(safe-area-inset-bottom,0px));--ck-w:min(560px,calc(100% - 174px));--ck-pw:min(420px,calc(100% - 174px))}   /* 174 = Ask AI's 16 + 110 + gaps: the bar never covers it */
+html.rh div.cc.lg{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:var(--ck-b);z-index:60;box-sizing:border-box;overflow:hidden;color:var(--ink);
+  font-family:var(--f-body,system-ui,sans-serif);background-color:color-mix(in oklab, var(--solid) 78%, transparent);-webkit-backdrop-filter:blur(26px) saturate(1.6);backdrop-filter:blur(26px) saturate(1.6)}
+.cc[data-view="bar"]{width:var(--ck-w);border-radius:var(--r-xl)}
+.cc[data-view="panel"]{width:var(--ck-pw);border-radius:var(--r-xl)}
+.cc[data-view="dot"]{width:auto;height:auto;border-radius:25px}   /* the Ask AI bubble's capsule: half its 49 px height (not r-pill, which the morph would animate from 999px); the size comes from the content */
+.cc-face{box-sizing:border-box;width:100%}
+
+/* buttons */
+.cc-b{min-height:40px;padding:6px var(--sp-4);border:0;border-radius:var(--r-pill);cursor:pointer;font:600 .92rem var(--f-display);color:var(--ink);white-space:nowrap;flex:1 1 auto;
+  background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);transition:background-color var(--dur-2) var(--ease)}
+.cc-b:hover{background:var(--glass-hi)}
+.cc-b.ghost{background:transparent}
+.cc-b.primary{background:var(--accent-fill);color:#fff;box-shadow:none}
+.cc :is(button,a):focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
+
+/* bar: message and actions side by side, stacked under 560px */
+.cc-bar{padding:var(--sp-4);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--sp-4)}
+.cc-msg{margin:0;font-size:.95rem;line-height:1.5}
+.cc-msg a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.cc-actions{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+@media (max-width:759px){
+  .cc-bar{grid-template-columns:minmax(0,1fr)}
+  .cc-bar .cc-actions{display:grid;grid-template-columns:1fr 1fr}
+  .cc-bar .ghost{grid-column:1/-1}
+}
+
+/* panel */
+.cc-panel{padding:var(--sp-4);display:grid;gap:var(--sp-3)}
+.cc-panel h2{margin:0;font:600 1.15rem/1.25 var(--f-display);letter-spacing:-.02em;outline:none}
+.cc-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);padding:var(--sp-3);border-radius:calc(var(--r-xl) - var(--sp-4));   /* concentric with the surface */
+  background:var(--card);box-shadow:var(--card-shadow,inset 0 0 0 1px var(--hair))}
+.cc-row>div{display:grid;gap:var(--sp-1);min-width:0}
+.cc-row b{font-weight:600}
+.cc-row span{color:var(--muted);font-size:.88rem;line-height:1.45}
+.cc-row em{flex:none;padding:2px var(--sp-2);border-radius:var(--r-pill);background:var(--hair);font-size:.78rem;font-style:normal;font-weight:600;white-space:nowrap}
+.cc-panel .cc-actions{display:grid;grid-template-columns:1fr 1fr}
+.cc-panel .cc-save{grid-column:1/-1}
+.cc-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3)}
+.cc-x{width:34px;height:34px;flex:none;padding:0;border:0;border-radius:var(--r-pill);cursor:pointer;font:inherit;font-size:1.25rem;line-height:1;color:var(--ink);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair)}
+
+/* the on/off switch */
+.cc-sw{position:relative;flex:none;width:48px;height:28px;padding:0;border:0;border-radius:var(--r-pill);cursor:pointer;background:var(--hair);box-shadow:inset 0 0 0 var(--bw) var(--hair);
+  transition:background-color var(--dur-2) var(--ease)}
+.cc-sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--ink);transition:transform var(--dur-2) var(--soft-spring)}
+.cc-sw[aria-checked="true"]{background:var(--accent-fill)}
+.cc-sw[aria-checked="true"] i{transform:translateX(20px);background:#fff}
+
+/* reopen button: the twin of the Ask AI bubble (ask/ask.css, `html.rh .ask-fab`): the same glass, iridescent rim, shadow, type, icon, lift and press, mirrored to the right;
+   the surface itself is the capsule. Icon and the word "Cookies", icon only under 600 px (46 x 48, like Ask AI) */
+html.rh div.cc.lg[data-view="dot"]{background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);
+  box-shadow:inset 0 1px 0 var(--edge), 0 10px 30px -12px rgba(0,0,0,.5), 0 8px 24px -12px color-mix(in oklab, var(--accent) 60%, transparent);
+  transition:transform var(--dur-3) var(--soft-spring), background-color var(--dur-3) var(--ease)}
+html.rh div.cc.lg[data-view="dot"]::before{background:conic-gradient(from var(--hue), var(--iris));opacity:1}
+html.rh div.cc.lg[data-view="dot"]:hover{transform:translateY(-2px) scale(1.03);background:var(--glass-hi)}
+html.rh div.cc.lg[data-view="dot"]:hover::before{animation:rh-spin 9s linear infinite}
+html.rh div.cc.lg[data-view="dot"]:active{transform:scale(.97);transition-duration:var(--dur-1)}
+html.rh div.cc.lg[data-view="dot"]:has(.cc-dot:focus-visible){outline:2.5px solid var(--ink);outline-offset:3px}
+.cc-dot{display:flex;align-items:center;gap:var(--sp-2);min-height:48px;padding:12px 20px 12px 16px;border:0;border-radius:inherit;background:none;color:var(--ink);cursor:pointer;
+  font-family:var(--f-display);font-weight:600;font-size:.95rem;letter-spacing:-.01em}
+.cc-dot:focus-visible{outline:none}
+.cc-dot svg{width:var(--ic-lg);height:var(--ic-lg);flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cc-dot circle{fill:currentColor;stroke:none}
+@media (max-width:600px){.cc-dot{padding:13px}.cc-dot .cc-lbl{display:none}}
+@media (prefers-reduced-motion:reduce){html.rh div.cc.lg[data-view="dot"]{transition:none}html.rh div.cc.lg[data-view="dot"]:hover::before{animation:none}}
+
+/* phones: Ask AI (bottom left, only on the pages that have it) keeps its corner, so the bar and the panel stop short of it; the hub has none, but its
+   Review & Contact spans the bottom, so everything sits above it (#down is the hub's button) */
+@media (max-width:700px){
+  html.rh{--ck-w:calc(100% - 32px);--ck-pw:calc(100% - 32px)}
+  html.rh:has(.ask-fab){--ck-w:calc(100% - 158px);--ck-pw:calc(100% - 158px)}
+  html.rh:has(#down){--ck-b:calc(max(16px,env(safe-area-inset-bottom,0px)) + 62px)}   /* the hub: Review & Contact spans the bottom, the dot waits above it (no room beside it or the top capsule) */
+  .cc-bar{padding:var(--sp-3);gap:var(--sp-2)}
+  .cc-msg{font-size:.88rem;line-height:1.4}
+  .cc-b{min-height:36px;padding:4px var(--sp-3);font-size:.86rem}
+  html:has(#down) .cc-bar .cc-msg span+span{display:none}   /* the hub is short: the optional note waits in the panel */
+  html:has(#down) .cc-bar .cc-actions{display:flex}
+  html:has(#down) .cc-bar .ghost{grid-column:auto}
+}
+/* the hub on a tablet or desktop: its middle column (the card, dock and Review & Contact) stays clear, the bar takes the free right side and stacks */
+@media (min-width:701px){
+  html.rh:has(#down){--ck-w:max(300px,min(560px,calc(50% - 172px)))}
+  html:has(#down) .cc-bar{grid-template-columns:minmax(0,1fr)}
+  html:has(#down) .cc-bar .cc-actions{display:flex}
+}
+/* the hub held upright (.stage.phone, hub.js): the margin beside Review & Contact (centred, as wide as Enter course, --btn-w on <html>) is only 42 to 50 px, so the resting bubble is a
+   small round icon (36 px at most, less where the margin is smaller), 4 px from the screen edge and 4 px from Review, centred on Review's line (its bottom offset + 23 px).
+   Review & Contact is not touched. The bar and the panel rise above the row. Below 44 px, a touch target smaller than the guideline: the room is not there. */
+html.rh:has(#down):has(.stage.phone){--ck-s:min(36px,calc((100vw - var(--btn-w)) / 2 - 8px));--ck-row:max(20px,calc(env(safe-area-inset-bottom,0px) + 12px));--ck-b:calc(var(--ck-row) + 23px - var(--ck-s) / 2)}
+html.rh:has(.stage.phone) div.cc.lg[data-view="dot"]{right:4px;width:var(--ck-s);height:var(--ck-s);border-radius:calc(var(--ck-s) / 2)}
+html.rh:has(.stage.phone) div.cc.lg:not([data-view="dot"]){bottom:calc(var(--ck-row) + 58px)}
+html:has(.stage.phone) .cc-dot{padding:0;min-height:0;height:var(--ck-s);justify-content:center}
+html:has(.stage.phone) .cc-dot svg{width:16px;height:16px}
+@media (max-width:600px){html.rh:has(.ask-fab){--ck-w:calc(100% - 88px);--ck-pw:calc(100% - 88px)}}
+
+/* the page foot (RH.shell) keeps room under its last row for the surface, so it never sits on the text */
+html:has(.cc:not([data-view="dot"])) .rh-foot{--cc-pad:var(--cc-room,0px)}
+:where(.rh) .rh-foot{--cc-pad:0px}
+.rh-foot{padding-bottom:calc(env(safe-area-inset-bottom,0px) + max(92px,var(--cc-pad)))}
+@media print{.cc{display:none!important}}
 </style>
 <script data-base>
 // Revision Hub shared base: one Night/Day preference for the whole site, the Night/Day control and the dock bubble.
@@ -401,20 +490,23 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
       seg.classList.toggle('is-day', m === 'day');
       btns.forEach(b => b.setAttribute('aria-checked', b.dataset.mood === m ? 'true' : 'false'));
     };
-    // the thumb can also be slid: drag across the control and the mood follows the thumb as it crosses the middle
+    // the thumb can also be slid: a press squeezes it toward the other side (.press), a drag moves it with resistance (RESIST,
+    // a rubber band, not 1:1) and the mood follows the thumb as it crosses the middle; on release it springs into place
+    const RESIST = reduced ? 1 : 0.45;
     const thumb = seg.querySelector('.thumb');
     let drag = null, slid = false;
-    seg.addEventListener('pointerdown', e => { if (!e.button) drag = { x: e.clientX, half: seg.offsetWidth / 2, from: mood() === 'day' ? 1 : 0, moved: false }; });
+    seg.addEventListener('pointerdown', e => { if (e.button) return; drag = { x: e.clientX, half: seg.offsetWidth / 2, from: mood() === 'day' ? 1 : 0, moved: false }; if (!reduced) seg.classList.add('press'); });
     seg.addEventListener('pointermove', e => {
       if (!drag) return;
       const dx = e.clientX - drag.x;
-      if (!drag.moved) { if (Math.abs(dx) < 4) return; drag.moved = true; seg.classList.add('sliding'); try { seg.setPointerCapture(e.pointerId); } catch (_) {} }
-      const t = Math.max(0, Math.min(1, drag.from + dx / drag.half));
+      if (!drag.moved) { if (Math.abs(dx) < 4) return; drag.moved = true; seg.classList.remove('press'); seg.classList.add('sliding'); try { seg.setPointerCapture(e.pointerId); } catch (_) {} }
+      const t = Math.max(0, Math.min(1, drag.from + dx * RESIST / drag.half));
       thumb.style.transform = `translateX(${t * 100}%)`;
       const m = t > 0.5 ? 'day' : 'night'; if (m !== mood()) theme.set(m);
     });
-    const end = () => { if (!drag) return; slid = drag.moved; drag = null; seg.classList.remove('sliding'); thumb.style.transform = ''; };
+    const end = () => { if (!drag) return; slid = drag.moved; drag = null; seg.classList.remove('press', 'sliding'); thumb.style.transform = ''; };
     seg.addEventListener('pointerup', end); seg.addEventListener('pointercancel', end);
+    seg.addEventListener('pointerleave', () => { if (drag && !drag.moved) end(); });   // pressed, then left sideways without sliding
     seg.addEventListener('click', e => {
       if (slid) { slid = false; return; }   // the slide already chose
       const b = e.target.closest('button[data-mood]'); if (b) theme.set(b.dataset.mood);
@@ -599,7 +691,7 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
   const handoff = o => { try { sessionStorage.setItem(ENTER, JSON.stringify({ course: o.course, to: o.to || 'course', lang: o.lang, vt: o.vt, scroll: o.scroll, t: Date.now() })); } catch (e) {} };
   let leavingT = 0;
   function go(href, o = {}) {
-    if (o.course) try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: o.course })); } catch (e) {}
+    if (o.course && RH.cookies.canRemember()) try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: o.course })); } catch (e) {}   // the last course is optional storage: only after the cookie choice allows it
     if (reduced) { location.href = href; return; }
     handoff(o);
     if (o.delay == null) root.classList.add('rh-leave');   // a course page: its content lifts away (the hub plays its own melt)
@@ -641,6 +733,15 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
       if (arrival.to !== 'hub') setTimeout(() => root.classList.remove('rh-arrive'), 1700);   // the hub settles from .rh-returning itself
     }
   }
+  // A first load stays under a veil of the room's colour (html.rh-veil, base.css) until the fonts are in, so nothing shifts
+  // when they arrive; then it fades out once (rhUnveil: course pages call it from RH.shell, the hub from hub.js once its
+  // geometry and first frame are ready). Never more than 1.2 s; none with reduced motion, nor when a page transition or a
+  // language change has its own arrival.
+  if (isRh && !reduced && !/rh-(returning|lang|arrive)/.test(root.className)) {
+    root.classList.add('rh-veil');
+    window.rhUnveil = () => { if (!root.classList.contains('rh-veil')) return; root.classList.add('rh-unveil'); root.classList.remove('rh-veil'); setTimeout(() => root.classList.remove('rh-unveil'), 600); };
+    setTimeout(window.rhUnveil, Math.max(0, 1200 - performance.now()));   // 1.2 s from the start of the navigation
+  }
   // back to this page through the history: undo what leaving did
   addEventListener('pageshow', e => { if (!e.persisted) return; clearTimeout(leavingT); root.classList.remove('rh-leave', 'rh-lang-out'); });
 
@@ -666,7 +767,9 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
     if (host) { mountLangControl(host); mountThemeControl(host); }
     const jelly = tabs && bubble(tabs);
     if (tabs) scrollFades(tabs);
-    try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: hub || course })); } catch (e) {}
+    if (window.rhUnveil && document.fonts) Promise.all(['400 16px "Geist"', '600 16px "Geist"', '700 16px "Geist"'].map(f => document.fonts.load(f))).catch(() => {})
+      .then(() => document.fonts.ready).then(() => requestAnimationFrame(() => requestAnimationFrame(window.rhUnveil)));
+    if (RH.cookies.canRemember()) try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: hub || course })); } catch (e) {}
     if (app && !document.querySelector('.rh-foot')) {
       const foot = document.createElement('footer');
       foot.className = 'rh-foot';
@@ -901,6 +1004,132 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
   Object.assign(window.RH, { auth, progress: { record, sync, view, local, forget, course: COURSE } });
 })();
 </script>
+<script data-cookies>
+/* Cookie consent (RH.cookies), a vanilla port of the ODYXS surface: ONE glass surface at the bottom right that morphs between a consent bar (first
+   visit), a preferences panel and a small round reopen dot (once a choice exists). It grows with a slightly bouncy spring and shrinks flat; the new face
+   rises from a short blur. Both dialogs are non-modal. Styles: base/cookies.css. Reduced motion: no morph, the new face only fades.
+   The choice is rh-cookies-v1 = { v: 1, preferences: bool, at: ISO date }; anything else reads as undecided. The one optional item is the last course
+   opened (rh-hub-v1): it is written only after "preferences" was accepted, and removed when the choice is declined or revoked. Storage is always in try/catch. */
+(() => {
+  const KEY = 'rh-cookies-v1', LAST = 'rh-hub-v1';
+  const NOTE = 'No analytics, advertising or tracking cookies are used.';
+
+  // a stored value is trusted only when it has the exact shape we wrote
+  const parse = raw => {
+    if (!raw) return null;
+    try {
+      const o = JSON.parse(raw);
+      if (typeof o !== 'object' || o === null || o.v !== 1 || typeof o.preferences !== 'boolean' || typeof o.at !== 'string' || !Number.isFinite(Date.parse(o.at))) return null;
+      return { v: 1, preferences: o.preferences, at: o.at };
+    } catch (e) { return null; }
+  };
+  const read = () => { try { return parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
+  let consent = read();   // read at once, so a visitor who already chose sees no flash
+  // optional storage needs a recorded yes; undecided means no. The analytics code (build_site.py analytics()) asks the same gate.
+  const cookies = window.RH.cookies = { canRemember: () => consent !== null && consent.preferences === true, analytics: () => consent !== null && consent.preferences === true };
+
+  const el = (tag, props, ...kids) => { const n = document.createElement(tag); if (props) for (const [k, v] of Object.entries(props)) { if (k === 'text') n.textContent = v; else if (k === 'class') n.className = v; else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v); } n.append(...kids); return n; };
+  const token = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const ms = name => parseFloat(token(name)) * 1000;
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const measure = n => { const b = n.getBoundingClientRect(); return { w: b.width, h: b.height, r: getComputedStyle(n).borderTopLeftRadius }; };
+  const reserve = h => document.documentElement.style.setProperty('--cc-room', `${h + 16}px`);   // the page foot keeps this much room under its last row
+
+  const mount = () => {
+    const surface = el('div', { class: 'cc lg' });
+    let panel = false, opener = null, view = null, shown = null, shape = null, intent = null, dot = null, customise = null, heading = null, prefs = false;
+    const viewNow = () => (panel ? 'panel' : consent ? 'dot' : 'bar');
+
+    const save = preferences => {
+      consent = { v: 1, preferences, at: new Date().toISOString() };
+      try { localStorage.setItem(KEY, JSON.stringify(consent)); if (!preferences) localStorage.removeItem(LAST); } catch (e) { /* storage blocked: the choice holds for this visit only */ }
+      intent = 'save'; panel = false; window.dispatchEvent(new Event('rh:cookies')); render();
+    };
+    const openPanel = () => { opener = document.activeElement instanceof HTMLElement ? document.activeElement : null; panel = true; render(); };
+    const cancel = () => { intent = 'cancel'; panel = false; render(); };
+
+    // "What is stored": Legal information at its data section, with the page transition (the hub's own link on the hub, the foot's link on a course)
+    const details = el('a', { href: './#legal', text: 'What is stored' });
+    details.addEventListener('click', e => {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const hub = document.getElementById('legalLink'), foot = document.querySelector('.rh-legal'), link = hub || foot;
+      if (!link) return;
+      e.preventDefault();
+      try { sessionStorage.setItem('rh-legal-to', 'lgData'); } catch (err) {}
+      link.click();
+      if (hub) setTimeout(() => { const s = document.getElementById('lgData'); if (s) s.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); try { sessionStorage.removeItem('rh-legal-to'); } catch (err) {} }, calm() ? 0 : 700);
+    });
+
+    const btn = (text, cls, fn) => el('button', { type: 'button', class: 'cc-b ' + cls, text, onclick: fn });
+    const faces = {
+      bar: () => {
+        customise = btn('Customise', 'ghost', openPanel);
+        return el('div', { class: 'cc-face cc-bar', role: 'dialog', 'aria-modal': 'false', 'aria-label': 'Cookie choices' },
+          el('p', { class: 'cc-msg' }, el('span', { text: NOTE }), ' ', el('span', { text: 'Remembering your last course is optional.' }), ' ', details),
+          el('div', { class: 'cc-actions' }, customise, btn('Reject all', '', () => save(false)), btn('Accept all', '', () => save(true))));
+      },
+      panel: () => {
+        prefs = consent ? consent.preferences : false;
+        heading = el('h2', { id: 'cc-h', tabindex: '-1', text: 'Cookie preferences' });
+        const x = el('button', { type: 'button', class: 'cc-x', 'aria-label': 'Close without saving', onclick: cancel }); x.innerHTML = '&times;';
+        const sw = el('button', { type: 'button', class: 'cc-sw', role: 'switch', 'aria-checked': String(prefs), 'aria-labelledby': 'cc-pref' }, el('i', { 'aria-hidden': 'true' }));
+        sw.addEventListener('click', () => { prefs = !prefs; sw.setAttribute('aria-checked', String(prefs)); });
+        return el('div', { class: 'cc-face cc-panel', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'cc-h' },
+          el('div', { class: 'cc-head' }, heading, x),
+          el('p', { class: 'cc-msg' }, el('span', { text: NOTE }), ' ', details),
+          el('div', { class: 'cc-row' }, el('div', null, el('b', { text: 'Strictly necessary' }), el('span', { text: 'Your sign-in session, your Night or Day choice, your language, your progress on this device and this choice.' })), el('em', { text: 'Always on' })),
+          el('div', { class: 'cc-row' }, el('div', null, el('b', { id: 'cc-pref', text: 'Preferences' }), el('span', { text: 'Remember the last course I opened on this device.' })), sw),
+          el('div', { class: 'cc-actions' }, btn('Reject all', '', () => save(false)), btn('Accept all', '', () => save(true)), btn('Save choices', 'primary cc-save', () => save(prefs))));
+      },
+      dot: () => {
+        dot = el('button', { type: 'button', class: 'cc-face cc-dot', 'aria-label': 'Cookie preferences', 'aria-haspopup': 'dialog', onclick: openPanel });
+        dot.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-5-5Z"/><circle cx="9" cy="10" r="1"/><circle cx="14" cy="15" r="1"/><circle cx="8.5" cy="15" r=".8"/></svg><span class="cc-lbl">Cookies</span>';
+        return dot;
+      },
+    };
+
+    const onKey = e => { if (e.key === 'Escape') cancel(); };
+    const ro = new ResizeObserver(() => { shape = measure(surface); if (!surface.getAnimations().length) reserve(shape.h); });   // not mid-morph: the morph sets the end size
+
+    function render() {
+      view = viewNow();
+      if (view === 'panel') document.addEventListener('keydown', onKey); else document.removeEventListener('keydown', onKey);
+      surface.dataset.view = view; surface.replaceChildren(faces[view]());
+      const face = surface.firstElementChild, initial = shown === null, same = shown === view;
+      shown = view;
+      if (!same) {   // the morph: size from the old shape to the new one on the one surface, then the new face rises
+        const running = surface.getAnimations();
+        const from = running.length ? measure(surface) : shape;   // an interrupted morph continues from where it is
+        running.forEach(a => a.cancel());
+        const to = measure(surface); shape = to; reserve(to.h);
+        if (!(initial && view === 'dot')) {   // a visitor who already chose sees no flash
+          if (calm()) face.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms('--dur-1'), easing: 'linear' });
+          else {
+            const grow = !!from && to.w * to.h > from.w * from.h;
+            if (from) {
+              face.style.width = `${to.w}px`;   // the new face keeps its final width while the surface is still narrower: clipped, not reflowed
+              const a = surface.animate([{ width: `${from.w}px`, height: `${from.h}px`, borderRadius: from.r }, { width: `${to.w}px`, height: `${to.h}px`, borderRadius: to.r }],
+                { duration: ms(grow ? '--dur-3' : '--dur-2'), easing: token(grow ? '--spring' : '--glide') });
+              a.onfinish = a.oncancel = () => { face.style.width = ''; };
+            }
+            face.animate([{ opacity: 0, transform: 'translateY(10px)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],
+              { duration: ms('--dur-2'), delay: from ? 120 : 0, easing: token('--ease'), fill: 'backwards' });
+          }
+        }
+      }
+      // focus: opening the panel focuses its heading; saving focuses the dot; closing without saving goes back to where it was opened
+      const go = intent; intent = null;
+      if (go === 'save') dot && dot.focus();
+      else if (go === 'cancel') { const back = opener && opener.isConnected ? opener : view === 'dot' ? dot : customise; if (back) back.focus(); }
+      else if (view === 'panel') heading.focus({ preventScroll: true });
+    }
+    document.body.append(surface);
+    render(); shape = measure(surface); reserve(shape.h); ro.observe(surface);
+    cookies.open = openPanel;
+  };
+  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">
 
 <title>Word</title>
@@ -999,6 +1228,13 @@ main{padding-top:22px}
 .opt .key{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-mono);font-size:.82rem;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--rule-strong)}
 .opt[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent), var(--card-shadow);background:var(--accent-soft)}
 .opt[aria-pressed="true"] .key{background:var(--accent-fill);color:#fff;box-shadow:none}
+/* the MCQ's feedback: the right option in green, a wrong pick in red, then why */
+.opt.good{box-shadow:inset 0 0 0 2px var(--good), var(--card-shadow);background:var(--good-soft)}
+.opt.bad{box-shadow:inset 0 0 0 2px var(--bad), var(--card-shadow);background:var(--bad-soft)}
+.opt.good .key{color:var(--good);box-shadow:inset 0 0 0 2px var(--good);background:none}
+.opt.bad .key{color:var(--bad);box-shadow:inset 0 0 0 2px var(--bad);background:none}
+.tq-fb{background:var(--card);box-shadow:var(--card-shadow);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-2)}
+.tq-fb p{margin:0}
 .emu-host{min-width:0}
 .zone-pick{min-height:1.5em}
 /* emulated software: said plainly under the window, on the start page and on the Overview */
@@ -1301,10 +1537,9 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button:hover,.lang-menu button:focus-visible{background:var(--accent-soft,var(--pencil-soft,var(--ccs-soft,#eef)));outline:none}
 .lang-menu button[aria-checked="true"]{font-weight:700}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
-.share-hub .lang-menu{left:0;right:auto}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="3ec2e86eb8ee">
+<script data-i18n data-ver="8da5a64b3ef7">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -1446,11 +1681,11 @@ html.i18n-wait body{visibility:hidden}
 </script>
 </head>
 <body>
-<header class="top" data-share-fallback="https://revision-hub.fr/" data-share-title="Word">
+<header class="top">
   <div class="rh-top lg">
     <a class="pill lg rh-back" href="./#software" data-hub aria-label="All courses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="rh-t">All courses</span></a>
     <div class="rh-brand"><b>Word</b><span>TOSA training</span></div>
-    <span class="rh-acts"><button class="pill lg sharebtn" id="shareBtn" type="button" data-share-open aria-label="Share this site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.3 10.7l7.4-4M8.3 13.3l7.4 4"/></svg><span class="sb-t">Share</span></button><span class="theme-host" id="themeHost"></span></span>
+    <span class="rh-acts"><span class="theme-host" id="themeHost"></span></span>
   </div>
   <nav class="tabs dock lg" role="tablist" id="tabs" aria-label="Sections">
     <button class="tab" role="tab" data-view="home">Overview</button>
@@ -1460,44 +1695,6 @@ html.i18n-wait body{visibility:hidden}
   </nav>
 </header>
 <main class="wrap" id="app"></main>
-<script data-site>
-(() => {
-  const foot = document.querySelector('[data-share-title]'); if (!foot) return;   // the share link and title sit on the top bar
-  const title = foot.getAttribute('data-share-title') || document.title || 'Revision site';
-  const hosted = /^https?:$/.test(location.protocol) && !/claude/i.test(location.hostname) && !!document.querySelector('[data-hub]');
-  const url = hosted ? location.origin + location.pathname.replace(/[^/]*$/, '') : (foot.getAttribute('data-site-url') || foot.getAttribute('data-share-fallback') || '');
-  const track = name => { try { if (window.trackEvent) window.trackEvent(name, 'Share: ' + name); } catch (e) {} };
-  const el = (tag, attrs, text) => { const e = document.createElement(tag); for (const k in attrs || {}) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
-  const ov = el('div', { class: 'share-ov', hidden: '', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'shareTitle' });
-  const box = el('div', { class: 'share-box' });
-  const head = el('div', { class: 'share-head' });
-  const x = el('button', { class: 'share-x', type: 'button', 'aria-label': 'Close' }, '×'); head.append(el('b', { id: 'shareTitle' }, 'Share the revision sites'), x);
-  const msg = el('span', { class: 'share-msg', 'aria-live': 'polite' });
-  const row = el('div', { class: 'share-row' }); const inp = el('input', { type: 'text', readonly: '', 'aria-label': 'Link to the website' }); inp.value = url;
-  const copy = el('button', { class: 'share-btn main', type: 'button' }, 'Copy link'); row.append(inp, copy);
-  inp.addEventListener('focus', () => inp.select());
-  copy.onclick = async () => {
-    track('share-copy');
-    try { await navigator.clipboard.writeText(url); msg.textContent = 'Link copied. Paste it in a message.'; return; } catch (e) {}
-    inp.focus(); inp.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
-    msg.textContent = ok ? 'Link copied. Paste it in a message.' : 'The link is selected: copy it with Ctrl+C (or long-press on a phone).';
-  };
-  const btns = el('div', { class: 'share-btns' });
-  if (navigator.share) { const nb = el('button', { class: 'share-btn', type: 'button' }, 'Send link…'); nb.onclick = () => { track('share-native'); navigator.share({ title: 'Revision sites', url }).catch(() => {}); }; btns.append(nb); }
-  const t = 'Revision sites for our EDHEC courses (flashcards, quizzes, mock MCQs): ' + url;
-  const wa = el('a', { class: 'share-btn', href: 'https://wa.me/?text=' + encodeURIComponent(t), target: '_blank', rel: 'noopener noreferrer' }, 'WhatsApp'); wa.addEventListener('click', () => track('share-whatsapp'));
-  const em = el('a', { class: 'share-btn', href: 'mailto:?subject=' + encodeURIComponent('Revision sites') + '&body=' + encodeURIComponent(t) }, 'Email'); em.addEventListener('click', () => track('share-email'));
-  btns.append(wa, em);
-  box.append(head, el('p', null, 'Send this link to your classmates. It opens all the revision sites, and everyone always gets the latest version.'), row, btns, msg);
-  ov.append(box); document.body.append(ov);
-  let back = null;
-  const open = () => { back = document.activeElement; msg.textContent = ''; ov.hidden = false; copy.focus(); };
-  const close = () => { ov.hidden = true; if (back && back.focus) back.focus(); };
-  x.onclick = close; ov.addEventListener('click', e => { if (e.target === ov) close(); });
-  ov.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
-  document.querySelectorAll('[data-share-open]').forEach(b => { if (!url) { b.hidden = true; return; } b.addEventListener('click', open); });
-})();
-</script>
 <script data-site>
 /* Business Software: Word and Excel, trained for the TOSA certification (Isograd).
    One page per software (word.html, excel.html), built from the same files; the build sets APP.
@@ -1540,7 +1737,9 @@ const APPS = {
 /* ================= the adaptive test: which question comes next, and the score out of 1000 =================
    Like the Tosa (35 questions, adaptive, Item Response Theory), in a simple form: the estimate starts at 450 and moves like
    an Elo rating after each answer; the next question is the unused one closest in difficulty to the estimate, the four
-   domains taking turns and the question types keeping the exam's mix (mostly tasks, then MCQs and "click the command"). */
+   domains taking turns and the question types keeping the exam's mix (mostly tasks, then MCQs and "click the command").
+   The Exam stops at 35. The MCQ (practice) has no end: questions keep coming, none twice until the whole bank has been
+   seen, then the bank starts over; finishing counts only the questions answered. */
 const ADAPT = (() => {
   const N = 35;
   const DIFF = [200, 450, 640, 800, 940];   // Beginner, Basic, Productive, Advanced, Expert
@@ -1553,8 +1752,8 @@ const ADAPT = (() => {
 
   function start(mode, seed = Date.now() % 1e9) { return { mode, seed, ids: [], ans: [], est: 450, t0: Date.now(), done: false }; }
   function next(run, bank) {
-    const i = run.ids.length; if (i >= N) return null;
-    const used = new Set(run.ids), rand = rng(run.seed + i * 7919);
+    const i = run.ids.length, open = run.mode === 'mcq'; if (!open && i >= N) return null;
+    const used = new Set(open ? run.ids.slice(i - i % bank.length) : run.ids), rand = rng(run.seed + i * 7919);
     const dom = (i + run.seed) % 4;
     const count = { task: 0, mcq: 0, zone: 0 }; run.ids.forEach(id => { const q = bank.find(x => x.id === id); if (q) count[q.type]++; });
     const wants = Object.keys(MIX).sort((a, b) => (MIX[b] * (i + 1) - count[b]) - (MIX[a] * (i + 1) - count[a]));
@@ -1576,7 +1775,7 @@ const ADAPT = (() => {
   }
   // the end: questions not reached (time out) count as wrong, at the student's current level
   function finish(run) {
-    for (let i = run.ids.length; i < N; i++) run.est = clamp(run.est - K(i) * 0.5);
+    if (run.mode !== 'mcq') for (let i = run.ids.length; i < N; i++) run.est = clamp(run.est - K(i) * 0.5);
     run.done = true; return run;
   }
   const LEVELS = [['Beginner', 1, 350], ['Basic', 351, 550], ['Productive', 551, 725], ['Advanced', 726, 875], ['Expert', 876, 1000]];
@@ -2801,8 +3000,9 @@ const BANK = (() => {
 })();
 if (typeof module !== 'undefined') module.exports = BANK;
 /* ================= the MCQ and the Exam: start, questions, result, corrections =================
-   Both are the full TOSA format (35 adaptive questions, a score out of 1000); the Exam has a 1-hour clock, the MCQ none.
-   A validated answer is final, as in the real test. The test in progress is saved after each answer (S.runs[mode]) and
+   The Exam is the full TOSA format (35 adaptive questions, 1-hour clock, corrections at the end). The MCQ is open practice: no
+   set number of questions, the right answer and why right after each one, a Finish button whenever you want, then the score so
+   far and the level. A validated answer is final. The test in progress is saved after each answer (S.runs[mode]) and
    resumes after a reload; the Exam's clock runs from its start time. TEST.view(mode, ctx) draws the tab. */
 const TEST = (() => {
   const HOUR = 3600e3;
@@ -2825,17 +3025,17 @@ const TEST = (() => {
     function startScreen() {
       const best = exam ? S.examBest : S.mcqBest, last = S.last[mode];
       const facts = [
-        ['35', 'questions, chosen as you go: right answers bring harder ones'],
+        exam ? ['35', 'questions, chosen as you go: right answers bring harder ones'] : ['∞', 'questions, chosen as you go: finish whenever you want'],
         [exam ? '1 h' : '—', exam ? 'to answer them all, as in the real test' : 'no timer: take the time to think'],
         ['1000', 'points at most; the score gives your TOSA level'],
       ];
       return h('div', { class: 'stack' },
         h('div', { class: 'rh-hero wide stack', id: 'hero' },
           h('h1', { text: exam ? `The ${A.name} exam` : `The ${A.name} MCQ` }),
-          h('p', { text: exam ? 'The full mock exam, in the real format: multiple-choice questions, commands to find and tasks to do yourself in the software.' : 'The real exam\'s format without the clock: multiple-choice questions, commands to find and tasks to do yourself in the software.' }),
+          h('p', { text: exam ? 'The full mock exam, in the real format: multiple-choice questions, commands to find and tasks to do yourself in the software.' : 'Practise as long as you like: multiple-choice questions, commands to find and tasks to do yourself in the software. The right answer shows after each question.' }),
           h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: begin }, exam ? 'Start the exam' : 'Start the MCQ'))),
         h('div', { class: 'facts' }, facts.map(([v, t]) => h('div', { class: 'fact' }, h('b', { text: v }), h('span', { text: t })))),
-        h('p', { class: 'muted note', text: 'Once you validate an answer, you cannot come back to it. Corrections come at the end.' }),
+        h('p', { class: 'muted note', text: exam ? 'Once you validate an answer, you cannot come back to it. Corrections come at the end.' : 'Once you validate an answer, you cannot come back to it. Press Finish whenever you want to see your score.' }),
         h('p', { class: 'emu-note center', text: A.emulated.intro }),
         matchMedia('(max-width: 700px), (pointer: coarse)').matches ? h('p', { class: 'muted note', text: 'The real test is taken on a computer: the tasks are easier with a mouse and a keyboard.' }) : null,
         best != null || last ? h('div', { class: 'progress' }, best != null ? h('span', null, h('b', { text: `${best} / 1000` }), ' best') : null, last ? h('span', null, h('b', { text: `${last.score} / 1000` }), ' last time') : null,
@@ -2851,7 +3051,7 @@ const TEST = (() => {
       if (exam && Date.now() - r.t0 >= HOUR) return end();
       let q = r.cur && qById(r.cur);
       if (!q) { q = ADAPT.next(r, BANK); if (!q) return end(); r.cur = q.id; save(); }
-      const n = r.ids.length + 1;
+      const n = r.ids.length + 1, right = r.ans.filter(Boolean).length;
       let choice = null;
       const timeEl = exam ? h('span', { class: 'qclock', 'aria-live': 'off' }) : null;
       const validate = h('button', { class: 'btn primary', type: 'button', disabled: q.type !== 'task', onclick: () => answer(false) }, 'Validate');
@@ -2882,20 +3082,36 @@ const TEST = (() => {
           else { validate.disabled = true; if (handle.ready) await handle.ready; await handle.commit(); const res = EMU.check(handle.model(), q.checks); ok = res.ok; pick = ok ? 'done' : 'not done'; }
         }
         ADAPT.answer(r, q, ok); r.picks.push(pick); r.cur = null; save();
-        if (r.ids.length >= ADAPT.N) end(); else questionScreen();
+        if (!exam) feedback(ok, pick);
+        else if (r.ids.length >= ADAPT.N) end(); else questionScreen();
+      }
+      function feedback(ok, pick) {   // the MCQ shows the right answer and why, then waits for Next
+        const good = q.type === 'mcq' ? q.opts[q.ok] : q.type === 'zone' ? [].concat(q.cmd).map(EMU.label).join(' / ') : '';
+        body.inert = true;
+        if (q.type === 'mcq') body.querySelectorAll('.opt').forEach((b, k) => { b.classList.toggle('good', k === q.ok); b.classList.toggle('bad', k === pick && k !== q.ok); });
+        const next = h('button', { class: 'btn primary', type: 'button', onclick: questionScreen }, 'Next question');
+        foot.before(h('div', { class: 'tq-fb', role: 'status' },
+          h('span', { class: 'pill ' + (ok ? 'ok' : 'err'), text: pick == null ? 'Skipped' : ok ? '✓ right' : '✗ wrong' }),
+          good ? h('p', null, h('span', { class: 'muted', text: 'The answer: ' }), h('b', { text: good })) : null,
+          h('p', { class: 'rv-why', text: q.why })));
+        foot.replaceChildren(next); next.focus();
+        node.querySelector('.qn').replaceChildren(...counter(r.ids.length, r.ans.filter(Boolean).length));
       }
       let ask = null;   // asked in the page: a browser's confirm() can be blocked
+      const finish = h('button', { class: 'btn small ghost quit', type: 'button', onclick: () => { if (r.ids.length) end(); else { S.runs[mode] = null; save(); show(startScreen()); } } }, 'Finish');   // nothing is lost: only the answered questions count
       const quit = h('button', { class: 'btn small ghost quit', type: 'button', 'aria-expanded': 'false', onclick: () => {
         if (ask) return;
         ask = h('span', { class: 'confirm', role: 'alert' }, exam ? 'End the exam now? The questions left will count as wrong.' : 'End the MCQ now? The questions left will count as wrong.',
           h('button', { class: 'btn small', type: 'button', onclick: end }, 'End the test'),
           h('button', { class: 'btn small ghost', type: 'button', onclick: () => { ask.remove(); ask = null; quit.setAttribute('aria-expanded', 'false'); quit.focus(); } }, 'Cancel'));
         quit.setAttribute('aria-expanded', 'true'); quit.parentNode.append(ask); ask.querySelector('.btn').focus(); } }, 'End the test');
+      const counter = (k, ok) => [h('span', { text: `Answered: ${k}` }), ' · ', h('span', { text: `Right: ${ok}` })];   // the MCQ has no "question n of 35"
+      const foot = h('div', { class: 'tq-foot' }, skip, validate);
       const node = h('div', { class: 'tq stack', 'data-q': q.id },
-        h('div', { class: 'tq-head' }, h('span', { class: 'qn', text: `Question ${n} / ${ADAPT.N}` }), h('span', { class: 'qd muted', text: A.domains[q.dom][0] }), timeEl, quit),
+        h('div', { class: 'tq-head' }, h('span', { class: 'qn' }, exam ? `Question ${n} / ${ADAPT.N}` : counter(r.ids.length, right)), h('span', { class: 'qd muted', text: A.domains[q.dom][0] }), timeEl, exam ? quit : finish),
         h('div', { class: 'tq-q' }, h('span', { class: 'tq-kind', text: q.type === 'task' ? 'Task' : q.type === 'zone' ? 'Find the command' : 'Multiple choice' }), h('p', { class: 'tq-text', text: q.q })),
         body,
-        h('div', { class: 'tq-foot' }, skip, validate));
+        foot);
       show(node);
       if (exam) { const tick = () => { const left = HOUR - (Date.now() - r.t0); timeEl.textContent = clock(left); timeEl.classList.toggle('low', left < 5 * 60e3); if (left <= 0) end(); }; tick(); timer = setInterval(tick, 1000); }
     }
@@ -2912,7 +3128,8 @@ const TEST = (() => {
       const rec = Object.assign(res, { mode, ids: r.ids, ans: r.ans, picks: r.picks, used: Math.min(HOUR, Date.now() - r.t0), date: Date.now() });
       S.last[mode] = rec; if (exam) S.examBest = Math.max(S.examBest || 0, res.score); else S.mcqBest = Math.max(S.mcqBest || 0, res.score);
       S.runs[mode] = null; save(); show(resultScreen(rec));
-      window.RH && RH.progress && RH.progress.record({ course: APP, mode, score: res.score, max: 1000, level: res.level, dur: rec.used });   // for the account dashboard
+      if (!window.RH || !RH.progress) return;   // for the account dashboard: the MCQ's score is its right answers out of the ones answered
+      RH.progress.record(exam ? { course: APP, mode, score: res.score, max: 1000, level: res.level, dur: rec.used } : { course: APP, mode, score: res.right, max: res.asked, level: res.level, dur: rec.used });   // for the account dashboard
     }
     function resultScreen(rec, old) {
       const pct = v => Math.max(0, Math.min(100, (v - 1) / 999 * 100));
@@ -2930,7 +3147,7 @@ const TEST = (() => {
           h('p', { class: 'muted', text: rec.certified ? 'At the real test, this score earns the certification (351 and above).' : 'Below 351: at the real test, a certificate of completion instead of the certification.' }),
           scale),
         h('div', { class: 'sheet stack' }, h('h2', { text: 'By domain' }), doms,
-          h('p', { class: 'muted', text: `${rec.right} right answers out of ${ADAPT.N}` + (exam ? ` · time used ${clock(rec.used)}` : '') })),
+          h('p', { class: 'muted', text: `${rec.right} right answers out of ${exam ? ADAPT.N : rec.asked}` + (exam ? ` · time used ${clock(rec.used)}` : '') })),
         h('div', { class: 'row center' }, toggle, h('button', { class: 'btn primary', type: 'button', onclick: begin }, exam ? 'Take another exam' : 'Take another MCQ')),
         list);
     }
@@ -3016,7 +3233,7 @@ VIEWS.home = function () {
       h('h2', { text: 'How the training works' }),
       h('div', { class: 'kgrid three' },
         h('div', { class: 'kcard' }, h('h3', { text: 'Cases' }), h('p', { class: 'muted', text: `Real tasks in ${A.name}, step by step.` })),
-        h('div', { class: 'kcard' }, h('h3', { text: 'MCQ' }), h('p', { class: 'muted', text: 'The exam format without a timer: 35 questions, some of them tasks in the software.' })),
+        h('div', { class: 'kcard' }, h('h3', { text: 'MCQ' }), h('p', { class: 'muted', text: 'Open practice in the exam format: questions keep coming, the answer shows after each one, and you finish whenever you want.' })),
         h('div', { class: 'kcard' }, h('h3', { text: 'Exam' }), h('p', { class: 'muted', text: 'The full mock exam: 35 questions in 1 hour, then your score out of 1000 and your level.' })))),
     h('p', { class: 'emu-note center', text: A.emulated.intro }),
     h('p', { class: 'official', text: 'TOSA is a certification by Isograd. This is independent practice, not an official TOSA test.' }));
@@ -3029,7 +3246,7 @@ VIEWS.cases = () => soon('Cases are on the way', `Real tasks in ${A.name}, step 
 /* ================= MCQ and EXAM: the full TOSA format, untimed or in 1 hour (b4_test.js) ================= */
 const ctx = { h, S, save, A, onLeave: f => cleanup.push(f) };
 const ready = typeof TEST !== 'undefined';   // a page without its emulator yet keeps the "on the way" screens
-VIEWS.mcq = () => ready ? TEST.view('mcq', ctx) : soon('The MCQ is on the way', `35 questions in the TOSA format, without a timer, some of them tasks in ${A.name}. It arrives in the next update.`);
+VIEWS.mcq = () => ready ? TEST.view('mcq', ctx) : soon('The MCQ is on the way', `Open practice in the TOSA format, some of the questions tasks in ${A.name}. It arrives in the next update.`);
 VIEWS.exam = () => ready ? TEST.view('exam', ctx) : soon('The exam is on the way', `The full mock exam: 35 questions in 1 hour, some of them tasks in ${A.name}, then your score out of 1000. It arrives in the next update.`);
 
 render();

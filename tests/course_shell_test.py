@@ -17,6 +17,7 @@ async def page(b, w, h=860, mood=None, pricing=True, **ctx):
     unless pricing=False."""
     if w < 500: ctx.setdefault('is_mobile', True); ctx.setdefault('has_touch', True)
     c = await b.new_context(viewport={'width': w, 'height': h}, **ctx)
+    await c.add_init_script("try { localStorage.setItem('rh-cookies-v1', JSON.stringify({ v: 1, preferences: true, at: new Date().toISOString() })) } catch (e) {}")   # the cookie choice allows remembering the last course (rh-hub-v1), and the surface rests as its dot
     if mood: await c.add_init_script(f"try {{ localStorage.setItem('rh-theme-v1', '{mood}') }} catch (e) {{}}")
     if pricing: await c.add_init_script(PREVIEW)
     p = await c.new_page(); p.on('pageerror', lambda e: ERRS.append(str(e)))
@@ -353,8 +354,8 @@ async def theme_control_same_everywhere(b, errs):
 async def generic_names(b, errs):
     for site, name in (('accounting.html', 'Financial Accounting'), ('ccs.html', 'Composition & Communication Skills')):
         p = await page(b, 1280); await p.goto(BASE + site); await p.wait_for_timeout(400)
-        r = await p.evaluate("[document.title, document.querySelector('.rh-brand b').textContent, document.querySelectorAll('.rh-brand span').length, document.querySelector('[data-share-title]').dataset.shareTitle]")
-        ok(r == [name, name, 0, name], f'{site}: named "{name}" everywhere a student sees the site name {r}')
+        r = await p.evaluate("[document.title, document.querySelector('.rh-brand b').textContent, document.querySelectorAll('.rh-brand span').length]")
+        ok(r == [name, name, 0], f'{site}: named "{name}" everywhere a student sees the site name {r}')
         await p.context.close()
         for w in (360, 390):
             p = await page(b, w, 740); await p.goto(BASE + site); await p.wait_for_timeout(400)
@@ -635,9 +636,9 @@ async def hub_pricing_view(b, errs):
     foot = await p.evaluate("[...document.querySelectorAll('#pricing .plan')].map(c => Math.round(c.getBoundingClientRect().bottom - c.querySelector('.plan-cta').getBoundingClientRect().bottom))")
     ok(foot[0] == foot[1], f'Pricing: both buttons sit at the foot of their card {foot}')
     ok(len(plans) == 2 and plans[0][3] == plans[1][3], 'Pricing 1280 px: the two plans side by side')
-    ok(await p.evaluate("document.activeElement.id") == 'priceBack', 'Pricing: focus on the way back')
-    await p.click('#priceBack'); await p.wait_for_timeout(1600)
-    ok(await p.evaluate("[document.documentElement.dataset.view, location.hash]") == ['hub', ''], 'Pricing: Back to Course returns to the room')
+    ok(await p.evaluate("document.activeElement.id") == 'backMain', 'Pricing: focus on the way back')
+    await p.click('#backMain'); await p.wait_for_timeout(1600)
+    ok(await p.evaluate("[document.documentElement.dataset.view, location.hash]") == ['hub', ''], 'Pricing: Back returns to the room')
     await p.goto(BASE + '#pricing'); await p.wait_for_timeout(700)
     ok(await p.evaluate("document.documentElement.dataset.view") == 'pricing', 'Pricing: a link to #pricing opens it')
     await p.keyboard.press('Escape'); await p.wait_for_timeout(300)
@@ -663,9 +664,9 @@ async def hub_about_view(b, errs):
         return [document.querySelector('#about .eyebrow span').textContent, h.textContent, getComputedStyle(h.querySelector('b')).fontWeight, getComputedStyle(h.querySelector('.lite')).fontWeight,
           getComputedStyle(h.querySelector('em')).color != getComputedStyle(h).color, n.getAttribute('href'), n.target, getComputedStyle(document.querySelector('.acct-link')).backgroundColor != getComputedStyle(document.getElementById('aboutLink')).backgroundColor]; })()""")
     ok(r[:6] == ['Who we are', 'Two students, two labs.', '700', '300', True, 'https://nexusandhub.com/'] and r[6] == '', f'About: the eyebrow, the headline in two weights with an accent word, the Nexus Hub link in the same tab {r}')
-    ok(await p.evaluate("document.activeElement.id") == 'aboutBack', 'About: focus on the way back')
-    await p.click('#aboutBack'); await p.wait_for_timeout(1600)
-    ok(await p.evaluate("[document.documentElement.dataset.view, location.hash, document.activeElement.id]") == ['hub', '', 'aboutLink'], 'About: Back to Course returns to the room, focus on the link')
+    ok(await p.evaluate("document.activeElement.id") == 'backMain', 'About: focus on the way back')
+    await p.click('#backMain'); await p.wait_for_timeout(1600)
+    ok(await p.evaluate("[document.documentElement.dataset.view, location.hash, document.activeElement.id]") == ['hub', '', 'aboutLink'], 'About: Back returns to the room, focus on the link')
     await p.click('#aboutLink'); await p.wait_for_timeout(900)
     await p.keyboard.press('Escape'); await p.wait_for_timeout(2200)
     r = await p.evaluate("[document.documentElement.dataset.view, document.activeElement.id]")
@@ -697,6 +698,23 @@ async def hub_back_to_main(b, errs):
         fits = await q.evaluate("(a => a.scrollWidth <= a.clientWidth + 1)(document.querySelector('.back-main'))")
         ok(m == l and fits, f'hub {w} px {lang}: Back to Main is as wide as English / French ({m} / {l}), its name fits')
         await q.context.close()
+    # inside a view the same pill morphs into Back / Retour (same place, same width), closes the view, and turns back
+    for lang, word in (('en', 'Back'), ('fr', 'Retour')):
+        q = await page(b, 1280); await q.goto(BASE + '?lang=' + lang); await q.wait_for_timeout(900)
+        w0 = await q.evaluate("document.getElementById('backMain').getBoundingClientRect().width")
+        await q.click('#down'); await q.wait_for_timeout(1800)
+        r = await q.evaluate("""(() => { const b = document.getElementById('backMain'), o = s => +getComputedStyle(b.querySelector(s)).opacity;
+            return [Math.round(b.getBoundingClientRect().width), o('.bm-b'), o('.bm-l'), +getComputedStyle(b.querySelector('svg+svg')).opacity]; })()""")
+        ok(abs(r[0] - w0) <= 1 and r[1:] == [1, 0, 1] and await q.get_by_role('link', name=word, exact=True).count() == 1, f'hub {lang}: in Review & Contact the pill reads {word}, same width, arrow icon ({w0} {r})')
+        await q.click('#backMain')
+        try: await q.wait_for_function("document.documentElement.dataset.view === 'hub' && +getComputedStyle(document.querySelector('#backMain .bm-l')).opacity === 1", timeout=5000)
+        except Exception: pass
+        r = await q.evaluate("[document.documentElement.dataset.view, location.href.includes('nexusandhub'), +getComputedStyle(document.querySelector('#backMain .bm-l')).opacity]")
+        ok(r == ['hub', False, 1], f'hub {lang}: the pill closes the view and goes back to Back to Main {r}')
+        await q.context.close()
+    q = await page(b, 390, 800); await q.goto(BASE + '#reviews'); await q.wait_for_timeout(1800)
+    ok(await q.get_by_role('link', name='Back', exact=True).count() == 1 and await q.evaluate("document.getElementById('backMain').getBoundingClientRect().width") < 40, 'hub 390 px: in a view the capsule keeps its icon, now named Back')
+    await q.context.close()
     await p.click('.maindock .back-main'); await p.wait_for_timeout(600)
     ok(p.url == 'https://nexusandhub.com/' and len(p.context.pages) == 1, f'hub: Back to Main opens the main page in the same tab {p.url}')
     await p.context.close()
@@ -760,7 +778,7 @@ async def hub_legal_view(b, errs):
     await p.click('#legalLink'); await p.wait_for_timeout(1500); await settle(p)   # the sections rise one after the other
     r = await p.evaluate("""[document.documentElement.dataset.view, location.hash, [...document.querySelectorAll('#legal .legal-card h3')].map(e => e.textContent),
         +getComputedStyle(document.querySelector('#lgAbout')).opacity, document.activeElement.id]""")
-    ok(r[0] == 'legal' and r[1] == '#legal' and r[3] > 0.99 and r[4] == 'legalBack', f'Legal information: opens from Review & Contact, focus on the way back {r[:2] + r[3:]}')
+    ok(r[0] == 'legal' and r[1] == '#legal' and r[3] > 0.99 and r[4] == 'backMain', f'Legal information: opens from Review & Contact, focus on the way back {r[:2] + r[3:]}')
     ok(r[2] == ['About the project', 'Legal notice', 'Terms of use', 'Your data', 'Copyright', 'Prices and sales'], f'Legal information: its six sections {r[2]}')
     joint = await p.evaluate("Object.fromEntries([...document.querySelectorAll('#lgAbout dt')].map(d => [d.textContent, d.nextElementSibling.textContent]))")
     ok(list(joint)[:3] == ['Main page', 'Partner site', 'Its publisher'] and all(joint.values()), f'About the project: the joint project, its main page and the partner site (MAIN_PAGE_URL, PARTNER_… in build_site.py) {joint}')
@@ -774,7 +792,7 @@ async def hub_legal_view(b, errs):
     await p.click('.legal-toc [data-to=lgData]'); await p.wait_for_timeout(900)
     top = await p.evaluate("Math.round(document.getElementById('lgData').getBoundingClientRect().top)")
     ok(60 <= top <= 140 and await p.evaluate("location.hash") == '#legal', f'Legal information: a pill scrolls to its section and keeps the view open ({top} px)')
-    await p.click('#legalBack'); await p.wait_for_timeout(1600)
+    await p.click('#backMain'); await p.wait_for_timeout(1600)
     ok(await p.evaluate("[document.documentElement.dataset.view, location.hash, document.activeElement.id]") == ['more', '#reviews', 'legalLink'],
        'Legal information: Back returns to Review & Contact, focus on Legal information')
     await p.goto(BASE + '#legal'); await p.wait_for_timeout(900)
@@ -799,7 +817,7 @@ async def hub_legal_view(b, errs):
         p = await page(b, w, 800); await p.goto(BASE + '#legal'); await p.wait_for_timeout(1200)
         r = await p.evaluate("""(() => { const c = [...document.querySelectorAll('#legal .legal-card')].map(e => e.getBoundingClientRect()), d = document.querySelector('#lgNotice dl');
             return [c.every(x => x.left >= 0 && x.right <= innerWidth), getComputedStyle(d).gridTemplateColumns.split(' ').length, document.documentElement.scrollWidth - innerWidth,
-                    Math.round(document.querySelector('#legalBack').getBoundingClientRect().top)]; })()""")
+                    Math.round(document.querySelector('#legal .price-head').getBoundingClientRect().top)]; })()""")
         ok(r[0] and r[1] == 1 and r[2] <= 0 and r[3] >= 62, f'Legal information {w} px: the sheets fit, the notice in one column, below the top bar {r}')
         await p.context.close()
 
@@ -854,7 +872,7 @@ async def hub_account_view(b, errs):
         return [+s.opacity, c.dataset.mode, [...c.querySelectorAll('input')].filter(i => i.offsetHeight > 30 && !i.closest('[inert]')).map(i => i.name), c.querySelector('.acct-go').classList.contains('irid'), s.borderRadius]; })()""")
     ok(card[0] == 1 and card[1] == 'login' and card[2] == ['email', 'password'] and card[3] and card[4] == '28px',
        f'Account: one card like the course cards, Log in first (e-mail, password, an iridescent button) {card}')
-    ok(await p.evaluate("document.activeElement.id") == 'acctBack', 'Account: focus on the way back')
+    ok(await p.evaluate("document.activeElement.id") == 'backMain', 'Account: focus on the way back')
     await p.click('#acctMode [data-mode=register]'); await p.wait_for_timeout(700)
     reg = await p.evaluate("""(() => { const c = document.getElementById('acctCard'), vis = e => getComputedStyle(e).visibility === 'visible';
         return [c.dataset.mode, [...c.querySelectorAll('input')].filter(i => i.offsetHeight > 30 && !i.closest('[inert]')).map(i => i.name),
@@ -867,16 +885,16 @@ async def hub_account_view(b, errs):
     ok('Type your name' in msg and not sent and await p.evaluate("location.hash") == '#account', f'Account: Register without a name asks for it, and sends nothing ({msg!r}, {sent})')
     await p.focus('#acctMode [data-mode=register]'); await p.keyboard.press('ArrowLeft'); await p.wait_for_timeout(100)
     ok(await p.evaluate("[document.getElementById('acctCard').dataset.mode, document.getElementById('acctMsg').textContent]") == ['login', ''], 'Account: arrow keys switch back to Log in')
-    await p.click('#acctBack')   # focus comes back once the room has settled (1.4 s): wait for it rather than for a set time
+    await p.click('#backMain')   # focus comes back once the room has settled (1.4 s): wait for it rather than for a set time
     try: await p.wait_for_function("document.activeElement && document.activeElement.id === 'accountLink'", timeout=4000)
     except Exception: pass
     r = await p.evaluate("[document.documentElement.dataset.view, location.hash, document.activeElement.id]")
-    ok(r == ['hub', '', 'accountLink'], f'Account: Back to Course returns to the room, focus on Account {r}')
+    ok(r == ['hub', '', 'accountLink'], f'Account: Back returns to the room, focus on Account {r}')
     await p.context.close()
     for w in (820, 700, 390, 360):
         p = await page(b, w, 800); await p.goto(BASE + '#account'); await p.wait_for_timeout(1500)
         d = await p.evaluate(DOCKS)
-        fit = await p.evaluate("(r => [r.left >= 0 && r.right <= innerWidth, Math.round(r.top) >= 115])(document.getElementById('acctCard').getBoundingClientRect())")
+        fit = await p.evaluate("(r => [r.left >= 0 && r.right <= innerWidth, Math.round(r.top) >= 62])(document.getElementById('acctCard').getBoundingClientRect())")
         ok(d['clear'] and d['over'] <= 0 and all(fit), f'Account {w} px: the docks do not overlap, the card fits below them {d} {fit}')
         await p.context.close()
 
@@ -1019,7 +1037,7 @@ async def bs_training(b, errs):
     ok([c[0] for c in cards] == ['Word', 'Excel'] and all(c[1] and c[2] and c[3] >= 3 and c[4] == 'Enter Training' and c[6] and c[8] == 1 for c in cards)
        and [c[5] for c in cards] == ['word.html', 'excel.html'] and cards[0][7] == cards[1][7],
        f'Word / Excel: two cards like Pricing, each with its name (no Microsoft logo), a small line, what it covers and Enter Training {cards}')
-    ok(await p.evaluate("document.activeElement.id") == 'swBack', 'Word / Excel: focus on the way back')
+    ok(await p.evaluate("document.activeElement.id") == 'backMain', 'Word / Excel: focus on the way back')
     async with p.expect_navigation():
         await p.click('.sw-word .sw-go'); await p.wait_for_timeout(350)
         out = await p.evaluate("""(b => [b.classList.contains('pop'), b.querySelectorAll('.drop').length, !!b.querySelector('.ring'), document.documentElement.classList.contains('rh-view-out'),
@@ -1053,9 +1071,8 @@ async def courses_without_footer(b, errs):
     for site in ('accounting.html', 'ccs.html', 'sgc.html'):
         p = await page(b, 1280); await p.goto(BASE + site); await p.wait_for_timeout(500)
         r = await p.evaluate("[document.querySelectorAll('.site-foot, .fb-strip, .foot-who').length, document.querySelectorAll('#hero .label').length, /EDHEC BBA1/.test(document.getElementById('hero').textContent)]")
-        ok(r == [0, 0, False], f'{site}: no footer block (creator, reviews, share, links) and no "EDHEC BBA1" line on the hero {r}')
-        await p.click('.rh-acts [data-share-open]'); await p.wait_for_timeout(200)
-        ok(await p.evaluate("!document.querySelector('.share-ov').hidden && document.querySelector('.share-ov input').value.length > 0"), f'{site}: Share in the top bar still opens the share dialog')
+        ok(r == [0, 0, False], f'{site}: no footer block (creator, reviews, links) and no "EDHEC BBA1" line on the hero {r}')
+        ok(await p.locator('[data-share-open], .share-ov').count() == 0, f'{site}: no Share button or dialog')
         await p.context.close()
 
 async def course_legal_foot(b, errs):
@@ -1105,6 +1122,35 @@ async def ask_close_smooth(b, errs):
     ok(await p.evaluate("[document.querySelector('.ask-panel').hidden, document.activeElement === document.querySelector('.ask-fab')]") == [True, True], 'Ask AI: closed, focus back on the button')
     await p.context.close()
 
+async def theme_switch_feel(b, errs):
+    # Night / Day: a press squeezes the thumb, a drag resists (a rubber band, not 1:1) and the mood follows the thumb across the middle,
+    # the release springs; the click and the arrow keys still work; reduced motion has no squeeze and a 1:1 slide
+    TX = "new DOMMatrix(getComputedStyle(document.querySelector('.seg.mode .thumb')).transform).m41"
+    p = await page(b, 1280); await p.goto(BASE); await p.wait_for_timeout(900)
+    await p.evaluate("localStorage.setItem('rh-theme-v1', 'night'); RH.theme.set('night')")
+    box = await p.locator('.seg.mode').bounding_box(); x0, y0 = box['x'] + box['width'] * 0.25, box['y'] + box['height'] / 2
+    await p.mouse.move(x0, y0); await p.mouse.down(); await p.wait_for_timeout(300)
+    sq = await p.evaluate("[document.querySelector('.seg.mode').classList.contains('press'), getComputedStyle(document.querySelector('.seg.mode .thumb')).scale]")
+    ok(sq[0] and sq[1] != 'none', f'switch: a press squeezes the thumb {sq}')
+    dx = box['width'] * 0.35
+    await p.mouse.move(x0 + dx / 2, y0, steps=4); await p.mouse.move(x0 + dx, y0, steps=4); await p.wait_for_timeout(100)
+    r = await p.evaluate(f"[{TX}, RH.theme.mood(), document.querySelector('.seg.mode').classList.contains('sliding'), document.querySelector('.seg.mode').classList.contains('press')]")
+    ok(0 < r[0] < dx * 0.7 and r[1] == 'night' and r[2] and not r[3], f'switch: the drag resists (thumb {r[0]:.0f} px for {dx:.0f} px of pointer), the mood waits for the middle {r}')
+    await p.mouse.move(x0 + box['width'] * 1.2, y0, steps=6); await p.wait_for_timeout(100)
+    ok(await p.evaluate("RH.theme.mood()") == 'day', 'switch: the mood follows the thumb across the middle')
+    await p.mouse.up(); await p.wait_for_timeout(700)
+    r = await p.evaluate("[RH.theme.mood(), document.querySelector('.seg.mode').className, document.querySelector('.seg.mode .thumb').style.transform]")
+    ok(r[0] == 'day' and 'sliding' not in r[1] and 'press' not in r[1] and r[2] == '', f'switch: released, it springs to Day {r}')
+    await p.click('.seg.mode [data-mood=night]'); await p.wait_for_timeout(500)
+    ok(await p.evaluate("RH.theme.mood()") == 'night', 'switch: a click still chooses')
+    await p.focus('.seg.mode [data-mood=night]'); await p.keyboard.press('ArrowRight'); await p.wait_for_timeout(100)
+    ok(await p.evaluate("RH.theme.mood()") == 'day', 'switch: the arrow keys still choose')
+    await p.context.close()
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 800}, reduced_motion='reduce'); p = await ctx.new_page(); await p.goto(BASE); await p.wait_for_timeout(700)
+    box = await p.locator('.seg.mode').bounding_box(); await p.mouse.move(box['x'] + box['width'] * 0.25, box['y'] + box['height'] / 2); await p.mouse.down(); await p.wait_for_timeout(150)
+    ok(not await p.evaluate("document.querySelector('.seg.mode').classList.contains('press')"), 'switch: reduced motion, no squeeze')
+    await p.mouse.up(); await ctx.close()
+
 CHECKS = [shell_api, no_view_motion_inside_a_quiz, active_tab_fully_visible, scrolled_dock_rim, short_screen_header,
           fa_views_on_base, fa_calc_docks_opaque, fa_state_survives, full_case_sheet_jump,
           ccs_shell, ccs_seed_from_legacy, ccs_state_survives, ccs_hero_clear_of_ask, fa_enter_morph,
@@ -1115,7 +1161,7 @@ CHECKS = [shell_api, no_view_motion_inside_a_quiz, active_tab_fully_visible, scr
           overview_hero_and_progress,
           fa_mcq_phone_context, fa_mcq_foot_clear_of_ask, fa_mcq_focus_and_labels, fa_mcq_generator_version, fa_mcq_cards_no_stripe,
           fa_spot_result_links, no_removed_features_in_copy, ccs_headline_one_line, ccs_deck_picker,
-          hub_wip_courses, hub_pricing_view, hub_about_view, hub_back_to_main, hub_phone_layout, hub_top_one_line, hub_legal_view, lang_switch_everywhere, courses_without_footer, course_legal_foot, ask_icon_centred, ask_close_smooth,
+          hub_wip_courses, hub_pricing_view, hub_about_view, hub_back_to_main, theme_switch_feel, hub_phone_layout, hub_top_one_line, hub_legal_view, lang_switch_everywhere, courses_without_footer, course_legal_foot, ask_icon_centred, ask_close_smooth,
           hub_account_view, hub_account_holds_still, lang_switch_blur, lang_switch_morph, bs_training]
 
 if os.environ.get('ONLY'): CHECKS = [c for c in CHECKS if c.__name__ in os.environ['ONLY'].split(',')]   # ONLY=name,name runs just those checks

@@ -74,3 +74,13 @@ Equipment {0} − instalment paid {1} + electricity bill {2} = {3}.||Matériel {
 Cash {0} + land {1} contributed by the partners.||Trésorerie {0} + terrain {1} apportés par les associés.
 Cash {0} + land {1} contributed by the partners; the land bought later does not change Capital.||Trésorerie {0} + terrain {1} apportés par les associés ; le terrain acheté ensuite ne change pas le capital social.
 Revenue {0} − expenses {1} = profit before tax {2}; minus 25% tax = {3}.||Produits {0} − charges {1} = résultat avant impôt {2} ; moins 25% d'impôt = {3}.
+
+# ---------- sessions 6 and 7: prepaid expenses and unearned revenues in the generated exam case ----------
+On the 1st, {0} pays €{1} for twelve months of insurance (no VAT).||Le 1er, {0} paie {1} € pour douze mois d'assurance (sans TVA).
+On the 1st, {0} pays €{1} (VAT excl.) for a twelve-month online advertising package.||Le 1er, {0} paie {1} € HT pour un forfait de publicité en ligne de douze mois.
+On the 1st, a customer pays €{0} (VAT excl.) in advance for twelve months of IT support, starting that day.||Le 1er, un client paie {0} € HT d'avance pour douze mois d'assistance informatique, à partir de ce jour.
+Record the insurance used up this year ({0} of the twelve months paid in advance).||Enregistre l'assurance consommée cette année ({0} des douze mois payés d'avance).
+Record the advertising used up this year ({0} of the twelve months paid in advance).||Enregistre la publicité consommée cette année ({0} des douze mois payés d'avance).
+Record the IT support revenue earned this year ({0} of the twelve months paid in advance).||Enregistre le produit d'assistance informatique gagné cette année ({0} des douze mois payés d'avance).
+{0} paid in advance − {1} used up ({2} of 12 months) = {3} still prepaid, an asset.||{0} payés d'avance − {1} consommés ({2} mois sur 12) = {3} encore payés d'avance, un actif.
+{0} received in advance − {1} earned ({2} of 12 months) = {3} still unearned, a liability (the service is still owed).||{0} reçus d'avance − {1} gagnés ({2} mois sur 12) = {3} encore constatés d'avance, une dette (le service reste dû).

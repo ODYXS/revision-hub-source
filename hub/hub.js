@@ -38,7 +38,7 @@
   }
 
   const remembered = () => { try { return (JSON.parse(localStorage.getItem(LAST)) || {}).last; } catch (e) { return null; } };
-  const remember = id => { try { localStorage.setItem(LAST, JSON.stringify({ last: id })); } catch (e) {} };
+  const remember = id => { if (RH.cookies.canRemember()) try { localStorage.setItem(LAST, JSON.stringify({ last: id })); } catch (e) {} };   // optional storage: only after the cookie choice allows it
   const lastOpen = COURSES.findIndex(k => k.href && k.id === remembered());
   const START = lastOpen >= 0 ? lastOpen : COURSES.findIndex(k => k.id === 'fa');
   let offset = START, target = START, active = -1, G = null, vel = 0, spd = 0, dis = 0, melt = null, fade = null;
@@ -483,7 +483,8 @@ void main(){
   }, true);
 
   // ---------- views: the room melts, Review & Contact, About, Pricing or Account surfaces on top (no page scroll in between) ----------
-  const PANES = { more, pricing, about, account, software, legal }, BACK = { more: 'backUp', pricing: 'priceBack', about: 'aboutBack', account: 'acctBack', software: 'swBack', legal: 'legalBack' };
+  const PANES = { more, pricing, about, account, software, legal };
+  const backMain = $('backMain');   // the top-left pill: Back to Main in the room, Back inside a view (html[data-view], hub.css)
   const OPENER = { more: 'down', pricing: 'down', about: 'aboutLink', account: 'accountLink', software: 'enterBtn', legal: 'down' };   // where focus goes back to
   function showView(v, instant) {
     const was = root.dataset.view;
@@ -501,7 +502,8 @@ void main(){
     // back from Legal information: focus returns to the link that opened it (in Review & Contact, or on the account card)
     const back = was === 'legal' ? (v === 'more' ? 'legalLink' : v === 'account' && legalFrom) : null;
     if (was === 'legal') legalFrom = null;
-    const to = back || (away ? BACK[v] : OPENER[was]);
+    for (const [c, off] of [['bm-l', away], ['bm-b', !away]]) backMain.querySelector('.' + c).setAttribute('aria-hidden', off);   // its name: Back to Main, or Back
+    const to = back || (away ? 'backMain' : OPENER[was]);
     if (!instant) setTimeout(() => $(to).focus({ preventScroll: !back }), reduce ? 0 : away ? 900 : 1400);
   }
   // cascade order inside each view: in from the top, out from the bottom
@@ -557,7 +559,7 @@ void main(){
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('rh-instant'))); wake();
   });
   // arriving from a course (All courses) or after a change of language: the room starts melted with the controls away,
-  // then settles like Back to Course; on a view's link (#pricing…) the room stays melted and the view rises in
+  // then settles like Back; on a view's link (#pricing…) the room stays melted and the view rises in
   const returning = root.classList.contains('rh-returning');
   if (returning) {
     dis = 1;
@@ -587,6 +589,7 @@ void main(){
     const sec = $(id); sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     sec.setAttribute('tabindex', '-1'); sec.focus({ preventScroll: true });
   };
+  try { const to = sessionStorage.getItem('rh-legal-to'); if (to && location.hash === '#legal') setTimeout(() => toSection(to), reduce ? 400 : 1500); sessionStorage.removeItem('rh-legal-to'); } catch (e) {}   // the cookie bar's "What is stored" from a course
   legal.querySelector('.legal-toc').addEventListener('click', e => { const b = e.target.closest('[data-to]'); if (b) toSection(b.dataset.to); });
   // Enter Training (Word or Excel): as Enter course, the button bounces with its ring and droplets while the view lifts
   // away, then the training opens
@@ -599,17 +602,8 @@ void main(){
     if (pushed) { pushed = false; history.back(); return; }
     history.replaceState(null, '', location.pathname + location.search); showView('hub');
   };
-  for (const k in BACK) $(BACK[k]).onclick = backToRoom;
+  backMain.addEventListener('click', e => { if (root.dataset.view !== 'hub') { e.preventDefault(); backToRoom(); } });
   addEventListener('keydown', e => { if (e.key === 'Escape' && root.dataset.view !== 'hub' && !document.querySelector('.fb-ov')) backToRoom(); });
-
-  const shareBtn = $('hubShare'), shareMsg = $('hubMsg');
-  shareBtn.addEventListener('click', async () => {
-    const url = location.origin + location.pathname.replace(/[^/]*$/, '');
-    try { window.trackEvent && window.trackEvent('share-hub', 'Share: hub button'); } catch (e) {}
-    if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: 'Revision sites', url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
-    try { await navigator.clipboard.writeText(url); shareMsg.textContent = 'Link copied: paste it in a message.'; }
-    catch (e) { shareMsg.textContent = 'Copy this link: ' + url; }
-  });
 
   // ---------- Account: log in, register, Continue with Google, a forgotten password (Supabase Auth through RH.auth);
   // logged in, the dashboard ----------
@@ -963,7 +957,7 @@ void main(){
     addEventListener('resize', () => setTimeout(fitBar, 160)); capsule.addEventListener('change', fitBar); fitBar();   // after place() (120 ms)
     // again once the fonts and the translation are in: the words' widths change then
     if (document.fonts) document.fonts.ready.then(fitBar);
-    addEventListener('load', fitBar); addEventListener('i18n:ready', fitBar);
+    addEventListener('load', fitBar); addEventListener('i18n:ready', fitBar); addEventListener('rh:fit', fitBar);
   }
 
   // ---------- render loop: follows the screen's refresh rate; sleeps once the room is still or melted ----------
@@ -1030,9 +1024,18 @@ void main(){
   addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { place(); sizeGL(); buildAtlases(); wake(); }, 120); });
   const fonts = ['600 40px "Geist"', '560 40px "Geist"', '600 16px "Geist"'];
   const fontsIn = Promise.all(fonts.map(f => document.fonts.load(f))).catch(() => {});
-  Promise.race([fontsIn, new Promise(r => setTimeout(r, 2500))]).then(() => { buildAtlases(); wake(); });
+  const atlasesIn = Promise.race([fontsIn, new Promise(r => setTimeout(r, 2500))]).then(() => { buildAtlases(); wake(); });
   // if the fonts arrive after the time limit, paint the cards again with them
   fontsIn.then(() => { if (ready) { buildAtlases(); wake(); } });
   // the French dictionary can arrive after the first paint
   addEventListener('i18n:ready', () => { if (ready) { buildAtlases(); wake(); } });
+  // the veil (head script, hub.css) lifts once the fonts and the translation are in, the top bar is fitted again and
+  // the room has drawn its first frame with the cards; the head script's own timer lifts it after 1.2 s at most
+  if (window.rhUnveil) {
+    const dict = root.classList.contains('i18n-wait') ? new Promise(r => addEventListener('i18n:ready', r, { once: true })) : 0;
+    Promise.all([atlasesIn, document.fonts && document.fonts.ready, dict]).then(() => {
+      dispatchEvent(new Event('rh:fit'));
+      let n = 3; const lift = () => --n ? requestAnimationFrame(lift) : window.rhUnveil(); requestAnimationFrame(lift);   // fitted, drawn, then shown
+    });
+  }
 })();

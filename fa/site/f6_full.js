@@ -1,12 +1,12 @@
 
 /* ================= FULL CASES VIEW: case sheet | answer sheet ================= */
 const FX_GROUPS = [
-  ['Assets', ['Cash', 'Accounts Receivable', 'Input VAT', 'VAT Receivable', 'Property, Plant and Equipment']],
+  ['Assets', ['Cash', 'Accounts Receivable', 'Inventory', 'Prepaid Expenses', 'Input VAT', 'VAT Receivable', 'Property, Plant and Equipment']],
   ['Contra-asset', ['Accumulated Depreciation']],
-  ['Liabilities', ['Accounts Payable', 'Bank Loan', 'Output VAT', 'VAT Payable', 'Income Tax Payable']],
+  ['Liabilities', ['Accounts Payable', 'Unearned Revenues', 'Bank Loan', 'Output VAT', 'VAT Payable', 'Other Liabilities']],
   ['Equity', ['Capital']],
   ['Revenue', ['Revenue']],
-  ['Expenses', ['Advertising Expense', 'Depreciation Expense', 'Income Tax Expense', 'Insurance Expense', 'Interest Expense', 'Rent Expense', 'Salary Expense', 'Utilities Expense']]];
+  ['Expenses', ['Advertising Expense', 'Cost of Goods Sold', 'Depreciation Expense', 'Income Tax Expense', 'Insurance Expense', 'Interest Expense', 'Rent Expense', 'Salary Expense', 'Utilities Expense']]];
 const fxClose = (a, b) => Math.abs(a - b) <= 0.02;
 const fxTime = s => { s = Math.floor(s || 0); const m = Math.floor(s / 60); return `${m}:${String(s % 60).padStart(2, '0')}`; };
 const fxPhone = () => window.matchMedia('(max-width: 979px)').matches;
@@ -71,7 +71,7 @@ VIEWS.full = function () {
   cleanup.push(stop);
   const lvl = C => h('span', { class: 'fx-lvl l' + C.level, text: FX_LEVELS[C.level] });
 
-  /* ---------- list of the 10 cases ---------- */
+  /* ---------- list of the full cases ---------- */
   function list() {
     fxMode = 'list'; stop(); window.scrollTo(0, 0); if (S.fxLast) { S.fxLast = null; save(); }
     const tiles = FCASES.map((C, i) => {
@@ -93,7 +93,7 @@ VIEWS.full = function () {
     const doneN = FCASES.filter(C => { const st = (S.fx || {})[C.id]; return st && st.best != null; }).length;
     wrap.replaceChildren(
       h('div', { class: 'stack' }, h('h2', { text: 'Full cases' }),
-        h('p', { text: 'Ten made-up companies, each written like the IT-4U worksheet: a start-up, its first months of transactions and the year-end work. Each case takes about an hour at most, and the cases get harder as you go.' }),
+        h('p', { text: 'Thirteen made-up companies, each written like the IT-4U worksheet: a start-up, its first months of transactions and the year-end work. Each case takes about an hour at most, and the cases get harder as you go.' }),
         h('p', { class: 'muted', text: 'Open a case and press Start. The case sheet sits on one side and your answer sheet on the other (on a phone, you switch between the two). Write each journal entry and submit it: you see the correction straight away and your score out of 100% builds up as you go. Finish with the income statement and the balance sheet. Your progress is saved on this device.' }),
         doneN ? h('span', { class: 'label', text: `Completed: ${doneN} of ${FCASES.length}` }) : null),
       h('div', { class: 'fx-grid' }, tiles));

@@ -1,5 +1,5 @@
 
-/* ================= FULL CASES: 10 made-up cases in the IT-4U format =================
+/* ================= FULL CASES: 13 made-up cases in the IT-4U format =================
    Each case is written like the worksheet (company, dated transactions, year-end work).
    The entries are computed by the helpers below, so every amount is consistent. */
 const fxR = v => Math.round((v + Number.EPSILON) * 100) / 100;
@@ -12,10 +12,14 @@ const FX_RULES = [
   'Interest = principal × annual rate × number of months ÷ 12.',
   'On 31 December, close Output VAT and Input VAT into VAT Payable (or VAT Receivable).',
   'Corporate income tax: 25% of profit before tax, recorded on 31 December and paid next year.',
+  'Prepaid expenses: a payment made in advance is an asset (Prepaid Expenses, excluding VAT) until it is used. At year-end, the part used up becomes an expense: Dr the expense / Cr Prepaid Expenses.',
+  'Unearned revenues: cash received before the service is a liability (Unearned Revenues, excluding VAT). At year-end, the part earned becomes revenue: Dr Unearned Revenues / Cr Revenue.',
+  'Inventory: goods bought for resale are recorded in Inventory at cost excluding VAT. At year-end, cost of goods sold = goods available for sale − closing inventory: Dr Cost of Goods Sold / Cr Inventory.',
+  'In these cases, the VAT on a prepayment or on cash received in advance is recorded when the cash moves, like any other invoice. Insurance carries no VAT.',
   'Which expense account? Rent: renting offices, venues or equipment. Advertising: ads, campaigns, flyers and fair stands. Utilities: electricity, heating, water and internet.'
 ];
 const FX_TAGS = { capital: 'Capital', loan: 'Loan & interest', ppe: 'Fixed assets & depreciation', sale: 'Sales & VAT', receivable: 'Receivables', payable: 'Payables', expense: 'Expenses & VAT',
-  noentry: '"No entry" events', vatrec: 'VAT receivable', vat: 'VAT position', tax: 'Income tax' };
+  noentry: '"No entry" events', vatrec: 'VAT receivable', vat: 'VAT position', tax: 'Income tax', prepaid: 'Prepaid expenses', unearned: 'Unearned revenues', inventory: 'Inventory & cost of goods sold' };
 
 function fxCase(meta, build) {
   const T = []; let month = '';
@@ -73,6 +77,39 @@ function fxCase(meta, build) {
       return Object.assign(E([['Accounts Payable', X, 0], ['Cash', 0, X]], `Paying a supplier only clears the debt: Accounts Payable ↓ and Cash ↓ by ${fxN(X)}. The cost was already recorded in transaction ${ref}; paying it is not a new expense.`,
         calc || `Amount owed from transaction ${ref}: ${fxN(X)} (VAT included)`, [], ['payable']), { ref, kind: 'settle' });
     },
+    prepay(acct, X, pay, o = {}) {
+      const vat = o.vat !== false, v = vat ? X * .2 : 0, tot = X + v;
+      return E([['Prepaid Expenses', X, 0], ['Input VAT', v, 0], ...payTo(tot, pay, 'Accounts Payable')],
+        `The payment is made in advance, for months that have not been used yet, so it is not an expense yet: it is an asset, Prepaid Expenses, of ${fxN(X)} excluding VAT. ` + (vat ? `The VAT paid (${fxN(v)}) is recoverable: Input VAT. ` : 'There is no VAT on this payment. ') + paidTxt(tot, pay),
+        vat ? `VAT = ${fxN(X)} × 20% = ${fxN(v)} → total ${fxN(tot)}` : `No VAT: ${fxN(X)}`, [X], ['prepaid', pay === 'cash' ? '' : 'payable']);
+    },
+    use(acct, X, of, m) {
+      const u = X / of * m;
+      return E([[acct, u, 0], ['Prepaid Expenses', 0, u]], `The months used so far (${m} of ${of}) are now an expense of this year (${acct}) and leave the asset Prepaid Expenses. No cash moves and there is no VAT on this adjustment. Still prepaid after it: ${fxN(X - u)}.`,
+        `${fxN(X)} ÷ ${of} months × ${m} month${m > 1 ? 's' : ''} = ${fxN(u)}`, [], ['prepaid']);
+    },
+    advance(X, o = {}) {
+      const rev = o.incl ? X / 1.2 : X, v = o.incl ? X / 6 : X * .2, tot = rev + v;
+      return E([['Cash', tot, 0], ['Unearned Revenues', 0, rev], ['Output VAT', 0, v]],
+        `The customer pays before any service is provided, so the company has not earned this money yet: it is a liability (Unearned Revenues) of ${fxN(rev)} excluding VAT, not revenue. The VAT charged (${fxN(v)}) is owed to the State: Output VAT. The customer pays ${fxN(tot)}.`,
+        o.incl ? `VAT incl.: ${fxN(X)} ÷ 1.2 = ${fxN(rev)} → VAT = ${fxN(X)} − ${fxN(rev)} = ${fxN(v)}` : `VAT = ${fxN(X)} × 20% = ${fxN(v)} → cash received = ${fxN(tot)}`, [X], ['unearned']);
+    },
+    earn(X, of, m) {
+      const u = X / of * m;
+      return E([['Unearned Revenues', u, 0], ['Revenue', 0, u]], `The months served so far (${m} of ${of}) are now earned: that part moves from the liability Unearned Revenues to Revenue. No cash moves and there is no VAT on this adjustment (the VAT was recorded when the cash came in). Still unearned after it: ${fxN(X - u)}.`,
+        `${fxN(X)} ÷ ${of} months × ${m} month${m > 1 ? 's' : ''} = ${fxN(u)}`, [], ['unearned']);
+    },
+    stock(X, pay, o = {}) {
+      const exp = o.incl ? X / 1.2 : X, v = o.incl ? X / 6 : X * .2, tot = exp + v;
+      return E([['Inventory', exp, 0], ['Input VAT', v, 0], ...payTo(tot, pay, 'Accounts Payable')],
+        `Goods bought to be resold are not an expense yet: they are an asset, Inventory, at cost excluding VAT (${fxN(exp)}). The VAT paid (${fxN(v)}) is recoverable: Input VAT. ` + paidTxt(tot, pay),
+        o.incl ? `VAT incl.: ${fxN(X)} ÷ 1.2 = ${fxN(exp)} → VAT = ${fxN(X)} − ${fxN(exp)} = ${fxN(v)}` : `VAT = ${fxN(X)} × 20% = ${fxN(v)} → total ${fxN(tot)}`, [X], ['inventory', pay === 'cash' ? '' : 'payable']);
+    },
+    cogs(left) {
+      const avail = sum('Inventory', 1) - sum('Inventory', 2), c = avail - left;
+      return E([['Cost of Goods Sold', c, 0], ['Inventory', 0, c]], `Goods available for sale (beginning inventory + purchases) minus the goods still in stock at year-end give the goods sold. Their cost is an expense, Cost of Goods Sold, and leaves Inventory, which falls to ${fxN(left)}.`,
+        `Goods available for sale ${terms('Inventory', 1).join(' + ')} = ${fxN(avail)} − closing inventory ${fxN(left)} = ${fxN(c)}`, [left], ['inventory']);
+    },
     interest(P, r, mths) {
       const I = P * r / 100 * mths / 12;
       return E([['Interest Expense', I, 0], ['Cash', 0, I]], 'Interest is the cost of borrowing: an expense. It does not reduce the loan, and there is no VAT on it.',
@@ -99,7 +136,7 @@ function fxCase(meta, build) {
       const rev = sum('Revenue', 2) - sum('Revenue', 1);
       const exps = Object.keys(ACCT).filter(a => ACCT[a] === 'expense' && a !== 'Income Tax Expense');
       const exp = exps.reduce((s, a) => s + sum(a, 1) - sum(a, 2), 0), pbt = rev - exp, tx = pbt * .25;
-      return E([['Income Tax Expense', tx, 0], ['Income Tax Payable', 0, tx]], 'Tax is 25% of profit before tax. It is an expense of this year, owed to the tax authority and paid next year: Income Tax Payable (not Accounts Payable, which is for suppliers).',
+      return E([['Income Tax Expense', tx, 0], ['Other Liabilities', 0, tx]], 'Tax is 25% of profit before tax. It is an expense of this year, owed to the tax authority and paid next year. In this course the account for it is Other Liabilities (not Accounts Payable, which is for suppliers).',
         `Profit before tax = revenue ${fxN(rev)} − expenses ${fxN(exp)} = ${fxN(pbt)} → tax = 25% × ${fxN(pbt)} = ${fxN(tx)}`, [], ['tax']);
     },
     none(why) { return E([], why, 'No entry: nothing has been exchanged yet.', [], ['noentry']); },
@@ -122,9 +159,9 @@ function fxStatements(C) {
   const exps = Object.keys(ACCT).filter(a => ACCT[a] === 'expense' && a !== 'Income Tax Expense' && used.has(a)).map(a => [a, b(a)]);
   const totExp = exps.reduce((s, e) => s + e[1], 0), pbt = rev - totExp, tax = b('Income Tax Expense'), ni = pbt - tax;
   const A = [['Property, Plant and Equipment', 'Property, Plant and Equipment (gross)', b('Property, Plant and Equipment')], ['Accumulated Depreciation', 'Less: Accumulated Depreciation', -b('Accumulated Depreciation')],
-    ['Accounts Receivable', 'Accounts Receivable', b('Accounts Receivable')], ['VAT Receivable', 'VAT Receivable', b('VAT Receivable')], ['Cash', 'Cash', b('Cash')]].filter(r => used.has(r[0]));
-  const L = [['Capital', 'Capital', -b('Capital')], ['Bank Loan', 'Bank Loan', -b('Bank Loan')], ['Accounts Payable', 'Accounts Payable', -b('Accounts Payable')], ['VAT Payable', 'VAT Payable', -b('VAT Payable')],
-    ['Income Tax Payable', 'Income Tax Payable', -b('Income Tax Payable')]].filter(r => used.has(r[0]));
+    ['Inventory', 'Inventory', b('Inventory')], ['Prepaid Expenses', 'Prepaid Expenses', b('Prepaid Expenses')], ['Accounts Receivable', 'Accounts Receivable', b('Accounts Receivable')], ['VAT Receivable', 'VAT Receivable', b('VAT Receivable')], ['Cash', 'Cash', b('Cash')]].filter(r => used.has(r[0]));
+  const L = [['Capital', 'Capital', -b('Capital')], ['Bank Loan', 'Bank Loan', -b('Bank Loan')], ['Accounts Payable', 'Accounts Payable', -b('Accounts Payable')], ['Unearned Revenues', 'Unearned Revenues', -b('Unearned Revenues')],
+    ['Other Liabilities', 'Other Liabilities', -b('Other Liabilities')], ['VAT Payable', 'VAT Payable', -b('VAT Payable')]].filter(r => used.has(r[0]));
   const TA = A.reduce((s, r) => s + (r[0] === 'Accumulated Depreciation' ? -r[2] : r[2]), 0);
   const TL = L.reduce((s, r) => s + r[2], 0) + ni;
   const items = [

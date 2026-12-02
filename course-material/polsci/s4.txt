@@ -1,0 +1,735 @@
+POLITICAL SCIENCE
+SESSION 4
+
+THE FUNDAMENTAL CONCEPTS OF POLITICAL SCIENCE
+    LEARNING OBJECTIVES
+
+By the end of today's session, you should:
+
+ Have reminded yourselves of what we discussed in the third session;
+ Be able to distinguish the concepts of "state", "government" and "nation", which are
+
+     sometimes used interchangeably in everyday language;
+ Be able to define and distinguish the concepts of "power", "authority" and "legitimacy",
+
+     all of which are central to the study of politics.
+
+Confidential                                                                               2
+AGENDA
+
+I. Introduction
+II. State, government and nation
+III. Power, authority and legitimacy
+IV. Outlook on the next session
+
+        Confidential                  3
+INTRODUCTION
+                       ? What do you remember from the third session?
+
+Confidentiel                                                           4
+STATE, GOVERNMENT AND NATION
+
+" In 1957, France signed        " France must cut     " France is vast and
+       the Treaty of Rome with      corporate taxes!       consists of a wide
+       five neighbouring                                   variety of territories.
+       countries.
+                                                        " France is doing
+" France wants to                                                badly!
+    accelerate its
+    rearmament.                               " France cannot be France
+                                                  without greatness.
+
+? What does "France" refer to in these different
+                              statements?
+
+                                Confidential                                        5
+STATE, GOVERNMENT AND NATION
+
+ In everyday language, a country's name can have several meanings: it can refer to a
+   territory, a state, a government, a nation, all those who hold a particular passport, or even
+   an ideal or abstract idea.
+
+ This ambiguity can be problematic, but is not always so: using a country's name to refer
+   to its government or its people, for example, is often a linguistic shortcut whose meaning
+   is clear from the context.
+
+ When analyzing politics, however, it is generally useful to use more precise vocabulary,
+   particularly by distinguishing between the concepts of "state", "government" and "nation".
+
+                 ? What is a "state", a "government" and a "nation"? How would you define these terms in relation to one another?
+
+Confidential                                                                                                                       6
+   THE STATE
+
+    Classic definitions
+
+" ... a community of people settled in a specific territory and possessing an organization that
+    gives the group, in its relations with its members, supreme power to act, command and
+    coerce.
+                                                                                                                              Carré de Malberg (1921)
+
+" ... the only human community that (successfully) claims the monopoly on the legitimate use
+    of physical force within a given territory.
+                                                                                                                                      Max Weber (1918)
+
+" A state is a set of institutions and specialized personnel that regulates important aspects of
+    the life of a territorially bounded population and extracts resources from that population
+    through taxation. Its regulations are backed by force if necessary. It is recognized
+    internationally as a state by other similarly constituted states.
+                                                                                                 Sage Encyclopedia of Political Science (2011)
+
+Confidentiel  7
+THE STATE
+
+The defining elements of a state
+
+ What is a "state"?
+
+    An ensemble of institutions, meaning organizations ("public bodies") employing specialized
+      personnel;
+
+    Whose function is to manage public affairs, i.e., to regulate important aspects of life in society;
+    That is tied to a particular territory and the population living there;
+    That is sovereign, meaning it holds the highest form of authority1 over this territory and its
+
+      population, that is, a monopoly on making and enforcing the law;
+    That constitutes a legal entity recognized as a subject of international law.
+
+ Note:
+
+    The state understood in this way, the "sovereign state", gradually emerged in Europe in the 15th-
+      17th centuries.
+
+    However, the concept of sovereignty is not always useful for describing states' political reality. It is
+      essential to distinguish between:
+
+De jure sovereignty                                                             De facto sovereignty
+
+1 In the sense of "power-over". This term will be defined later.
+
+                                                                  Confidential                           8
+THE STATE      What is a "failed state"?
+
+Failed states
+
+    ?
+
+ The term was first used in the 1990s to describe Somalia after the overthrow of its dictator
+   Siad Barre. It has since been applied to a wide range of states, including Afghanistan, Haiti,
+   Libya, Yemen, Mali and Myanmar.
+
+ It refers to a state that is recognized as sovereign, but which has been unable to maintain
+   its sovereignty in practice. This means that it has been unable to successfully claim a
+   "monopoly on the legitimate use of physical force" within its borders.
+
+ Failed states are generally unable to perform "essential state functions", such as
+   controlling their territory or borders, collecting taxes, enforcing the law, ensuring domestic
+   security and maintaining public order, and maintaining critical infrastructure.
+
+               Confidentiel                                                                        9
+THE STATE
+
+Failed states
+Failed states according to the Fragile States Index (formerly the Failed States Index), in 2020:
+
+Confidential  10
+GOVERNMENT
+
+Definitions of the term "government"
+
+ In the broadest sense, to "govern" means to rule or exercise control over others, i.e.,
+   to make decisions about how others should behave and ensure that these decisisons are
+   actually followed. In this sense, most social institutions or organizations have a form of
+   "government". E.g., parents "govern" their children, teachers "govern" classrooms,
+   managers "govern" their workplace, etc.
+
+ In the context of politics, "government" is usually understood, more narrowly, to refer to
+   state institutions whose aim is to organize and regulate collective action by making,
+   implementing and interpreting laws.
+
+ A government thus has three functions:
+
+    The legislative function, meaning drafting and passing laws;
+    The executive function, meaning implementing laws (as well as initiating laws, enacting law-like
+
+      rules such as decrees, ensuring public security and directing state affairs).
+    The judicial function, meaning interpreting and applying laws to settle disputes.
+
+ Often times, the term "Government" (with a capital G here) is used even more narrowly
+   to refer to the executive branch of government.
+
+Confidentiel  11
+NATION
+
+What is a "nation"?
+
+ A group of people who feel united with one another through shared characteristics
+   with which they identify, such as ancestry, history, culture, religion or language, and who
+   wish to live together.
+
+ The characteristics underpinning a sense of belonging to a nation vary, in nature and
+   importance, from one nation to another and can change over time.
+
+ The existence of a nation or its defining characteristics can be contested both from
+   within and from outside.
+
+ Strictly speaking, a nation-state is a type of state whose population, meaning the people
+   living in its territory, mostly share the same nationality.
+
+ States and nations do not always correspond perfectly: a state may contain several
+   national communities, and a nation may be spread across several states or lack a state of
+   its own.
+
+Confidential  12
+    NATION
+
+     What is a "nation"?
+
+" The cultural factors that define a nation are usually a common language, religion, traditions, historical
+     consciousness and so on. These are objective characteristics but they do not in any sense provide a
+     blueprint for deciding when a nation exists, and when it does not. [...] Ultimately, nations can only be
+     defined subjectively, that is by a people's awareness of its nationality or what may be called their
+     national consciousness. This consciousness clearly encompasses a sense of belonging or loyalty to a
+     particular community, usually referred to as "patriotism" [...].
+
+                                                                                                                                         Heywood (2021)
+
+" All too frequently, the term "nation" is confused with "country" or "state". This is evident, for example,
+     when "nationality" is used to indicate membership of a particular state, more properly called
+     "citizenship". The confusion is also found in the title of the United Nations, an organization that is
+     clearly one of states rather than nations or peoples. At the most basic level, a nation is a cultural
+     entity, a body of people bound together [...]. It is not [...] necessarily linked to a particular territorial
+     area. Nations may lack statehood either because [...] they are the subjects of a foreign imperial
+     power, or because they are incorporated into multinational states such as the UK and the Soviet
+     Union of old. [...]
+
+                                                                                                                                           Heywood (2021)
+
+Confidential  13
+INTRODUCTION
+                      ? Why do we so often confuse the terms "nation" and
+                                                          "state"?
+
+Confidentiel                                                               14
+   NATION
+
+    Nationalism
+
+" For over two hundred years the nation has been regarded as the proper, indeed only
+    legitimate, unit of political rule. This belief has been reflected in the remarkable appeal of
+    nationalism [...]. Nationalism is, at heart, the doctrine that each nation is entitled to self-
+    determination, reflected in the belief that, as far as possible, the boundaries of the nation
+    and those of the state should coincide. Thus the idea of a "nation" has been used as a way
+    of establishing a non-arbitrary basis for the boundaries of the state. This implies that the
+    highest form of political organization is the nation-state [...].
+    Nationalism has redrawn the map of the world and continues to do so, from the process of
+    European nation-building in the nineteenth century, through the national liberation struggles
+    of the post-1945 period, to the creation of a slate of new nations in the aftermath of the
+    collapse of communism and the fall of the Soviet Union. Nevertheless, the nation and
+    nationalism continue to be the focus of significant theoretical and ideological debate. [...]
+
+                                                                                                                                         Heywood (2021)
+
+Confidential  15
+NATION
+
+How nations' quest for independent statehood has redrawn the map of Europe
+
+        Unification of Germany  Dissolution of the Austro-
+                                    Hungarian Empire
+
+1815    1914                                  1919          2014
+
+        Unification of Italy                                   Emergence of new
+                                                            nation-states after WWII
+                                Confidential
+                                                                                                                                                    16
+NATION
+
+How national consciousness can emerge over time: the example of Austria
+
+ In 1918, following the collapse of the Austro-Hungarian Empire, the vast majority of Austrians did
+   not believe that the newly created Republic of Austria would be viable, perceived themselves as
+   part of a wider German nation and wanted to join Germany.
+
+ After WWII, national consciousness gradually increased, eventually becoming evident to most
+   Austrians, as shown by regular surveys.
+
+                   Which of these views do you most strongly agree with?
+
+1956          "The Austrians are a  "The Austrians are beginning   "The Austrians are not a
+                      nation."            to feel like a nation."             nation."
+
+                        49%                          n/a                        49%
+
+1964          47%                                 23%                     15%
+
+1970s (avg.)  64%                                 16%                     10%
+
+1980s (avg.)  74%                                 17%                     7%
+
+1990s (avg.)  78%                                 14%                     5%
+
+2007          82%                                 8%                      7%
+
+Source: Bruckmüller, E. & Diem, P. (2020). Das österreichische Nationalbewusstsein. [The Austrian national consciousness].
+
+                                    Confidential                                                                            17
+NATION
+
+How the characteristics associated with a nationality may vary across countries (1/2)
+
+Source: Pew Research Center. (2024). "Language and Traditions are considered central to national identity".
+
+Confidential                                                                                                 18
+NATION
+
+How the characteristics associated with a nationality may vary across countries (2/2)
+
+Source: Silver et al. (2025). "Comparing Levels of Religious Nationalism Around the World". Pew Research Center.
+
+Confidential                                                                                                      19
+NATION
+
+How the characteristics associated with a nationality may differ depending on political position
+
+Source: Pew Research Center (2020). Fall 2020 Global Attitudes Survey.
+
+Confidential                                                            20
+NATION
+
+The percentage of international migrants is a key factor in explaining the importance of
+birthplace for nationality
+
+Source: Pew Research Center. (2024). "Language and Traditions are considered central to national identity".
+
+Confidential                                                                                                 21
+NATION
+
+How the characteristics associated with a nationality may change over time
+
+Source: Pew Research Center (2020). Fall 2020 Global Attitudes Survey.
+
+Confidential                                                                22
+THE COMPLEX RELATIONSHIPS BETWEEN STATE, GOVERNMENT,
+AND NATION
+
+The case of South Tyrol
+
+Confidential                                          23
+THE COMPLEX RELATIONSHIPS BETWEEN STATE, GOVERNMENT,
+AND NATION
+
+The case of South Tyrol
+
+Confidential                                          24
+THE COMPLEX RELATIONSHIPS BETWEEN STATE, GOVERNMENT,
+AND NATION
+
+The case of South Tyrol
+
+1. In what ways did Italian nationalists and fascists attempt to establish and
+    enforce the claim that South Tyrol legitimately belonged to Italy?
+
+2. Which state does South Tyrol belong to today, and who governs it?
+3. To which nation might South Tyroleans feel they belong?
+
+Confidential                                                                    25
+RECAP
+
+The distinction between state, government and nation
+
+State  Government                                     Nation
+
+       Confidential                                           26
+POWER, AUTHORITY AND LEGITIMACY
+
+The terms "power", "authority" and "legitimacy" are ubiquitous in political discourse
+
+Confidential                                                                           27
+POWER, AUTHORITY AND LEGITIMACY
+
+As a reminder, the exercise of "power" is central to politics.
+
+Key features of politics:
+
+1. Politics is a set of human activities.
+2. These activities are social, meaning that they involve interactions between individuals. They
+
+     generally take place within or between communities.
+3. They arise from divergent opinions, values, wishes, beliefs or interests.
+4. Their aim is to reach binding decisions for the community or communities concerned that will
+
+     resolve (however provisionally and imperfectly) these differences, for example by establishing
+     principles or rules of conduct, or agreeing on how to distribute goods (economic and non-
+     economic).
+5. These activities (and the implementation of any resulting binding decisions) involve the exercise of
+     power or authority.
+
+Confidential  28
+   POWER, AUTHORITY AND LEGITIMACY
+
+" All politics is about power. The practice of politics is often portrayed as little
+    more than the exercise of power, and the academic subject [i.e., political
+    science] as, in essence, the study of power.
+                                                                                             Heywood (2004)
+
+Confidentiel  29
+POWER
+                       ? What is "power"? Can you give us an example of
+                                                         "power"?
+
+Confidential                                                             30
+POWER
+
+Defining power
+
+ The term "power":
+    comes from the Latin verbs posse or potere, which mean "to be able to".
+    implies the ability to exert force on something or someone.
+
+ We can distinguish three main interpretations of power:
+    "Power-over" refers to the ability to influence, or even to control, others' behavior and implies an
+      asymmetrical relationship between two or more actors.
+    "Power-with" refers to a group's ability to act together to achieve collective outcomes (a concept
+      introduced by Mary Parker Follett and close to Hannah Arendt's concept of "concerted power").
+    "Power-to" refers to an actor's ability to achieve certain outcomes or produce desired effects (a
+      concept introduced by Hanna Pitkin and close to Peter Morris's understanding of power).
+
+ Scholars disagree as to which of these meanings is more essential, and thus tend to favor one of
+   these interpretations (without necessarily making it explicit).
+
+Source: Pansardi, P., & Bindi, M. (2021). The new concepts of power? Power-over, power-to and power-with. In Essays on
+evolutions in the study of political power (pp. 51-71). Routledge.
+
+Confidential                                                                                                            31
+POWER
+
+Power-over
+
+   Robert Dahl, for example, tends to conceive of power as "power-over".
+
+" A has power over B to the extent that he can get B to do something that B would not otherwise do.
+                                                                                                                                             Dahl (1957)
+   Steven Lukes builds on and refines this understanding of power:
+
+" I have defined the concept of power by saying that A exercises power over B when A affects B in a
+     manner contrary to B's interests.
+
+                                                                                                                                           Lukes (1974)
+
+    For Lukes, power is thus the (conscious or unconscious) ability of individual or collective
+      actors to control others regarding issues on which interests diverge.
+
+    Building on earlier work (e.g., Bachrach & Baratz, 1962; Dahl, 1957), Lukes famously
+      distinguishes between three dimensions (or "faces", or "forms") of power through which
+      people can be influenced.
+
+Sources: Dahl, R. A. (1957). The concept of power. Behavioral Science, 2(3), 201-215.; Lukes, S. (1974). Power: A Radical View.
+Basingstoke: Palgrave Macmillan.
+
+            Confidentiel                                                                                                         32
+POWER
+
+Power-over
+Lukes's three dimensions of power:
+
+1 Decision-making power, meaning the ability to impact a decision1 that will subsequently
+   bind others.
+
+2 Agenda-setting power, described as "non-decision-making" by Bachrach & Baratz
+   (1962), meaning the ability to control the terms of a discussion to exclude certain options
+   that would serve others' interests.
+
+3 Ideological power, meaning the ability to control others' perceptions and desires so that
+   they want things contrary to their interests.
+
+1 By making and imposing certain decisions, or at least influencing decision-making.
+2 The notion of "ideology" underlying the concept of "ideological power" will be discussed in sessions 5 and 7.
+Source: Lukes, S. (1974). Power: A Radical View. Basingstoke: Palgrave Macmillan. Note: in the 2005 edition of his book, Lukes acknowledged that his
+definition of power was too restrictive and that power can also be exercised in others' interests.
+
+Confidential                                                                                                                                          33
+POWER
+
+Power-over
+
+                  How could a company's management exercise
+          ? power over its employees? Give an example for
+
+                                       each dimension.
+
+Confidential                                                 34
+POWER                  Examples
+
+Power-over             Enact a policy that allows an employee's working hours to be
+Dimensions of power    changed at short notice.
+Decision-making power
+                       Open negotiations on how to distribute short-notice changes
+ Agenda-setting power  to working hours among employees, while excluding any
+                       discussion of notice periods or employees' right to refuse a
+    Ideological power  such changes.
+
+                       Promote a discourse linking availability to professional worth
+                       and commitment, so that employees themselves come to
+                       value constant availability and see their desire for stable
+                       working hours as a lack of ambition.
+
+                       Confidential  35
+  POWER
+
+   Power-over
+
+   A fictitious example of a discourse linking availability with commitment...
+
+" We, at Veylora Technologies Consulting, empower our employees, and empowerment
+     doesn't stop at five o'clock. Those who thrive in our company are there when clients need
+     them. Evening emails aren't mandatory, but responding shows readiness for greater
+     responsibility. Predictable hours are fine if you're happy where you are. Professional
+     growth requires a different level of commitment.
+
+    ... and a recent real-world example from a Tech firm.
+
+" I recommend being in the office at least every weekday. [...] 60 hours a week is the sweet
+     spot of productivity. [...] A number of folks work less than 60 hours and a small number put
+     in the bare minimum to get by. [...] This last group is not only unproductive but also can be
+     highly demoralizing to everyone else.
+
+                                                                                                                 Google Co-Founder Sergey Brin,
+                                                                                                                                        November 2025
+
+        Source: Internal memo to employees who work on Gemini, Google's AI models. See https://fortune.com/article/sergey-brin-60-hour-work-week-ai-rto/.
+
+Confidential                                                                                    36
+AUTHORITY
+
+These days, there has been a lot of talk in France about a "crisis of authority"...
+
+    What is "authority"? Do you see a difference between
+? the terms "authority" and "power" (in the sense of
+
+                               "power-over")?
+
+Confidential                                                                         37
+AUTHORITY
+
+A term with multiple meanings
+
+ Like "power", the term "authority" has several meanings:
+   It can refer to a state body that has been given legal decision-making powers
+     (e.g. "the competent authorities", "the judicial authorities", "the tax authorities").
+   It can refer to a high-ranking person, or a person whose knowledge or expertise
+     are widely recognised (e.g. "Lukes is an authority in political science thanks to
+     his famous theory of the three dimensions of power").
+   It is sometimes used more or less synonymously with "power-over".
+
+ The term "authority" can also refer to a particular form of "power-over" that
+  Hannah Arendt and Max Weber sought to characterize.
+
+Confidential  38
+AUTHORITY
+
+Arendt's conception of authority (1/2)
+Hannah Arendt famously distinguished "authority" from "coercion" and "persuasion".
+
+Authority  Coercion
+
+                                                          Persuasion
+
+" Since authority always demands obedience; it is commonly mistaken for some form of power1 or
+     violence. Yet authority precludes the use of external means of coercion; where force is used,
+     authority has failed. Authority, on the other hand, is incompatible with persuasion, which
+     presupposes equality and works through a process of argumentation. Where arguments are used,
+     authority is left in abeyance. Against the egalitarian order of persuasion stands the authoritarian
+     order, which is always hierarchical. If authority is to be defined at all, then, it must be in contradiction
+     to both coercion by force and persuasion through arguments.
+
+                                                                                                                                           Arendt (1954)
+
+     Source: Arendt, H. (2006 [1954]). `What Is Authority?' In between Past and Future: Eight Essays in Political Thought. London: Penguin Books.
+     1 Note that Hannah Arendt understands "power" here more narrowly than we do, i.e., as "violence" or coercive power.
+
+           Confidentiel                                                             39
+AUTHORITY
+
+Arendt's conception of authority (2/2)
+
+ For Arendt, authority is closely linked to religion and tradition. As religion and traditions have
+   receded in the modern world, we have lost our sense of "what authority really is," a development
+   she calls a "crisis of authority".1
+
+ In her view, this crisis extends to all areas, political and "prepolitical"2.
+
+" "[...] authority has vanished from the modern world. [...] The most significant symptom of the crisis,
+     indicating its depth and seriousness, is that it has spread to such prepolitical areas as child-rearing
+     and education, where authority in the widest sense has always been accepted as a natural necessity
+     [...]. [...] the fact that even this prepolitical authority which ruled the relations between adults and
+     children, teachers and pupils, is no longer secure signifies that all the old time-honored [...] models
+     for authoritarian relations have lost their plausibility. Practically as well as theoretically, we are no
+     longer in a position to know what authority really is.
+
+                                                                                                                                           Arendt (1954)
+
+1 Hence, for example, the frequent confusion between authority and violence, as when we call a regime that uses police or military violence to stay in power "authoritarian". This is clearly
+not the kind of regime Arendt has in mind when she speaks of "authoritarian relations" in the above quotation.
+2 Such as the family or school, institutions that those with a broad understanding of "politics" might also call political in their own right. See session 3.
+
+Confidentiel                                                                                                                                              40
+AUTHORITY
+
+               Do you agree with Arendt's assertion that authority
+           ? is disappearing from contemporary Western
+
+                                              society?
+
+           Confidentiel                                             41
+AUTHORITY
+
+Evidence of a "crisis of authority"?
+
+People's retrospective views of their father's ability to set                                       Americans' average confidence in core US
+rules and exercise authority during their childhood and                                             institutions
+adolescence, in France
+
+% answering "it vas very naturally to my father [to exercise authority]"
+
+60%
+              52%
+
+50%
+
+                   41%
+
+40%                                          37%
+
+                                                                  30%
+30%
+
+                                                                                    20%
+20%
+
+10%
+
+0%                                           3355--4499 aynrss  2255-3-344aynrss  1188-2-244aynrss
+      6565anysrsetanpdlus 5500--6644 aynrss
+             more
+
+Sources: the chart on the left uses Ifop data and is taken from Fourquet, J. & Rabinovitch, R. (2026). Homo occidentalis. Seuil. The chart on the right is
+based on a longitudinal survey by polling company Gallup.
+
+                                                                                  Confidential                                                              42
+AUTHORITY
+
+Evidence of a "crisis of authority"?
+
+ Many empirical studies show that trust in certain figures or institutions (family,
+  religious or state), and their perceived ability to exercise power, has declined over
+  time.
+
+ However, these findings do not conclusively establish a general decline in
+  "authority" understood as a form of "power-over" distinct from coercion and
+  persuasion.
+
+ If we accept that a "crisis of authority" exists, our approving or disapproving view
+  of this phenomenon generally depends on our ideological leanings (see sessions
+  5 to 9).
+
+ We will see that liberalism and conservatism take very different views of authority
+  and the traditions on which it may rest.
+
+Confidential  43
+AUTHORITY
+
+Weber's conception of authority (1/2)
+
+    Like Dahl and Lukes after him, Max Weber understood power as "power-over".
+
+" Power [Macht] is the probability that one actor within a social relationship will be in a
+     position to carry out his own will despite resistance, regardless of the basis upon which
+     that probability rests.
+                                                                                                                                           Weber (1921)
+
+    Along with coercion (=the threat of violence or economic sanctions) and discipline
+      (=automatic obedience), authority (Herrschaft, sometimes translated as domination) is
+      one of the three main sources of power.
+
+    For Weber (1921), every genuine form of authority "implies a minimum of voluntary
+      compliance [...] in obedience."
+
+    Thus, authority is a form of exercising power that is regarded as legitimate by those wo
+      are subject to it.
+
+     Sources: Weber, M.(1978 [1921]). Economy and Society: An Outline of Interpretive Sociology. Berkeley, CA: University of California Press.
+
+                                       Confidentiel  44
+AUTHORITY
+
+Weber's conception of authority (2/2)
+
+Weber famously distinguished between three kinds of authority:
+
+1 Traditional authority based on fixed and unquestioned "customs" or "traditions".
+    E.g., the authority of "village elders" in tribal societies.
+
+2 Charismatic authority based on an individual's personality, i.e., their supposedly innate
+   "charisma" (seen as a "gift of grace")
+    E.g., authority of religious prophets or fascist leaders.
+
+3 Rational-legal authority (or bureaucratic authority) based on the formal powers that the
+   law grants to certain offices
+    E.g., the authority of a state minister.
+
+Sources: Weber, M.(1978 [1921]). Economy and Society: An Outline of Interpretive Sociology. Berkeley, CA: University of California Press.
+
+Confidentiel                                                                                                                               45
+LEGITIMACY
+
+Authority as legitimate power
+
+In sum, for Arendt and Weber:         Legitimate Power
+
+                           Authority
+
+ Legitimacy refers to the "rightfulness" (actual or perceived) of something (a power, a rule,
+   a government, a political officeholder...).
+
+ Political theorists propose different foundations for it:
+
+    For Aristotle, a ruler is legitimate when governing in the interest of the broader community.
+    For David Beetham, power is legitimate if it meets three conditions: (a) it follows the established
+
+      rules (legal or tacit) that underpin and limit these powers; (b) these rules rest on beliefs shared by
+      rulers and ruled; (c) there is evidence of the consent of the ruled (such as a voting majority in a
+      democracy).
+
+ Legitimacy can be strengthened through processes of legitimation, or weakened through
+   processes of delegitimation.
+
+ Government systems such as democracies can face legitimation crises (Habermas, 1975).
+
+                                      Confidentiel      46
+AUTHORITY
+                       ? Is "legitimacy" the same thing as "legality"?
+
+Confidentiel                                                            47
+OUTLOOK ON THE NEXT SESSION
+
+The next session will explore another fundamental concept in politics: ideology.
+
+In particular, we will discuss:
+ The origins of political ideas we may subscribe to;
+ The influence these ideas can have--e.g., on our emotions, our political actions and
+
+     the state institutions that regulate our society.
+
+Confidential                                                                           48
+
+[ADDED BY HAND: what the slide images show, read from the PDF]
+Slide 9 (failed states, map): Fragile States Index 2020 (Fund for Peace, map by Géoconfluences 2022). Rank 1 to 2: score 110 to 112 out of 120 (Yemen, Somalia); rank 3 to 10: 100 to 110; rank 11 to 29: 90 to 100. Only states scoring above 90/120 are drawn.
+Slide 18 (Pew Research Center, 2024): share saying each is very or somewhat important for being truly of the country's nationality. Medians: speaking the most common language 91% (21 countries); sharing customs and traditions 81% (23 countries); having been born in the country 58% (23 countries); being a member of the predominant religion 42% (21 countries). U.S.: 78%, 71%, 50%, 37%. Title: publics agree on language and shared traditions but are more divided on birthplace and religion.
+Slide 19 (Pew, 2025): the importance of being a Christian, Buddhist, etc. to being truly of the nationality varies widely: "very important" for Christians is 73% in the Philippines against 5% in France; Muslim: 86% in Tunisia, 80% in Indonesia.
+Slide 20 (Pew, 2020): supporters of right-wing populist parties (AfD in Germany, Brexit/Reform UK, National Front in France) are more likely than non-supporters to see customs and traditions, being Christian and birthplace as important. E.g. customs and traditions: AfD supporters 82% against 60%; National Front supporters 83% against 68%.
+Slide 21 (Pew, 2024): birthplace is considered less important in countries where international migrants make up a larger share of the population; correlation = -0.86.
+Slide 22 (Pew, 2020): criteria for national belonging became less strict between 2016 and 2020. E.g. born in the country: UK 56% to 31%, U.S. 55% to 35%, France 47% to 32%, Germany 34% to 25%.
+Slide 23-24 (South Tyrol): photograph of an Alpine town and a map labelled "Südtirol" with its capital Bozen (Bolzano). The slides give no text; only the three questions of slide 25.
+Slide 42 (crisis of authority?): left, Ifop data (Fourquet & Rabinovitch, 2026): share answering that it came very naturally to their father to exercise authority during their childhood falls with the age group: 52% (65 and over), 41%, 37%, 30%, 20% (18-24). Right, Gallup: Americans' average confidence in core U.S. institutions fell from about 48% in 1979-80 to 27% in 2026.

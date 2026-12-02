@@ -1,9 +1,9 @@
 /* ================= CHART OF ACCOUNTS ================= */
 const ACCT = {
-  'Cash': 'asset', 'Accounts Receivable': 'asset', 'Property, Plant and Equipment': 'asset', 'Accumulated Depreciation': 'contra',
+  'Cash': 'asset', 'Accounts Receivable': 'asset', 'Inventory': 'asset', 'Prepaid Expenses': 'asset', 'Property, Plant and Equipment': 'asset', 'Accumulated Depreciation': 'contra',
   'Input VAT': 'asset', 'VAT Receivable': 'asset', 'Output VAT': 'liability', 'VAT Payable': 'liability', 'Accounts Payable': 'liability',
-  'Bank Loan': 'liability', 'Income Tax Payable': 'liability', 'Capital': 'equity', 'Revenue': 'revenue',
-  'Advertising Expense': 'expense', 'Rent Expense': 'expense', 'Salary Expense': 'expense', 'Utilities Expense': 'expense', 'Insurance Expense': 'expense',
+  'Unearned Revenues': 'liability', 'Bank Loan': 'liability', 'Other Liabilities': 'liability', 'Capital': 'equity', 'Revenue': 'revenue',
+  'Cost of Goods Sold': 'expense', 'Advertising Expense': 'expense', 'Rent Expense': 'expense', 'Salary Expense': 'expense', 'Utilities Expense': 'expense', 'Insurance Expense': 'expense',
   'Interest Expense': 'expense', 'Depreciation Expense': 'expense', 'Income Tax Expense': 'expense'
 };
 const TYPE_LABEL = { asset: 'Asset', contra: 'Contra-asset', liability: 'Liability', equity: 'Equity', revenue: 'Revenue', expense: 'Expense' };
@@ -109,8 +109,8 @@ const TXNS = [
   proposed:[['Output VAT',11533.333333333334,0],['Input VAT',0,3793.333333333333],['VAT Payable',0,7740]], ok:false,
   trap:'The totals carry the earlier VAT errors (transactions 4, 8, 10, 11, 13, 14, 15).' },
 { n:21, m:'31 December', title:'Corporate income tax', text:'Taxable profit = accounting profit before tax; tax rate 25%. The tax is not paid on 31 December.',
-  lines:[['Income Tax Expense',9666.666666666666,0],['Income Tax Payable',0,9666.666666666666]],
-  explain:'Profit before tax = revenue 58,000 − expenses 19,333.33 = 38,666.67. Tax = 25% × 38,666.67 = 9,666.67, owed to the tax authority → Income Tax Payable (not Accounts Payable, which is for suppliers).',
+  lines:[['Income Tax Expense',9666.666666666666,0],['Other Liabilities',0,9666.666666666666]],
+  explain:'Profit before tax = revenue 58,000 − expenses 19,333.33 = 38,666.67. Tax = 25% × 38,666.67 = 9,666.67, owed to the tax authority → Other Liabilities (not Accounts Payable, which is for suppliers).',
   proposed:[['Income Tax Expense',8816.666666666666,0],['Accounts Payable',0,8816.666666666666]], ok:false,
   trap:'Wrong profit base, and the debt was put in Accounts Payable. A tax debt is a separate liability.' }
 ];
@@ -211,9 +211,9 @@ const LEARN = [
   bullets:['IT-4U: 50,000 × 6% × 4/12 = 1,000 interest','5 equal annual instalments: 10,000 each → 40,000 left','The part due within 12 months (10,000) is a current liability'] },
 { k:'tax', title:'Profit and income tax', must:'Profit before tax = revenue − expenses; tax = rate × profit; net income = profit − tax.',
   table:[['Revenue','58,000.00'],['Expenses','(19,333.33)'],['Profit before tax','38,666.67'],['Income tax 25%','(9,666.67)'],['Net income','29,000.00']],
-  bullets:['Dr Income Tax Expense / Cr Income Tax Payable','A tax debt is not Accounts Payable (suppliers)'] },
+  bullets:['Dr Income Tax Expense / Cr Other Liabilities','A tax debt is not Accounts Payable (suppliers): in this course it is recorded in Other Liabilities'] },
 { k:'fs', title:'The financial statements', must:'Income statement = performance over the period. Balance sheet = position at a date.',
-  bullets:['Balance sheet assets, least to most liquid: PPE, less accumulated depreciation, receivables, cash','Liabilities and equity, longest to shortest term: capital, net income, bank loan, payables, VAT payable, tax payable','Total assets must equal total liabilities + equity','Input/Output VAT are closed at year-end: only the net VAT payable appears'] },
+  bullets:['Balance sheet assets, least to most liquid: PPE, less accumulated depreciation, receivables, cash','Liabilities and equity, longest to shortest term: capital, net income, bank loan, payables, other liabilities, VAT payable','Total assets must equal total liabilities + equity','Input/Output VAT are closed at year-end: only the net VAT payable appears'] },
 { k:'trap', title:'The traps in the proposed solution', must:'Most errors came from VAT and from confusing a payment with an expense.',
   bullets:['VAT excl. read as incl. (T4) or incl. read as excl. (T15)','Input vs Output VAT mixed up (T8)','VAT on salaries (T14) or on only part of the amount (T10, T13)','Re-recording revenue/VAT or expense when cash is collected or paid (T11, T12)','Interest charged to the loan (T16); one month of depreciation instead of two (T19)','Tax debt booked in Accounts Payable (T21)'] }
 ];
@@ -247,10 +247,10 @@ const FLASH = [
 ['What is accumulated depreciation?','A contra-asset account, deducted from PPE on the balance sheet.'],
 ['Is land depreciated?','No.'],
 ['At what amount is equipment recorded?','At cost excluding recoverable VAT.'],
-['Income tax entry when not yet paid?','Dr Income Tax Expense / Cr Income Tax Payable.'],
+['Income tax entry when not yet paid?','Dr Income Tax Expense / Cr Other Liabilities.'],
 ['Net income?','Revenue − expenses − income tax. IT-4U: €29,000.'],
 ['Order of assets on the IT-4U balance sheet?','Least to most liquid: PPE, less accumulated depreciation, accounts receivable, cash.'],
-['Order of liabilities and equity?','Longest to shortest term: capital, net income, bank loan, accounts payable, VAT payable, income tax payable.'],
+['Order of liabilities and equity?','Longest to shortest term: capital, net income, bank loan, accounts payable, other liabilities, VAT payable.'],
 ['IT-4U final cash?','€87,200.'],
 ['IT-4U total assets at 31 Dec 2026?','€215,533.33 = 117,000 − 666.67 + 12,000 + 87,200.'],
 ['IT-4U profit before tax?','58,000 − 19,333.33 = €38,666.67.'],
@@ -277,3 +277,27 @@ FLASH.push(
 ['Revenue vs cash?','Revenue = when the work is done (accrual). Cash = when the customer pays. They can fall in different years.']
 );
 
+
+FLASH.push(
+['Prepaid expenses?','Advance cash payments that will ultimately become expenses. Until they are used, they are an asset (Prepaid Expenses).'],
+['Entry when a payment is made in advance (e.g. six months of rent, VAT excl. 6,000)?','Dr Prepaid Expenses 6,000 / Dr Input VAT 1,200 / Cr Cash 7,200. Not an expense yet.'],
+['Adjusting entry for prepaid expenses at year-end?','Dr the expense (Rent, Insurance, Advertising) / Cr Prepaid Expenses, for the months used. No cash moves.'],
+['6,000 of rent paid for 6 months in advance: expense after 4 months?','6,000 ÷ 6 × 4 = 4,000. 2,000 stays in Prepaid Expenses.'],
+['Where does Prepaid Expenses appear?','On the balance sheet, as an asset: the company has paid for something it has not used yet.'],
+['Unearned revenues?','Cash received from customers before any services or goods are provided. Until they are earned, they are a liability (Unearned Revenues).'],
+['Entry when cash is received in advance (e.g. 2,400 VAT excl.)?','Dr Cash 2,880 / Cr Unearned Revenues 2,400 / Cr Output VAT 480. Not revenue yet.'],
+['Adjusting entry for unearned revenues at year-end?','Dr Unearned Revenues / Cr Revenue, for the months served. No cash moves.'],
+['2,400 received for 12 months of service: revenue after 1 month?','2,400 ÷ 12 × 1 = 200. 2,200 stays in Unearned Revenues, a liability.'],
+['Why is unearned revenue a liability?','The company has the cash but still owes the service (or goods) to the customer.'],
+['Prepaid expenses or unearned revenues: which is an asset?','Prepaid Expenses (cash paid before the expense). Unearned Revenues is a liability (cash received before the revenue).'],
+['What is inventory?','Goods held to be used or sold: raw materials, work-in-progress, merchandises or finished products.'],
+['Where does inventory appear?','On the balance sheet, as a current asset. A service company has no inventory on its balance sheet.'],
+['Inventory and COGS: the flow?','Beginning balance of inventory + new purchases = goods available for sale; − goods sold (COGS) = closing balance of inventory.'],
+['Where do the beginning and closing inventory appear? And COGS?','Inventory (beginning and closing): balance sheet. Cost of goods sold: income statement.'],
+['Goods available for sale 20,000, closing inventory 7,500: COGS?','20,000 − 7,500 = 12,500.'],
+['Entry for goods bought for resale (VAT excl. 20,000)?','Dr Inventory 20,000 / Dr Input VAT 4,000 / Cr Cash or Accounts Payable 24,000. An asset, not an expense yet.'],
+['Year-end entry for the cost of the goods sold?','Dr Cost of Goods Sold / Cr Inventory, for goods available for sale minus closing inventory.'],
+['Which account records corporate income tax payable in this course?','Other Liabilities, not a separate Income Tax Payable account. It does not change net income or total liabilities.'],
+['Why is the VAT recorded only at year-end in IT-4U?','To simplify the exercise and reduce the number of journal entries. In practice, VAT is generally declared and settled monthly.'],
+['How is the monthly VAT position determined?','Offset Output VAT against Input VAT: VAT Payable if Output exceeds Input, VAT Receivable if Input exceeds Output.']
+);

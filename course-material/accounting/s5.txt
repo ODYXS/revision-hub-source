@@ -1,0 +1,29 @@
+8592 - ACCOUNTING FOR MANAGERS: FINANCIAL ACCOUNTING 1
+Session 5 - IT-4U: Balance Sheet Solution (transcribed from Session-5.pdf, 5 slides)
+
+Slide 2: IT-4U - Session 5: Balance Sheet Solution
+Balance Sheet _ 31 December 2026 (amounts in EUR)
+
+Assets (From Least to Most Liquid)
+  Property, Plant and Equipment      117 000.00
+  Less: Accumulated Depreciation        -666.67
+  Accounts Receivable                  12 000.00
+  Cash                                 87 200.00
+
+Liabilities and Equity (From Longest to Shortest Term)
+  Capital                             120 000.00
+  Net Income                           29 000.00
+  Bank Loan                            40 000.00
+  Accounts Payable                     10 800.00
+  Other Liabilities                     9 666.67
+  VAT Payable                           6 066.67
+
+Total Assets = Total Liabilities and Equity = EUR 215,533.33
+
+Slide 3: IT-4U - Session 5 _ Note on VAT:
+In this case, the VAT position is calculated and recorded only at the end of the financial year to simplify the exercise and reduce the number of journal entries. In practice, VAT is generally declared and settled monthly. At the end of each month, the company determines its VAT position by offsetting Output VAT against Input VAT. The resulting amount is either VAT Payable (if Output VAT exceeds Input VAT) or VAT Receivable (if Input VAT exceeds Output VAT).
+
+Slide 4: IT-4U - Session 5 _ Note on income tax:
+Corporate income tax is calculated on the company's taxable profit and recognized as an expense in the income statement. If the tax remains unpaid at year-end, the corresponding amount is also recorded as a liability on the balance sheet. In this course, the account "Other Liabilities" is used to record corporate income tax payable, rather than a separate account named "Income Tax Payable." This simplified classification does not affect the calculation of net income or total liabilities.
+
+Slides 1 and 5: title slide (session number 5) and the EDHEC closing slide (no course content).

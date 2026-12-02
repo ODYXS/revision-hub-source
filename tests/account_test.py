@@ -164,7 +164,7 @@ async def google(b):
     # the tick box's link opens Legal information at the terms; its Back comes back to the card as it was
     await p.fill('#acctForm [name=name]', 'Kept Name'); await p.click('#acctTermsLink'); await p.wait_for_timeout(1600)
     r = await p.evaluate("[document.documentElement.dataset.view, location.hash, Math.round(document.getElementById('lgTerms').getBoundingClientRect().top)]")
-    await p.click('#legalBack'); await p.wait_for_timeout(1700)
+    await p.click('#backMain'); await p.wait_for_timeout(1700)
     r2 = await p.evaluate("[document.documentElement.dataset.view, document.getElementById('acctCard').dataset.mode, document.querySelector('#acctForm [name=name]').value, document.activeElement.id]")
     ok(r[:2] == ['legal', '#legal'] and 0 <= r[2] < 300 and r2 == ['account', 'register', 'Kept Name', 'acctTermsLink'],
        f'the terms link opens Legal information at the terms, and Back returns to the card, typed name and focus kept {r} {r2}')
@@ -307,7 +307,7 @@ EGG_STATE = """(() => { const o = document.querySelector('.egg'); return o ? [o.
 async def easter_egg(b):
     p = await page(b)
     await p.goto(BASE + '#account'); await p.wait_for_timeout(1400)
-    await p.locator('#acctBack').focus()
+    await p.locator('#backMain').focus()
     for k in EGG: await p.keyboard.press(k)
     ok(await p.locator('.egg').count() == 0, 'the secret: nothing while logged out')
     await p.click('#acctGoogle'); await p.wait_for_url('**/auth/v1/authorize?**')

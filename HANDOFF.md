@@ -89,7 +89,7 @@ as before, and the legal notice names Netlify.
    the domain is **Active**: Workers & Pages → revision-hub-source → **Custom domains** → Set up a custom domain →
    `revision-hub.fr`, then again for `www.revision-hub.fr`. If it says a record already exists, delete the old IONOS records
    for `revision-hub.fr` and `www` under DNS → Records first (Cloudflare copied them from IONOS's parking page).
-   `WEBSITE_URL` and the share links already say `https://revision-hub.fr/`; push them once the domain shows the site.
+   `WEBSITE_URL` already said `https://revision-hub.fr/`; push them once the domain shows the site.
 7. **The old address.** Nothing is pushed to `ODYXS/revision-hub` any more, so Netlify stops deploying by itself; it keeps the
    last Netlify version until the project is deleted. Reviews posted there stay there; if some are worth keeping, Claude can
    copy them into D1. Netlify can then send visitors to the new address (a `_redirects` file, one Netlify deploy) or be

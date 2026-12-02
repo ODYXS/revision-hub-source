@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" class="rh">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Political Science: young people's relationship with politics and the meanings of "politics", in Learn, flashcards and an MCQ."><meta property="og:title" content="Political Science"><meta property="og:description" content="Political Science: young people's relationship with politics and the meanings of "politics", in Learn, flashcards and an MCQ."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233d5cff'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EP%3C/text%3E%3C/svg%3E"><style>@media (max-width:400px){#themeBtn{font-size:0!important;padding:5px 9px!important;line-height:1}#themeBtn::before{content:"\25D0";font-size:.95rem}}</style><style data-base>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Political Science: young people's relationship with politics, what "politics" and "political science" are, and the concepts of state, government, nation, power, authority and legitimacy, in Learn, flashcards, Explain and an MCQ."><meta property="og:title" content="Political Science"><meta property="og:description" content="Political Science: young people's relationship with politics, what "politics" and "political science" are, and the concepts of state, government, nation, power, authority and legitimacy, in Learn, flashcards, Explain and an MCQ."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233d5cff'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EP%3C/text%3E%3C/svg%3E"><style>@media (max-width:400px){#themeBtn{font-size:0!important;padding:5px 9px!important;line-height:1}#themeBtn::before{content:"\25D0";font-size:.95rem}}</style><style data-base>
 /* Revision Hub shared base: tokens, liquid glass, pills, docks, Night/Day control, focus and motion.
    Inlined into every page by build_site.py. Only pages with <html class="rh"> take the new look;
    the others keep their own styles until they are migrated.
@@ -165,6 +165,9 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
 :where(.rh) .seg.mode{touch-action:pan-y}   /* Night / Day: its thumb can be slid sideways (base.js) */
 :where(.rh) .seg.mode.sliding{cursor:grabbing}
 :where(.rh) .seg.mode.sliding .thumb{transition:none}
+:where(.rh) .seg.mode .thumb{transform-origin:0 50%;transition:transform var(--dur-3) var(--soft-spring), scale var(--dur-2) var(--ease)}   /* it settles with a small overshoot */
+:where(.rh) .seg.mode.is-day .thumb{transform-origin:200% 50%}   /* the squeeze keeps the thumb's own side: 200% is where the day thumb ends */
+:where(.rh) .seg.mode.press .thumb{scale:1.08 1}
 /* English / French: the full names, or EN / FR where room is short */
 :where(.rh) .seg.lang .ln-s{display:none}
 @media (max-width:600px){:where(.rh) .seg.lang .ln-l{display:none}:where(.rh) .seg.lang .ln-s{display:inline}}
@@ -197,6 +200,9 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
 :where(.rh) .tabs.dock::before{content:none}
 :where(.rh) .tabs.dock{box-shadow:inset 0 1px 0 var(--edge), inset 0 0 0 1.2px color-mix(in oklab, var(--edge) 42%, transparent), 0 10px 30px -14px rgba(0,0,0,.45)}
 @media (max-width:820px){:where(.rh) .rh-brand span{display:none}}
+/* first load: a veil of the room's colour until the fonts and the layout are in (base.js), then one fade */
+html.rh-veil::before,html.rh-unveil::before{content:"";position:fixed;inset:0;z-index:2147482000;background:var(--room);pointer-events:none}
+html.rh-unveil::before{opacity:0;transition:opacity var(--dur-2) var(--ease)}
 /* short screens (a phone turned sideways): the top bar and the tabs share one row, so the page keeps its height */
 @media (max-height:500px){
   :where(.rh) .top{flex-direction:row;justify-content:center;gap:var(--sp-2);max-width:1060px;margin-inline:auto;padding:max(6px,env(safe-area-inset-top,0px)) 0 4px}
@@ -207,7 +213,7 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
   :where(.rh) .tabs.dock{flex:0 1 auto;min-width:0;padding:4px}
   :where(.rh) .tabs .tab{padding:7px 12px 11px;line-height:1.3}
 }
-/* phones: the top bar keeps icons for All courses, Share and Night/Day */
+/* phones: the top bar keeps icons for All courses and Night/Day */
 @media (max-width:560px){
   :where(.rh) .rh-top .pill{padding:8px 11px}
   :where(.rh) .rh-top .rh-t,:where(.rh) .rh-top .sb-t,:where(.rh) .rh-top .seg-t{display:none}
@@ -223,26 +229,6 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
   :where(.rh) .rh-top .seg[role="radiogroup"] button{padding:7px 7px}
   :where(.rh) .rh-brand b{font-size:.8rem}
 }
-/* dialogs (floating glass, nearly opaque so text stays easy to read) and the share dialog of the course sites */
-:where(.rh) .share-ov{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;
-  background:color-mix(in oklab, var(--room) 55%, transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-:where(.rh) .share-ov[hidden]{display:none}
-:where(.rh) .share-box{width:min(460px,100%);padding:20px;display:flex;flex-direction:column;gap:var(--sp-3);color:var(--ink);border-radius:var(--r-xl);
-  background:color-mix(in oklab, var(--solid) 88%, transparent);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);
-  box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair), 0 24px 60px -20px rgba(0,0,0,.55)}
-:where(.rh) .share-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3)}
-:where(.rh) .share-head b{font-family:var(--f-display);font-weight:600;letter-spacing:-.02em;font-size:1.15rem}
-:where(.rh) .share-x{width:36px;height:36px;flex:none;border:0;border-radius:var(--r-pill);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer}
-:where(.rh) .share-box p{margin:0;color:var(--muted);font-size:.93rem}
-:where(.rh) .share-row{display:flex;gap:var(--sp-2);min-width:0}
-:where(.rh) .share-row input{flex:1 1 auto;min-width:0;font-family:var(--f-mono);font-size:16px;border:1px solid var(--hair);border-radius:var(--r-md);padding:8px 10px;background:var(--solid);color:var(--ink)}
-:where(.rh) .share-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:42px;padding:9px 16px;border:0;border-radius:var(--r-pill);white-space:nowrap;cursor:pointer;text-decoration:none;
-  font-family:var(--f-display);font-weight:600;color:var(--ink);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);transition:background-color var(--dur-2) var(--ease), transform var(--dur-2) var(--soft-spring)}
-:where(.rh) .share-btn:hover{background:var(--glass-hi);transform:translateY(-1px)}
-:where(.rh) .share-btn.main{background:var(--accent-fill);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
-:where(.rh) .share-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:var(--sp-2)}
-:where(.rh) .share-msg{min-height:1.2em;font-size:.88rem;font-weight:600;color:var(--good,var(--ink))}
-@media (max-width:480px){:where(.rh) .share-row{flex-direction:column}}
 
 /* foot of the course pages (RH.shell): the disclaimer, the copyright and a quiet link to the hub's Legal information,
    as under the hub's contact. The bottom padding keeps it clear of the floating Ask AI button at the end of the page */
@@ -348,6 +334,109 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
   :where(.rh) :is(a,button).pill,:where(.rh) .seg[role="radiogroup"] .thumb,:where(.rh) .seg[role="radiogroup"] button{transition:none}
   :where(.rh) :is(a,button).pill:hover{transform:none}
 }
+/* Cookie consent (base/cookies.js): one glass surface pinned to the bottom RIGHT that morphs between a bar (first visit), a panel and a round reopen dot.
+   Sizes and radius are animated by cookies.js (WAAPI); this file holds the three resting shapes and their faces. The dot is the Ask AI bubble's height,
+   radius and offset (mirrored: Ask AI is bottom left). Tokens only; nothing animates at rest. */
+html.rh{--ck-b:max(16px,env(safe-area-inset-bottom,0px));--ck-w:min(560px,calc(100% - 174px));--ck-pw:min(420px,calc(100% - 174px))}   /* 174 = Ask AI's 16 + 110 + gaps: the bar never covers it */
+html.rh div.cc.lg{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:var(--ck-b);z-index:60;box-sizing:border-box;overflow:hidden;color:var(--ink);
+  font-family:var(--f-body,system-ui,sans-serif);background-color:color-mix(in oklab, var(--solid) 78%, transparent);-webkit-backdrop-filter:blur(26px) saturate(1.6);backdrop-filter:blur(26px) saturate(1.6)}
+.cc[data-view="bar"]{width:var(--ck-w);border-radius:var(--r-xl)}
+.cc[data-view="panel"]{width:var(--ck-pw);border-radius:var(--r-xl)}
+.cc[data-view="dot"]{width:auto;height:auto;border-radius:25px}   /* the Ask AI bubble's capsule: half its 49 px height (not r-pill, which the morph would animate from 999px); the size comes from the content */
+.cc-face{box-sizing:border-box;width:100%}
+
+/* buttons */
+.cc-b{min-height:40px;padding:6px var(--sp-4);border:0;border-radius:var(--r-pill);cursor:pointer;font:600 .92rem var(--f-display);color:var(--ink);white-space:nowrap;flex:1 1 auto;
+  background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);transition:background-color var(--dur-2) var(--ease)}
+.cc-b:hover{background:var(--glass-hi)}
+.cc-b.ghost{background:transparent}
+.cc-b.primary{background:var(--accent-fill);color:#fff;box-shadow:none}
+.cc :is(button,a):focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
+
+/* bar: message and actions side by side, stacked under 560px */
+.cc-bar{padding:var(--sp-4);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--sp-4)}
+.cc-msg{margin:0;font-size:.95rem;line-height:1.5}
+.cc-msg a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.cc-actions{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+@media (max-width:759px){
+  .cc-bar{grid-template-columns:minmax(0,1fr)}
+  .cc-bar .cc-actions{display:grid;grid-template-columns:1fr 1fr}
+  .cc-bar .ghost{grid-column:1/-1}
+}
+
+/* panel */
+.cc-panel{padding:var(--sp-4);display:grid;gap:var(--sp-3)}
+.cc-panel h2{margin:0;font:600 1.15rem/1.25 var(--f-display);letter-spacing:-.02em;outline:none}
+.cc-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);padding:var(--sp-3);border-radius:calc(var(--r-xl) - var(--sp-4));   /* concentric with the surface */
+  background:var(--card);box-shadow:var(--card-shadow,inset 0 0 0 1px var(--hair))}
+.cc-row>div{display:grid;gap:var(--sp-1);min-width:0}
+.cc-row b{font-weight:600}
+.cc-row span{color:var(--muted);font-size:.88rem;line-height:1.45}
+.cc-row em{flex:none;padding:2px var(--sp-2);border-radius:var(--r-pill);background:var(--hair);font-size:.78rem;font-style:normal;font-weight:600;white-space:nowrap}
+.cc-panel .cc-actions{display:grid;grid-template-columns:1fr 1fr}
+.cc-panel .cc-save{grid-column:1/-1}
+.cc-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3)}
+.cc-x{width:34px;height:34px;flex:none;padding:0;border:0;border-radius:var(--r-pill);cursor:pointer;font:inherit;font-size:1.25rem;line-height:1;color:var(--ink);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair)}
+
+/* the on/off switch */
+.cc-sw{position:relative;flex:none;width:48px;height:28px;padding:0;border:0;border-radius:var(--r-pill);cursor:pointer;background:var(--hair);box-shadow:inset 0 0 0 var(--bw) var(--hair);
+  transition:background-color var(--dur-2) var(--ease)}
+.cc-sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--ink);transition:transform var(--dur-2) var(--soft-spring)}
+.cc-sw[aria-checked="true"]{background:var(--accent-fill)}
+.cc-sw[aria-checked="true"] i{transform:translateX(20px);background:#fff}
+
+/* reopen button: the twin of the Ask AI bubble (ask/ask.css, `html.rh .ask-fab`): the same glass, iridescent rim, shadow, type, icon, lift and press, mirrored to the right;
+   the surface itself is the capsule. Icon and the word "Cookies", icon only under 600 px (46 x 48, like Ask AI) */
+html.rh div.cc.lg[data-view="dot"]{background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);
+  box-shadow:inset 0 1px 0 var(--edge), 0 10px 30px -12px rgba(0,0,0,.5), 0 8px 24px -12px color-mix(in oklab, var(--accent) 60%, transparent);
+  transition:transform var(--dur-3) var(--soft-spring), background-color var(--dur-3) var(--ease)}
+html.rh div.cc.lg[data-view="dot"]::before{background:conic-gradient(from var(--hue), var(--iris));opacity:1}
+html.rh div.cc.lg[data-view="dot"]:hover{transform:translateY(-2px) scale(1.03);background:var(--glass-hi)}
+html.rh div.cc.lg[data-view="dot"]:hover::before{animation:rh-spin 9s linear infinite}
+html.rh div.cc.lg[data-view="dot"]:active{transform:scale(.97);transition-duration:var(--dur-1)}
+html.rh div.cc.lg[data-view="dot"]:has(.cc-dot:focus-visible){outline:2.5px solid var(--ink);outline-offset:3px}
+.cc-dot{display:flex;align-items:center;gap:var(--sp-2);min-height:48px;padding:12px 20px 12px 16px;border:0;border-radius:inherit;background:none;color:var(--ink);cursor:pointer;
+  font-family:var(--f-display);font-weight:600;font-size:.95rem;letter-spacing:-.01em}
+.cc-dot:focus-visible{outline:none}
+.cc-dot svg{width:var(--ic-lg);height:var(--ic-lg);flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cc-dot circle{fill:currentColor;stroke:none}
+@media (max-width:600px){.cc-dot{padding:13px}.cc-dot .cc-lbl{display:none}}
+@media (prefers-reduced-motion:reduce){html.rh div.cc.lg[data-view="dot"]{transition:none}html.rh div.cc.lg[data-view="dot"]:hover::before{animation:none}}
+
+/* phones: Ask AI (bottom left, only on the pages that have it) keeps its corner, so the bar and the panel stop short of it; the hub has none, but its
+   Review & Contact spans the bottom, so everything sits above it (#down is the hub's button) */
+@media (max-width:700px){
+  html.rh{--ck-w:calc(100% - 32px);--ck-pw:calc(100% - 32px)}
+  html.rh:has(.ask-fab){--ck-w:calc(100% - 158px);--ck-pw:calc(100% - 158px)}
+  html.rh:has(#down){--ck-b:calc(max(16px,env(safe-area-inset-bottom,0px)) + 62px)}   /* the hub: Review & Contact spans the bottom, the dot waits above it (no room beside it or the top capsule) */
+  .cc-bar{padding:var(--sp-3);gap:var(--sp-2)}
+  .cc-msg{font-size:.88rem;line-height:1.4}
+  .cc-b{min-height:36px;padding:4px var(--sp-3);font-size:.86rem}
+  html:has(#down) .cc-bar .cc-msg span+span{display:none}   /* the hub is short: the optional note waits in the panel */
+  html:has(#down) .cc-bar .cc-actions{display:flex}
+  html:has(#down) .cc-bar .ghost{grid-column:auto}
+}
+/* the hub on a tablet or desktop: its middle column (the card, dock and Review & Contact) stays clear, the bar takes the free right side and stacks */
+@media (min-width:701px){
+  html.rh:has(#down){--ck-w:max(300px,min(560px,calc(50% - 172px)))}
+  html:has(#down) .cc-bar{grid-template-columns:minmax(0,1fr)}
+  html:has(#down) .cc-bar .cc-actions{display:flex}
+}
+/* the hub held upright (.stage.phone, hub.js): the margin beside Review & Contact (centred, as wide as Enter course, --btn-w on <html>) is only 42 to 50 px, so the resting bubble is a
+   small round icon (36 px at most, less where the margin is smaller), 4 px from the screen edge and 4 px from Review, centred on Review's line (its bottom offset + 23 px).
+   Review & Contact is not touched. The bar and the panel rise above the row. Below 44 px, a touch target smaller than the guideline: the room is not there. */
+html.rh:has(#down):has(.stage.phone){--ck-s:min(36px,calc((100vw - var(--btn-w)) / 2 - 8px));--ck-row:max(20px,calc(env(safe-area-inset-bottom,0px) + 12px));--ck-b:calc(var(--ck-row) + 23px - var(--ck-s) / 2)}
+html.rh:has(.stage.phone) div.cc.lg[data-view="dot"]{right:4px;width:var(--ck-s);height:var(--ck-s);border-radius:calc(var(--ck-s) / 2)}
+html.rh:has(.stage.phone) div.cc.lg:not([data-view="dot"]){bottom:calc(var(--ck-row) + 58px)}
+html:has(.stage.phone) .cc-dot{padding:0;min-height:0;height:var(--ck-s);justify-content:center}
+html:has(.stage.phone) .cc-dot svg{width:16px;height:16px}
+@media (max-width:600px){html.rh:has(.ask-fab){--ck-w:calc(100% - 88px);--ck-pw:calc(100% - 88px)}}
+
+/* the page foot (RH.shell) keeps room under its last row for the surface, so it never sits on the text */
+html:has(.cc:not([data-view="dot"])) .rh-foot{--cc-pad:var(--cc-room,0px)}
+:where(.rh) .rh-foot{--cc-pad:0px}
+.rh-foot{padding-bottom:calc(env(safe-area-inset-bottom,0px) + max(92px,var(--cc-pad)))}
+@media print{.cc{display:none!important}}
 </style>
 <script data-base>
 // Revision Hub shared base: one Night/Day preference for the whole site, the Night/Day control and the dock bubble.
@@ -401,20 +490,23 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
       seg.classList.toggle('is-day', m === 'day');
       btns.forEach(b => b.setAttribute('aria-checked', b.dataset.mood === m ? 'true' : 'false'));
     };
-    // the thumb can also be slid: drag across the control and the mood follows the thumb as it crosses the middle
+    // the thumb can also be slid: a press squeezes it toward the other side (.press), a drag moves it with resistance (RESIST,
+    // a rubber band, not 1:1) and the mood follows the thumb as it crosses the middle; on release it springs into place
+    const RESIST = reduced ? 1 : 0.45;
     const thumb = seg.querySelector('.thumb');
     let drag = null, slid = false;
-    seg.addEventListener('pointerdown', e => { if (!e.button) drag = { x: e.clientX, half: seg.offsetWidth / 2, from: mood() === 'day' ? 1 : 0, moved: false }; });
+    seg.addEventListener('pointerdown', e => { if (e.button) return; drag = { x: e.clientX, half: seg.offsetWidth / 2, from: mood() === 'day' ? 1 : 0, moved: false }; if (!reduced) seg.classList.add('press'); });
     seg.addEventListener('pointermove', e => {
       if (!drag) return;
       const dx = e.clientX - drag.x;
-      if (!drag.moved) { if (Math.abs(dx) < 4) return; drag.moved = true; seg.classList.add('sliding'); try { seg.setPointerCapture(e.pointerId); } catch (_) {} }
-      const t = Math.max(0, Math.min(1, drag.from + dx / drag.half));
+      if (!drag.moved) { if (Math.abs(dx) < 4) return; drag.moved = true; seg.classList.remove('press'); seg.classList.add('sliding'); try { seg.setPointerCapture(e.pointerId); } catch (_) {} }
+      const t = Math.max(0, Math.min(1, drag.from + dx * RESIST / drag.half));
       thumb.style.transform = `translateX(${t * 100}%)`;
       const m = t > 0.5 ? 'day' : 'night'; if (m !== mood()) theme.set(m);
     });
-    const end = () => { if (!drag) return; slid = drag.moved; drag = null; seg.classList.remove('sliding'); thumb.style.transform = ''; };
+    const end = () => { if (!drag) return; slid = drag.moved; drag = null; seg.classList.remove('press', 'sliding'); thumb.style.transform = ''; };
     seg.addEventListener('pointerup', end); seg.addEventListener('pointercancel', end);
+    seg.addEventListener('pointerleave', () => { if (drag && !drag.moved) end(); });   // pressed, then left sideways without sliding
     seg.addEventListener('click', e => {
       if (slid) { slid = false; return; }   // the slide already chose
       const b = e.target.closest('button[data-mood]'); if (b) theme.set(b.dataset.mood);
@@ -599,7 +691,7 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
   const handoff = o => { try { sessionStorage.setItem(ENTER, JSON.stringify({ course: o.course, to: o.to || 'course', lang: o.lang, vt: o.vt, scroll: o.scroll, t: Date.now() })); } catch (e) {} };
   let leavingT = 0;
   function go(href, o = {}) {
-    if (o.course) try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: o.course })); } catch (e) {}
+    if (o.course && RH.cookies.canRemember()) try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: o.course })); } catch (e) {}   // the last course is optional storage: only after the cookie choice allows it
     if (reduced) { location.href = href; return; }
     handoff(o);
     if (o.delay == null) root.classList.add('rh-leave');   // a course page: its content lifts away (the hub plays its own melt)
@@ -641,6 +733,15 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
       if (arrival.to !== 'hub') setTimeout(() => root.classList.remove('rh-arrive'), 1700);   // the hub settles from .rh-returning itself
     }
   }
+  // A first load stays under a veil of the room's colour (html.rh-veil, base.css) until the fonts are in, so nothing shifts
+  // when they arrive; then it fades out once (rhUnveil: course pages call it from RH.shell, the hub from hub.js once its
+  // geometry and first frame are ready). Never more than 1.2 s; none with reduced motion, nor when a page transition or a
+  // language change has its own arrival.
+  if (isRh && !reduced && !/rh-(returning|lang|arrive)/.test(root.className)) {
+    root.classList.add('rh-veil');
+    window.rhUnveil = () => { if (!root.classList.contains('rh-veil')) return; root.classList.add('rh-unveil'); root.classList.remove('rh-veil'); setTimeout(() => root.classList.remove('rh-unveil'), 600); };
+    setTimeout(window.rhUnveil, Math.max(0, 1200 - performance.now()));   // 1.2 s from the start of the navigation
+  }
   // back to this page through the history: undo what leaving did
   addEventListener('pageshow', e => { if (!e.persisted) return; clearTimeout(leavingT); root.classList.remove('rh-leave', 'rh-lang-out'); });
 
@@ -666,7 +767,9 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
     if (host) { mountLangControl(host); mountThemeControl(host); }
     const jelly = tabs && bubble(tabs);
     if (tabs) scrollFades(tabs);
-    try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: hub || course })); } catch (e) {}
+    if (window.rhUnveil && document.fonts) Promise.all(['400 16px "Geist"', '600 16px "Geist"', '700 16px "Geist"'].map(f => document.fonts.load(f))).catch(() => {})
+      .then(() => document.fonts.ready).then(() => requestAnimationFrame(() => requestAnimationFrame(window.rhUnveil)));
+    if (RH.cookies.canRemember()) try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: hub || course })); } catch (e) {}
     if (app && !document.querySelector('.rh-foot')) {
       const foot = document.createElement('footer');
       foot.className = 'rh-foot';
@@ -901,6 +1004,132 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
   Object.assign(window.RH, { auth, progress: { record, sync, view, local, forget, course: COURSE } });
 })();
 </script>
+<script data-cookies>
+/* Cookie consent (RH.cookies), a vanilla port of the ODYXS surface: ONE glass surface at the bottom right that morphs between a consent bar (first
+   visit), a preferences panel and a small round reopen dot (once a choice exists). It grows with a slightly bouncy spring and shrinks flat; the new face
+   rises from a short blur. Both dialogs are non-modal. Styles: base/cookies.css. Reduced motion: no morph, the new face only fades.
+   The choice is rh-cookies-v1 = { v: 1, preferences: bool, at: ISO date }; anything else reads as undecided. The one optional item is the last course
+   opened (rh-hub-v1): it is written only after "preferences" was accepted, and removed when the choice is declined or revoked. Storage is always in try/catch. */
+(() => {
+  const KEY = 'rh-cookies-v1', LAST = 'rh-hub-v1';
+  const NOTE = 'No analytics, advertising or tracking cookies are used.';
+
+  // a stored value is trusted only when it has the exact shape we wrote
+  const parse = raw => {
+    if (!raw) return null;
+    try {
+      const o = JSON.parse(raw);
+      if (typeof o !== 'object' || o === null || o.v !== 1 || typeof o.preferences !== 'boolean' || typeof o.at !== 'string' || !Number.isFinite(Date.parse(o.at))) return null;
+      return { v: 1, preferences: o.preferences, at: o.at };
+    } catch (e) { return null; }
+  };
+  const read = () => { try { return parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
+  let consent = read();   // read at once, so a visitor who already chose sees no flash
+  // optional storage needs a recorded yes; undecided means no. The analytics code (build_site.py analytics()) asks the same gate.
+  const cookies = window.RH.cookies = { canRemember: () => consent !== null && consent.preferences === true, analytics: () => consent !== null && consent.preferences === true };
+
+  const el = (tag, props, ...kids) => { const n = document.createElement(tag); if (props) for (const [k, v] of Object.entries(props)) { if (k === 'text') n.textContent = v; else if (k === 'class') n.className = v; else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v); } n.append(...kids); return n; };
+  const token = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const ms = name => parseFloat(token(name)) * 1000;
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const measure = n => { const b = n.getBoundingClientRect(); return { w: b.width, h: b.height, r: getComputedStyle(n).borderTopLeftRadius }; };
+  const reserve = h => document.documentElement.style.setProperty('--cc-room', `${h + 16}px`);   // the page foot keeps this much room under its last row
+
+  const mount = () => {
+    const surface = el('div', { class: 'cc lg' });
+    let panel = false, opener = null, view = null, shown = null, shape = null, intent = null, dot = null, customise = null, heading = null, prefs = false;
+    const viewNow = () => (panel ? 'panel' : consent ? 'dot' : 'bar');
+
+    const save = preferences => {
+      consent = { v: 1, preferences, at: new Date().toISOString() };
+      try { localStorage.setItem(KEY, JSON.stringify(consent)); if (!preferences) localStorage.removeItem(LAST); } catch (e) { /* storage blocked: the choice holds for this visit only */ }
+      intent = 'save'; panel = false; window.dispatchEvent(new Event('rh:cookies')); render();
+    };
+    const openPanel = () => { opener = document.activeElement instanceof HTMLElement ? document.activeElement : null; panel = true; render(); };
+    const cancel = () => { intent = 'cancel'; panel = false; render(); };
+
+    // "What is stored": Legal information at its data section, with the page transition (the hub's own link on the hub, the foot's link on a course)
+    const details = el('a', { href: './#legal', text: 'What is stored' });
+    details.addEventListener('click', e => {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const hub = document.getElementById('legalLink'), foot = document.querySelector('.rh-legal'), link = hub || foot;
+      if (!link) return;
+      e.preventDefault();
+      try { sessionStorage.setItem('rh-legal-to', 'lgData'); } catch (err) {}
+      link.click();
+      if (hub) setTimeout(() => { const s = document.getElementById('lgData'); if (s) s.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); try { sessionStorage.removeItem('rh-legal-to'); } catch (err) {} }, calm() ? 0 : 700);
+    });
+
+    const btn = (text, cls, fn) => el('button', { type: 'button', class: 'cc-b ' + cls, text, onclick: fn });
+    const faces = {
+      bar: () => {
+        customise = btn('Customise', 'ghost', openPanel);
+        return el('div', { class: 'cc-face cc-bar', role: 'dialog', 'aria-modal': 'false', 'aria-label': 'Cookie choices' },
+          el('p', { class: 'cc-msg' }, el('span', { text: NOTE }), ' ', el('span', { text: 'Remembering your last course is optional.' }), ' ', details),
+          el('div', { class: 'cc-actions' }, customise, btn('Reject all', '', () => save(false)), btn('Accept all', '', () => save(true))));
+      },
+      panel: () => {
+        prefs = consent ? consent.preferences : false;
+        heading = el('h2', { id: 'cc-h', tabindex: '-1', text: 'Cookie preferences' });
+        const x = el('button', { type: 'button', class: 'cc-x', 'aria-label': 'Close without saving', onclick: cancel }); x.innerHTML = '&times;';
+        const sw = el('button', { type: 'button', class: 'cc-sw', role: 'switch', 'aria-checked': String(prefs), 'aria-labelledby': 'cc-pref' }, el('i', { 'aria-hidden': 'true' }));
+        sw.addEventListener('click', () => { prefs = !prefs; sw.setAttribute('aria-checked', String(prefs)); });
+        return el('div', { class: 'cc-face cc-panel', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'cc-h' },
+          el('div', { class: 'cc-head' }, heading, x),
+          el('p', { class: 'cc-msg' }, el('span', { text: NOTE }), ' ', details),
+          el('div', { class: 'cc-row' }, el('div', null, el('b', { text: 'Strictly necessary' }), el('span', { text: 'Your sign-in session, your Night or Day choice, your language, your progress on this device and this choice.' })), el('em', { text: 'Always on' })),
+          el('div', { class: 'cc-row' }, el('div', null, el('b', { id: 'cc-pref', text: 'Preferences' }), el('span', { text: 'Remember the last course I opened on this device.' })), sw),
+          el('div', { class: 'cc-actions' }, btn('Reject all', '', () => save(false)), btn('Accept all', '', () => save(true)), btn('Save choices', 'primary cc-save', () => save(prefs))));
+      },
+      dot: () => {
+        dot = el('button', { type: 'button', class: 'cc-face cc-dot', 'aria-label': 'Cookie preferences', 'aria-haspopup': 'dialog', onclick: openPanel });
+        dot.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-5-5Z"/><circle cx="9" cy="10" r="1"/><circle cx="14" cy="15" r="1"/><circle cx="8.5" cy="15" r=".8"/></svg><span class="cc-lbl">Cookies</span>';
+        return dot;
+      },
+    };
+
+    const onKey = e => { if (e.key === 'Escape') cancel(); };
+    const ro = new ResizeObserver(() => { shape = measure(surface); if (!surface.getAnimations().length) reserve(shape.h); });   // not mid-morph: the morph sets the end size
+
+    function render() {
+      view = viewNow();
+      if (view === 'panel') document.addEventListener('keydown', onKey); else document.removeEventListener('keydown', onKey);
+      surface.dataset.view = view; surface.replaceChildren(faces[view]());
+      const face = surface.firstElementChild, initial = shown === null, same = shown === view;
+      shown = view;
+      if (!same) {   // the morph: size from the old shape to the new one on the one surface, then the new face rises
+        const running = surface.getAnimations();
+        const from = running.length ? measure(surface) : shape;   // an interrupted morph continues from where it is
+        running.forEach(a => a.cancel());
+        const to = measure(surface); shape = to; reserve(to.h);
+        if (!(initial && view === 'dot')) {   // a visitor who already chose sees no flash
+          if (calm()) face.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms('--dur-1'), easing: 'linear' });
+          else {
+            const grow = !!from && to.w * to.h > from.w * from.h;
+            if (from) {
+              face.style.width = `${to.w}px`;   // the new face keeps its final width while the surface is still narrower: clipped, not reflowed
+              const a = surface.animate([{ width: `${from.w}px`, height: `${from.h}px`, borderRadius: from.r }, { width: `${to.w}px`, height: `${to.h}px`, borderRadius: to.r }],
+                { duration: ms(grow ? '--dur-3' : '--dur-2'), easing: token(grow ? '--spring' : '--glide') });
+              a.onfinish = a.oncancel = () => { face.style.width = ''; };
+            }
+            face.animate([{ opacity: 0, transform: 'translateY(10px)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],
+              { duration: ms('--dur-2'), delay: from ? 120 : 0, easing: token('--ease'), fill: 'backwards' });
+          }
+        }
+      }
+      // focus: opening the panel focuses its heading; saving focuses the dot; closing without saving goes back to where it was opened
+      const go = intent; intent = null;
+      if (go === 'save') dot && dot.focus();
+      else if (go === 'cancel') { const back = opener && opener.isConnected ? opener : view === 'dot' ? dot : customise; if (back) back.focus(); }
+      else if (view === 'panel') heading.focus({ preventScroll: true });
+    }
+    document.body.append(surface);
+    render(); shape = measure(surface); reserve(shape.h); ro.observe(surface);
+    cookies.open = openPanel;
+  };
+  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">
 
 <title>Political Science</title>
@@ -998,7 +1227,7 @@ main{padding-top:22px}
 .lquote{margin:0;display:flex;flex-direction:column;gap:var(--sp-2);background:var(--sheet);border-radius:var(--r-md);padding:var(--sp-3) var(--sp-4);box-shadow:inset 3px 0 0 var(--accent), inset 0 0 0 1px var(--rule)}
 .lquote p{font-style:italic;line-height:1.55}
 .lquote cite{font-style:normal;color:var(--muted);font-size:.88rem}
-.lsec .tw{min-width:0;max-width:100%}
+.lsec .tw{min-width:0;max-width:100%;overflow-x:auto}   /* a four-column table (session 3) scrolls inside its card on a phone, never the page */
 .ltable{width:100%;border-collapse:collapse;font-size:.94rem}
 .ltable th{text-align:left;font-weight:600;color:var(--muted);font-size:.85rem;padding:6px 8px;border-bottom:1px solid var(--rule-strong)}
 .ltable td{padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
@@ -1094,10 +1323,9 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button:hover,.lang-menu button:focus-visible{background:var(--accent-soft,var(--pencil-soft,var(--ccs-soft,#eef)));outline:none}
 .lang-menu button[aria-checked="true"]{font-weight:700}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
-.share-hub .lang-menu{left:0;right:auto}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="3ec2e86eb8ee">
+<script data-i18n data-ver="8da5a64b3ef7">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -1239,11 +1467,11 @@ html.i18n-wait body{visibility:hidden}
 </script>
 </head>
 <body>
-<header class="top" data-share-fallback="https://revision-hub.fr/" data-share-title="Political Science">
+<header class="top">
   <div class="rh-top lg">
     <a class="pill lg rh-back" href="./" data-hub aria-label="All courses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="rh-t">All courses</span></a>
     <div class="rh-brand"><b>Political Science</b><span>Political Science I</span></div>
-    <span class="rh-acts"><button class="pill lg sharebtn" id="shareBtn" type="button" data-share-open aria-label="Share this site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.3 10.7l7.4-4M8.3 13.3l7.4 4"/></svg><span class="sb-t">Share</span></button><span class="theme-host" id="themeHost"></span></span>
+    <span class="rh-acts"><span class="theme-host" id="themeHost"></span></span>
   </div>
   <nav class="tabs dock lg" role="tablist" id="tabs" aria-label="Sections">
     <button class="tab" role="tab" data-view="home">Overview</button>
@@ -1254,47 +1482,11 @@ html.i18n-wait body{visibility:hidden}
 </header>
 <main class="wrap" id="app"></main>
 <script data-site>
-(() => {
-  const foot = document.querySelector('[data-share-title]'); if (!foot) return;   // the share link and title sit on the top bar
-  const title = foot.getAttribute('data-share-title') || document.title || 'Revision site';
-  const hosted = /^https?:$/.test(location.protocol) && !/claude/i.test(location.hostname) && !!document.querySelector('[data-hub]');
-  const url = hosted ? location.origin + location.pathname.replace(/[^/]*$/, '') : (foot.getAttribute('data-site-url') || foot.getAttribute('data-share-fallback') || '');
-  const track = name => { try { if (window.trackEvent) window.trackEvent(name, 'Share: ' + name); } catch (e) {} };
-  const el = (tag, attrs, text) => { const e = document.createElement(tag); for (const k in attrs || {}) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
-  const ov = el('div', { class: 'share-ov', hidden: '', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'shareTitle' });
-  const box = el('div', { class: 'share-box' });
-  const head = el('div', { class: 'share-head' });
-  const x = el('button', { class: 'share-x', type: 'button', 'aria-label': 'Close' }, '×'); head.append(el('b', { id: 'shareTitle' }, 'Share the revision sites'), x);
-  const msg = el('span', { class: 'share-msg', 'aria-live': 'polite' });
-  const row = el('div', { class: 'share-row' }); const inp = el('input', { type: 'text', readonly: '', 'aria-label': 'Link to the website' }); inp.value = url;
-  const copy = el('button', { class: 'share-btn main', type: 'button' }, 'Copy link'); row.append(inp, copy);
-  inp.addEventListener('focus', () => inp.select());
-  copy.onclick = async () => {
-    track('share-copy');
-    try { await navigator.clipboard.writeText(url); msg.textContent = 'Link copied. Paste it in a message.'; return; } catch (e) {}
-    inp.focus(); inp.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
-    msg.textContent = ok ? 'Link copied. Paste it in a message.' : 'The link is selected: copy it with Ctrl+C (or long-press on a phone).';
-  };
-  const btns = el('div', { class: 'share-btns' });
-  if (navigator.share) { const nb = el('button', { class: 'share-btn', type: 'button' }, 'Send link…'); nb.onclick = () => { track('share-native'); navigator.share({ title: 'Revision sites', url }).catch(() => {}); }; btns.append(nb); }
-  const t = 'Revision sites for our EDHEC courses (flashcards, quizzes, mock MCQs): ' + url;
-  const wa = el('a', { class: 'share-btn', href: 'https://wa.me/?text=' + encodeURIComponent(t), target: '_blank', rel: 'noopener noreferrer' }, 'WhatsApp'); wa.addEventListener('click', () => track('share-whatsapp'));
-  const em = el('a', { class: 'share-btn', href: 'mailto:?subject=' + encodeURIComponent('Revision sites') + '&body=' + encodeURIComponent(t) }, 'Email'); em.addEventListener('click', () => track('share-email'));
-  btns.append(wa, em);
-  box.append(head, el('p', null, 'Send this link to your classmates. It opens all the revision sites, and everyone always gets the latest version.'), row, btns, msg);
-  ov.append(box); document.body.append(ov);
-  let back = null;
-  const open = () => { back = document.activeElement; msg.textContent = ''; ov.hidden = false; copy.focus(); };
-  const close = () => { ov.hidden = true; if (back && back.focus) back.focus(); };
-  x.onclick = close; ov.addEventListener('click', e => { if (e.target === ov) close(); });
-  ov.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
-  document.querySelectorAll('[data-share-open]').forEach(b => { if (!url) { b.hidden = true; return; } b.addEventListener('click', open); });
-})();
-</script>
-<script data-site>
 /* ================= Political Science: the course content =================
-   Political Science I (EDHEC BBA 2026/2027), from the course slides of sessions 1 and 2 (course-material/polsci/):
-   1 Young people's relationship with politics, 2 What the word "politics" evokes.
+   Political Science I (EDHEC BBA 2026/2027), from the course slides of sessions 1 to 4 (course-material/polsci/):
+   1 Young people's relationship with politics, 2 What the word "politics" evokes, 3 What is politics? What is political science?
+   (with the student protests front pages as a political commentary case), 4 The fundamental concepts (state, government, nation,
+   power, authority, legitimacy).
    CHAPTERS feeds Learn (each section: paragraphs, a quotation, a list, a table, a key line), FLASH the flashcards and QUIZ the MCQ
    (question, options, the right one first in the data, why). The page shuffles the options.
    EXPLAIN is the bank of open questions: the student answers in their own words and an AI grades the answer against `ideas` (model = a good answer). */
@@ -1414,6 +1606,207 @@ const CHAPTERS = [
       { t: 'Populist blunt language', p: ['In the past decade some politicians and "populist" movements have used very offensive and unconventional language, often contradicted by their actions, and yet they win elections. Is it because their way of speaking contrasts with gobbledygook?'],
         quote: { text: 'There is no doublespeak with Trump: he says everything he thinks. He pulls no punches and makes no attempt to please both sides [...]. Trump\'s bluntness breaks with the political tradition of polished discourse and gobbledygook.', by: 'Viennot (2020)' },
         key: 'Bluntness is the opposite of gobbledygook, and it can win votes.' }
+    ] },
+  { id: 's3', n: 3, title: 'What is "politics"? What is "political science"?', lead: 'Where the word "politics" comes from, how narrow and broad conceptions draw its boundaries, and how political science differs from political commentary.',
+    sections: [
+      { t: 'The origins of the term "politics"',
+        p: ['Many terms we use to discuss politics come from ancient Greek, including "tyranny", "monarchy", "oligarchy", "aristocracy" and "democracy". The word "politics" itself is of Greek origin.', 'The notion of politics, and the study of it (what we now call political science), emerged in ancient Greece from a combination of two developments.'],
+        lh: 'Two developments',
+        list: ['A new way of living together: the polis, which began developing in the 8th century BC.', 'A new way of thinking: philosophía, the "love of wisdom", meaning free inquiry into the foundation of all things, which emerged around the 6th century BC.'],
+        key: 'Politics and its study were born in Greece from the polis and from philosophía.' },
+      { t: 'The polis',
+        p: ['The term polis has three meanings at once. This is why a polis is sometimes described today as a "city-state".', 'Within this community, taking part in public life was regarded as an important duty of citizens, and contributing to the good of the polis as a very noble pursuit. This led Aristotle to define the human being as a zoon politikon ("political animal").'],
+        lh: 'A polis was at the same time',
+        list: ['A built city, and sometimes the surrounding area that depended on that city.', 'The city\'s inhabitants, a community united by a sense of belonging and loyalty to their fellow citizens.', 'The way this community organized itself and chose to live together, what we would call today a "polity" or a "state".'],
+        key: 'A polis is a city, its community of citizens and their way of organizing life together.' },
+      { t: 'Philosophía and Aristotle\'s Politics',
+        p: ['Philosophía, the "love of wisdom", is free inquiry into the foundations of all things. Central figures include Socrates (470-399 BC), Plato (428/7-348/7 BC) and Aristotle (384-322 BC).', 'Plato pre-figured political philosophy in The Republic, but it is Aristotle\'s Politics (Politikḗ) that is generally considered its founding text. The term "politics" stems from Politikḗ: "the affairs of the polis", "what concerns the polis".', 'Aristotle identifies politics as a distinct sphere of human activity and reflects on it in depth. For him, human affairs are contingent.'],
+        quote: { text: 'Aristotle sees ethos [the realm of human affairs] as differing from physis in being a sphere in which the [physical] laws of nature do not operate, yet not a sphere of lawlessness but of human institutions and human modes of behavior which are mutable and like rules only to a limited degree.', by: 'Gadamer (2007)' },
+        key: 'For Aristotle, human affairs are contingent: unlike nature, they are mutable.' },
+      { t: 'What "politics" means today',
+        p: ['There are many definitions of politics. Some see it primarily as the exercise of power, others as collective decision-making, others as the allocation of scarce resources.'],
+        table: { head: ['Author', 'Definition'], rows: [
+          ['Lasswell (1936)', '"[Politics is about] who gets what, when, how."'],
+          ['Crick (1962)', '"[Politics] can be simply defined as the activity by which differing interests within a given unit of rule are conciliated [...]."'],
+          ['Dicophilo (2025)', '"The art of acquiring, exercising, and maintaining power in institutions governing collective life, particularly in the state."']] },
+        quote: { text: 'Politics arises [...] because we disagree about what should be done on a topic or issue on which a commonly-binding decision is felt to be required [...]. politics arises and exists in the context of political conflict yet is also to be seen as a response to it, the means via which a public decision is reached where people disagree what the decision should be.', by: 'Sleat (2013)' },
+        key: 'Sleat: politics is born of disagreement and is also the response to it.' },
+      { t: 'Five characteristics of politics',
+        p: ['Despite these differences, there is broad agreement today that politics has five characteristics.'],
+        list: ['Politics is a set of human activities.', 'These activities are social: they involve interactions between individuals, generally within or between communities.', 'They arise from divergent opinions, values, wishes, beliefs or interests.', 'Their aim is to reach binding decisions for the community or communities concerned that will resolve (however provisionally and imperfectly) these differences, for example by establishing principles or rules of conduct, or agreeing on how to distribute goods (economic and non-economic).', 'These activities, and the implementation of any resulting binding decisions, involve the exercise of power or authority.'],
+        key: 'Human, social, born of divergence, aiming at binding decisions, involving power or authority.' },
+      { t: 'When can politics exist?',
+        p: ['Politics can exist only when two conditions are met.'],
+        list: ['The social order is seen as contingent.', 'There are conflicting goals or interests, for example because of divergent values or the scarcity of valued goods.'],
+        quote: { text: 'Where spontaneous agreement or natural harmony occurs, politics cannot be found.', by: 'Heywood (2004)' },
+        key: 'No contingent order and no conflict, no politics.' },
+      { t: 'Is politics inevitable? Apolitical regimes in the past',
+        p: ['Some political thinkers argue that all societies are necessarily "political", because certain goods are inevitably scarce and values or interests are diverse (e.g. Berlin, 1969; Laclau & Mouffe, 1985).', 'Others disagree and argue that apolitical regimes have existed, in the sense that the social order was taken for granted. Some regard the kingdom of France in the Middle Ages as one (Denquin, 2023).'],
+        lh: 'Why the medieval kingdom of France is seen as apolitical',
+        list: ['The king\'s all-powerful position was seen as "divine", and therefore immutable rather than contingent.', 'Famines and other social problems were seen as fate or divine punishment.', 'The very idea of overthrowing or replacing the king was unthinkable.'],
+        key: 'But kings and royal families kept justifying their power, as the gisants of Saint-Denis show, so it was never entirely unchallenged.' },
+      { t: 'Could apolitical societies emerge in the future?',
+        p: ['Others argue that apolitical societies could emerge in the future.'],
+        list: ['Marx and Engels (1848) envisaged the utopia of a "classless society" after the overthrow of capitalism: classes and class conflict, and with them politics, would disappear.', 'According to Fukuyama\'s (1992) "end of history" thesis, liberal and democratic values were expected to prevail with the end of the Cold War.', 'Some liberal or libertarian management thinkers argue that a stateless society could be largely free of conflict: wealth can grow, so there is no inherent scarcity, and a firm\'s stakeholders have no fundamental conflicts of interest (e.g. Freeman & Phillips, 2002).'],
+        key: 'Marx and Engels, Fukuyama and some management thinkers imagine a world without politics.' },
+      { t: 'Where does politics end?',
+        p: ['The slides ask whether four activities are "political": distributing leaflets for a candidate in local elections, organizing with fellow employees to ask the management board for more flexible working hours, setting rules for sharing household duties and expenses in a shared student apartment, and challenging a rule imposed by parents within a family.', 'There is broad agreement on the five characteristics, but disagreement on the boundaries of politics. They can be drawn more or less broadly depending on (a) the institutions within which politics is thought to take place and (b) the intentions thought to guide it.'],
+        table: { head: ['Conception', 'Advantages', 'Risks'], rows: [
+          ['Narrow', 'Make it easier to define the boundaries of politics and to distinguish political science from other disciplines, such as sociology or economics.', 'Risk overlooking essential activities that challenge or renegotiate the rules of collective life.'],
+          ['Broad', 'Capture important activities that fall outside the scope of narrow conceptions.', 'Risk being so expansive that politics becomes all-encompassing and largely loses its meaning: "Politics is everywhere and everything is political!"']] },
+        key: 'Narrow conceptions give clear boundaries; broad ones capture more but risk losing meaning.' },
+      { t: 'The institutional scope of politics',
+        p: ['On the narrow conception, politics is limited to the activities of the state, or more specifically of government. On the broad conception, politics takes place both within state institutions and in civil society.', 'In everyday language we use "politics" in both ways: sometimes for government activities, sometimes more broadly, for example in "office politics".'],
+        table: { head: ['Conception', 'Author', 'Statement'], rows: [
+          ['Narrow', 'Wilson (1887)', '"Politics is state activity in things great and universal [while administration, on the other hand, is the activity of the state "in individual and small things"]."'],
+          ['Broad', 'Hay (2002)', '"the political should be defined in such a way as to encompass the entire sphere of the social"'],
+          ['Broad', 'Leftwich (1984)', '"politics is at the heart of all collective social activity, formal and informal, public and private, in all human groups, institutions and societies"']] },
+        key: 'Narrow: the state or government. Broad: the state and civil society.' },
+      { t: 'The intentions of political actors',
+        p: ['On the narrow conception, politics is limited to activities aimed at collective decisions believed to serve the interests of the political community as a whole, typically through consensus or at least compromise.', 'On the broad conception, politics may also disregard the common good and seek to resolve disputes by imposing one\'s own will and suppressing opposing views, sometimes even through violence.'],
+        table: { head: ['Conception', 'Author', 'Statement'], rows: [
+          ['Narrow', 'Crick (1962)', '"politics [is] a great and civilizing human activity"'],
+          ['Broad', 'Von Clausewitz (1832)', '"War is merely the continuation of politics with other means."']] },
+        key: 'Narrow: aiming at the common good. Broad: may also impose one\'s will, even through violence.' },
+      { t: 'A narrow conception based on intentions: Gauchet',
+        p: ['By reserving the term "political" for forms of engagement that consider society as a whole, Marcel Gauchet would deny this label to many unconventional forms of engagement that focus solely on promoting specific demands.'],
+        quote: { text: 'The term "depoliticization" is misleading. [...] Fundamentally, today\'s depoliticization reflects a change in the nature of citizenship. In its classical conception, citizenship meant adopting the perspective of society as a whole and developing an overall view of its desired direction. This comprehensive perspective has vanished. [...] people can be highly engaged without thinking politically, that is, without considering a coherent overall program.', by: 'Gauchet (2025)' },
+        key: 'For Gauchet, being engaged for a particular cause is not yet thinking politically.' },
+      { t: 'The broad conception adopted in this course',
+        p: ['The course adopts a broad conception of politics. It reflects the term\'s current use in political science: the growing use of "governance" shows that political processes extend beyond the activities of governments, and limiting politics to the common good would exclude forms of social mobilisation or activism (by businesses or consumers, for example) that contemporary political science studies.', 'Two cautions apply. States and governments remain central to politics even when it is understood broadly (see session 4). And the definition must not be overly inclusive: politics can arise anywhere, but this does not mean that everything is political.', 'A key criterion for telling political from non-political activities is whether power or authority is employed in trying to reach binding decisions that solve conflicts. Dahl (1991) adds that people experience many apolitical relationships, such as love, respect, dedication and shared beliefs.'],
+        quote: { text: 'Though all social relations may also be political relations, this does not imply that they are only political relations, nor that they can adequately be understood in such terms [...]. The political is [...] best seen as an aspect of the social [...]. Though politics may be everywhere, nothing is exhaustively political.', by: 'Hay (2002)' },
+        key: 'Politics can be everywhere, but nothing is only political.' },
+      { t: 'Politics, policy and polity',
+        p: ['In English, three related terms are commonly distinguished. In French, the first two are both translated "politique", and the third "communauté politique" or "État".'],
+        table: { head: ['Term', 'In short', 'Meaning'], rows: [
+          ['Politics', '"What is done"', 'The activities just defined, which aim to resolve conflicts of values or interests.'],
+          ['Policy', '"The output"', 'The most visible outcome of politics: a set of laws, a plan for action or guidelines to address certain issues, e.g. an immigration, social or education policy.'],
+          ['Polity', 'The "who" or the "where"', 'The political community to which policies apply, or the set of institutions in which policies are negotiated and developed (usually the state).']] },
+        key: 'Politics is the process, policy the output, polity the community or institutions.' },
+      { t: 'Political commentary and political science',
+        p: ['Political science is a social science discipline that studies politics: it analyses, explores and seeks to understand politics by adhering to the standards of plausibility, logic and empirical validity.', 'The slides ask how political science differs from political commentary, and contrast both with politics itself.'],
+        table: { head: ['Feature', 'Politics', 'Political commentary', 'Political science'], rows: [
+          ['Nature', 'A set of practices aimed at resolving conflicts of values or interests. Practical and concrete.', 'Interpretation of political events, often intended to inform or persuade. Drawing on evidence and arguments of varying rigour.', 'Scientific study of politics, aimed at furthering our understanding of it. Drawing on clearly defined concepts and rigorously established empirical facts.'],
+          ['Actors', 'Elected officials, government members, parties, citizens, businesses...', 'Journalists, editorial writers, columnists, influencers...', 'Academics, polling organisations, think tanks...'],
+          ['Example', 'Voting in local elections.', 'Providing an opinion on local election results or offering an immediate, intuitive interpretation of it.', 'Rigorously studying the voting behavior of a population segment.']] },
+        key: 'Commentary interprets to inform or persuade; political science studies with concepts and evidence.' },
+      { t: 'Two subdisciplines of political science',
+        p: ['Political science can be broadly divided into two subdisciplines.'],
+        table: { head: ['Subdiscipline', 'What it does'], rows: [
+          ['Political philosophy (or political theory)', 'Takes a conceptual approach: develops concepts and theories to deepen our understanding of what politics is about. Can be normative (what "should" be) or descriptive (what "is").'],
+          ['Empirical political science', 'Takes an empirical approach, focusing on data (factual evidence). Includes branches such as comparative politics, policy studies, political psychology or political sociology.']] },
+        key: 'Political philosophy works on concepts; empirical political science works on data.' },
+      { t: 'Two approaches in empirical political science',
+        p: ['Empirical political science mainly uses two approaches. The slides give an example of a hypothesis: "All else being equal, lower-income Americans are more supportive of a public healthcare coverage program (such as the one introduced under the Affordable Care Act, also known as Obamacare) than wealthier Americans."', 'They then ask which more fundamental assumption about human behavior might underpin this hypothesis, and what data a political scientist could collect to test it.'],
+        table: { head: ['Approach', 'Steps'], rows: [
+          ['Hypothetico-deductive reasoning', 'Formulating hypotheses (usually based on more fundamental assumptions about human behavior), then collecting data and testing these hypotheses.'],
+          ['Inductive reasoning', 'Empirical observation, then explanatory generalizations.']] },
+        key: 'Hypothetico-deductive: hypothesis first, then data. Inductive: observation first, then generalization.' },
+      { t: 'Case: the student protests on four front pages',
+        p: ['The course material includes the front pages of four French publications on the student protests, each shown in French and in an AI-powered translation. Each cover interprets the same movement in its own way.', 'These covers are examples of political commentary: they interpret political events, often to inform or persuade. A political scientist would instead study the movement with clearly defined concepts and rigorously established empirical facts.'],
+        table: { head: ['Publication', 'Cover line', 'What the cover stresses'], rows: [
+          ['L\'Humanité', '"Class act"', '450,000 marchers across France; students backed by their teachers and unions made the protest a success, despite intimidation and police violence.'],
+          ['Le Nouvel Obs', '"Youth awakening: political generation"', 'A young generation that is awakening politically.'],
+          ['Marianne', '"High school anger: he\'s playing with fire"', 'A politician accused of fanning the flames, with rioters and rising police violence: "a revolt out of control".'],
+          ['Le JDNews', '"The two Frances"', 'A country split in two, between those who love it and those who want to destroy it.']] },
+        key: 'Four covers, four interpretations: commentary frames events, political science studies them.' }
+    ] },
+  { id: 's4', n: 4, title: 'The fundamental concepts of political science', lead: 'State, government and nation, then power, authority and legitimacy: what each one means and how they differ.',
+    sections: [
+      { t: 'What does "France" refer to?',
+        p: ['The slides list six statements that use "France": it signed the Treaty of Rome in 1957 with five neighbouring countries; it wants to accelerate its rearmament; it must cut corporate taxes; it is vast and consists of a wide variety of territories; it is doing badly; it cannot be France without greatness. They ask what "France" refers to in each.', 'In everyday language, a country\'s name can have several meanings: a territory, a state, a government, a nation, all those who hold a particular passport, or even an ideal or abstract idea.', 'This ambiguity is not always a problem: using a country\'s name for its government or its people is often a linguistic shortcut whose meaning is clear from context. When analyzing politics, however, it is generally useful to distinguish the concepts of "state", "government" and "nation".'],
+        key: 'A country\'s name can mean territory, state, government, nation, passport holders or an ideal.' },
+      { t: 'Classic definitions of the state',
+        p: ['Three classic definitions are given.'],
+        table: { head: ['Author', 'Definition'], rows: [
+          ['Carré de Malberg (1921)', '"... a community of people settled in a specific territory and possessing an organization that gives the group, in its relations with its members, supreme power to act, command and coerce."'],
+          ['Max Weber (1918)', '"... the only human community that (successfully) claims the monopoly on the legitimate use of physical force within a given territory."'],
+          ['Sage Encyclopedia of Political Science (2011)', '"A state is a set of institutions and specialized personnel that regulates important aspects of the life of a territorially bounded population and extracts resources from that population through taxation. Its regulations are backed by force if necessary. It is recognized internationally as a state by other similarly constituted states."']] },
+        key: 'Weber: the state claims the monopoly on the legitimate use of physical force within a territory.' },
+      { t: 'The defining elements of a state',
+        p: ['The state understood in this way, the "sovereign state", gradually emerged in Europe in the 15th to 17th centuries.', 'However, the concept of sovereignty is not always useful for describing states\' political reality. The slides ask students to distinguish de jure sovereignty from de facto sovereignty.'],
+        lh: 'A state is...',
+        list: ['An ensemble of institutions, meaning organizations ("public bodies") employing specialized personnel.', 'Whose function is to manage public affairs, i.e. to regulate important aspects of life in society.', 'Tied to a particular territory and the population living there.', 'Sovereign: it holds the highest form of authority over this territory and population, that is, a monopoly on making and enforcing the law.', 'A legal entity recognized as a subject of international law.'],
+        key: 'A state: institutions, public affairs, territory and population, sovereignty, legal personality.' },
+      { t: 'Failed states',
+        p: ['The term "failed state" was first used in the 1990s to describe Somalia after the overthrow of its dictator Siad Barre. It has since been applied to a wide range of states, including Afghanistan, Haiti, Libya, Yemen, Mali and Myanmar.', 'It refers to a state that is recognized as sovereign but has been unable to maintain its sovereignty in practice: it has been unable to successfully claim a "monopoly on the legitimate use of physical force" within its borders.', 'The slides show a map of failed states according to the Fragile States Index in 2020 (Fund for Peace): a gradient scored out of 120, with Yemen and Somalia the most fragile.'],
+        lh: 'Essential state functions failed states generally cannot perform',
+        list: ['Controlling their territory or borders.', 'Collecting taxes.', 'Enforcing the law, ensuring domestic security and maintaining public order.', 'Maintaining critical infrastructure.'],
+        key: 'A failed state is recognized as sovereign but cannot exercise sovereignty in practice.' },
+      { t: 'Government',
+        p: ['In the broadest sense, to "govern" means to rule or exercise control over others: to make decisions about how others should behave and ensure that these decisions are followed. In this sense most social institutions or organizations have a form of "government": parents "govern" their children, teachers their classrooms, managers their workplace.', 'In politics, "government" usually has a narrower meaning: the state institutions whose aim is to organize and regulate collective action by making, implementing and interpreting laws. Often the term "Government", with a capital G, is used even more narrowly for the executive branch.'],
+        table: { head: ['Function', 'What it means'], rows: [
+          ['Legislative', 'Drafting and passing laws.'],
+          ['Executive', 'Implementing laws, as well as initiating laws, enacting law-like rules such as decrees, ensuring public security and directing state affairs.'],
+          ['Judicial', 'Interpreting and applying laws to settle disputes.']] },
+        key: 'In politics, government means the state institutions that make, implement and interpret laws.' },
+      { t: 'The nation',
+        p: ['A nation is a group of people who feel united with one another through shared characteristics with which they identify, such as ancestry, history, culture, religion or language, and who wish to live together.', 'The characteristics underpinning a sense of belonging vary, in nature and importance, from one nation to another and can change over time. The existence of a nation or its defining characteristics can be contested both from within and from outside.', 'Strictly speaking, a nation-state is a type of state whose population mostly shares the same nationality. States and nations do not always correspond perfectly: a state may contain several national communities, and a nation may be spread across several states or lack a state of its own.'],
+        key: 'A nation is a group who feel united by shared characteristics and wish to live together; it need not match a state.' },
+      { t: 'A nation is defined subjectively',
+        p: ['Heywood (2021) stresses that "nation" is often confused with "country" or "state": for example "nationality" is used for membership of a state, more properly called "citizenship", and the United Nations is an organization of states rather than of nations or peoples. A nation is a cultural entity, not necessarily linked to a particular territorial area. Nations may lack statehood because they are subjects of a foreign imperial power or are incorporated into multinational states such as the UK and the Soviet Union of old.'],
+        quote: { text: 'The cultural factors that define a nation are usually a common language, religion, traditions, historical consciousness and so on. These are objective characteristics but they do not in any sense provide a blueprint for deciding when a nation exists, and when it does not. [...] Ultimately, nations can only be defined subjectively, that is by a people\'s awareness of its nationality or what may be called their national consciousness. This consciousness clearly encompasses a sense of belonging or loyalty to a particular community, usually referred to as "patriotism" [...].', by: 'Heywood (2021)' },
+        key: 'Nations can only be defined subjectively, by a people\'s national consciousness.' },
+      { t: 'Nationalism',
+        p: ['The slides ask why we so often confuse "nation" and "state". Heywood (2021) explains that for over two hundred years the nation has been regarded as the proper unit of political rule: nationalism is, at heart, the doctrine that each nation is entitled to self-determination, so that the boundaries of the nation and of the state should coincide as far as possible. The idea of a "nation" gave a non-arbitrary basis for the boundaries of the state, and the nation-state came to be seen as the highest form of political organization.', 'Nationalism has redrawn the map of the world: from European nation-building in the nineteenth century, through the national liberation struggles after 1945, to the new nations after the collapse of communism and the fall of the Soviet Union. The slides illustrate how nations\' quest for statehood redrew the map of Europe, with the unification of Italy and of Germany, the dissolution of the Austro-Hungarian Empire and the emergence of new nation-states after the Second World War.'],
+        key: 'Nationalism: each nation is entitled to self-determination, so nation and state boundaries should coincide.' },
+      { t: 'How national consciousness emerges: Austria',
+        p: ['In 1918, after the collapse of the Austro-Hungarian Empire, most Austrians did not believe the newly created Republic of Austria would be viable, saw themselves as part of a wider German nation and wanted to join Germany. After the Second World War, national consciousness gradually increased, as regular surveys show (Bruckmüller & Diem, 2020).'],
+        table: { head: ['Year', '"The Austrians are a nation"', '"... are beginning to feel like a nation"', '"... are not a nation"'], rows: [
+          ['1956', '49%', 'n/a', '49%'],
+          ['1964', '47%', '23%', '15%'],
+          ['1970s (average)', '64%', '16%', '10%'],
+          ['1980s (average)', '74%', '17%', '7%'],
+          ['1990s (average)', '78%', '14%', '5%'],
+          ['2007', '82%', '8%', '7%']] },
+        key: 'In Austria, "a nation" rose from 49% in 1956 to 82% in 2007.' },
+      { t: 'What makes a nationality? Pew Research Center data',
+        p: ['Pew surveys show that the characteristics associated with a nationality vary across countries, across political positions and over time. The table gives the 2024 medians of people saying each trait is very or somewhat important for being truly of their nationality, with the U.S. figure.'],
+        lh: 'Other findings',
+        list: ['Publics agree on language and traditions but are more divided on birthplace and religion; the importance of religion varies widely from country to country.', 'Supporters of right-wing populist parties (AfD in Germany, Reform UK, the National Front in France) are more likely than non-supporters to see these criteria as important.', 'Birthplace is considered less important where international migrants make up a larger share of the population (correlation of -0.86).', 'Criteria for national belonging became less strict between 2016 and 2020, particularly in the UK and the U.S.'],
+        table: { head: ['Criterion', 'Median', 'U.S.'], rows: [
+          ['Speaking the most common language', '91%', '78%'],
+          ['Sharing customs and traditions', '81%', '71%'],
+          ['Having been born in the country', '58%', '50%'],
+          ['Being a member of the predominant religion', '42%', '37%']] },
+        key: 'What makes someone "truly" of a nationality varies by country, by politics and over time.' },
+      { t: 'South Tyrol: state, government and nation in one case',
+        p: ['The slides present the case of South Tyrol, with photographs and a map, to show the complex relationships between state, government and nation. They ask three questions.'],
+        list: ['In what ways did Italian nationalists and fascists attempt to establish and enforce the claim that South Tyrol legitimately belonged to Italy?', 'Which state does South Tyrol belong to today, and who governs it?', 'To which nation might South Tyroleans feel they belong?'],
+        key: 'The case separates three questions: which state, who governs, and which nation.' },
+      { t: 'Power: three interpretations',
+        p: ['Politics involves the exercise of power: "All politics is about power", and political science is often described as the study of power (Heywood, 2004).', 'The term "power" comes from the Latin verbs posse or potere, "to be able to", and implies the ability to exert force on something or someone. Scholars disagree on which meaning is the most essential, and tend to favour one of them (without necessarily making it explicit).'],
+        table: { head: ['Interpretation', 'Meaning'], rows: [
+          ['Power-over', 'The ability to influence, or even control, others\' behavior; it implies an asymmetrical relationship between two or more actors.'],
+          ['Power-with', 'A group\'s ability to act together to achieve collective outcomes (Mary Parker Follett; close to Hannah Arendt\'s "concerted power").'],
+          ['Power-to', 'An actor\'s ability to achieve certain outcomes or produce desired effects (Hanna Pitkin; close to Peter Morris\'s understanding of power).']] },
+        key: 'Power-over: control of others. Power-with: acting together. Power-to: achieving outcomes.' },
+      { t: 'Power-over: Dahl and Lukes',
+        p: ['Robert Dahl conceives of power as power-over. Steven Lukes builds on and refines this: A exercises power over B when A affects B in a manner contrary to B\'s interests. For Lukes, power is the (conscious or unconscious) ability of individual or collective actors to control others on issues where interests diverge. In the 2005 edition of his book, Lukes acknowledged that his definition was too restrictive and that power can also be exercised in others\' interests.', 'Lukes distinguishes three dimensions (or "faces") of power. The slides illustrate them with a company\'s management power over its employees.'],
+        table: { head: ['Dimension', 'Meaning', 'Management example'], rows: [
+          ['Decision-making power', 'The ability to impact a decision that will subsequently bind others.', 'Enact a policy allowing an employee\'s working hours to be changed at short notice.'],
+          ['Agenda-setting power', 'The ability to control the terms of a discussion to exclude options that would serve others\' interests ("non-decision-making", Bachrach & Baratz, 1962).', 'Open negotiations on how to distribute short-notice changes while excluding any discussion of notice periods or the right to refuse.'],
+          ['Ideological power', 'The ability to control others\' perceptions and desires so that they want things contrary to their interests.', 'Promote a discourse linking availability to professional worth, so employees see wanting stable hours as a lack of ambition.']] },
+        quote: { text: 'A has power over B to the extent that he can get B to do something that B would not otherwise do.', by: 'Dahl (1957)' },
+        key: 'Lukes: power-over has three faces, decision-making, agenda-setting and ideological.' },
+      { t: 'Authority: a term with several meanings',
+        p: ['The slides note that there is a lot of talk in France about a "crisis of authority". Like "power", "authority" has several meanings. It can refer to a state body given legal decision-making powers ("the tax authorities"), to a high-ranking person or someone whose knowledge is widely recognised ("Lukes is an authority in political science"), or it is used more or less as a synonym of power-over.', 'It can also refer to a particular form of power-over that Hannah Arendt and Max Weber sought to characterize. Arendt distinguishes authority from coercion and from persuasion.'],
+        quote: { text: 'Since authority always demands obedience; it is commonly mistaken for some form of power or violence. Yet authority precludes the use of external means of coercion; where force is used, authority has failed. Authority, on the other hand, is incompatible with persuasion, which presupposes equality and works through a process of argumentation. Where arguments are used, authority is left in abeyance. [...] If authority is to be defined at all, then, it must be in contradiction to both coercion by force and persuasion through arguments.', by: 'Arendt (1954)' },
+        key: 'For Arendt, authority is neither coercion by force nor persuasion by arguments.' },
+      { t: 'Arendt and the "crisis of authority"',
+        p: ['For Arendt, authority is closely linked to religion and tradition. As religion and traditions have receded in the modern world, we have lost our sense of "what authority really is": a "crisis of authority". She says it has spread even to "prepolitical" areas such as child-rearing and education.', 'The slides ask for evidence. In France, the share of people saying it came very naturally to their father to exercise authority falls with each younger age group, from 52% among the oldest to 20% among 18-24 year olds (Ifop, in Fourquet & Rabinovitch, 2026). In the United States, Gallup\'s average confidence in core institutions fell from about 48% around 1979 to 27% in 2026.', 'These findings do not conclusively establish a general decline in authority as a form of power-over distinct from coercion and persuasion. Whether we approve of a "crisis of authority" generally depends on our ideological leanings: liberalism and conservatism take very different views of authority and the traditions on which it may rest (sessions 5 to 9).'],
+        quote: { text: '[...] authority has vanished from the modern world. [...] The most significant symptom of the crisis, indicating its depth and seriousness, is that it has spread to such prepolitical areas as child-rearing and education, where authority in the widest sense has always been accepted as a natural necessity [...]. Practically as well as theoretically, we are no longer in a position to know what authority really is.', by: 'Arendt (1954)' },
+        key: 'Trust in authority figures has declined, but this does not prove a decline of authority itself.' },
+      { t: 'Weber: power and the three kinds of authority',
+        p: ['Like Dahl and Lukes after him, Max Weber understood power as power-over: the probability that one actor in a social relationship will be in a position to carry out his own will despite resistance (Weber, 1921).', 'Along with coercion (the threat of violence or economic sanctions) and discipline (automatic obedience), authority (Herrschaft, sometimes translated as domination) is one of the three main sources of power. Every genuine form of authority "implies a minimum of voluntary compliance", so authority is a form of exercising power that is regarded as legitimate by those subject to it.'],
+        table: { head: ['Kind of authority', 'Based on', 'Example'], rows: [
+          ['Traditional', 'Fixed and unquestioned "customs" or "traditions".', 'The authority of "village elders" in tribal societies.'],
+          ['Charismatic', 'An individual\'s personality, their supposedly innate "charisma" (a "gift of grace").', 'The authority of religious prophets or fascist leaders.'],
+          ['Rational-legal (bureaucratic)', 'The formal powers that the law grants to certain offices.', 'The authority of a state minister.']] },
+        key: 'Weber: traditional, charismatic and rational-legal authority.' },
+      { t: 'Legitimacy: authority as legitimate power',
+        p: ['In sum, for Arendt and Weber, authority is legitimate power. Legitimacy refers to the "rightfulness" (actual or perceived) of something: a power, a rule, a government, a political officeholder.', 'Political theorists propose different foundations for it. For Aristotle, a ruler is legitimate when governing in the interest of the broader community. For David Beetham, power is legitimate if it meets three conditions: it follows the established rules (legal or tacit) that underpin and limit it; these rules rest on beliefs shared by rulers and ruled; and there is evidence of the consent of the ruled (such as a voting majority in a democracy).', 'Legitimacy can be strengthened through processes of legitimation, or weakened through processes of delegitimation. Government systems such as democracies can face legitimation crises (Habermas, 1975). The slides close by asking whether legitimacy is the same thing as legality.'],
+        key: 'Authority is legitimate power; legitimacy is the actual or perceived rightfulness of a power.' }
     ] }
 ];
 
@@ -1496,7 +1889,87 @@ const FLASH = [
   ['s2', 'Hollande 2012 example', 'His promise to "reverse the unemployment trend": a possible case of insufficient strategic ambiguity.'],
   ['s2', 'Risks of clarity', 'Alienating voters or partners, closing off future options, and accusations of inconsistency or failure to keep promises.'],
   ['s2', 'Risks of ambiguity', 'Confusing voters or partners, accusations of gobbledygook, and suspicion of hidden intentions.'],
-  ['s2', 'Viennot (2020) on Trump', 'No doublespeak: he says everything he thinks, which breaks with polished discourse and gobbledygook.']
+  ['s2', 'Viennot (2020) on Trump', 'No doublespeak: he says everything he thinks, which breaks with polished discourse and gobbledygook.'],
+  ['s3', 'Origin of the word "politics"', 'It is of ancient Greek origin, like "tyranny", "monarchy", "oligarchy", "aristocracy" and "democracy".'],
+  ['s3', 'Two developments behind the birth of politics in Greece', 'A new way of living together, the polis (8th century BC), and a new way of thinking, philosophía (6th century BC).'],
+  ['s3', 'The three meanings of polis', 'A built city (and its surrounding area), its inhabitants as a community, and the way that community organizes itself (a polity or state): hence "city-state".'],
+  ['s3', 'Zoon politikon', 'Aristotle\'s definition of the human being as a "political animal", since taking part in the life of the polis was a noble duty of citizens.'],
+  ['s3', 'Philosophía', 'The "love of wisdom": free inquiry into the foundations of all things (Socrates, Plato, Aristotle).'],
+  ['s3', 'Founding text of political philosophy', 'Aristotle\'s Politics (Politikḗ), "the affairs of the polis"; Plato pre-figured it in The Republic.'],
+  ['s3', 'Aristotle: ethos versus physis (Gadamer, 2007)', 'Human affairs (ethos) are not governed by the laws of nature (physis): they are institutions and behaviors that are mutable, so they are contingent.'],
+  ['s3', 'Lasswell (1936) on politics', '"Who gets what, when, how."'],
+  ['s3', 'Crick (1962) on politics', 'The activity by which differing interests within a given unit of rule are conciliated.'],
+  ['s3', 'Dicophilo (2025) on politics', 'The art of acquiring, exercising and maintaining power in institutions governing collective life, particularly in the state.'],
+  ['s3', 'Sleat (2013) on politics', 'It arises from disagreement about what should be done where a binding decision is needed, and is also the response to that conflict.'],
+  ['s3', 'Five characteristics of politics', 'Human activities; social; born of divergent views or interests; aiming at binding decisions; involving the exercise of power or authority.'],
+  ['s3', 'Conditions for politics to exist', 'The social order is seen as contingent, and there are conflicting goals or interests.'],
+  ['s3', 'Heywood (2004): where is politics absent?', 'Where spontaneous agreement or natural harmony occurs, politics cannot be found.'],
+  ['s3', 'Why politics may be inevitable (Berlin, 1969; Laclau & Mouffe, 1985)', 'Certain goods are inevitably scarce and values or interests are diverse in every society.'],
+  ['s3', 'Medieval France as an apolitical regime (Denquin, 2023)', 'The king was seen as divine and immutable, famines as fate or punishment, and overthrowing him as unthinkable.'],
+  ['s3', 'Qualification of the medieval France view', 'Kings and royal families sought to justify and legitimise their power (for instance the gisants of Saint-Denis), so it was never entirely unchallenged.'],
+  ['s3', 'Marx and Engels (1848) on a future without politics', 'A "classless society" after capitalism\'s overthrow: with no classes or class conflict, politics would disappear.'],
+  ['s3', 'Fukuyama (1992)', 'The "end of history" thesis: liberal and democratic values were expected to prevail with the end of the Cold War.'],
+  ['s3', 'Freeman & Phillips (2002)', 'Liberal or libertarian management thinkers: no inherent scarcity and no fundamental conflicts among a firm\'s stakeholders, so a stateless society could be largely free of conflict.'],
+  ['s3', 'Two things that draw the boundaries of politics', 'The institutions within which it is thought to take place, and the intentions thought to guide it.'],
+  ['s3', 'Narrow conceptions of politics: pros and cons', 'They make its boundaries easier to define and separate political science from sociology or economics, but risk overlooking activities that renegotiate the rules of collective life.'],
+  ['s3', 'Broad conceptions of politics: pros and cons', 'They capture important activities outside narrow conceptions, but risk becoming all-encompassing: "Politics is everywhere and everything is political!"'],
+  ['s3', 'Institutional scope: narrow versus broad', 'Narrow: only the state, or more specifically government. Broad: both state institutions and civil society.'],
+  ['s3', 'Wilson (1887)', 'Narrow view: politics is state activity in things "great and universal", while administration is the state\'s activity in "individual and small things".'],
+  ['s3', 'Hay (2002) and Leftwich (1984) on the scope of politics', 'Broad views: the political encompasses the entire sphere of the social; politics is at the heart of all collective social activity, formal and informal, public and private.'],
+  ['s3', 'Intentions: narrow versus broad', 'Narrow: aiming at decisions serving the whole community (consensus or compromise). Broad: may also disregard the common good and impose one\'s will, even by violence.'],
+  ['s3', 'Crick (1962) versus Von Clausewitz (1832)', 'Crick: politics is "a great and civilizing human activity" (narrow). Von Clausewitz: "War is merely the continuation of politics with other means" (broad).'],
+  ['s3', 'Gauchet (2025) on depoliticization', 'Citizenship once meant taking the perspective of society as a whole; today people can be highly engaged for particular causes without thinking politically.'],
+  ['s3', 'Why this course adopts a broad conception', 'It reflects current use in political science (e.g. "governance" goes beyond governments) and includes mobilisation by businesses or consumers; but states and governments stay central and not everything is political.'],
+  ['s3', 'Key criterion to tell political from non-political activities', 'Whether power or authority is employed in trying to reach binding decisions that solve conflicts.'],
+  ['s3', 'Hay (2002) and Dahl (1991): limits of the political', 'Politics may be everywhere but nothing is exhaustively political (Hay); people also have apolitical relationships such as love, respect and shared beliefs (Dahl).'],
+  ['s3', 'Politics, policy and polity', 'Politics: "what is done" (activities resolving conflicts). Policy: "the output" (laws, plans, guidelines). Polity: the "who" or "where" (the political community or institutions, usually the state).'],
+  ['s3', 'Political commentary', 'Interpretation of political events, often meant to inform or persuade, with evidence and arguments of varying rigour; done by journalists, editorial writers, columnists, influencers.'],
+  ['s3', 'Political science', 'The scientific study of politics, using clearly defined concepts and rigorously established empirical facts; done by academics, polling organisations, think tanks.'],
+  ['s3', 'Commentary or science? Voting example', 'Giving an immediate, intuitive opinion on local election results is commentary; rigorously studying a population segment\'s voting behavior is political science.'],
+  ['s3', 'Two subdisciplines of political science', 'Political philosophy (conceptual; normative, about what "should" be, or descriptive) and empirical political science (data; comparative politics, policy studies, political psychology, political sociology).'],
+  ['s3', 'Two approaches in empirical political science', 'Hypothetico-deductive reasoning (hypotheses, then data to test them) and inductive reasoning (observation, then explanatory generalizations).'],
+  ['s3', 'Example of a hypothesis (session 3)', 'All else being equal, lower-income Americans support a public healthcare coverage program (Obamacare) more than wealthier Americans.'],
+  ['s3', 'Student protests front pages: what kind of activity?', 'Political commentary: each cover interprets the same events (L\'Humanité "Class act", Marianne "He\'s playing with fire", Le JDNews "The two Frances"), to inform or persuade.'],
+  ['s4', 'Meanings of a country\'s name in everyday language', 'A territory, a state, a government, a nation, all passport holders, or even an ideal or abstract idea.'],
+  ['s4', 'Carré de Malberg (1921): the state', 'A community of people settled in a specific territory with an organization that gives the group supreme power to act, command and coerce.'],
+  ['s4', 'Max Weber (1918): the state', 'The only human community that (successfully) claims the monopoly on the legitimate use of physical force within a given territory.'],
+  ['s4', 'Sage Encyclopedia (2011): the state', 'Institutions and specialized personnel that regulate a territorially bounded population, extract resources through taxation, back rules by force and are recognized internationally.'],
+  ['s4', 'Defining elements of a state', 'Institutions with specialized personnel, managing public affairs, tied to a territory and population, sovereign, and a legal entity recognized in international law.'],
+  ['s4', 'Sovereignty', 'The highest form of authority over a territory and population: a monopoly on making and enforcing the law.'],
+  ['s4', 'De jure versus de facto sovereignty', 'The slides distinguish them because sovereignty is not always a useful description of a state\'s political reality; a failed state is sovereign on paper but not in practice.'],
+  ['s4', 'Failed state', 'A state recognized as sovereign that has been unable to maintain its sovereignty in practice, i.e. to claim the monopoly on legitimate physical force within its borders.'],
+  ['s4', 'First "failed state" and examples', 'Somalia after the fall of Siad Barre (1990s); later Afghanistan, Haiti, Libya, Yemen, Mali, Myanmar.'],
+  ['s4', 'Essential state functions that failed states cannot perform', 'Controlling territory and borders, collecting taxes, enforcing the law, ensuring security and public order, maintaining critical infrastructure.'],
+  ['s4', 'To govern, in the broadest sense', 'To rule or control others: decide how they should behave and ensure it is followed (parents, teachers, managers).'],
+  ['s4', 'Government in politics', 'The state institutions that organize and regulate collective action by making, implementing and interpreting laws.'],
+  ['s4', 'Three functions of government', 'Legislative (drafting and passing laws), executive (implementing laws, decrees, security) and judicial (interpreting and applying laws to settle disputes).'],
+  ['s4', '"Government" with a capital G', 'Used even more narrowly, for the executive branch.'],
+  ['s4', 'Nation', 'A group who feel united by shared characteristics they identify with (ancestry, history, culture, religion, language) and who wish to live together.'],
+  ['s4', 'Nation-state', 'A type of state whose population mostly shares the same nationality.'],
+  ['s4', 'States and nations: do they always match?', 'No: a state may contain several national communities, and a nation may be spread across several states or lack a state.'],
+  ['s4', 'Heywood (2021): how can a nation be defined?', 'Only subjectively, by a people\'s awareness of its nationality (national consciousness), with a sense of belonging or loyalty called patriotism.'],
+  ['s4', 'Nationality versus citizenship (Heywood, 2021)', '"Nationality" is often used for membership of a state, which is more properly "citizenship"; the United Nations is an organization of states, not nations.'],
+  ['s4', 'Nationalism', 'The doctrine that each nation is entitled to self-determination, so that the boundaries of the nation and the state should coincide as far as possible.'],
+  ['s4', 'Austrians who said "the Austrians are a nation": 1956 and 2007', '49% in 1956, 82% in 2007: national consciousness gradually increased after the Second World War.'],
+  ['s4', 'Pew 2024: most agreed criteria for nationality', 'Speaking the most common language (median 91%) and sharing customs and traditions (81%).'],
+  ['s4', 'Pew 2024: most divisive criteria for nationality', 'Birthplace (median 58%) and being a member of the predominant religion (42%).'],
+  ['s4', 'Pew: migrants and the importance of birthplace', 'Birthplace is considered less important where international migrants are a larger share of the population (correlation -0.86).'],
+  ['s4', 'Power: etymology and basic idea', 'From the Latin posse or potere, "to be able to": the ability to exert force on something or someone.'],
+  ['s4', 'Power-over', 'The ability to influence or control others\' behavior, implying an asymmetrical relationship (Dahl, Lukes, Weber).'],
+  ['s4', 'Power-with and power-to', 'Power-with: a group acting together for collective outcomes (Follett, Arendt). Power-to: an actor\'s ability to achieve outcomes (Pitkin, Morris).'],
+  ['s4', 'Dahl (1957) on power', 'A has power over B to the extent that he can get B to do something B would not otherwise do.'],
+  ['s4', 'Lukes (1974) on power', 'A exercises power over B when A affects B in a manner contrary to B\'s interests (in 2005 Lukes admitted power can also serve others\' interests).'],
+  ['s4', 'Lukes\'s three dimensions of power', 'Decision-making power, agenda-setting power ("non-decision-making", Bachrach & Baratz) and ideological power.'],
+  ['s4', 'Meanings of "authority"', 'A state body with legal powers, a high-ranking or recognised expert person, a synonym of power-over, or a particular form of power-over (Arendt, Weber).'],
+  ['s4', 'Arendt (1954): authority versus coercion and persuasion', 'Authority excludes coercion (where force is used, authority has failed) and is incompatible with persuasion (arguments presuppose equality); it is hierarchical.'],
+  ['s4', 'Arendt\'s "crisis of authority"', 'Religion and tradition have receded, so we have lost our sense of what authority is; the crisis reaches prepolitical areas such as child-rearing and education.'],
+  ['s4', 'Evidence for a crisis of authority, and its limit', 'Trust in family, religious or state figures has fallen (Ifop, Gallup), but this does not conclusively prove a general decline of authority as distinct from coercion and persuasion.'],
+  ['s4', 'Weber: sources of power', 'Coercion (threat of violence or economic sanctions), discipline (automatic obedience) and authority (Herrschaft, domination).'],
+  ['s4', 'Weber: authority and voluntary compliance', 'Every genuine form of authority implies a minimum of voluntary compliance: it is power regarded as legitimate by those subject to it.'],
+  ['s4', 'Weber\'s three kinds of authority', 'Traditional (customs; village elders), charismatic (personality; prophets, fascist leaders) and rational-legal (formal powers of offices; a minister).'],
+  ['s4', 'Legitimacy', 'The "rightfulness" (actual or perceived) of a power, a rule, a government or a political officeholder.'],
+  ['s4', 'Aristotle on legitimacy', 'A ruler is legitimate when governing in the interest of the broader community.'],
+  ['s4', 'Beetham\'s three conditions of legitimate power', 'It follows established rules; the rules rest on beliefs shared by rulers and ruled; there is evidence of the ruled\'s consent (e.g. a voting majority).']
 ];
 
 const QUIZ = [
@@ -1560,7 +2033,67 @@ const QUIZ = [
   ['s2', 'According to Frankfurt (1988), why are politicians sometimes vague?', 'They are pressured to voice opinions on topics outside their expertise.', 'They are trained to avoid all media interviews.', 'They are afraid of being corrected by their opponents.', 'They believe voters prefer short and clear statements.', 'The slide gives Frankfurt for the pressure to comment on topics outside politicians\' area of expertise.'],
   ['s2', 'What does Fairclough (2013) explain about politicians\' vague language?', 'They are used to the discursive conventions of professional politics.', 'They choose vague words to hide corrupt intentions.', 'They apply a strategy designed to confuse the media.', 'They copy the bluntness of populist leaders.', 'The slide says politicians are accustomed to the discursive conventions common in professional politics.'],
   ['s2', 'What is a risk of ambiguity in political communication?', 'Raising suspicion of having hidden intentions.', 'Closing off possible political options for the future.', 'Alienating part of the potential electorate.', 'Accusations of failure to keep promises.', 'The table lists suspicion of hidden intentions, confusion and accusations of gobbledygook as risks of ambiguity; the others are risks of clarity.'],
-  ['s2', 'How does Viennot (2020) describe Donald Trump\'s way of speaking?', 'No doublespeak: he says everything he thinks, breaking with gobbledygook.', 'Heavy doublespeak: he hides his thoughts behind euphemisms.', 'Traditional discourse: he follows the polished conventions of politics.', 'Strategic ambiguity: he pleases both sides to keep civil peace.', 'Viennot says Trump pulls no punches and does not follow the conventions of traditional political discourse.']
+  ['s2', 'How does Viennot (2020) describe Donald Trump\'s way of speaking?', 'No doublespeak: he says everything he thinks, breaking with gobbledygook.', 'Heavy doublespeak: he hides his thoughts behind euphemisms.', 'Traditional discourse: he follows the polished conventions of politics.', 'Strategic ambiguity: he pleases both sides to keep civil peace.', 'Viennot says Trump pulls no punches and does not follow the conventions of traditional political discourse.'],
+  ['s3', 'Which two developments combined to produce the notion of politics in ancient Greece?', 'The polis, a new way of living together, and philosophía, a new way of thinking.', 'The Roman Republic and Christian theology.', 'The invention of writing and of the first written laws.', 'Absolute monarchy and the rise of nation-states.', 'The slides name the polis (from the 8th century BC) and philosophía (around the 6th century BC).'],
+  ['s3', 'Which of these is NOT one of the three meanings of polis?', 'A group of foreign traders allowed to live in the city.', 'A built city and sometimes its surrounding area.', 'The city\'s inhabitants, a community united by belonging and loyalty.', 'The way the community organized itself and chose to live together.', 'A polis was a city, its community of inhabitants and their way of organizing life together.'],
+  ['s3', 'Why did Aristotle define the human being as a "zoon politikon"?', 'Taking part in public life was an important duty of citizens, and contributing to the good of the polis a noble pursuit.', 'Humans are the only animals that vote in elections.', 'Humans are naturally violent and need a ruler.', 'Humans obey the laws of nature like any other animal.', 'The slides link the formula to the value placed on participation in the polis.'],
+  ['s3', 'Which text is generally considered the founding text of political philosophy?', 'Aristotle\'s Politics (Politikḗ).', 'Plato\'s The Republic.', 'Marx and Engels\' Manifesto.', 'Fukuyama\'s The End of History.', 'Plato pre-figured political philosophy in The Republic, but Aristotle\'s Politics is the founding text.'],
+  ['s3', 'According to Gadamer (2007), how does Aristotle see the realm of human affairs (ethos)?', 'As a sphere where the laws of nature do not operate, made of mutable human institutions and behaviors.', 'As a sphere governed by the same laws as physis.', 'As a sphere of lawlessness with no institutions.', 'As a sphere fixed by divine decree.', 'The quotation says ethos differs from physis: not lawless, but made of mutable institutions and modes of behavior.'],
+  ['s3', 'Who defined politics as "who gets what, when, how"?', 'Lasswell (1936)', 'Crick (1962)', 'Sleat (2013)', 'Dicophilo (2025)', 'The slide attributes this definition to Lasswell (1936).'],
+  ['s3', 'For Sleat (2013), why does politics arise?', 'Because we disagree about what should be done where a commonly binding decision is felt to be required.', 'Because some people are born to rule others.', 'Because natural harmony makes decisions unnecessary.', 'Because the state needs to collect taxes.', 'In the quotation, politics arises from disagreement and is also the response to it.'],
+  ['s3', 'Which of these is one of the five characteristics of politics?', 'Its aim is to reach binding decisions that resolve (however provisionally) differences of opinions, values or interests.', 'It takes place only inside state institutions.', 'It requires a vote among all members of the community.', 'It always leads to consensus.', 'The fourth characteristic is the aim of reaching binding decisions; the decisions are provisional and imperfect.'],
+  ['s3', 'Why do some thinkers (Berlin, 1969; Laclau & Mouffe, 1985) see all societies as necessarily "political"?', 'Because certain goods are inevitably scarce and values or interests are diverse.', 'Because all societies have a king.', 'Because every society has a written constitution.', 'Because wealth cannot grow.', 'The slides give scarcity of goods and diversity of values or interests.'],
+  ['s3', 'Why do some authors (Denquin, 2023) regard the medieval kingdom of France as an apolitical regime?', 'The social order was taken for granted: the king\'s position was seen as divine and replacing him was unthinkable.', 'Because France had no king at the time.', 'Because citizens voted on every royal decision.', 'Because there were no social problems such as famines.', 'The king\'s power seemed divine and immutable, and problems were seen as fate or divine punishment.'],
+  ['s3', 'What qualifies the view that medieval France was apolitical?', 'Kings and royal families sought to justify and legitimise their power, so it was never entirely unchallenged.', 'Kings were elected by their subjects.', 'The king\'s power was limited by a written constitution.', 'Famines were blamed on the government.', 'The slides use the gisants of Saint-Denis as an example of how the king\'s power was legitimized.'],
+  ['s3', 'Which thinkers envisaged a future society without politics?', 'Marx and Engels (1848), with a classless society after capitalism.', 'Aristotle, with the polis.', 'Von Clausewitz, with permanent war.', 'Wilson, with the separation of politics and administration.', 'Marx and Engels imagined that classes, class conflict and with them politics would disappear.'],
+  ['s3', 'What did Fukuyama\'s (1992) "end of history" thesis expect?', 'That liberal and democratic values would prevail with the end of the Cold War.', 'That class conflict would end after capitalism\'s overthrow.', 'That nation-states would disappear.', 'That war would become the main form of politics.', 'The slide ties the thesis to liberal and democratic values prevailing after the Cold War.'],
+  ['s3', 'What do some liberal or libertarian management thinkers (Freeman & Phillips, 2002) argue?', 'That wealth can grow and a firm\'s stakeholders have no fundamental conflicts of interest, so a stateless society could be largely free of conflict.', 'That firms must be governed by the state.', 'That scarcity makes conflict between stakeholders unavoidable.', 'That politics is the same as management.', 'Their view rests on the absence of inherent scarcity and of fundamental conflicts of interest.'],
+  ['s3', 'On which two things do the boundaries of politics depend, according to the slides?', 'The institutions within which politics takes place and the intentions guiding it.', 'The size of the population and the age of the state.', 'The number of elections and the number of parties.', 'The language and the religion of the community.', 'The slides name the institutional scope (a) and the intentions of political actors (b).'],
+  ['s3', 'What is the main advantage of a narrow conception of politics?', 'It makes the boundaries of politics easier to define and distinguishes political science from sociology or economics.', 'It captures activities outside state institutions.', 'It includes violent ways of imposing one\'s will.', 'It makes everything political.', 'The slide lists clearer boundaries as the plus, and overlooking essential activities as the minus.'],
+  ['s3', 'What is the main risk of a broad conception of politics?', 'Becoming so expansive that politics is all-encompassing and loses its meaning.', 'Overlooking activities that renegotiate the rules of collective life.', 'Confusing political science with sociology.', 'Excluding civil society from politics.', 'The slide warns of "Politics is everywhere and everything is political!"'],
+  ['s3', 'Which statement describes the NARROW institutional conception of politics?', 'Politics is limited to the activities of the state, or more specifically of government.', 'Politics takes place within both state institutions and civil society.', 'Politics is present in all human groups, formal and informal.', 'Politics is limited to activities that serve no one\'s interests.', 'Wilson (1887) is the example of the narrow view; Hay and Leftwich illustrate the broad one.'],
+  ['s3', 'Which statement fits the BROAD conception based on intentions?', 'Politics may also disregard the common good and impose one\'s will, sometimes through violence.', 'Politics aims only at consensus or compromise serving the whole community.', 'Politics is limited to government activities.', 'Politics is a great and civilizing human activity.', 'Von Clausewitz (1832) is the slide\'s example: war is the continuation of politics with other means.'],
+  ['s3', 'Why would Marcel Gauchet deny the label "political" to many unconventional forms of engagement?', 'Because they focus on particular demands without considering society as a whole.', 'Because they take place outside elections.', 'Because they are always violent.', 'Because they involve too many citizens.', 'For Gauchet, one can be highly engaged without thinking politically, that is, without an overall program.'],
+  ['s3', 'Which conception of politics does the course adopt?', 'A broad one, while avoiding an overly inclusive definition: not everything is political.', 'A narrow one, limited to government activities.', 'A narrow one, limited to activities serving the common good.', 'A broad one, in which everything is political.', 'The course adopts a broad conception, but states and governments stay central and not everything is political.'],
+  ['s3', 'According to the course, what is a key criterion to distinguish political from non-political activities?', 'Whether power or authority is used in trying to reach binding decisions to solve conflicts.', 'Whether the activity takes place in a government building.', 'Whether the activity involves an election.', 'Whether the activity serves the common good.', 'The slides give the use of power or authority to reach binding decisions as the criterion.'],
+  ['s3', 'In the distinction between politics, policy and polity, what does "policy" refer to?', 'The most visible outcome of politics: laws, a plan for action or guidelines, such as an immigration policy.', 'The activities that resolve conflicts of values or interests.', 'The political community to which decisions apply.', 'The set of political parties of a country.', 'Policy is "the output"; politics is "what is done" and polity the "who" or "where".'],
+  ['s3', 'How does political commentary differ from political science?', 'Commentary interprets events, often to inform or persuade, with evidence of varying rigour; political science draws on clear concepts and rigorously established facts.', 'Commentary is done by academics; political science is done by journalists.', 'Commentary is a set of practices resolving conflicts; political science is voting.', 'There is no difference: both give opinions on elections.', 'The table contrasts the nature, actors and example of politics, commentary and political science.'],
+  ['s3', 'Which is an example of political science rather than political commentary?', 'Rigorously studying the voting behavior of a population segment.', 'Giving an immediate, intuitive interpretation of local election results.', 'Voting in local elections.', 'Writing an editorial that supports a party.', 'The slide gives the rigorous study of a segment\'s voting behavior as the science example.'],
+  ['s3', 'Political science is divided into two subdisciplines. Which pair is correct?', 'Political philosophy (or theory) and empirical political science.', 'Comparative politics and policy studies.', 'Political sociology and political psychology.', 'Normative theory and political commentary.', 'Comparative politics, policy studies, political psychology and political sociology are branches of empirical political science.'],
+  ['s3', 'What is inductive reasoning in empirical political science?', 'Starting from empirical observation to reach explanatory generalizations.', 'Formulating hypotheses from fundamental assumptions, then testing them with data.', 'Developing concepts without using any data.', 'Interpreting events to persuade readers.', 'The slide pairs inductive reasoning with empirical observation and explanatory generalizations.'],
+  ['s3', '"All else being equal, lower-income Americans are more supportive of a public healthcare program than wealthier Americans." What is this statement?', 'A hypothesis that a political scientist can test by collecting data.', 'A political commentary meant to persuade voters.', 'A definition of politics.', 'A conclusion already established by Obamacare.', 'The slide offers it as an example of a hypothesis, asking which data could test it.'],
+  ['s3', 'The four front pages on the student protests (L\'Humanité, Le Nouvel Obs, Marianne, Le JDNews) are best described as...', 'Political commentary: interpretations of the same events, often meant to inform or persuade.', 'Political science: rigorous studies of the protests using established data.', 'Policy: laws adopted in response to the protests.', 'Polity: the institutions in which the protests are negotiated.', 'Journalists and editorial writers produce commentary, which interprets events rather than studying them with defined concepts and rigorous facts.'],
+  ['s3', 'Which front page carries the cover line "Class act" and the figure of 450,000 marchers?', 'L\'Humanité', 'Marianne', 'Le Nouvel Obs', 'Le JDNews', 'L\'Humanité says 450,000 people marched across France and that students, backed by teachers and unions, made their protest a success.'],
+  ['s4', 'In everyday language, which of these can a country\'s name such as "France" refer to?', 'A territory, a state, a government, a nation, all passport holders or an abstract ideal.', 'Only the state.', 'Only the territory and the nation.', 'Only the government in office.', 'The slides list several meanings, which is why politics analysis needs more precise vocabulary.'],
+  ['s4', 'According to Max Weber (1918), what defines the state?', 'The monopoly on the legitimate use of physical force within a given territory.', 'A common language and a shared history.', 'The majority vote of its citizens.', 'A written constitution.', 'Weber\'s definition of the state is the successful claim to a monopoly on legitimate physical force.'],
+  ['s4', 'Which element is NOT among the defining elements of a state?', 'A population who share the same ancestry, culture and language.', 'Institutions employing specialized personnel.', 'Sovereignty over a territory and its population.', 'Recognition as a subject of international law.', 'A shared culture is a feature of the nation, not a defining element of the state.'],
+  ['s4', 'What does it mean for a state to be sovereign?', 'It holds the highest form of authority over its territory and population: a monopoly on making and enforcing the law.', 'It is governed by a monarch.', 'It has no relations with other states.', 'Its population shares one nationality.', 'The slides define sovereignty as the highest authority, including the monopoly on making and enforcing law.'],
+  ['s4', 'What is a "failed state"?', 'A state recognized as sovereign that has been unable to maintain its sovereignty in practice.', 'A state that has lost its international recognition.', 'A state that has been absorbed by another state.', 'A state whose government lost an election.', 'The failed state keeps formal recognition but cannot claim the monopoly on legitimate physical force in practice.'],
+  ['s4', 'For which country was the term "failed state" first used in the 1990s?', 'Somalia, after the overthrow of Siad Barre.', 'Afghanistan, after the Soviet withdrawal.', 'Haiti, after an earthquake.', 'Yemen, after a civil war.', 'The slide says the term was first used for Somalia after its dictator Siad Barre was overthrown.'],
+  ['s4', 'Which of these is an essential state function that failed states generally cannot perform?', 'Collecting taxes and enforcing the law.', 'Writing a national anthem.', 'Organizing national elections every four years.', 'Choosing the national language.', 'The slides list controlling territory, collecting taxes, enforcing law, security, public order and infrastructure.'],
+  ['s4', 'In the broadest sense, what does it mean to "govern"?', 'To make decisions about how others should behave and ensure they are followed, as parents, teachers or managers do.', 'To win an election.', 'To write the constitution of a state.', 'To represent a nation abroad.', 'In the broadest sense most social institutions have a form of government.'],
+  ['s4', 'Which are the three functions of government in politics?', 'Legislative, executive and judicial.', 'Military, fiscal and diplomatic.', 'Legislative, electoral and administrative.', 'Executive, financial and cultural.', 'The slides define government as the state institutions making, implementing and interpreting laws.'],
+  ['s4', 'What does the term "Government" with a capital G usually refer to?', 'The executive branch.', 'The whole state, including its territory.', 'The legislative branch only.', 'The courts.', 'The slides note that the capitalized term is often used even more narrowly for the executive branch.'],
+  ['s4', 'How does the course define a nation?', 'A group who feel united through shared characteristics they identify with, and who wish to live together.', 'A set of institutions with sovereignty over a territory.', 'All the holders of the same passport.', 'The executive branch of a state.', 'Ancestry, history, culture, religion or language underpin the sense of belonging, but they vary and can change.'],
+  ['s4', 'What is a nation-state?', 'A type of state whose population mostly shares the same nationality.', 'Any state recognized by the United Nations.', 'A nation that has no state.', 'A federation of several national communities.', 'The slides say states and nations do not always correspond perfectly; the nation-state is the case where they mostly do.'],
+  ['s4', 'Which statement about states and nations is correct?', 'A nation may be spread across several states or lack a state of its own.', 'Every nation has exactly one state.', 'A state can contain only one national community.', 'Nations are always defined by objective criteria such as language.', 'A state may contain several national communities, and a nation may lack a state.'],
+  ['s4', 'According to Heywood (2021), how can nations ultimately be defined?', 'Subjectively, by a people\'s awareness of its nationality, its national consciousness.', 'Objectively, by a common language and religion.', 'Legally, by the passport its members hold.', 'Territorially, by the borders of a state.', 'Heywood says cultural factors are objective but give no blueprint; nations can only be defined subjectively.'],
+  ['s4', 'What is nationalism, according to Heywood (2021)?', 'The doctrine that each nation is entitled to self-determination, so the boundaries of nation and state should coincide.', 'The doctrine that the state should hold all the power.', 'The belief that all nations should merge into one.', 'The practice of collecting taxes from nationals only.', 'This is the doctrine described in the quotation, which also explains why nation and state are so often confused.'],
+  ['s4', 'What do the Austrian surveys show between 1956 and 2007?', 'Rising agreement that "the Austrians are a nation", from 49% to 82%.', 'Falling agreement that "the Austrians are a nation", from 82% to 49%.', 'A stable majority wanting to join Germany.', 'A rising share saying "the Austrians are not a nation".', 'Agreement rose from 49% in 1956 to 82% in 2007, while "not a nation" fell from 49% to 7%.'],
+  ['s4', 'In the 2024 Pew survey, which criterion for being truly of one\'s nationality had the highest median?', 'Being able to speak the country\'s most common language (91%).', 'Having been born in the country (58%).', 'Being a member of the predominant religion (42%).', 'Sharing customs and traditions (91%).', 'The medians were 91% for language, 81% for customs and traditions, 58% for birthplace and 42% for religion.'],
+  ['s4', 'What does the Pew data show about birthplace and migrants?', 'Birthplace is considered less important in countries where international migrants are a larger share of the population.', 'Birthplace is considered more important where migrants are a larger share.', 'Birthplace is equally important in all countries.', 'Migrants always consider birthplace essential.', 'The correlation is -0.86: more migrants, less importance given to being born in the country.'],
+  ['s4', 'Which statement about "power" matches the course?', 'It comes from the Latin posse or potere, "to be able to", and implies the ability to exert force.', 'It comes from the Greek polis.', 'It always means the ability to control others.', 'It is always based on consent.', 'The course also distinguishes power-with and power-to, so power does not always mean control of others.'],
+  ['s4', 'What does "power-with" refer to?', 'A group\'s ability to act together to achieve collective outcomes.', 'The ability to control others\' behavior.', 'An individual actor\'s ability to produce desired effects.', 'The power of the state over its citizens.', 'Power-with comes from Mary Parker Follett and is close to Arendt\'s concerted power.'],
+  ['s4', 'How does Dahl (1957) define power?', 'A has power over B to the extent that he can get B to do something B would not otherwise do.', 'A exercises power when A affects B contrary to B\'s interests.', 'Power is a group\'s ability to act together.', 'Power is the monopoly on legitimate physical force.', 'This is Dahl\'s power-over; the second option is Lukes\'s refinement.'],
+  ['s4', 'What are Lukes\'s three dimensions of power?', 'Decision-making power, agenda-setting power and ideological power.', 'Traditional, charismatic and rational-legal power.', 'Power-over, power-with and power-to.', 'Legislative, executive and judicial power.', 'The other triplets are Weber\'s kinds of authority, the three interpretations of power and the functions of government.'],
+  ['s4', 'A manager opens talks on how to share short-notice schedule changes but rules out any discussion of notice periods. Which dimension of power is this?', 'Agenda-setting power.', 'Decision-making power.', 'Ideological power.', 'Power-to.', 'The manager controls the terms of the discussion to exclude options that would serve employees.'],
+  ['s4', 'For Hannah Arendt (1954), how does authority differ from coercion and persuasion?', 'It excludes coercion by force and is incompatible with persuasion through arguments.', 'It combines coercion and persuasion.', 'It is a form of persuasion between equals.', 'It is the same thing as violence.', 'Arendt says where force is used, authority has failed; where arguments are used, authority is in abeyance.'],
+  ['s4', 'What does Arendt mean by a "crisis of authority"?', 'As religion and tradition recede, we have lost our sense of what authority really is, even in areas such as education.', 'Citizens no longer pay taxes.', 'Governments have stopped using force.', 'Elections no longer attract voters.', 'Arendt links authority to religion and tradition, and says the crisis reaches prepolitical areas like child-rearing.'],
+  ['s4', 'Do the surveys on trust in institutions conclusively prove a general decline of authority?', 'No: trust in figures and institutions has fallen, but this does not establish a decline of authority as distinct from coercion and persuasion.', 'Yes: every survey confirms Arendt\'s thesis.', 'Yes, but only in the United States.', 'No, because trust in institutions has risen.', 'The slides say these findings do not conclusively establish a general decline, and our view of it depends on ideological leanings.'],
+  ['s4', 'Which are Weber\'s three kinds of authority?', 'Traditional, charismatic and rational-legal.', 'Decision-making, agenda-setting and ideological.', 'Legislative, executive and judicial.', 'Coercive, persuasive and disciplinary.', 'The slide gives village elders, prophets or fascist leaders, and a state minister as examples.'],
+  ['s4', 'Which kind of Weberian authority is the authority of a state minister?', 'Rational-legal authority, based on the formal powers the law grants to offices.', 'Traditional authority, based on customs.', 'Charismatic authority, based on personality.', 'Coercive authority, based on the threat of violence.', 'The slide gives the state minister as the example of rational-legal (bureaucratic) authority.'],
+  ['s4', 'For Weber (1921), what does every genuine form of authority imply?', 'A minimum of voluntary compliance in obedience.', 'The use of physical force.', 'Equality between ruler and ruled.', 'A written legal code.', 'Authority is power regarded as legitimate by those subject to it.'],
+  ['s4', 'According to David Beetham, which is one of the three conditions of legitimate power?', 'There is evidence of the consent of the ruled, such as a voting majority in a democracy.', 'The ruler holds the monopoly on physical force.', 'The ruler governs in the interest of the broader community.', 'The ruler\'s power rests on tradition alone.', 'Beetham asks for established rules, shared beliefs and consent; the interest of the community is Aristotle\'s test.']
 ];
 
 const EXPLAIN = [
@@ -1636,7 +2169,79 @@ const EXPLAIN = [
     ideas: ['Sleat: politicians appeal to shared values while leaving their content unspecified, so as not to alienate people who interpret them differently.', 'Clarity risks alienating part of the electorate or partners, closing off future options and accusations of inconsistency.', 'Ambiguity risks confusing voters, accusations of gobbledygook and suspicion that the politician hides intentions.'] },
   { id: 's2-12', ch: 's2', q: 'Why might populist blunt language win votes, according to the course?',
     model: 'Some politicians and populist movements have used very offensive, unconventional language, often contradicted by their actions, and still won elections. A possible explanation is that their way of speaking contrasts with gobbledygook. Viennot (2020) says Trump has no doublespeak: he says everything he thinks, which breaks with polished political discourse.',
-    ideas: ['Some populist politicians use very offensive and unconventional language, often contradicted by their actions, and yet win elections.', 'Their bluntness may appeal because it contrasts with the gobbledygook of traditional politicians.', 'Viennot (2020): Trump says everything he thinks, with no doublespeak, breaking with polished discourse.'] }
+    ideas: ['Some populist politicians use very offensive and unconventional language, often contradicted by their actions, and yet win elections.', 'Their bluntness may appeal because it contrasts with the gobbledygook of traditional politicians.', 'Viennot (2020): Trump says everything he thinks, with no doublespeak, breaking with polished discourse.'] },
+  { id: 's3-01', ch: 's3', q: 'Explain how politics and its study emerged in ancient Greece, and what a polis was.',
+    model: 'Politics and the study of it emerged in ancient Greece from two developments combined: a new way of living together, the polis, which began developing in the 8th century BC, and a new way of thinking, philosophía, the free inquiry into the foundation of all things, around the 6th century BC. A polis was at the same time a built city and its surrounding area, the community of its inhabitants united by belonging and loyalty, and the way this community organized itself, which we would call a polity or a state. Hence the expression "city-state".',
+    ideas: ['Politics emerged in Greece from two developments: the polis (8th century BC) and philosophía (around the 6th century BC).', 'A polis was a built city (and its surrounding area), the community of its inhabitants, and the way that community organized itself.', 'Because of these meanings a polis is described as a city-state, close to what we call a polity or a state.'] },
+  { id: 's3-02', ch: 's3', q: 'What did Aristotle contribute to the idea of politics?',
+    model: 'Aristotle\'s Politics (Politikḗ) is generally considered the founding text of political philosophy, although Plato pre-figured it in The Republic. The term "politics" stems from Politikḗ and means the affairs of the polis, what concerns the polis. Aristotle identified politics as a distinct sphere of human activity and, for him, human affairs are contingent: they are not governed by the laws of nature but made of mutable human institutions and behaviors. He also defined the human being as a zoon politikon, a "political animal", because taking part in public life was a noble duty of citizens.',
+    ideas: ['Aristotle\'s Politics (Politikḗ) is generally considered the founding text of political philosophy; the term "politics" stems from it and means the affairs of the polis.', 'He saw politics as a distinct sphere of human activity, in which affairs are contingent and not governed by the laws of nature.', 'He defined the human being as a zoon politikon (political animal), since taking part in public life was a noble duty of citizens.'] },
+  { id: 's3-03', ch: 's3', q: 'What are the five characteristics of politics on which there is broad agreement today?',
+    model: 'Politics is a set of human activities. These activities are social, involving interactions between individuals, generally within or between communities. They arise from divergent opinions, values, wishes, beliefs or interests. Their aim is to reach binding decisions for the communities concerned that resolve, however provisionally and imperfectly, these differences, for example by setting rules of conduct or agreeing how to distribute goods. And these activities, and the implementation of the decisions, involve the exercise of power or authority.',
+    ideas: ['Politics is a set of human, social activities involving interactions between individuals, generally within or between communities.', 'These activities arise from divergent opinions, values, wishes, beliefs or interests.', 'Their aim is to reach binding decisions for the communities concerned that resolve, however provisionally and imperfectly, these differences.', 'These activities and the implementation of the decisions involve the exercise of power or authority.'] },
+  { id: 's3-04', ch: 's3', q: 'Is politics inevitable in every society? Give the arguments on both sides.',
+    model: 'Politics exists only when the social order is seen as contingent and goals or interests conflict. Some thinkers (Berlin, Laclau and Mouffe) argue that all societies are political because certain goods are inevitably scarce and values or interests are diverse. Others argue that apolitical regimes existed, such as the medieval kingdom of France (Denquin, 2023), where the king\'s position was seen as divine and immutable, problems as fate and overthrowing him unthinkable, although kings still sought to justify their power. Apolitical societies might also emerge: Marx and Engels\' classless society, Fukuyama\'s end of history, or the view of some management thinkers that wealth can grow and stakeholders have no fundamental conflicts.',
+    ideas: ['Politics needs a contingent social order and conflicting goals or interests.', 'Some thinkers say every society is political because goods are inevitably scarce and values or interests diverse.', 'Others say apolitical regimes existed, such as medieval France where the king\'s power was seen as divine and immutable, though it was still justified and so not entirely unchallenged.', 'Apolitical societies might emerge in the future, as Marx and Engels (classless society), Fukuyama (end of history) or some management thinkers suggest.'] },
+  { id: 's3-05', ch: 's3', q: 'Compare narrow and broad conceptions of politics: their advantages and their risks.',
+    model: 'Narrow conceptions make it easier to define the boundaries of politics and to distinguish political science from other disciplines such as sociology or economics, but they risk overlooking essential activities that challenge or renegotiate the rules of collective life. Broad conceptions capture important activities outside the scope of narrow ones, but they risk being so expansive that politics becomes all-encompassing and loses its meaning: "Politics is everywhere and everything is political!"',
+    ideas: ['Narrow conceptions make boundaries easier to define and separate political science from sociology or economics.', 'Narrow conceptions risk overlooking essential activities that challenge or renegotiate the rules of collective life.', 'Broad conceptions capture important activities outside the narrow scope.', 'Broad conceptions risk becoming all-encompassing and losing their meaning: "everything is political".'] },
+  { id: 's3-06', ch: 's3', q: 'Explain the narrow and broad conceptions of politics along the two dimensions of institutions and intentions.',
+    model: 'On institutions, the narrow conception limits politics to the activities of the state, more precisely of government (Wilson, 1887), whereas the broad conception sees politics in both state institutions and civil society (Hay, 2002; Leftwich, 1984), as in "office politics". On intentions, the narrow conception limits politics to activities aimed at collective decisions serving the whole community, through consensus or compromise (Crick, 1962), whereas the broad conception also includes activities that disregard the common good and impose one\'s will, even through violence (Von Clausewitz, 1832: war is the continuation of politics with other means).',
+    ideas: ['Institutions, narrow: only the activities of the state or government (Wilson, 1887).', 'Institutions, broad: both state institutions and civil society (Hay, 2002; Leftwich, 1984), for example office politics.', 'Intentions, narrow: activities aimed at decisions serving the whole community through consensus or compromise (Crick, 1962).', 'Intentions, broad: also activities that disregard the common good and impose one\'s will, even by violence (Von Clausewitz, 1832).'] },
+  { id: 's3-07', ch: 's3', q: 'Why does the course adopt a broad conception of politics, and what limits does it keep?',
+    model: 'A broad conception reflects the current use of the term in political science: the growing use of "governance" shows that political processes extend beyond governments, and limiting politics to the common good would exclude forms of mobilisation and activism, by businesses or consumers for example, that political science studies. But states and governments remain central, which is why session 4 covers them, and the definition must not be overly inclusive: politics can arise anywhere, but not everything is political. A key criterion is whether power or authority is used to reach binding decisions that solve conflicts. As Hay says, nothing is exhaustively political.',
+    ideas: ['It reflects the current use of the term in political science, for example the growing use of "governance" beyond governments.', 'Limiting politics to the common good would exclude forms of mobilisation or activism, by businesses or consumers, that political science studies.', 'States and governments remain central even in a broad conception, and not everything is political.', 'A key criterion is whether power or authority is used to reach binding decisions that solve conflicts.'] },
+  { id: 's3-08', ch: 's3', q: 'Distinguish politics, policy and polity.',
+    model: 'Politics is "what is done": the activities that aim to resolve conflicts of values or interests. Policy is "the output": the most visible outcome of politics, a set of laws, a plan for action or guidelines on certain issues, such as an immigration, social or education policy. Polity is the "who" or the "where": the political community to which policies apply, or the set of institutions in which they are negotiated and developed, usually the state. In French the first two are both "politique" and the third is "communauté politique" or "État".',
+    ideas: ['Politics: "what is done", the activities that aim to resolve conflicts of values or interests.', 'Policy: "the output", the most visible outcome of politics, such as laws, a plan for action or guidelines (an immigration or education policy).', 'Polity: the "who" or "where", the political community to which policies apply or the institutions where they are developed, usually the state.'] },
+  { id: 's3-09', ch: 's3', q: 'How does political science differ from political commentary and from politics itself?',
+    model: 'Politics is a set of practical, concrete practices aimed at resolving conflicts of values or interests, carried out by elected officials, governments, parties, citizens and businesses, for example voting in local elections. Political commentary interprets political events, often to inform or persuade, using evidence and arguments of varying rigour; journalists, editorial writers, columnists and influencers do it. Political science is the scientific study of politics, aimed at understanding it better, drawing on clearly defined concepts and rigorously established empirical facts, and done by academics, polling organisations and think tanks, for example by rigorously studying the voting behavior of a population segment.',
+    ideas: ['Politics is a set of practical, concrete practices aimed at resolving conflicts of values or interests, carried out by officials, parties, citizens and businesses.', 'Political commentary interprets political events, often to inform or persuade, with evidence and arguments of varying rigour (journalists, columnists, influencers).', 'Political science studies politics scientifically, with clearly defined concepts and rigorously established empirical facts (academics, polling organisations, think tanks).', 'An example contrast: an immediate, intuitive reading of election results is commentary, while a rigorous study of a segment\'s voting behavior is political science.'] },
+  { id: 's3-10', ch: 's3', q: 'Using the four front pages on the student protests (L\'Humanité, Le Nouvel Obs, Marianne, Le JDNews), explain why they are political commentary and what a political scientist would do instead.',
+    model: 'Each front page interprets the same protest movement in its own way: L\'Humanité says "Class act" and presents a success backed by teachers and unions despite police violence, Le Nouvel Obs speaks of a "political generation" awakening, Marianne\'s "He\'s playing with fire" blames a politician for fanning a revolt out of control, and Le JDNews describes "the two Frances". These are interpretations of political events, often meant to inform or persuade, by journalists and editors, so they are political commentary. A political scientist would study the movement scientifically, with clearly defined concepts and rigorously established empirical facts, not an immediate or intuitive reading.',
+    ideas: ['The covers give different interpretations of the same protests (for example "Class act", "political generation", "He\'s playing with fire", "The two Frances").', 'Interpreting political events, often to inform or persuade, and done by journalists, is political commentary.', 'Political science would instead study the protests scientifically, with clearly defined concepts and rigorously established empirical facts.'] },
+  { id: 's3-11', ch: 's3', q: 'Describe the two subdisciplines of political science and the two main approaches of empirical political science.',
+    model: 'Political science has two subdisciplines. Political philosophy (or political theory) takes a conceptual approach, developing concepts and theories to understand what politics is about, and can be normative (what should be) or descriptive (what is). Empirical political science focuses on data, factual evidence, with branches such as comparative politics, policy studies, political psychology and political sociology. Empirical political science mainly uses hypothetico-deductive reasoning, formulating hypotheses based on more fundamental assumptions about human behavior and then collecting data to test them, and inductive reasoning, starting from empirical observation to reach explanatory generalizations.',
+    ideas: ['Political philosophy (or theory) takes a conceptual approach and can be normative (what should be) or descriptive (what is).', 'Empirical political science focuses on data, with branches such as comparative politics, policy studies, political psychology and political sociology.', 'Hypothetico-deductive reasoning formulates hypotheses from fundamental assumptions about human behavior, then collects data to test them.', 'Inductive reasoning starts from empirical observation to reach explanatory generalizations.'] },
+  { id: 's3-12', ch: 's3', q: 'What is Gauchet\'s narrow conception of the political based on intentions, and what does it imply for unconventional forms of engagement?',
+    model: 'Gauchet reserves the term "political" for forms of engagement that consider society as a whole. In the classical conception, citizenship meant adopting the perspective of society as a whole and an overall view of its desired direction, a perspective that has vanished. Today people can be highly engaged for their own particular cause, with a proliferation of associations, without thinking politically, that is without a coherent overall program. He would therefore deny the label "political" to many unconventional forms of engagement that focus solely on promoting specific demands.',
+    ideas: ['Gauchet reserves the term "political" for forms of engagement that consider society as a whole.', 'Classical citizenship meant adopting the perspective of society as a whole; this comprehensive perspective has vanished.', 'People can now be highly engaged for a particular cause without thinking politically, that is without a coherent overall program.', 'So he would deny the label "political" to unconventional forms of engagement focused solely on specific demands.'] },
+  { id: 's4-01', ch: 's4', q: 'Why is it useful to distinguish the concepts of state, government and nation?',
+    model: 'In everyday language a country\'s name such as "France" can refer to a territory, a state, a government, a nation, all passport holders or even an abstract ideal. Using the name as a shortcut is often harmless because the context is clear. But when analyzing politics it is generally useful to use more precise vocabulary and distinguish the state (sovereign institutions over a territory and population), the government (the institutions making, implementing and interpreting laws) and the nation (a group who feel united and wish to live together).',
+    ideas: ['A country\'s name can refer to a territory, a state, a government, a nation, passport holders or an ideal.', 'Using the name as a shortcut is often harmless because the context makes the meaning clear.', 'Analyzing politics calls for more precise vocabulary that separates state, government and nation.'] },
+  { id: 's4-02', ch: 's4', q: 'Define the state, using the classic definitions and its defining elements.',
+    model: 'For Max Weber (1918) the state is the only human community that successfully claims the monopoly on the legitimate use of physical force within a given territory. Carré de Malberg (1921) stresses a community settled in a territory with an organization giving it supreme power to act, command and coerce. A state is an ensemble of institutions with specialized personnel, whose function is to manage public affairs, tied to a territory and its population, sovereign (the highest authority, a monopoly on making and enforcing law) and a legal entity recognized as a subject of international law.',
+    ideas: ['Weber (1918): the only human community that successfully claims the monopoly on the legitimate use of physical force within a given territory.', 'A state is an ensemble of institutions with specialized personnel whose function is to manage public affairs.', 'It is tied to a territory and its population, and is sovereign: the highest authority, with a monopoly on making and enforcing the law.', 'It is a legal entity recognized as a subject of international law.'] },
+  { id: 's4-03', ch: 's4', q: 'What is a failed state, and what can it not do?',
+    model: 'A failed state is recognized as sovereign but has been unable to maintain its sovereignty in practice: it cannot successfully claim the monopoly on the legitimate use of physical force within its borders. The term was first used in the 1990s for Somalia after the overthrow of Siad Barre, and has been applied to Afghanistan, Haiti, Libya, Yemen, Mali or Myanmar. Failed states generally cannot perform essential state functions such as controlling territory and borders, collecting taxes, enforcing law, ensuring security and public order, and maintaining critical infrastructure.',
+    ideas: ['A failed state is recognized as sovereign but unable to maintain its sovereignty in practice.', 'It cannot successfully claim the monopoly on the legitimate use of physical force within its borders.', 'The term was first used for Somalia in the 1990s; other examples are Afghanistan, Haiti, Libya, Yemen, Mali and Myanmar.', 'It generally cannot control its territory, collect taxes, enforce the law, ensure security and public order or maintain critical infrastructure.'] },
+  { id: 's4-04', ch: 's4', q: 'What is a government in the context of politics, and what are its three functions?',
+    model: 'In the broadest sense to govern means to rule or exercise control over others, and most social institutions have a form of government. In politics, government usually means the state institutions that organize and regulate collective action by making, implementing and interpreting laws. It has three functions: the legislative function, drafting and passing laws; the executive function, implementing laws (and initiating laws, enacting decrees, ensuring security, directing state affairs); and the judicial function, interpreting and applying laws to settle disputes. With a capital G, "Government" often means only the executive branch.',
+    ideas: ['In politics, government usually means the state institutions that organize collective action by making, implementing and interpreting laws.', 'The legislative function is drafting and passing laws.', 'The executive function is implementing laws (and initiating laws, decrees, security, directing state affairs).', 'The judicial function is interpreting and applying laws to settle disputes; with a capital G, "Government" often means only the executive branch.'] },
+  { id: 's4-05', ch: 's4', q: 'Define the nation, and explain why states and nations do not always correspond.',
+    model: 'A nation is a group of people who feel united through shared characteristics they identify with, such as ancestry, history, culture, religion or language, and who wish to live together. These characteristics vary from one nation to another and over time, and the nation\'s existence can be contested. A nation-state is a state whose population mostly shares the same nationality, but states and nations do not always correspond: a state may contain several national communities, and a nation may be spread across several states or lack a state of its own.',
+    ideas: ['A nation is a group who feel united through shared characteristics they identify with, such as ancestry, history, culture, religion or language, and who wish to live together.', 'The characteristics vary from one nation to another and over time, and can be contested.', 'A nation-state is a state whose population mostly shares the same nationality.', 'A state may contain several national communities; a nation may be spread across several states or lack its own state.'] },
+  { id: 's4-06', ch: 's4', q: 'According to Heywood (2021), why is a nation defined subjectively, and how does nationalism link nation and state?',
+    model: 'Heywood says the cultural factors that define a nation, such as language, religion, traditions and historical consciousness, are objective but give no blueprint for deciding when a nation exists. Nations can only be defined subjectively, by a people\'s national consciousness, including a sense of belonging or loyalty called patriotism. Nationalism is the doctrine that each nation is entitled to self-determination, so that the boundaries of nation and state should coincide as far as possible; it has redrawn the map of the world, for example in nineteenth-century Europe, in post-1945 liberation struggles and after the fall of the Soviet Union.',
+    ideas: ['Cultural factors such as language, religion and traditions are objective but give no blueprint for deciding when a nation exists.', 'Nations can only be defined subjectively, by national consciousness, including a sense of belonging or loyalty called patriotism.', 'Nationalism is the doctrine that each nation is entitled to self-determination, so the boundaries of nation and state should coincide as far as possible.', 'Nationalism has redrawn the map of the world, for example through European nation-building, post-1945 liberation struggles and the fall of the Soviet Union.'] },
+  { id: 's4-07', ch: 's4', q: 'Using Austria and the Pew surveys, show that national consciousness and the criteria for a nationality can change.',
+    model: 'In 1918 most Austrians doubted the new Republic\'s viability, saw themselves as part of a wider German nation and wanted to join Germany. After the Second World War national consciousness gradually rose: those saying "the Austrians are a nation" went from 49% in 1956 to 82% in 2007. Pew surveys show that criteria for nationality vary across countries, with language and traditions widely shared but birthplace and religion more divisive, differ by political position, with supporters of right-wing populist parties giving more weight to them, and became less strict between 2016 and 2020.',
+    ideas: ['In 1918 most Austrians saw themselves as part of a wider German nation and wanted to join Germany.', 'After the Second World War national consciousness rose: "the Austrians are a nation" went from 49% in 1956 to 82% in 2007.', 'Pew shows criteria vary across countries: language and traditions widely shared, birthplace and religion more divisive.', 'Criteria differ by political position (more weight among right-wing populist supporters) and became less strict between 2016 and 2020.'] },
+  { id: 's4-08', ch: 's4', q: 'Define power and explain its three interpretations (power-over, power-with, power-to).',
+    model: 'The term "power" comes from the Latin posse or potere, "to be able to", and implies the ability to exert force on something or someone. Power-over is the ability to influence or control others\' behavior and implies an asymmetrical relationship (Dahl, Lukes, Weber). Power-with is a group\'s ability to act together to achieve collective outcomes (Follett, close to Arendt\'s concerted power). Power-to is an actor\'s ability to achieve certain outcomes or produce desired effects (Pitkin, close to Morris). Scholars disagree on which meaning is the most essential and tend to favour one.',
+    ideas: ['Power comes from the Latin posse or potere, "to be able to", and implies the ability to exert force on something or someone.', 'Power-over is the ability to influence or control others\' behavior, in an asymmetrical relationship (Dahl, Lukes).', 'Power-with is a group\'s ability to act together to achieve collective outcomes (Follett, close to Arendt\'s concerted power).', 'Power-to is an actor\'s ability to achieve outcomes or produce desired effects (Pitkin).'] },
+  { id: 's4-09', ch: 's4', q: 'Explain Lukes\'s three dimensions of power with the example of a company\'s management and its employees.',
+    model: 'Lukes builds on Dahl: A exercises power over B when A affects B in a manner contrary to B\'s interests. Decision-making power is the ability to impact a decision that binds others, for instance enacting a policy that lets working hours be changed at short notice. Agenda-setting power is the ability to control the terms of a discussion and exclude options that would serve others, for instance negotiating how to share short-notice changes while excluding any talk of notice periods or the right to refuse. Ideological power is the ability to shape others\' perceptions and desires so that they want things contrary to their interests, for instance a discourse linking constant availability to professional worth, so that employees see wanting stable hours as a lack of ambition.',
+    ideas: ['Lukes: A exercises power over B when A affects B in a manner contrary to B\'s interests.', 'Decision-making power: impacting a decision that binds others, such as a policy allowing working hours to change at short notice.', 'Agenda-setting power: controlling the terms of a discussion to exclude options serving others, such as ruling out talk of notice periods or the right to refuse.', 'Ideological power: shaping perceptions and desires so that employees want things contrary to their interests, such as seeing stable hours as a lack of ambition.'] },
+  { id: 's4-10', ch: 's4', q: 'Explain Arendt\'s conception of authority and her "crisis of authority", and how far the evidence supports it.',
+    model: 'For Arendt authority is distinct from coercion and from persuasion: where force is used, authority has failed, and it is incompatible with persuasion, which presupposes equality and works through arguments; authority is hierarchical. It is closely linked to religion and tradition, and as these recede we have lost the sense of what authority really is, a crisis that has reached prepolitical areas such as child-rearing and education. Surveys show a decline of trust in family, religious or state figures, for example Ifop data on fathers and Gallup data on US institutions, but these findings do not conclusively establish a general decline of authority as distinct from coercion and persuasion, and our judgment of the crisis depends on our ideological leanings.',
+    ideas: ['Authority excludes coercion by force (where force is used, authority has failed) and is incompatible with persuasion through arguments; it is hierarchical.', 'Authority is linked to religion and tradition; as these recede, we lose the sense of what authority is, even in prepolitical areas such as child-rearing and education.', 'Surveys (for example Ifop and Gallup) show declining trust in family, religious or state figures and institutions.', 'These findings do not conclusively prove a general decline of authority, and how we judge a crisis depends on our ideological leanings.'] },
+  { id: 's4-11', ch: 's4', q: 'Explain Weber\'s view of power and authority, and his three kinds of authority.',
+    model: 'Weber understands power as power-over: the probability that an actor can carry out his own will despite resistance. Authority (Herrschaft) is, with coercion and discipline, one of the three main sources of power, and every genuine form of authority implies a minimum of voluntary compliance: it is power regarded as legitimate by those subject to it. He distinguishes traditional authority, based on customs (village elders), charismatic authority, based on an individual\'s personality (religious prophets, fascist leaders), and rational-legal authority, based on the formal powers the law grants to offices (a state minister).',
+    ideas: ['Power is power-over: the probability that an actor can carry out his own will despite resistance.', 'Authority is one of the three main sources of power with coercion and discipline, and implies a minimum of voluntary compliance: it is power regarded as legitimate.', 'Traditional authority rests on customs (village elders) and charismatic authority on personality (prophets, fascist leaders).', 'Rational-legal authority rests on the formal powers the law grants to offices (a state minister).'] },
+  { id: 's4-12', ch: 's4', q: 'What is legitimacy, and what foundations do Aristotle and Beetham propose for it?',
+    model: 'Legitimacy is the actual or perceived rightfulness of a power, a rule, a government or a political officeholder; for Arendt and Weber authority is legitimate power. For Aristotle, a ruler is legitimate when governing in the interest of the broader community. For David Beetham, power is legitimate if it follows the established rules that underpin and limit it, if these rules rest on beliefs shared by rulers and ruled, and if there is evidence of the ruled\'s consent, such as a voting majority in a democracy. Legitimacy can be strengthened by legitimation or weakened by delegitimation, and democracies can face legitimation crises (Habermas, 1975).',
+    ideas: ['Legitimacy is the actual or perceived rightfulness of a power, a rule, a government or an officeholder; authority is legitimate power.', 'Aristotle: a ruler is legitimate when governing in the interest of the broader community.', 'Beetham: power is legitimate if it follows established rules, these rules rest on beliefs shared by rulers and ruled, and there is evidence of the ruled\'s consent.', 'Legitimacy can be strengthened (legitimation) or weakened (delegitimation), and democracies can face legitimation crises (Habermas, 1975).'] }
 ];
 /* ================= helpers ================= */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1694,7 +2299,7 @@ VIEWS.home = function () {
   return h('section', null,
     h('div', { class: 'rh-hero wide stack', id: 'hero' },
       h('h1', { text: 'Political Science' }),
-      h('p', { text: 'Young people\'s relationship with politics and what the word "politics" evokes, session by session. Learn each session, then practise with open questions graded by AI and an MCQ.' }),
+      h('p', { text: 'Young people\'s relationship with politics, what "politics" and "political science" mean, and the fundamental concepts of the field (state, government, nation, power, authority, legitimacy), session by session. Learn each session, then practise with open questions graded by AI and an MCQ.' }),
       h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => go('learn') }, 'Start learning'),
         h('button', { class: 'btn', type: 'button', onclick: () => go('mcq') }, 'Test yourself'))),
     h('div', { class: 'progress' },
@@ -2125,7 +2730,7 @@ html.rh .ask-fab.ask-back{animation:ask-fab-in var(--dur-2) var(--soft-spring)}
 @keyframes ask-fab-in{from{opacity:0;transform:scale(.7)}}
 @media (prefers-reduced-motion:reduce){html.rh .ask-fab::before{animation:none}html.rh .ask-fab{transition:none}html.rh .ask-panel:not([hidden]),html.rh .ask-panel.ask-closing,html.rh .ask-fab.ask-back{animation:none}}
 </style>
-<script data-ask data-course="pol" data-name="Political Science" data-examples="[&quot;What is the substitution thesis?&quot;, &quot;Quelle est la différence entre effet d&#x27;âge et effet de génération ?&quot;, &quot;Why do politicians use strategic ambiguity?&quot;]">
+<script data-ask data-course="pol" data-name="Political Science" data-examples="[&quot;What is the substitution thesis?&quot;, &quot;Quelle est la différence entre un État et une nation ?&quot;, &quot;What is the difference between power and authority?&quot;]">
 (() => {
   /* Ask AI panel: text only. Talks to the site's own Netlify Function at /api/ask. */
   const me = document.currentScript; if (!me || !/^https?:$/.test(location.protocol)) return;
@@ -2239,7 +2844,7 @@ html.rh .ask-fab.ask-back{animation:ask-fab-in var(--dur-2) var(--soft-spring)}
   }
   fab.addEventListener('animationend', e => { if (e.animationName === 'ask-fab-in') fab.classList.remove('ask-back'); });
   fab.addEventListener('click', open); close.addEventListener('click', shut);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden && !document.querySelector('.share-ov:not([hidden])')) { e.stopPropagation(); shut(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { e.stopPropagation(); shut(); } });
   const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(120, ta.scrollHeight + 2) + 'px'; };
   ta.addEventListener('input', grow);
   ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(); } });

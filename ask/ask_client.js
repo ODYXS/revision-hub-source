@@ -111,7 +111,7 @@
   }
   fab.addEventListener('animationend', e => { if (e.animationName === 'ask-fab-in') fab.classList.remove('ask-back'); });
   fab.addEventListener('click', open); close.addEventListener('click', shut);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden && !document.querySelector('.share-ov:not([hidden])')) { e.stopPropagation(); shut(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { e.stopPropagation(); shut(); } });
   const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(120, ta.scrollHeight + 2) + 'px'; };
   ta.addEventListener('input', grow);
   ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(); } });

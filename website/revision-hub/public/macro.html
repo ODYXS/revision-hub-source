@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" class="rh">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Macroeconomics: chapters 2 to 7 of Business Economics in Learn, flashcards, an MCQ and cases with new numbers every time."><meta property="og:title" content="Macroeconomics"><meta property="og:description" content="Macroeconomics: chapters 2 to 7 of Business Economics in Learn, flashcards, an MCQ and cases with new numbers every time."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b07a10'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EM%3C/text%3E%3C/svg%3E"><style>@media (max-width:400px){#themeBtn{font-size:0!important;padding:5px 9px!important;line-height:1}#themeBtn::before{content:"\25D0";font-size:.95rem}}</style><style data-base>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Macroeconomics: chapters 2 to 8 of Business Economics in Learn, flashcards, an MCQ and cases with new numbers every time."><meta property="og:title" content="Macroeconomics"><meta property="og:description" content="Macroeconomics: chapters 2 to 8 of Business Economics in Learn, flashcards, an MCQ and cases with new numbers every time."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b07a10'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EM%3C/text%3E%3C/svg%3E"><style>@media (max-width:400px){#themeBtn{font-size:0!important;padding:5px 9px!important;line-height:1}#themeBtn::before{content:"\25D0";font-size:.95rem}}</style><style data-base>
 /* Revision Hub shared base: tokens, liquid glass, pills, docks, Night/Day control, focus and motion.
    Inlined into every page by build_site.py. Only pages with <html class="rh"> take the new look;
    the others keep their own styles until they are migrated.
@@ -165,6 +165,9 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
 :where(.rh) .seg.mode{touch-action:pan-y}   /* Night / Day: its thumb can be slid sideways (base.js) */
 :where(.rh) .seg.mode.sliding{cursor:grabbing}
 :where(.rh) .seg.mode.sliding .thumb{transition:none}
+:where(.rh) .seg.mode .thumb{transform-origin:0 50%;transition:transform var(--dur-3) var(--soft-spring), scale var(--dur-2) var(--ease)}   /* it settles with a small overshoot */
+:where(.rh) .seg.mode.is-day .thumb{transform-origin:200% 50%}   /* the squeeze keeps the thumb's own side: 200% is where the day thumb ends */
+:where(.rh) .seg.mode.press .thumb{scale:1.08 1}
 /* English / French: the full names, or EN / FR where room is short */
 :where(.rh) .seg.lang .ln-s{display:none}
 @media (max-width:600px){:where(.rh) .seg.lang .ln-l{display:none}:where(.rh) .seg.lang .ln-s{display:inline}}
@@ -197,6 +200,9 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
 :where(.rh) .tabs.dock::before{content:none}
 :where(.rh) .tabs.dock{box-shadow:inset 0 1px 0 var(--edge), inset 0 0 0 1.2px color-mix(in oklab, var(--edge) 42%, transparent), 0 10px 30px -14px rgba(0,0,0,.45)}
 @media (max-width:820px){:where(.rh) .rh-brand span{display:none}}
+/* first load: a veil of the room's colour until the fonts and the layout are in (base.js), then one fade */
+html.rh-veil::before,html.rh-unveil::before{content:"";position:fixed;inset:0;z-index:2147482000;background:var(--room);pointer-events:none}
+html.rh-unveil::before{opacity:0;transition:opacity var(--dur-2) var(--ease)}
 /* short screens (a phone turned sideways): the top bar and the tabs share one row, so the page keeps its height */
 @media (max-height:500px){
   :where(.rh) .top{flex-direction:row;justify-content:center;gap:var(--sp-2);max-width:1060px;margin-inline:auto;padding:max(6px,env(safe-area-inset-top,0px)) 0 4px}
@@ -207,7 +213,7 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
   :where(.rh) .tabs.dock{flex:0 1 auto;min-width:0;padding:4px}
   :where(.rh) .tabs .tab{padding:7px 12px 11px;line-height:1.3}
 }
-/* phones: the top bar keeps icons for All courses, Share and Night/Day */
+/* phones: the top bar keeps icons for All courses and Night/Day */
 @media (max-width:560px){
   :where(.rh) .rh-top .pill{padding:8px 11px}
   :where(.rh) .rh-top .rh-t,:where(.rh) .rh-top .sb-t,:where(.rh) .rh-top .seg-t{display:none}
@@ -223,26 +229,6 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
   :where(.rh) .rh-top .seg[role="radiogroup"] button{padding:7px 7px}
   :where(.rh) .rh-brand b{font-size:.8rem}
 }
-/* dialogs (floating glass, nearly opaque so text stays easy to read) and the share dialog of the course sites */
-:where(.rh) .share-ov{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;
-  background:color-mix(in oklab, var(--room) 55%, transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-:where(.rh) .share-ov[hidden]{display:none}
-:where(.rh) .share-box{width:min(460px,100%);padding:20px;display:flex;flex-direction:column;gap:var(--sp-3);color:var(--ink);border-radius:var(--r-xl);
-  background:color-mix(in oklab, var(--solid) 88%, transparent);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);
-  box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair), 0 24px 60px -20px rgba(0,0,0,.55)}
-:where(.rh) .share-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3)}
-:where(.rh) .share-head b{font-family:var(--f-display);font-weight:600;letter-spacing:-.02em;font-size:1.15rem}
-:where(.rh) .share-x{width:36px;height:36px;flex:none;border:0;border-radius:var(--r-pill);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer}
-:where(.rh) .share-box p{margin:0;color:var(--muted);font-size:.93rem}
-:where(.rh) .share-row{display:flex;gap:var(--sp-2);min-width:0}
-:where(.rh) .share-row input{flex:1 1 auto;min-width:0;font-family:var(--f-mono);font-size:16px;border:1px solid var(--hair);border-radius:var(--r-md);padding:8px 10px;background:var(--solid);color:var(--ink)}
-:where(.rh) .share-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:42px;padding:9px 16px;border:0;border-radius:var(--r-pill);white-space:nowrap;cursor:pointer;text-decoration:none;
-  font-family:var(--f-display);font-weight:600;color:var(--ink);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);transition:background-color var(--dur-2) var(--ease), transform var(--dur-2) var(--soft-spring)}
-:where(.rh) .share-btn:hover{background:var(--glass-hi);transform:translateY(-1px)}
-:where(.rh) .share-btn.main{background:var(--accent-fill);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
-:where(.rh) .share-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:var(--sp-2)}
-:where(.rh) .share-msg{min-height:1.2em;font-size:.88rem;font-weight:600;color:var(--good,var(--ink))}
-@media (max-width:480px){:where(.rh) .share-row{flex-direction:column}}
 
 /* foot of the course pages (RH.shell): the disclaimer, the copyright and a quiet link to the hub's Legal information,
    as under the hub's contact. The bottom padding keeps it clear of the floating Ask AI button at the end of the page */
@@ -348,6 +334,109 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
   :where(.rh) :is(a,button).pill,:where(.rh) .seg[role="radiogroup"] .thumb,:where(.rh) .seg[role="radiogroup"] button{transition:none}
   :where(.rh) :is(a,button).pill:hover{transform:none}
 }
+/* Cookie consent (base/cookies.js): one glass surface pinned to the bottom RIGHT that morphs between a bar (first visit), a panel and a round reopen dot.
+   Sizes and radius are animated by cookies.js (WAAPI); this file holds the three resting shapes and their faces. The dot is the Ask AI bubble's height,
+   radius and offset (mirrored: Ask AI is bottom left). Tokens only; nothing animates at rest. */
+html.rh{--ck-b:max(16px,env(safe-area-inset-bottom,0px));--ck-w:min(560px,calc(100% - 174px));--ck-pw:min(420px,calc(100% - 174px))}   /* 174 = Ask AI's 16 + 110 + gaps: the bar never covers it */
+html.rh div.cc.lg{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:var(--ck-b);z-index:60;box-sizing:border-box;overflow:hidden;color:var(--ink);
+  font-family:var(--f-body,system-ui,sans-serif);background-color:color-mix(in oklab, var(--solid) 78%, transparent);-webkit-backdrop-filter:blur(26px) saturate(1.6);backdrop-filter:blur(26px) saturate(1.6)}
+.cc[data-view="bar"]{width:var(--ck-w);border-radius:var(--r-xl)}
+.cc[data-view="panel"]{width:var(--ck-pw);border-radius:var(--r-xl)}
+.cc[data-view="dot"]{width:auto;height:auto;border-radius:25px}   /* the Ask AI bubble's capsule: half its 49 px height (not r-pill, which the morph would animate from 999px); the size comes from the content */
+.cc-face{box-sizing:border-box;width:100%}
+
+/* buttons */
+.cc-b{min-height:40px;padding:6px var(--sp-4);border:0;border-radius:var(--r-pill);cursor:pointer;font:600 .92rem var(--f-display);color:var(--ink);white-space:nowrap;flex:1 1 auto;
+  background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);transition:background-color var(--dur-2) var(--ease)}
+.cc-b:hover{background:var(--glass-hi)}
+.cc-b.ghost{background:transparent}
+.cc-b.primary{background:var(--accent-fill);color:#fff;box-shadow:none}
+.cc :is(button,a):focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
+
+/* bar: message and actions side by side, stacked under 560px */
+.cc-bar{padding:var(--sp-4);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--sp-4)}
+.cc-msg{margin:0;font-size:.95rem;line-height:1.5}
+.cc-msg a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.cc-actions{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+@media (max-width:759px){
+  .cc-bar{grid-template-columns:minmax(0,1fr)}
+  .cc-bar .cc-actions{display:grid;grid-template-columns:1fr 1fr}
+  .cc-bar .ghost{grid-column:1/-1}
+}
+
+/* panel */
+.cc-panel{padding:var(--sp-4);display:grid;gap:var(--sp-3)}
+.cc-panel h2{margin:0;font:600 1.15rem/1.25 var(--f-display);letter-spacing:-.02em;outline:none}
+.cc-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);padding:var(--sp-3);border-radius:calc(var(--r-xl) - var(--sp-4));   /* concentric with the surface */
+  background:var(--card);box-shadow:var(--card-shadow,inset 0 0 0 1px var(--hair))}
+.cc-row>div{display:grid;gap:var(--sp-1);min-width:0}
+.cc-row b{font-weight:600}
+.cc-row span{color:var(--muted);font-size:.88rem;line-height:1.45}
+.cc-row em{flex:none;padding:2px var(--sp-2);border-radius:var(--r-pill);background:var(--hair);font-size:.78rem;font-style:normal;font-weight:600;white-space:nowrap}
+.cc-panel .cc-actions{display:grid;grid-template-columns:1fr 1fr}
+.cc-panel .cc-save{grid-column:1/-1}
+.cc-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3)}
+.cc-x{width:34px;height:34px;flex:none;padding:0;border:0;border-radius:var(--r-pill);cursor:pointer;font:inherit;font-size:1.25rem;line-height:1;color:var(--ink);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair)}
+
+/* the on/off switch */
+.cc-sw{position:relative;flex:none;width:48px;height:28px;padding:0;border:0;border-radius:var(--r-pill);cursor:pointer;background:var(--hair);box-shadow:inset 0 0 0 var(--bw) var(--hair);
+  transition:background-color var(--dur-2) var(--ease)}
+.cc-sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--ink);transition:transform var(--dur-2) var(--soft-spring)}
+.cc-sw[aria-checked="true"]{background:var(--accent-fill)}
+.cc-sw[aria-checked="true"] i{transform:translateX(20px);background:#fff}
+
+/* reopen button: the twin of the Ask AI bubble (ask/ask.css, `html.rh .ask-fab`): the same glass, iridescent rim, shadow, type, icon, lift and press, mirrored to the right;
+   the surface itself is the capsule. Icon and the word "Cookies", icon only under 600 px (46 x 48, like Ask AI) */
+html.rh div.cc.lg[data-view="dot"]{background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);
+  box-shadow:inset 0 1px 0 var(--edge), 0 10px 30px -12px rgba(0,0,0,.5), 0 8px 24px -12px color-mix(in oklab, var(--accent) 60%, transparent);
+  transition:transform var(--dur-3) var(--soft-spring), background-color var(--dur-3) var(--ease)}
+html.rh div.cc.lg[data-view="dot"]::before{background:conic-gradient(from var(--hue), var(--iris));opacity:1}
+html.rh div.cc.lg[data-view="dot"]:hover{transform:translateY(-2px) scale(1.03);background:var(--glass-hi)}
+html.rh div.cc.lg[data-view="dot"]:hover::before{animation:rh-spin 9s linear infinite}
+html.rh div.cc.lg[data-view="dot"]:active{transform:scale(.97);transition-duration:var(--dur-1)}
+html.rh div.cc.lg[data-view="dot"]:has(.cc-dot:focus-visible){outline:2.5px solid var(--ink);outline-offset:3px}
+.cc-dot{display:flex;align-items:center;gap:var(--sp-2);min-height:48px;padding:12px 20px 12px 16px;border:0;border-radius:inherit;background:none;color:var(--ink);cursor:pointer;
+  font-family:var(--f-display);font-weight:600;font-size:.95rem;letter-spacing:-.01em}
+.cc-dot:focus-visible{outline:none}
+.cc-dot svg{width:var(--ic-lg);height:var(--ic-lg);flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cc-dot circle{fill:currentColor;stroke:none}
+@media (max-width:600px){.cc-dot{padding:13px}.cc-dot .cc-lbl{display:none}}
+@media (prefers-reduced-motion:reduce){html.rh div.cc.lg[data-view="dot"]{transition:none}html.rh div.cc.lg[data-view="dot"]:hover::before{animation:none}}
+
+/* phones: Ask AI (bottom left, only on the pages that have it) keeps its corner, so the bar and the panel stop short of it; the hub has none, but its
+   Review & Contact spans the bottom, so everything sits above it (#down is the hub's button) */
+@media (max-width:700px){
+  html.rh{--ck-w:calc(100% - 32px);--ck-pw:calc(100% - 32px)}
+  html.rh:has(.ask-fab){--ck-w:calc(100% - 158px);--ck-pw:calc(100% - 158px)}
+  html.rh:has(#down){--ck-b:calc(max(16px,env(safe-area-inset-bottom,0px)) + 62px)}   /* the hub: Review & Contact spans the bottom, the dot waits above it (no room beside it or the top capsule) */
+  .cc-bar{padding:var(--sp-3);gap:var(--sp-2)}
+  .cc-msg{font-size:.88rem;line-height:1.4}
+  .cc-b{min-height:36px;padding:4px var(--sp-3);font-size:.86rem}
+  html:has(#down) .cc-bar .cc-msg span+span{display:none}   /* the hub is short: the optional note waits in the panel */
+  html:has(#down) .cc-bar .cc-actions{display:flex}
+  html:has(#down) .cc-bar .ghost{grid-column:auto}
+}
+/* the hub on a tablet or desktop: its middle column (the card, dock and Review & Contact) stays clear, the bar takes the free right side and stacks */
+@media (min-width:701px){
+  html.rh:has(#down){--ck-w:max(300px,min(560px,calc(50% - 172px)))}
+  html:has(#down) .cc-bar{grid-template-columns:minmax(0,1fr)}
+  html:has(#down) .cc-bar .cc-actions{display:flex}
+}
+/* the hub held upright (.stage.phone, hub.js): the margin beside Review & Contact (centred, as wide as Enter course, --btn-w on <html>) is only 42 to 50 px, so the resting bubble is a
+   small round icon (36 px at most, less where the margin is smaller), 4 px from the screen edge and 4 px from Review, centred on Review's line (its bottom offset + 23 px).
+   Review & Contact is not touched. The bar and the panel rise above the row. Below 44 px, a touch target smaller than the guideline: the room is not there. */
+html.rh:has(#down):has(.stage.phone){--ck-s:min(36px,calc((100vw - var(--btn-w)) / 2 - 8px));--ck-row:max(20px,calc(env(safe-area-inset-bottom,0px) + 12px));--ck-b:calc(var(--ck-row) + 23px - var(--ck-s) / 2)}
+html.rh:has(.stage.phone) div.cc.lg[data-view="dot"]{right:4px;width:var(--ck-s);height:var(--ck-s);border-radius:calc(var(--ck-s) / 2)}
+html.rh:has(.stage.phone) div.cc.lg:not([data-view="dot"]){bottom:calc(var(--ck-row) + 58px)}
+html:has(.stage.phone) .cc-dot{padding:0;min-height:0;height:var(--ck-s);justify-content:center}
+html:has(.stage.phone) .cc-dot svg{width:16px;height:16px}
+@media (max-width:600px){html.rh:has(.ask-fab){--ck-w:calc(100% - 88px);--ck-pw:calc(100% - 88px)}}
+
+/* the page foot (RH.shell) keeps room under its last row for the surface, so it never sits on the text */
+html:has(.cc:not([data-view="dot"])) .rh-foot{--cc-pad:var(--cc-room,0px)}
+:where(.rh) .rh-foot{--cc-pad:0px}
+.rh-foot{padding-bottom:calc(env(safe-area-inset-bottom,0px) + max(92px,var(--cc-pad)))}
+@media print{.cc{display:none!important}}
 </style>
 <script data-base>
 // Revision Hub shared base: one Night/Day preference for the whole site, the Night/Day control and the dock bubble.
@@ -401,20 +490,23 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
       seg.classList.toggle('is-day', m === 'day');
       btns.forEach(b => b.setAttribute('aria-checked', b.dataset.mood === m ? 'true' : 'false'));
     };
-    // the thumb can also be slid: drag across the control and the mood follows the thumb as it crosses the middle
+    // the thumb can also be slid: a press squeezes it toward the other side (.press), a drag moves it with resistance (RESIST,
+    // a rubber band, not 1:1) and the mood follows the thumb as it crosses the middle; on release it springs into place
+    const RESIST = reduced ? 1 : 0.45;
     const thumb = seg.querySelector('.thumb');
     let drag = null, slid = false;
-    seg.addEventListener('pointerdown', e => { if (!e.button) drag = { x: e.clientX, half: seg.offsetWidth / 2, from: mood() === 'day' ? 1 : 0, moved: false }; });
+    seg.addEventListener('pointerdown', e => { if (e.button) return; drag = { x: e.clientX, half: seg.offsetWidth / 2, from: mood() === 'day' ? 1 : 0, moved: false }; if (!reduced) seg.classList.add('press'); });
     seg.addEventListener('pointermove', e => {
       if (!drag) return;
       const dx = e.clientX - drag.x;
-      if (!drag.moved) { if (Math.abs(dx) < 4) return; drag.moved = true; seg.classList.add('sliding'); try { seg.setPointerCapture(e.pointerId); } catch (_) {} }
-      const t = Math.max(0, Math.min(1, drag.from + dx / drag.half));
+      if (!drag.moved) { if (Math.abs(dx) < 4) return; drag.moved = true; seg.classList.remove('press'); seg.classList.add('sliding'); try { seg.setPointerCapture(e.pointerId); } catch (_) {} }
+      const t = Math.max(0, Math.min(1, drag.from + dx * RESIST / drag.half));
       thumb.style.transform = `translateX(${t * 100}%)`;
       const m = t > 0.5 ? 'day' : 'night'; if (m !== mood()) theme.set(m);
     });
-    const end = () => { if (!drag) return; slid = drag.moved; drag = null; seg.classList.remove('sliding'); thumb.style.transform = ''; };
+    const end = () => { if (!drag) return; slid = drag.moved; drag = null; seg.classList.remove('press', 'sliding'); thumb.style.transform = ''; };
     seg.addEventListener('pointerup', end); seg.addEventListener('pointercancel', end);
+    seg.addEventListener('pointerleave', () => { if (drag && !drag.moved) end(); });   // pressed, then left sideways without sliding
     seg.addEventListener('click', e => {
       if (slid) { slid = false; return; }   // the slide already chose
       const b = e.target.closest('button[data-mood]'); if (b) theme.set(b.dataset.mood);
@@ -599,7 +691,7 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
   const handoff = o => { try { sessionStorage.setItem(ENTER, JSON.stringify({ course: o.course, to: o.to || 'course', lang: o.lang, vt: o.vt, scroll: o.scroll, t: Date.now() })); } catch (e) {} };
   let leavingT = 0;
   function go(href, o = {}) {
-    if (o.course) try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: o.course })); } catch (e) {}
+    if (o.course && RH.cookies.canRemember()) try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: o.course })); } catch (e) {}   // the last course is optional storage: only after the cookie choice allows it
     if (reduced) { location.href = href; return; }
     handoff(o);
     if (o.delay == null) root.classList.add('rh-leave');   // a course page: its content lifts away (the hub plays its own melt)
@@ -641,6 +733,15 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
       if (arrival.to !== 'hub') setTimeout(() => root.classList.remove('rh-arrive'), 1700);   // the hub settles from .rh-returning itself
     }
   }
+  // A first load stays under a veil of the room's colour (html.rh-veil, base.css) until the fonts are in, so nothing shifts
+  // when they arrive; then it fades out once (rhUnveil: course pages call it from RH.shell, the hub from hub.js once its
+  // geometry and first frame are ready). Never more than 1.2 s; none with reduced motion, nor when a page transition or a
+  // language change has its own arrival.
+  if (isRh && !reduced && !/rh-(returning|lang|arrive)/.test(root.className)) {
+    root.classList.add('rh-veil');
+    window.rhUnveil = () => { if (!root.classList.contains('rh-veil')) return; root.classList.add('rh-unveil'); root.classList.remove('rh-veil'); setTimeout(() => root.classList.remove('rh-unveil'), 600); };
+    setTimeout(window.rhUnveil, Math.max(0, 1200 - performance.now()));   // 1.2 s from the start of the navigation
+  }
   // back to this page through the history: undo what leaving did
   addEventListener('pageshow', e => { if (!e.persisted) return; clearTimeout(leavingT); root.classList.remove('rh-leave', 'rh-lang-out'); });
 
@@ -666,7 +767,9 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
     if (host) { mountLangControl(host); mountThemeControl(host); }
     const jelly = tabs && bubble(tabs);
     if (tabs) scrollFades(tabs);
-    try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: hub || course })); } catch (e) {}
+    if (window.rhUnveil && document.fonts) Promise.all(['400 16px "Geist"', '600 16px "Geist"', '700 16px "Geist"'].map(f => document.fonts.load(f))).catch(() => {})
+      .then(() => document.fonts.ready).then(() => requestAnimationFrame(() => requestAnimationFrame(window.rhUnveil)));
+    if (RH.cookies.canRemember()) try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: hub || course })); } catch (e) {}
     if (app && !document.querySelector('.rh-foot')) {
       const foot = document.createElement('footer');
       foot.className = 'rh-foot';
@@ -901,6 +1004,132 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
   Object.assign(window.RH, { auth, progress: { record, sync, view, local, forget, course: COURSE } });
 })();
 </script>
+<script data-cookies>
+/* Cookie consent (RH.cookies), a vanilla port of the ODYXS surface: ONE glass surface at the bottom right that morphs between a consent bar (first
+   visit), a preferences panel and a small round reopen dot (once a choice exists). It grows with a slightly bouncy spring and shrinks flat; the new face
+   rises from a short blur. Both dialogs are non-modal. Styles: base/cookies.css. Reduced motion: no morph, the new face only fades.
+   The choice is rh-cookies-v1 = { v: 1, preferences: bool, at: ISO date }; anything else reads as undecided. The one optional item is the last course
+   opened (rh-hub-v1): it is written only after "preferences" was accepted, and removed when the choice is declined or revoked. Storage is always in try/catch. */
+(() => {
+  const KEY = 'rh-cookies-v1', LAST = 'rh-hub-v1';
+  const NOTE = 'No analytics, advertising or tracking cookies are used.';
+
+  // a stored value is trusted only when it has the exact shape we wrote
+  const parse = raw => {
+    if (!raw) return null;
+    try {
+      const o = JSON.parse(raw);
+      if (typeof o !== 'object' || o === null || o.v !== 1 || typeof o.preferences !== 'boolean' || typeof o.at !== 'string' || !Number.isFinite(Date.parse(o.at))) return null;
+      return { v: 1, preferences: o.preferences, at: o.at };
+    } catch (e) { return null; }
+  };
+  const read = () => { try { return parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
+  let consent = read();   // read at once, so a visitor who already chose sees no flash
+  // optional storage needs a recorded yes; undecided means no. The analytics code (build_site.py analytics()) asks the same gate.
+  const cookies = window.RH.cookies = { canRemember: () => consent !== null && consent.preferences === true, analytics: () => consent !== null && consent.preferences === true };
+
+  const el = (tag, props, ...kids) => { const n = document.createElement(tag); if (props) for (const [k, v] of Object.entries(props)) { if (k === 'text') n.textContent = v; else if (k === 'class') n.className = v; else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v); } n.append(...kids); return n; };
+  const token = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const ms = name => parseFloat(token(name)) * 1000;
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const measure = n => { const b = n.getBoundingClientRect(); return { w: b.width, h: b.height, r: getComputedStyle(n).borderTopLeftRadius }; };
+  const reserve = h => document.documentElement.style.setProperty('--cc-room', `${h + 16}px`);   // the page foot keeps this much room under its last row
+
+  const mount = () => {
+    const surface = el('div', { class: 'cc lg' });
+    let panel = false, opener = null, view = null, shown = null, shape = null, intent = null, dot = null, customise = null, heading = null, prefs = false;
+    const viewNow = () => (panel ? 'panel' : consent ? 'dot' : 'bar');
+
+    const save = preferences => {
+      consent = { v: 1, preferences, at: new Date().toISOString() };
+      try { localStorage.setItem(KEY, JSON.stringify(consent)); if (!preferences) localStorage.removeItem(LAST); } catch (e) { /* storage blocked: the choice holds for this visit only */ }
+      intent = 'save'; panel = false; window.dispatchEvent(new Event('rh:cookies')); render();
+    };
+    const openPanel = () => { opener = document.activeElement instanceof HTMLElement ? document.activeElement : null; panel = true; render(); };
+    const cancel = () => { intent = 'cancel'; panel = false; render(); };
+
+    // "What is stored": Legal information at its data section, with the page transition (the hub's own link on the hub, the foot's link on a course)
+    const details = el('a', { href: './#legal', text: 'What is stored' });
+    details.addEventListener('click', e => {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const hub = document.getElementById('legalLink'), foot = document.querySelector('.rh-legal'), link = hub || foot;
+      if (!link) return;
+      e.preventDefault();
+      try { sessionStorage.setItem('rh-legal-to', 'lgData'); } catch (err) {}
+      link.click();
+      if (hub) setTimeout(() => { const s = document.getElementById('lgData'); if (s) s.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); try { sessionStorage.removeItem('rh-legal-to'); } catch (err) {} }, calm() ? 0 : 700);
+    });
+
+    const btn = (text, cls, fn) => el('button', { type: 'button', class: 'cc-b ' + cls, text, onclick: fn });
+    const faces = {
+      bar: () => {
+        customise = btn('Customise', 'ghost', openPanel);
+        return el('div', { class: 'cc-face cc-bar', role: 'dialog', 'aria-modal': 'false', 'aria-label': 'Cookie choices' },
+          el('p', { class: 'cc-msg' }, el('span', { text: NOTE }), ' ', el('span', { text: 'Remembering your last course is optional.' }), ' ', details),
+          el('div', { class: 'cc-actions' }, customise, btn('Reject all', '', () => save(false)), btn('Accept all', '', () => save(true))));
+      },
+      panel: () => {
+        prefs = consent ? consent.preferences : false;
+        heading = el('h2', { id: 'cc-h', tabindex: '-1', text: 'Cookie preferences' });
+        const x = el('button', { type: 'button', class: 'cc-x', 'aria-label': 'Close without saving', onclick: cancel }); x.innerHTML = '&times;';
+        const sw = el('button', { type: 'button', class: 'cc-sw', role: 'switch', 'aria-checked': String(prefs), 'aria-labelledby': 'cc-pref' }, el('i', { 'aria-hidden': 'true' }));
+        sw.addEventListener('click', () => { prefs = !prefs; sw.setAttribute('aria-checked', String(prefs)); });
+        return el('div', { class: 'cc-face cc-panel', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'cc-h' },
+          el('div', { class: 'cc-head' }, heading, x),
+          el('p', { class: 'cc-msg' }, el('span', { text: NOTE }), ' ', details),
+          el('div', { class: 'cc-row' }, el('div', null, el('b', { text: 'Strictly necessary' }), el('span', { text: 'Your sign-in session, your Night or Day choice, your language, your progress on this device and this choice.' })), el('em', { text: 'Always on' })),
+          el('div', { class: 'cc-row' }, el('div', null, el('b', { id: 'cc-pref', text: 'Preferences' }), el('span', { text: 'Remember the last course I opened on this device.' })), sw),
+          el('div', { class: 'cc-actions' }, btn('Reject all', '', () => save(false)), btn('Accept all', '', () => save(true)), btn('Save choices', 'primary cc-save', () => save(prefs))));
+      },
+      dot: () => {
+        dot = el('button', { type: 'button', class: 'cc-face cc-dot', 'aria-label': 'Cookie preferences', 'aria-haspopup': 'dialog', onclick: openPanel });
+        dot.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-5-5Z"/><circle cx="9" cy="10" r="1"/><circle cx="14" cy="15" r="1"/><circle cx="8.5" cy="15" r=".8"/></svg><span class="cc-lbl">Cookies</span>';
+        return dot;
+      },
+    };
+
+    const onKey = e => { if (e.key === 'Escape') cancel(); };
+    const ro = new ResizeObserver(() => { shape = measure(surface); if (!surface.getAnimations().length) reserve(shape.h); });   // not mid-morph: the morph sets the end size
+
+    function render() {
+      view = viewNow();
+      if (view === 'panel') document.addEventListener('keydown', onKey); else document.removeEventListener('keydown', onKey);
+      surface.dataset.view = view; surface.replaceChildren(faces[view]());
+      const face = surface.firstElementChild, initial = shown === null, same = shown === view;
+      shown = view;
+      if (!same) {   // the morph: size from the old shape to the new one on the one surface, then the new face rises
+        const running = surface.getAnimations();
+        const from = running.length ? measure(surface) : shape;   // an interrupted morph continues from where it is
+        running.forEach(a => a.cancel());
+        const to = measure(surface); shape = to; reserve(to.h);
+        if (!(initial && view === 'dot')) {   // a visitor who already chose sees no flash
+          if (calm()) face.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms('--dur-1'), easing: 'linear' });
+          else {
+            const grow = !!from && to.w * to.h > from.w * from.h;
+            if (from) {
+              face.style.width = `${to.w}px`;   // the new face keeps its final width while the surface is still narrower: clipped, not reflowed
+              const a = surface.animate([{ width: `${from.w}px`, height: `${from.h}px`, borderRadius: from.r }, { width: `${to.w}px`, height: `${to.h}px`, borderRadius: to.r }],
+                { duration: ms(grow ? '--dur-3' : '--dur-2'), easing: token(grow ? '--spring' : '--glide') });
+              a.onfinish = a.oncancel = () => { face.style.width = ''; };
+            }
+            face.animate([{ opacity: 0, transform: 'translateY(10px)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],
+              { duration: ms('--dur-2'), delay: from ? 120 : 0, easing: token('--ease'), fill: 'backwards' });
+          }
+        }
+      }
+      // focus: opening the panel focuses its heading; saving focuses the dot; closing without saving goes back to where it was opened
+      const go = intent; intent = null;
+      if (go === 'save') dot && dot.focus();
+      else if (go === 'cancel') { const back = opener && opener.isConnected ? opener : view === 'dot' ? dot : customise; if (back) back.focus(); }
+      else if (view === 'panel') heading.focus({ preventScroll: true });
+    }
+    document.body.append(surface);
+    render(); shape = measure(surface); reserve(shape.h); ro.observe(surface);
+    cookies.open = openPanel;
+  };
+  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">
 
 <title>Macroeconomics</title>
@@ -1008,14 +1237,16 @@ main{padding-top:22px}
 .formula{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:var(--sp-1) var(--sp-3);align-items:baseline}
 .formula>span{color:var(--muted);font-size:.9rem}
 .formula b{font-family:var(--f-mono);font-weight:600;font-size:.98rem;overflow-wrap:anywhere}
-/* stacked fractions in every equation (eqNode): the line between numerator and denominator is the ink, a fraction never breaks inside */
-.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .2em;line-height:1.25;text-align:center;white-space:nowrap}
+/* stacked fractions in every equation (eqNode): the line between numerator and denominator is the ink; a fraction keeps its words together, but its own text wraps when it is wider than the card (French at 360 px) */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .2em;line-height:1.25;text-align:center;white-space:normal;max-width:100%;overflow-wrap:anywhere}
 .eq-g{white-space:nowrap}
+@media (max-width:420px){.eq-g{white-space:normal}}   /* a long French operand may drop its "× 100" to the next line */
 .frac .num{padding:0 .3em .1em}
 .frac .den{padding:.1em .3em 0;border-top:var(--bw) solid currentColor}
 /* Formulas: every equation of the course as a card, the equation on the sheet and its meaning under it */
 .fgroup>h3{font-size:1.3rem}
-.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:var(--sp-3)}
+.fgrid{display:flex;flex-wrap:wrap;gap:var(--sp-3)}
+.fgrid>*{flex:1 1 min(330px,100%);min-width:0}
 .fcell{display:flex;flex-direction:column;gap:var(--sp-3)}
 .fcell h4{margin:0;font:600 1.02rem/1.3 var(--f-display)}
 .feq{margin:0;background:var(--sheet);border-radius:var(--r-md);padding:12px 14px;box-shadow:inset 0 0 0 1px var(--rule);font-family:var(--f-mono);font-weight:600;font-size:1.08rem;line-height:1.45;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
@@ -1137,10 +1368,9 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button:hover,.lang-menu button:focus-visible{background:var(--accent-soft,var(--pencil-soft,var(--ccs-soft,#eef)));outline:none}
 .lang-menu button[aria-checked="true"]{font-weight:700}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
-.share-hub .lang-menu{left:0;right:auto}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="3ec2e86eb8ee">
+<script data-i18n data-ver="8da5a64b3ef7">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -1282,11 +1512,11 @@ html.i18n-wait body{visibility:hidden}
 </script>
 </head>
 <body>
-<header class="top" data-share-fallback="https://revision-hub.fr/" data-share-title="Macroeconomics">
+<header class="top">
   <div class="rh-top lg">
     <a class="pill lg rh-back" href="./" data-hub aria-label="All courses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="rh-t">All courses</span></a>
     <div class="rh-brand"><b>Macroeconomics</b><span>Business Economics</span></div>
-    <span class="rh-acts"><button class="pill lg sharebtn" id="shareBtn" type="button" data-share-open aria-label="Share this site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.3 10.7l7.4-4M8.3 13.3l7.4 4"/></svg><span class="sb-t">Share</span></button><span class="theme-host" id="themeHost"></span></span>
+    <span class="rh-acts"><span class="theme-host" id="themeHost"></span></span>
   </div>
   <nav class="tabs dock lg" role="tablist" id="tabs" aria-label="Sections">
     <button class="tab" role="tab" data-view="home">Overview</button>
@@ -1299,48 +1529,10 @@ html.i18n-wait body{visibility:hidden}
 </header>
 <main class="wrap" id="app"></main>
 <script data-site>
-(() => {
-  const foot = document.querySelector('[data-share-title]'); if (!foot) return;   // the share link and title sit on the top bar
-  const title = foot.getAttribute('data-share-title') || document.title || 'Revision site';
-  const hosted = /^https?:$/.test(location.protocol) && !/claude/i.test(location.hostname) && !!document.querySelector('[data-hub]');
-  const url = hosted ? location.origin + location.pathname.replace(/[^/]*$/, '') : (foot.getAttribute('data-site-url') || foot.getAttribute('data-share-fallback') || '');
-  const track = name => { try { if (window.trackEvent) window.trackEvent(name, 'Share: ' + name); } catch (e) {} };
-  const el = (tag, attrs, text) => { const e = document.createElement(tag); for (const k in attrs || {}) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
-  const ov = el('div', { class: 'share-ov', hidden: '', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'shareTitle' });
-  const box = el('div', { class: 'share-box' });
-  const head = el('div', { class: 'share-head' });
-  const x = el('button', { class: 'share-x', type: 'button', 'aria-label': 'Close' }, '×'); head.append(el('b', { id: 'shareTitle' }, 'Share the revision sites'), x);
-  const msg = el('span', { class: 'share-msg', 'aria-live': 'polite' });
-  const row = el('div', { class: 'share-row' }); const inp = el('input', { type: 'text', readonly: '', 'aria-label': 'Link to the website' }); inp.value = url;
-  const copy = el('button', { class: 'share-btn main', type: 'button' }, 'Copy link'); row.append(inp, copy);
-  inp.addEventListener('focus', () => inp.select());
-  copy.onclick = async () => {
-    track('share-copy');
-    try { await navigator.clipboard.writeText(url); msg.textContent = 'Link copied. Paste it in a message.'; return; } catch (e) {}
-    inp.focus(); inp.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
-    msg.textContent = ok ? 'Link copied. Paste it in a message.' : 'The link is selected: copy it with Ctrl+C (or long-press on a phone).';
-  };
-  const btns = el('div', { class: 'share-btns' });
-  if (navigator.share) { const nb = el('button', { class: 'share-btn', type: 'button' }, 'Send link…'); nb.onclick = () => { track('share-native'); navigator.share({ title: 'Revision sites', url }).catch(() => {}); }; btns.append(nb); }
-  const t = 'Revision sites for our EDHEC courses (flashcards, quizzes, mock MCQs): ' + url;
-  const wa = el('a', { class: 'share-btn', href: 'https://wa.me/?text=' + encodeURIComponent(t), target: '_blank', rel: 'noopener noreferrer' }, 'WhatsApp'); wa.addEventListener('click', () => track('share-whatsapp'));
-  const em = el('a', { class: 'share-btn', href: 'mailto:?subject=' + encodeURIComponent('Revision sites') + '&body=' + encodeURIComponent(t) }, 'Email'); em.addEventListener('click', () => track('share-email'));
-  btns.append(wa, em);
-  box.append(head, el('p', null, 'Send this link to your classmates. It opens all the revision sites, and everyone always gets the latest version.'), row, btns, msg);
-  ov.append(box); document.body.append(ov);
-  let back = null;
-  const open = () => { back = document.activeElement; msg.textContent = ''; ov.hidden = false; copy.focus(); };
-  const close = () => { ov.hidden = true; if (back && back.focus) back.focus(); };
-  x.onclick = close; ov.addEventListener('click', e => { if (e.target === ov) close(); });
-  ov.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
-  document.querySelectorAll('[data-share-open]').forEach(b => { if (!url) { b.hidden = true; return; } b.addEventListener('click', open); });
-})();
-</script>
-<script data-site>
 /* ================= Macroeconomics: the course content =================
-   Business Economics, Macroeconomics (EDHEC BBA 2026/2027), from the course slides of chapters 2 to 7:
+   Business Economics, Macroeconomics (EDHEC BBA 2026/2027), from the course slides of chapters 2 to 8:
    2 Representing economic activity, 3 The fundamental determinants of economic activity, 4 Economic growth,
-   5 Inflation and money, 6 Labor market, 7 Economic policies.
+   5 Inflation and money, 6 Labor market, 7 Economic policies, 8 Climate change, biodiversity and sustainability.
    CHAPTERS feeds Learn (each section: points, formulas, a worked example, a table), FLASH the flashcards and QUIZ the MCQ
    (q, options, the right one first in the data, why). The page shuffles the options. */
 const CHAPTERS = [
@@ -1626,6 +1818,51 @@ const CHAPTERS = [
         key: 'When confidence is low, reducing interest rates alone may not be sufficient to restore economic growth.' },
       { t: 'Fiscal and monetary policy: key takeaways', list: ['The transmission channels differ: fiscal policy influences the economy directly through government spending and taxation, whereas monetary policy operates indirectly by affecting the cost of borrowing and credit conditions.', 'The stimulus is primarily a short-term effect: both temporarily support economic activity by stimulating consumption and investment, the main components of aggregate demand.', 'Their effectiveness is constrained by structural factors: rising public debt, pessimistic expectations among households and firms, and the time lags involved in policy transmission.', 'In the long run, real factors determine economic growth: activity depends on the quantity and productivity of the factors of production. Fiscal policy is constrained by public debt sustainability, while monetary policy is constrained by inflationary pressures and the long-run neutrality of money.'] },
     ] },
+  { id: 'c8', n: 8, title: 'Climate change, biodiversity and sustainability', lead: 'The ecological limits to growth, how economics integrates the environment (externalities, the commons, Coase, Pigou, carbon markets) and what sustainability means.',
+    sections: [
+      { t: 'Growth and its ecological cost', p: ['Global economic growth, from the Industrial Revolution to the post-industrial era, has been driven by urban development and by the extraction and intensive use of fossil and renewable natural resources.'], lh: 'This has generated:', list: ['Pollution', 'Waste', 'Greenhouse gas emissions (particularly carbon dioxide, CO₂)'], key: 'The result is an enhanced greenhouse effect, major changes in the Earth\'s climate, and a significant degradation of ecosystems and biodiversity.' },
+      { t: 'Climate change', p: ['Over the past fifty years, greenhouse gas (GHG) emissions have increased dramatically. Their accumulation in the atmosphere has intensified the greenhouse effect, leading to global warming and profound changes in the Earth\'s climate system, including:'], list: ['The melting of glaciers and polar ice sheets', 'Rising sea levels', 'Accelerated desertification', 'An increase in the frequency and severity of extreme weather events'] },
+      { t: 'Greenhouse gas emissions: the gases', p: ['In 2022 the world emitted 53.8 Gt CO₂ eq (excluding LULUCF: land use, land-use change and forestry). CO₂ equivalent is the unit for expressing the total amount of greenhouse gas emissions. The shares below are those of 2022 (IEA 2024, EDGAR 2023).'], table: { head: ['Gas', 'Share of emissions, 2022'], rows: [['CO₂', '76%'], ['CH₄', '18%'], ['N₂O', '4%'], ['Fluorinated gases', '2%']] } },
+      { t: 'Greenhouse gas emissions: world, Europe and France', p: ['Between 1990 and 2022, world emissions rose, while those of Europe and France fell.'], table: { head: ['Zone', 'Emissions in 2022', 'Change 1990–2022'], rows: [['World', '53.8 Gt CO₂ eq', '+62%'], ['Europe', '3.4 Gt CO₂ eq', '−31%'], ['France', '396 Mt CO₂ eq', '−27%']] }, key: 'The +62% for the world is an EDGAR estimate.' },
+      { t: 'The Paris Agreement', p: ['The Paris Agreement (2015), adopted by 195 Parties, aims to hold the increase in the global average temperature to well below 2°C above pre-industrial levels and to pursue efforts to limit warming to 1.5°C by the end of the century (relative to the 1850–1900 baseline).', 'Between 1850–1900 and 2014–2023, the global temperature had already risen by 1.2°C (IEA).'] },
+      { t: 'Climate objectives for 2030', p: ['Alongside the temperature objective for 2100 (less than +2°C, Paris Agreement), the European Union and France have an objective for 2030: reduce greenhouse gas emissions compared with 1990 levels. The French figures include overseas territories.'], table: { head: ['Zone', 'Objective for 2030 (vs 1990)', 'Change 1990–2022'], rows: [['European Union', '−55%', '−33%'], ['France', '−50%', '−27%']] } },
+      { t: 'The outlook for warming (IPCC)', p: ['By 2025, limiting global warming to 1.5°C is increasingly considered unlikely without substantial overshoot.', 'According to the IPCC Sixth Assessment Report (AR6), published in 2023, global warming is expected to reach 1.5°C during the early 2030s under most emissions scenarios.'], key: 'Without deep and sustained reductions in greenhouse gas emissions, some scenarios project global average warming of around 4°C by 2100.' },
+      { t: 'Example: France and the +4°C scenario', p: ['Between 2020 and 2024, France experienced an average temperature increase of approximately 1.5°C relative to the pre-industrial baseline. However, weather is not the same as climate.'], key: 'France\'s public authorities now use a +4°C warming scenario by 2100 as the national reference for climate adaptation planning (opinion of the French National Council for Ecological Transition (CNTE), May 2023).' },
+      { t: 'Emissions per capita', p: ['Greenhouse gas emissions per capita (t CO₂ eq per capita, IEA 2024) moved differently from one country to another between 1990 and 2022.'], table: { head: ['Country', '1990', '2022', 'Change'], rows: [['United States', '11.7', '11.1', '−0.6'], ['Russia', '7.5', '7.3', '−0.2'], ['Germany', '3.2', '3.5', '+0.3'], ['China', '2.0', '2.6', '+0.6'], ['India', '1.7', '2.3', '+0.6']] }, key: 'Emissions per capita fell in the United States and Russia, and rose in Germany, China and India.' },
+      { t: 'Emissions in France by sector', p: ['In France, greenhouse gas emissions fell by 31% between 1990 and 2023 (all sectors excluding LULUCF; Secten, Citepa).'], table: { head: ['Sector', 'Share in 2023', 'Change 1990–2023'], rows: [['Transport', '34%', '+3%'], ['Agriculture and forestry', '20%', '−18%'], ['Manufacturing industry and construction', '17%', '−54%'], ['Buildings and residential and tertiary activities', '16%', '−37%'], ['Energy industry', '9%', '−55%'], ['Waste treatment', '4%', '−7%']] }, key: 'LULUCF (land use, land-use change and forestry) is a net negative emissions sector: it sequesters carbon (+13% since 1990).' },
+      { t: 'Economists are divided: Nordhaus', p: ['William Nordhaus (2008): cost–benefit optimization.'], list: ['Climate action is necessary, but investments should be guided by a cost–benefit analysis.', 'Climate policy should aim to limit global warming at the lowest possible economic cost.'], key: 'According to Nordhaus\' DICE model, the economically optimal pathway allows global warming of around 3°C by 2100, as the marginal costs of stronger mitigation would outweigh the marginal benefits.' },
+      { t: 'Economists are divided: Stern', p: ['Nicholas Stern (2006): immediate and ambitious action.'], list: ['Climate change represents a major market failure that requires strong and immediate intervention.', 'Global warming should be strictly limited to around 1.5°C, requiring rapid and large-scale investments in mitigation.'], key: 'Delaying action would lead to far greater economic costs in the future than the costs of immediate investment.' },
+      { t: 'Biodiversity', p: ['Biodiversity has an official definition, in the Convention on Biological Diversity (Article 2, 1992).'], key: '"Biological diversity" means the variability among living organisms from all sources including, inter alia, terrestrial, marine and other aquatic ecosystems and the ecological complexes of which they are part; this includes diversity within species, between species and of ecosystems.' },
+      { t: 'The three levels of biodiversity', p: ['According to E.O. Wilson (1988), biodiversity can be understood at three complementary levels:'], list: ['Species diversity: the variety of species within a given area.', 'Genetic diversity: the genetic variation within and between populations of the same species.', 'Ecosystem diversity: the variety of ecosystems, habitats and ecological processes.'] },
+      { t: 'Biodiversity under threat', p: ['The IUCN Red List of Threatened Species sorts species into categories. Threatened species are the vulnerable, endangered and critically endangered ones. Near threatened and least concern species are non-threatened. Some species are extinct in the wild or not evaluated (data deficient).'], list: ['Extinction risk has risen sharply since 1970: it has increased by a factor of 2 to 4 for the groups shown (amphibians, corals, mammals, birds and reptiles).', 'The abundance of species populations has also declined since 1980 (index 1980 = 1).'] },
+      { t: 'Planetary boundaries', p: ['According to Johan Rockström, the Earth has a number of planetary boundaries that define the environmental limits within which humanity can safely operate. Human activities are increasingly pushing these boundaries, and crossing them threatens the stability of the Earth system and the conditions that support human life.', 'Rockström and an international team of scientists developed the Planetary Boundaries Framework, first introduced in Rockström, J. et al. (2009), A Safe Operating Space for Humanity, Nature, 461, 472–475.'], key: 'The framework identifies nine planetary boundaries that should not be exceeded in order to maintain the stability and resilience of the Earth system.' },
+      { t: 'The state of the nine boundaries', p: ['The updated framework of the Stockholm Resilience Centre (Rockström et al., 2023) shows where each boundary stands:'], table: { head: ['Status', 'Boundaries'], rows: [['Exceeded, high risk', 'Climate change, biosphere integrity (biodiversity loss), biogeochemical flows (phosphorus and nitrogen), introduction of novel entities (synthetic chemicals, plastics)'], ['Exceeded, increasing risk', 'Freshwater use and cycle, land-system change'], ['Not exceeded (within safe limits)', 'Ocean acidification, stratospheric ozone depletion, atmospheric aerosol loading']] } },
+      { t: 'The tragedy of the commons', p: ['Common-pool resources are rival but non-excludable goods that cannot be efficiently managed by markets alone. Because no individual can be excluded from using them, yet each person\'s use reduces what remains available for others, they are vulnerable to overuse and depletion.'], key: 'The Tragedy of the Commons (Hardin, 1968): if a common resource is left unmanaged and freely accessible to everyone, it is likely to be overexploited and eventually depleted.' },
+      { t: 'The incentive behind the tragedy, and fisheries', p: ['When a natural resource is freely accessible but limited, each individual has an incentive to maximize their own benefit, even if doing so undermines the collective interest. The result is the overexploitation and eventual depletion of the resource.'], key: 'Fisheries are a classic example: because fish stocks are limited, each fisherman has an incentive to catch as many fish as possible before others do, even if the total catch exceeds the resource\'s natural capacity to regenerate.' },
+      { t: 'Negative externalities', p: ['Negative externalities, such as environmental degradation, are not fully reflected in market prices because environmental goods often lack well-defined private property rights. This results in a market failure.'], lh: 'Deforestation and CO₂ emissions are classic examples. Their environmental and social impacts are diffuse, long-term and difficult to measure, which makes it challenging to:', list: ['quantify the damages suffered by individuals and society,', 'identify who bears the costs,', 'and require polluters to pay for the harm they cause.'] },
+      { t: 'Coase\'s theorem', p: ['Coase\'s theorem (Coase, 1960, The Problem of Social Cost; Nobel Prize, 1991). Core idea: markets can resolve their own failures when property rights are clearly defined and transaction costs are negligible.'], lh: 'Conditions for efficiency:', list: ['Clearly defined property rights over environmental resources', 'Polluters and affected parties can be identified', 'Low or zero transaction costs'], key: 'When these conditions are met, economic agents can negotiate directly to correct an externality (for example pollution or noise). An efficient outcome can be achieved without government intervention.' },
+      { t: 'Transaction costs and Coase\'s liberal solution', p: ['Transaction costs include all the costs associated with an economic exchange, such as:'], list: ['Contract negotiation and drafting costs', 'Search and recruitment costs', 'Monitoring and enforcement costs after the transaction'], key: 'Coase\'s theory is a market-based (liberal) solution: markets can correct externalities through private bargaining, allowing an efficient allocation of resources without government intervention, provided that property rights are clearly defined and transaction costs are negligible.' },
+      { t: 'Coase: an example and its limits', p: ['A factory pollutes a river. Fishermen negotiate compensation with the factory. Depending on the relative costs of the available solutions, the factory either reduces its pollution or compensates the fishermen for the damage caused.'], lh: 'Limitations:', list: ['High transaction costs', 'Large number of stakeholders', 'Imperfect information', 'Property rights that are difficult to define or enforce'], key: 'In practice, environmental problems often involve high transaction costs and many affected parties, making public or institutional intervention necessary.' },
+      { t: 'The neoclassical approach', p: ['More broadly, according to the neoclassical approach, environmental economics should account for pollution and the scarcity of non-renewable resources through market-based coordination mechanisms.'] },
+      { t: 'Pigou and the polluter pays principle', p: ['According to Arthur C. Pigou (The Economics of Welfare, 1920), government intervention is necessary to correct market failures caused by negative externalities.'], key: 'The polluter pays principle: the cost of pollution should be internalized, meaning that the polluter should bear the full social cost of the environmental damage caused. Environmental externalities should be incorporated into the polluter\'s production costs, creating incentives to reduce pollution.' },
+      { t: 'Regulatory instruments', p: ['Regulatory instruments establish legally binding environmental standards. Non-compliance may lead to administrative fines or criminal sanctions.'], key: 'Objective: reduce pollution through mandatory regulation.' },
+      { t: 'Market-based instruments', p: ['Market-based instruments rely on economic incentives rather than direct regulation. By changing prices, through taxes, subsidies or other financial incentives, they encourage economic agents to adopt more environmentally friendly behaviors and discourage polluting activities.'], key: 'The resulting changes in production costs encourage firms to internalize the negative externalities they generate.' },
+      { t: 'The Pigouvian tax', p: ['A Pigouvian tax imposes a financial charge on each unit of pollution emitted by a firm (Pigou, The Economics of Welfare, revised edition, 1932). By increasing the cost of polluting activities, it encourages firms to reduce emissions and internalize the environmental costs of their actions.'], key: 'Objective: align private costs with social costs by applying the polluter pays principle.' },
+      { t: 'Carbon markets (cap-and-trade)', p: ['Carbon markets, also known as Emissions Trading Systems (ETS) or cap-and-trade systems, are market-based mechanisms that allow firms to buy and sell emission allowances.'], key: 'Objective: achieve emission reductions at the lowest overall economic cost by allowing the market to determine where reductions are most efficient.' },
+      { t: 'How an emissions trading system works', list: ['The government authorities set an emissions cap.', 'They give allowances to firms (free allocation) or sell them (auctions).', 'A firm that emits less than its allowances has unused allowances.', 'Firms such as a factory and a power plant buy and sell allowances, directly or through the stock exchange, where financial market actors also take part.'] },
+      { t: 'The price of allowances in the EU ETS', p: ['The price of an allowance in the EU ETS, in euros per tonne of CO₂, changed a lot between 2013 and 2024 (European Energy Exchange, data as of April 2024).'], ex: { t: 'Price of an allowance (approximate values read on the chart)', rows: [['2013 to 2017', 'about €5 to €10'], ['Early 2023 (peak)', 'about €100'], ['April 2024', 'about €62']] } },
+      { t: 'Voluntary (contractual) instruments', p: ['Contractual instruments provide incentives for the production and consumption of environmentally friendly goods and services through voluntary agreements, commitments and certification schemes.'], lh: 'Examples:', list: ['Environmental charters', 'Eco-labels', 'ISO standards (for example ISO 14001)'], key: 'Objective: encourage firms and consumers to adopt more sustainable practices without imposing mandatory regulation.' },
+      { t: 'Combining the three instruments and the energy transition', p: ['Governments often combine regulatory, market-based and contractual instruments to effectively promote the energy transition.'], key: 'The energy transition is the process of transforming energy systems to reduce the environmental impacts associated with the production, distribution and consumption of energy, while moving toward a more sustainable and low-carbon economy.' },
+      { t: 'Ostrom: governing the commons', p: ['Elinor Ostrom (1933–2012; Nobel Prize in Economic Sciences, 2009; Governing the Commons, 1990) challenged the idea that markets provide the only solution to managing common resources. She argued that the tragedy of the commons is not inevitable: there is an alternative to both private property rights and government intervention.'], list: ['Communities can successfully manage common-pool resources through collective action and self-governance.', 'Many groups around the world have developed effective institutions and rules to sustainably manage shared resources without relying exclusively on markets or the state.'], key: 'Common resources can be managed through cooperation, locally designed rules and shared responsibility.' },
+      { t: 'Sustainable development', p: ['During the 1980s, increasing concerns about the environmental and social impacts of economic growth led to the emergence of the concept of sustainable development.'], key: 'The Brundtland Report (1987): "Sustainable development is development that meets the needs of the present without compromising the ability of future generations to meet their own needs." (World Commission on Environment and Development, Our Common Future, 1987)' },
+      { t: 'The three objectives of sustainable development', p: ['Development is considered sustainable if it fulfills three fundamental objectives:'], table: { head: ['Objective', 'What it requires'], rows: [['Environmental sustainability', 'Economic and social development must be achieved while preserving biodiversity, maintaining a stable climate and protecting natural resources.'], ['Social sustainability', 'Development should meet people\'s essential needs while reducing inequalities between individuals and disparities across regions.'], ['Economic sustainability', 'Development should create wealth, foster economic prosperity and improve material living standards.']] }, key: 'Economic sustainability is the ability of an economy to achieve long-term economic growth while ensuring environmental protection and social well-being.' },
+      { t: 'Where the three circles meet', p: ['Sustainable development is shown as three overlapping circles. Society: meet the needs for health, education, housing, employment, prevention of exclusion, equity and intergenerational solidarity. Economy: create wealth and improve living standards and material well-being. Environment: preserve the diversity of species and natural resources and ensure environmental sustainability.'], table: { head: ['Circles that overlap', 'The result'], rows: [['Society and economy', 'Equitable'], ['Society and environment', 'Livable'], ['Economy and environment', 'Viable'], ['All three', 'Sustainable']] } },
+      { t: 'The optimistic view: Solow and Stiglitz (1974)', p: ['Economic growth results from the use of different forms of capital:'], list: ['Physical capital (for example machinery, infrastructure)', 'Human capital (for example knowledge, skills, education)', 'Natural capital (for example natural resources and ecosystems)'], key: 'The three forms of capital are considered substitutable: if natural capital declines (due to pollution or the overexploitation of natural resources), physical and human capital can be increased to maintain economic growth and production. Sustained economic growth remains possible thanks to technological progress and capital substitution.' },
+      { t: 'Strong sustainability: the pessimistic view', p: ['Supporters of strong sustainability argue that natural capital is irreplaceable. Environmental degradation is often irreversible, and many natural resources are non-renewable.'], lh: 'Examples include:', list: ['Irreversible biodiversity loss', 'Climate change', 'The depletion of fossil fuels and other non-renewable resources'], key: 'Core principle: natural capital must be preserved. Technological progress cannot fully compensate for the depletion or degradation of natural resources. Economic growth must therefore operate within the ecological limits of the planet, requiring a transformation of current production and consumption patterns.' },
+      { t: 'The precautionary principle and the Meadows Report', list: ['The precautionary principle: preserve natural capital despite scientific uncertainty.', 'Some natural resources are critical and irreplaceable, and technological progress cannot fully offset environmental degradation.', 'Possible pathways to sustainability: zero growth or degrowth, and a transformation of production and consumption patterns.'], key: 'The Meadows Report (1972), The Limits to Growth: infinite growth is impossible on a finite planet.' },
+      { t: 'Alternatives to the traditional growth model', p: ['The idea of zero growth or degrowth remains difficult to reconcile with the functioning of modern economies. Alternative approaches include:'], list: ['The circular economy: keeping materials and products in use for as long as possible through reuse, repair, remanufacturing and recycling.', 'The functional (performance) economy: shifting from selling products to providing services, thereby reducing resource consumption.'], key: 'Objective: use natural resources more efficiently while promoting sustainable development.' },
+      { t: 'The circular economy and the functional economy compared', table: { head: ['Circular economy', 'Functional (performance) economy'], rows: [['Optimizes resource use throughout the product life cycle', 'Sells the use of a product rather than the product itself'], ['Reduces waste through reuse, repair, remanufacturing and recycling', 'Encourages durability, maintenance, repair and resource efficiency'], ['Encourages short and local supply chains', 'Shifts the focus from ownership to service']] } },
+    ] },
 ];
 
 /* ================= Formulas: every equation of the course, with a line on what it means ================= */
@@ -1850,6 +2087,53 @@ const FLASH = [
   ['c7', 'Euro area, 2007–2015', 'Policy rates were historically low, yet growth averaged only about 0.5% a year: low confidence limits monetary policy.'],
   ['c7', 'Fiscal vs monetary policy: the channel', 'Fiscal policy acts directly (spending and taxes); monetary policy acts indirectly (the cost of borrowing and credit).'],
   ['c7', 'What determines growth in the long run?', 'The quantity and productivity of the factors of production: fiscal policy is limited by debt, monetary policy by inflation and the neutrality of money.'],
+  ['c8', 'What has driven global economic growth since the Industrial Revolution?', 'Urban development, and the extraction and intensive use of fossil and renewable natural resources.'],
+  ['c8', 'What has growth generated as side effects?', 'Pollution, waste and greenhouse gas emissions (particularly CO₂).'],
+  ['c8', 'Consequences of greenhouse gas emissions', 'An enhanced greenhouse effect, major changes in the Earth\'s climate, and significant degradation of ecosystems and biodiversity.'],
+  ['c8', 'Effects of global warming', 'Melting glaciers and polar ice sheets, rising sea levels, accelerated desertification, and more frequent and severe extreme weather events.'],
+  ['c8', 'The Paris Agreement (2015)', 'Adopted by 195 Parties: hold warming well below 2°C above pre-industrial levels and pursue efforts to limit it to 1.5°C by the end of the century (1850–1900 baseline).'],
+  ['c8', 'Shares of the greenhouse gases in 2022', 'CO₂ 76%, CH₄ 18%, N₂O 4%, fluorinated gases 2%.'],
+  ['c8', 'CO₂ equivalent', 'The unit for expressing the total amount of greenhouse gas emissions.'],
+  ['c8', 'LULUCF', 'Land use, land-use change and forestry: a net negative emissions sector in France, because it sequesters carbon.'],
+  ['c8', 'World, Europe and France emissions, 1990–2022', 'World 53.8 Gt CO₂ eq in 2022, +62% (EDGAR estimate); Europe 3.4 Gt, −31%; France 396 Mt, −27%.'],
+  ['c8', 'Global warming already observed', '+1.2°C between 1850–1900 and 2014–2023.'],
+  ['c8', 'The 2030 emission objectives', 'European Union: −55% compared with 1990. France: −50% compared with 1990 (including overseas territories).'],
+  ['c8', 'IPCC AR6 (2023): when will warming reach 1.5°C?', 'During the early 2030s under most emissions scenarios. Without deep and sustained cuts, some scenarios give around 4°C by 2100.'],
+  ['c8', 'France\'s national reference scenario', '+4°C of warming by 2100, used for climate adaptation planning (CNTE, May 2023).'],
+  ['c8', 'France\'s largest source of emissions in 2023', 'Transport: 34% of emissions, up 3% since 1990.'],
+  ['c8', 'Emissions per capita in 2022: United States and India', 'United States 11.1 t CO₂ eq per capita; India 2.3 t.'],
+  ['c8', 'Nordhaus (2008) on climate policy', 'Cost–benefit optimization: in his DICE model the economically optimal pathway allows warming of around 3°C by 2100.'],
+  ['c8', 'Stern (2006) on climate policy', 'Climate change is a major market failure: act immediately, limit warming to around 1.5°C, because delay costs far more.'],
+  ['c8', 'Biological diversity (Convention on Biological Diversity, 1992)', 'The variability among living organisms from all sources: diversity within species, between species and of ecosystems.'],
+  ['c8', 'The three levels of biodiversity (E.O. Wilson, 1988)', 'Species diversity, genetic diversity and ecosystem diversity.'],
+  ['c8', 'Extinction risk since 1970', 'It has increased by a factor of 2 to 4 for the groups shown (amphibians, corals, mammals, birds, reptiles).'],
+  ['c8', 'Threatened species (IUCN Red List)', 'The vulnerable, endangered and critically endangered ones.'],
+  ['c8', 'Planetary boundaries', 'The environmental limits within which humanity can safely operate (Rockström et al., 2009): nine boundaries that should not be exceeded.'],
+  ['c8', 'Boundaries exceeded with high risk (2023)', 'Climate change, biosphere integrity, biogeochemical flows, and novel entities.'],
+  ['c8', 'Boundaries within safe limits (2023)', 'Ocean acidification, stratospheric ozone depletion and atmospheric aerosol loading.'],
+  ['c8', 'Common-pool resource', 'A rival but non-excludable good that cannot be efficiently managed by markets alone.'],
+  ['c8', 'The tragedy of the commons (Hardin, 1968)', 'A freely accessible, limited resource left unmanaged is overexploited and depleted, because each user maximizes their own benefit. Example: fisheries.'],
+  ['c8', 'Negative externality', 'A cost not reflected in market prices (for example deforestation, CO₂ emissions), because environmental goods often lack well-defined property rights: a market failure.'],
+  ['c8', 'Conditions of Coase\'s theorem', 'Clearly defined property rights, polluters and affected parties identifiable, and low or zero transaction costs.'],
+  ['c8', 'Transaction costs', 'All the costs of an exchange: negotiating and drafting contracts, search and recruitment, monitoring and enforcement after the transaction.'],
+  ['c8', 'Limits of Coase\'s theorem', 'High transaction costs, many stakeholders, imperfect information, and property rights that are hard to define or enforce.'],
+  ['c8', 'The polluter pays principle', 'The polluter bears the full social cost of the environmental damage caused: the cost of pollution is internalized.'],
+  ['c8', 'Pigou\'s approach to externalities', 'Government intervention is necessary to correct market failures caused by negative externalities (The Economics of Welfare, 1920).'],
+  ['c8', 'The three families of environmental policy instruments', 'Regulatory, market-based and voluntary (contractual) instruments.'],
+  ['c8', 'Regulatory instruments', 'Legally binding environmental standards; non-compliance may lead to administrative fines or criminal sanctions.'],
+  ['c8', 'Pigouvian tax', 'A charge on each unit of pollution emitted by a firm: it aligns private costs with social costs.'],
+  ['c8', 'Carbon market (ETS, cap-and-trade)', 'Firms buy and sell emission allowances, so reductions are achieved at the lowest overall economic cost.'],
+  ['c8', 'Voluntary (contractual) instruments: examples', 'Environmental charters, eco-labels and ISO standards such as ISO 14001.'],
+  ['c8', 'The energy transition', 'Transforming energy systems to reduce their environmental impacts, moving toward a more sustainable and low-carbon economy.'],
+  ['c8', 'Ostrom on the commons', 'The tragedy of the commons is not inevitable: communities can manage common-pool resources through collective action and self-governance (Nobel Prize, 2009).'],
+  ['c8', 'Sustainable development (Brundtland Report, 1987)', 'Development that meets the needs of the present without compromising the ability of future generations to meet their own needs.'],
+  ['c8', 'The three objectives of sustainable development', 'Environmental, social and economic sustainability.'],
+  ['c8', 'Solow and Stiglitz (1974) on sustainability', 'The optimistic view: physical, human and natural capital are substitutable, so growth can continue thanks to technological progress.'],
+  ['c8', 'Strong sustainability', 'The pessimistic view: natural capital is irreplaceable and must be preserved, so growth must stay within the planet\'s ecological limits.'],
+  ['c8', 'The precautionary principle', 'Preserve natural capital despite scientific uncertainty.'],
+  ['c8', 'The Meadows Report (1972)', 'The Limits to Growth: infinite growth is impossible on a finite planet.'],
+  ['c8', 'Circular economy', 'Keeping materials and products in use as long as possible through reuse, repair, remanufacturing and recycling.'],
+  ['c8', 'Functional (performance) economy', 'Selling the use of a product rather than the product itself: the focus moves from ownership to service.'],
 ];
 
 // the MCQ bank: [chapter, question, right answer, wrong, wrong, wrong, why]
@@ -2004,6 +2288,36 @@ const QUIZ = [
   ['c7', 'Monetary policy decisions typically take…', 'several months to be fully transmitted to the real economy', 'a few minutes', 'one day', 'no time at all', 'They pass through the banking system, financial markets and spending decisions: transmission lags.'],
   ['c7', 'Euro area growth averaged only about 0.5% a year in 2007–2015 despite very low rates. This shows that…', 'when confidence is low, cutting rates alone may not restore growth', 'low rates always restore growth', 'monetary policy has no instruments', 'fiscal policy has no limits', 'Households and businesses stayed reluctant to consume and invest even though borrowing costs were exceptionally low.'],
   ['c7', 'Which statement about fiscal and monetary policy is right?', 'Fiscal policy acts directly through spending and taxes; monetary policy acts indirectly through the cost of borrowing', 'Monetary policy acts directly through spending and taxes', 'Both act only in the long run', 'Neither has a limit', 'The transmission channels differ, and both mainly stimulate demand in the short run.'],
+  ['c8', 'Which gas accounted for the largest share of greenhouse gas emissions in 2022?', 'CO₂ (76%)', 'CH₄ (18%)', 'N₂O (4%)', 'Fluorinated gases (2%)', 'CO₂ made up 76% of emissions, CH₄ 18%, N₂O 4% and fluorinated gases 2%.'],
+  ['c8', 'The Paris Agreement (2015) aims to hold the rise in global temperature…', 'well below 2°C, and to pursue efforts to limit it to 1.5°C', 'below 3°C, and to pursue efforts to limit it to 2°C', 'below 4°C, and to pursue efforts to limit it to 3°C', 'to exactly 1.5°C, with no further effort', 'The goal is well below 2°C above pre-industrial levels, with efforts towards 1.5°C by the end of the century.'],
+  ['c8', 'According to the IPCC\'s AR6 (2023), global warming is expected to reach 1.5°C…', 'during the early 2030s under most emissions scenarios', 'only in 2100', 'before 2020', 'under no scenario', 'AR6 expects 1.5°C in the early 2030s under most scenarios, and around 4°C by 2100 in some without deep and sustained cuts.'],
+  ['c8', 'Which warming scenario do France\'s public authorities use as the national reference for adaptation planning?', '+4°C by 2100', '+1.5°C by 2100', '+2°C by 2100', '+3°C by 2100', 'The French reference is a +4°C scenario by 2100 (CNTE opinion, May 2023).'],
+  ['c8', 'Between 1990 and 2022, world greenhouse gas emissions (EDGAR estimate)…', 'rose by 62%', 'fell by 31%', 'fell by 27%', 'stayed stable', 'World emissions rose by 62%, while Europe\'s fell by 31% and France\'s by 27%.'],
+  ['c8', 'What was the largest source of greenhouse gas emissions in France in 2023?', 'Transport (34%)', 'Agriculture and forestry (20%)', 'Manufacturing industry and construction (17%)', 'Buildings (16%)', 'Transport accounted for 34% of French emissions in 2023, ahead of agriculture and forestry (20%).'],
+  ['c8', 'In France, which sector\'s emissions rose between 1990 and 2023?', 'Transport (+3%)', 'Energy industry', 'Manufacturing industry and construction', 'Waste treatment', 'Transport rose by 3%, while the energy industry fell by 55%, manufacturing by 54% and waste treatment by 7%.'],
+  ['c8', 'Between 1990 and 2022, emissions per capita rose in…', 'Germany, China and India', 'the United States and Russia', 'the United States and India', 'Russia and Germany', 'Emissions per capita fell in the United States (−0.6) and Russia (−0.2) and rose in Germany (+0.3), China (+0.6) and India (+0.6).'],
+  ['c8', 'According to Nordhaus\' DICE model, the economically optimal pathway allows warming of around…', '3°C by 2100', '1.5°C by 2100', '2°C by 2100', '4°C by 2100', 'Marginal costs of stronger mitigation would outweigh the marginal benefits beyond about 3°C.'],
+  ['c8', 'What is Stern\'s (2006) view of climate change?', 'A major market failure that requires strong and immediate action, since delay costs more', 'Investments should wait for a cost–benefit analysis', 'Warming of around 3°C by 2100 is optimal', 'It is not a market failure', 'Stern calls for rapid, large-scale investment to limit warming to around 1.5°C: delaying costs far more.'],
+  ['c8', 'According to E.O. Wilson (1988), which are the three levels of biodiversity?', 'Species, genetic and ecosystem diversity', 'Climate, ocean and land diversity', 'Genetic, social and economic diversity', 'Species, population and city diversity', 'Wilson distinguishes species diversity, genetic diversity and ecosystem diversity.'],
+  ['c8', 'Which of these planetary boundaries is within safe limits in the 2023 figure?', 'Ocean acidification', 'Climate change', 'Biosphere integrity', 'Introduction of novel entities', 'Ocean acidification, stratospheric ozone depletion and atmospheric aerosol loading are not exceeded; the other three are exceeded with high risk.'],
+  ['c8', 'Common-pool resources are…', 'rival but non-excludable', 'non-rival and excludable', 'rival and excludable', 'non-rival and non-excludable', 'Nobody can be excluded, yet each person\'s use reduces what is left for others.'],
+  ['c8', 'Why does the tragedy of the commons (Hardin, 1968) occur?', 'Each user has an incentive to maximize their own benefit, even if the resource is depleted', 'The resource is private property', 'Users cooperate too much', 'The resource is unlimited', 'A freely accessible, limited resource is overexploited because each user acts in their own interest.'],
+  ['c8', 'Why are environmental damages such as CO₂ emissions negative externalities that markets miss?', 'They are not fully reflected in market prices, as environmental goods often lack well-defined private property rights', 'They are always easy to measure', 'They affect only the polluter', 'Their cost is fully paid by the polluter', 'The impacts are diffuse and long-term, so it is hard to quantify the damages and make polluters pay.'],
+  ['c8', 'Which of these is a condition for Coase\'s theorem to give an efficient outcome?', 'Low or zero transaction costs', 'A tax on pollution', 'Government regulation of emissions', 'Many stakeholders to negotiate with', 'The conditions are clearly defined property rights, identifiable parties and low or zero transaction costs.'],
+  ['c8', 'Which situation limits the use of Coase\'s theorem for environmental problems?', 'A large number of stakeholders and high transaction costs', 'Clearly defined property rights', 'One polluter and one victim, easy to identify', 'Zero transaction costs', 'With many affected parties and high transaction costs, private bargaining fails and public or institutional intervention becomes necessary.'],
+  ['c8', 'The polluter pays principle means that…', 'the polluter should bear the full social cost of the damage it causes', 'the victims pay for the cleanup', 'the government pays for all pollution', 'consumers alone pay for pollution', 'The cost of pollution is internalized in the polluter\'s production costs, which creates incentives to reduce it.'],
+  ['c8', 'A Pigouvian tax is…', 'a charge on each unit of pollution emitted', 'a subsidy for polluting firms', 'a system of tradable allowances', 'a voluntary eco-label', 'It raises the cost of polluting activities and aligns private costs with social costs.'],
+  ['c8', 'Which of these is a market-based instrument of environmental policy?', 'An emissions trading system (cap-and-trade)', 'A legally binding emission standard', 'An environmental charter', 'An eco-label', 'Market-based instruments use prices (taxes, subsidies, tradable allowances); standards are regulatory, and charters and eco-labels are voluntary.'],
+  ['c8', 'Which are voluntary (contractual) instruments?', 'Eco-labels and ISO standards such as ISO 14001', 'Administrative fines', 'Pigouvian taxes', 'Cap-and-trade systems', 'They rely on voluntary agreements, commitments and certification schemes, without mandatory regulation.'],
+  ['c8', 'In an emissions trading system, what do firms buy and sell?', 'Emission allowances under an emissions cap', 'Pollution fines', 'Eco-labels', 'Government bonds', 'Authorities set a cap and give allowances (free allocation) or sell them (auctions); firms then trade them.'],
+  ['c8', 'What is the objective of carbon markets?', 'To achieve emission reductions at the lowest overall economic cost', 'To maximize the price of allowances', 'To ban all emissions', 'To tax each unit of pollution', 'The market determines where reductions are most efficient.'],
+  ['c8', 'Elinor Ostrom argued that…', 'communities can manage common-pool resources through collective action and self-governance', 'only private property can manage common resources', 'only the state can manage common resources', 'common resources are always depleted', 'For Ostrom the tragedy of the commons is not inevitable: cooperation and locally designed rules offer an alternative to markets and the state.'],
+  ['c8', 'The Brundtland Report (1987) defines sustainable development as development that…', 'meets the needs of the present without compromising the ability of future generations to meet their own needs', 'maximizes growth whatever the cost', 'stops economic growth', 'protects only the environment', 'This is the definition of Our Common Future (WCED, 1987).'],
+  ['c8', 'Which are the three objectives of sustainable development?', 'Environmental, social and economic sustainability', 'Political, military and cultural sustainability', 'Financial, monetary and fiscal sustainability', 'Local, national and global sustainability', 'Development is sustainable if it fulfills these three objectives together.'],
+  ['c8', 'Solow and Stiglitz (1974) hold that…', 'physical, human and natural capital are substitutable, so growth can continue thanks to technological progress', 'natural capital is irreplaceable', 'growth is impossible on a finite planet', 'only physical capital matters for growth', 'This is the optimistic view of sustainability, based on capital substitution.'],
+  ['c8', 'Supporters of strong sustainability argue that…', 'natural capital is irreplaceable and must be preserved', 'technological progress can fully replace natural capital', 'growth has no ecological limits', 'environmental degradation is always reversible', 'Degradation is often irreversible and resources non-renewable, so growth must stay within the planet\'s ecological limits.'],
+  ['c8', 'What does the Meadows Report (1972), The Limits to Growth, conclude?', 'Infinite growth is impossible on a finite planet', 'Growth can be infinite thanks to technology', 'Markets always manage resources efficiently', 'Pollution has no effect on growth', 'The report belongs to the pessimistic view of strong sustainability.'],
+  ['c8', 'The circular economy aims to…', 'keep materials and products in use as long as possible through reuse, repair, remanufacturing and recycling', 'sell the use of a product rather than the product', 'increase the volume of new products sold', 'lengthen supply chains', 'Selling use rather than the product is the functional (performance) economy; the circular economy also favors short and local supply chains.'],
 ];
 /* ================= Macroeconomics: the cases =================
    Each case draws one of several stories (an industry, a country, a household, an investment), new numbers, and a set of
@@ -2500,7 +2814,7 @@ const chapTitle = id => CH[id].title;   // chapters are named by their title, as
 const KEY = 'macro-lab-v1';
 let S = { fc: {}, deck: 'all', chap: 'c2', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, cases: {}, open: null, fchap: 'all' };
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
-// chapters came later (5 in November 2026, then 6 and 7): an MCQ choice that had every earlier chapter ticked gets the new ones, once
+// chapters came later (5 in November 2026, then 6, 7 and 8): an MCQ choice that had every earlier chapter ticked gets the new ones, once
 // (S.chs is the number of chapters the saved choice knew)
 if (S.pick && (S.chs || (S.pick.includes('c5') ? 4 : 3)) < CHAPTERS.length) {
   const had = S.chs || (S.pick.includes('c5') ? 4 : 3);
@@ -2678,7 +2992,7 @@ VIEWS.formulas = function () {
   return h('section', null,
     h('div', { class: 'stack' }, h('h2', { text: 'Formulas' }),
       h('p', { class: 'muted', text: 'Every equation of the course in one place, with a line on what it means. Read the line under the equation, then check it on the example.' })),
-    h('div', { class: 'chip-row', role: 'group', 'aria-label': 'Chapters' }, [['all', 'All chapters'], ...CHAPTERS.map(c => [c.id, c.title])].map(([id, t]) =>
+    h('div', { class: 'chip-row', role: 'group', 'aria-label': 'Chapters' }, [['all', 'All chapters'], ...CHAPTERS.filter(c => FORMULAS.some(g => g.ch === c.id)).map(c => [c.id, c.title])].map(([id, t]) =>   // a chapter with no equation (8) has no pill
       h('button', { class: 'chip', type: 'button', 'aria-pressed': String(pick === id), onclick: () => { S.fchap = id; save(); render(); } }, t))),
     FORMULAS.filter(g => pick === 'all' || g.ch === pick).map(g => h('div', { class: 'stack fgroup', 'data-ch': g.ch },
       h('h3', { text: chapTitle(g.ch) }), h('div', { class: 'fgrid' }, g.items.map(card)))));
@@ -3050,7 +3364,7 @@ html.rh .ask-fab.ask-back{animation:ask-fab-in var(--dur-2) var(--soft-spring)}
   }
   fab.addEventListener('animationend', e => { if (e.animationName === 'ask-fab-in') fab.classList.remove('ask-back'); });
   fab.addEventListener('click', open); close.addEventListener('click', shut);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden && !document.querySelector('.share-ov:not([hidden])')) { e.stopPropagation(); shut(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { e.stopPropagation(); shut(); } });
   const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(120, ta.scrollHeight + 2) + 'px'; };
   ta.addEventListener('input', grow);
   ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(); } });

@@ -61,7 +61,7 @@ VIEWS.home = function () {
       h('h2', { text: 'How the training works' }),
       h('div', { class: 'kgrid three' },
         h('div', { class: 'kcard' }, h('h3', { text: 'Cases' }), h('p', { class: 'muted', text: `Real tasks in ${A.name}, step by step.` })),
-        h('div', { class: 'kcard' }, h('h3', { text: 'MCQ' }), h('p', { class: 'muted', text: 'The exam format without a timer: 35 questions, some of them tasks in the software.' })),
+        h('div', { class: 'kcard' }, h('h3', { text: 'MCQ' }), h('p', { class: 'muted', text: 'Open practice in the exam format: questions keep coming, the answer shows after each one, and you finish whenever you want.' })),
         h('div', { class: 'kcard' }, h('h3', { text: 'Exam' }), h('p', { class: 'muted', text: 'The full mock exam: 35 questions in 1 hour, then your score out of 1000 and your level.' })))),
     h('p', { class: 'emu-note center', text: A.emulated.intro }),
     h('p', { class: 'official', text: 'TOSA is a certification by Isograd. This is independent practice, not an official TOSA test.' }));
@@ -74,7 +74,7 @@ VIEWS.cases = () => soon('Cases are on the way', `Real tasks in ${A.name}, step 
 /* ================= MCQ and EXAM: the full TOSA format, untimed or in 1 hour (b4_test.js) ================= */
 const ctx = { h, S, save, A, onLeave: f => cleanup.push(f) };
 const ready = typeof TEST !== 'undefined';   // a page without its emulator yet keeps the "on the way" screens
-VIEWS.mcq = () => ready ? TEST.view('mcq', ctx) : soon('The MCQ is on the way', `35 questions in the TOSA format, without a timer, some of them tasks in ${A.name}. It arrives in the next update.`);
+VIEWS.mcq = () => ready ? TEST.view('mcq', ctx) : soon('The MCQ is on the way', `Open practice in the TOSA format, some of the questions tasks in ${A.name}. It arrives in the next update.`);
 VIEWS.exam = () => ready ? TEST.view('exam', ctx) : soon('The exam is on the way', `The full mock exam: 35 questions in 1 hour, some of them tasks in ${A.name}, then your score out of 1000. It arrives in the next update.`);
 
 render();

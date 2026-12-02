@@ -16,9 +16,9 @@ FCASES.forEach((C, i) => {
     const keys = t.lines.map(l => l[0] + (l[1] ? 'D' : 'C')); if (new Set(keys).size !== keys.length) fail(`${C.id} T${t.n} duplicate account/side`);
     (t.need || []).forEach(v => { if (!t.text.includes('€' + fxN(v))) fail(`${C.id} T${t.n} text lacks €${fxN(v)}: ${t.text}`); });
     if (!t.why || !t.title) fail(`${C.id} T${t.n} missing why/title`);
-    const BANNED = ['Prepaid Expenses', 'Salaries Payable', 'Interest Payable', 'Unearned Revenue', 'Fees Expense', 'Supplies Expense'];
+    const BANNED = ['Salaries Payable', 'Interest Payable', 'Fees Expense', 'Supplies Expense', 'Income Tax Payable'];
     t.lines.forEach(l => { if (BANNED.includes(l[0])) fail(`${C.id} T${t.n} uses removed account ${l[0]}`); });
-    if (/prepaid|unearned|accrued|in advance|Salaries Payable|Interest Payable/i.test(t.text + t.why)) fail(`${C.id} T${t.n} mentions a removed concept`);
+    if (/accrued|Salaries Payable|Interest Payable/i.test(t.text + t.why)) fail(`${C.id} T${t.n} mentions a removed concept`);
     if (t.kind) { const R = C.T[t.ref - 1], amt = t.lines[0][1], acc = t.kind === 'collect' ? 'Accounts Receivable' : 'Accounts Payable', side = t.kind === 'collect' ? 1 : 2;
       const owed = R ? R.lines.filter(l => l[0] === acc).reduce((s, l) => s + l[side], 0) : 0;
       if (!R || owed + 0.001 < amt) fail(`${C.id} T${t.n} ${t.kind} ref T${t.ref} owes ${owed} < ${amt}`); }

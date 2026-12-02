@@ -61,12 +61,10 @@ async def reviews_view(b, errs):
     ok(await p.evaluate('location.hash') == '#reviews' and await p.locator('#reviews').is_visible(), 'Review & Contact opens #reviews')
     t = await p.inner_text('#more')
     ok('Created by Zadig Colin' in t and 'Not an official EDHEC website' in t and 'No account needed' in t, 'contact, notes and disclaimer present')
-    c = await p.evaluate("""[[...document.querySelectorAll('.links a')].map(a => [a.textContent.trim(), a.getAttribute('href').split(':')[0], Math.round(a.getBoundingClientRect().width)]),
-      (s => Math.round(s.left + s.width / 2))(document.getElementById('hubShare').getBoundingClientRect()), (s => Math.round(s.left + s.width / 2))(document.querySelector('.links a:nth-child(2)').getBoundingClientRect()),
-      (s => Math.round(s.left + s.width / 2))(document.querySelector('.contact').getBoundingClientRect())]""")
-    ok([x[0] for x in c[0]] == ['LinkedIn', 'Email', 'Instagram'] and [x[1] for x in c[0]] == ['https', 'mailto', 'https'] and len({x[2] for x in c[0]}) == 1,
-       f'contact: three links of one width, LinkedIn, Email, Instagram {c[0]}')
-    ok(abs(c[1] - c[3]) <= 1 and abs(c[2] - c[3]) <= 1, f'contact: Share with classmates centred, under the middle link {c[1:]}')
+    c = await p.evaluate("""[...document.querySelectorAll('.links a')].map(a => [a.textContent.trim(), a.getAttribute('href').split(':')[0], Math.round(a.getBoundingClientRect().width)])""")
+    ok([x[0] for x in c] == ['LinkedIn', 'Email', 'Instagram'] and [x[1] for x in c] == ['https', 'mailto', 'https'] and len({x[2] for x in c}) == 1,
+       f'contact: three links of one width, LinkedIn, Email, Instagram {c}')
+    ok(await p.locator('#hubShare, .hub-share').count() == 0, 'contact: no Share button')
     await p.go_back(); await p.wait_for_timeout(1600)
     ok(not await p.locator('#reviews').is_visible() and await p.locator('#enterBtn').is_visible(), 'reviews_back_button: Back returns to the room')
     await ctx.close()
@@ -83,11 +81,11 @@ async def reviews_open_at_top(b, errs):
     await p.goto(BASE + '#reviews'); await p.wait_for_timeout(1600)
     ok(await p.evaluate("document.getElementById('more').scrollTop") == 0, 'link to #reviews opens the view at its top')
     await p.goto(BASE); await p.wait_for_timeout(700); await p.click('#down'); await p.wait_for_timeout(1500)
-    ok(await p.evaluate("document.getElementById('backUp').getBoundingClientRect().top") > 0, 'Review & Contact keeps Back to Course in sight')
+    ok(await p.evaluate("document.getElementById('backMain').getBoundingClientRect().top") > 0, 'Review & Contact keeps Back in sight')
     await ctx.close()
 
 async def fa_shell(b, errs):
-    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page(); p.on('pageerror', lambda e: errs.append(str(e)))
+    ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); await ctx.add_init_script("try { localStorage.setItem('rh-cookies-v1', JSON.stringify({ v: 1, preferences: true, at: new Date().toISOString() })) } catch (e) {}"); p = await ctx.new_page(); p.on('pageerror', lambda e: errs.append(str(e)))
     await p.goto(BASE + 'accounting.html'); await p.wait_for_timeout(700)
     ok(await p.locator('.rh-top .rh-back[href="./"]').count() == 1 and await p.locator('#tabs.dock .tab[data-view]').count() == 6, 'FA: top bar and tabs dock')
     await p.evaluate("location.hash='mcq'"); await p.wait_for_timeout(900)
@@ -396,7 +394,7 @@ async def all_courses_reverse(b, errs):
     await p.wait_for_url(BASE, timeout=3000)
     ms = int(await p.evaluate("sessionStorage.getItem('t-leave')") or 99999)
     ok(ms < 800, f'All courses: the hub opens promptly ({ms} ms)')
-    ok(await p.evaluate("JSON.parse(sessionStorage.getItem('arrival:/'))[1]") is True, 'the hub arrives melted and settles back, like Back to Course')
+    ok(await p.evaluate("JSON.parse(sessionStorage.getItem('arrival:/'))[1]") is True, 'the hub arrives melted and settles back, like Back')
     await p.wait_for_timeout(2600)
     ok(not await p.evaluate("document.documentElement.classList.contains('rh-returning')") and await p.locator('#enterBtn').is_visible()
        and await p.get_attribute('#enterBtn', 'aria-label') == 'Enter Financial Accounting', 'the hub is itself again, Accounting in the middle')

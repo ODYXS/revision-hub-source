@@ -29,10 +29,24 @@ button,a{font:inherit;color:inherit}
 .maindock{left:max(16px,env(safe-area-inset-left));box-sizing:border-box}
 :is(.acct-link,.back-main,.about-link){gap:var(--sp-2);padding-left:11px}
 .about-link{flex-direction:row-reverse;padding:7px 11px 7px 14px}   /* its icon after its word, mirroring Account (not in the phones' capsule) */
-/* Back to Main is always as wide as English / French beside it (hub.js sets the dock's width), so the two corners match;
+/* Back to Main (and Back) is always as wide as English / French beside it (hub.js sets the dock's width), so the two corners match;
    under 900 px, where English / French become EN / FR, it says Main */
 .maindock .back-main{justify-content:center;width:100%;box-sizing:border-box;padding-inline:var(--sp-2)}
 .back-main .bm-s{display:none}
+/* inside a view (html[data-view]) the pill reads Back: the home icon turns into the arrow and the word melts into the next,
+   in the same pill at the same width; the room brings them back */
+.bm-i{display:grid;flex:none;width:var(--ic-md);height:var(--ic-md)}
+.bm-i svg{grid-area:1/1;transition:opacity var(--dur-2) var(--ease), transform var(--dur-3) var(--spring)}
+.bm-w{display:grid;justify-items:center;white-space:nowrap}
+.bm-w>span{grid-area:1/1;transition:opacity var(--dur-2) var(--ease), transform var(--dur-3) var(--ease), filter var(--dur-2) var(--ease)}
+.back-main .bm-i svg+svg,.back-main .bm-b{opacity:0}
+.back-main .bm-i svg+svg{transform:rotate(-70deg) scale(.5)}
+.back-main .bm-b{transform:translateY(6px);filter:blur(3px)}
+html[data-view]:not([data-view="hub"]) .back-main{cursor:pointer}
+html[data-view]:not([data-view="hub"]) .back-main .bm-i svg:first-child{opacity:0;transform:rotate(70deg) scale(.5)}
+html[data-view]:not([data-view="hub"]) .back-main .bm-i svg+svg,html[data-view]:not([data-view="hub"]) .back-main .bm-b{opacity:1;transform:none;filter:none}
+html[data-view]:not([data-view="hub"]) .back-main :is(.bm-l,.bm-s){opacity:0;transform:translateY(-6px);filter:blur(3px)}
+@media (prefers-reduced-motion:reduce){.bm-i svg,.bm-w>span{transition:none}}
 :is(.acct-link,.back-main,.about-link) svg{width:var(--ic-md);height:var(--ic-md);flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 :is([data-view="about"] .about-link,[data-view="account"] .acct-link){background-color:color-mix(in oklab, var(--accent) 22%, transparent)}   /* the view that is open */
 .langdock .seg{z-index:3}
@@ -194,11 +208,10 @@ button,a{font:inherit;color:inherit}
 .who-made{display:flex;flex-direction:column;align-items:center;gap:var(--sp-1)}
 .who-made b{font-family:var(--f-display);font-weight:600;letter-spacing:-.035em;font-size:1.6rem;line-height:1.1}
 .who-made span{color:var(--muted);font-size:.93rem}
-.links{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--sp-2)}   /* three pills of one width: Share sits centred under the middle one */
-.hub-share{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2)}
-.hubmsg{font-size:.86rem;color:var(--muted)}
-.hubmsg:empty{display:none}
+.links{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--sp-2)}   /* three pills of one width */
 .updated,.official{margin:0;color:var(--muted);font-size:.84rem;text-align:center}
+/* a notice for automated copiers: read from the page text, never seen, never focused, no space (Legal information, Copyright) */
+.ai-note{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (max-width:700px){.hub-notes{grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}}
 @media (max-width:600px){.links{grid-auto-flow:row;width:100%}.links .pill{width:100%}}
 /* under the contact: the disclaimer, the copyright and the way to the legal information */

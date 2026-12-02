@@ -62,6 +62,7 @@ function fa() {
       if (k === 'tools' || k === 'dc' || k === 'gloss') return;
       if (k === 'h') { flush(); sec = `${c.title} · ${rest[0]}`; return; }
       if ((k === 'entry' || k === 'reason') && typeof rest[0] === 'number') { const t = TX(rest[0]); if (t) buf += ` IT-4U transaction ${t.n}: ${t.text} Entry: ${entry(t.lines)}.`; return; }
+      if (k === 'jt') { buf += ' Entry: ' + entry(rest[0]) + '.'; return; }
       if (k === 'mistakes') { buf += ' Common mistakes: ' + flat(rest) + '.'; return; }
       buf += ' ' + flat(rest) + '.';
     });

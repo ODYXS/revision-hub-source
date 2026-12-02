@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" class="rh">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Financial Accounting: the rules chapter by chapter, ten full exam-style cases scored out of 100%, spot the error, an exam-format MCQ and flashcards."><meta property="og:title" content="Financial Accounting"><meta property="og:description" content="Financial Accounting: the rules chapter by chapter, ten full exam-style cases scored out of 100%, spot the error, an exam-format MCQ and flashcards."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f6b45'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EA%3C/text%3E%3C/svg%3E"><style>@media (max-width:400px){#themeBtn{font-size:0!important;padding:5px 9px!important;line-height:1}#themeBtn::before{content:"\25D0";font-size:.95rem}}</style><style data-base>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Financial Accounting: the rules chapter by chapter, thirteen full exam-style cases scored out of 100%, spot the error, an exam-format MCQ and flashcards."><meta property="og:title" content="Financial Accounting"><meta property="og:description" content="Financial Accounting: the rules chapter by chapter, thirteen full exam-style cases scored out of 100%, spot the error, an exam-format MCQ and flashcards."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f6b45'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EA%3C/text%3E%3C/svg%3E"><style>@media (max-width:400px){#themeBtn{font-size:0!important;padding:5px 9px!important;line-height:1}#themeBtn::before{content:"\25D0";font-size:.95rem}}</style><style data-base>
 /* Revision Hub shared base: tokens, liquid glass, pills, docks, Night/Day control, focus and motion.
    Inlined into every page by build_site.py. Only pages with <html class="rh"> take the new look;
    the others keep their own styles until they are migrated.
@@ -165,6 +165,9 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
 :where(.rh) .seg.mode{touch-action:pan-y}   /* Night / Day: its thumb can be slid sideways (base.js) */
 :where(.rh) .seg.mode.sliding{cursor:grabbing}
 :where(.rh) .seg.mode.sliding .thumb{transition:none}
+:where(.rh) .seg.mode .thumb{transform-origin:0 50%;transition:transform var(--dur-3) var(--soft-spring), scale var(--dur-2) var(--ease)}   /* it settles with a small overshoot */
+:where(.rh) .seg.mode.is-day .thumb{transform-origin:200% 50%}   /* the squeeze keeps the thumb's own side: 200% is where the day thumb ends */
+:where(.rh) .seg.mode.press .thumb{scale:1.08 1}
 /* English / French: the full names, or EN / FR where room is short */
 :where(.rh) .seg.lang .ln-s{display:none}
 @media (max-width:600px){:where(.rh) .seg.lang .ln-l{display:none}:where(.rh) .seg.lang .ln-s{display:inline}}
@@ -197,6 +200,9 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
 :where(.rh) .tabs.dock::before{content:none}
 :where(.rh) .tabs.dock{box-shadow:inset 0 1px 0 var(--edge), inset 0 0 0 1.2px color-mix(in oklab, var(--edge) 42%, transparent), 0 10px 30px -14px rgba(0,0,0,.45)}
 @media (max-width:820px){:where(.rh) .rh-brand span{display:none}}
+/* first load: a veil of the room's colour until the fonts and the layout are in (base.js), then one fade */
+html.rh-veil::before,html.rh-unveil::before{content:"";position:fixed;inset:0;z-index:2147482000;background:var(--room);pointer-events:none}
+html.rh-unveil::before{opacity:0;transition:opacity var(--dur-2) var(--ease)}
 /* short screens (a phone turned sideways): the top bar and the tabs share one row, so the page keeps its height */
 @media (max-height:500px){
   :where(.rh) .top{flex-direction:row;justify-content:center;gap:var(--sp-2);max-width:1060px;margin-inline:auto;padding:max(6px,env(safe-area-inset-top,0px)) 0 4px}
@@ -207,7 +213,7 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
   :where(.rh) .tabs.dock{flex:0 1 auto;min-width:0;padding:4px}
   :where(.rh) .tabs .tab{padding:7px 12px 11px;line-height:1.3}
 }
-/* phones: the top bar keeps icons for All courses, Share and Night/Day */
+/* phones: the top bar keeps icons for All courses and Night/Day */
 @media (max-width:560px){
   :where(.rh) .rh-top .pill{padding:8px 11px}
   :where(.rh) .rh-top .rh-t,:where(.rh) .rh-top .sb-t,:where(.rh) .rh-top .seg-t{display:none}
@@ -223,26 +229,6 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
   :where(.rh) .rh-top .seg[role="radiogroup"] button{padding:7px 7px}
   :where(.rh) .rh-brand b{font-size:.8rem}
 }
-/* dialogs (floating glass, nearly opaque so text stays easy to read) and the share dialog of the course sites */
-:where(.rh) .share-ov{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;
-  background:color-mix(in oklab, var(--room) 55%, transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-:where(.rh) .share-ov[hidden]{display:none}
-:where(.rh) .share-box{width:min(460px,100%);padding:20px;display:flex;flex-direction:column;gap:var(--sp-3);color:var(--ink);border-radius:var(--r-xl);
-  background:color-mix(in oklab, var(--solid) 88%, transparent);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);
-  box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair), 0 24px 60px -20px rgba(0,0,0,.55)}
-:where(.rh) .share-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3)}
-:where(.rh) .share-head b{font-family:var(--f-display);font-weight:600;letter-spacing:-.02em;font-size:1.15rem}
-:where(.rh) .share-x{width:36px;height:36px;flex:none;border:0;border-radius:var(--r-pill);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer}
-:where(.rh) .share-box p{margin:0;color:var(--muted);font-size:.93rem}
-:where(.rh) .share-row{display:flex;gap:var(--sp-2);min-width:0}
-:where(.rh) .share-row input{flex:1 1 auto;min-width:0;font-family:var(--f-mono);font-size:16px;border:1px solid var(--hair);border-radius:var(--r-md);padding:8px 10px;background:var(--solid);color:var(--ink)}
-:where(.rh) .share-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:42px;padding:9px 16px;border:0;border-radius:var(--r-pill);white-space:nowrap;cursor:pointer;text-decoration:none;
-  font-family:var(--f-display);font-weight:600;color:var(--ink);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);transition:background-color var(--dur-2) var(--ease), transform var(--dur-2) var(--soft-spring)}
-:where(.rh) .share-btn:hover{background:var(--glass-hi);transform:translateY(-1px)}
-:where(.rh) .share-btn.main{background:var(--accent-fill);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
-:where(.rh) .share-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:var(--sp-2)}
-:where(.rh) .share-msg{min-height:1.2em;font-size:.88rem;font-weight:600;color:var(--good,var(--ink))}
-@media (max-width:480px){:where(.rh) .share-row{flex-direction:column}}
 
 /* foot of the course pages (RH.shell): the disclaimer, the copyright and a quiet link to the hub's Legal information,
    as under the hub's contact. The bottom padding keeps it clear of the floating Ask AI button at the end of the page */
@@ -348,6 +334,109 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
   :where(.rh) :is(a,button).pill,:where(.rh) .seg[role="radiogroup"] .thumb,:where(.rh) .seg[role="radiogroup"] button{transition:none}
   :where(.rh) :is(a,button).pill:hover{transform:none}
 }
+/* Cookie consent (base/cookies.js): one glass surface pinned to the bottom RIGHT that morphs between a bar (first visit), a panel and a round reopen dot.
+   Sizes and radius are animated by cookies.js (WAAPI); this file holds the three resting shapes and their faces. The dot is the Ask AI bubble's height,
+   radius and offset (mirrored: Ask AI is bottom left). Tokens only; nothing animates at rest. */
+html.rh{--ck-b:max(16px,env(safe-area-inset-bottom,0px));--ck-w:min(560px,calc(100% - 174px));--ck-pw:min(420px,calc(100% - 174px))}   /* 174 = Ask AI's 16 + 110 + gaps: the bar never covers it */
+html.rh div.cc.lg{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:var(--ck-b);z-index:60;box-sizing:border-box;overflow:hidden;color:var(--ink);
+  font-family:var(--f-body,system-ui,sans-serif);background-color:color-mix(in oklab, var(--solid) 78%, transparent);-webkit-backdrop-filter:blur(26px) saturate(1.6);backdrop-filter:blur(26px) saturate(1.6)}
+.cc[data-view="bar"]{width:var(--ck-w);border-radius:var(--r-xl)}
+.cc[data-view="panel"]{width:var(--ck-pw);border-radius:var(--r-xl)}
+.cc[data-view="dot"]{width:auto;height:auto;border-radius:25px}   /* the Ask AI bubble's capsule: half its 49 px height (not r-pill, which the morph would animate from 999px); the size comes from the content */
+.cc-face{box-sizing:border-box;width:100%}
+
+/* buttons */
+.cc-b{min-height:40px;padding:6px var(--sp-4);border:0;border-radius:var(--r-pill);cursor:pointer;font:600 .92rem var(--f-display);color:var(--ink);white-space:nowrap;flex:1 1 auto;
+  background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);transition:background-color var(--dur-2) var(--ease)}
+.cc-b:hover{background:var(--glass-hi)}
+.cc-b.ghost{background:transparent}
+.cc-b.primary{background:var(--accent-fill);color:#fff;box-shadow:none}
+.cc :is(button,a):focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
+
+/* bar: message and actions side by side, stacked under 560px */
+.cc-bar{padding:var(--sp-4);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--sp-4)}
+.cc-msg{margin:0;font-size:.95rem;line-height:1.5}
+.cc-msg a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.cc-actions{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+@media (max-width:759px){
+  .cc-bar{grid-template-columns:minmax(0,1fr)}
+  .cc-bar .cc-actions{display:grid;grid-template-columns:1fr 1fr}
+  .cc-bar .ghost{grid-column:1/-1}
+}
+
+/* panel */
+.cc-panel{padding:var(--sp-4);display:grid;gap:var(--sp-3)}
+.cc-panel h2{margin:0;font:600 1.15rem/1.25 var(--f-display);letter-spacing:-.02em;outline:none}
+.cc-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);padding:var(--sp-3);border-radius:calc(var(--r-xl) - var(--sp-4));   /* concentric with the surface */
+  background:var(--card);box-shadow:var(--card-shadow,inset 0 0 0 1px var(--hair))}
+.cc-row>div{display:grid;gap:var(--sp-1);min-width:0}
+.cc-row b{font-weight:600}
+.cc-row span{color:var(--muted);font-size:.88rem;line-height:1.45}
+.cc-row em{flex:none;padding:2px var(--sp-2);border-radius:var(--r-pill);background:var(--hair);font-size:.78rem;font-style:normal;font-weight:600;white-space:nowrap}
+.cc-panel .cc-actions{display:grid;grid-template-columns:1fr 1fr}
+.cc-panel .cc-save{grid-column:1/-1}
+.cc-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3)}
+.cc-x{width:34px;height:34px;flex:none;padding:0;border:0;border-radius:var(--r-pill);cursor:pointer;font:inherit;font-size:1.25rem;line-height:1;color:var(--ink);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair)}
+
+/* the on/off switch */
+.cc-sw{position:relative;flex:none;width:48px;height:28px;padding:0;border:0;border-radius:var(--r-pill);cursor:pointer;background:var(--hair);box-shadow:inset 0 0 0 var(--bw) var(--hair);
+  transition:background-color var(--dur-2) var(--ease)}
+.cc-sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--ink);transition:transform var(--dur-2) var(--soft-spring)}
+.cc-sw[aria-checked="true"]{background:var(--accent-fill)}
+.cc-sw[aria-checked="true"] i{transform:translateX(20px);background:#fff}
+
+/* reopen button: the twin of the Ask AI bubble (ask/ask.css, `html.rh .ask-fab`): the same glass, iridescent rim, shadow, type, icon, lift and press, mirrored to the right;
+   the surface itself is the capsule. Icon and the word "Cookies", icon only under 600 px (46 x 48, like Ask AI) */
+html.rh div.cc.lg[data-view="dot"]{background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);
+  box-shadow:inset 0 1px 0 var(--edge), 0 10px 30px -12px rgba(0,0,0,.5), 0 8px 24px -12px color-mix(in oklab, var(--accent) 60%, transparent);
+  transition:transform var(--dur-3) var(--soft-spring), background-color var(--dur-3) var(--ease)}
+html.rh div.cc.lg[data-view="dot"]::before{background:conic-gradient(from var(--hue), var(--iris));opacity:1}
+html.rh div.cc.lg[data-view="dot"]:hover{transform:translateY(-2px) scale(1.03);background:var(--glass-hi)}
+html.rh div.cc.lg[data-view="dot"]:hover::before{animation:rh-spin 9s linear infinite}
+html.rh div.cc.lg[data-view="dot"]:active{transform:scale(.97);transition-duration:var(--dur-1)}
+html.rh div.cc.lg[data-view="dot"]:has(.cc-dot:focus-visible){outline:2.5px solid var(--ink);outline-offset:3px}
+.cc-dot{display:flex;align-items:center;gap:var(--sp-2);min-height:48px;padding:12px 20px 12px 16px;border:0;border-radius:inherit;background:none;color:var(--ink);cursor:pointer;
+  font-family:var(--f-display);font-weight:600;font-size:.95rem;letter-spacing:-.01em}
+.cc-dot:focus-visible{outline:none}
+.cc-dot svg{width:var(--ic-lg);height:var(--ic-lg);flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cc-dot circle{fill:currentColor;stroke:none}
+@media (max-width:600px){.cc-dot{padding:13px}.cc-dot .cc-lbl{display:none}}
+@media (prefers-reduced-motion:reduce){html.rh div.cc.lg[data-view="dot"]{transition:none}html.rh div.cc.lg[data-view="dot"]:hover::before{animation:none}}
+
+/* phones: Ask AI (bottom left, only on the pages that have it) keeps its corner, so the bar and the panel stop short of it; the hub has none, but its
+   Review & Contact spans the bottom, so everything sits above it (#down is the hub's button) */
+@media (max-width:700px){
+  html.rh{--ck-w:calc(100% - 32px);--ck-pw:calc(100% - 32px)}
+  html.rh:has(.ask-fab){--ck-w:calc(100% - 158px);--ck-pw:calc(100% - 158px)}
+  html.rh:has(#down){--ck-b:calc(max(16px,env(safe-area-inset-bottom,0px)) + 62px)}   /* the hub: Review & Contact spans the bottom, the dot waits above it (no room beside it or the top capsule) */
+  .cc-bar{padding:var(--sp-3);gap:var(--sp-2)}
+  .cc-msg{font-size:.88rem;line-height:1.4}
+  .cc-b{min-height:36px;padding:4px var(--sp-3);font-size:.86rem}
+  html:has(#down) .cc-bar .cc-msg span+span{display:none}   /* the hub is short: the optional note waits in the panel */
+  html:has(#down) .cc-bar .cc-actions{display:flex}
+  html:has(#down) .cc-bar .ghost{grid-column:auto}
+}
+/* the hub on a tablet or desktop: its middle column (the card, dock and Review & Contact) stays clear, the bar takes the free right side and stacks */
+@media (min-width:701px){
+  html.rh:has(#down){--ck-w:max(300px,min(560px,calc(50% - 172px)))}
+  html:has(#down) .cc-bar{grid-template-columns:minmax(0,1fr)}
+  html:has(#down) .cc-bar .cc-actions{display:flex}
+}
+/* the hub held upright (.stage.phone, hub.js): the margin beside Review & Contact (centred, as wide as Enter course, --btn-w on <html>) is only 42 to 50 px, so the resting bubble is a
+   small round icon (36 px at most, less where the margin is smaller), 4 px from the screen edge and 4 px from Review, centred on Review's line (its bottom offset + 23 px).
+   Review & Contact is not touched. The bar and the panel rise above the row. Below 44 px, a touch target smaller than the guideline: the room is not there. */
+html.rh:has(#down):has(.stage.phone){--ck-s:min(36px,calc((100vw - var(--btn-w)) / 2 - 8px));--ck-row:max(20px,calc(env(safe-area-inset-bottom,0px) + 12px));--ck-b:calc(var(--ck-row) + 23px - var(--ck-s) / 2)}
+html.rh:has(.stage.phone) div.cc.lg[data-view="dot"]{right:4px;width:var(--ck-s);height:var(--ck-s);border-radius:calc(var(--ck-s) / 2)}
+html.rh:has(.stage.phone) div.cc.lg:not([data-view="dot"]){bottom:calc(var(--ck-row) + 58px)}
+html:has(.stage.phone) .cc-dot{padding:0;min-height:0;height:var(--ck-s);justify-content:center}
+html:has(.stage.phone) .cc-dot svg{width:16px;height:16px}
+@media (max-width:600px){html.rh:has(.ask-fab){--ck-w:calc(100% - 88px);--ck-pw:calc(100% - 88px)}}
+
+/* the page foot (RH.shell) keeps room under its last row for the surface, so it never sits on the text */
+html:has(.cc:not([data-view="dot"])) .rh-foot{--cc-pad:var(--cc-room,0px)}
+:where(.rh) .rh-foot{--cc-pad:0px}
+.rh-foot{padding-bottom:calc(env(safe-area-inset-bottom,0px) + max(92px,var(--cc-pad)))}
+@media print{.cc{display:none!important}}
 </style>
 <script data-base>
 // Revision Hub shared base: one Night/Day preference for the whole site, the Night/Day control and the dock bubble.
@@ -401,20 +490,23 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
       seg.classList.toggle('is-day', m === 'day');
       btns.forEach(b => b.setAttribute('aria-checked', b.dataset.mood === m ? 'true' : 'false'));
     };
-    // the thumb can also be slid: drag across the control and the mood follows the thumb as it crosses the middle
+    // the thumb can also be slid: a press squeezes it toward the other side (.press), a drag moves it with resistance (RESIST,
+    // a rubber band, not 1:1) and the mood follows the thumb as it crosses the middle; on release it springs into place
+    const RESIST = reduced ? 1 : 0.45;
     const thumb = seg.querySelector('.thumb');
     let drag = null, slid = false;
-    seg.addEventListener('pointerdown', e => { if (!e.button) drag = { x: e.clientX, half: seg.offsetWidth / 2, from: mood() === 'day' ? 1 : 0, moved: false }; });
+    seg.addEventListener('pointerdown', e => { if (e.button) return; drag = { x: e.clientX, half: seg.offsetWidth / 2, from: mood() === 'day' ? 1 : 0, moved: false }; if (!reduced) seg.classList.add('press'); });
     seg.addEventListener('pointermove', e => {
       if (!drag) return;
       const dx = e.clientX - drag.x;
-      if (!drag.moved) { if (Math.abs(dx) < 4) return; drag.moved = true; seg.classList.add('sliding'); try { seg.setPointerCapture(e.pointerId); } catch (_) {} }
-      const t = Math.max(0, Math.min(1, drag.from + dx / drag.half));
+      if (!drag.moved) { if (Math.abs(dx) < 4) return; drag.moved = true; seg.classList.remove('press'); seg.classList.add('sliding'); try { seg.setPointerCapture(e.pointerId); } catch (_) {} }
+      const t = Math.max(0, Math.min(1, drag.from + dx * RESIST / drag.half));
       thumb.style.transform = `translateX(${t * 100}%)`;
       const m = t > 0.5 ? 'day' : 'night'; if (m !== mood()) theme.set(m);
     });
-    const end = () => { if (!drag) return; slid = drag.moved; drag = null; seg.classList.remove('sliding'); thumb.style.transform = ''; };
+    const end = () => { if (!drag) return; slid = drag.moved; drag = null; seg.classList.remove('press', 'sliding'); thumb.style.transform = ''; };
     seg.addEventListener('pointerup', end); seg.addEventListener('pointercancel', end);
+    seg.addEventListener('pointerleave', () => { if (drag && !drag.moved) end(); });   // pressed, then left sideways without sliding
     seg.addEventListener('click', e => {
       if (slid) { slid = false; return; }   // the slide already chose
       const b = e.target.closest('button[data-mood]'); if (b) theme.set(b.dataset.mood);
@@ -599,7 +691,7 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
   const handoff = o => { try { sessionStorage.setItem(ENTER, JSON.stringify({ course: o.course, to: o.to || 'course', lang: o.lang, vt: o.vt, scroll: o.scroll, t: Date.now() })); } catch (e) {} };
   let leavingT = 0;
   function go(href, o = {}) {
-    if (o.course) try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: o.course })); } catch (e) {}
+    if (o.course && RH.cookies.canRemember()) try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: o.course })); } catch (e) {}   // the last course is optional storage: only after the cookie choice allows it
     if (reduced) { location.href = href; return; }
     handoff(o);
     if (o.delay == null) root.classList.add('rh-leave');   // a course page: its content lifts away (the hub plays its own melt)
@@ -641,6 +733,15 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
       if (arrival.to !== 'hub') setTimeout(() => root.classList.remove('rh-arrive'), 1700);   // the hub settles from .rh-returning itself
     }
   }
+  // A first load stays under a veil of the room's colour (html.rh-veil, base.css) until the fonts are in, so nothing shifts
+  // when they arrive; then it fades out once (rhUnveil: course pages call it from RH.shell, the hub from hub.js once its
+  // geometry and first frame are ready). Never more than 1.2 s; none with reduced motion, nor when a page transition or a
+  // language change has its own arrival.
+  if (isRh && !reduced && !/rh-(returning|lang|arrive)/.test(root.className)) {
+    root.classList.add('rh-veil');
+    window.rhUnveil = () => { if (!root.classList.contains('rh-veil')) return; root.classList.add('rh-unveil'); root.classList.remove('rh-veil'); setTimeout(() => root.classList.remove('rh-unveil'), 600); };
+    setTimeout(window.rhUnveil, Math.max(0, 1200 - performance.now()));   // 1.2 s from the start of the navigation
+  }
   // back to this page through the history: undo what leaving did
   addEventListener('pageshow', e => { if (!e.persisted) return; clearTimeout(leavingT); root.classList.remove('rh-leave', 'rh-lang-out'); });
 
@@ -666,7 +767,9 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
     if (host) { mountLangControl(host); mountThemeControl(host); }
     const jelly = tabs && bubble(tabs);
     if (tabs) scrollFades(tabs);
-    try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: hub || course })); } catch (e) {}
+    if (window.rhUnveil && document.fonts) Promise.all(['400 16px "Geist"', '600 16px "Geist"', '700 16px "Geist"'].map(f => document.fonts.load(f))).catch(() => {})
+      .then(() => document.fonts.ready).then(() => requestAnimationFrame(() => requestAnimationFrame(window.rhUnveil)));
+    if (RH.cookies.canRemember()) try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: hub || course })); } catch (e) {}
     if (app && !document.querySelector('.rh-foot')) {
       const foot = document.createElement('footer');
       foot.className = 'rh-foot';
@@ -899,6 +1002,132 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
     return true;
   }
   Object.assign(window.RH, { auth, progress: { record, sync, view, local, forget, course: COURSE } });
+})();
+</script>
+<script data-cookies>
+/* Cookie consent (RH.cookies), a vanilla port of the ODYXS surface: ONE glass surface at the bottom right that morphs between a consent bar (first
+   visit), a preferences panel and a small round reopen dot (once a choice exists). It grows with a slightly bouncy spring and shrinks flat; the new face
+   rises from a short blur. Both dialogs are non-modal. Styles: base/cookies.css. Reduced motion: no morph, the new face only fades.
+   The choice is rh-cookies-v1 = { v: 1, preferences: bool, at: ISO date }; anything else reads as undecided. The one optional item is the last course
+   opened (rh-hub-v1): it is written only after "preferences" was accepted, and removed when the choice is declined or revoked. Storage is always in try/catch. */
+(() => {
+  const KEY = 'rh-cookies-v1', LAST = 'rh-hub-v1';
+  const NOTE = 'No analytics, advertising or tracking cookies are used.';
+
+  // a stored value is trusted only when it has the exact shape we wrote
+  const parse = raw => {
+    if (!raw) return null;
+    try {
+      const o = JSON.parse(raw);
+      if (typeof o !== 'object' || o === null || o.v !== 1 || typeof o.preferences !== 'boolean' || typeof o.at !== 'string' || !Number.isFinite(Date.parse(o.at))) return null;
+      return { v: 1, preferences: o.preferences, at: o.at };
+    } catch (e) { return null; }
+  };
+  const read = () => { try { return parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
+  let consent = read();   // read at once, so a visitor who already chose sees no flash
+  // optional storage needs a recorded yes; undecided means no. The analytics code (build_site.py analytics()) asks the same gate.
+  const cookies = window.RH.cookies = { canRemember: () => consent !== null && consent.preferences === true, analytics: () => consent !== null && consent.preferences === true };
+
+  const el = (tag, props, ...kids) => { const n = document.createElement(tag); if (props) for (const [k, v] of Object.entries(props)) { if (k === 'text') n.textContent = v; else if (k === 'class') n.className = v; else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v); } n.append(...kids); return n; };
+  const token = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const ms = name => parseFloat(token(name)) * 1000;
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const measure = n => { const b = n.getBoundingClientRect(); return { w: b.width, h: b.height, r: getComputedStyle(n).borderTopLeftRadius }; };
+  const reserve = h => document.documentElement.style.setProperty('--cc-room', `${h + 16}px`);   // the page foot keeps this much room under its last row
+
+  const mount = () => {
+    const surface = el('div', { class: 'cc lg' });
+    let panel = false, opener = null, view = null, shown = null, shape = null, intent = null, dot = null, customise = null, heading = null, prefs = false;
+    const viewNow = () => (panel ? 'panel' : consent ? 'dot' : 'bar');
+
+    const save = preferences => {
+      consent = { v: 1, preferences, at: new Date().toISOString() };
+      try { localStorage.setItem(KEY, JSON.stringify(consent)); if (!preferences) localStorage.removeItem(LAST); } catch (e) { /* storage blocked: the choice holds for this visit only */ }
+      intent = 'save'; panel = false; window.dispatchEvent(new Event('rh:cookies')); render();
+    };
+    const openPanel = () => { opener = document.activeElement instanceof HTMLElement ? document.activeElement : null; panel = true; render(); };
+    const cancel = () => { intent = 'cancel'; panel = false; render(); };
+
+    // "What is stored": Legal information at its data section, with the page transition (the hub's own link on the hub, the foot's link on a course)
+    const details = el('a', { href: './#legal', text: 'What is stored' });
+    details.addEventListener('click', e => {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const hub = document.getElementById('legalLink'), foot = document.querySelector('.rh-legal'), link = hub || foot;
+      if (!link) return;
+      e.preventDefault();
+      try { sessionStorage.setItem('rh-legal-to', 'lgData'); } catch (err) {}
+      link.click();
+      if (hub) setTimeout(() => { const s = document.getElementById('lgData'); if (s) s.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); try { sessionStorage.removeItem('rh-legal-to'); } catch (err) {} }, calm() ? 0 : 700);
+    });
+
+    const btn = (text, cls, fn) => el('button', { type: 'button', class: 'cc-b ' + cls, text, onclick: fn });
+    const faces = {
+      bar: () => {
+        customise = btn('Customise', 'ghost', openPanel);
+        return el('div', { class: 'cc-face cc-bar', role: 'dialog', 'aria-modal': 'false', 'aria-label': 'Cookie choices' },
+          el('p', { class: 'cc-msg' }, el('span', { text: NOTE }), ' ', el('span', { text: 'Remembering your last course is optional.' }), ' ', details),
+          el('div', { class: 'cc-actions' }, customise, btn('Reject all', '', () => save(false)), btn('Accept all', '', () => save(true))));
+      },
+      panel: () => {
+        prefs = consent ? consent.preferences : false;
+        heading = el('h2', { id: 'cc-h', tabindex: '-1', text: 'Cookie preferences' });
+        const x = el('button', { type: 'button', class: 'cc-x', 'aria-label': 'Close without saving', onclick: cancel }); x.innerHTML = '&times;';
+        const sw = el('button', { type: 'button', class: 'cc-sw', role: 'switch', 'aria-checked': String(prefs), 'aria-labelledby': 'cc-pref' }, el('i', { 'aria-hidden': 'true' }));
+        sw.addEventListener('click', () => { prefs = !prefs; sw.setAttribute('aria-checked', String(prefs)); });
+        return el('div', { class: 'cc-face cc-panel', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'cc-h' },
+          el('div', { class: 'cc-head' }, heading, x),
+          el('p', { class: 'cc-msg' }, el('span', { text: NOTE }), ' ', details),
+          el('div', { class: 'cc-row' }, el('div', null, el('b', { text: 'Strictly necessary' }), el('span', { text: 'Your sign-in session, your Night or Day choice, your language, your progress on this device and this choice.' })), el('em', { text: 'Always on' })),
+          el('div', { class: 'cc-row' }, el('div', null, el('b', { id: 'cc-pref', text: 'Preferences' }), el('span', { text: 'Remember the last course I opened on this device.' })), sw),
+          el('div', { class: 'cc-actions' }, btn('Reject all', '', () => save(false)), btn('Accept all', '', () => save(true)), btn('Save choices', 'primary cc-save', () => save(prefs))));
+      },
+      dot: () => {
+        dot = el('button', { type: 'button', class: 'cc-face cc-dot', 'aria-label': 'Cookie preferences', 'aria-haspopup': 'dialog', onclick: openPanel });
+        dot.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-5-5Z"/><circle cx="9" cy="10" r="1"/><circle cx="14" cy="15" r="1"/><circle cx="8.5" cy="15" r=".8"/></svg><span class="cc-lbl">Cookies</span>';
+        return dot;
+      },
+    };
+
+    const onKey = e => { if (e.key === 'Escape') cancel(); };
+    const ro = new ResizeObserver(() => { shape = measure(surface); if (!surface.getAnimations().length) reserve(shape.h); });   // not mid-morph: the morph sets the end size
+
+    function render() {
+      view = viewNow();
+      if (view === 'panel') document.addEventListener('keydown', onKey); else document.removeEventListener('keydown', onKey);
+      surface.dataset.view = view; surface.replaceChildren(faces[view]());
+      const face = surface.firstElementChild, initial = shown === null, same = shown === view;
+      shown = view;
+      if (!same) {   // the morph: size from the old shape to the new one on the one surface, then the new face rises
+        const running = surface.getAnimations();
+        const from = running.length ? measure(surface) : shape;   // an interrupted morph continues from where it is
+        running.forEach(a => a.cancel());
+        const to = measure(surface); shape = to; reserve(to.h);
+        if (!(initial && view === 'dot')) {   // a visitor who already chose sees no flash
+          if (calm()) face.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms('--dur-1'), easing: 'linear' });
+          else {
+            const grow = !!from && to.w * to.h > from.w * from.h;
+            if (from) {
+              face.style.width = `${to.w}px`;   // the new face keeps its final width while the surface is still narrower: clipped, not reflowed
+              const a = surface.animate([{ width: `${from.w}px`, height: `${from.h}px`, borderRadius: from.r }, { width: `${to.w}px`, height: `${to.h}px`, borderRadius: to.r }],
+                { duration: ms(grow ? '--dur-3' : '--dur-2'), easing: token(grow ? '--spring' : '--glide') });
+              a.onfinish = a.oncancel = () => { face.style.width = ''; };
+            }
+            face.animate([{ opacity: 0, transform: 'translateY(10px)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],
+              { duration: ms('--dur-2'), delay: from ? 120 : 0, easing: token('--ease'), fill: 'backwards' });
+          }
+        }
+      }
+      // focus: opening the panel focuses its heading; saving focuses the dot; closing without saving goes back to where it was opened
+      const go = intent; intent = null;
+      if (go === 'save') dot && dot.focus();
+      else if (go === 'cancel') { const back = opener && opener.isConnected ? opener : view === 'dot' ? dot : customise; if (back) back.focus(); }
+      else if (view === 'panel') heading.focus({ preventScroll: true });
+    }
+    document.body.append(surface);
+    render(); shape = measure(surface); reserve(shape.h); ro.observe(surface);
+    cookies.open = openPanel;
+  };
+  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">
@@ -1386,10 +1615,9 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button:hover,.lang-menu button:focus-visible{background:var(--accent-soft,var(--pencil-soft,var(--ccs-soft,#eef)));outline:none}
 .lang-menu button[aria-checked="true"]{font-weight:700}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
-.share-hub .lang-menu{left:0;right:auto}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="3ec2e86eb8ee">
+<script data-i18n data-ver="8da5a64b3ef7">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -1531,11 +1759,11 @@ html.i18n-wait body{visibility:hidden}
 </script>
 </head>
 <body>
-<header class="top" data-share-fallback="https://revision-hub.fr/" data-share-title="Financial Accounting">
+<header class="top">
   <div class="rh-top lg">
     <a class="pill lg rh-back" href="./" data-hub aria-label="All courses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="rh-t">All courses</span></a>
     <div class="rh-brand"><b>Financial Accounting</b></div>
-    <span class="rh-acts"><button class="pill lg sharebtn" id="shareBtn" type="button" data-share-open aria-label="Share this site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.3 10.7l7.4-4M8.3 13.3l7.4 4"/></svg><span class="sb-t">Share</span></button><span class="theme-host" id="themeHost"></span></span>
+    <span class="rh-acts"><span class="theme-host" id="themeHost"></span></span>
   </div>
   <nav class="tabs dock lg" role="tablist" id="tabs" aria-label="Sections">
     <button class="tab" role="tab" data-view="home">Overview</button>
@@ -1548,50 +1776,12 @@ html.i18n-wait body{visibility:hidden}
 </header>
 <main class="wrap" id="app"></main>
 <script data-site>
-(() => {
-  const foot = document.querySelector('[data-share-title]'); if (!foot) return;   // the share link and title sit on the top bar
-  const title = foot.getAttribute('data-share-title') || document.title || 'Revision site';
-  const hosted = /^https?:$/.test(location.protocol) && !/claude/i.test(location.hostname) && !!document.querySelector('[data-hub]');
-  const url = hosted ? location.origin + location.pathname.replace(/[^/]*$/, '') : (foot.getAttribute('data-site-url') || foot.getAttribute('data-share-fallback') || '');
-  const track = name => { try { if (window.trackEvent) window.trackEvent(name, 'Share: ' + name); } catch (e) {} };
-  const el = (tag, attrs, text) => { const e = document.createElement(tag); for (const k in attrs || {}) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
-  const ov = el('div', { class: 'share-ov', hidden: '', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'shareTitle' });
-  const box = el('div', { class: 'share-box' });
-  const head = el('div', { class: 'share-head' });
-  const x = el('button', { class: 'share-x', type: 'button', 'aria-label': 'Close' }, '×'); head.append(el('b', { id: 'shareTitle' }, 'Share the revision sites'), x);
-  const msg = el('span', { class: 'share-msg', 'aria-live': 'polite' });
-  const row = el('div', { class: 'share-row' }); const inp = el('input', { type: 'text', readonly: '', 'aria-label': 'Link to the website' }); inp.value = url;
-  const copy = el('button', { class: 'share-btn main', type: 'button' }, 'Copy link'); row.append(inp, copy);
-  inp.addEventListener('focus', () => inp.select());
-  copy.onclick = async () => {
-    track('share-copy');
-    try { await navigator.clipboard.writeText(url); msg.textContent = 'Link copied. Paste it in a message.'; return; } catch (e) {}
-    inp.focus(); inp.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
-    msg.textContent = ok ? 'Link copied. Paste it in a message.' : 'The link is selected: copy it with Ctrl+C (or long-press on a phone).';
-  };
-  const btns = el('div', { class: 'share-btns' });
-  if (navigator.share) { const nb = el('button', { class: 'share-btn', type: 'button' }, 'Send link…'); nb.onclick = () => { track('share-native'); navigator.share({ title: 'Revision sites', url }).catch(() => {}); }; btns.append(nb); }
-  const t = 'Revision sites for our EDHEC courses (flashcards, quizzes, mock MCQs): ' + url;
-  const wa = el('a', { class: 'share-btn', href: 'https://wa.me/?text=' + encodeURIComponent(t), target: '_blank', rel: 'noopener noreferrer' }, 'WhatsApp'); wa.addEventListener('click', () => track('share-whatsapp'));
-  const em = el('a', { class: 'share-btn', href: 'mailto:?subject=' + encodeURIComponent('Revision sites') + '&body=' + encodeURIComponent(t) }, 'Email'); em.addEventListener('click', () => track('share-email'));
-  btns.append(wa, em);
-  box.append(head, el('p', null, 'Send this link to your classmates. It opens all the revision sites, and everyone always gets the latest version.'), row, btns, msg);
-  ov.append(box); document.body.append(ov);
-  let back = null;
-  const open = () => { back = document.activeElement; msg.textContent = ''; ov.hidden = false; copy.focus(); };
-  const close = () => { ov.hidden = true; if (back && back.focus) back.focus(); };
-  x.onclick = close; ov.addEventListener('click', e => { if (e.target === ov) close(); });
-  ov.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
-  document.querySelectorAll('[data-share-open]').forEach(b => { if (!url) { b.hidden = true; return; } b.addEventListener('click', open); });
-})();
-</script>
-<script data-site>
 /* ================= CHART OF ACCOUNTS ================= */
 const ACCT = {
-  'Cash': 'asset', 'Accounts Receivable': 'asset', 'Property, Plant and Equipment': 'asset', 'Accumulated Depreciation': 'contra',
+  'Cash': 'asset', 'Accounts Receivable': 'asset', 'Inventory': 'asset', 'Prepaid Expenses': 'asset', 'Property, Plant and Equipment': 'asset', 'Accumulated Depreciation': 'contra',
   'Input VAT': 'asset', 'VAT Receivable': 'asset', 'Output VAT': 'liability', 'VAT Payable': 'liability', 'Accounts Payable': 'liability',
-  'Bank Loan': 'liability', 'Income Tax Payable': 'liability', 'Capital': 'equity', 'Revenue': 'revenue',
-  'Advertising Expense': 'expense', 'Rent Expense': 'expense', 'Salary Expense': 'expense', 'Utilities Expense': 'expense', 'Insurance Expense': 'expense',
+  'Unearned Revenues': 'liability', 'Bank Loan': 'liability', 'Other Liabilities': 'liability', 'Capital': 'equity', 'Revenue': 'revenue',
+  'Cost of Goods Sold': 'expense', 'Advertising Expense': 'expense', 'Rent Expense': 'expense', 'Salary Expense': 'expense', 'Utilities Expense': 'expense', 'Insurance Expense': 'expense',
   'Interest Expense': 'expense', 'Depreciation Expense': 'expense', 'Income Tax Expense': 'expense'
 };
 const TYPE_LABEL = { asset: 'Asset', contra: 'Contra-asset', liability: 'Liability', equity: 'Equity', revenue: 'Revenue', expense: 'Expense' };
@@ -1697,8 +1887,8 @@ const TXNS = [
   proposed:[['Output VAT',11533.333333333334,0],['Input VAT',0,3793.333333333333],['VAT Payable',0,7740]], ok:false,
   trap:'The totals carry the earlier VAT errors (transactions 4, 8, 10, 11, 13, 14, 15).' },
 { n:21, m:'31 December', title:'Corporate income tax', text:'Taxable profit = accounting profit before tax; tax rate 25%. The tax is not paid on 31 December.',
-  lines:[['Income Tax Expense',9666.666666666666,0],['Income Tax Payable',0,9666.666666666666]],
-  explain:'Profit before tax = revenue 58,000 − expenses 19,333.33 = 38,666.67. Tax = 25% × 38,666.67 = 9,666.67, owed to the tax authority → Income Tax Payable (not Accounts Payable, which is for suppliers).',
+  lines:[['Income Tax Expense',9666.666666666666,0],['Other Liabilities',0,9666.666666666666]],
+  explain:'Profit before tax = revenue 58,000 − expenses 19,333.33 = 38,666.67. Tax = 25% × 38,666.67 = 9,666.67, owed to the tax authority → Other Liabilities (not Accounts Payable, which is for suppliers).',
   proposed:[['Income Tax Expense',8816.666666666666,0],['Accounts Payable',0,8816.666666666666]], ok:false,
   trap:'Wrong profit base, and the debt was put in Accounts Payable. A tax debt is a separate liability.' }
 ];
@@ -1799,9 +1989,9 @@ const LEARN = [
   bullets:['IT-4U: 50,000 × 6% × 4/12 = 1,000 interest','5 equal annual instalments: 10,000 each → 40,000 left','The part due within 12 months (10,000) is a current liability'] },
 { k:'tax', title:'Profit and income tax', must:'Profit before tax = revenue − expenses; tax = rate × profit; net income = profit − tax.',
   table:[['Revenue','58,000.00'],['Expenses','(19,333.33)'],['Profit before tax','38,666.67'],['Income tax 25%','(9,666.67)'],['Net income','29,000.00']],
-  bullets:['Dr Income Tax Expense / Cr Income Tax Payable','A tax debt is not Accounts Payable (suppliers)'] },
+  bullets:['Dr Income Tax Expense / Cr Other Liabilities','A tax debt is not Accounts Payable (suppliers): in this course it is recorded in Other Liabilities'] },
 { k:'fs', title:'The financial statements', must:'Income statement = performance over the period. Balance sheet = position at a date.',
-  bullets:['Balance sheet assets, least to most liquid: PPE, less accumulated depreciation, receivables, cash','Liabilities and equity, longest to shortest term: capital, net income, bank loan, payables, VAT payable, tax payable','Total assets must equal total liabilities + equity','Input/Output VAT are closed at year-end: only the net VAT payable appears'] },
+  bullets:['Balance sheet assets, least to most liquid: PPE, less accumulated depreciation, receivables, cash','Liabilities and equity, longest to shortest term: capital, net income, bank loan, payables, other liabilities, VAT payable','Total assets must equal total liabilities + equity','Input/Output VAT are closed at year-end: only the net VAT payable appears'] },
 { k:'trap', title:'The traps in the proposed solution', must:'Most errors came from VAT and from confusing a payment with an expense.',
   bullets:['VAT excl. read as incl. (T4) or incl. read as excl. (T15)','Input vs Output VAT mixed up (T8)','VAT on salaries (T14) or on only part of the amount (T10, T13)','Re-recording revenue/VAT or expense when cash is collected or paid (T11, T12)','Interest charged to the loan (T16); one month of depreciation instead of two (T19)','Tax debt booked in Accounts Payable (T21)'] }
 ];
@@ -1835,10 +2025,10 @@ const FLASH = [
 ['What is accumulated depreciation?','A contra-asset account, deducted from PPE on the balance sheet.'],
 ['Is land depreciated?','No.'],
 ['At what amount is equipment recorded?','At cost excluding recoverable VAT.'],
-['Income tax entry when not yet paid?','Dr Income Tax Expense / Cr Income Tax Payable.'],
+['Income tax entry when not yet paid?','Dr Income Tax Expense / Cr Other Liabilities.'],
 ['Net income?','Revenue − expenses − income tax. IT-4U: €29,000.'],
 ['Order of assets on the IT-4U balance sheet?','Least to most liquid: PPE, less accumulated depreciation, accounts receivable, cash.'],
-['Order of liabilities and equity?','Longest to shortest term: capital, net income, bank loan, accounts payable, VAT payable, income tax payable.'],
+['Order of liabilities and equity?','Longest to shortest term: capital, net income, bank loan, accounts payable, other liabilities, VAT payable.'],
 ['IT-4U final cash?','€87,200.'],
 ['IT-4U total assets at 31 Dec 2026?','€215,533.33 = 117,000 − 666.67 + 12,000 + 87,200.'],
 ['IT-4U profit before tax?','58,000 − 19,333.33 = €38,666.67.'],
@@ -1865,6 +2055,30 @@ FLASH.push(
 ['Revenue vs cash?','Revenue = when the work is done (accrual). Cash = when the customer pays. They can fall in different years.']
 );
 
+
+FLASH.push(
+['Prepaid expenses?','Advance cash payments that will ultimately become expenses. Until they are used, they are an asset (Prepaid Expenses).'],
+['Entry when a payment is made in advance (e.g. six months of rent, VAT excl. 6,000)?','Dr Prepaid Expenses 6,000 / Dr Input VAT 1,200 / Cr Cash 7,200. Not an expense yet.'],
+['Adjusting entry for prepaid expenses at year-end?','Dr the expense (Rent, Insurance, Advertising) / Cr Prepaid Expenses, for the months used. No cash moves.'],
+['6,000 of rent paid for 6 months in advance: expense after 4 months?','6,000 ÷ 6 × 4 = 4,000. 2,000 stays in Prepaid Expenses.'],
+['Where does Prepaid Expenses appear?','On the balance sheet, as an asset: the company has paid for something it has not used yet.'],
+['Unearned revenues?','Cash received from customers before any services or goods are provided. Until they are earned, they are a liability (Unearned Revenues).'],
+['Entry when cash is received in advance (e.g. 2,400 VAT excl.)?','Dr Cash 2,880 / Cr Unearned Revenues 2,400 / Cr Output VAT 480. Not revenue yet.'],
+['Adjusting entry for unearned revenues at year-end?','Dr Unearned Revenues / Cr Revenue, for the months served. No cash moves.'],
+['2,400 received for 12 months of service: revenue after 1 month?','2,400 ÷ 12 × 1 = 200. 2,200 stays in Unearned Revenues, a liability.'],
+['Why is unearned revenue a liability?','The company has the cash but still owes the service (or goods) to the customer.'],
+['Prepaid expenses or unearned revenues: which is an asset?','Prepaid Expenses (cash paid before the expense). Unearned Revenues is a liability (cash received before the revenue).'],
+['What is inventory?','Goods held to be used or sold: raw materials, work-in-progress, merchandises or finished products.'],
+['Where does inventory appear?','On the balance sheet, as a current asset. A service company has no inventory on its balance sheet.'],
+['Inventory and COGS: the flow?','Beginning balance of inventory + new purchases = goods available for sale; − goods sold (COGS) = closing balance of inventory.'],
+['Where do the beginning and closing inventory appear? And COGS?','Inventory (beginning and closing): balance sheet. Cost of goods sold: income statement.'],
+['Goods available for sale 20,000, closing inventory 7,500: COGS?','20,000 − 7,500 = 12,500.'],
+['Entry for goods bought for resale (VAT excl. 20,000)?','Dr Inventory 20,000 / Dr Input VAT 4,000 / Cr Cash or Accounts Payable 24,000. An asset, not an expense yet.'],
+['Year-end entry for the cost of the goods sold?','Dr Cost of Goods Sold / Cr Inventory, for goods available for sale minus closing inventory.'],
+['Which account records corporate income tax payable in this course?','Other Liabilities, not a separate Income Tax Payable account. It does not change net income or total liabilities.'],
+['Why is the VAT recorded only at year-end in IT-4U?','To simplify the exercise and reduce the number of journal entries. In practice, VAT is generally declared and settled monthly.'],
+['How is the monthly VAT position determined?','Offset Output VAT against Input VAT: VAT Payable if Output exceeds Input, VAT Receivable if Input exceeds Output.']
+);
 /* skip empty slots (null/false) so they never show up as the text "null" */
 (() => { const rc = Element.prototype.replaceChildren; Element.prototype.replaceChildren = function (...k) { return rc.apply(this, k.filter(x => x != null && x !== false)); }; })();
 
@@ -2133,7 +2347,7 @@ function jtable(lines, mark) {
 /* ---- plain-language helpers ---- */
 const FR = { 'Cash': 'Trésorerie (banque)', 'Accounts Receivable': 'Créances clients', 'Property, Plant and Equipment': 'Immobilisations corporelles', 'Accumulated Depreciation': 'Amortissements cumulés',
   'Input VAT': 'TVA déductible', 'VAT Receivable': 'Crédit de TVA', 'Output VAT': 'TVA collectée', 'VAT Payable': 'TVA à décaisser', 'Accounts Payable': 'Dettes fournisseurs', 'Bank Loan': 'Emprunt bancaire',
-  'Income Tax Payable': 'IS à payer', 'Capital': 'Capital social', 'Revenue': 'Chiffre d\'affaires', 'Advertising Expense': 'Publicité', 'Rent Expense': 'Loyers', 'Salary Expense': 'Salaires',
+  'Other Liabilities': 'Autres dettes (dont IS à payer)', 'Inventory': 'Stocks', 'Prepaid Expenses': 'Charges constatées d\'avance', 'Unearned Revenues': 'Produits constatés d\'avance', 'Cost of Goods Sold': 'Coût d\'achat des marchandises vendues', 'Capital': 'Capital social', 'Revenue': 'Chiffre d\'affaires', 'Advertising Expense': 'Publicité', 'Rent Expense': 'Loyers', 'Salary Expense': 'Salaires',
   'Utilities Expense': 'Énergie (chauffage, électricité)', 'Interest Expense': 'Charges d\'intérêts', 'Depreciation Expense': 'Dotation aux amortissements', 'Income Tax Expense': 'Impôt sur les sociétés' };
 const CALC = { 1: '60,000 (cash) + 60,000 (land) = 120,000 of capital', 2: 'Nothing to compute: the full 50,000 is borrowed and received.', 3: 'No VAT on this land purchase: 45,000.',
   4: 'VAT = 8,000 × 20% = 1,600 → cash received = 8,000 + 1,600 = 9,600', 5: 'Excl. VAT = 2,400 ÷ 1.2 = 2,000 → VAT = 2,400 − 2,000 = 400', 6: 'VAT = 6,000 × 20% = 1,200 → cash = 7,200',
@@ -2167,7 +2381,7 @@ const REV = -BAL['Revenue'];
 const EXPS = Object.keys(ACCT).filter(a => ACCT[a] === 'expense' && a !== 'Income Tax Expense' && BAL[a]);
 const TOTEXP = EXPS.reduce((s, a) => s + BAL[a], 0), PBT = REV - TOTEXP, TAX = BAL['Income Tax Expense'], NI = PBT - TAX;
 const ASSETS = [['Property, Plant and Equipment', BAL['Property, Plant and Equipment']], ['Less: Accumulated Depreciation', BAL['Accumulated Depreciation']], ['Accounts Receivable', BAL['Accounts Receivable']], ['Cash', BAL['Cash']]];
-const LIABEQ = [['Capital', -BAL['Capital']], ['Net Income', NI], ['Bank Loan', -BAL['Bank Loan']], ['Accounts Payable', -BAL['Accounts Payable']], ['VAT Payable', -BAL['VAT Payable']], ['Income Tax Payable', -BAL['Income Tax Payable']]];
+const LIABEQ = [['Capital', -BAL['Capital']], ['Net Income', NI], ['Bank Loan', -BAL['Bank Loan']], ['Accounts Payable', -BAL['Accounts Payable']], ['Other Liabilities', -BAL['Other Liabilities']], ['VAT Payable', -BAL['VAT Payable']]];
 const TOTA = ASSETS.reduce((s, x) => s + x[1], 0), EQUITY = -BAL['Capital'] + NI, LIAB = TOTA - EQUITY;
 const entryText = lines => lines.map(([a, d, c]) => (d ? 'Dr ' : 'Cr ') + a + ' €' + fmt(d || c)).join(' / ');
 
@@ -2187,7 +2401,7 @@ VIEWS.home = function () {
   return h('section', null,
     h('div', { class: 'rh-hero wide stack', id: 'hero' },
       h('h1', null, 'Every ', h('em', { text: 'debit' }), ' has a ', h('b', { text: 'credit' }), '.'),
-      h('p', { text: 'Learn the rules chapter by chapter, then practise on ten full cases and on the exam-format MCQ. Every exercise is scored, and your progress stays in this browser.' }),
+      h('p', { text: 'Learn the rules chapter by chapter, then practise on thirteen full cases and on the exam-format MCQ. Every exercise is scored, and your progress stays in this browser.' }),
       h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => go('full') }, 'Start a full case'),
         h('button', { class: 'btn', type: 'button', onclick: () => go('learn') }, 'Learn the rules'))),
     h('div', { class: 'progress' },
@@ -2256,15 +2470,49 @@ const CHAPTERS = [
 { id: 'tax', title: 'Profit and income tax', key: 'Profit before tax = revenue − expenses · tax = 25% × profit before tax · net income = profit − tax.', body: [
   ['table', ['IT-4U income statement', '€'], [['Revenue', '58,000.00'], ['Expenses', '(19,333.33)'], ['Profit before tax', '38,666.67'], ['Income tax (25%)', '(9,666.67)'], ['Net income', '29,000.00']]],
   ['entry', 21],
-  ['p', 'Income tax is computed last, once every other expense of the year is recorded, because it depends on the profit. It is usually paid the following year, so it is a liability: Income Tax Payable.'],
+  ['p', 'Income tax is computed last, once every other expense of the year is recorded, because it depends on the profit. It is usually paid the following year, so it is a liability. In this course it is recorded in the account Other Liabilities, not in a separate Income Tax Payable account.'],
   ['list', ['Not expenses: VAT, loan principal repayments, purchases of PPE (only their depreciation is), and payments of amounts already recorded.', 'Net income = 75% of profit before tax when the rate is 25%.']],
-  ['mistakes', ['Booking the tax debt in Accounts Payable (that account is for suppliers).', 'Giving profit before tax as the net income.']]] },
+  ['mistakes', ['Booking the tax debt in Accounts Payable (that account is for suppliers): in this course it goes to Other Liabilities.', 'Giving profit before tax as the net income.']]] },
 { id: 'fs', title: 'The financial statements', key: 'Income statement = performance over the period. Balance sheet = position at one date.', body: [
   ['p', 'The income statement adds up the revenue and expenses of the period and gives the net income. The balance sheet lists, at the closing date, what the company has and how it is financed. The net income is the link between the two: it appears at the bottom of the income statement and in the equity of the balance sheet.'],
-  ['table', ['IT-4U balance sheet at 31 December 2026', '€'], [['Property, Plant and Equipment', '117,000.00'], ['Less: accumulated depreciation', '(666.67)'], ['Accounts Receivable', '12,000.00'], ['Cash', '87,200.00'], ['Total assets', '215,533.33'], ['Capital', '120,000.00'], ['Net income', '29,000.00'], ['Bank Loan', '40,000.00'], ['Accounts Payable', '10,800.00'], ['VAT Payable', '6,066.67'], ['Income Tax Payable', '9,666.67'], ['Total liabilities and equity', '215,533.33']]],
-  ['list', ['Assets are listed from the least to the most liquid: PPE first, cash last.', 'Liabilities and equity go from the longest to the shortest term: equity, then the bank loan, then short-term debts.', 'Input and Output VAT are closed at year-end: only the net VAT Payable (or Receivable) appears.', 'Total assets must equal total liabilities and equity.']]] },
+  ['table', ['IT-4U balance sheet at 31 December 2026 (Session 5 solution)', '€'], [['Assets (from least to most liquid)', ''], ['Property, Plant and Equipment', '117,000.00'], ['Less: Accumulated Depreciation', '(666.67)'], ['Accounts Receivable', '12,000.00'], ['Cash', '87,200.00'], ['Liabilities and Equity (from longest to shortest term)', ''], ['Capital', '120,000.00'], ['Net Income', '29,000.00'], ['Bank Loan', '40,000.00'], ['Accounts Payable', '10,800.00'], ['Other Liabilities', '9,666.67'], ['VAT Payable', '6,066.67'], ['Total Assets = Total Liabilities and Equity', '215,533.33']]],
+  ['list', ['Assets are listed from the least to the most liquid: PPE first, cash last. Inventory, if there is some, and prepaid expenses sit between the fixed assets and the receivables.', 'Liabilities and equity go from the longest to the shortest term: equity, then the bank loan, then short-term debts (unearned revenues, if any, go with them).', 'Input and Output VAT are closed at year-end: only the net VAT Payable (or Receivable) appears.', 'Total assets must equal total liabilities and equity.']],
+  ['tip', 'Note on VAT (Session 5): in this case the VAT position is calculated and recorded only at the end of the financial year, to simplify the exercise and reduce the number of journal entries. In practice, VAT is generally declared and settled monthly: at the end of each month, the company offsets Output VAT against Input VAT. The result is VAT Payable (if Output VAT exceeds Input VAT) or VAT Receivable (if Input VAT exceeds Output VAT).'],
+  ['tip', 'Note on income tax (Session 5): corporate income tax is calculated on the taxable profit and recognised as an expense in the income statement. If it is still unpaid at year-end, the amount is also a liability on the balance sheet. In this course, the account Other Liabilities records the income tax payable, rather than a separate account named Income Tax Payable. This simplified classification does not affect net income or total liabilities.'],
+  ['mistakes', ['Listing the balance sheet in the wrong order (the most liquid asset first).', 'Putting the income tax debt in Accounts Payable or in a separate account: here it is Other Liabilities.']]] },
+{ id: 'prepaid', title: 'Prepaid expenses', key: 'Cash paid before the expense is used is first an asset (Prepaid Expenses), then an expense as the months go by.', body: [
+  ['p', 'Prepaid expenses are advance cash payments that will ultimately become expenses. The cash leaves before the expense is recognised, so the payment is not an expense yet: it is an asset, because the company has paid for something it has not used yet.'],
+  ['table', ['Cash is paid or received…', 'Expense side', 'Revenue side'], [['before the expense or revenue is recognised', 'Prepaid Expenses', 'Unearned Revenues'], ['after the expense or revenue is recognised', 'Accrued Expenses (not covered here)', 'Accrued Revenues (not covered here)']]],
+  ['table', ['When', 'Entry'], [['The payment is made in advance', 'Dr Prepaid Expenses (+ Dr Input VAT if there is VAT) / Cr Cash'], ['At year-end (adjusting entry), for the months used', 'Dr the expense (Rent, Insurance, Advertising) / Cr Prepaid Expenses']]],
+  ['example', 'Rent paid six months in advance', 'On 1 September, a shop pays six months of rent in advance: 6 × 1,000 = 6,000 (VAT excl.), so 7,200 with VAT.'],
+  ['jt', [['Prepaid Expenses', 6000, 0], ['Input VAT', 1200, 0], ['Cash', 0, 7200]]],
+  ['table', ['Month-by-month', 'Rent used', 'Still prepaid'], [['September', '1,000', '5,000'], ['October', '1,000', '4,000'], ['November', '1,000', '3,000'], ['December', '1,000', '2,000']]],
+  ['p', 'On 31 December, four months have been used: 6,000 ÷ 6 × 4 = 4,000.'],
+  ['jt', [['Rent Expense', 4000, 0], ['Prepaid Expenses', 0, 4000]]],
+  ['p', 'No cash moves in the adjusting entry. 2,000 stays on the balance sheet as a current asset, Prepaid Expenses (two months of rent that belong to next year).'],
+  ['tip', 'The slides define prepaid expenses but do not say how VAT is handled. In the exercises of this site, the VAT on a prepayment is recorded when the cash moves (Input VAT), like any invoice, and the adjusting entry has no VAT. Insurance carries no VAT.'],
+  ['mistakes', ['Recording the whole payment as an expense at once.', 'Forgetting the adjusting entry: expenses are too low and assets too high.', 'Crediting Cash again in the adjusting entry: nothing is paid.', 'Adding VAT to the adjusting entry.']]] },
+{ id: 'unearned', title: 'Unearned revenues', key: 'Cash received before the service is provided is first a liability (Unearned Revenues), then revenue as the service is given.', body: [
+  ['p', 'Unearned revenues are cash received from customers before any services or goods are provided. The company has the cash but has not earned it yet: it still owes the service. So it is a liability, not revenue.'],
+  ['table', ['When', 'Entry'], [['Cash is received in advance', 'Dr Cash / Cr Unearned Revenues / Cr Output VAT (if there is VAT)'], ['At year-end (adjusting entry), for the months served', 'Dr Unearned Revenues / Cr Revenue']]],
+  ['example', 'A twelve-month membership paid in advance', 'On 1 December, members pay 2,400 (VAT excl.) for twelve months of service: 2,400 + 480 of VAT = 2,880 received.'],
+  ['jt', [['Cash', 2880, 0], ['Unearned Revenues', 0, 2400], ['Output VAT', 0, 480]]],
+  ['table', ['Month-by-month', 'Revenue earned', 'Still unearned'], [['December', '200', '2,200'], ['January', '200', '2,000'], ['February', '200', '1,800']]],
+  ['p', 'On 31 December, one month has been served: 2,400 ÷ 12 × 1 = 200.'],
+  ['jt', [['Unearned Revenues', 200, 0], ['Revenue', 0, 200]]],
+  ['p', 'No cash moves in the adjusting entry. 2,200 stays on the balance sheet as a liability: the company still owes 11 months of service. If nothing has been delivered by the year-end, nothing is earned: there is no adjusting entry.'],
+  ['tip', 'The slides define unearned revenues but do not say how VAT is handled. In the exercises of this site, the VAT charged is recorded when the cash comes in (Output VAT), and the adjusting entry has no VAT.'],
+  ['mistakes', ['Recording the cash received in advance as revenue.', 'Forgetting the adjusting entry: revenue is too low and liabilities too high.', 'Debiting Cash in the adjusting entry: no cash comes in.', 'Recording the VAT again when the revenue is earned.']]] },
+{ id: 'inv', title: 'Inventory and cost of goods sold', key: 'Inventory is a current asset: goods left at the end = goods at the start + purchases − goods sold (COGS).', body: [
+  ['p', 'Inventory is made of the goods a company holds to be used or sold. It can be of four kinds: raw materials, work-in-progress, merchandises or finished products. It appears on the balance sheet as a current asset. A service company, like IT-4U, has no inventory on its balance sheet.'],
+  ['table', ['Inventory and COGS', 'Where'], [['Beginning balance of inventory (goods left at the start of the period)', 'Balance sheet'], ['+ New purchases', ''], ['= Goods available for sale', ''], ['− Goods sold (COGS)', 'Income statement'], ['= Closing balance of inventory (goods left at the end of the period)', 'Balance sheet']]],
+  ['example', 'A shop, first year', 'No beginning inventory. Purchases: 20,000. A stock count at year-end shows goods costing 7,500 still on the shelves. Goods available for sale = 0 + 20,000 = 20,000, so COGS = 20,000 − 7,500 = 12,500.'],
+  ['jt', [['Cost of Goods Sold', 12500, 0], ['Inventory', 0, 12500]]],
+  ['p', 'Closing inventory = 7,500, a current asset. COGS = 12,500, an expense of the income statement.'],
+  ['tip', 'The slides give this flow, not the journal entries. In the exercises of this site, goods bought for resale are debited to Inventory at cost excluding VAT (with Input VAT), and at year-end the cost of the goods sold is Dr Cost of Goods Sold / Cr Inventory.'],
+  ['mistakes', ['Recording goods bought for resale as an expense at once: they are an asset until sold.', 'Counting the selling price instead of the cost in Inventory and COGS.', 'Putting Inventory on the balance sheet of a service company.', 'Forgetting that COGS reduces Inventory: only the unsold goods stay.']]] },
 { id: 'close', title: 'Year-end checklist', key: 'Record everything of the year, then interest, repayment, depreciation, VAT position, and income tax last.', body: [
-  ['steps', [['All invoices and bills', 'Every sale and purchase of the year is recorded, paid or not (accrual basis).'], ['Interest', 'Interest for the months elapsed.'], ['Loan instalment', 'Principal repaid during the year reduces the Bank Loan.'], ['Depreciation', 'For each asset, the months used this year. No depreciation on land.'], ['VAT position', 'Output VAT − Input VAT → VAT Payable (or Receivable).'], ['Income tax', '25% of profit before tax, recorded last.'], ['Statements', 'Build the income statement and the balance sheet, then check Assets = Liabilities + Equity.']]],
+  ['steps', [['All invoices and bills', 'Every sale and purchase of the year is recorded, paid or not (accrual basis).'], ['Interest', 'Interest for the months elapsed.'], ['Loan instalment', 'Principal repaid during the year reduces the Bank Loan.'], ['Depreciation', 'For each asset, the months used this year. No depreciation on land.'], ['Prepaid expenses', 'The months used become an expense: Dr the expense / Cr Prepaid Expenses.'], ['Unearned revenues', 'The months served become revenue: Dr Unearned Revenues / Cr Revenue.'], ['Cost of goods sold', 'Goods available for sale − closing inventory: Dr Cost of Goods Sold / Cr Inventory.'], ['VAT position', 'Output VAT − Input VAT → VAT Payable (or Receivable).'], ['Income tax', '25% of profit before tax, recorded last.'], ['Statements', 'Build the income statement and the balance sheet, then check Assets = Liabilities + Equity.']]],
   ['tip', 'If the balance sheet does not balance, look first for an entry whose debits and credits differ, then for VAT recorded twice or a payment recorded as an expense.']] },
 { id: 'traps', title: 'The traps to avoid', key: 'Most errors come from VAT and from confusing a payment with an expense.', body: [
   ['p', 'These are the mistakes found in the proposed IT-4U solution. They are also the classic traps of the exam MCQ.'],
@@ -2312,6 +2560,7 @@ VIEWS.learn = function () {
     if (t === 'mistakes') return h('div', { class: 'lwarn' }, h('b', { text: 'Common mistakes' }), h('ul', null, a.map(x => h('li', { text: x }))));
     if (t === 'example') return h('div', { class: 'lex' }, h('span', { class: 'label', text: 'Example · ' + a }), h('p', { text: c }));
     if (t === 'entry') return jtable(TX(a).lines);
+    if (t === 'jt') return jtable(a);
     if (t === 'reason') return reasonTable(TX(a).lines);
     if (t === 'calc') return h('div', { class: 'calc', text: a });
     if (t === 'dc') return dcTable();
@@ -2376,7 +2625,7 @@ const GEN = [
   () => { const C = rnd(3000, 60000, 1000), y = pick([3, 4, 5, 10]), m = rnd(1, 12); return { text: `Equipment bought for €${n0(C)} (excl. VAT) is depreciated straight-line over ${y} years. Record ${m} month${m > 1 ? 's' : ''} of depreciation.`, lines: [['Depreciation Expense', C / y / 12 * m, 0], ['Accumulated Depreciation', 0, C / y / 12 * m]], why: `${n0(C)} ÷ ${y} ÷ 12 × ${m} = ${fmt(C / y / 12 * m)}.` }; },
   () => { const O = rnd(2000, 30000, 100) + pick([0, 0, 1 / 3, 2 / 3]) * 100, I = rnd(1000, 30000, 100); const lines = O >= I ? [['Output VAT', O, 0], ['Input VAT', 0, I], ['VAT Payable', 0, O - I]] : [['Output VAT', O, 0], ['VAT Receivable', I - O, 0], ['Input VAT', 0, I]];
     return { text: `At year-end, Output VAT totals €${fmt(O)} and Input VAT totals €${fmt(I)}. Record the VAT position.`, lines, why: O >= I ? 'Output > input: the difference is owed to the State (VAT Payable).' : 'Input > output: the State owes the company (VAT Receivable).' }; },
-  () => { const P = rnd(10000, 200000, 1000); return { text: `Profit before tax is €${n0(P)}. Corporate income tax is 25% and will be paid next year.`, lines: [['Income Tax Expense', P * .25, 0], ['Income Tax Payable', 0, P * .25]], why: `25% × ${n0(P)} = ${fmt(P * .25)}, owed to the tax authority.` }; }
+  () => { const P = rnd(10000, 200000, 1000); return { text: `Profit before tax is €${n0(P)}. Corporate income tax is 25% and will be paid next year.`, lines: [['Income Tax Expense', P * .25, 0], ['Other Liabilities', 0, P * .25]], why: `25% × ${n0(P)} = ${fmt(P * .25)}, owed to the tax authority.` }; }
 ];
 let trainSrc = 'random', trainIdx = 0;
 /* ================= SPOT THE ERROR (short generated cases) ================= */
@@ -2439,10 +2688,10 @@ const SPOT = [
     ok: `Close both accounts; ${n0(O)} − ${n0(I)} = ${fmt(O - I)} is owed to the State.`, wrongs: [
     { lines: [['Output VAT', O, 0], ['Input VAT', I, 0], ['VAT Payable', 0, O + I]], why: 'Input VAT is recoverable: it is SUBTRACTED. The payable is the difference.' },
     { lines: [['Input VAT', I, 0], ['VAT Payable', O - I, 0], ['Output VAT', 0, O]], why: 'Reversed: Output VAT has a credit balance, so you DEBIT it to close it, and the payable is a credit.' }] }; },
-  () => { const P = rnd(10000, 200000, 1000); return { text: `Profit before tax is €${n0(P)}; income tax (25%) is due next year.`, lines: [['Income Tax Expense', P * .25, 0], ['Income Tax Payable', 0, P * .25]],
+  () => { const P = rnd(10000, 200000, 1000); return { text: `Profit before tax is €${n0(P)}; income tax (25%) is due next year.`, lines: [['Income Tax Expense', P * .25, 0], ['Other Liabilities', 0, P * .25]],
     ok: `25% × ${n0(P)} = ${fmt(P * .25)}, owed to the tax authority.`, wrongs: [
-    { lines: [['Income Tax Expense', P * .25, 0], ['Accounts Payable', 0, P * .25]], why: 'A tax debt is Income Tax Payable; Accounts Payable is for suppliers.' },
-    { lines: [['Income Tax Expense', P * .2, 0], ['Income Tax Payable', 0, P * .2]], why: 'The tax rate is 25% (20% is VAT).' }] }; },
+    { lines: [['Income Tax Expense', P * .25, 0], ['Accounts Payable', 0, P * .25]], why: 'A tax debt is Other Liabilities; Accounts Payable is for suppliers.' },
+    { lines: [['Income Tax Expense', P * .2, 0], ['Other Liabilities', 0, P * .2]], why: 'The tax rate is 25% (20% is VAT).' }] }; },
   () => { const C = rnd(10000, 60000, 5000), L = rnd(10000, 60000, 5000); return { text: `Two partners found the company: €${n0(C)} in cash and land worth €${n0(L)}.`, lines: [['Cash', C, 0], ['Property, Plant and Equipment', L, 0], ['Capital', 0, C + L]],
     ok: 'Both contributions are assets; Capital is their total.', wrongs: [
     { lines: [['Cash', C, 0], ['Property, Plant and Equipment', L, 0], ['Capital', 0, C], ['Revenue', 0, L]], why: 'A contribution by an owner is Capital, never revenue.' },
@@ -2452,6 +2701,35 @@ const SPOT = [
     { lines: [['Rent Expense', R * k, 0], ['Input VAT', R * .2, 0], ['Cash', 0, R * k + R * .2]], why: 'VAT was computed on one month only.' },
     { lines: [['Rent Expense', R * k * 1.2, 0], ['Cash', 0, R * k * 1.2]], why: 'The expense excludes VAT; the 20% is recoverable Input VAT.' }] }; }
 ];
+SPOT.push(
+  () => { const R = rnd(600, 2000, 100), k = rnd(3, 12); return { text: `The company pays ${k} months of rent in advance: €${n0(R)} per month (VAT excl.). The months have not started yet.`, lines: [['Prepaid Expenses', R * k, 0], ['Input VAT', R * k * .2, 0], ['Cash', 0, R * k * 1.2]],
+    ok: `${k} × ${n0(R)} = ${fmt(R * k)} excl. VAT: an asset (Prepaid Expenses) until the months are used; VAT ${fmt(R * k * .2)}.`, wrongs: [
+    { lines: [['Rent Expense', R * k, 0], ['Input VAT', R * k * .2, 0], ['Cash', 0, R * k * 1.2]], why: 'The months have not been used yet, so this is not an expense yet: it is an asset, Prepaid Expenses.' },
+    { lines: [['Prepaid Expenses', R * k * 1.2, 0], ['Cash', 0, R * k * 1.2]], why: 'Recoverable VAT is not part of the prepayment: put it in Input VAT.' }] }; },
+  () => { const P = rnd(6, 18) * 120, m = rnd(2, 10), u = P / 12 * m; return { text: `Year-end: the company paid €${n0(P)} for twelve months of insurance (no VAT). ${m} months have been used. Record the adjustment.`, lines: [['Insurance Expense', u, 0], ['Prepaid Expenses', 0, u]],
+    ok: `${n0(P)} ÷ 12 × ${m} = ${fmt(u)} moves from the asset to the expense. No cash moves.`, wrongs: [
+    { lines: [['Insurance Expense', u, 0], ['Cash', 0, u]], why: 'The cash was paid earlier: the adjustment credits Prepaid Expenses, not Cash.' },
+    { lines: [['Insurance Expense', P, 0], ['Prepaid Expenses', 0, P]], why: `Only ${m} of the 12 months have been used: ${n0(P)} ÷ 12 × ${m}.` },
+    { lines: [['Prepaid Expenses', u, 0], ['Insurance Expense', 0, u]], why: 'Reversed: the expense is a debit and the asset falls with a credit.' }] }; },
+  () => { const X = rnd(1200, 12000, 600); return { text: `A customer pays €${n0(X)} (VAT excl.) in advance for services that will be provided over the next twelve months.`, lines: [['Cash', X * 1.2, 0], ['Unearned Revenues', 0, X], ['Output VAT', 0, X * .2]],
+    ok: `Cash ${fmt(X * 1.2)} received: ${n0(X)} is a liability (Unearned Revenues) until the service is given, and the VAT ${fmt(X * .2)} is owed to the State.`, wrongs: [
+    { lines: [['Cash', X * 1.2, 0], ['Revenue', 0, X], ['Output VAT', 0, X * .2]], why: 'Nothing has been provided yet, so nothing is earned: the credit goes to Unearned Revenues, a liability, not to Revenue.' },
+    { lines: [['Cash', X, 0], ['Unearned Revenues', 0, X]], why: 'The VAT is missing: the customer pays 20% on top, recorded in Output VAT.' }] }; },
+  () => { const X = rnd(12, 36) * 100, m = rnd(2, 10), e = X / 12 * m; return { text: `Year-end: a customer paid €${n0(X)} for twelve months of service. ${m} months have been served. Record the adjustment.`, lines: [['Unearned Revenues', e, 0], ['Revenue', 0, e]],
+    ok: `${n0(X)} ÷ 12 × ${m} = ${fmt(e)} is now earned: it moves from the liability to revenue. No cash moves.`, wrongs: [
+    { lines: [['Cash', e, 0], ['Revenue', 0, e]], why: 'The cash came in earlier: the adjustment debits Unearned Revenues, not Cash.' },
+    { lines: [['Unearned Revenues', X, 0], ['Revenue', 0, X]], why: `Only ${m} of the 12 months are earned: ${n0(X)} ÷ 12 × ${m}.` },
+    { lines: [['Revenue', e, 0], ['Unearned Revenues', 0, e]], why: 'Reversed: the liability falls with a debit and revenue increases with a credit.' }] }; },
+  () => { const X = rnd(5000, 40000, 1000); return { text: `The company buys goods to resell for €${n0(X)} (VAT excl.), on account.`, lines: [['Inventory', X, 0], ['Input VAT', X * .2, 0], ['Accounts Payable', 0, X * 1.2]],
+    ok: 'Goods held for sale are an asset (Inventory) at cost excl. VAT; the supplier is owed the VAT-incl. amount.', wrongs: [
+    { lines: [['Cost of Goods Sold', X, 0], ['Input VAT', X * .2, 0], ['Accounts Payable', 0, X * 1.2]], why: 'The goods are not sold yet: they are Inventory, an asset. Cost of Goods Sold comes only when they are sold.' },
+    { lines: [['Inventory', X * 1.2, 0], ['Accounts Payable', 0, X * 1.2]], why: 'Recoverable VAT is not part of the cost of the goods: put it in Input VAT.' }] }; },
+  () => { const B = rnd(10, 40) * 1000, L = rnd(2, Math.floor(B / 2000)) * 1000, c = B - L; return { text: `Year-end: goods available for sale cost €${n0(B)} and a stock count shows goods costing €${n0(L)} still in stock. Record the cost of the goods sold.`, lines: [['Cost of Goods Sold', c, 0], ['Inventory', 0, c]],
+    ok: `COGS = ${n0(B)} − ${n0(L)} = ${fmt(c)}: it leaves Inventory and becomes an expense.`, wrongs: [
+    { lines: [['Cost of Goods Sold', L, 0], ['Inventory', 0, L]], why: 'That is the stock still held: the goods sold are the goods available for sale minus the closing inventory.' },
+    { lines: [['Inventory', c, 0], ['Cost of Goods Sold', 0, c]], why: 'Reversed: the cost of the goods sold is an expense (debit) and Inventory falls (credit).' }] }; }
+);
+
 /* ================= SIDE CALCULATOR ================= */
 function calcEval(src) {
   let s = String(src).replace(/\s+/g, '').replace(/[×xX*]/g, '*').replace(/[÷:\/]/g, '/').replace(/[−–]/g, '-');
@@ -2646,7 +2924,7 @@ const DRILLS = [
   ['Equipment bought on account, ignoring VAT (T9)', 'Assets ↑ · Liabilities ↑', '']] },
 { id: 'where', title: 'Where does it appear at year-end?', desc: 'Balance sheet, income statement, or closed?', opts: ['Balance sheet · asset', 'Balance sheet · deducted from assets', 'Balance sheet · liability', 'Balance sheet · equity', 'Income statement', 'Closed at year-end'], items: [
   ['Cash', 'Balance sheet · asset', ''], ['Accounts Receivable', 'Balance sheet · asset', ''], ['Property, Plant and Equipment', 'Balance sheet · asset', ''], ['Accumulated Depreciation', 'Balance sheet · deducted from assets', ''],
-  ['Bank Loan', 'Balance sheet · liability', ''], ['VAT Payable', 'Balance sheet · liability', ''], ['Income Tax Payable', 'Balance sheet · liability', ''], ['Capital', 'Balance sheet · equity', ''],
+  ['Bank Loan', 'Balance sheet · liability', ''], ['VAT Payable', 'Balance sheet · liability', ''], ['Other Liabilities', 'Balance sheet · liability', ''], ['Capital', 'Balance sheet · equity', ''],
   ['Net income', 'Balance sheet · equity', 'Net income belongs to the owners until distributed.'], ['Rent Expense', 'Income statement', ''], ['Revenue', 'Income statement', ''],
   ['Output VAT', 'Closed at year-end', 'Cleared by the VAT settlement (T20).'], ['Input VAT', 'Closed at year-end', 'Cleared by the VAT settlement (T20).']] }
 ];
@@ -2745,8 +3023,8 @@ const MCQ_GEN = [
     `25% × ${n0(P)} = ${money(P * .25)}.`); }],
   ['ye', () => { const P = rnd(10000, 200000, 1000); return numQ(`Profit before tax is €${n0(P)} and the tax rate is 25%. What is the net income?`, P * .75, [P, P * .25, P * .8, P * 1.25],
     `Net income = profit before tax − tax = ${n0(P)} − ${money(P * .25)} = ${money(P * .75)}.`); }],
-  ['ye', () => txtQ('Income tax for the year will be paid next year. Which account is credited at year-end?', 'Income Tax Payable', ['Accounts Payable', 'Cash', 'Income Tax Expense', 'Capital'],
-    'The tax is owed to the tax authority: Dr Income Tax Expense / Cr Income Tax Payable.')],
+  ['ye', () => txtQ('Income tax for the year will be paid next year. Which account is credited at year-end?', 'Other Liabilities', ['Accounts Payable', 'Cash', 'Income Tax Expense', 'Capital'],
+    'The tax is owed to the tax authority: Dr Income Tax Expense / Cr Other Liabilities.')],
   ['ye', () => { const R = rnd(40000, 150000, 1000), E = rnd(10000, R - 8000, 1000); return numQ(`Revenue €${n0(R)}, total expenses €${n0(E)}, tax 25%. What is the net income?`, (R - E) * .75, [R - E, (R - E) * .25, R * .75 - E, (R - E) * .8],
     `Profit before tax = ${n0(R)} − ${n0(E)} = ${n0(R - E)}; minus 25% tax = ${money((R - E) * .75)}.`); }],
   /* ---- Statements & accounts ---- */
@@ -2778,7 +3056,7 @@ Object.assign(FR, { 'Insurance Expense': 'Primes d\'assurance' });
 GEN.push(
   () => { const T = rnd(1200, 24000, 120); return { text: `The company invoices services for €${n0(T)} (VAT incl.). The customer will pay next month.`, lines: [['Accounts Receivable', T, 0], ['Revenue', 0, T / 1.2], ['Output VAT', 0, T / 6]], why: `VAT included: revenue = ${n0(T)} ÷ 1.2 = ${fmt(T / 1.2)}; VAT = ${n0(T)} ÷ 6 = ${fmt(T / 6)}; the customer owes the full ${n0(T)}.` }; },
   () => { const V = rnd(1000, 20000, 100); return { text: `The company pays the State the €${n0(V)} of VAT Payable recorded at the last year-end.`, lines: [['VAT Payable', V, 0], ['Cash', 0, V]], why: 'Paying a debt: VAT is never an expense for the company.' }; },
-  () => { const Tx = rnd(2000, 50000, 250); return { text: `The company pays the €${n0(Tx)} of income tax recorded as Income Tax Payable at the last year-end.`, lines: [['Income Tax Payable', Tx, 0], ['Cash', 0, Tx]], why: 'The tax expense was recorded at year-end; paying clears the liability.' }; },
+  () => { const Tx = rnd(2000, 50000, 250); return { text: `The company pays the €${n0(Tx)} of income tax recorded as Other Liabilities at the last year-end.`, lines: [['Other Liabilities', Tx, 0], ['Cash', 0, Tx]], why: 'The tax expense was recorded at year-end; paying clears the liability.' }; },
   () => { const E = rnd(5000, 40000, 1000); return { text: `A partner contributes computer equipment valued at €${n0(E)} to the company's capital (no VAT).`, lines: [['Property, Plant and Equipment', E, 0], ['Capital', 0, E]], why: 'A contribution by an owner: the asset goes up and so does Capital.' }; },
   () => { const X = rnd(5000, 30000, 1000), C = rnd(1000, Math.floor(X * .6 / 1000) * 1000, 1000); return { text: `The company buys equipment for €${n0(X)} (VAT excl.). It pays €${n0(C)} now and owes the rest to the supplier.`, lines: [['Property, Plant and Equipment', X, 0], ['Input VAT', X * .2, 0], ['Cash', 0, C], ['Accounts Payable', 0, X * 1.2 - C]], why: `Total due ${fmt(X * 1.2)} (VAT incl.): ${n0(C)} paid, ${fmt(X * 1.2 - C)} still owed.` }; }
 );
@@ -2787,8 +3065,8 @@ SPOT.push(
     ok: 'Paying a debt to the State.', wrongs: [
     { lines: [['Income Tax Expense', V, 0], ['Cash', 0, V]], why: 'VAT is not an expense: the company only passes it on to the State.' },
     { lines: [['Cash', V, 0], ['VAT Payable', 0, V]], why: 'Reversed: cash goes down (credit) and the debt goes down (debit).' }] }; },
-  () => { const Tx = rnd(2000, 50000, 250); return { text: `The company pays the €${n0(Tx)} of income tax recorded at the last year-end.`, lines: [['Income Tax Payable', Tx, 0], ['Cash', 0, Tx]],
-    ok: 'The expense was recorded at year-end; paying clears Income Tax Payable.', wrongs: [
+  () => { const Tx = rnd(2000, 50000, 250); return { text: `The company pays the €${n0(Tx)} of income tax recorded at the last year-end.`, lines: [['Other Liabilities', Tx, 0], ['Cash', 0, Tx]],
+    ok: 'The expense was recorded at year-end; paying clears Other Liabilities.', wrongs: [
     { lines: [['Income Tax Expense', Tx, 0], ['Cash', 0, Tx]], why: 'The tax expense was already recorded at year-end: recording it again counts it twice.' }] }; },
   () => { const T = rnd(1200, 24000, 120); return { text: `Services are invoiced for €${n0(T)} (VAT incl.); the customer will pay next month.`, lines: [['Accounts Receivable', T, 0], ['Revenue', 0, T / 1.2], ['Output VAT', 0, T / 6]],
     ok: `Revenue ${fmt(T / 1.2)} + Output VAT ${fmt(T / 6)}; the customer owes ${n0(T)}.`, wrongs: [
@@ -2839,7 +3117,7 @@ MCQ_GEN.push(
   ['ye', () => { const C = rnd(20000, 150000, 5000), N = rnd(5000, 60000, 500); return numQ(`At the end of its first year, a company has Capital of €${n0(C)} and a net income of €${n0(N)} (no dividends). Total equity?`, C + N, [C, N, C + N / .75, C - N], `Equity = Capital + net income of the year = ${money(C + N)}.`); }],
   /* Statements & accounts */
   ['fs', () => { const a = rnd(10000, 90000, 100), b = rnd(2000, 20000, 100), c = rnd(20000, 150000, 1000), d = rnd(500, 8000, 50); return numQ(`Cash €${n0(a)}, Accounts Receivable €${n0(b)}, PPE €${n0(c)}, Accumulated Depreciation €${n0(d)}. Total assets?`, a + b + c - d, [a + b + c + d, a + b + c, a + c - d, a + b - d], `Accumulated depreciation is deducted: ${n0(a)} + ${n0(b)} + ${n0(c)} − ${n0(d)} = ${money(a + b + c - d)}.`); }],
-  ['fs', () => { const a = rnd(10000, 60000, 1000), b = rnd(1000, 15000, 100), c = rnd(500, 8000, 100), d = rnd(1000, 15000, 100), e = rnd(20000, 120000, 5000); return numQ(`Bank Loan €${n0(a)}, Accounts Payable €${n0(b)}, VAT Payable €${n0(c)}, Income Tax Payable €${n0(d)}, Capital €${n0(e)}. Total liabilities?`, a + b + c + d, [a + b + c + d + e, a + b, a + b + c, e], `Capital is equity, not a liability: ${money(a + b + c + d)}.`); }],
+  ['fs', () => { const a = rnd(10000, 60000, 1000), b = rnd(1000, 15000, 100), c = rnd(500, 8000, 100), d = rnd(1000, 15000, 100), e = rnd(20000, 120000, 5000); return numQ(`Bank Loan €${n0(a)}, Accounts Payable €${n0(b)}, VAT Payable €${n0(c)}, Other Liabilities €${n0(d)}, Capital €${n0(e)}. Total liabilities?`, a + b + c + d, [a + b + c + d + e, a + b, a + b + c, e], `Capital is equity, not a liability: ${money(a + b + c + d)}.`); }],
   ['fs', () => txtQ('Equipment is bought on credit. Effect on the accounting equation?', 'Assets ↑ and liabilities ↑', ['Assets ↑ and equity ↑', 'Assets ↓ and liabilities ↓', 'No change at all'], 'PPE (and Input VAT) up, Accounts Payable up.', false)],
   ['fs', () => txtQ('Salaries are paid. Effect on the accounting equation?', 'Assets ↓ and equity ↓ (through the expense)', ['Assets ↓ and liabilities ↓', 'Assets ↑ and equity ↓', 'No effect on equity'], 'Cash goes down; the expense reduces profit, hence equity.', false)],
   ['fs', () => txtQ('Services are sold on credit (VAT excl. price + 20% VAT). Effect on the equation?', 'Assets ↑, liabilities ↑ (Output VAT) and equity ↑ (revenue)', ['Assets ↑ and equity ↑ only', 'Assets ↑ and liabilities ↑ only', 'Liabilities ↓ and equity ↑'], 'AR up by the VAT-incl. amount = Output VAT (liability) + revenue (equity).', false)],
@@ -2852,7 +3130,7 @@ MCQ_GEN.push(
 
 /* ================= EXAM FORMAT: "transaction N – account X" ================= */
 const NO_ENTRY = 'No entry for this account';
-const TEMPT = ['Cash', 'Accounts Receivable', 'Accounts Payable', 'Input VAT', 'Output VAT', 'Revenue', 'Bank Loan', 'Capital', 'Interest Expense', 'Property, Plant and Equipment'];
+const TEMPT = ['Cash', 'Accounts Receivable', 'Accounts Payable', 'Input VAT', 'Output VAT', 'Revenue', 'Bank Loan', 'Capital', 'Interest Expense', 'Property, Plant and Equipment', 'Prepaid Expenses', 'Unearned Revenues'];
 const sideTxt = (side, v) => `${side} ${money(v)}`;
 function examQ(text, lines, opt = {}) {
   const inEntry = lines.map(l => l[0]);
@@ -2901,6 +3179,12 @@ function buildCase() {
   const t6 = add(mon(1), `${name} completes a project for €${n0(X2)} (VAT excl.). The customer will pay next month.`, [['Accounts Receivable', X2 * 1.2, 0], ['Revenue', 0, X2], ['Output VAT', 0, X2 * .2]]);
   const y = pick([3, 4, 5]), E = rnd(5, 20) * 1200, q = pick([2, 3, 4]);
   const t7 = add(mon(1), `On the 1st, ${name} buys computer equipment for €${n0(E)} (VAT excl.), payable in ${q} equal monthly instalments. It will be depreciated straight-line over ${y} years.`, [['Property, Plant and Equipment', E, 0], ['Input VAT', E * .2, 0], ['Accounts Payable', 0, E * 1.2]]);
+  // sessions 6 and 7: a payment made in advance (prepaid) and cash received in advance (unearned), at least one of them
+  let hasPre = Math.random() < .7; const hasUn = !hasPre || Math.random() < .7;
+  const preIns = Math.random() < .5, PP = hasPre ? (preIns ? rnd(6, 18) * 120 : rnd(6, 18) * 240) : 0, Un = hasUn ? rnd(6, 24) * 600 : 0, kM = M - 1;
+  if (hasPre) add(mon(1), preIns ? `On the 1st, ${name} pays €${n0(PP)} for twelve months of insurance (no VAT).` : `On the 1st, ${name} pays €${n0(PP)} (VAT excl.) for a twelve-month online advertising package.`,
+    preIns ? [['Prepaid Expenses', PP, 0], ['Cash', 0, PP]] : [['Prepaid Expenses', PP, 0], ['Input VAT', PP * .2, 0], ['Cash', 0, PP * 1.2]]);
+  if (hasUn) add(mon(1), `On the 1st, a customer pays €${n0(Un)} (VAT excl.) in advance for twelve months of IT support, starting that day.`, [['Cash', Un * 1.2, 0], ['Unearned Revenues', 0, Un], ['Output VAT', 0, Un * .2]]);
   const half = Math.random() < .4, got = half ? X2 * .6 : X2 * 1.2;
   add(mon(2), `The customer from transaction ${t6} pays ${half ? 'half of its invoice' : 'its invoice in full'} (${money(got)}).`, [['Cash', got, 0], ['Accounts Receivable', 0, got]]);
   const Q = E * 1.2 / q;
@@ -2916,28 +3200,34 @@ function buildCase() {
   const I = P * r / 100 * M / 12;
   add('31 December', `${name} pays the loan interest for ${M} months.`, [['Interest Expense', I, 0], ['Cash', 0, I]]);
   add('31 December', `${name} repays the first loan instalment.`, [['Bank Loan', P / n, 0], ['Cash', 0, P / n]]);
-  const kM = M - 1, D = E / y / 12 * kM;
+  const D = E / y / 12 * kM;
   add('31 December', `Record this year's depreciation of the equipment of transaction ${t7}.`, [['Depreciation Expense', D, 0], ['Accumulated Depreciation', 0, D]]);
-  const O = X1 * .2 + X2 * .2 + X3 * .2, Iv = A1 / 6 + E * .2 + U / 6 + R * M * .2;
+  const PU = PP / 12 * kM, UE = Un / 12 * kM;
+  if (hasPre) add('31 December', `Record the ${preIns ? 'insurance' : 'advertising'} used up this year (${kM} of the twelve months paid in advance).`, [[preIns ? 'Insurance Expense' : 'Advertising Expense', PU, 0], ['Prepaid Expenses', 0, PU]]);
+  if (hasUn) add('31 December', `Record the IT support revenue earned this year (${kM} of the twelve months paid in advance).`, [['Unearned Revenues', UE, 0], ['Revenue', 0, UE]]);
+  const O = X1 * .2 + X2 * .2 + X3 * .2 + Un * .2, Iv = A1 / 6 + E * .2 + U / 6 + R * M * .2 + (hasPre && !preIns ? PP * .2 : 0);
   add('31 December', 'Record the VAT position: Output VAT against Input VAT.', O >= Iv ? [['Output VAT', O, 0], ['Input VAT', 0, Iv], ['VAT Payable', 0, O - Iv]] : [['Output VAT', O, 0], ['VAT Receivable', Iv - O, 0], ['Input VAT', 0, Iv]]);
-  const rev = X1 + X2 + X3, exp = A1 / 1.2 + U / 1.2 + Sv + R * M + I + D, PBT = rev - exp;
+  const rev = X1 + X2 + X3 + UE, exp = A1 / 1.2 + U / 1.2 + Sv + R * M + I + D + PU, PBT = rev - exp;
   if (PBT < 2000) return null;
   const Tx = PBT * .25, NI = PBT - Tx;
-  add('31 December', 'Record corporate income tax: 25% of profit before tax, payable next year.', [['Income Tax Expense', Tx, 0], ['Income Tax Payable', 0, Tx]]);
+  add('31 December', 'Record corporate income tax: 25% of profit before tax, payable next year.', [['Income Tax Expense', Tx, 0], ['Other Liabilities', 0, Tx]]);
   const B = {}; let run = 0, minCash = Infinity;
   T.forEach(t => t.lines.forEach(([a, d, c]) => { B[a] = (B[a] || 0) + d - c; if (a === 'Cash') { run += d - c; minCash = Math.min(minCash, run); } }));
   if (minCash < 0) return null;
-  return { name, s, M, T, n, P, r, E, y, q, kM, D, X1, X2, X3, half, got, Q, U, Sv, R, I, C1, L1, L2, A1, O, Iv, Tx, PBT, NI, rev, exp, B };
+  return { name, s, M, T, n, P, r, E, y, q, kM, D, hasPre, preIns, PP, PU, Un, UE, X1, X2, X3, half, got, Q, U, Sv, R, I, C1, L1, L2, A1, O, Iv, Tx, PBT, NI, rev, exp, B };
 }
 function makeCase(seed) { return withSeed(seed, () => { for (let k = 0; k < 200; k++) { const c = buildCase(); if (c) return c; } return null; }); }
 function caseSheet(C) {
   const b = a => C.B[a] || 0;
-  const assets = [['Property, Plant and Equipment', b('Property, Plant and Equipment')], ['Less: Accumulated Depreciation', b('Accumulated Depreciation')], ['Accounts Receivable', b('Accounts Receivable')]];
+  const assets = [['Property, Plant and Equipment', b('Property, Plant and Equipment')], ['Less: Accumulated Depreciation', b('Accumulated Depreciation')]];
+  if (b('Prepaid Expenses')) assets.push(['Prepaid Expenses', b('Prepaid Expenses')]);
+  assets.push(['Accounts Receivable', b('Accounts Receivable')]);
   if (b('VAT Receivable')) assets.push(['VAT Receivable', b('VAT Receivable')]);
   assets.push(['Cash', b('Cash')]);
   const liab = [['Capital', -b('Capital')], ['Net Income', C.NI], ['Bank Loan', -b('Bank Loan')], ['Accounts Payable', -b('Accounts Payable')]];
+  if (b('Unearned Revenues')) liab.push(['Unearned Revenues', -b('Unearned Revenues')]);
+  liab.push(['Other Liabilities', -b('Other Liabilities')]);
   if (b('VAT Payable')) liab.push(['VAT Payable', -b('VAT Payable')]);
-  liab.push(['Income Tax Payable', -b('Income Tax Payable')]);
   return { assets, liab, TA: assets.reduce((x, y) => x + y[1], 0), TL: liab.reduce((x, y) => x + y[1], 0) };
 }
 function caseQuestions(C) {
@@ -2962,7 +3252,9 @@ function caseQuestions(C) {
     bs('Bank Loan', C.P - C.P / C.n, [C.P, C.P - C.P / C.n - C.I, C.P / C.n, C.P + C.I], `${n0(C.P)} − ${money(C.P / C.n)} repaid. Interest does not change the loan.`),
     bs('Capital', C.C1 + C.L1, [C.C1, C.C1 + C.L1 + C.L2, C.C1 + C.L1 + C.NI, C.L1], `Cash ${n0(C.C1)} + land ${n0(C.L1)} contributed by the partners${C.L2 ? '; the land bought later does not change Capital' : ''}.`),
     bs('Net Income', C.NI, [C.PBT, (C.PBT + C.D) * .75, (C.PBT + C.I) * .75, C.rev * .75], `Revenue ${money(C.rev)} − expenses ${money(C.exp)} = profit before tax ${money(C.PBT)}; minus 25% tax = ${money(C.NI)}.`),
-    bs('Income Tax Payable', C.Tx, [C.PBT * .2, C.NI * .25, C.PBT * .75, (C.PBT + C.D) * .25], `25% × ${money(C.PBT)} = ${money(C.Tx)}.`));
+    ...(C.hasPre ? [bs('Prepaid Expenses', C.PP - C.PU, [C.PP, C.PU, C.PP * 1.2 - C.PU, C.PP - C.PU * 2], `${money(C.PP)} paid in advance − ${money(C.PU)} used up (${C.kM} of 12 months) = ${money(C.PP - C.PU)} still prepaid, an asset.`)] : []),
+    ...(C.Un ? [bs('Unearned Revenues', C.Un - C.UE, [C.Un, C.UE, C.Un * 1.2 - C.UE, C.Un - C.UE * 2], `${money(C.Un)} received in advance − ${money(C.UE)} earned (${C.kM} of 12 months) = ${money(C.Un - C.UE)} still unearned, a liability (the service is still owed).`)] : []),
+    bs('Other Liabilities', C.Tx, [C.PBT * .2, C.NI * .25, C.PBT * .75, (C.PBT + C.D) * .25], `25% × ${money(C.PBT)} = ${money(C.Tx)}.`));
   return qs;
 }
 function caseSolution(C) {
@@ -2993,7 +3285,7 @@ function caseSolution(C) {
 // Submit gives the mark, the corrections and the full solution. The case and its questions come from one seed, so an
 // exam in progress (S.mcqx: seed, answers, time) survives a reload. MCQ_V marks the generator: raise it whenever makeCase,
 // caseQuestions, examQ or numQ change, or a saved exam would come back with other questions under its answers.
-const MCQ_V = 1;
+const MCQ_V = 2;
 function mcqExam(seed) { const C = makeCase(seed); return { C, qs: withSeed(seed + 7, () => caseQuestions(C)) }; }
 VIEWS.mcq = function () {
   const wrap = h('section', null);
@@ -3135,7 +3427,7 @@ VIEWS.mcq = function () {
   return wrap;
 };
 
-/* ================= FULL CASES: 10 made-up cases in the IT-4U format =================
+/* ================= FULL CASES: 13 made-up cases in the IT-4U format =================
    Each case is written like the worksheet (company, dated transactions, year-end work).
    The entries are computed by the helpers below, so every amount is consistent. */
 const fxR = v => Math.round((v + Number.EPSILON) * 100) / 100;
@@ -3148,10 +3440,14 @@ const FX_RULES = [
   'Interest = principal × annual rate × number of months ÷ 12.',
   'On 31 December, close Output VAT and Input VAT into VAT Payable (or VAT Receivable).',
   'Corporate income tax: 25% of profit before tax, recorded on 31 December and paid next year.',
+  'Prepaid expenses: a payment made in advance is an asset (Prepaid Expenses, excluding VAT) until it is used. At year-end, the part used up becomes an expense: Dr the expense / Cr Prepaid Expenses.',
+  'Unearned revenues: cash received before the service is a liability (Unearned Revenues, excluding VAT). At year-end, the part earned becomes revenue: Dr Unearned Revenues / Cr Revenue.',
+  'Inventory: goods bought for resale are recorded in Inventory at cost excluding VAT. At year-end, cost of goods sold = goods available for sale − closing inventory: Dr Cost of Goods Sold / Cr Inventory.',
+  'In these cases, the VAT on a prepayment or on cash received in advance is recorded when the cash moves, like any other invoice. Insurance carries no VAT.',
   'Which expense account? Rent: renting offices, venues or equipment. Advertising: ads, campaigns, flyers and fair stands. Utilities: electricity, heating, water and internet.'
 ];
 const FX_TAGS = { capital: 'Capital', loan: 'Loan & interest', ppe: 'Fixed assets & depreciation', sale: 'Sales & VAT', receivable: 'Receivables', payable: 'Payables', expense: 'Expenses & VAT',
-  noentry: '"No entry" events', vatrec: 'VAT receivable', vat: 'VAT position', tax: 'Income tax' };
+  noentry: '"No entry" events', vatrec: 'VAT receivable', vat: 'VAT position', tax: 'Income tax', prepaid: 'Prepaid expenses', unearned: 'Unearned revenues', inventory: 'Inventory & cost of goods sold' };
 
 function fxCase(meta, build) {
   const T = []; let month = '';
@@ -3209,6 +3505,39 @@ function fxCase(meta, build) {
       return Object.assign(E([['Accounts Payable', X, 0], ['Cash', 0, X]], `Paying a supplier only clears the debt: Accounts Payable ↓ and Cash ↓ by ${fxN(X)}. The cost was already recorded in transaction ${ref}; paying it is not a new expense.`,
         calc || `Amount owed from transaction ${ref}: ${fxN(X)} (VAT included)`, [], ['payable']), { ref, kind: 'settle' });
     },
+    prepay(acct, X, pay, o = {}) {
+      const vat = o.vat !== false, v = vat ? X * .2 : 0, tot = X + v;
+      return E([['Prepaid Expenses', X, 0], ['Input VAT', v, 0], ...payTo(tot, pay, 'Accounts Payable')],
+        `The payment is made in advance, for months that have not been used yet, so it is not an expense yet: it is an asset, Prepaid Expenses, of ${fxN(X)} excluding VAT. ` + (vat ? `The VAT paid (${fxN(v)}) is recoverable: Input VAT. ` : 'There is no VAT on this payment. ') + paidTxt(tot, pay),
+        vat ? `VAT = ${fxN(X)} × 20% = ${fxN(v)} → total ${fxN(tot)}` : `No VAT: ${fxN(X)}`, [X], ['prepaid', pay === 'cash' ? '' : 'payable']);
+    },
+    use(acct, X, of, m) {
+      const u = X / of * m;
+      return E([[acct, u, 0], ['Prepaid Expenses', 0, u]], `The months used so far (${m} of ${of}) are now an expense of this year (${acct}) and leave the asset Prepaid Expenses. No cash moves and there is no VAT on this adjustment. Still prepaid after it: ${fxN(X - u)}.`,
+        `${fxN(X)} ÷ ${of} months × ${m} month${m > 1 ? 's' : ''} = ${fxN(u)}`, [], ['prepaid']);
+    },
+    advance(X, o = {}) {
+      const rev = o.incl ? X / 1.2 : X, v = o.incl ? X / 6 : X * .2, tot = rev + v;
+      return E([['Cash', tot, 0], ['Unearned Revenues', 0, rev], ['Output VAT', 0, v]],
+        `The customer pays before any service is provided, so the company has not earned this money yet: it is a liability (Unearned Revenues) of ${fxN(rev)} excluding VAT, not revenue. The VAT charged (${fxN(v)}) is owed to the State: Output VAT. The customer pays ${fxN(tot)}.`,
+        o.incl ? `VAT incl.: ${fxN(X)} ÷ 1.2 = ${fxN(rev)} → VAT = ${fxN(X)} − ${fxN(rev)} = ${fxN(v)}` : `VAT = ${fxN(X)} × 20% = ${fxN(v)} → cash received = ${fxN(tot)}`, [X], ['unearned']);
+    },
+    earn(X, of, m) {
+      const u = X / of * m;
+      return E([['Unearned Revenues', u, 0], ['Revenue', 0, u]], `The months served so far (${m} of ${of}) are now earned: that part moves from the liability Unearned Revenues to Revenue. No cash moves and there is no VAT on this adjustment (the VAT was recorded when the cash came in). Still unearned after it: ${fxN(X - u)}.`,
+        `${fxN(X)} ÷ ${of} months × ${m} month${m > 1 ? 's' : ''} = ${fxN(u)}`, [], ['unearned']);
+    },
+    stock(X, pay, o = {}) {
+      const exp = o.incl ? X / 1.2 : X, v = o.incl ? X / 6 : X * .2, tot = exp + v;
+      return E([['Inventory', exp, 0], ['Input VAT', v, 0], ...payTo(tot, pay, 'Accounts Payable')],
+        `Goods bought to be resold are not an expense yet: they are an asset, Inventory, at cost excluding VAT (${fxN(exp)}). The VAT paid (${fxN(v)}) is recoverable: Input VAT. ` + paidTxt(tot, pay),
+        o.incl ? `VAT incl.: ${fxN(X)} ÷ 1.2 = ${fxN(exp)} → VAT = ${fxN(X)} − ${fxN(exp)} = ${fxN(v)}` : `VAT = ${fxN(X)} × 20% = ${fxN(v)} → total ${fxN(tot)}`, [X], ['inventory', pay === 'cash' ? '' : 'payable']);
+    },
+    cogs(left) {
+      const avail = sum('Inventory', 1) - sum('Inventory', 2), c = avail - left;
+      return E([['Cost of Goods Sold', c, 0], ['Inventory', 0, c]], `Goods available for sale (beginning inventory + purchases) minus the goods still in stock at year-end give the goods sold. Their cost is an expense, Cost of Goods Sold, and leaves Inventory, which falls to ${fxN(left)}.`,
+        `Goods available for sale ${terms('Inventory', 1).join(' + ')} = ${fxN(avail)} − closing inventory ${fxN(left)} = ${fxN(c)}`, [left], ['inventory']);
+    },
     interest(P, r, mths) {
       const I = P * r / 100 * mths / 12;
       return E([['Interest Expense', I, 0], ['Cash', 0, I]], 'Interest is the cost of borrowing: an expense. It does not reduce the loan, and there is no VAT on it.',
@@ -3235,7 +3564,7 @@ function fxCase(meta, build) {
       const rev = sum('Revenue', 2) - sum('Revenue', 1);
       const exps = Object.keys(ACCT).filter(a => ACCT[a] === 'expense' && a !== 'Income Tax Expense');
       const exp = exps.reduce((s, a) => s + sum(a, 1) - sum(a, 2), 0), pbt = rev - exp, tx = pbt * .25;
-      return E([['Income Tax Expense', tx, 0], ['Income Tax Payable', 0, tx]], 'Tax is 25% of profit before tax. It is an expense of this year, owed to the tax authority and paid next year: Income Tax Payable (not Accounts Payable, which is for suppliers).',
+      return E([['Income Tax Expense', tx, 0], ['Other Liabilities', 0, tx]], 'Tax is 25% of profit before tax. It is an expense of this year, owed to the tax authority and paid next year. In this course the account for it is Other Liabilities (not Accounts Payable, which is for suppliers).',
         `Profit before tax = revenue ${fxN(rev)} − expenses ${fxN(exp)} = ${fxN(pbt)} → tax = 25% × ${fxN(pbt)} = ${fxN(tx)}`, [], ['tax']);
     },
     none(why) { return E([], why, 'No entry: nothing has been exchanged yet.', [], ['noentry']); },
@@ -3258,9 +3587,9 @@ function fxStatements(C) {
   const exps = Object.keys(ACCT).filter(a => ACCT[a] === 'expense' && a !== 'Income Tax Expense' && used.has(a)).map(a => [a, b(a)]);
   const totExp = exps.reduce((s, e) => s + e[1], 0), pbt = rev - totExp, tax = b('Income Tax Expense'), ni = pbt - tax;
   const A = [['Property, Plant and Equipment', 'Property, Plant and Equipment (gross)', b('Property, Plant and Equipment')], ['Accumulated Depreciation', 'Less: Accumulated Depreciation', -b('Accumulated Depreciation')],
-    ['Accounts Receivable', 'Accounts Receivable', b('Accounts Receivable')], ['VAT Receivable', 'VAT Receivable', b('VAT Receivable')], ['Cash', 'Cash', b('Cash')]].filter(r => used.has(r[0]));
-  const L = [['Capital', 'Capital', -b('Capital')], ['Bank Loan', 'Bank Loan', -b('Bank Loan')], ['Accounts Payable', 'Accounts Payable', -b('Accounts Payable')], ['VAT Payable', 'VAT Payable', -b('VAT Payable')],
-    ['Income Tax Payable', 'Income Tax Payable', -b('Income Tax Payable')]].filter(r => used.has(r[0]));
+    ['Inventory', 'Inventory', b('Inventory')], ['Prepaid Expenses', 'Prepaid Expenses', b('Prepaid Expenses')], ['Accounts Receivable', 'Accounts Receivable', b('Accounts Receivable')], ['VAT Receivable', 'VAT Receivable', b('VAT Receivable')], ['Cash', 'Cash', b('Cash')]].filter(r => used.has(r[0]));
+  const L = [['Capital', 'Capital', -b('Capital')], ['Bank Loan', 'Bank Loan', -b('Bank Loan')], ['Accounts Payable', 'Accounts Payable', -b('Accounts Payable')], ['Unearned Revenues', 'Unearned Revenues', -b('Unearned Revenues')],
+    ['Other Liabilities', 'Other Liabilities', -b('Other Liabilities')], ['VAT Payable', 'VAT Payable', -b('VAT Payable')]].filter(r => used.has(r[0]));
   const TA = A.reduce((s, r) => s + (r[0] === 'Accumulated Depreciation' ? -r[2] : r[2]), 0);
   const TL = L.reduce((s, r) => s + r[2], 0) + ni;
   const items = [
@@ -3601,14 +3930,126 @@ FCASES.push(fxCase({ id: 'skylens', name: 'SkyLens Drones', what: 'Drone surveyi
   x.t('Corporate income tax', 'Record corporate income tax: 25% of profit before tax, to be paid in 2027.', x.tax());
 }));
 
+/* ---- Case 11: inventory, prepaid rent and insurance, unearned membership fees (sessions 5 to 7) ---- */
+FCASES.push(fxCase({ id: 'pageturn', name: 'PageTurn Books', what: 'Independent bookshop', level: 3, period: '1 September – 31 December 2026',
+  intro: 'On 1 September 2026, two friends create PageTurn Books, an independent bookshop with a small book club.' }, x => {
+  x.m('September');
+  x.t('Partners\' contributions', 'Each of the two partners contributes €30,000 in cash, deposited in the company\'s bank account.', x.contrib([['Cash', 60000, 'cash']]), { need: [30000], calc: '2 partners × 30,000 = 60,000 of capital' });
+  x.t('Bank loan', 'On 1 September, PageTurn obtains a €24,000 bank loan at 5% per year. Interest for September to December is paid on 31 December. The principal is repaid in four equal annual instalments, the first on 31 December 2026.', x.loan(24000));
+  x.t('Shelves and counter', 'PageTurn buys shelves and a counter for €6,000 (VAT excl.), paid immediately. They are used from 1 September and depreciated straight-line over 5 years.', x.asset(6000, 'cash'));
+  const books = x.t('First books', 'PageTurn buys its first books from publishers for €15,000 (VAT excl.). The publishers will be paid in October.', x.stock(15000, 'credit'));
+  x.t('Six months of rent in advance', 'PageTurn pays the shop rent for the six months from 1 September to 28 February in advance: €1,000 per month (VAT excl.).', x.prepay('Rent Expense', 6000, 'cash'),
+    { need: [1000], calc: '6 months × 1,000 = 6,000 → VAT = 6,000 × 20% = 1,200 → total 7,200' });
+  x.m('October');
+  x.t('Paying the publishers', `PageTurn pays the publishers the invoice from transaction ${books}.`, x.settle(18000, books));
+  x.t('Shop insurance', 'On 1 October, PageTurn pays €1,800 for twelve months of shop insurance (no VAT).', x.prepay('Insurance Expense', 1800, 'cash', { vat: false }));
+  x.t('Book sales in October', 'During October, PageTurn sells books for €12,000 (VAT excl.), all paid at the till.', x.sale(12000, 'cash'));
+  x.m('November');
+  const school = x.t('Textbooks for a school', 'PageTurn sells textbooks to a school for €6,000 (VAT excl.). The school will pay in December.', x.sale(6000, 'credit'));
+  x.t('More books', 'PageTurn buys more books for €5,000 (VAT excl.), paid immediately.', x.stock(5000, 'cash'));
+  x.m('December');
+  x.t('The school pays', `The school pays the invoice from transaction ${school}.`, x.collect(7200, school));
+  x.t('Book club', 'On 1 December, twelve members join the book club. Each pays €200 (VAT excl.) for twelve months of monthly books and events: PageTurn receives €2,400 (VAT excl.) in cash.', x.advance(2400));
+  x.t('Christmas sales', 'During December, PageTurn sells books for €12,000 (VAT incl.), all paid at the till.', x.sale(12000, 'cash', { incl: true }));
+  x.t('Local advertising', 'PageTurn pays for a local advertising campaign: €600 (VAT incl.).', x.buy('Advertising Expense', 600, 'cash', { incl: true }));
+  x.m('31 December');
+  x.t('Bookseller\'s salary', 'PageTurn pays the December salary of its bookseller: €2,000.', x.buy('Salary Expense', 2000, 'cash', { vat: false }));
+  x.t('Loan interest', 'PageTurn pays the interest on the bank loan for September to December.', x.interest(24000, 5, 4));
+  x.t('First loan instalment', 'PageTurn repays the first loan instalment.', x.repay(24000, 4));
+  x.t('Depreciation', 'Record the depreciation of the shelves and counter for September to December.', x.depr([[6000, 5, 4, 'Shelves and counter']]));
+  x.t('Rent used', 'Record the rent used up from 1 September to 31 December (four of the six months paid in advance).', x.use('Rent Expense', 6000, 6, 4));
+  x.t('Insurance used', 'Record the insurance used up from 1 October to 31 December (three of the twelve months paid in advance).', x.use('Insurance Expense', 1800, 12, 3));
+  x.t('Book club fees earned', 'Record the book club fees earned in December (one of the twelve months paid by the members).', x.earn(2400, 12, 1));
+  x.t('Stock count', 'A stock count on 31 December shows books that cost €7,500 still on the shelves. Record the cost of the books sold during the year.', x.cogs(7500));
+  x.t('VAT position', 'PageTurn determines and records its VAT position at year-end.', x.vat());
+  x.t('Corporate income tax', 'Record corporate income tax: 25% of profit before tax, to be paid in 2027.', x.tax());
+}));
+
+/* ---- Case 12: prepaid expenses and unearned revenues (sessions 6 and 7) ---- */
+FCASES.push(fxCase({ id: 'peaklearn', name: 'PeakLearn Online', what: 'Online language courses', level: 4, period: '1 July – 31 December 2026',
+  intro: 'On 1 July 2026, two teachers create PeakLearn Online to sell online language courses to companies and to individuals.' }, x => {
+  x.m('July');
+  x.t('Partners\' contributions', 'Partner 1 contributes €50,000 in cash (deposited in the bank). Partner 2 contributes recording equipment and laptops valued at €9,000. The equipment is used from 1 July and depreciated straight-line over 3 years.', x.contrib([['Cash', 50000, 'cash'], ['Property, Plant and Equipment', 9000, 'equipment']]));
+  x.t('Bank loan', 'On 1 July, PeakLearn borrows €36,000 from its bank at 6% per year. Interest for July to December is paid on 31 December. The principal is repaid in three equal annual instalments, the first on 31 December 2026.', x.loan(36000));
+  x.t('Advertising package', 'On 1 July, PeakLearn pays for a twelve-month search-engine advertising package: €3,600 (VAT excl.).', x.prepay('Advertising Expense', 3600, 'cash'));
+  x.t('Professional insurance', 'On 1 July, PeakLearn pays €2,400 for twelve months of professional insurance (no VAT).', x.prepay('Insurance Expense', 2400, 'cash', { vat: false }));
+  x.m('August');
+  x.t('Annual access paid in advance', 'On 1 August, several companies pay €18,000 (VAT excl.) in advance for twelve months of access to the courses, starting that day.', x.advance(18000));
+  x.m('September');
+  const ws = x.t('In-company workshop', 'PeakLearn runs an in-company workshop for €12,000 (VAT excl.). The client will pay in November.', x.sale(12000, 'credit'));
+  x.m('October');
+  x.t('Studio rent in advance', 'On 1 October, PeakLearn pays the rent of its recording studio for six months in advance: €800 per month (VAT excl.).', x.prepay('Rent Expense', 4800, 'cash'),
+    { need: [800], calc: '6 months × 800 = 4,800 → VAT = 4,800 × 20% = 960 → total 5,760' });
+  x.t('Six-month access paid in advance', 'On 1 October, a company pays €6,000 (VAT excl.) in advance for six months of access to the courses, starting on 1 November.', x.advance(6000));
+  x.m('November');
+  x.t('The client pays', `The client pays the invoice from transaction ${ws}.`, x.collect(14400, ws));
+  x.t('Internet and electricity', 'PeakLearn pays the internet and electricity bill for July to November: €720 (VAT incl.).', x.buy('Utilities Expense', 720, 'cash', { incl: true }));
+  x.m('December');
+  x.t('Individual customers', 'During December, individual customers buy courses for €9,600 (VAT incl.), paid immediately.', x.sale(9600, 'cash', { incl: true }));
+  x.m('31 December');
+  x.t('Teachers\' salaries', 'PeakLearn pays the salaries of its two teachers for July to December: €9,000 in total.', x.buy('Salary Expense', 9000, 'cash', { vat: false }));
+  x.t('Loan interest', 'PeakLearn pays the interest on the bank loan for July to December.', x.interest(36000, 6, 6));
+  x.t('First loan instalment', 'PeakLearn repays the first loan instalment.', x.repay(36000, 3));
+  x.t('Depreciation', 'Record the depreciation of the contributed equipment for July to December.', x.depr([[9000, 3, 6, 'Equipment']]));
+  x.t('Advertising used', 'Record the advertising used up from 1 July to 31 December (six of the twelve months paid in advance).', x.use('Advertising Expense', 3600, 12, 6));
+  x.t('Insurance used', 'Record the insurance used up from 1 July to 31 December (six of the twelve months paid in advance).', x.use('Insurance Expense', 2400, 12, 6));
+  x.t('Studio rent used', 'Record the studio rent used up from 1 October to 31 December (three of the six months paid in advance).', x.use('Rent Expense', 4800, 6, 3));
+  x.t('Annual access earned', 'Record the revenue earned on the annual access paid on 1 August (five of the twelve months served).', x.earn(18000, 12, 5));
+  x.t('Six-month access earned', 'Record the revenue earned on the six-month access paid on 1 October (November and December served).', x.earn(6000, 6, 2));
+  x.t('VAT position', 'PeakLearn determines and records its VAT position at year-end.', x.vat());
+  x.t('Corporate income tax', 'Record corporate income tax: 25% of profit before tax, to be paid in 2027.', x.tax());
+}));
+
+/* ---- Case 13: inventory, prepaid expenses and unearned revenues together (sessions 5 to 7) ---- */
+FCASES.push(fxCase({ id: 'greencrate', name: 'GreenCrate Meals', what: 'Organic meal-box delivery', level: 4, period: '1 August – 31 December 2026',
+  intro: 'On 1 August 2026, two cooks create GreenCrate Meals to deliver boxes of organic ingredients and recipes to households.' }, x => {
+  x.m('August');
+  x.t('Partners\' contributions', 'Partner 1 contributes €70,000 in cash (deposited in the bank). Partner 2 contributes a delivery van valued at €15,000. The van is used from 1 August and depreciated straight-line over 5 years.', x.contrib([['Cash', 70000, 'cash'], ['Property, Plant and Equipment', 15000, 'van']]));
+  x.t('Bank loan', 'On 1 August, GreenCrate borrows €40,000 from its bank at 6% per year. Interest for August to December is paid on 31 December. The principal is repaid in four equal annual instalments, the first on 31 December 2026.', x.loan(40000));
+  x.t('Kitchen rent in advance', 'On 1 August, GreenCrate pays the rent of its kitchen for twelve months in advance: €1,500 per month (VAT excl.).', x.prepay('Rent Expense', 18000, 'cash'),
+    { need: [1500], calc: '12 months × 1,500 = 18,000 → VAT = 18,000 × 20% = 3,600 → total 21,600' });
+  x.t('Insurance', 'On 1 August, GreenCrate pays €3,000 for twelve months of insurance (no VAT).', x.prepay('Insurance Expense', 3000, 'cash', { vat: false }));
+  const first = x.t('First stock', 'GreenCrate buys its first stock of ingredients and packaging for €30,000 (VAT excl.). The supplier will be paid in September.', x.stock(30000, 'credit'));
+  x.m('September');
+  x.t('Paying the supplier', `GreenCrate pays the supplier the invoice from transaction ${first}.`, x.settle(36000, first));
+  x.m('October');
+  x.t('Meal plans paid in advance', 'On 1 October, customers pay €12,000 (VAT excl.) in advance for six-month meal plans, starting that day.', x.advance(12000));
+  x.t('October deliveries', 'During October, GreenCrate delivers meal boxes for €25,000 (VAT excl.), paid immediately by customers.', x.sale(25000, 'cash'));
+  x.t('More ingredients', 'GreenCrate buys more ingredients for €24,000 (VAT excl.), paid immediately.', x.stock(24000, 'cash'));
+  x.m('November');
+  const canteen = x.t('Company canteen', 'GreenCrate delivers meals to a company canteen for €20,000 (VAT excl.). The company will pay in December.', x.sale(20000, 'credit'));
+  x.t('Electricity and internet', 'GreenCrate pays the electricity and internet bill for August to November: €1,200 (VAT incl.).', x.buy('Utilities Expense', 1200, 'cash', { incl: true }));
+  x.m('December');
+  x.t('The canteen pays', `The company pays the invoice from transaction ${canteen}.`, x.collect(24000, canteen));
+  x.t('Gift boxes', 'In December, customers buy gift boxes for €2,400 (VAT incl.), paid immediately. The boxes will be delivered in January 2027.', x.advance(2400, { incl: true }));
+  x.t('December deliveries', 'During December, GreenCrate delivers meal boxes for €36,000 (VAT incl.), paid immediately by customers.', x.sale(36000, 'cash', { incl: true }));
+  x.t('Social-media campaign', 'GreenCrate pays for a social-media advertising campaign: €1,800 (VAT incl.).', x.buy('Advertising Expense', 1800, 'cash', { incl: true }));
+  x.m('31 December');
+  x.t('Salaries', 'GreenCrate pays the salaries of its cooks and drivers for August to December: €12,000 in total.', x.buy('Salary Expense', 12000, 'cash', { vat: false }));
+  x.t('Loan interest', 'GreenCrate pays the interest on the bank loan for August to December.', x.interest(40000, 6, 5));
+  x.t('First loan instalment', 'GreenCrate repays the first loan instalment.', x.repay(40000, 4));
+  x.t('Depreciation', 'Record the depreciation of the delivery van for August to December.', x.depr([[15000, 5, 5, 'Delivery van']]));
+  x.t('Rent used', 'Record the kitchen rent used up from 1 August to 31 December (five of the twelve months paid in advance).', x.use('Rent Expense', 18000, 12, 5));
+  x.t('Insurance used', 'Record the insurance used up from 1 August to 31 December (five of the twelve months paid in advance).', x.use('Insurance Expense', 3000, 12, 5));
+  x.t('Meal plans earned', 'Record the revenue earned on the meal plans paid on 1 October (October, November and December served).', x.earn(12000, 6, 3));
+  x.t('Gift boxes: revenue?', 'Record what is needed for the gift boxes on 31 December 2026, knowing that they will be delivered in January 2027.',
+    x.none('The gift boxes have not been delivered yet, so nothing is earned: the amount stays in Unearned Revenues on the balance sheet. There is nothing to record.'), { calc: 'No entry: the delivery is in January 2027.' });
+  x.t('Stock count', 'A stock count on 31 December shows ingredients and packaging that cost €9,000 still in stock. Record the cost of the goods sold during the year.', x.cogs(9000));
+  x.t('VAT position', 'GreenCrate determines and records its VAT position at year-end.', x.vat());
+  x.t('Corporate income tax', 'Record corporate income tax: 25% of profit before tax, to be paid in 2027.', x.tax());
+}));
+
+/* the new cases are placed by level so that the list still gets harder as you go (a stable sort) */
+FCASES.sort((a, b) => a.level - b.level);
+
 /* ================= FULL CASES VIEW: case sheet | answer sheet ================= */
 const FX_GROUPS = [
-  ['Assets', ['Cash', 'Accounts Receivable', 'Input VAT', 'VAT Receivable', 'Property, Plant and Equipment']],
+  ['Assets', ['Cash', 'Accounts Receivable', 'Inventory', 'Prepaid Expenses', 'Input VAT', 'VAT Receivable', 'Property, Plant and Equipment']],
   ['Contra-asset', ['Accumulated Depreciation']],
-  ['Liabilities', ['Accounts Payable', 'Bank Loan', 'Output VAT', 'VAT Payable', 'Income Tax Payable']],
+  ['Liabilities', ['Accounts Payable', 'Unearned Revenues', 'Bank Loan', 'Output VAT', 'VAT Payable', 'Other Liabilities']],
   ['Equity', ['Capital']],
   ['Revenue', ['Revenue']],
-  ['Expenses', ['Advertising Expense', 'Depreciation Expense', 'Income Tax Expense', 'Insurance Expense', 'Interest Expense', 'Rent Expense', 'Salary Expense', 'Utilities Expense']]];
+  ['Expenses', ['Advertising Expense', 'Cost of Goods Sold', 'Depreciation Expense', 'Income Tax Expense', 'Insurance Expense', 'Interest Expense', 'Rent Expense', 'Salary Expense', 'Utilities Expense']]];
 const fxClose = (a, b) => Math.abs(a - b) <= 0.02;
 const fxTime = s => { s = Math.floor(s || 0); const m = Math.floor(s / 60); return `${m}:${String(s % 60).padStart(2, '0')}`; };
 const fxPhone = () => window.matchMedia('(max-width: 979px)').matches;
@@ -3673,7 +4114,7 @@ VIEWS.full = function () {
   cleanup.push(stop);
   const lvl = C => h('span', { class: 'fx-lvl l' + C.level, text: FX_LEVELS[C.level] });
 
-  /* ---------- list of the 10 cases ---------- */
+  /* ---------- list of the full cases ---------- */
   function list() {
     fxMode = 'list'; stop(); window.scrollTo(0, 0); if (S.fxLast) { S.fxLast = null; save(); }
     const tiles = FCASES.map((C, i) => {
@@ -3695,7 +4136,7 @@ VIEWS.full = function () {
     const doneN = FCASES.filter(C => { const st = (S.fx || {})[C.id]; return st && st.best != null; }).length;
     wrap.replaceChildren(
       h('div', { class: 'stack' }, h('h2', { text: 'Full cases' }),
-        h('p', { text: 'Ten made-up companies, each written like the IT-4U worksheet: a start-up, its first months of transactions and the year-end work. Each case takes about an hour at most, and the cases get harder as you go.' }),
+        h('p', { text: 'Thirteen made-up companies, each written like the IT-4U worksheet: a start-up, its first months of transactions and the year-end work. Each case takes about an hour at most, and the cases get harder as you go.' }),
         h('p', { class: 'muted', text: 'Open a case and press Start. The case sheet sits on one side and your answer sheet on the other (on a phone, you switch between the two). Write each journal entry and submit it: you see the correction straight away and your score out of 100% builds up as you go. Finish with the income statement and the balance sheet. Your progress is saved on this device.' }),
         doneN ? h('span', { class: 'label', text: `Completed: ${doneN} of ${FCASES.length}` }) : null),
       h('div', { class: 'fx-grid' }, tiles));
@@ -4239,7 +4680,7 @@ html.rh .ask-fab.ask-back{animation:ask-fab-in var(--dur-2) var(--soft-spring)}
   }
   fab.addEventListener('animationend', e => { if (e.animationName === 'ask-fab-in') fab.classList.remove('ask-back'); });
   fab.addEventListener('click', open); close.addEventListener('click', shut);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden && !document.querySelector('.share-ov:not([hidden])')) { e.stopPropagation(); shut(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { e.stopPropagation(); shut(); } });
   const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(120, ta.scrollHeight + 2) + 'px'; };
   ta.addEventListener('input', grow);
   ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(); } });

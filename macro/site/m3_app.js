@@ -22,7 +22,7 @@ const chapTitle = id => CH[id].title;   // chapters are named by their title, as
 const KEY = 'macro-lab-v1';
 let S = { fc: {}, deck: 'all', chap: 'c2', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, cases: {}, open: null, fchap: 'all' };
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
-// chapters came later (5 in November 2026, then 6 and 7): an MCQ choice that had every earlier chapter ticked gets the new ones, once
+// chapters came later (5 in November 2026, then 6, 7 and 8): an MCQ choice that had every earlier chapter ticked gets the new ones, once
 // (S.chs is the number of chapters the saved choice knew)
 if (S.pick && (S.chs || (S.pick.includes('c5') ? 4 : 3)) < CHAPTERS.length) {
   const had = S.chs || (S.pick.includes('c5') ? 4 : 3);
@@ -200,7 +200,7 @@ VIEWS.formulas = function () {
   return h('section', null,
     h('div', { class: 'stack' }, h('h2', { text: 'Formulas' }),
       h('p', { class: 'muted', text: 'Every equation of the course in one place, with a line on what it means. Read the line under the equation, then check it on the example.' })),
-    h('div', { class: 'chip-row', role: 'group', 'aria-label': 'Chapters' }, [['all', 'All chapters'], ...CHAPTERS.map(c => [c.id, c.title])].map(([id, t]) =>
+    h('div', { class: 'chip-row', role: 'group', 'aria-label': 'Chapters' }, [['all', 'All chapters'], ...CHAPTERS.filter(c => FORMULAS.some(g => g.ch === c.id)).map(c => [c.id, c.title])].map(([id, t]) =>   // a chapter with no equation (8) has no pill
       h('button', { class: 'chip', type: 'button', 'aria-pressed': String(pick === id), onclick: () => { S.fchap = id; save(); render(); } }, t))),
     FORMULAS.filter(g => pick === 'all' || g.ch === pick).map(g => h('div', { class: 'stack fgroup', 'data-ch': g.ch },
       h('h3', { text: chapTitle(g.ch) }), h('div', { class: 'fgrid' }, g.items.map(card)))));

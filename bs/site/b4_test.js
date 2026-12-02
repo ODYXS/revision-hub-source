@@ -1,6 +1,7 @@
 /* ================= the MCQ and the Exam: start, questions, result, corrections =================
-   Both are the full TOSA format (35 adaptive questions, a score out of 1000); the Exam has a 1-hour clock, the MCQ none.
-   A validated answer is final, as in the real test. The test in progress is saved after each answer (S.runs[mode]) and
+   The Exam is the full TOSA format (35 adaptive questions, 1-hour clock, corrections at the end). The MCQ is open practice: no
+   set number of questions, the right answer and why right after each one, a Finish button whenever you want, then the score so
+   far and the level. A validated answer is final. The test in progress is saved after each answer (S.runs[mode]) and
    resumes after a reload; the Exam's clock runs from its start time. TEST.view(mode, ctx) draws the tab. */
 const TEST = (() => {
   const HOUR = 3600e3;
@@ -23,17 +24,17 @@ const TEST = (() => {
     function startScreen() {
       const best = exam ? S.examBest : S.mcqBest, last = S.last[mode];
       const facts = [
-        ['35', 'questions, chosen as you go: right answers bring harder ones'],
+        exam ? ['35', 'questions, chosen as you go: right answers bring harder ones'] : ['∞', 'questions, chosen as you go: finish whenever you want'],
         [exam ? '1 h' : '—', exam ? 'to answer them all, as in the real test' : 'no timer: take the time to think'],
         ['1000', 'points at most; the score gives your TOSA level'],
       ];
       return h('div', { class: 'stack' },
         h('div', { class: 'rh-hero wide stack', id: 'hero' },
           h('h1', { text: exam ? `The ${A.name} exam` : `The ${A.name} MCQ` }),
-          h('p', { text: exam ? 'The full mock exam, in the real format: multiple-choice questions, commands to find and tasks to do yourself in the software.' : 'The real exam\'s format without the clock: multiple-choice questions, commands to find and tasks to do yourself in the software.' }),
+          h('p', { text: exam ? 'The full mock exam, in the real format: multiple-choice questions, commands to find and tasks to do yourself in the software.' : 'Practise as long as you like: multiple-choice questions, commands to find and tasks to do yourself in the software. The right answer shows after each question.' }),
           h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: begin }, exam ? 'Start the exam' : 'Start the MCQ'))),
         h('div', { class: 'facts' }, facts.map(([v, t]) => h('div', { class: 'fact' }, h('b', { text: v }), h('span', { text: t })))),
-        h('p', { class: 'muted note', text: 'Once you validate an answer, you cannot come back to it. Corrections come at the end.' }),
+        h('p', { class: 'muted note', text: exam ? 'Once you validate an answer, you cannot come back to it. Corrections come at the end.' : 'Once you validate an answer, you cannot come back to it. Press Finish whenever you want to see your score.' }),
         h('p', { class: 'emu-note center', text: A.emulated.intro }),
         matchMedia('(max-width: 700px), (pointer: coarse)').matches ? h('p', { class: 'muted note', text: 'The real test is taken on a computer: the tasks are easier with a mouse and a keyboard.' }) : null,
         best != null || last ? h('div', { class: 'progress' }, best != null ? h('span', null, h('b', { text: `${best} / 1000` }), ' best') : null, last ? h('span', null, h('b', { text: `${last.score} / 1000` }), ' last time') : null,
@@ -49,7 +50,7 @@ const TEST = (() => {
       if (exam && Date.now() - r.t0 >= HOUR) return end();
       let q = r.cur && qById(r.cur);
       if (!q) { q = ADAPT.next(r, BANK); if (!q) return end(); r.cur = q.id; save(); }
-      const n = r.ids.length + 1;
+      const n = r.ids.length + 1, right = r.ans.filter(Boolean).length;
       let choice = null;
       const timeEl = exam ? h('span', { class: 'qclock', 'aria-live': 'off' }) : null;
       const validate = h('button', { class: 'btn primary', type: 'button', disabled: q.type !== 'task', onclick: () => answer(false) }, 'Validate');
@@ -80,20 +81,36 @@ const TEST = (() => {
           else { validate.disabled = true; if (handle.ready) await handle.ready; await handle.commit(); const res = EMU.check(handle.model(), q.checks); ok = res.ok; pick = ok ? 'done' : 'not done'; }
         }
         ADAPT.answer(r, q, ok); r.picks.push(pick); r.cur = null; save();
-        if (r.ids.length >= ADAPT.N) end(); else questionScreen();
+        if (!exam) feedback(ok, pick);
+        else if (r.ids.length >= ADAPT.N) end(); else questionScreen();
+      }
+      function feedback(ok, pick) {   // the MCQ shows the right answer and why, then waits for Next
+        const good = q.type === 'mcq' ? q.opts[q.ok] : q.type === 'zone' ? [].concat(q.cmd).map(EMU.label).join(' / ') : '';
+        body.inert = true;
+        if (q.type === 'mcq') body.querySelectorAll('.opt').forEach((b, k) => { b.classList.toggle('good', k === q.ok); b.classList.toggle('bad', k === pick && k !== q.ok); });
+        const next = h('button', { class: 'btn primary', type: 'button', onclick: questionScreen }, 'Next question');
+        foot.before(h('div', { class: 'tq-fb', role: 'status' },
+          h('span', { class: 'pill ' + (ok ? 'ok' : 'err'), text: pick == null ? 'Skipped' : ok ? '✓ right' : '✗ wrong' }),
+          good ? h('p', null, h('span', { class: 'muted', text: 'The answer: ' }), h('b', { text: good })) : null,
+          h('p', { class: 'rv-why', text: q.why })));
+        foot.replaceChildren(next); next.focus();
+        node.querySelector('.qn').replaceChildren(...counter(r.ids.length, r.ans.filter(Boolean).length));
       }
       let ask = null;   // asked in the page: a browser's confirm() can be blocked
+      const finish = h('button', { class: 'btn small ghost quit', type: 'button', onclick: () => { if (r.ids.length) end(); else { S.runs[mode] = null; save(); show(startScreen()); } } }, 'Finish');   // nothing is lost: only the answered questions count
       const quit = h('button', { class: 'btn small ghost quit', type: 'button', 'aria-expanded': 'false', onclick: () => {
         if (ask) return;
         ask = h('span', { class: 'confirm', role: 'alert' }, exam ? 'End the exam now? The questions left will count as wrong.' : 'End the MCQ now? The questions left will count as wrong.',
           h('button', { class: 'btn small', type: 'button', onclick: end }, 'End the test'),
           h('button', { class: 'btn small ghost', type: 'button', onclick: () => { ask.remove(); ask = null; quit.setAttribute('aria-expanded', 'false'); quit.focus(); } }, 'Cancel'));
         quit.setAttribute('aria-expanded', 'true'); quit.parentNode.append(ask); ask.querySelector('.btn').focus(); } }, 'End the test');
+      const counter = (k, ok) => [h('span', { text: `Answered: ${k}` }), ' · ', h('span', { text: `Right: ${ok}` })];   // the MCQ has no "question n of 35"
+      const foot = h('div', { class: 'tq-foot' }, skip, validate);
       const node = h('div', { class: 'tq stack', 'data-q': q.id },
-        h('div', { class: 'tq-head' }, h('span', { class: 'qn', text: `Question ${n} / ${ADAPT.N}` }), h('span', { class: 'qd muted', text: A.domains[q.dom][0] }), timeEl, quit),
+        h('div', { class: 'tq-head' }, h('span', { class: 'qn' }, exam ? `Question ${n} / ${ADAPT.N}` : counter(r.ids.length, right)), h('span', { class: 'qd muted', text: A.domains[q.dom][0] }), timeEl, exam ? quit : finish),
         h('div', { class: 'tq-q' }, h('span', { class: 'tq-kind', text: q.type === 'task' ? 'Task' : q.type === 'zone' ? 'Find the command' : 'Multiple choice' }), h('p', { class: 'tq-text', text: q.q })),
         body,
-        h('div', { class: 'tq-foot' }, skip, validate));
+        foot);
       show(node);
       if (exam) { const tick = () => { const left = HOUR - (Date.now() - r.t0); timeEl.textContent = clock(left); timeEl.classList.toggle('low', left < 5 * 60e3); if (left <= 0) end(); }; tick(); timer = setInterval(tick, 1000); }
     }
@@ -110,7 +127,8 @@ const TEST = (() => {
       const rec = Object.assign(res, { mode, ids: r.ids, ans: r.ans, picks: r.picks, used: Math.min(HOUR, Date.now() - r.t0), date: Date.now() });
       S.last[mode] = rec; if (exam) S.examBest = Math.max(S.examBest || 0, res.score); else S.mcqBest = Math.max(S.mcqBest || 0, res.score);
       S.runs[mode] = null; save(); show(resultScreen(rec));
-      window.RH && RH.progress && RH.progress.record({ course: APP, mode, score: res.score, max: 1000, level: res.level, dur: rec.used });   // for the account dashboard
+      if (!window.RH || !RH.progress) return;   // for the account dashboard: the MCQ's score is its right answers out of the ones answered
+      RH.progress.record(exam ? { course: APP, mode, score: res.score, max: 1000, level: res.level, dur: rec.used } : { course: APP, mode, score: res.right, max: res.asked, level: res.level, dur: rec.used });   // for the account dashboard
     }
     function resultScreen(rec, old) {
       const pct = v => Math.max(0, Math.min(100, (v - 1) / 999 * 100));
@@ -128,7 +146,7 @@ const TEST = (() => {
           h('p', { class: 'muted', text: rec.certified ? 'At the real test, this score earns the certification (351 and above).' : 'Below 351: at the real test, a certificate of completion instead of the certification.' }),
           scale),
         h('div', { class: 'sheet stack' }, h('h2', { text: 'By domain' }), doms,
-          h('p', { class: 'muted', text: `${rec.right} right answers out of ${ADAPT.N}` + (exam ? ` · time used ${clock(rec.used)}` : '') })),
+          h('p', { class: 'muted', text: `${rec.right} right answers out of ${exam ? ADAPT.N : rec.asked}` + (exam ? ` · time used ${clock(rec.used)}` : '') })),
         h('div', { class: 'row center' }, toggle, h('button', { class: 'btn primary', type: 'button', onclick: begin }, exam ? 'Take another exam' : 'Take another MCQ')),
         list);
     }

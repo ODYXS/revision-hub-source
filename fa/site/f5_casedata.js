@@ -321,3 +321,115 @@ FCASES.push(fxCase({ id: 'skylens', name: 'SkyLens Drones', what: 'Drone surveyi
   x.t('VAT position', 'SkyLens determines and records its VAT position at year-end.', x.vat());
   x.t('Corporate income tax', 'Record corporate income tax: 25% of profit before tax, to be paid in 2027.', x.tax());
 }));
+
+/* ---- Case 11: inventory, prepaid rent and insurance, unearned membership fees (sessions 5 to 7) ---- */
+FCASES.push(fxCase({ id: 'pageturn', name: 'PageTurn Books', what: 'Independent bookshop', level: 3, period: '1 September – 31 December 2026',
+  intro: 'On 1 September 2026, two friends create PageTurn Books, an independent bookshop with a small book club.' }, x => {
+  x.m('September');
+  x.t('Partners\' contributions', 'Each of the two partners contributes €30,000 in cash, deposited in the company\'s bank account.', x.contrib([['Cash', 60000, 'cash']]), { need: [30000], calc: '2 partners × 30,000 = 60,000 of capital' });
+  x.t('Bank loan', 'On 1 September, PageTurn obtains a €24,000 bank loan at 5% per year. Interest for September to December is paid on 31 December. The principal is repaid in four equal annual instalments, the first on 31 December 2026.', x.loan(24000));
+  x.t('Shelves and counter', 'PageTurn buys shelves and a counter for €6,000 (VAT excl.), paid immediately. They are used from 1 September and depreciated straight-line over 5 years.', x.asset(6000, 'cash'));
+  const books = x.t('First books', 'PageTurn buys its first books from publishers for €15,000 (VAT excl.). The publishers will be paid in October.', x.stock(15000, 'credit'));
+  x.t('Six months of rent in advance', 'PageTurn pays the shop rent for the six months from 1 September to 28 February in advance: €1,000 per month (VAT excl.).', x.prepay('Rent Expense', 6000, 'cash'),
+    { need: [1000], calc: '6 months × 1,000 = 6,000 → VAT = 6,000 × 20% = 1,200 → total 7,200' });
+  x.m('October');
+  x.t('Paying the publishers', `PageTurn pays the publishers the invoice from transaction ${books}.`, x.settle(18000, books));
+  x.t('Shop insurance', 'On 1 October, PageTurn pays €1,800 for twelve months of shop insurance (no VAT).', x.prepay('Insurance Expense', 1800, 'cash', { vat: false }));
+  x.t('Book sales in October', 'During October, PageTurn sells books for €12,000 (VAT excl.), all paid at the till.', x.sale(12000, 'cash'));
+  x.m('November');
+  const school = x.t('Textbooks for a school', 'PageTurn sells textbooks to a school for €6,000 (VAT excl.). The school will pay in December.', x.sale(6000, 'credit'));
+  x.t('More books', 'PageTurn buys more books for €5,000 (VAT excl.), paid immediately.', x.stock(5000, 'cash'));
+  x.m('December');
+  x.t('The school pays', `The school pays the invoice from transaction ${school}.`, x.collect(7200, school));
+  x.t('Book club', 'On 1 December, twelve members join the book club. Each pays €200 (VAT excl.) for twelve months of monthly books and events: PageTurn receives €2,400 (VAT excl.) in cash.', x.advance(2400));
+  x.t('Christmas sales', 'During December, PageTurn sells books for €12,000 (VAT incl.), all paid at the till.', x.sale(12000, 'cash', { incl: true }));
+  x.t('Local advertising', 'PageTurn pays for a local advertising campaign: €600 (VAT incl.).', x.buy('Advertising Expense', 600, 'cash', { incl: true }));
+  x.m('31 December');
+  x.t('Bookseller\'s salary', 'PageTurn pays the December salary of its bookseller: €2,000.', x.buy('Salary Expense', 2000, 'cash', { vat: false }));
+  x.t('Loan interest', 'PageTurn pays the interest on the bank loan for September to December.', x.interest(24000, 5, 4));
+  x.t('First loan instalment', 'PageTurn repays the first loan instalment.', x.repay(24000, 4));
+  x.t('Depreciation', 'Record the depreciation of the shelves and counter for September to December.', x.depr([[6000, 5, 4, 'Shelves and counter']]));
+  x.t('Rent used', 'Record the rent used up from 1 September to 31 December (four of the six months paid in advance).', x.use('Rent Expense', 6000, 6, 4));
+  x.t('Insurance used', 'Record the insurance used up from 1 October to 31 December (three of the twelve months paid in advance).', x.use('Insurance Expense', 1800, 12, 3));
+  x.t('Book club fees earned', 'Record the book club fees earned in December (one of the twelve months paid by the members).', x.earn(2400, 12, 1));
+  x.t('Stock count', 'A stock count on 31 December shows books that cost €7,500 still on the shelves. Record the cost of the books sold during the year.', x.cogs(7500));
+  x.t('VAT position', 'PageTurn determines and records its VAT position at year-end.', x.vat());
+  x.t('Corporate income tax', 'Record corporate income tax: 25% of profit before tax, to be paid in 2027.', x.tax());
+}));
+
+/* ---- Case 12: prepaid expenses and unearned revenues (sessions 6 and 7) ---- */
+FCASES.push(fxCase({ id: 'peaklearn', name: 'PeakLearn Online', what: 'Online language courses', level: 4, period: '1 July – 31 December 2026',
+  intro: 'On 1 July 2026, two teachers create PeakLearn Online to sell online language courses to companies and to individuals.' }, x => {
+  x.m('July');
+  x.t('Partners\' contributions', 'Partner 1 contributes €50,000 in cash (deposited in the bank). Partner 2 contributes recording equipment and laptops valued at €9,000. The equipment is used from 1 July and depreciated straight-line over 3 years.', x.contrib([['Cash', 50000, 'cash'], ['Property, Plant and Equipment', 9000, 'equipment']]));
+  x.t('Bank loan', 'On 1 July, PeakLearn borrows €36,000 from its bank at 6% per year. Interest for July to December is paid on 31 December. The principal is repaid in three equal annual instalments, the first on 31 December 2026.', x.loan(36000));
+  x.t('Advertising package', 'On 1 July, PeakLearn pays for a twelve-month search-engine advertising package: €3,600 (VAT excl.).', x.prepay('Advertising Expense', 3600, 'cash'));
+  x.t('Professional insurance', 'On 1 July, PeakLearn pays €2,400 for twelve months of professional insurance (no VAT).', x.prepay('Insurance Expense', 2400, 'cash', { vat: false }));
+  x.m('August');
+  x.t('Annual access paid in advance', 'On 1 August, several companies pay €18,000 (VAT excl.) in advance for twelve months of access to the courses, starting that day.', x.advance(18000));
+  x.m('September');
+  const ws = x.t('In-company workshop', 'PeakLearn runs an in-company workshop for €12,000 (VAT excl.). The client will pay in November.', x.sale(12000, 'credit'));
+  x.m('October');
+  x.t('Studio rent in advance', 'On 1 October, PeakLearn pays the rent of its recording studio for six months in advance: €800 per month (VAT excl.).', x.prepay('Rent Expense', 4800, 'cash'),
+    { need: [800], calc: '6 months × 800 = 4,800 → VAT = 4,800 × 20% = 960 → total 5,760' });
+  x.t('Six-month access paid in advance', 'On 1 October, a company pays €6,000 (VAT excl.) in advance for six months of access to the courses, starting on 1 November.', x.advance(6000));
+  x.m('November');
+  x.t('The client pays', `The client pays the invoice from transaction ${ws}.`, x.collect(14400, ws));
+  x.t('Internet and electricity', 'PeakLearn pays the internet and electricity bill for July to November: €720 (VAT incl.).', x.buy('Utilities Expense', 720, 'cash', { incl: true }));
+  x.m('December');
+  x.t('Individual customers', 'During December, individual customers buy courses for €9,600 (VAT incl.), paid immediately.', x.sale(9600, 'cash', { incl: true }));
+  x.m('31 December');
+  x.t('Teachers\' salaries', 'PeakLearn pays the salaries of its two teachers for July to December: €9,000 in total.', x.buy('Salary Expense', 9000, 'cash', { vat: false }));
+  x.t('Loan interest', 'PeakLearn pays the interest on the bank loan for July to December.', x.interest(36000, 6, 6));
+  x.t('First loan instalment', 'PeakLearn repays the first loan instalment.', x.repay(36000, 3));
+  x.t('Depreciation', 'Record the depreciation of the contributed equipment for July to December.', x.depr([[9000, 3, 6, 'Equipment']]));
+  x.t('Advertising used', 'Record the advertising used up from 1 July to 31 December (six of the twelve months paid in advance).', x.use('Advertising Expense', 3600, 12, 6));
+  x.t('Insurance used', 'Record the insurance used up from 1 July to 31 December (six of the twelve months paid in advance).', x.use('Insurance Expense', 2400, 12, 6));
+  x.t('Studio rent used', 'Record the studio rent used up from 1 October to 31 December (three of the six months paid in advance).', x.use('Rent Expense', 4800, 6, 3));
+  x.t('Annual access earned', 'Record the revenue earned on the annual access paid on 1 August (five of the twelve months served).', x.earn(18000, 12, 5));
+  x.t('Six-month access earned', 'Record the revenue earned on the six-month access paid on 1 October (November and December served).', x.earn(6000, 6, 2));
+  x.t('VAT position', 'PeakLearn determines and records its VAT position at year-end.', x.vat());
+  x.t('Corporate income tax', 'Record corporate income tax: 25% of profit before tax, to be paid in 2027.', x.tax());
+}));
+
+/* ---- Case 13: inventory, prepaid expenses and unearned revenues together (sessions 5 to 7) ---- */
+FCASES.push(fxCase({ id: 'greencrate', name: 'GreenCrate Meals', what: 'Organic meal-box delivery', level: 4, period: '1 August – 31 December 2026',
+  intro: 'On 1 August 2026, two cooks create GreenCrate Meals to deliver boxes of organic ingredients and recipes to households.' }, x => {
+  x.m('August');
+  x.t('Partners\' contributions', 'Partner 1 contributes €70,000 in cash (deposited in the bank). Partner 2 contributes a delivery van valued at €15,000. The van is used from 1 August and depreciated straight-line over 5 years.', x.contrib([['Cash', 70000, 'cash'], ['Property, Plant and Equipment', 15000, 'van']]));
+  x.t('Bank loan', 'On 1 August, GreenCrate borrows €40,000 from its bank at 6% per year. Interest for August to December is paid on 31 December. The principal is repaid in four equal annual instalments, the first on 31 December 2026.', x.loan(40000));
+  x.t('Kitchen rent in advance', 'On 1 August, GreenCrate pays the rent of its kitchen for twelve months in advance: €1,500 per month (VAT excl.).', x.prepay('Rent Expense', 18000, 'cash'),
+    { need: [1500], calc: '12 months × 1,500 = 18,000 → VAT = 18,000 × 20% = 3,600 → total 21,600' });
+  x.t('Insurance', 'On 1 August, GreenCrate pays €3,000 for twelve months of insurance (no VAT).', x.prepay('Insurance Expense', 3000, 'cash', { vat: false }));
+  const first = x.t('First stock', 'GreenCrate buys its first stock of ingredients and packaging for €30,000 (VAT excl.). The supplier will be paid in September.', x.stock(30000, 'credit'));
+  x.m('September');
+  x.t('Paying the supplier', `GreenCrate pays the supplier the invoice from transaction ${first}.`, x.settle(36000, first));
+  x.m('October');
+  x.t('Meal plans paid in advance', 'On 1 October, customers pay €12,000 (VAT excl.) in advance for six-month meal plans, starting that day.', x.advance(12000));
+  x.t('October deliveries', 'During October, GreenCrate delivers meal boxes for €25,000 (VAT excl.), paid immediately by customers.', x.sale(25000, 'cash'));
+  x.t('More ingredients', 'GreenCrate buys more ingredients for €24,000 (VAT excl.), paid immediately.', x.stock(24000, 'cash'));
+  x.m('November');
+  const canteen = x.t('Company canteen', 'GreenCrate delivers meals to a company canteen for €20,000 (VAT excl.). The company will pay in December.', x.sale(20000, 'credit'));
+  x.t('Electricity and internet', 'GreenCrate pays the electricity and internet bill for August to November: €1,200 (VAT incl.).', x.buy('Utilities Expense', 1200, 'cash', { incl: true }));
+  x.m('December');
+  x.t('The canteen pays', `The company pays the invoice from transaction ${canteen}.`, x.collect(24000, canteen));
+  x.t('Gift boxes', 'In December, customers buy gift boxes for €2,400 (VAT incl.), paid immediately. The boxes will be delivered in January 2027.', x.advance(2400, { incl: true }));
+  x.t('December deliveries', 'During December, GreenCrate delivers meal boxes for €36,000 (VAT incl.), paid immediately by customers.', x.sale(36000, 'cash', { incl: true }));
+  x.t('Social-media campaign', 'GreenCrate pays for a social-media advertising campaign: €1,800 (VAT incl.).', x.buy('Advertising Expense', 1800, 'cash', { incl: true }));
+  x.m('31 December');
+  x.t('Salaries', 'GreenCrate pays the salaries of its cooks and drivers for August to December: €12,000 in total.', x.buy('Salary Expense', 12000, 'cash', { vat: false }));
+  x.t('Loan interest', 'GreenCrate pays the interest on the bank loan for August to December.', x.interest(40000, 6, 5));
+  x.t('First loan instalment', 'GreenCrate repays the first loan instalment.', x.repay(40000, 4));
+  x.t('Depreciation', 'Record the depreciation of the delivery van for August to December.', x.depr([[15000, 5, 5, 'Delivery van']]));
+  x.t('Rent used', 'Record the kitchen rent used up from 1 August to 31 December (five of the twelve months paid in advance).', x.use('Rent Expense', 18000, 12, 5));
+  x.t('Insurance used', 'Record the insurance used up from 1 August to 31 December (five of the twelve months paid in advance).', x.use('Insurance Expense', 3000, 12, 5));
+  x.t('Meal plans earned', 'Record the revenue earned on the meal plans paid on 1 October (October, November and December served).', x.earn(12000, 6, 3));
+  x.t('Gift boxes: revenue?', 'Record what is needed for the gift boxes on 31 December 2026, knowing that they will be delivered in January 2027.',
+    x.none('The gift boxes have not been delivered yet, so nothing is earned: the amount stays in Unearned Revenues on the balance sheet. There is nothing to record.'), { calc: 'No entry: the delivery is in January 2027.' });
+  x.t('Stock count', 'A stock count on 31 December shows ingredients and packaging that cost €9,000 still in stock. Record the cost of the goods sold during the year.', x.cogs(9000));
+  x.t('VAT position', 'GreenCrate determines and records its VAT position at year-end.', x.vat());
+  x.t('Corporate income tax', 'Record corporate income tax: 25% of profit before tax, to be paid in 2027.', x.tax());
+}));
+
+/* the new cases are placed by level so that the list still gets harder as you go (a stable sort) */
+FCASES.sort((a, b) => a.level - b.level);

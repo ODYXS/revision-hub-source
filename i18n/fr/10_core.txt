@@ -25,7 +25,6 @@ Previous course||Cours précédent
 Next course||Cours suivant
 Review & Contact||Avis et contact
 Reviews and contact||Avis et contact
-Back to Course||Retour aux cours
 Back to Main||Retour à l'accueil
 Main||Accueil
 Site menu||Menu du site
@@ -39,9 +38,6 @@ Use your browser's "Add to Home Screen" to open the hub in one tap.||Utilise « 
 Created by Zadig Colin||Créé par Zadig Colin
 Questions, a mistake spotted or an idea? Contact me.||Une question, une erreur repérée ou une idée ? Écris-moi.
 Contact the creator||Contacter le créateur
-Share with classmates||Partager avec ta classe
-Link copied: paste it in a message.||Lien copié : colle-le dans un message.
-Copy this link: {0}||Copie ce lien : {0}
 A student project to help with revision. Not an official EDHEC website.||Un projet étudiant pour aider à réviser. Ce n'est pas un site officiel de l'EDHEC.
 Last updated {0} January {1}||Mis à jour le {0} janvier {1}
 Last updated {0} February {1}||Mis à jour le {0} février {1}
@@ -103,7 +99,7 @@ These terms can change. The date at the bottom of this page shows the version in
 These terms follow French law.||Ces conditions relèvent du droit français.
 The hub collects as little as it can. There is no advertising, no tracking cookie and no visitor statistics. Zadig Colin is responsible for the data described here (the data controller): write to support@revision-hub.fr.||Le hub collecte le moins de données possible : pas de publicité, pas de cookie de suivi, pas de statistiques de visite. Zadig Colin est responsable des données décrites ici (le responsable du traitement) : écris à support@revision-hub.fr.
 On your device||Sur ton appareil
-Your scores, flashcards, Night / Day and language choices, your login and your number of Ask AI questions today are kept in your browser's storage. They stay on this device, unless you log in to an account. This storage only serves the hub's own features and is never used to track you, so it needs no consent banner.||Tes scores, tes fiches, tes choix Nuit / Jour et de langue, ta connexion et ton nombre de questions à l'IA du jour sont gardés dans le stockage de ton navigateur. Ils restent sur cet appareil, sauf si tu te connectes à un compte. Ce stockage ne sert qu'aux fonctions du hub et jamais à te suivre : il ne demande donc pas de bandeau de consentement.
+Your scores, flashcards, Night / Day and language choices, your login and your number of Ask AI questions today are kept in your browser's storage. They stay on this device, unless you log in to an account. This storage only serves the hub's own features and is never used to track you, so it needs no consent. The cookie button at the bottom right asks whether the hub may remember the last course you opened: that is the only optional item, it stays off until you accept, and your choice is kept in the same storage.||Tes scores, tes fiches, tes choix Nuit / Jour et de langue, ta connexion et ton nombre de questions à l'IA du jour sont gardés dans le stockage de ton navigateur. Ils restent sur cet appareil, sauf si tu te connectes à un compte. Ce stockage ne sert qu'aux fonctions du hub et jamais à te suivre : il ne demande donc aucun consentement. Le bouton cookies, en bas à droite, demande si le hub peut retenir le dernier cours que tu as ouvert : c'est le seul élément facultatif, il reste désactivé tant que tu n'acceptes pas, et ton choix est gardé dans le même stockage.
 Your question and the conversation so far are sent to Google (the Gemini API, Google LLC, United States), whose AI writes the answer, or to Groq, Inc. (United States) when Google's service does not answer. Google may use what it receives to improve its products, so do not write personal information in your questions. The hub does not keep them.||Ta question et la conversation en cours sont envoyées à Google (l'API Gemini, Google LLC, États-Unis), dont l'IA rédige la réponse, ou à Groq, Inc. (États-Unis) quand le service de Google ne répond pas. Google peut utiliser ce qu'il reçoit pour améliorer ses produits : n'écris donc pas d'informations personnelles dans tes questions. Le hub ne les garde pas.
 Explain (Political Science)||Expliquer (Science politique)
 Your written answers are sent to Google (the Gemini API, Google LLC, United States), whose AI grades them against the course's key ideas, or to Groq, Inc. (United States) when Google's service does not answer. Google may use what it receives to improve its products, so do not write personal information in your answers. The hub does not keep them; your grades stay on your device and, logged in, in your progress.||Tes réponses écrites sont envoyées à Google (l'API Gemini, Google LLC, États-Unis), dont l'IA les corrige d'après les idées clés du cours, ou à Groq, Inc. (États-Unis) quand le service de Google ne répond pas. Google peut utiliser ce qu'il reçoit pour améliorer ses produits : n'écris donc pas d'informations personnelles dans tes réponses. Le hub ne les garde pas ; tes notes restent sur ton appareil et, connecté, dans ta progression.
@@ -322,17 +318,7 @@ today||aujourd'hui
 yesterday||hier
 {0} days ago||il y a {0} jours
 
-# ---------- sharing ----------
-Share||Partager
-Share this site||Partager ce site
-Share the revision sites||Partager les sites de révision
-Send this link to your classmates. It opens all the revision sites, and everyone always gets the latest version.||Envoie ce lien à ta classe. Il ouvre tous les sites de révision, et chacun a toujours la dernière version.
-Link to the website||Lien vers le site
-Copy link||Copier le lien
-Send link…||Envoyer le lien…
 Email||E-mail
-Link copied. Paste it in a message.||Lien copié. Colle-le dans un message.
-The link is selected: copy it with Ctrl+C (or long-press on a phone).||Le lien est sélectionné : copie-le avec Ctrl+C (ou un appui long sur téléphone).
 
 # ---------- Ask AI ----------
 Ask AI||Demander à l'IA
@@ -378,7 +364,6 @@ Every||Chaque
 has a||a son
 debit||débit
 credit||crédit
-Learn the rules chapter by chapter, then practise on ten full cases and on the exam-format MCQ. Every exercise is scored, and your progress stays in this browser.||Apprends les règles chapitre par chapitre, puis entraîne-toi sur dix cas complets et sur le QCM au format de l'examen. Chaque exercice est noté, et ta progression reste dans ce navigateur.
 full cases completed||cas complets réussis
 best MCQ||meilleur QCM
 flashcards known||fiches connues
@@ -398,7 +383,6 @@ Output VAT||TVA collectée
 VAT Payable||TVA à décaisser
 Accounts Payable||Dettes fournisseurs
 Bank Loan||Emprunt bancaire
-Income Tax Payable||Impôt à payer
 Capital||Capital social
 Revenue||Chiffre d'affaires
 Advertising Expense||Publicité
@@ -471,3 +455,29 @@ two||deux
 labs.||labs.
 We are Christo and Zadig, two EDHEC BBA1 students on the English track in Lille. We split the courses between us and each built a free revision lab, in our own style. Nexus Hub is the front door: pick a subject, it opens the lab that covers it.||Nous sommes Christo et Zadig, deux étudiants en BBA1 à l'EDHEC, dans le parcours anglais à Lille. Nous nous sommes partagé les cours et chacun a construit son lab de révision gratuit, à sa façon. Nexus Hub est la porte d'entrée : choisis une matière, il ouvre le lab qui la couvre.
 Visit Nexus Hub||Aller sur Nexus Hub
+# ---------- Cookie consent ----------
+Copying the hub, its design or its course content with automated tools or AI, to rebuild or republish them, is not allowed without written permission.||Copier le hub, son design ou le contenu de ses cours avec des outils automatiques ou une IA, pour les reconstruire ou les republier, n'est pas autorisé sans autorisation écrite.
+No analytics, advertising or tracking cookies are used.||Aucun cookie d'analyse, de publicité ou de suivi n'est utilisé.
+Remembering your last course is optional.||Retenir ton dernier cours est facultatif.
+What is stored||Ce qui est gardé
+Cookies||Cookies
+Customise||Personnaliser
+Reject all||Tout refuser
+Accept all||Tout accepter
+Cookie preferences||Préférences de cookies
+Cookie choices||Choix de cookies
+Close without saving||Fermer sans enregistrer
+Strictly necessary||Strictement nécessaires
+Your sign-in session, your Night or Day choice, your language, your progress on this device and this choice.||Ta session de connexion, ton choix Nuit ou Jour, ta langue, ta progression sur cet appareil et ce choix.
+Always on||Toujours actifs
+Preferences||Préférences
+Remember the last course I opened on this device.||Retenir le dernier cours que j'ai ouvert sur cet appareil.
+Save choices||Enregistrer mes choix
+
+# ---------- sessions 5 to 7: new accounts, and the order of the course's liabilities ----------
+Other Liabilities||Autres dettes
+Inventory||Stocks
+Prepaid Expenses||Charges constatées d'avance
+Unearned Revenues||Produits constatés d'avance
+Cost of Goods Sold||Coût d'achat des marchandises vendues
+Learn the rules chapter by chapter, then practise on thirteen full cases and on the exam-format MCQ. Every exercise is scored, and your progress stays in this browser.||Apprends les règles chapitre par chapitre, puis entraîne-toi sur treize cas complets et sur le QCM au format de l'examen. Chaque exercice est noté, et ta progression reste dans ce navigateur.

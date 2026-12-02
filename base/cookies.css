@@ -1,0 +1,103 @@
+/* Cookie consent (base/cookies.js): one glass surface pinned to the bottom RIGHT that morphs between a bar (first visit), a panel and a round reopen dot.
+   Sizes and radius are animated by cookies.js (WAAPI); this file holds the three resting shapes and their faces. The dot is the Ask AI bubble's height,
+   radius and offset (mirrored: Ask AI is bottom left). Tokens only; nothing animates at rest. */
+html.rh{--ck-b:max(16px,env(safe-area-inset-bottom,0px));--ck-w:min(560px,calc(100% - 174px));--ck-pw:min(420px,calc(100% - 174px))}   /* 174 = Ask AI's 16 + 110 + gaps: the bar never covers it */
+html.rh div.cc.lg{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:var(--ck-b);z-index:60;box-sizing:border-box;overflow:hidden;color:var(--ink);
+  font-family:var(--f-body,system-ui,sans-serif);background-color:color-mix(in oklab, var(--solid) 78%, transparent);-webkit-backdrop-filter:blur(26px) saturate(1.6);backdrop-filter:blur(26px) saturate(1.6)}
+.cc[data-view="bar"]{width:var(--ck-w);border-radius:var(--r-xl)}
+.cc[data-view="panel"]{width:var(--ck-pw);border-radius:var(--r-xl)}
+.cc[data-view="dot"]{width:auto;height:auto;border-radius:25px}   /* the Ask AI bubble's capsule: half its 49 px height (not r-pill, which the morph would animate from 999px); the size comes from the content */
+.cc-face{box-sizing:border-box;width:100%}
+
+/* buttons */
+.cc-b{min-height:40px;padding:6px var(--sp-4);border:0;border-radius:var(--r-pill);cursor:pointer;font:600 .92rem var(--f-display);color:var(--ink);white-space:nowrap;flex:1 1 auto;
+  background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);transition:background-color var(--dur-2) var(--ease)}
+.cc-b:hover{background:var(--glass-hi)}
+.cc-b.ghost{background:transparent}
+.cc-b.primary{background:var(--accent-fill);color:#fff;box-shadow:none}
+.cc :is(button,a):focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
+
+/* bar: message and actions side by side, stacked under 560px */
+.cc-bar{padding:var(--sp-4);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--sp-4)}
+.cc-msg{margin:0;font-size:.95rem;line-height:1.5}
+.cc-msg a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.cc-actions{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+@media (max-width:759px){
+  .cc-bar{grid-template-columns:minmax(0,1fr)}
+  .cc-bar .cc-actions{display:grid;grid-template-columns:1fr 1fr}
+  .cc-bar .ghost{grid-column:1/-1}
+}
+
+/* panel */
+.cc-panel{padding:var(--sp-4);display:grid;gap:var(--sp-3)}
+.cc-panel h2{margin:0;font:600 1.15rem/1.25 var(--f-display);letter-spacing:-.02em;outline:none}
+.cc-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);padding:var(--sp-3);border-radius:calc(var(--r-xl) - var(--sp-4));   /* concentric with the surface */
+  background:var(--card);box-shadow:var(--card-shadow,inset 0 0 0 1px var(--hair))}
+.cc-row>div{display:grid;gap:var(--sp-1);min-width:0}
+.cc-row b{font-weight:600}
+.cc-row span{color:var(--muted);font-size:.88rem;line-height:1.45}
+.cc-row em{flex:none;padding:2px var(--sp-2);border-radius:var(--r-pill);background:var(--hair);font-size:.78rem;font-style:normal;font-weight:600;white-space:nowrap}
+.cc-panel .cc-actions{display:grid;grid-template-columns:1fr 1fr}
+.cc-panel .cc-save{grid-column:1/-1}
+.cc-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3)}
+.cc-x{width:34px;height:34px;flex:none;padding:0;border:0;border-radius:var(--r-pill);cursor:pointer;font:inherit;font-size:1.25rem;line-height:1;color:var(--ink);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair)}
+
+/* the on/off switch */
+.cc-sw{position:relative;flex:none;width:48px;height:28px;padding:0;border:0;border-radius:var(--r-pill);cursor:pointer;background:var(--hair);box-shadow:inset 0 0 0 var(--bw) var(--hair);
+  transition:background-color var(--dur-2) var(--ease)}
+.cc-sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--ink);transition:transform var(--dur-2) var(--soft-spring)}
+.cc-sw[aria-checked="true"]{background:var(--accent-fill)}
+.cc-sw[aria-checked="true"] i{transform:translateX(20px);background:#fff}
+
+/* reopen button: the twin of the Ask AI bubble (ask/ask.css, `html.rh .ask-fab`): the same glass, iridescent rim, shadow, type, icon, lift and press, mirrored to the right;
+   the surface itself is the capsule. Icon and the word "Cookies", icon only under 600 px (46 x 48, like Ask AI) */
+html.rh div.cc.lg[data-view="dot"]{background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);
+  box-shadow:inset 0 1px 0 var(--edge), 0 10px 30px -12px rgba(0,0,0,.5), 0 8px 24px -12px color-mix(in oklab, var(--accent) 60%, transparent);
+  transition:transform var(--dur-3) var(--soft-spring), background-color var(--dur-3) var(--ease)}
+html.rh div.cc.lg[data-view="dot"]::before{background:conic-gradient(from var(--hue), var(--iris));opacity:1}
+html.rh div.cc.lg[data-view="dot"]:hover{transform:translateY(-2px) scale(1.03);background:var(--glass-hi)}
+html.rh div.cc.lg[data-view="dot"]:hover::before{animation:rh-spin 9s linear infinite}
+html.rh div.cc.lg[data-view="dot"]:active{transform:scale(.97);transition-duration:var(--dur-1)}
+html.rh div.cc.lg[data-view="dot"]:has(.cc-dot:focus-visible){outline:2.5px solid var(--ink);outline-offset:3px}
+.cc-dot{display:flex;align-items:center;gap:var(--sp-2);min-height:48px;padding:12px 20px 12px 16px;border:0;border-radius:inherit;background:none;color:var(--ink);cursor:pointer;
+  font-family:var(--f-display);font-weight:600;font-size:.95rem;letter-spacing:-.01em}
+.cc-dot:focus-visible{outline:none}
+.cc-dot svg{width:var(--ic-lg);height:var(--ic-lg);flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cc-dot circle{fill:currentColor;stroke:none}
+@media (max-width:600px){.cc-dot{padding:13px}.cc-dot .cc-lbl{display:none}}
+@media (prefers-reduced-motion:reduce){html.rh div.cc.lg[data-view="dot"]{transition:none}html.rh div.cc.lg[data-view="dot"]:hover::before{animation:none}}
+
+/* phones: Ask AI (bottom left, only on the pages that have it) keeps its corner, so the bar and the panel stop short of it; the hub has none, but its
+   Review & Contact spans the bottom, so everything sits above it (#down is the hub's button) */
+@media (max-width:700px){
+  html.rh{--ck-w:calc(100% - 32px);--ck-pw:calc(100% - 32px)}
+  html.rh:has(.ask-fab){--ck-w:calc(100% - 158px);--ck-pw:calc(100% - 158px)}
+  html.rh:has(#down){--ck-b:calc(max(16px,env(safe-area-inset-bottom,0px)) + 62px)}   /* the hub: Review & Contact spans the bottom, the dot waits above it (no room beside it or the top capsule) */
+  .cc-bar{padding:var(--sp-3);gap:var(--sp-2)}
+  .cc-msg{font-size:.88rem;line-height:1.4}
+  .cc-b{min-height:36px;padding:4px var(--sp-3);font-size:.86rem}
+  html:has(#down) .cc-bar .cc-msg span+span{display:none}   /* the hub is short: the optional note waits in the panel */
+  html:has(#down) .cc-bar .cc-actions{display:flex}
+  html:has(#down) .cc-bar .ghost{grid-column:auto}
+}
+/* the hub on a tablet or desktop: its middle column (the card, dock and Review & Contact) stays clear, the bar takes the free right side and stacks */
+@media (min-width:701px){
+  html.rh:has(#down){--ck-w:max(300px,min(560px,calc(50% - 172px)))}
+  html:has(#down) .cc-bar{grid-template-columns:minmax(0,1fr)}
+  html:has(#down) .cc-bar .cc-actions{display:flex}
+}
+/* the hub held upright (.stage.phone, hub.js): the margin beside Review & Contact (centred, as wide as Enter course, --btn-w on <html>) is only 42 to 50 px, so the resting bubble is a
+   small round icon (36 px at most, less where the margin is smaller), 4 px from the screen edge and 4 px from Review, centred on Review's line (its bottom offset + 23 px).
+   Review & Contact is not touched. The bar and the panel rise above the row. Below 44 px, a touch target smaller than the guideline: the room is not there. */
+html.rh:has(#down):has(.stage.phone){--ck-s:min(36px,calc((100vw - var(--btn-w)) / 2 - 8px));--ck-row:max(20px,calc(env(safe-area-inset-bottom,0px) + 12px));--ck-b:calc(var(--ck-row) + 23px - var(--ck-s) / 2)}
+html.rh:has(.stage.phone) div.cc.lg[data-view="dot"]{right:4px;width:var(--ck-s);height:var(--ck-s);border-radius:calc(var(--ck-s) / 2)}
+html.rh:has(.stage.phone) div.cc.lg:not([data-view="dot"]){bottom:calc(var(--ck-row) + 58px)}
+html:has(.stage.phone) .cc-dot{padding:0;min-height:0;height:var(--ck-s);justify-content:center}
+html:has(.stage.phone) .cc-dot svg{width:16px;height:16px}
+@media (max-width:600px){html.rh:has(.ask-fab){--ck-w:calc(100% - 88px);--ck-pw:calc(100% - 88px)}}
+
+/* the page foot (RH.shell) keeps room under its last row for the surface, so it never sits on the text */
+html:has(.cc:not([data-view="dot"])) .rh-foot{--cc-pad:var(--cc-room,0px)}
+:where(.rh) .rh-foot{--cc-pad:0px}
+.rh-foot{padding-bottom:calc(env(safe-area-inset-bottom,0px) + max(92px,var(--cc-pad)))}
+@media print{.cc{display:none!important}}

@@ -29,7 +29,7 @@ async def main():
                 ok(views and not bad, f'{w}px {page}: {len(views)} tabs render, no horizontal scroll {bad or ""}')
                 if page == 'accounting.html':
                     await p.evaluate("location.hash='learn'"); await p.wait_for_timeout(200)
-                    ok(await p.locator('details.chap').count() == 13, f'{w}px accounting Learn has 13 chapters')
+                    ok(await p.locator('details.chap').count() == 16, f'{w}px accounting Learn has 16 chapters')
                 await p.evaluate("location.hash='home'"); await p.wait_for_timeout(150)
                 await p.screenshot(path=SHOTS + f"home_{page.split('.')[0]}_{w}.png")
             await ctx.close()

@@ -1,0 +1,13 @@
+8592 - ACCOUNTING FOR MANAGERS: FINANCIAL ACCOUNTING 1
+Session 6 - Prepaid Expenses (transcribed from Session-6.pdf, 3 slides)
+
+Slide 2: Prepaid Expenses
+Diagram "Adjustments" (source: Cambridge Business Publishers, 2021), two branches:
+  - Cash is paid or received BEFORE expenses or revenues are recognized -> Prepaid Expenses | Unearned Revenues
+  - Cash is paid or received AFTER expenses or revenues are recognized -> Accrued Expenses | Accrued Revenues
+The box "Prepaid Expenses" is highlighted (the other three boxes are not the topic of this slide).
+
+Prepaid expenses: Advance cash payments that will ultimately become expenses.
+
+Slides 1 and 3: title slide (session number 6) and the EDHEC closing slide (no course content).
+The slides give no journal entries, no numbers and no rule for VAT on prepaid expenses.

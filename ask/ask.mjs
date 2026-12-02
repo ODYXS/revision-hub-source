@@ -9,8 +9,8 @@ const MAX_Q = 500, MAX_HIST = 4, MAX_HIST_LEN = 900, CONTEXT_CHARS = 3400, TOP_K
 const COURSES = {
   fa: {
     name: 'Financial Accounting (IT-4U Ledger Lab)',
-    scope: 'Introductory financial accounting at the level of the IT-4U case: the accounting equation, debit and credit, journal entries, VAT at 20% (Input VAT, Output VAT, VAT Payable, VAT Receivable), revenue and expenses, receivables and payables, bank loans and interest (principal × rate × months ÷ 12), fixed assets and straight-line depreciation by month, the income statement, the balance sheet and corporate income tax at 25%.',
-    extra: () => `Use only these account names: ${ACCOUNTS.join(', ')}. The course has not covered prepaid expenses, accrued expenses, salaries payable, interest payable or unearned revenue yet: do not use them. Show journal entries as a markdown table with the columns Account | Debit | Credit and amounts with two decimals.`
+    scope: 'Introductory financial accounting at the level of the IT-4U case: the accounting equation, debit and credit, journal entries, VAT at 20% (Input VAT, Output VAT, VAT Payable, VAT Receivable), revenue and expenses, receivables and payables, bank loans and interest (principal × rate × months ÷ 12), fixed assets and straight-line depreciation by month, prepaid expenses, unearned revenues, inventory and cost of goods sold, the income statement, the balance sheet and corporate income tax at 25%.',
+    extra: () => `Use only these account names: ${ACCOUNTS.join(', ')}. The course has not covered accrued expenses, salaries payable or interest payable yet: do not use them. Corporate income tax payable is recorded in Other Liabilities. Show journal entries as a markdown table with the columns Account | Debit | Credit and amounts with two decimals.`
   },
   ccs: {
     name: 'Composition & Communication Skills (CCS Revision Desk)',

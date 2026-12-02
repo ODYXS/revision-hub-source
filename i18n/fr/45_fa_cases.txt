@@ -407,3 +407,127 @@ IT-4U transaction 4||IT-4U, opération 4
 IT-4U transaction 19||IT-4U, opération 19
 At what amount is equipment recorded?||À quel montant enregistre-t-on un équipement ?
 Partner 1 contributes €60,000 in cash. Partner 2 contributes a plot of land valued at €40,000, on which the firm may build later.||L'associé 1 apporte 60,000 € en numéraire. L'associé 2 apporte un terrain évalué à 40,000 €, sur lequel le cabinet pourra construire plus tard.
+
+# ---------- cases 11 to 13: PageTurn Books, PeakLearn Online, GreenCrate Meals ----------
+Independent bookshop||Librairie indépendante
+On 1 September 2026, two friends create PageTurn Books, an independent bookshop with a small book club.||Le 1er septembre 2026, deux amis créent PageTurn Books, une librairie indépendante avec un petit club de lecture.
+Each of the two partners contributes €30,000 in cash, deposited in the company's bank account.||Chacun des deux associés apporte 30,000 € en numéraire, déposés sur le compte bancaire de l'entreprise.
+On 1 September, PageTurn obtains a €24,000 bank loan at 5% per year. Interest for September to December is paid on 31 December. The principal is repaid in four equal annual instalments, the first on 31 December 2026.||Le 1er septembre, PageTurn obtient un emprunt bancaire de 24,000 € à 5% par an. Les intérêts de septembre à décembre sont payés le 31 décembre. Le capital est remboursé en quatre annuités égales, la première le 31 décembre 2026.
+Shelves and counter||Étagères et comptoir
+PageTurn buys shelves and a counter for €6,000 (VAT excl.), paid immediately. They are used from 1 September and depreciated straight-line over 5 years.||PageTurn achète des étagères et un comptoir pour 6,000 € HT, payés tout de suite. Ils sont utilisés à partir du 1er septembre et amortis linéairement sur 5 ans.
+First books||Premiers livres
+PageTurn buys its first books from publishers for €15,000 (VAT excl.). The publishers will be paid in October.||PageTurn achète ses premiers livres à des éditeurs pour 15,000 € HT. Les éditeurs seront payés en octobre.
+Six months of rent in advance||Six mois de loyer d'avance
+PageTurn pays the shop rent for the six months from 1 September to 28 February in advance: €1,000 per month (VAT excl.).||PageTurn paie d'avance le loyer de la boutique pour les six mois du 1er septembre au 28 février : 1,000 € HT par mois.
+Paying the publishers||Paiement des éditeurs
+PageTurn pays the publishers the invoice from transaction 4.||PageTurn paie aux éditeurs la facture de l'opération 4.
+Shop insurance||Assurance de la boutique
+On 1 October, PageTurn pays €1,800 for twelve months of shop insurance (no VAT).||Le 1er octobre, PageTurn paie 1,800 € pour douze mois d'assurance de la boutique (sans TVA).
+Book sales in October||Ventes de livres en octobre
+During October, PageTurn sells books for €12,000 (VAT excl.), all paid at the till.||Pendant octobre, PageTurn vend des livres pour 12,000 € HT, tous payés en caisse.
+Textbooks for a school||Manuels pour une école
+PageTurn sells textbooks to a school for €6,000 (VAT excl.). The school will pay in December.||PageTurn vend des manuels scolaires à une école pour 6,000 € HT. L'école paiera en décembre.
+More books||Livres supplémentaires
+PageTurn buys more books for €5,000 (VAT excl.), paid immediately.||PageTurn achète d'autres livres pour 5,000 € HT, payés tout de suite.
+The school pays||L'école paie
+The school pays the invoice from transaction 9.||L'école paie la facture de l'opération 9.
+Book club||Club de lecture
+On 1 December, twelve members join the book club. Each pays €200 (VAT excl.) for twelve months of monthly books and events: PageTurn receives €2,400 (VAT excl.) in cash.||Le 1er décembre, douze membres rejoignent le club de lecture. Chacun paie 200 € HT pour douze mois de livres mensuels et d'événements : PageTurn encaisse 2,400 € HT en numéraire.
+Christmas sales||Ventes de Noël
+During December, PageTurn sells books for €12,000 (VAT incl.), all paid at the till.||Pendant décembre, PageTurn vend des livres pour 12,000 € TTC, tous payés en caisse.
+Local advertising||Publicité locale
+PageTurn pays for a local advertising campaign: €600 (VAT incl.).||PageTurn paie une campagne de publicité locale : 600 € TTC.
+Bookseller's salary||Salaire du libraire
+PageTurn pays the December salary of its bookseller: €2,000.||PageTurn paie le salaire de décembre de son libraire : 2,000 €.
+PageTurn pays the interest on the bank loan for September to December.||PageTurn paie les intérêts de l'emprunt bancaire de septembre à décembre.
+PageTurn repays the first loan instalment.||PageTurn rembourse la première échéance de l'emprunt.
+Record the depreciation of the shelves and counter for September to December.||Enregistre l'amortissement des étagères et du comptoir de septembre à décembre.
+Rent used||Loyer consommé
+Record the rent used up from 1 September to 31 December (four of the six months paid in advance).||Enregistre le loyer consommé du 1er septembre au 31 décembre (quatre des six mois payés d'avance).
+Insurance used||Assurance consommée
+Record the insurance used up from 1 October to 31 December (three of the twelve months paid in advance).||Enregistre l'assurance consommée du 1er octobre au 31 décembre (trois des douze mois payés d'avance).
+Book club fees earned||Cotisations du club gagnées
+Record the book club fees earned in December (one of the twelve months paid by the members).||Enregistre les cotisations du club de lecture gagnées en décembre (un des douze mois payés par les membres).
+Stock count||Inventaire du stock
+A stock count on 31 December shows books that cost €7,500 still on the shelves. Record the cost of the books sold during the year.||Un inventaire du stock au 31 décembre montre des livres qui ont coûté 7,500 € encore en rayon. Enregistre le coût des livres vendus pendant l'année.
+PageTurn determines and records its VAT position at year-end.||PageTurn détermine et enregistre sa liquidation de TVA en fin d'exercice.
+Online language courses||Cours de langues en ligne
+On 1 July 2026, two teachers create PeakLearn Online to sell online language courses to companies and to individuals.||Le 1er juillet 2026, deux professeurs créent PeakLearn Online pour vendre des cours de langues en ligne à des entreprises et à des particuliers.
+Partner 1 contributes €50,000 in cash (deposited in the bank). Partner 2 contributes recording equipment and laptops valued at €9,000. The equipment is used from 1 July and depreciated straight-line over 3 years.||L'associé 1 apporte 50,000 € en numéraire (déposés à la banque). L'associé 2 apporte du matériel d'enregistrement et des ordinateurs portables évalués à 9,000 €. Le matériel est utilisé à partir du 1er juillet et amorti linéairement sur 3 ans.
+On 1 July, PeakLearn borrows €36,000 from its bank at 6% per year. Interest for July to December is paid on 31 December. The principal is repaid in three equal annual instalments, the first on 31 December 2026.||Le 1er juillet, PeakLearn emprunte 36,000 € à sa banque à 6% par an. Les intérêts de juillet à décembre sont payés le 31 décembre. Le capital est remboursé en trois annuités égales, la première le 31 décembre 2026.
+Advertising package||Forfait publicitaire
+On 1 July, PeakLearn pays for a twelve-month search-engine advertising package: €3,600 (VAT excl.).||Le 1er juillet, PeakLearn paie un forfait publicitaire de douze mois sur un moteur de recherche : 3,600 € HT.
+Professional insurance||Assurance professionnelle
+On 1 July, PeakLearn pays €2,400 for twelve months of professional insurance (no VAT).||Le 1er juillet, PeakLearn paie 2,400 € pour douze mois d'assurance professionnelle (sans TVA).
+Annual access paid in advance||Accès annuel payé d'avance
+On 1 August, several companies pay €18,000 (VAT excl.) in advance for twelve months of access to the courses, starting that day.||Le 1er août, plusieurs entreprises paient 18,000 € HT d'avance pour douze mois d'accès aux cours, à partir de ce jour.
+In-company workshop||Atelier en entreprise
+PeakLearn runs an in-company workshop for €12,000 (VAT excl.). The client will pay in November.||PeakLearn anime un atelier en entreprise pour 12,000 € HT. Le client paiera en novembre.
+Studio rent in advance||Loyer du studio d'avance
+On 1 October, PeakLearn pays the rent of its recording studio for six months in advance: €800 per month (VAT excl.).||Le 1er octobre, PeakLearn paie d'avance le loyer de son studio d'enregistrement pour six mois : 800 € HT par mois.
+Six-month access paid in advance||Accès de six mois payé d'avance
+On 1 October, a company pays €6,000 (VAT excl.) in advance for six months of access to the courses, starting on 1 November.||Le 1er octobre, une entreprise paie 6,000 € HT d'avance pour six mois d'accès aux cours, à partir du 1er novembre.
+The client pays||Le client paie
+The client pays the invoice from transaction 6.||Le client paie la facture de l'opération 6.
+Internet and electricity||Internet et électricité
+PeakLearn pays the internet and electricity bill for July to November: €720 (VAT incl.).||PeakLearn paie la facture d'internet et d'électricité de juillet à novembre : 720 € TTC.
+Individual customers||Clients particuliers
+During December, individual customers buy courses for €9,600 (VAT incl.), paid immediately.||Pendant décembre, des clients particuliers achètent des cours pour 9,600 € TTC, payés tout de suite.
+Teachers' salaries||Salaires des professeurs
+PeakLearn pays the salaries of its two teachers for July to December: €9,000 in total.||PeakLearn paie les salaires de ses deux professeurs de juillet à décembre : 9,000 € au total.
+PeakLearn pays the interest on the bank loan for July to December.||PeakLearn paie les intérêts de l'emprunt bancaire de juillet à décembre.
+PeakLearn repays the first loan instalment.||PeakLearn rembourse la première échéance de l'emprunt.
+Record the depreciation of the contributed equipment for July to December.||Enregistre l'amortissement du matériel apporté de juillet à décembre.
+Advertising used||Publicité consommée
+Record the advertising used up from 1 July to 31 December (six of the twelve months paid in advance).||Enregistre la publicité consommée du 1er juillet au 31 décembre (six des douze mois payés d'avance).
+Record the insurance used up from 1 July to 31 December (six of the twelve months paid in advance).||Enregistre l'assurance consommée du 1er juillet au 31 décembre (six des douze mois payés d'avance).
+Studio rent used||Loyer du studio consommé
+Record the studio rent used up from 1 October to 31 December (three of the six months paid in advance).||Enregistre le loyer du studio consommé du 1er octobre au 31 décembre (trois des six mois payés d'avance).
+Annual access earned||Accès annuel gagné
+Record the revenue earned on the annual access paid on 1 August (five of the twelve months served).||Enregistre le produit gagné sur l'accès annuel payé le 1er août (cinq des douze mois servis).
+Six-month access earned||Accès de six mois gagné
+Record the revenue earned on the six-month access paid on 1 October (November and December served).||Enregistre le produit gagné sur l'accès de six mois payé le 1er octobre (novembre et décembre servis).
+PeakLearn determines and records its VAT position at year-end.||PeakLearn détermine et enregistre sa liquidation de TVA en fin d'exercice.
+Organic meal-box delivery||Livraison de paniers-repas bio
+On 1 August 2026, two cooks create GreenCrate Meals to deliver boxes of organic ingredients and recipes to households.||Le 1er août 2026, deux cuisiniers créent GreenCrate Meals pour livrer aux ménages des paniers d'ingrédients bio avec leurs recettes.
+Partner 1 contributes €70,000 in cash (deposited in the bank). Partner 2 contributes a delivery van valued at €15,000. The van is used from 1 August and depreciated straight-line over 5 years.||L'associé 1 apporte 70,000 € en numéraire (déposés à la banque). L'associé 2 apporte une camionnette de livraison évaluée à 15,000 €. La camionnette est utilisée à partir du 1er août et amortie linéairement sur 5 ans.
+On 1 August, GreenCrate borrows €40,000 from its bank at 6% per year. Interest for August to December is paid on 31 December. The principal is repaid in four equal annual instalments, the first on 31 December 2026.||Le 1er août, GreenCrate emprunte 40,000 € à sa banque à 6% par an. Les intérêts d'août à décembre sont payés le 31 décembre. Le capital est remboursé en quatre annuités égales, la première le 31 décembre 2026.
+Kitchen rent in advance||Loyer de la cuisine d'avance
+On 1 August, GreenCrate pays the rent of its kitchen for twelve months in advance: €1,500 per month (VAT excl.).||Le 1er août, GreenCrate paie d'avance le loyer de sa cuisine pour douze mois : 1,500 € HT par mois.
+Insurance||Assurance
+On 1 August, GreenCrate pays €3,000 for twelve months of insurance (no VAT).||Le 1er août, GreenCrate paie 3,000 € pour douze mois d'assurance (sans TVA).
+First stock||Premier stock
+GreenCrate buys its first stock of ingredients and packaging for €30,000 (VAT excl.). The supplier will be paid in September.||GreenCrate achète son premier stock d'ingrédients et d'emballages pour 30,000 € HT. Le fournisseur sera payé en septembre.
+Paying the supplier||Paiement du fournisseur
+GreenCrate pays the supplier the invoice from transaction 5.||GreenCrate paie au fournisseur la facture de l'opération 5.
+Meal plans paid in advance||Formules repas payées d'avance
+On 1 October, customers pay €12,000 (VAT excl.) in advance for six-month meal plans, starting that day.||Le 1er octobre, des clients paient 12,000 € HT d'avance pour des formules repas de six mois, à partir de ce jour.
+October deliveries||Livraisons d'octobre
+During October, GreenCrate delivers meal boxes for €25,000 (VAT excl.), paid immediately by customers.||Pendant octobre, GreenCrate livre des paniers-repas pour 25,000 € HT, payés tout de suite par les clients.
+More ingredients||Ingrédients supplémentaires
+GreenCrate buys more ingredients for €24,000 (VAT excl.), paid immediately.||GreenCrate achète d'autres ingrédients pour 24,000 € HT, payés tout de suite.
+Company canteen||Cantine d'entreprise
+GreenCrate delivers meals to a company canteen for €20,000 (VAT excl.). The company will pay in December.||GreenCrate livre des repas à la cantine d'une entreprise pour 20,000 € HT. L'entreprise paiera en décembre.
+GreenCrate pays the electricity and internet bill for August to November: €1,200 (VAT incl.).||GreenCrate paie la facture d'électricité et d'internet d'août à novembre : 1,200 € TTC.
+The canteen pays||La cantine paie
+The company pays the invoice from transaction 10.||L'entreprise paie la facture de l'opération 10.
+Gift boxes||Coffrets cadeaux
+In December, customers buy gift boxes for €2,400 (VAT incl.), paid immediately. The boxes will be delivered in January 2027.||En décembre, des clients achètent des coffrets cadeaux pour 2,400 € TTC, payés tout de suite. Les coffrets seront livrés en janvier 2027.
+December deliveries||Livraisons de décembre
+During December, GreenCrate delivers meal boxes for €36,000 (VAT incl.), paid immediately by customers.||Pendant décembre, GreenCrate livre des paniers-repas pour 36,000 € TTC, payés tout de suite par les clients.
+Social-media campaign||Campagne sur les réseaux sociaux
+GreenCrate pays for a social-media advertising campaign: €1,800 (VAT incl.).||GreenCrate paie une campagne de publicité sur les réseaux sociaux : 1,800 € TTC.
+GreenCrate pays the salaries of its cooks and drivers for August to December: €12,000 in total.||GreenCrate paie les salaires de ses cuisiniers et de ses livreurs d'août à décembre : 12,000 € au total.
+GreenCrate pays the interest on the bank loan for August to December.||GreenCrate paie les intérêts de l'emprunt bancaire d'août à décembre.
+GreenCrate repays the first loan instalment.||GreenCrate rembourse la première échéance de l'emprunt.
+Record the depreciation of the delivery van for August to December.||Enregistre l'amortissement de la camionnette de livraison d'août à décembre.
+Record the kitchen rent used up from 1 August to 31 December (five of the twelve months paid in advance).||Enregistre le loyer de la cuisine consommé du 1er août au 31 décembre (cinq des douze mois payés d'avance).
+Record the insurance used up from 1 August to 31 December (five of the twelve months paid in advance).||Enregistre l'assurance consommée du 1er août au 31 décembre (cinq des douze mois payés d'avance).
+Meal plans earned||Formules repas gagnées
+Record the revenue earned on the meal plans paid on 1 October (October, November and December served).||Enregistre le produit gagné sur les formules repas payées le 1er octobre (octobre, novembre et décembre servis).
+Gift boxes: revenue?||Coffrets cadeaux : produit ?
+Record what is needed for the gift boxes on 31 December 2026, knowing that they will be delivered in January 2027.||Enregistre ce qu'il faut pour les coffrets cadeaux au 31 décembre 2026, sachant qu'ils seront livrés en janvier 2027.
+The gift boxes have not been delivered yet, so nothing is earned: the amount stays in Unearned Revenues on the balance sheet. There is nothing to record.||Les coffrets cadeaux ne sont pas encore livrés : rien n'est gagné, le montant reste en produits constatés d'avance au bilan. Il n'y a rien à enregistrer.
+No entry: the delivery is in January 2027.||Aucune écriture : la livraison a lieu en janvier 2027.
+A stock count on 31 December shows ingredients and packaging that cost €9,000 still in stock. Record the cost of the goods sold during the year.||Un inventaire du stock au 31 décembre montre des ingrédients et des emballages qui ont coûté 9,000 € encore en stock. Enregistre le coût des marchandises vendues pendant l'année.
+GreenCrate determines and records its VAT position at year-end.||GreenCrate détermine et enregistre sa liquidation de TVA en fin d'exercice.

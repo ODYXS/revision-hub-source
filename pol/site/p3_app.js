@@ -54,7 +54,7 @@ VIEWS.home = function () {
   return h('section', null,
     h('div', { class: 'rh-hero wide stack', id: 'hero' },
       h('h1', { text: 'Political Science' }),
-      h('p', { text: 'Young people\'s relationship with politics and what the word "politics" evokes, session by session. Learn each session, then practise with open questions graded by AI and an MCQ.' }),
+      h('p', { text: 'Young people\'s relationship with politics, what "politics" and "political science" mean, and the fundamental concepts of the field (state, government, nation, power, authority, legitimacy), session by session. Learn each session, then practise with open questions graded by AI and an MCQ.' }),
       h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => go('learn') }, 'Start learning'),
         h('button', { class: 'btn', type: 'button', onclick: () => go('mcq') }, 'Test yourself'))),
     h('div', { class: 'progress' },

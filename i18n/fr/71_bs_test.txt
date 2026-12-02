@@ -4,15 +4,18 @@
 The {0} exam||L'examen {0}
 The {0} MCQ||Le QCM {0}
 The full mock exam, in the real format: multiple-choice questions, commands to find and tasks to do yourself in the software.||L'examen blanc complet, au vrai format : des questions à choix multiple, des commandes à trouver et des tâches à faire toi-même dans le logiciel.
-The real exam's format without the clock: multiple-choice questions, commands to find and tasks to do yourself in the software.||Le format de l'examen, sans le chrono : des questions à choix multiple, des commandes à trouver et des tâches à faire toi-même dans le logiciel.
+Practise as long as you like: multiple-choice questions, commands to find and tasks to do yourself in the software. The right answer shows after each question.||Entraîne-toi aussi longtemps que tu veux : des questions à choix multiple, des commandes à trouver et des tâches à faire toi-même dans le logiciel. La bonne réponse s'affiche après chaque question.
 Start the exam||Commencer l'examen
 Start the MCQ||Commencer le QCM
 questions, chosen as you go: right answers bring harder ones||questions, choisies au fil du test : les bonnes réponses en amènent de plus difficiles
+∞||∞
+questions, chosen as you go: finish whenever you want||questions, choisies au fil du test : termine quand tu veux
 1 h||1 h
 to answer them all, as in the real test||pour toutes y répondre, comme au vrai test
 no timer: take the time to think||pas de chrono : prends le temps de réfléchir
 points at most; the score gives your TOSA level||points au maximum ; le score donne ton niveau TOSA
 Once you validate an answer, you cannot come back to it. Corrections come at the end.||Une fois une réponse validée, tu ne peux plus y revenir. Les corrections arrivent à la fin.
+Once you validate an answer, you cannot come back to it. Press Finish whenever you want to see your score.||Une fois une réponse validée, tu ne peux plus y revenir. Appuie sur Terminer quand tu veux voir ton score.
 The real test is taken on a computer: the tasks are easier with a mouse and a keyboard.||Le vrai test se passe sur ordinateur : les tâches sont plus faciles avec une souris et un clavier.
 best||meilleur score
 last time||la dernière fois
@@ -34,6 +37,10 @@ Multiple choice||Choix multiple
 Validate||Valider
 Skip||Passer
 End the test||Terminer le test
+Finish||Terminer
+Next question||Question suivante
+Answered: {0}||Répondues : {0}
+Right: {0}||Justes : {0}
 Reset the exercise||Réinitialiser l'exercice
 Your choice: {0}||Ton choix : {0}
 End the exam now? The questions left will count as wrong.||Terminer l'examen maintenant ? Les questions restantes compteront comme fausses.

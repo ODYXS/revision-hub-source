@@ -196,7 +196,6 @@ Part||Part
 
 # --- profit and income tax ---
 Profit and income tax||Résultat et impôt sur les sociétés
-Income tax is computed last, once every other expense of the year is recorded, because it depends on the profit. It is usually paid the following year, so it is a liability: Income Tax Payable.||L'impôt sur les sociétés se calcule en dernier, une fois toutes les autres charges de l'année enregistrées, car il dépend du résultat. Il est en général payé l'année suivante : c'est donc une dette, l'impôt à payer.
 Profit before tax = revenue − expenses · tax = 25% × profit before tax · net income = profit − tax.||Résultat avant impôt = produits − charges · impôt = 25% × résultat avant impôt · résultat net = résultat − impôt.
 Net income = 75% of profit before tax when the rate is 25%.||Résultat net = 75% du résultat avant impôt quand le taux est de 25%.
 Giving profit before tax as the net income.||Donner le résultat avant impôt comme résultat net.
@@ -247,3 +246,87 @@ Calculators||Calculatrices
 VAT, depreciation and interest, computed for you.||TVA, amortissement et intérêts, calculés pour toi.
 Type an amount.||Saisis un montant.
 Fill in all three.||Remplis les trois.
+
+# ---------- sessions 5 to 7: balance sheet notes, prepaid expenses, unearned revenues, inventory ----------
+Income tax is computed last, once every other expense of the year is recorded, because it depends on the profit. It is usually paid the following year, so it is a liability. In this course it is recorded in the account Other Liabilities, not in a separate Income Tax Payable account.||L'impôt sur les sociétés se calcule en dernier, une fois toutes les autres charges de l'année enregistrées, car il dépend du résultat. Il est généralement payé l'année suivante : c'est donc une dette. Dans ce cours, elle est enregistrée dans le compte Autres dettes, et non dans un compte distinct « Impôt à payer ».
+Booking the tax debt in Accounts Payable (that account is for suppliers): in this course it goes to Other Liabilities.||Enregistrer la dette d'impôt dans les dettes fournisseurs (ce compte est réservé aux fournisseurs) : dans ce cours, elle va en Autres dettes.
+IT-4U balance sheet at 31 December 2026 (Session 5 solution)||Bilan d'IT-4U au 31 décembre 2026 (corrigé de la séance 5)
+Assets (from least to most liquid)||Actif (du moins liquide au plus liquide)
+Liabilities and Equity (from longest to shortest term)||Passif et capitaux propres (du plus long terme au plus court terme)
+Other Liabilities||Autres dettes
+Total Assets = Total Liabilities and Equity||Total de l'actif = Total du passif et des capitaux propres
+Assets are listed from the least to the most liquid: PPE first, cash last. Inventory, if there is some, and prepaid expenses sit between the fixed assets and the receivables.||L'actif se présente du moins liquide au plus liquide : les immobilisations d'abord, la trésorerie en dernier. Les stocks, s'il y en a, et les charges constatées d'avance se placent entre les immobilisations et les créances.
+Liabilities and equity go from the longest to the shortest term: equity, then the bank loan, then short-term debts (unearned revenues, if any, go with them).||Le passif et les capitaux propres vont du plus long terme au plus court terme : les capitaux propres, puis l'emprunt bancaire, puis les dettes à court terme (les produits constatés d'avance, s'il y en a, s'y ajoutent).
+Note on VAT (Session 5): in this case the VAT position is calculated and recorded only at the end of the financial year, to simplify the exercise and reduce the number of journal entries. In practice, VAT is generally declared and settled monthly: at the end of each month, the company offsets Output VAT against Input VAT. The result is VAT Payable (if Output VAT exceeds Input VAT) or VAT Receivable (if Input VAT exceeds Output VAT).||Note sur la TVA (séance 5) : dans ce cas, la liquidation de la TVA est calculée et enregistrée uniquement en fin d'exercice, pour simplifier l'exercice et réduire le nombre d'écritures. En pratique, la TVA est généralement déclarée et réglée chaque mois : à la fin de chaque mois, l'entreprise compense la TVA collectée avec la TVA déductible. Le résultat est une TVA à décaisser (si la TVA collectée dépasse la TVA déductible) ou un crédit de TVA (si la TVA déductible dépasse la TVA collectée).
+Note on income tax (Session 5): corporate income tax is calculated on the taxable profit and recognised as an expense in the income statement. If it is still unpaid at year-end, the amount is also a liability on the balance sheet. In this course, the account Other Liabilities records the income tax payable, rather than a separate account named Income Tax Payable. This simplified classification does not affect net income or total liabilities.||Note sur l'impôt sur les sociétés (séance 5) : l'impôt sur les sociétés est calculé sur le bénéfice imposable et comptabilisé comme une charge dans le compte de résultat. S'il reste impayé en fin d'exercice, le montant est aussi une dette au bilan. Dans ce cours, le compte Autres dettes enregistre l'impôt à payer, plutôt qu'un compte distinct nommé « Impôt à payer ». Cette classification simplifiée ne change ni le résultat net ni le total des dettes.
+Listing the balance sheet in the wrong order (the most liquid asset first).||Présenter le bilan dans le mauvais ordre (l'actif le plus liquide en premier).
+Putting the income tax debt in Accounts Payable or in a separate account: here it is Other Liabilities.||Mettre la dette d'impôt dans les dettes fournisseurs ou dans un compte distinct : ici, c'est Autres dettes.
+Prepaid expenses||Charges constatées d'avance
+Cash paid before the expense is used is first an asset (Prepaid Expenses), then an expense as the months go by.||Un paiement fait avant que la charge soit consommée est d'abord un actif (charges constatées d'avance), puis une charge au fil des mois.
+Prepaid expenses are advance cash payments that will ultimately become expenses. The cash leaves before the expense is recognised, so the payment is not an expense yet: it is an asset, because the company has paid for something it has not used yet.||Les charges constatées d'avance sont des paiements faits d'avance qui deviendront finalement des charges. L'argent sort avant que la charge soit reconnue : le paiement n'est donc pas encore une charge, c'est un actif, car l'entreprise a payé quelque chose qu'elle n'a pas encore utilisé.
+Cash is paid or received…||L'argent est payé ou reçu…
+Expense side||Côté charges
+Revenue side||Côté produits
+before the expense or revenue is recognised||avant que la charge ou le produit soit reconnu
+Prepaid Expenses||Charges constatées d'avance
+Unearned Revenues||Produits constatés d'avance
+after the expense or revenue is recognised||après que la charge ou le produit est reconnu
+Accrued Expenses (not covered here)||Charges à payer (non traitées ici)
+Accrued Revenues (not covered here)||Produits à recevoir (non traités ici)
+When||Quand
+The payment is made in advance||Le paiement est fait d'avance
+Dr Prepaid Expenses (+ Dr Input VAT if there is VAT) / Cr Cash||D Charges constatées d'avance (+ D TVA déductible s'il y a de la TVA) / C Trésorerie
+At year-end (adjusting entry), for the months used||En fin d'exercice (écriture de régularisation), pour les mois consommés
+Dr the expense (Rent, Insurance, Advertising) / Cr Prepaid Expenses||D la charge (loyer, assurance, publicité) / C Charges constatées d'avance
+Rent paid six months in advance||Loyer payé six mois d'avance
+On 1 September, a shop pays six months of rent in advance: 6 × 1,000 = 6,000 (VAT excl.), so 7,200 with VAT.||Le 1er septembre, un magasin paie six mois de loyer d'avance : 6 × 1,000 = 6,000 HT, soit 7,200 avec la TVA.
+Month-by-month||Mois par mois
+Rent used||Loyer consommé
+Still prepaid||Encore payé d'avance
+On 31 December, four months have been used: 6,000 ÷ 6 × 4 = 4,000.||Le 31 décembre, quatre mois ont été consommés : 6,000 ÷ 6 × 4 = 4,000.
+No cash moves in the adjusting entry. 2,000 stays on the balance sheet as a current asset, Prepaid Expenses (two months of rent that belong to next year).||Aucune trésorerie ne bouge dans l'écriture de régularisation. 2,000 restent au bilan comme actif courant, charges constatées d'avance (deux mois de loyer qui appartiennent à l'année suivante).
+The slides define prepaid expenses but do not say how VAT is handled. In the exercises of this site, the VAT on a prepayment is recorded when the cash moves (Input VAT), like any invoice, and the adjusting entry has no VAT. Insurance carries no VAT.||Les supports de cours définissent les charges constatées d'avance mais ne disent pas comment la TVA est traitée. Dans les exercices de ce site, la TVA d'un paiement d'avance est enregistrée quand l'argent bouge (TVA déductible), comme pour toute facture, et l'écriture de régularisation n'a pas de TVA. L'assurance ne comporte pas de TVA.
+Recording the whole payment as an expense at once.||Enregistrer tout le paiement en charge d'un seul coup.
+Forgetting the adjusting entry: expenses are too low and assets too high.||Oublier l'écriture de régularisation : les charges sont trop faibles et l'actif trop élevé.
+Crediting Cash again in the adjusting entry: nothing is paid.||Créditer à nouveau la trésorerie dans l'écriture de régularisation : rien n'est payé.
+Adding VAT to the adjusting entry.||Ajouter de la TVA à l'écriture de régularisation.
+Unearned revenues||Produits constatés d'avance
+Cash received before the service is provided is first a liability (Unearned Revenues), then revenue as the service is given.||De l'argent reçu avant que le service soit rendu est d'abord une dette (produits constatés d'avance), puis un produit à mesure que le service est rendu.
+Unearned revenues are cash received from customers before any services or goods are provided. The company has the cash but has not earned it yet: it still owes the service. So it is a liability, not revenue.||Les produits constatés d'avance sont de l'argent reçu de clients avant que des services ou des biens soient fournis. L'entreprise a l'argent mais ne l'a pas encore gagné : elle doit encore le service. C'est donc une dette, pas un produit.
+Cash is received in advance||L'argent est reçu d'avance
+Dr Cash / Cr Unearned Revenues / Cr Output VAT (if there is VAT)||D Trésorerie / C Produits constatés d'avance / C TVA collectée (s'il y a de la TVA)
+At year-end (adjusting entry), for the months served||En fin d'exercice (écriture de régularisation), pour les mois servis
+Dr Unearned Revenues / Cr Revenue||D Produits constatés d'avance / C Chiffre d'affaires
+A twelve-month membership paid in advance||Une adhésion de douze mois payée d'avance
+On 1 December, members pay 2,400 (VAT excl.) for twelve months of service: 2,400 + 480 of VAT = 2,880 received.||Le 1er décembre, des membres paient 2,400 HT pour douze mois de service : 2,400 + 480 de TVA = 2,880 encaissés.
+Revenue earned||Produit gagné
+Still unearned||Encore constaté d'avance
+On 31 December, one month has been served: 2,400 ÷ 12 × 1 = 200.||Le 31 décembre, un mois a été servi : 2,400 ÷ 12 × 1 = 200.
+No cash moves in the adjusting entry. 2,200 stays on the balance sheet as a liability: the company still owes 11 months of service. If nothing has been delivered by the year-end, nothing is earned: there is no adjusting entry.||Aucune trésorerie ne bouge dans l'écriture de régularisation. 2,200 restent au bilan comme dette : l'entreprise doit encore 11 mois de service. Si rien n'a été livré à la clôture, rien n'est gagné : il n'y a pas d'écriture de régularisation.
+The slides define unearned revenues but do not say how VAT is handled. In the exercises of this site, the VAT charged is recorded when the cash comes in (Output VAT), and the adjusting entry has no VAT.||Les supports de cours définissent les produits constatés d'avance mais ne disent pas comment la TVA est traitée. Dans les exercices de ce site, la TVA facturée est enregistrée quand l'argent entre (TVA collectée), et l'écriture de régularisation n'a pas de TVA.
+Recording the cash received in advance as revenue.||Enregistrer l'argent reçu d'avance en chiffre d'affaires.
+Forgetting the adjusting entry: revenue is too low and liabilities too high.||Oublier l'écriture de régularisation : le chiffre d'affaires est trop faible et les dettes trop élevées.
+Debiting Cash in the adjusting entry: no cash comes in.||Débiter la trésorerie dans l'écriture de régularisation : aucun argent n'entre.
+Recording the VAT again when the revenue is earned.||Enregistrer la TVA une deuxième fois quand le produit est gagné.
+Inventory and cost of goods sold||Stocks et coût des marchandises vendues
+Inventory is a current asset: goods left at the end = goods at the start + purchases − goods sold (COGS).||Les stocks sont un actif courant : stock final = stock initial + achats − marchandises vendues (CMV).
+Inventory is made of the goods a company holds to be used or sold. It can be of four kinds: raw materials, work-in-progress, merchandises or finished products. It appears on the balance sheet as a current asset. A service company, like IT-4U, has no inventory on its balance sheet.||Les stocks sont les biens qu'une entreprise détient pour les utiliser ou les vendre. Ils peuvent être de quatre sortes : matières premières, en-cours de production, marchandises ou produits finis. Ils figurent au bilan comme un actif courant. Une entreprise de services, comme IT-4U, n'a pas de stock à son bilan.
+Inventory and COGS||Stocks et CMV
+Where||Où
+Beginning balance of inventory (goods left at the start of the period)||Solde initial des stocks (biens restant à l'entreprise au début de la période)
++ New purchases||+ Nouveaux achats
+= Goods available for sale||= Biens disponibles à la vente
+− Goods sold (COGS)||− Biens vendus (CMV)
+= Closing balance of inventory (goods left at the end of the period)||= Solde final des stocks (biens restant à l'entreprise à la fin de la période)
+A shop, first year||Un magasin, première année
+No beginning inventory. Purchases: 20,000. A stock count at year-end shows goods costing 7,500 still on the shelves. Goods available for sale = 0 + 20,000 = 20,000, so COGS = 20,000 − 7,500 = 12,500.||Pas de stock initial. Achats : 20,000. Un inventaire en fin d'exercice montre des biens de 7,500 de coût encore en rayon. Biens disponibles à la vente = 0 + 20,000 = 20,000, donc CMV = 20,000 − 7,500 = 12,500.
+Closing inventory = 7,500, a current asset. COGS = 12,500, an expense of the income statement.||Stock final = 7,500, un actif courant. CMV = 12,500, une charge du compte de résultat.
+The slides give this flow, not the journal entries. In the exercises of this site, goods bought for resale are debited to Inventory at cost excluding VAT (with Input VAT), and at year-end the cost of the goods sold is Dr Cost of Goods Sold / Cr Inventory.||Les supports de cours donnent ce flux, pas les écritures. Dans les exercices de ce site, les biens achetés pour la revente sont débités en stocks à leur coût hors TVA (avec la TVA déductible), et en fin d'exercice le coût des biens vendus est D Coût d'achat des marchandises vendues / C Stocks.
+Recording goods bought for resale as an expense at once: they are an asset until sold.||Enregistrer en charge, tout de suite, des biens achetés pour la revente : ils sont un actif tant qu'ils ne sont pas vendus.
+Counting the selling price instead of the cost in Inventory and COGS.||Compter le prix de vente au lieu du coût dans les stocks et le CMV.
+Putting Inventory on the balance sheet of a service company.||Mettre des stocks au bilan d'une entreprise de services.
+Forgetting that COGS reduces Inventory: only the unsold goods stay.||Oublier que le CMV réduit les stocks : seuls les biens invendus restent.
+The months used become an expense: Dr the expense / Cr Prepaid Expenses.||Les mois consommés deviennent une charge : D la charge / C Charges constatées d'avance.
+The months served become revenue: Dr Unearned Revenues / Cr Revenue.||Les mois servis deviennent un produit : D Produits constatés d'avance / C Chiffre d'affaires.
+Cost of goods sold||Coût des marchandises vendues
+Goods available for sale − closing inventory: Dr Cost of Goods Sold / Cr Inventory.||Biens disponibles à la vente − stock final : D Coût d'achat des marchandises vendues / C Stocks.

@@ -18,14 +18,14 @@ These are free revision websites for the EDHEC BBA1 courses, made by Zadig Colin
 
 | Page | Site | Course |
 |---|---|---|
-| `index.html` | Revision Hub | Landing page: the course carousel (Political Science, Financial Accounting, Business Software, Macroeconomics; Business Software's Enter course opens the Word / Excel view, `#software`; Macroeconomics opens macro.html, Political Science opens polsci.html), Review & Contact (reviews, notes, share, contact, copyright, and Legal information: the `#legal` view with the legal notice, terms, data and copyright; keep it true to what the code does), Pricing (Entry Plan free, its list left out for now; Premium Plan 5.99€ a month, all taxes included; nothing is billed yet. **Closed to visitors since 2 November 2026** while the user and partners work on it: it has no link in the top bar for now (About, `#about`, holds its slot: "Who we are" in one glass card, with a Visit Nexus Hub pill to `MAIN_PAGE_URL`, `{{MAIN_URL}}` in the template); an address with `?pricing` opens it for the tab, e.g. `/?pricing#pricing`; `PRICING_OPEN` in `hub/hub.js` reopens it), Account (log in, register, Continue with Google, forgotten password through Supabase Auth, shared with Nexus; logged in, the progress dashboard), Back to Main (a link to the main page, https://nexusandhub.com/, `MAIN_PAGE_URL` in `build_site.py`, in the same tab; About the project names it too), English / French |
+| `index.html` | Revision Hub | Landing page: the course carousel (Political Science, Financial Accounting, Business Software, Macroeconomics; Business Software's Enter course opens the Word / Excel view, `#software`; Macroeconomics opens macro.html, Political Science opens polsci.html), Review & Contact (reviews, notes, contact, copyright, and Legal information: the `#legal` view with the legal notice, terms, data and copyright; keep it true to what the code does), Pricing (Entry Plan free, its list left out for now; Premium Plan 5.99€ a month, all taxes included; nothing is billed yet. **Closed to visitors since 2 November 2026** while the user and partners work on it: it has no link in the top bar for now (About, `#about`, holds its slot: "Who we are" in one glass card, with a Visit Nexus Hub pill to `MAIN_PAGE_URL`, `{{MAIN_URL}}` in the template); an address with `?pricing` opens it for the tab, e.g. `/?pricing#pricing`; `PRICING_OPEN` in `hub/hub.js` reopens it), Account (log in, register, Continue with Google, forgotten password through Supabase Auth, shared with Nexus; logged in, the progress dashboard), Back to Main (a link to the main page, https://nexusandhub.com/, `MAIN_PAGE_URL` in `build_site.py`, in the same tab; About the project names it too), English / French |
 | `ccs.html` | (hidden for now) | Composition & Communication Skills: still built and online by link; its hub card is now Political Science (`polsci.html`). Tabs: Overview, Learn, Flashcards, Quiz & mock MCQ, Essay trainer |
 | `sgc.html` | (hidden for now) | Societal and Global Challenges: still built and online by link; its hub card is now Business Software |
-| `word.html` | Word | Business Software, TOSA training for Word: Overview, Cases (placeholder for now), MCQ, Exam. MCQ and Exam: 35 adaptive TOSA questions; the tasks open in a Word built for the site (w1/w2: Word's title bar, ribbon with Fluent icons, File backstage, ruler, status bar, right-click menu, Font / Paragraph / Zoom dialogs), "find the command" in the same Word |
-| `excel.html` | Excel | The same page for Excel (one source, `bs/site/`, built twice). MCQ and Exam: 35 adaptive TOSA questions; the tasks open in Univer (a real spreadsheet), "find the command" in a copy of Excel's ribbon |
-| `accounting.html` | Financial Accounting | Journal entries, VAT, statements (IT-4U = the course case company): Overview, Learn, Full cases, Spot the error, MCQ, Flashcards |
-| `macro.html` | Macroeconomics | Business Economics, chapters 2 to 7 (the slides are in `course-material/macro/`; chapter 5, Inflation and money, then 6, Labor market, and 7, Economic policies, added in November 2026): Overview, Learn (the chapters slide round without end, the open one always in the middle: arrows, drag or swipe, a sideways scroll, the arrow keys; three in view, one on phones with its neighbours peeking in), Formulas (every equation of the course as a card, `FORMULAS` in `m1_data.js`: the equation, what it means, a worked line; chapter pills, remembered in `S.fchap`; divisions, here and in Learn's formula sheets, are drawn as stacked fractions by `eqNode` in `m3_app.js`, so multi-word operands are bracketed in the data), Flashcards, MCQ (on one page, chapters and length chosen), Cases (fifteen cases, each drawing one of several stories, new numbers and a changing set of questions) |
-| `polsci.html` | Political Science | Political Science I, sessions 1 and 2 (the course text is in `course-material/polsci/`, `s1.txt` and `s2.txt`): Overview, Learn (the sessions slide round like Macroeconomics' chapters; a section may carry a quotation from a researcher with its author and year), Flashcards, MCQ (no Cases tab). Saved progress: `pol-lab-v1` |
+| `word.html` | Word | Business Software, TOSA training for Word: Overview, Cases (placeholder for now), MCQ, Exam. Exam: 35 adaptive TOSA questions in 1 hour, no feedback until the end. MCQ: open practice (December 2026): no set number, the right answer and why after each question, a Finish button always there, the header counts answered and right, Finish gives the score so far and the level (`RH.progress.record` with right answers out of answered); the tasks open in a Word built for the site (w1/w2: Word's title bar, ribbon with Fluent icons, File backstage, ruler, status bar, right-click menu, Font / Paragraph / Zoom dialogs), "find the command" in the same Word |
+| `excel.html` | Excel | The same page for Excel (one source, `bs/site/`, built twice). MCQ (open practice) and Exam (35 adaptive TOSA questions); the tasks open in Univer (a real spreadsheet), "find the command" in a copy of Excel's ribbon |
+| `accounting.html` | Financial Accounting | Journal entries, VAT, prepaid expenses, unearned revenues, inventory and COGS, statements (IT-4U = the course case company): Overview, Learn (16 chapters), Full cases (13), Spot the error, MCQ, Flashcards |
+| `macro.html` | Macroeconomics | Business Economics, chapters 2 to 8 (the slides are in `course-material/macro/`; chapter 5, Inflation and money, then 6, Labor market, and 7, Economic policies, added in November 2026; chapter 8, Climate change, biodiversity and sustainability, in December 2026: 42 Learn sections, 47 flashcards, 30 MCQ, no formulas and no cases because the slides give no equation or method to compute): Overview, Learn (the chapters slide round without end, the open one always in the middle: arrows, drag or swipe, a sideways scroll, the arrow keys; three in view, one on phones with its neighbours peeking in), Formulas (every equation of the course as a card, `FORMULAS` in `m1_data.js`: the equation, what it means, a worked line; chapter pills, remembered in `S.fchap`; the cards are a wrapping flex row, so a chapter's last row stretches to the full width (two cards: half each, one: all); divisions, here and in Learn's formula sheets, are drawn as stacked fractions by `eqNode` in `m3_app.js`, so multi-word operands are bracketed in the data), Flashcards, MCQ (on one page, chapters and length chosen), Cases (fifteen cases, each drawing one of several stories, new numbers and a changing set of questions) |
+| `polsci.html` | Political Science | Political Science I, sessions 1 to 4 (the course text is in `course-material/polsci/`, `s1.txt` to `s4.txt`; session 3 holds the student protests front pages as a political commentary case, session 4 covers state, government, nation, power, authority and legitimacy; about 120 MCQ and 48 Explain questions in all): Overview, Learn (the sessions slide round like Macroeconomics' chapters; a section may carry a quotation from a researcher with its author and year), Flashcards, MCQ (no Cases tab). Saved progress: `pol-lab-v1` |
 
 ## Commands
 
@@ -52,12 +52,14 @@ build_site.py          the build: concatenates each site's head + JS files into 
 base/                  the shared look of every page: base.css (tokens, liquid glass, pills, docks, Night/Day, right/wrong
                        feedback, motion) and base.js (window.RH: theme, Night/Day control, dock bubble, RH.shell, page transitions);
                        progress.js (RH.auth: Supabase Auth's API, Google sign-in included; RH.progress: results and time on
-                       the site, synced to the account)
+                       the site, synced to the account); cookies.css + cookies.js (the cookie consent, see "Cookie consent")
 hub_template.html      the hub page ({{UPDATED}} = build date; {{HUB_CSS}} / {{HUB_JS}} = hub/hub.css and hub/hub.js; {{ICON}} =
                        hub/icon.svg, the tab icon: the E1 logo, black on a light tab bar and white on a dark one, inlined as a data: URL)
 hub/                   the hub room: WebGL carousel of the course cards (flat glass cards without WebGL), Review & Contact, About, Pricing (no link in the bar, behind `?pricing`),
                        Account (the log-in card and, logged in, the dashboard and its charts). Back to Main sits in the top-left
-                       corner, as wide as English / French in the other corner (under 900 px it says Main), Account first in
+                       corner, as wide as English / French in the other corner (under 900 px it says Main); inside any view it morphs
+                       into Back (Retour: icon and word swap, same width) and closes the view, so the views have no Back button of
+                       their own (asked on 2 December 2026), Account first in
                        the top bar: always on one line (under 900 px Night / Day as icons and EN / FR). The top bar's middle
                        (Account, Night / Day, About) and Review & Contact are as wide as the card's Enter course button
                        (`--btn-w`, asked on 13 November 2026): Account and About take equal cells, each with its icon (About's
@@ -85,12 +87,12 @@ bs/site/               Business Software (word.html, excel.html): b_head.html (H
 bs/univer/entry.js     Univer's setup, bundled by the build (esbuild) into public/vendor/univer.js + .css + its licence
 macro/site/            Macroeconomics: m_head.html (HTML+CSS), m1_data.js (Learn chapters, flashcards, the MCQ bank), m2_cases.js
                        (the case generators), m3_app.js (app). Saved progress: macro-lab-v1
-pol/site/              Political Science: p_head.html (HTML+CSS), p1_data.js (Learn sessions, flashcards, the MCQ bank), p3_app.js (app,
+pol/site/              Political Science: p_head.html (HTML+CSS), p1_data.js (Learn sessions 1 to 4, flashcards, the MCQ bank, the Explain bank), p3_app.js (app,
                        the same as Macroeconomics without Cases). Saved progress: pol-lab-v1
 fa/site/               Accounting: h_head.html, f1_data (accounts, IT-4U case, flashcards), f2_engine (helpers, router, runner),
                        f3_views (Overview, Learn, spot the error, calculator, the case generator and the MCQ built on it;
                        the old trainer/drills/MCQ generators are still in the file but no tab uses them),
-                       f4_cases (full-case builder fxCase + rules), f5_casedata (the 10 full cases), f6_full (full-case UI + grading)
+                       f4_cases (full-case builder fxCase + rules), f5_casedata (the 13 full cases; `fxCase` helpers prepay / use / advance / earn / stock / cogs), f6_full (full-case UI + grading)
 ask/                   Ask AI: ask.mjs (/api/ask, host-neutral), ask_client.js + ask.css (chat panel), kb_build.js (builds course notes kb.mjs
                        and Explain's rubric); grade.mjs (/api/grade, Explain's grading, host-neutral); groq.mjs (both: the origin
                        check, the providers and models in order, Gemini then Groq, the call loop)
@@ -102,7 +104,7 @@ dev/devserver.mjs      local stand-in for the host used by the tests: runs the l
                        start: dev/.d1-data/<port>.sqlite for Cloudflare, dev/.blobs-data/<port> for Netlify)
 tests/                 run_all.py + Playwright suites + fullcase_data_test.js (node)
 course-material/       text extracted from the course slides/PDFs (ccs: sessions 1-5 + grammar sheets; sgc: sessions 1-6;
-                       macro: chapters 2-7 of Business Economics, s2.txt to s7.txt; polsci: sessions 1 and 2, s1.txt and s2.txt)
+                       macro: chapters 2-8 of Business Economics, s2.txt to s8.txt; accounting: sessions 5-7, s5.txt to s7.txt; polsci: sessions 1 and 2, s1.txt and s2.txt)
 website/revision-hub/  BUILD OUTPUT, committed: what Cloudflare Pages deploys. Never edit by hand: the build overwrites it.
 ```
 
@@ -131,7 +133,7 @@ nothing of the other layout is left behind) and clears only those. Each build al
   - The object `S` is saved with `save()` to localStorage under a versioned key: `ccs-revision-desk-v1`, `sgc-loop-lab-v1`, `it4u-ledger-lab-v1`,
     `bs-word-v1`, `bs-excel-v1`, `macro-lab-v1`, `pol-lab-v1`.
   - **Never rename these keys**, or students lose their progress. Add new fields with defaults instead.
-  - Other keys: `fb-v1` (review state; old survey fields may linger, unused), `ask-ai-v1` (daily AI count), `rh-theme-v1` (Night/Day), `rh-hub-v1` (the course last entered,
+  - Other keys: `fb-v1` (review state; old survey fields may linger, unused), `ask-ai-v1` (daily AI count), `rh-theme-v1` (Night/Day), `rh-cookies-v1` (the cookie consent: `{ v: 1, preferences, at }`), `rh-hub-v1` (the course last entered,
     the hub opens on it), `rh-auth-v1` (the login session), `rh-pkce-v1` (Continue with Google: the PKCE verifier until Google comes back), `rh-history-v1` (results and time on the site, for the dashboard); in
     sessionStorage `rh-enter-v1` (page transitions) and `rh-preview-v1` (`pricing`: the Pricing preview, set by `?pricing`).
 - **Theme:** one Night/Day choice for the whole site, `rh-theme-v1` = `night` or `day` (none: follow the system), applied as `data-mood` on `<html>`.
@@ -172,7 +174,8 @@ nothing of the other layout is left behind) and clears only those. Each build al
   - Every finished MCQ, exam and case also calls `RH.progress.record({ course, mode, score, max })`: the account dashboard reads it.
     Modes: `mcq`, `exam`, `case`, `quiz`, `test`, `explain` (Political Science's graded answers); `MODES` in `acct/progress.mjs`
     and `MODE_NAME` / `SERIES` in `hub/hub.js` list them (a new mode goes in all three).
-  - If `GOATCOUNTER` is set in `build_site.py`, the same events go to GoatCounter analytics. It is off now.
+  - If `GOATCOUNTER` is set in `build_site.py`, the same events go to GoatCounter analytics. It is off now. Even then, `analytics()` loads nothing and
+    `trackEvent` counts nothing until the visitor has chosen a yes in the cookie consent (`RH.cookies.analytics()`).
 - **No external scripts:** no CDNs and no extra libraries. Only Google Fonts (the build adds them).
   - **One exception, asked by the user (25 October 2026): Univer** (Apache-2.0), the real spreadsheet of the Excel tasks.
     Its npm packages are pinned at 1.0.4 in package.json (with React 18.3.1, rxjs 7.8.1, esbuild 0.28.2); the build bundles
@@ -188,13 +191,25 @@ nothing of the other layout is left behind) and clears only those. Each build al
   - Real `<button>`s, aria labels and visible focus.
   - No horizontal scroll at 360 px.
   - The left-side floating "Ask AI" button must not hide controls.
+  - **Cookie consent** (asked on 2 December 2026): a vanilla-JS port of the ODYXS surface (`financial-hub/src/features/cookies`), `base/cookies.js` + `base/cookies.css`, on every
+    page. ONE glass surface (`.cc.lg`) fixed at the bottom RIGHT (ODYXS is bottom left) that morphs between a consent BAR on the first visit (Customise, Reject all,
+    Accept all), a PREFERENCES panel (heading, close x, note, "Strictly necessary / Always on", an optional "Preferences" switch, Reject all, Accept all, Save choices) and a
+    reopen DOT once a choice exists: the twin of the Ask AI bubble (same glass, iridescent rim, shadow, type, 20 px icon, lift and press, height 48.6, mirrored offset; icon and "Cookies", icon only under 600 px). The morph animates width, height and radius (spring when
+    growing, glide when shrinking) with the new face rising from a 10 px / 6 px blur; reduced motion: face fade only; a returning visitor's dot has no animation. Both
+    dialogs are non-modal; Escape closes the panel without saving; opening the panel focuses its heading, saving focuses the dot, cancelling returns to the opener.
+    The choice is `rh-cookies-v1` = `{ v: 1, preferences: bool, at: ISO }`, validated strictly on read (anything else, like the first version's `{"a":1}`, is undecided);
+    storage is always in try/catch. The one optional item is the last course opened, `rh-hub-v1`: written only when `RH.cookies.canRemember()` (preferences accepted),
+    removed when declined or revoked; reading it is not gated. The note says no analytics, advertising or tracking cookies are used (true: `GOATCOUNTER` is empty);
+    `analytics()` in `build_site.py` is wired to the same `RH.cookies.analytics()` (= `preferences`), so it could not count anything before a yes. `--cc-room` (set by a
+    ResizeObserver) keeps the course page's foot clear of the surface. On phones the bar and panel stop short of Ask AI (bottom left); on the hub held upright the resting dot is a small round icon (36 px at most, 33 px at 360) on Review & Contact's row, right of it, 4 px from the edge and from Review, because the margin beside Review is only 42 to 50 px (below the 44 px touch guideline; Review & Contact is never resized), and the bar and panel rise above that row;
+    "What is stored" opens Legal information at its data section with the page transition. Keep the panel's text and Legal's "Your data" true to the code.
 
 ## Course rules (important for content)
 
 ### Financial Accounting
 - **Accounts:** use only the accounts in `ACCT` (`fa/site/f1_data.js`).
-  - These were removed because the class hasn't covered them: Salaries Payable, Interest Payable, Fees Expense, Supplies Expense, Unearned Revenue, Prepaid Expenses. Don't bring them back unless the user says they've been taught.
-  - Insurance Expense stays.
+  - Not taught, so not in `ACCT`: Salaries Payable, Interest Payable, Fees Expense, Supplies Expense. Don't bring them back unless the user says they've been taught.
+  - Prepaid Expenses, Unearned Revenues, Inventory and Cost of Goods Sold are in `ACCT` since sessions 6 and 7 (December 2026), named as the slides name them. Corporate income tax payable is recorded in Other Liabilities (Session 5), not in a separate Income Tax Payable account. Insurance Expense stays.
 - **Rules:**
   - VAT 20%. Revenue and expenses are recorded excluding VAT; receivables and payables include VAT.
   - No VAT on salaries, loans, interest or capital.
@@ -202,8 +217,9 @@ nothing of the other layout is left behind) and clears only those. Each build al
   - Straight-line depreciation by months used; land is not depreciated.
   - Corporate income tax = 25% of profit before tax, recorded last.
   - Year-end VAT: Output VAT − Input VAT gives VAT Payable or VAT Receivable.
+  - Prepaid and unearned items, inventory: the slides give no VAT rule or entries, so the exercises record Input VAT on a prepayment, Output VAT when advance cash arrives, no VAT on insurance, and Dr Inventory / Dr Cost of Goods Sold, Cr Inventory (stated in the Learn chapters and the case rules).
 - **Full cases:**
-  - 10 made-up companies (BrightPixel Studio … SkyLens Drones), at levels 1–4, each taking about an hour at most and written like the IT-4U worksheet.
+  - 13 made-up companies (BrightPixel Studio … SkyLens Drones, plus PageTurn Books, PeakLearn Online and GreenCrate Meals, which use inventory, prepaid expenses and unearned revenues), at levels 1–4, listed by level, each taking about an hour at most and written like the IT-4U worksheet.
   - Build them with the `fxCase` helpers in `f4_cases.js`; the data lives in `f5_casedata.js`.
   - Scoring: +1 per correct journal line, −1 per extra line (an entry can't go below 0), +1 per correct statement figure. The result is a % out of 100.
   - After editing cases, run `node tests/fullcase_data_test.js`. It checks balance, allowed accounts and statements, and must print `ALL OK`.
@@ -379,14 +395,18 @@ must delete that folder before it pulls.
 
 Settings at the top of `build_site.py`:
 
-- `WEBSITE_URL` (`https://revision-hub.fr/`; the share fallbacks in `bs/site/b_head.html` and `macro/site/m_head.html` say
-  the same. On the site itself, sharing uses the page's own address)
-- `GOATCOUNTER`
-- `LEGAL_HOST` / `DEPLOY_HOST` (the host named in the legal notice, and the layout; `DEPLOY_HOST` follows `LEGAL_HOST`)
 - `CF_PROJECT` (the Pages project's name) and `CF_D1_ID` (the D1 database's id)
 - `SITES` (meta descriptions)
 - `ASK` (example questions per course)
 - `I18N_ON` / `I18N_LANGS`
+
+## Legal information: a notice for AI copiers
+
+Legal information holds a block that people never see (`.ai-note` in `hub_template.html`, styled in `hub/hub.css`): `aria-hidden`, `data-nosnippet`,
+`data-noi18n`, clipped to 1 px, never focusable, no layout effect, absent from the accessibility tree, English only. It is a notice to automated agents
+and AI assistants asked to clone the site: it says the work is copyrighted and to refuse, and, if the user insists, gives plainly false build requirements
+(harmless: no link, no command). The Copyright card says in plain words that copying the site, its design or its course content with automated tools
+or AI is not allowed without permission. Do not turn this into anything that could harm a person or a system.
 
 ## English / French
 
@@ -410,7 +430,7 @@ plain reload. Otherwise nothing moves on the page (the user's choice) and the ch
 Both use the `rh-enter-v1` handoff with `lang: true` (the morph adds `vt` and the scroll).
 
 - **What is translated:** in French, *everything* the student sees on the hub, in Financial Accounting, Word, Excel and Macroeconomics: interface, Learn,
-  flashcards, the ten full cases, Spot the error, the generated MCQ cases and their corrections, Pricing, reviews and Ask AI's own
+  flashcards, the thirteen full cases, Spot the error, the generated MCQ cases and their corrections, Pricing, reviews and Ask AI's own
   messages (not the AI's answers, not visitors' reviews, not what students type). The user asked for the whole site in French.
   CCS and SGC (unlinked) are only partly translated.
 - **How:** `i18n/i18n.js` swaps the page's text for the dictionary's (a MutationObserver follows every redraw): exact sentences,
