@@ -10,13 +10,10 @@ In progress||En cours
 {0}/{1} parts||{0}/{1} parties
 Best score {0}%||Meilleur score {0}%
 Not started||Pas commencé
-Open||Ouvrir
 Continue||Continuer
 ← All cases||← Tous les cas
 All cases||Tous les cas
 Warm-up||Échauffement
-Standard||Intermédiaire
-Advanced||Avancé
 Exam level||Niveau examen
 Loan & interest||Emprunt et intérêts
 Fixed assets & depreciation||Immobilisations et amortissements
@@ -91,7 +88,6 @@ Your answer: this event needs no journal entry.||Ta réponse : cet événement n
 + Add a line||+ Ajouter une ligne
 Skip||Passer
 show answer||voir la réponse
-Submit||Valider
 Each line needs an account and one amount, in the debit or the credit column.||Chaque ligne a besoin d'un compte et d'un montant, dans la colonne débit ou crédit.
 Write the entry first, or choose “No entry needed”. You can also skip it to see the answer (0 points).||Écris d'abord l'écriture, ou choisis « Aucune écriture ». Tu peux aussi passer pour voir la réponse (0 point).
 Debits ({0}) and credits ({1}) don't balance. Check your entry, or press Submit again to hand it in as it is.||Les débits ({0}) et les crédits ({1}) ne s'équilibrent pas. Vérifie ton écriture, ou appuie à nouveau sur Valider pour la rendre telle quelle.

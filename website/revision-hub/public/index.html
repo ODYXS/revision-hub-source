@@ -51,27 +51,26 @@ html.rh-lang-in.rh-lang-go::after{animation-play-state:running}
    or pill (rh-vt-box) stretches to its new shape; plain text (rh-vt-txt, rh-vt-mid) keeps its letters, left or centred;
    words that are the same in both languages (rh-vt-same, the hub's title) stay whole: they soften and sharpen with the
    rest of the page, without fading. */
-::view-transition-group(*){animation-duration:1s;animation-timing-function:cubic-bezier(.45,0,.2,1)}
+::view-transition-group(*){animation-duration:1s;animation-timing-function:cubic-bezier(.78,0,.22,1)}   /* the box changes size mostly while its words cross-fade (30% to 70%), so it does not stretch to the new words' width before they show */
 ::view-transition-image-pair(root){animation:rh-vt-frost 1s cubic-bezier(.45,0,.2,1) both}
 ::view-transition-old(root){animation:rh-vt-swap-out 1s linear both}
 ::view-transition-new(root){animation:rh-vt-swap-in 1s linear both}
-::view-transition-old(*){animation:rh-vt-melt-out 1s linear both}
-::view-transition-new(*){animation:rh-vt-melt-in 1s linear both}
+::view-transition-old(*){animation:rh-vt-melt-out 1s linear both, rh-vt-frost 1s cubic-bezier(.45,0,.2,1) both}   /* the words fade on their own clock; the blur runs the page's own curve, so every part clears together */
+::view-transition-new(*){animation:rh-vt-melt-in 1s linear both, rh-vt-frost 1s cubic-bezier(.45,0,.2,1) both}
 ::view-transition-old(.rh-vt-same){animation:none;opacity:0}
-::view-transition-new(.rh-vt-same){animation:rh-vt-soften 1s linear both}
-::view-transition-old(.rh-vt-box){animation-name:rh-vt-box-out}
-::view-transition-new(.rh-vt-box){animation-name:rh-vt-box-in}
+::view-transition-new(.rh-vt-same){animation:rh-vt-frost 1s cubic-bezier(.45,0,.2,1) both}
+::view-transition-old(.rh-vt-box){animation-name:rh-vt-box-out, rh-vt-frost}
+::view-transition-new(.rh-vt-box){animation-name:rh-vt-box-in, rh-vt-frost}
 ::view-transition-old(.rh-vt-box),::view-transition-new(.rh-vt-box){block-size:100%}
 ::view-transition-old(.rh-vt-txt),::view-transition-new(.rh-vt-txt){block-size:100%;object-fit:none;object-position:left center}
 ::view-transition-old(.rh-vt-mid),::view-transition-new(.rh-vt-mid){block-size:100%;object-fit:none;object-position:center}
-@keyframes rh-vt-frost{50%{filter:blur(20px)}}
+@keyframes rh-vt-frost{50%{filter:blur(20px)}}   /* every picture reaches the same 20px at the half: the page, each text box and each glass bar, none stays sharper than the rest */
 @keyframes rh-vt-swap-out{0%,35%{opacity:1}65%,100%{opacity:0}}
 @keyframes rh-vt-swap-in{0%,35%{opacity:0}65%,100%{opacity:1}}
-@keyframes rh-vt-melt-out{0%{opacity:1;filter:blur(0)}25%{opacity:1}50%,100%{filter:blur(8px)}75%,100%{opacity:0}}
-@keyframes rh-vt-melt-in{0%,25%{opacity:0}0%,50%{filter:blur(8px)}75%,100%{opacity:1}100%{filter:blur(0)}}
-@keyframes rh-vt-soften{50%{filter:blur(8px)}}
-@keyframes rh-vt-box-out{0%,30%{opacity:1}70%,100%{opacity:0}0%{filter:blur(0)}50%,100%{filter:blur(4px)}}
-@keyframes rh-vt-box-in{0%,30%{opacity:0}70%,100%{opacity:1}0%,50%{filter:blur(4px)}100%{filter:blur(0)}}
+@keyframes rh-vt-melt-out{25%{opacity:1}75%,100%{opacity:0}}
+@keyframes rh-vt-melt-in{0%,25%{opacity:0}75%,100%{opacity:1}}
+@keyframes rh-vt-box-out{0%,30%{opacity:1}70%,100%{opacity:0}}
+@keyframes rh-vt-box-in{0%,30%{opacity:0}70%,100%{opacity:1}}
 
 html.rh{
   --f-display:'Geist','Segoe UI',system-ui,sans-serif;
@@ -420,6 +419,8 @@ html.rh div.cc.lg[data-view="dot"]:has(.cc-dot:focus-visible){outline:2.5px soli
 /* the hub on a tablet or desktop: its middle column (the card, dock and Review & Contact) stays clear, the bar takes the free right side and stacks */
 @media (min-width:701px){
   html.rh:has(#down){--ck-w:max(300px,min(560px,calc(50% - 172px)))}
+  html.rh:has(#down):not(:has(.stage.phone)) div.cc.lg[data-view="dot"]{border-radius:23px}   /* the resting button is as high as Review & Contact (46 px); its width stays its content's */
+  html:has(#down):not(:has(.stage.phone)) .cc-dot{min-height:46px;height:46px;padding-block:0}
   html:has(#down) .cc-bar{grid-template-columns:minmax(0,1fr)}
   html:has(#down) .cc-bar .cc-actions{display:flex}
 }
@@ -719,15 +720,17 @@ html:has(.cc:not([data-view="dot"])) .rh-foot{--cc-pad:var(--cc-room,0px)}
       root.classList.add('rh-lang-vt');
       const optIn = vtOptIn(), hold = document.createElement('link');
       hold.rel = 'expect'; hold.href = '#rh-end'; hold.setAttribute('blocking', 'render'); document.head.append(hold);
-      const done = () => { vtUnname(); optIn.remove(); hold.remove(); root.classList.remove('rh-lang-vt'); };   // the next way out is a plain one
+      // ?lang= only carried the change: the address goes back to what it was, but only once the morph is over (a history change during a
+      // cross-document transition can cancel it, which happened when the page was fast to load, English)
+      const clean = () => { const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(history.state, '', u.href); } };
+      const done = () => { vtUnname(); optIn.remove(); hold.remove(); root.classList.remove('rh-lang-vt'); clean(); dispatchEvent(new Event('rh:fit')); };   // the next way out is a plain one
       addEventListener('pagereveal', e => {
         rescroll(arrival.scroll);
+        dispatchEvent(new Event('rh:fit-now'));   // pages that fit parts of themselves to their words (the hub's top bar) do it before the picture is taken
         if (!e.viewTransition) { done(); frostIn(); return; }   // the browser dropped it (too slow): the frost instead
         vtName(); vtSame();
         e.viewTransition.finished.finally(done);
       }, { once: true });
-      // ?lang= only carried the change: the address goes back to what it was
-      addEventListener('DOMContentLoaded', () => { const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(history.state, '', u.href); } }, { once: true });
     } else if (arrival.lang) frostIn();
     else {
       root.classList.add(arrival.to === 'hub' ? 'rh-returning' : 'rh-arrive');
@@ -1099,7 +1102,7 @@ html:has(.cc:not([data-view="dot"])) .rh-foot{--cc-pad:var(--cc-room,0px)}
       const face = surface.firstElementChild, initial = shown === null, same = shown === view;
       shown = view;
       if (!same) {   // the morph: size from the old shape to the new one on the one surface, then the new face rises
-        const running = surface.getAnimations();
+        const running = surface.getAnimations().filter(a => !(a instanceof CSSTransition));   // the dot's own colour transition is not a morph: counting it measured the new size as the old one, so closing jumped
         const from = running.length ? measure(surface) : shape;   // an interrupted morph continues from where it is
         running.forEach(a => a.cancel());
         const to = measure(surface); shape = to; reserve(to.h);
@@ -1273,6 +1276,10 @@ html[data-view]:not([data-view="hub"]) .back-main :is(.bm-l,.bm-s){opacity:0;tra
   .back-main .bm-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* still its full name */
   .back-main .bm-s{display:inline}
 }
+/* until hub.js has placed the room and mounted the controls (rh-placed) the bar and the stage do not show, so nothing jumps into
+   place on a slow load; if the script never gets there, they show after 3 s */
+html:not(.rh-placed) :is(.hubbar,.stage){visibility:hidden;animation:rh-unhide 0s 3s forwards}
+@keyframes rh-unhide{to{visibility:visible}}
 /* the three docks stand on their own; on phones .hubbar gathers them into one capsule */
 .hubbar{display:contents}
 .hubbar::before{content:none}
@@ -1400,6 +1407,8 @@ html[data-view]:not([data-view="hub"]) .back-main :is(.bm-l,.bm-s){opacity:0;tra
   transition:opacity var(--dur-2) var(--ease) calc(var(--k,0) * 35ms), translate var(--dur-3) var(--ease) calc(var(--k,0) * 35ms), scale var(--dur-3) var(--ease) calc(var(--k,0) * 35ms)}
 :is([data-view="more"] #more,[data-view="pricing"] #pricing,[data-view="about"] #about,[data-view="account"] #account,[data-view="software"] #software,[data-view="legal"] #legal) [data-anim]{opacity:1;translate:0 0;scale:1;
   transition:opacity var(--dur-3) var(--ease) calc(.5s + var(--i,0) * 70ms), translate var(--dur-4) var(--spring) calc(.5s + var(--i,0) * 70ms), scale var(--dur-4) var(--spring) calc(.5s + var(--i,0) * 70ms)}
+/* rims nothing shows (see restRims in hub.js): a view's own once hidden, the room's once a view covers it */
+.more.rest .irid::before,.more.rest .irid::after,.rh-away .stage .irid::before,.rh-away .stage .irid::after{animation-play-state:paused}
 .reviews-slot{width:100%;display:flex;flex-direction:column;align-items:center}
 /* the old hub's three notes: one quiet row, no glass of its own */
 .hub-notes{list-style:none;margin:0;padding:0;width:min(980px,100%);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-4)}
@@ -1725,7 +1734,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="8da5a64b3ef7">
+<script data-i18n data-ver="b3081ff26217" data-parts="core">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -1747,13 +1756,16 @@ html.i18n-wait body{visibility:hidden}
   /* for text the page draws itself (the hub's cards are painted in WebGL): uiT(english) gives the shown text */
   window.uiT = s => s;
 
-  /* the dictionary, kept in localStorage for this build */
-  const dictKey = l => `ui-dict-${l}-${VER}`;
-  const cachedDict = l => { try { return JSON.parse(localStorage.getItem(dictKey(l))); } catch (e) { return null; } };
-  const fetchDict = l => fetch(`i18n/${l}.json?v=${VER}`).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
-    try { Object.keys(localStorage).filter(k => k.startsWith('ui-dict-')).forEach(k => localStorage.removeItem(k)); localStorage.setItem(dictKey(l), JSON.stringify(d)); } catch (e) {}
+  /* the dictionary, in parts (core + this page's course, i18n/<lang>-<part>.json), each kept in localStorage for this build */
+  const PARTS = (document.currentScript && document.currentScript.dataset.parts || 'core').split(',');
+  const dictKey = (l, p) => `ui-dict-${l}-${p}-${VER}`;
+  const cachedPart = (l, p) => { try { return JSON.parse(localStorage.getItem(dictKey(l, p))); } catch (e) { return null; } };
+  const cachedDict = l => { const ds = PARTS.map(p => cachedPart(l, p)); return ds.every(Boolean) ? Object.assign({}, ...ds) : null; };
+  const fetchPart = (l, p) => fetch(`i18n/${l}-${p}.json?v=${VER}`).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+    try { Object.keys(localStorage).filter(k => k.startsWith('ui-dict-') && !k.endsWith('-' + VER)).forEach(k => localStorage.removeItem(k)); localStorage.setItem(dictKey(l, p), JSON.stringify(d)); } catch (e) {}
     return d;
   });
+  const fetchDict = l => Promise.all(PARTS.map(p => cachedPart(l, p) || fetchPart(l, p))).then(ds => Object.assign({}, ...ds));
   /* the English / French switch (RH.mountLangControl, base/base.js) fetches the dictionary while the page lifts away,
      so the page comes back already translated */
   window.i18nLoad = l => l === 'en' || cachedDict(l) ? Promise.resolve() : fetchDict(l).catch(() => {});
@@ -1911,7 +1923,7 @@ html.i18n-wait body{visibility:hidden}
         <a class="pill lg" href="mailto:support@revision-hub.fr" title="support@revision-hub.fr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email</span></a>
         <a class="pill lg" href="https://www.instagram.com/zadig.cln/" target="_blank" rel="noopener noreferrer" title="@zadig.cln"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Instagram</span></a>
       </nav>
-      <p class="updated">Last updated 2 December 2026</p>
+      <p class="updated">Last updated 3 December 2026</p>
     </footer>
     <div class="legal-foot" data-anim>
       <p class="official">A student project to help with revision. Not an official EDHEC website.</p>
@@ -2639,10 +2651,18 @@ void main(){
   const PANES = { more, pricing, about, account, software, legal };
   const backMain = $('backMain');   // the top-left pill: Back to Main in the room, Back inside a view (html[data-view], hub.css)
   const OPENER = { more: 'down', pricing: 'down', about: 'aboutLink', account: 'accountLink', software: 'enterBtn', legal: 'down' };   // where focus goes back to
+  // the rims' hue spin (main-thread style work) is paused for what nothing shows: a view's once it has gone hidden (.85 s) and the
+  // room's once a view covers it; any change of view resumes them at once, from where they stopped
+  let restT = 0;
+  function restRims() {
+    clearTimeout(restT); root.classList.remove('rh-away'); for (const k in PANES) PANES[k].classList.remove('rest');
+    restT = setTimeout(() => { const v = root.dataset.view; for (const k in PANES) PANES[k].classList.toggle('rest', k !== v); root.classList.toggle('rh-away', v !== 'hub'); }, 1500);
+  }
   function showView(v, instant) {
     const was = root.dataset.view;
     if (was === v) return;
     root.dataset.view = v;
+    restRims();
     const away = v !== 'hub';
     stage.inert = away;
     for (const k in PANES) PANES[k].inert = k !== v;
@@ -2664,6 +2684,8 @@ void main(){
     const anim = [...PANES[k].querySelectorAll('[data-anim]')];
     anim.forEach((el, i) => { el.style.setProperty('--i', i); el.style.setProperty('--k', anim.length - 1 - i); });
   }
+
+  restRims();
 
   // Enter course: the button squashes and bounces, an iridescent ring and droplets fly off, and a liquid
   // ring runs through the room from the click point; then the course opens.
@@ -3094,7 +3116,7 @@ void main(){
     // the middle of the top bar takes the width of Enter course too (the phones' capsule does in hub.css), dropping words
     // until its controls fit (.tight: Night / Day as icons, .tighter: Account and About too); when they never do, it keeps its own width
     const bar = document.querySelector('.topdock');
-    const fitBar = () => {
+    const fitNow = () => {
       bar.classList.remove('tight', 'tighter'); bar.style.width = '';
       if (capsule.matches || !G) return;
       bar.style.width = (G.Wb - 2 * G.bp) + 'px';
@@ -3106,6 +3128,10 @@ void main(){
       for (const c of ['tight', 'tighter']) { if (!over()) break; bar.classList.add(c); }
       if (over()) { bar.classList.remove('tight', 'tighter'); bar.style.width = ''; }
     };
+    // not while the language morph plays (a change of class then cancelled the morph in English, whose page loads first); base.js asks for one fit
+    // (rh:fit-now) just before the morph takes its picture, so the new bar is already the right one, and again (rh:fit) when it ends
+    const fitBar = () => { if (!root.classList.contains('rh-lang-vt')) fitNow(); };
+    addEventListener('rh:fit-now', fitNow);
     if (window.ResizeObserver) { const ro = new ResizeObserver(() => requestAnimationFrame(fitBar)); [...bar.children].forEach(k => ro.observe(k)); }
     addEventListener('resize', () => setTimeout(fitBar, 160)); capsule.addEventListener('change', fitBar); fitBar();   // after place() (120 ms)
     // again once the fonts and the translation are in: the words' widths change then
@@ -3182,6 +3208,7 @@ void main(){
   fontsIn.then(() => { if (ready) { buildAtlases(); wake(); } });
   // the French dictionary can arrive after the first paint
   addEventListener('i18n:ready', () => { if (ready) { buildAtlases(); wake(); } });
+  root.classList.add('rh-placed');   // geometry and controls are in: the bar and the stage show (hub.css)
   // the veil (head script, hub.css) lifts once the fonts and the translation are in, the top bar is fitted again and
   // the room has drawn its first frame with the cards; the head script's own timer lifts it after 1.2 s at most
   if (window.rhUnveil) {

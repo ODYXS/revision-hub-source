@@ -1,7 +1,7 @@
 // Ask AI: POST /api/ask  →  answers a revision question with Gemini, or Groq when Gemini fails. The host's own function
 // calls ask(request, env) (host/cloudflare/api/ask.mjs, host/netlify/ask.mjs). env holds GEMINI_API_KEY and GROQ_API_KEY,
 // secrets set on the host and never in the site files, and the optional GEMINI_MODEL and GROQ_MODEL (the call itself: groq.mjs).
-import { KB, ACCOUNTS, FR_ACCOUNTS } from './kb.mjs';
+import { KB, ACCOUNTS, FR_KEYS } from './kb.mjs';
 import { chat, fail, foreign, json } from './groq.mjs';
 
 const MAX_Q = 500, MAX_HIST = 4, MAX_HIST_LEN = 900, CONTEXT_CHARS = 3400, TOP_K = 5;
@@ -51,35 +51,45 @@ const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '
 const stem = w => w.length > 4 && w.endsWith('ies') ? w.slice(0, -3) + 'y' : w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w;
 const words = s => norm(s).split(/[^a-z0-9%]+/).filter(w => w.length > 1 && !STOP.has(w));
 const toks = s => words(s).map(stem);
-function index(course) {
-  const docs = KB[course].map(d => { const tf = new Map(); toks(d.x).forEach(w => tf.set(w, (tf.get(w) || 0) + 1)); return { d, tf, title: new Set(toks(d.t)), len: d.x.length }; });
-  const df = new Map(); docs.forEach(o => new Set([...o.tf.keys(), ...o.title]).forEach(w => df.set(w, (df.get(w) || 0) + 1)));
-  return { docs, df, N: docs.length };
+// end of the tokeniser: ask/kb_build.js runs the lines from STOP to here to build the index, so both read words alike
+// The index is built at build time (kb_build.js): KB[course] holds its notes as "title\ttext" lines (no title: the one
+// before) and an inverted index of "\nterm postings" lines, a posting being the note's number as a base-36 gap from the
+// previous one, then ".code" unless the code is 2 (code = 2 × the term's count in the text, + 1 if it is in the title).
+// A course's notes are split on its first question, so starting the function costs no work.
+const NOTES = {};
+function courseNotes(course) {
+  let t = '';
+  return NOTES[course] ||= KB[course].notes.split('\n').map(l => { const i = l.indexOf('\t'); t = l.slice(0, i) || t; return { t, x: l.slice(i + 1) }; });
 }
-// built once when the function loads: on Cloudflare that is start-up time, not the 10 ms of CPU a free request may use
-const INDEX = Object.fromEntries(Object.keys(KB).map(c => [c, index(c)]));
 function queryTerms(course, text) {
   let q = norm(text);
-  if (course === 'fa') FR_ACCOUNTS.forEach(([en, fr]) => { const f = norm(fr).replace(/\(.*?\)/g, '').trim(); if (f && q.includes(f)) q += ' ' + en; });
+  if (course === 'fa') FR_KEYS.forEach(([en, f]) => { if (q.includes(f)) q += ' ' + en; });
   let extra = words(q).map(w => SYN[w]).filter(Boolean).join(' ');
   if (/\bwhich\b/.test(q) && /\bthat\b/.test(q) || /\bwho\b/.test(q) && /\bwhom\b/.test(q) || /\bwhose\b/.test(q)) extra += ' relative clause';
   return [...new Set(toks(q + ' ' + extra))];
 }
+// TF-IDF with a title bonus; each note's terms add up in the question's term order
 function retrieve(course, text) {
-  const { docs, df, N } = INDEX[course], terms = queryTerms(course, text);
+  const terms = queryTerms(course, text);
   if (!terms.length) return [];
-  const scored = docs.map(o => {
-    let s = 0;
-    for (const w of terms) {
-      const n = df.get(w); if (!n) continue;
-      const idf = Math.log(1 + N / n), tf = o.tf.get(w) || 0;
-      if (tf) s += idf * (1 + Math.log(tf)) / Math.sqrt(1 + o.len / 600);
-      if (o.title.has(w)) s += idf * 0.8;
+  const docs = courseNotes(course), ix = KB[course].index, N = docs.length, score = new Float64Array(N);
+  for (const w of terms) {
+    const a = ix.indexOf('\n' + w + ' '); if (a < 0) continue;
+    const list = ix.slice(a + w.length + 2, ix.indexOf('\n', a + 1)).split(',');
+    const idf = Math.log(1 + N / list.length);
+    let i = 0;
+    for (const p of list) {
+      const dot = p.indexOf('.'), code = dot < 0 ? 2 : parseInt(p.slice(dot + 1), 36), tf = code >> 1;
+      i += parseInt(dot < 0 ? p : p.slice(0, dot), 36);
+      if (tf) score[i] += idf * (1 + Math.log(tf)) / Math.sqrt(1 + docs[i].x.length / 600);
+      if (code & 1) score[i] += idf * 0.8;
     }
-    return [s, o.d];
-  }).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]);
+  }
+  const scored = [];
+  for (let i = 0; i < N; i++) if (score[i] > 0) scored.push(i);
+  scored.sort((a, b) => score[b] - score[a]);
   const out = []; let used = 0;
-  for (const [, d] of scored) { if (out.length >= TOP_K) break; if (used + d.x.length > CONTEXT_CHARS && out.length) continue; out.push(d); used += d.x.length; }
+  for (const i of scored) { const d = docs[i]; if (out.length >= TOP_K) break; if (used + d.x.length > CONTEXT_CHARS && out.length) continue; out.push(d); used += d.x.length; }
   return out;
 }
 

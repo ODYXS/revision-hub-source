@@ -17,7 +17,6 @@ points at most; the score gives your TOSA level||points au maximum ; le score do
 Once you validate an answer, you cannot come back to it. Corrections come at the end.||Une fois une réponse validée, tu ne peux plus y revenir. Les corrections arrivent à la fin.
 Once you validate an answer, you cannot come back to it. Press Finish whenever you want to see your score.||Une fois une réponse validée, tu ne peux plus y revenir. Appuie sur Terminer quand tu veux voir ton score.
 The real test is taken on a computer: the tasks are easier with a mouse and a keyboard.||Le vrai test se passe sur ordinateur : les tâches sont plus faciles avec une souris et un clavier.
-best||meilleur score
 last time||la dernière fois
 See the last corrections||Voir les dernières corrections
 
@@ -38,7 +37,6 @@ Validate||Valider
 Skip||Passer
 End the test||Terminer le test
 Finish||Terminer
-Next question||Question suivante
 Answered: {0}||Répondues : {0}
 Right: {0}||Justes : {0}
 Reset the exercise||Réinitialiser l'exercice

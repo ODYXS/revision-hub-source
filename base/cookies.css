@@ -83,6 +83,8 @@ html.rh div.cc.lg[data-view="dot"]:has(.cc-dot:focus-visible){outline:2.5px soli
 /* the hub on a tablet or desktop: its middle column (the card, dock and Review & Contact) stays clear, the bar takes the free right side and stacks */
 @media (min-width:701px){
   html.rh:has(#down){--ck-w:max(300px,min(560px,calc(50% - 172px)))}
+  html.rh:has(#down):not(:has(.stage.phone)) div.cc.lg[data-view="dot"]{border-radius:23px}   /* the resting button is as high as Review & Contact (46 px); its width stays its content's */
+  html:has(#down):not(:has(.stage.phone)) .cc-dot{min-height:46px;height:46px;padding-block:0}
   html:has(#down) .cc-bar{grid-template-columns:minmax(0,1fr)}
   html:has(#down) .cc-bar .cc-actions{display:flex}
 }

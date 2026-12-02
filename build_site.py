@@ -151,10 +151,14 @@ PACKAGE_JSON = '''{
 I18N_LANGS = ['fr']   # dictionaries in i18n/out/ (also ready: es it ko zh nl tr ar)
 I18N_VER = '1'   # the dictionaries' version (the pages fetch and keep them under it): build() sets it from their content
 I18N_ON = True   # English / French switch on every page (French dictionary in i18n/out/fr.json)
-def i18n_block():
+# a page loads the core dictionary plus its course's (i18n/fr-<part>.json): the files of i18n/fr/ by number, 10 core, 20-60 fa, 70-73 bs, 80 macro, 85 pol
+I18N_PAGE_PART = {'accounting.html': 'fa', 'word.html': 'bs', 'excel.html': 'bs', 'macro.html': 'macro', 'polsci.html': 'pol'}
+def i18n_part(name): return 'core' if name < '20' else 'fa' if name < '70' else 'bs' if name < '80' else 'macro' if name < '85' else 'pol'
+def i18n_block(page=''):
     if not I18N_ON: return ''
     css = (ROOT / 'i18n' / 'i18n.css').read_text(encoding='utf-8'); js = (ROOT / 'i18n' / 'i18n.js').read_text(encoding='utf-8')
-    return f'<style data-i18n>\n{css}</style>\n<script data-i18n data-ver="{I18N_VER}">\n{js}</script>\n'
+    parts = 'core,' + I18N_PAGE_PART[page] if page in I18N_PAGE_PART else 'core'
+    return f'<style data-i18n>\n{css}</style>\n<script data-i18n data-ver="{I18N_VER}" data-parts="{parts}">\n{js}</script>\n'
 def fb_block(mode, course):
     css = (ROOT / 'fb' / 'feedback.css').read_text(encoding='utf-8'); js = (ROOT / 'fb' / 'feedback.js').read_text(encoding='utf-8')
     return f'<style data-fb>\n{css}</style>\n<script data-fb data-mode="{mode}" data-course="{course}">\n{js}</script>\n'
@@ -221,15 +225,19 @@ def build():
             # the dictionary, split by area in i18n/<lang>/*.txt (merged in name order): one "english||translation" pair
             # per line; {0} {1}… stand for numbers and names; a line starting with '# ' (with a space) is a comment.
             # (i18n/out/ holds the 2025 interface-only dictionaries; they are no longer used.)
-            d = {}
+            d = {}; groups = {}   # groups: the areas each key is written in
             for part in sorted((ROOT / 'i18n' / lg).glob('*.txt')) if (ROOT / 'i18n' / lg).is_dir() else []:
                 for k, line in enumerate(part.read_text(encoding='utf-8').splitlines(), 1):
                     if not line.strip() or line.startswith('# ') or line.strip() == '#': continue   # '# ' starts a comment; #N/A… is text
                     en, _, tr = line.partition('||')
                     if not tr.strip(): raise SystemExit(f'{part.name}:{k}: no || between the English and the translation')
-                    d[en.strip()] = tr.strip()
+                    d[en.strip()] = tr.strip(); groups.setdefault(en.strip(), set()).add(i18n_part(part.name))
             dicts.append(json.dumps(d, ensure_ascii=False, separators=(',', ':')))
-            (PUB / 'i18n' / f'{lg}.json').write_text(dicts[-1], encoding='utf-8')
+            (PUB / 'i18n' / f'{lg}.json').write_text(dicts[-1], encoding='utf-8')   # the whole dictionary (tests/french_ui_test.py reads it)
+            # one file per area, each key with its final value in the whole dictionary's order; a key written in several areas, and every pattern ({0} {1}…, which can match any page's text), goes to core
+            for g in ('core', 'fa', 'bs', 'macro', 'pol'):
+                dicts.append(json.dumps({k: v for k, v in d.items() if (next(iter(groups[k])) if len(groups[k]) == 1 and not re.search(r'\{\d\}', k) else 'core') == g}, ensure_ascii=False, separators=(',', ':')))
+                (PUB / 'i18n' / f'{lg}-{g}.json').write_text(dicts[-1], encoding='utf-8')
         # a version from the content, not the time: a rebuild with the same dictionaries writes the same pages, so committing
         # it starts no Cloudflare deploy; a changed dictionary gets a new version, which browsers fetch again
         global I18N_VER; I18N_VER = hashlib.sha1(''.join(dicts).encode('utf-8')).hexdigest()[:12]
@@ -255,7 +263,7 @@ def build():
                 f'<meta name="description" content="{desc}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">'
                 f'<link rel="icon" href="{icon(color, letter)}">'
                 '<style>@media (max-width:400px){#themeBtn{font-size:0!important;padding:5px 9px!important;line-height:1}#themeBtn::before{content:"\\25D0";font-size:.95rem}}</style>')
-        page = '<!doctype html>\n' + html_tag(out) + '\n<head>\n' + meta + base_block(out) + analytics() + '\n' + headpart + i18n_block() + '</head>\n<body>\n' + body + '<script data-site>\n' + code + '</script>\n' + (ask_block(out) + fb_block('site', ASK[out][0]) if out in ASK else '') + END + '</body>\n</html>\n'
+        page = '<!doctype html>\n' + html_tag(out) + '\n<head>\n' + meta + base_block(out) + analytics() + '\n' + headpart + i18n_block(out) + '</head>\n<body>\n' + body + '<script data-site>\n' + code + '</script>\n' + (ask_block(out) + fb_block('site', ASK[out][0]) if out in ASK else '') + END + '</body>\n</html>\n'
         (PUB / out).write_text(page, encoding='utf-8', newline='\n')
     today = datetime.date.today()
     hub = (ROOT / 'hub_template.html').read_text(encoding='utf-8')

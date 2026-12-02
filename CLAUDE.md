@@ -194,7 +194,7 @@ nothing of the other layout is left behind) and clears only those. Each build al
   - **Cookie consent** (asked on 2 December 2026): a vanilla-JS port of the ODYXS surface (`financial-hub/src/features/cookies`), `base/cookies.js` + `base/cookies.css`, on every
     page. ONE glass surface (`.cc.lg`) fixed at the bottom RIGHT (ODYXS is bottom left) that morphs between a consent BAR on the first visit (Customise, Reject all,
     Accept all), a PREFERENCES panel (heading, close x, note, "Strictly necessary / Always on", an optional "Preferences" switch, Reject all, Accept all, Save choices) and a
-    reopen DOT once a choice exists: the twin of the Ask AI bubble (same glass, iridescent rim, shadow, type, 20 px icon, lift and press, height 48.6, mirrored offset; icon and "Cookies", icon only under 600 px). The morph animates width, height and radius (spring when
+    reopen DOT once a choice exists: the twin of the Ask AI bubble (same glass, iridescent rim, shadow, type, 20 px icon, lift and press, height 48.6, mirrored offset; icon and "Cookies", icon only under 600 px). The morph animates width, height and radius (spring when   On the desktop hub the dot is 46 px high, like Review & Contact (`cookies.css`). Closing the panel: the morph's start shape ignores CSS transitions (`CSSTransition`), or the dot's own colour change was read as a running morph and the close snapped.
     growing, glide when shrinking) with the new face rising from a 10 px / 6 px blur; reduced motion: face fade only; a returning visitor's dot has no animation. Both
     dialogs are non-modal; Escape closes the panel without saving; opening the panel focuses its heading, saving focuses the dot, cancelling returns to the opener.
     The choice is `rh-cookies-v1` = `{ v: 1, preferences: bool, at: ISO }`, validated strictly on read (anything else, like the first version's `{"a":1}`, is undecided);
@@ -243,8 +243,8 @@ notation (C₀, c, s, Yd, APC, APS, Y_R, k = 1 / (1 − c)); chapter 1 of the co
   Never `process.env` in a shared module.
 - **`DEPLOY_HOST`** in `build_site.py` (it follows `LEGAL_HOST`) picks the layout. Remove `host/netlify/` and the Netlify
   branch of the build and dev server once the site runs on Cloudflare.
-- **Free-plan CPU:** a Cloudflare Function may use 10 ms of CPU per request. Ask AI builds its search index when the module
-  loads (start-up, about 20 ms), so a question takes under 1 ms; keep heavy work out of the request path.
+- **Free-plan CPU:** a Cloudflare Function may use 10 ms of CPU per request. Ask AI's search index is built at build time by
+  `ask/kb_build.js` (an inverted index in `kb.mjs`), so module start-up is about 11 ms and a question takes under 1 ms; keep heavy work out of the request path.
 
 ### Storage: D1 on Cloudflare (Netlify Blobs on Netlify)
 - **One D1 database,** `revision-hub`, bound as `DB`; its id is `CF_D1_ID` in `build_site.py`, written into `wrangler.toml`.
@@ -422,6 +422,11 @@ plain reload. Otherwise nothing moves on the page (the user's choice) and the ch
   `::view-transition-*`). Words that are the same in both languages (the hub's title) blur and sharpen
   with the page without fading (until 1 November they stayed sharp; the user wanted them blurred too). The opt-in (`@view-transition`) exists only
   during a language change: the course transitions keep their own movement.
+  (3 December 2026) Every picture of the morph (the page, each text box, each glass bar) takes the same blur, 20 px at the half, on
+  the same curve (`rh-vt-frost`), so nothing stays sharper or clears sooner; the boxes change size mostly while their words cross-fade
+  (group easing `cubic-bezier(.78,0,.22,1)`). `base.js` cleans `?lang=` from the address only when the morph has ended, and the
+  hub's top bar is fitted (`rh:fit-now`) just before the picture is taken and not while it plays (`fitBar` in `hub.js`): a class
+  change at that moment cancelled the morph in English, whose page loads first, so French to English played no animation.
 - **The frost** elsewhere (Firefox): the page blurs into a deep frost of the room colour (70%, so the titles' shapes do not jump
   when the language changes) while the dictionary loads (`window.i18nLoad`), reloads under it, and the frost holds until the
   new page is drawn (load and fonts, at most 1.5 s) before it clears (a backdrop blur on `html::after`, `.rh-lang-out`,
@@ -444,6 +449,11 @@ Both use the `rh-enter-v1` handoff with `lang: true` (the morph adds `vt` and th
 - **Dictionary:** `i18n/fr/*.txt`, one `english||français` pair per line, merged in name order by the build into
   `public/i18n/fr.json` (10 core, 20 Learn, 30 flashcards, 40 full cases, 45 the cases' content, 50 Spot the error, 60 MCQ,
   70-73 Word and Excel, 80 Macroeconomics).
+  The build also splits it into parts, so a page loads only what it needs: `fr-core.json` (10 core, 12 shared: keys other pages
+  also show, and every `{0}` pattern), `fr-fa.json` (20-60 Accounting), `fr-bs.json` (70-73 Word and Excel), `fr-macro.json` (80) and
+  `fr-pol.json` (85); the hub, CCS and SGC load core only, and each page lists its parts in `data-parts` on the i18n script tag
+  (cached per part as `ui-dict-fr-<part>-<VER>`). A string that two areas show goes in `12_shared.txt`; patterns always live in
+  core. `fr.json` is still written whole (the French test fetches it).
   Keep amounts in the English format there (the page reformats them). Avoid loose patterns such as "{0} of {1}": a pattern matches
   whole texts, so a short one can grab an unrelated sentence.
 - **Adding or changing English text:** add its French line. `tests/french_ui_test.py` opens every hub, Accounting, Word, Excel

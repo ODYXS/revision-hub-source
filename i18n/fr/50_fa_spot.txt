@@ -7,13 +7,10 @@ Proposed entry||Écriture proposée
 Proposed entry (red = wrong lines)||Écriture proposée (en rouge, les lignes fausses)
 Contains an error||Contient une erreur
 Right.||Juste.
-Not quite.||Pas tout à fait.
 The entry is correct:||L'écriture est juste :
 The error:||L'erreur :
 Correct entry (green = fixed lines)||Écriture correcte (en vert, les lignes corrigées)
 Next case||Cas suivant
-See results||Voir les résultats
-result||résultat
 Best round: {0} / {1}||Meilleure série : {0} / {1}
 Write entries in a full case||M'exercer sur un cas complet
 To review||À revoir
@@ -25,10 +22,8 @@ Hide calculator||Masquer la calculatrice
 Close calculator||Fermer la calculatrice
 Calculation (you can type it)||Calcul (tu peux le taper)
 Calculate (Enter)||Calculer (Entrée)
-Clear||Effacer
 Del||Suppr
 Delete last character||Supprimer le dernier caractère
-Error||Erreur
 Recent · tap to reuse||Récents · touche pour réutiliser
 Reuse this result||Réutiliser ce résultat
 Add {0}% VAT (VAT excl. → VAT incl.)||Ajouter {0}% de TVA (HT → TTC)

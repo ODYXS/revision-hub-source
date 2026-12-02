@@ -39,7 +39,6 @@ GDP, the production approach||Le PIB, l'optique de la production
 Add up the value added of every firm. Value added = output sold − the inputs bought from other firms (intermediate consumption). This avoids counting the same value twice.||Additionner la valeur ajoutée de chaque entreprise. Valeur ajoutée = production vendue − intrants achetés aux autres entreprises (consommations intermédiaires). On évite ainsi de compter deux fois la même valeur.
 Value added||Valeur ajoutée
 VA = output − intermediate consumption||VA = production − consommations intermédiaires
-GDP||PIB
 GDP = Σ value added||PIB = Σ valeurs ajoutées
 Worked example: from gold to jewellery||Exemple : de l'or aux bijoux
 A mining company extracts gold, buys no inputs, and sells it to a jeweller for €100,000.||Une société minière extrait de l'or, n'achète aucun intrant, et le vend 100 000 € à un bijoutier.
@@ -136,7 +135,6 @@ Saving rate||Taux d'épargne
 Switzerland||Suisse
 Sweden||Suède
 Netherlands||Pays-Bas
-France||France
 Germany||Allemagne
 South Korea||Corée du Sud
 Canada||Canada
@@ -222,7 +220,6 @@ GDP per capita and PPP||Le PIB par habitant et la PPA
 GDP per capita is GDP divided by the population. It is better than GDP for comparing development and countries of different sizes, but it is only an average: it hides inequality, and it does not measure quality of life.||Le PIB par habitant est le PIB divisé par la population. Il est meilleur que le PIB pour comparer le développement et des pays de tailles différentes, mais ce n'est qu'une moyenne : il cache les inégalités, et il ne mesure pas la qualité de vie.
 To compare the GDP of several countries, they must be converted into one unit using a purchasing power parity (PPP) rate: the ratio of the money each country needs to buy the same basket of goods. PPP removes exchange-rate swings and takes the cost of living into account.||Pour comparer le PIB de plusieurs pays, il faut les convertir dans une même unité avec un taux de parité de pouvoir d'achat (PPA) : le rapport entre les sommes d'argent dont chaque pays a besoin pour acheter le même panier de biens. La PPA élimine les variations des taux de change et tient compte du coût de la vie.
 PPP figures are often given in international dollars (int-$): an imaginary currency with the same purchasing power everywhere. The Big Mac index of The Economist is a well-known example.||Les chiffres en PPA sont souvent donnés en dollars internationaux (int-$) : une monnaie imaginaire qui a le même pouvoir d'achat partout. L'indice Big Mac du magazine The Economist en est un exemple connu.
-GDP per capita||PIB par habitant
 GDP per capita = GDP / population||PIB par habitant = PIB / population
 The limits of GDP||Les limites du PIB
 GDP is not always a good indicator. It does not count, or only partly counts:||Le PIB n'est pas toujours un bon indicateur. Il ne compte pas, ou seulement en partie :
@@ -672,7 +669,6 @@ Business Economics||Économie d'entreprise
 Overview||Vue d'ensemble
 MCQ||QCM
 Business Economics, chapters 2 to 4: how economic activity is measured, what drives consumption, saving and investment, and where growth comes from.||Économie d'entreprise, chapitres 2 à 4 : comment on mesure l'activité économique, ce qui guide la consommation, l'épargne et l'investissement, et d'où vient la croissance.
-Start learning||Commencer
 Take an MCQ||Faire un QCM
 flashcards known||fiches sues
 The three chapters||Les trois chapitres
@@ -686,7 +682,6 @@ Built from the EDHEC BBA course slides (2026/2027). A student project to help wi
 Chapters||Chapitres
 Next chapter||Chapitre suivant
 Practise with the flashcards||S'entraîner avec les fiches
-Deck||Paquet
 All chapters||Tous les chapitres
 Tap to see the answer||Touche pour voir la réponse
 Known: {0} / {1}||Sues : {0} / {1}
@@ -696,24 +691,16 @@ Pick the chapters and the number of questions. You see every question on one pag
 {0} questions||{0} questions
 Start the MCQ||Commencer le QCM
 Your best score: {0}%||Ton meilleur score : {0} %
-Right||Juste
-Not answered||Sans réponse
-Wrong||Faux
-Some questions have no answer. Submit anyway?||Certaines questions n'ont pas de réponse. Valider quand même ?
 {0} / {1} answered||{0} / {1} répondues
 {0}% right. Read the reason under each question.||{0} % de bonnes réponses. Lis l'explication sous chaque question.
-New MCQ||Nouveau QCM
 Each case is a small economy with new numbers every time. Answer with a number or a choice, then check: every answer shows its working.||Chaque cas est une petite économie avec de nouveaux chiffres à chaque fois. Réponds par un nombre ou un choix, puis vérifie : chaque réponse montre son calcul.
 Best: {0}%||Meilleur : {0} %
 All cases||Tous les cas
 Not quite||Pas tout à fait
-Answer:||Réponse :
 Check my answers||Vérifier mes réponses
 Every answer is right.||Toutes les réponses sont justes.
 Read the working under each answer, then try new numbers.||Lis le calcul sous chaque réponse, puis essaie de nouveaux chiffres.
 New numbers||Nouveaux chiffres
-How does the Keynesian multiplier work?||Comment fonctionne le multiplicateur keynésien ?
-Why is the APC falling when income rises?||Pourquoi la PMC baisse-t-elle quand le revenu augmente ?
 
 # ---------- the cases: amounts, units ----------
 €{0} bn||{0} Md€
@@ -851,11 +838,8 @@ GDP this year||PIB cette année
 GDP last year||PIB l'an dernier
 Income earned abroad by national factors||Revenus gagnés à l'étranger par les facteurs nationaux
 Income earned in the country by foreign factors||Revenus gagnés dans le pays par les facteurs étrangers
-Population||Population
 Quarterly GDP growth||Croissance trimestrielle du PIB
 Compared with GDP, GNP is…||Par rapport au PIB, le PNB est…
-higher||plus élevé
-lower||plus faible
 equal||égal
 Growth rate of GDP over the year||Taux de croissance du PIB sur l'année
 Over the last three quarters, the economy is in…||Sur les trois derniers trimestres, l'économie connaît…
@@ -973,20 +957,8 @@ Try a case||Essayer un cas
 Erase your progress on this device?||Effacer ta progression sur cet appareil ?
 Erase||Effacer
 Reset progress||Réinitialiser la progression
-Test yourself||Teste-toi
-Questions from the course, mixed at random. Answer them in any order on one page, then see your score and the reason for every answer.||Des questions du cours, mélangées au hasard. Réponds dans l'ordre que tu veux sur une seule page, puis découvre ton score et l'explication de chaque réponse.
-Length||Longueur
 about {0} min||environ {0} min
 Start: {0} questions||Commencer : {0} questions
-your best score||ton meilleur score
-your last score||ton dernier score
-MCQs finished||QCM terminés
-Leave this MCQ||Quitter ce QCM
-Very good. Read the reasons to lock it in.||Très bien. Lis les explications pour bien retenir.
-Good start. Read the reasons under the questions you missed.||Bon début. Lis les explications sous les questions ratées.
-Keep going: read the reasons, then go back to Learn.||Continue : lis les explications, puis retourne à Apprendre.
-Show only my mistakes||Voir seulement mes erreurs
-Show every question||Voir toutes les questions
 Each case is a small economy with a new story and new numbers every time. Answer with a number or a choice, then check: every answer shows its working.||Chaque cas est une petite économie avec une nouvelle histoire et de nouveaux chiffres à chaque fois. Réponds par un nombre ou un choix, puis vérifie : chaque réponse montre son calcul.
 Read the working under each answer, then try a new version.||Lis le calcul sous chaque réponse, puis essaie une nouvelle version.
 New version||Nouvelle version
@@ -998,7 +970,6 @@ Inflation and money||Inflation et monnaie
 What inflation is and how it is measured, what it costs, its four causes, and its trade-off with unemployment.||Ce qu'est l'inflation et comment on la mesure, ce qu'elle coûte, ses quatre causes, et son arbitrage avec le chômage.
 Why study inflation?||Pourquoi étudier l'inflation ?
 From 1970 to 2020, prices in the United States rose many times over:||De 1970 à 2020, les prix aux États-Unis ont été multipliés plusieurs fois :
-Price||Prix
 The daily New York Times||Le New York Times quotidien
 Median price of a house sold||Prix médian d'une maison vendue
 Average hourly pay of production workers||Salaire horaire moyen des ouvriers de production
@@ -1191,7 +1162,6 @@ the variable interest rate||le taux d'intérêt variable
 M is the money supply, V the velocity of money, P the price level and Y output.||M est la masse monétaire, V la vitesse de circulation de la monnaie, P le niveau des prix et Y la production.
 With V and Y fixed, the money supply rises by 10%. The price level…||Avec V et Y fixes, la masse monétaire augmente de 10%. Le niveau des prix…
 rises by 10%||augmente de 10%
-stays the same||ne change pas
 falls by 10%||baisse de 10%
 rises by 1%||augmente de 1%
 With V and Y fixed, any change in M leads to a proportionate change in P.||Avec V et Y fixes, toute variation de M entraîne une variation proportionnelle de P.
@@ -1367,7 +1337,6 @@ Money supply that would keep prices stable if output grew by {0}% instead||Masse
 With V and P fixed, M must grow like Y: M = PY / V = {0}.||Avec V et P fixes, M doit augmenter comme Y : M = PY / V = {0}.
 With V and Y fixed, after a rise in the money supply, the price level…||Avec V et Y fixes, après une hausse de la masse monétaire, le niveau des prix…
 rises in the same proportion||augmente dans la même proportion
-falls||baisse
 rises twice as fast||augmente deux fois plus vite
 MV = PY: with V and Y fixed, any change in M leads to a proportionate change in P.||MV = PY : avec V et Y fixes, toute variation de M entraîne une variation proportionnelle de P.
 raise the required reserves or its interest rate||relever les réserves obligatoires ou son taux d'intérêt
@@ -1404,7 +1373,6 @@ Year 1||Année 1
 Year 2||Année 2
 Year 3||Année 3
 Year 4||Année 4
-Unemployment||Chômage
 From year 1 to year 4, as unemployment fell, inflation…||De l'année 1 à l'année 4, pendant que le chômage baissait, l'inflation…
 rose, as the Phillips curve shows||a monté, comme le montre la courbe de Phillips
 fell||a baissé
@@ -1452,7 +1420,6 @@ The working-age population and the labor force||La population en âge de travail
 The population is divided into two groups: the working-age population, which is the number of people aged 16 years and older who are not in jail or hospital, and people too young to work (under 16 years of age) or unable to work.||La population se divise en deux groupes : la population en âge de travailler, c'est-à-dire les personnes de 16 ans et plus qui ne sont ni en prison ni à l'hôpital, et les personnes trop jeunes pour travailler (moins de 16 ans) ou incapables de travailler.
 The working-age population is divided into two groups: people in the labor force, who are employed or unemployed (looking for a job), and people not in the labor force: students, retired people and people not seeking work.||La population en âge de travailler se divise en deux groupes : les personnes dans la population active, qui sont en emploi ou au chômage (à la recherche d'un emploi), et les personnes hors de la population active : étudiants, retraités et personnes qui ne cherchent pas d'emploi.
 The labor force categories in the United States, May 2021:||Les catégories de la population active aux États-Unis, mai 2021 :
-Group||Groupe
 Millions||Millions
 Working-age population||Population en âge de travailler
 Labor force||Population active
@@ -1944,11 +1911,9 @@ Active policies act on the labor supply through vocational training, information
 Exemptions from social security contributions for firms that create jobs act on…||Les exonérations de cotisations sociales pour les entreprises qui créent des emplois agissent sur…
 the demand for labor||la demande de travail
 the supply of labor||l'offre de travail
-the minimum wage||le salaire minimum
 unemployment benefits||les allocations chômage
 Subsidies, subsidized public jobs and exemptions from contributions act on the demand for labor.||Les aides, les emplois publics aidés et les exonérations de cotisations agissent sur la demande de travail.
 In the classical model, when the supply of labor increases, the wage…||Dans le modèle classique, quand l'offre de travail augmente, le salaire…
-rises||augmente
 is set by the State||est fixé par l'État
 Wages are the adjustment variable: supply exceeds demand, so the wage falls from w₁ to w₂.||Les salaires sont la variable d'ajustement : l'offre dépasse la demande, donc le salaire tombe de w₁ à w₂.
 At the equilibrium of the classical labor market, there is…||À l'équilibre du marché du travail classique, il y a…
@@ -2005,7 +1970,6 @@ The government budget has two purposes. One is to finance government programs; t
 achieve macroeconomic objectives||atteindre des objectifs macroéconomiques
 set interest rates||fixer les taux d'intérêt
 create money||créer de la monnaie
-measure GDP||mesurer le PIB
 The budget finances programs and activities and is also used to achieve macroeconomic objectives.||Le budget finance les programmes et les activités, et sert aussi à atteindre des objectifs macroéconomiques.
 Fiscal policy is…||La politique budgétaire est…
 the use of the government budget to achieve macroeconomic objectives||l'usage du budget de l'État pour atteindre des objectifs macroéconomiques
@@ -2057,7 +2021,6 @@ zero||nul
 caused by the central bank||causé par la banque centrale
 It occurs purely because real GDP does not equal potential GDP: a cyclical deficit.||Il apparaît uniquement parce que le PIB réel n'est pas égal au PIB potentiel : un déficit conjoncturel.
 Real GDP and potential GDP are both $19 trillion and the budget is in deficit. The deficit is…||Le PIB réel et le PIB potentiel sont tous deux de 19,000 milliards de dollars et le budget est en déficit. Le déficit est…
-automatic||automatique
 At full employment, with real GDP equal to potential GDP, the deficit is structural.||Au plein emploi, avec un PIB réel égal au PIB potentiel, le déficit est structurel.
 The government expenditure multiplier is…||Le multiplicateur des dépenses publiques est…
 1 / (1 − MPC)||1 / (1 − PMC)
@@ -2305,10 +2268,7 @@ A euro earned buys only (100 − income tax − tax on consumption) cents' worth
 Tax wedge from the two tax rates||Coin fiscal à partir des deux taux
 Income tax rate + tax on consumption expenditure = {0}.||Taux de l'impôt sur le revenu + taxe sur la consommation = {0}.
 A rise in the income tax rate… the supply of labor.||Une hausse du taux de l'impôt sur le revenu… l'offre de travail.
-decreases||diminue
-increases||augmente
 does not change||ne change pas
-doubles||double
 When the quantity of labor employed decreases, potential GDP…||Quand la quantité de travail employée diminue, le PIB potentiel…
 The supply-side effect of a rise in the income tax decreases potential GDP and aggregate supply.||L'effet d'offre d'une hausse de l'impôt sur le revenu réduit le PIB potentiel et l'offre globale.
 A tax on consumption adds to the tax wedge because it…||Une taxe sur la consommation s'ajoute au coin fiscal parce qu'elle…
@@ -2357,7 +2317,6 @@ Real policy rate in year 3||Taux directeur réel à l'année 3
 In the short run, the effect of this policy on aggregate demand is…||À court terme, l'effet de cette politique sur la demande globale est…
 lower: borrowing costs more, so consumption and investment fall||plus faible : l'emprunt coûte plus cher, donc la consommation et l'investissement baissent
 higher: borrowing costs less, so consumption and investment rise||plus élevé : l'emprunt coûte moins cher, donc la consommation et l'investissement augmentent
-none||nul
 Higher borrowing costs reduce households' consumption and firms' investment.||Un emprunt plus coûteux réduit la consommation des ménages et l'investissement des entreprises.
 Lower interest rates stimulate aggregate demand: cheaper borrowing encourages loans, consumption and investment.||Des taux d'intérêt plus bas stimulent la demande globale : un emprunt moins cher encourage le crédit, la consommation et l'investissement.
 In the long run, because money is neutral, the policy mainly affects…||À long terme, la monnaie étant neutre, la politique agit surtout sur…
@@ -2395,7 +2354,6 @@ From a labor cost and two tax rates to the tax wedge, then the effects of taxes 
 Read a central bank's rates, name its instruments and the limits it meets.||Lire les taux d'une banque centrale, nommer ses instruments et les limites qu'elle rencontre.
 
 # ---------- the Formulas tab (added November 2026): every equation of the course with a line on what it means ----------
-Formulas||Formules
 Example||Exemple
 Every equation of the course in one place, with a line on what it means. Read the line under the equation, then check it on the example.||Toutes les équations du cours au même endroit, avec une ligne sur ce qu'elles veulent dire. Lis la ligne sous l'équation, puis vérifie-la sur l'exemple.
 What a firm adds itself: its sales minus what it bought from other firms. Counting only value added stops the same value being counted twice.||Ce qu'une entreprise ajoute elle-même : ses ventes moins ce qu'elle a acheté aux autres entreprises. Ne compter que la valeur ajoutée évite de compter deux fois la même valeur.
@@ -2514,11 +2472,9 @@ The ecological limits to growth, how economics integrates the environment (exter
 Growth and its ecological cost||La croissance et son coût écologique
 Global economic growth, from the Industrial Revolution to the post-industrial era, has been driven by urban development and by the extraction and intensive use of fossil and renewable natural resources.||La croissance économique mondiale, de la révolution industrielle à l'ère postindustrielle, a été portée par le développement urbain et par l'extraction et l'utilisation intensive des ressources naturelles, fossiles et renouvelables.
 This has generated:||Cela a engendré :
-Pollution||La pollution
 Waste||Les déchets
 Greenhouse gas emissions (particularly carbon dioxide, CO₂)||Des émissions de gaz à effet de serre (en particulier le dioxyde de carbone, CO₂)
 The result is an enhanced greenhouse effect, major changes in the Earth's climate, and a significant degradation of ecosystems and biodiversity.||Le résultat est un effet de serre renforcé, de profonds changements du climat de la Terre et une dégradation importante des écosystèmes et de la biodiversité.
-Climate change||Le changement climatique
 Over the past fifty years, greenhouse gas (GHG) emissions have increased dramatically. Their accumulation in the atmosphere has intensified the greenhouse effect, leading to global warming and profound changes in the Earth's climate system, including:||Au cours des cinquante dernières années, les émissions de gaz à effet de serre (GES) ont fortement augmenté. Leur accumulation dans l'atmosphère a renforcé l'effet de serre, entraînant le réchauffement climatique et de profonds changements du système climatique de la Terre, notamment :
 The melting of glaciers and polar ice sheets||La fonte des glaciers et des calottes polaires
 Rising sea levels||La hausse du niveau des mers
@@ -2577,7 +2533,6 @@ Nicholas Stern (2006): immediate and ambitious action.||Nicholas Stern (2006) :
 Climate change represents a major market failure that requires strong and immediate intervention.||Le changement climatique est une défaillance majeure du marché qui exige une intervention forte et immédiate.
 Global warming should be strictly limited to around 1.5°C, requiring rapid and large-scale investments in mitigation.||Le réchauffement doit être strictement limité à environ 1.5°C, ce qui exige des investissements rapides et massifs dans l'atténuation.
 Delaying action would lead to far greater economic costs in the future than the costs of immediate investment.||Retarder l'action entraînerait des coûts économiques futurs bien supérieurs à ceux d'un investissement immédiat.
-Biodiversity||La biodiversité
 Biodiversity has an official definition, in the Convention on Biological Diversity (Article 2, 1992).||La biodiversité a une définition officielle, dans la Convention sur la diversité biologique (article 2, 1992).
 "Biological diversity" means the variability among living organisms from all sources including, inter alia, terrestrial, marine and other aquatic ecosystems and the ecological complexes of which they are part; this includes diversity within species, between species and of ecosystems.||La « diversité biologique » désigne la variabilité des organismes vivants de toute origine, y compris, entre autres, les écosystèmes terrestres, marins et autres écosystèmes aquatiques et les complexes écologiques dont ils font partie ; cela comprend la diversité au sein des espèces, entre espèces et celle des écosystèmes.
 The three levels of biodiversity||Les trois niveaux de biodiversité
@@ -2589,7 +2544,6 @@ Biodiversity under threat||La biodiversité menacée
 The IUCN Red List of Threatened Species sorts species into categories. Threatened species are the vulnerable, endangered and critically endangered ones. Near threatened and least concern species are non-threatened. Some species are extinct in the wild or not evaluated (data deficient).||La Liste rouge de l'UICN des espèces menacées classe les espèces par catégories. Les espèces menacées sont les espèces vulnérables, en danger et en danger critique. Les espèces quasi menacées et de préoccupation mineure ne sont pas menacées. Certaines espèces sont éteintes à l'état sauvage ou non évaluées (données insuffisantes).
 Extinction risk has risen sharply since 1970: it has increased by a factor of 2 to 4 for the groups shown (amphibians, corals, mammals, birds and reptiles).||Le risque d'extinction a fortement augmenté depuis 1970 : il a été multiplié par 2 à 4 pour les groupes présentés (amphibiens, coraux, mammifères, oiseaux et reptiles).
 The abundance of species populations has also declined since 1980 (index 1980 = 1).||L'abondance des populations d'espèces a aussi diminué depuis 1980 (indice 1980 = 1).
-Planetary boundaries||Les limites planétaires
 According to Johan Rockström, the Earth has a number of planetary boundaries that define the environmental limits within which humanity can safely operate. Human activities are increasingly pushing these boundaries, and crossing them threatens the stability of the Earth system and the conditions that support human life.||Selon Johan Rockström, la Terre a un certain nombre de limites planétaires qui définissent les limites environnementales à l'intérieur desquelles l'humanité peut vivre en sécurité. Les activités humaines poussent de plus en plus ces limites, et les franchir menace la stabilité du système Terre et les conditions qui soutiennent la vie humaine.
 Rockström and an international team of scientists developed the Planetary Boundaries Framework, first introduced in Rockström, J. et al. (2009), A Safe Operating Space for Humanity, Nature, 461, 472–475.||Rockström et une équipe internationale de scientifiques ont élaboré le cadre des limites planétaires, présenté pour la première fois dans Rockström, J. et al. (2009), A Safe Operating Space for Humanity, Nature, 461, 472–475.
 The framework identifies nine planetary boundaries that should not be exceeded in order to maintain the stability and resilience of the Earth system.||Le cadre identifie neuf limites planétaires à ne pas dépasser pour préserver la stabilité et la résilience du système Terre.
@@ -2682,7 +2636,6 @@ Elinor Ostrom (1933–2012; Nobel Prize in Economic Sciences, 2009; Governing th
 Communities can successfully manage common-pool resources through collective action and self-governance.||Les communautés peuvent gérer avec succès des ressources communes par l'action collective et l'autogouvernance.
 Many groups around the world have developed effective institutions and rules to sustainably manage shared resources without relying exclusively on markets or the state.||De nombreux groupes dans le monde ont mis au point des institutions et des règles efficaces pour gérer durablement des ressources partagées sans compter uniquement sur les marchés ou sur l'État.
 Common resources can be managed through cooperation, locally designed rules and shared responsibility.||Les ressources communes peuvent être gérées par la coopération, des règles conçues localement et une responsabilité partagée.
-Sustainable development||Le développement durable
 During the 1980s, increasing concerns about the environmental and social impacts of economic growth led to the emergence of the concept of sustainable development.||Dans les années 1980, les préoccupations croissantes sur les effets environnementaux et sociaux de la croissance économique ont fait émerger le concept de développement durable.
 The Brundtland Report (1987): "Sustainable development is development that meets the needs of the present without compromising the ability of future generations to meet their own needs." (World Commission on Environment and Development, Our Common Future, 1987)||Le rapport Brundtland (1987) : « Le développement durable est un développement qui répond aux besoins du présent sans compromettre la capacité des générations futures à répondre aux leurs. » (Commission mondiale sur l'environnement et le développement, Our Common Future, 1987)
 The three objectives of sustainable development||Les trois objectifs du développement durable
@@ -2815,7 +2768,6 @@ Transforming energy systems to reduce their environmental impacts, moving toward
 Ostrom on the commons||Ostrom sur les biens communs
 The tragedy of the commons is not inevitable: communities can manage common-pool resources through collective action and self-governance (Nobel Prize, 2009).||La tragédie des biens communs n'est pas inévitable : les communautés peuvent gérer des ressources communes par l'action collective et l'autogouvernance (prix Nobel, 2009).
 Sustainable development (Brundtland Report, 1987)||Développement durable (rapport Brundtland, 1987)
-Development that meets the needs of the present without compromising the ability of future generations to meet their own needs.||Un développement qui répond aux besoins du présent sans compromettre la capacité des générations futures à répondre aux leurs.
 Environmental, social and economic sustainability.||La durabilité environnementale, sociale et économique.
 Solow and Stiglitz (1974) on sustainability||Solow et Stiglitz (1974) sur la durabilité
 The optimistic view: physical, human and natural capital are substitutable, so growth can continue thanks to technological progress.||La vision optimiste : les capitaux physique, humain et naturel sont substituables, donc la croissance peut continuer grâce au progrès technique.
@@ -2823,7 +2775,6 @@ Strong sustainability||Durabilité forte
 The pessimistic view: natural capital is irreplaceable and must be preserved, so growth must stay within the planet's ecological limits.||La vision pessimiste : le capital naturel est irremplaçable et doit être préservé, donc la croissance doit rester dans les limites écologiques de la planète.
 The precautionary principle||Le principe de précaution
 Preserve natural capital despite scientific uncertainty.||Préserver le capital naturel malgré l'incertitude scientifique.
-The Meadows Report (1972)||Le rapport Meadows (1972)
 The Limits to Growth: infinite growth is impossible on a finite planet.||The Limits to Growth : une croissance infinie est impossible sur une planète finie.
 Keeping materials and products in use as long as possible through reuse, repair, remanufacturing and recycling.||Garder les matières et les produits en usage le plus longtemps possible par le réemploi, la réparation, le reconditionnement et le recyclage.
 Selling the use of a product rather than the product itself: the focus moves from ownership to service.||Vendre l'usage d'un produit plutôt que le produit lui-même : l'accent passe de la propriété au service.
@@ -2888,7 +2839,6 @@ Genetic, social and economic diversity||La diversité génétique, sociale et é
 Species, population and city diversity||La diversité des espèces, des populations et des villes
 Wilson distinguishes species diversity, genetic diversity and ecosystem diversity.||Wilson distingue la diversité des espèces, la diversité génétique et la diversité des écosystèmes.
 Which of these planetary boundaries is within safe limits in the 2023 figure?||Laquelle de ces limites planétaires est dans les limites sûres dans la figure de 2023 ?
-Ocean acidification||L'acidification des océans
 Biosphere integrity||L'intégrité de la biosphère
 Introduction of novel entities||L'introduction d'entités nouvelles
 Ocean acidification, stratospheric ozone depletion and atmospheric aerosol loading are not exceeded; the other three are exceeded with high risk.||L'acidification des océans, l'appauvrissement de l'ozone stratosphérique et la charge en aérosols atmosphériques ne sont pas dépassés ; les trois autres sont dépassés avec un risque élevé.

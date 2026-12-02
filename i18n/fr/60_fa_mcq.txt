@@ -9,7 +9,6 @@ Corrections||Corrections
 {0} / {1} answered||{0} / {1} répondues
 1 question is not answered.||1 question est sans réponse.
 {0} questions are not answered.||{0} questions sont sans réponse.
-Keep answering||Continuer à répondre
 Submit anyway||Valider quand même
 Go to the questions on transaction {0}||Aller aux questions de l'opération {0}
 Transaction {0}||Opération {0}
@@ -19,9 +18,6 @@ in this transaction||dans cette opération
 Amount of||Montant de
 No entry for this account||Aucune écriture pour ce compte
 None of the given answers||Aucune des réponses proposées
-✓ Your answer||✓ Ta réponse
-✓ Right answer||✓ Bonne réponse
-✗ Your answer||✗ Ta réponse
 ✓ {0} right||✓ {0} justes
 ✗ {0} wrong||✗ {0} fausses
 – {0} not answered||– {0} sans réponse

@@ -1,0 +1,109 @@
+# Strings shown by more than one page (found in another course, the hub or the unlinked CCS / SGC pages): they live here so every page has them in core.
+Open all||Tout ouvrir
+Close all||Tout fermer
+Situation||Situation
+When||Quand
+Space||Espace
+Flip card||Retourner la carte
+click or Space to flip||clique ou appuie sur Espace pour retourner
+Answer||Réponse
+1 Again · 2 Hard · 3 Got it||1 À revoir · 2 Difficile · 3 Je sais
+Again||À revoir
+Hard||Difficile
+Got it||Je sais
+Round complete||Série terminée
+New round||Nouvelle série
+Open||Ouvrir
+Standard||Intermédiaire
+Advanced||Avancé
+Submit||Valider
+See results||Voir les résultats
+result||résultat
+Clear||Effacer
+Error||Erreur
+Keep answering||Continuer à répondre
+✓ Your answer||✓ Ta réponse
+✓ Right answer||✓ Bonne réponse
+✗ Your answer||✗ Ta réponse
+Train for the TOSA certification in Word and Excel, with questions and tasks in the software, as in the real exam.||Prépare la certification TOSA sur Word et Excel, avec des questions et des manipulations dans le logiciel, comme à l'examen.
+Documents, styles, tables and page layout||Documents, styles, tableaux et mise en page
+Formatting text and paragraphs||Mise en forme du texte et des paragraphes
+Styles, lists and tabs||Styles, listes et tabulations
+Page layout, headers and footers||Mise en page, en-têtes et pieds de page
+Tables, pictures and shapes||Tableaux, images et formes
+Formulas, functions, tables and charts||Formules, fonctions, tableaux et graphiques
+Formulas and functions||Formules et fonctions
+Number formats and conditional formatting||Formats de nombre et mise en forme conditionnelle
+Sorting, filters and tables||Tris, filtres et tableaux
+Charts and pivot tables||Graphiques et tableaux croisés dynamiques
+Enter Training||Commencer l'entraînement
+TOSA is a certification by Isograd. This is independent practice, not an official TOSA test.||Le TOSA est une certification d'Isograd. Cet entraînement est indépendant : ce n'est pas un test TOSA officiel.
+Cases||Cas
+Exam||Examen
+cases done||cas faits
+best||meilleur score
+Next question||Question suivante
+GDP||PIB
+France||France
+GDP per capita||PIB par habitant
+Start learning||Commencer
+Deck||Paquet
+Right||Juste
+Not answered||Sans réponse
+Wrong||Faux
+Some questions have no answer. Submit anyway?||Certaines questions n'ont pas de réponse. Valider quand même ?
+New MCQ||Nouveau QCM
+How does the Keynesian multiplier work?||Comment fonctionne le multiplicateur keynésien ?
+Why is the APC falling when income rises?||Pourquoi la PMC baisse-t-elle quand le revenu augmente ?
+Population||Population
+higher||plus élevé
+lower||plus faible
+Test yourself||Teste-toi
+Questions from the course, mixed at random. Answer them in any order on one page, then see your score and the reason for every answer.||Des questions du cours, mélangées au hasard. Réponds dans l'ordre que tu veux sur une seule page, puis découvre ton score et l'explication de chaque réponse.
+Length||Longueur
+your best score||ton meilleur score
+your last score||ton dernier score
+MCQs finished||QCM terminés
+Leave this MCQ||Quitter ce QCM
+Very good. Read the reasons to lock it in.||Très bien. Lis les explications pour bien retenir.
+Good start. Read the reasons under the questions you missed.||Bon début. Lis les explications sous les questions ratées.
+Keep going: read the reasons, then go back to Learn.||Continue : lis les explications, puis retourne à Apprendre.
+Show only my mistakes||Voir seulement mes erreurs
+Show every question||Voir toutes les questions
+Price||Prix
+stays the same||ne change pas
+falls||baisse
+Unemployment||Chômage
+Group||Groupe
+the minimum wage||le salaire minimum
+rises||augmente
+measure GDP||mesurer le PIB
+automatic||automatique
+decreases||diminue
+increases||augmente
+doubles||double
+none||nul
+Formulas||Formules
+Pollution||La pollution
+Climate change||Le changement climatique
+Biodiversity||La biodiversité
+Planetary boundaries||Les limites planétaires
+Sustainable development||Le développement durable
+Development that meets the needs of the present without compromising the ability of future generations to meet their own needs.||Un développement qui répond aux besoins du présent sans compromettre la capacité des générations futures à répondre aux leurs.
+The Meadows Report (1972)||Le rapport Meadows (1972)
+Ocean acidification||L'acidification des océans
+Average||Moyenne
+Effect||Effet
+None||Aucun
+What is the substitution thesis?||Qu'est-ce que la thèse de la substitution ?
+Explain||Expliquer
+Narrow||Étroite
+Statement||Citation
+Year||Année
+What is the difference between power and authority?||Quelle est la différence entre pouvoir et autorité ?
+Weakest cards first.||Les cartes les moins sues d'abord.
+Weakest cards come first.||Les cartes les moins sues passent d'abord.
+flips,||retourne la carte,
+grade.||note ta réponse.
+Not quite.||Pas tout à fait.
+Answer:||Réponse :

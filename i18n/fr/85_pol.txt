@@ -34,7 +34,6 @@ Youth abstention in elections||L'abstention des jeunes aux élections
 Young people generally abstain from voting more than older people do. In France, 18- to 24-year-olds who did not vote, compared with the average of registered voters:||Les jeunes s'abstiennent en général plus que leurs aînés. En France, part des 18-24 ans qui n'ont pas voté, comparée à la moyenne des inscrits :
 Election||Élection
 Young people (18-24) who did not vote||Jeunes (18-24 ans) qui n'ont pas voté
-Average||Moyenne
 2022 presidential election, second round||Élection présidentielle de 2022, second tour
 2024 European Parliament elections||Élections européennes de 2024
 2026 municipal elections||Élections municipales de 2026
@@ -45,7 +44,6 @@ The approach has two steps: formulate hypotheses about human behavior based on f
 Hypotheses first, then data to test them.||D'abord des hypothèses, puis des données pour les tester.
 Three effects behind young voters' abstention||Trois effets derrière l'abstention des jeunes électeurs
 Three main "effects" may explain the increased abstention of young voters.||Trois grands « effets » peuvent expliquer la hausse de l'abstention des jeunes électeurs.
-Effect||Effet
 Idea||Idée
 Age effect||Effet d'âge
 Whatever their generation, young people abstain more as they mature into political adulthood: finishing studies, finding work, settling down, perhaps starting a family. Anne Muxel calls this period the moratoire civique. It has become longer from one generation to the next.||Quelle que soit leur génération, les jeunes s'abstiennent davantage à mesure qu'ils entrent dans l'âge adulte politique : fin des études, recherche d'un emploi, installation, peut-être fondation d'une famille. Anne Muxel appelle cette période le moratoire civique. Elle s'est allongée d'une génération à l'autre.
@@ -84,7 +82,6 @@ In the Institut Montaigne survey (overall: 43% not positioned on the left-right 
 Number of books in parents' homes||Nombre de livres au domicile des parents
 Not positioned on the left-right scale||Non positionnés sur l'échelle gauche-droite
 Close to no party or without opinion||Proches d'aucun parti ou sans opinion
-None||Aucun
 Between 1 and 30||Entre 1 et 30
 Between 31 and 100||Entre 31 et 100
 Between 101 and 200||Entre 101 et 200
@@ -646,12 +643,10 @@ Heavy doublespeak: he hides his thoughts behind euphemisms.||Double langage appu
 Traditional discourse: he follows the polished conventions of politics.||Discours traditionnel : il suit les conventions policées de la politique.
 Strategic ambiguity: he pleases both sides to keep civil peace.||Ambiguïté stratégique : il plaît aux deux camps pour préserver la paix civile.
 Viennot says Trump pulls no punches and does not follow the conventions of traditional political discourse.||Viennot dit que Trump ne mâche pas ses mots et ne suit pas les conventions du discours politique traditionnel.
-What is the substitution thesis?||Qu'est-ce que la thèse de la substitution ?
 Why do politicians use strategic ambiguity?||Pourquoi les responsables politiques recourent-ils à l'ambiguïté stratégique ?
 
 # Explain (open questions graded by AI): the page texts, then the bank (EXPLAIN in pol/site/p1_data.js): question, model answer, key ideas
 
-Explain||Expliquer
 Practise with Explain||S'entraîner avec Expliquer
 Young people's relationship with politics, what "politics" and "political science" mean, and the fundamental concepts of the field (state, government, nation, power, authority, legitimacy), session by session. Learn each session, then practise with open questions graded by AI and an MCQ.||Le rapport des jeunes à la politique, ce que signifient « politique » et « science politique », et les concepts fondamentaux de la discipline (État, gouvernement, nation, pouvoir, autorité, légitimité), séance par séance. Apprends chaque séance, puis entraîne-toi avec des questions ouvertes corrigées par une IA et un QCM.
 best Explain||meilleur Expliquer
@@ -871,7 +866,6 @@ The slides ask whether four activities are "political": distributing leaflets fo
 There is broad agreement on the five characteristics, but disagreement on the boundaries of politics. They can be drawn more or less broadly depending on (a) the institutions within which politics is thought to take place and (b) the intentions thought to guide it.||Il y a un large accord sur les cinq caractéristiques, mais des désaccords sur les frontières de la politique. Elles peuvent être tracées plus ou moins largement selon (a) les institutions au sein desquelles on pense que la politique se déroule et (b) les intentions que l'on pense la guider.
 Advantages||Avantages
 Risks||Risques
-Narrow||Étroite
 Make it easier to define the boundaries of politics and to distinguish political science from other disciplines, such as sociology or economics.||Facilitent la définition des frontières de la politique et la distinction entre la science politique et d'autres disciplines, comme la sociologie ou l'économie.
 Risk overlooking essential activities that challenge or renegotiate the rules of collective life.||Risquent de négliger des activités essentielles qui remettent en cause ou renégocient les règles de la vie collective.
 Broad||Large
@@ -881,7 +875,6 @@ Narrow conceptions give clear boundaries; broad ones capture more but risk losin
 The institutional scope of politics||Le périmètre institutionnel de la politique
 On the narrow conception, politics is limited to the activities of the state, or more specifically of government. On the broad conception, politics takes place both within state institutions and in civil society.||Dans la conception étroite, la politique se limite aux activités de l'État, ou plus précisément du gouvernement. Dans la conception large, la politique a lieu à la fois dans les institutions de l'État et dans la société civile.
 In everyday language we use "politics" in both ways: sometimes for government activities, sometimes more broadly, for example in "office politics".||Dans le langage courant, nous employons « politique » dans les deux sens : tantôt pour les activités du gouvernement, tantôt plus largement, par exemple dans « politique de bureau ».
-Statement||Citation
 "Politics is state activity in things great and universal [while administration, on the other hand, is the activity of the state "in individual and small things"]."||« La politique est l'activité de l'État dans les choses grandes et universelles [tandis que l'administration est l'activité de l'État « dans les choses individuelles et petites »]. »
 "the political should be defined in such a way as to encompass the entire sphere of the social"||« le politique devrait être défini de manière à englober toute la sphère du social »
 "politics is at the heart of all collective social activity, formal and informal, public and private, in all human groups, institutions and societies"||« la politique est au cœur de toute activité sociale collective, formelle et informelle, publique et privée, dans tous les groupes, institutions et sociétés humains »
@@ -1023,7 +1016,6 @@ Nationalism has redrawn the map of the world: from European nation-building in t
 Nationalism: each nation is entitled to self-determination, so nation and state boundaries should coincide.||Nationalisme : chaque nation a droit à l'autodétermination, donc les frontières de la nation et de l'État doivent coïncider.
 How national consciousness emerges: Austria||Comment une conscience nationale émerge : l'Autriche
 In 1918, after the collapse of the Austro-Hungarian Empire, most Austrians did not believe the newly created Republic of Austria would be viable, saw themselves as part of a wider German nation and wanted to join Germany. After the Second World War, national consciousness gradually increased, as regular surveys show (Bruckmüller & Diem, 2020).||En 1918, après l'effondrement de l'Empire austro-hongrois, la grande majorité des Autrichiens ne croyaient pas à la viabilité de la République d'Autriche nouvellement créée, se percevaient comme faisant partie d'une nation allemande plus large et voulaient rejoindre l'Allemagne. Après la Seconde Guerre mondiale, la conscience nationale a progressivement augmenté, comme le montrent des enquêtes régulières (Bruckmüller & Diem, 2020).
-Year||Année
 "The Austrians are a nation"||« Les Autrichiens sont une nation »
 "... are beginning to feel like a nation"||« ... commencent à se sentir une nation »
 "... are not a nation"||« ... ne sont pas une nation »
@@ -1744,5 +1736,4 @@ Legitimacy is the actual or perceived rightfulness of a power, a rule, a governm
 Aristotle: a ruler is legitimate when governing in the interest of the broader community.||Aristote : un dirigeant est légitime lorsqu'il gouverne dans l'intérêt de la communauté au sens large.
 Beetham: power is legitimate if it follows established rules, these rules rest on beliefs shared by rulers and ruled, and there is evidence of the ruled's consent.||Beetham : un pouvoir est légitime s'il suit des règles établies, si ces règles reposent sur des croyances partagées par gouvernants et gouvernés, et s'il existe des preuves du consentement des gouvernés.
 Legitimacy can be strengthened (legitimation) or weakened (delegitimation), and democracies can face legitimation crises (Habermas, 1975).||La légitimité peut être renforcée (légitimation) ou affaiblie (délégitimation), et les démocraties peuvent connaître des crises de légitimation (Habermas, 1975).
-What is the difference between power and authority?||Quelle est la différence entre pouvoir et autorité ?
 Sage Encyclopedia of Political Science (2011)||« Sage Encyclopedia of Political Science » (2011)

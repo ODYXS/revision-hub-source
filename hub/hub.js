@@ -486,10 +486,18 @@ void main(){
   const PANES = { more, pricing, about, account, software, legal };
   const backMain = $('backMain');   // the top-left pill: Back to Main in the room, Back inside a view (html[data-view], hub.css)
   const OPENER = { more: 'down', pricing: 'down', about: 'aboutLink', account: 'accountLink', software: 'enterBtn', legal: 'down' };   // where focus goes back to
+  // the rims' hue spin (main-thread style work) is paused for what nothing shows: a view's once it has gone hidden (.85 s) and the
+  // room's once a view covers it; any change of view resumes them at once, from where they stopped
+  let restT = 0;
+  function restRims() {
+    clearTimeout(restT); root.classList.remove('rh-away'); for (const k in PANES) PANES[k].classList.remove('rest');
+    restT = setTimeout(() => { const v = root.dataset.view; for (const k in PANES) PANES[k].classList.toggle('rest', k !== v); root.classList.toggle('rh-away', v !== 'hub'); }, 1500);
+  }
   function showView(v, instant) {
     const was = root.dataset.view;
     if (was === v) return;
     root.dataset.view = v;
+    restRims();
     const away = v !== 'hub';
     stage.inert = away;
     for (const k in PANES) PANES[k].inert = k !== v;
@@ -511,6 +519,8 @@ void main(){
     const anim = [...PANES[k].querySelectorAll('[data-anim]')];
     anim.forEach((el, i) => { el.style.setProperty('--i', i); el.style.setProperty('--k', anim.length - 1 - i); });
   }
+
+  restRims();
 
   // Enter course: the button squashes and bounces, an iridescent ring and droplets fly off, and a liquid
   // ring runs through the room from the click point; then the course opens.
@@ -941,7 +951,7 @@ void main(){
     // the middle of the top bar takes the width of Enter course too (the phones' capsule does in hub.css), dropping words
     // until its controls fit (.tight: Night / Day as icons, .tighter: Account and About too); when they never do, it keeps its own width
     const bar = document.querySelector('.topdock');
-    const fitBar = () => {
+    const fitNow = () => {
       bar.classList.remove('tight', 'tighter'); bar.style.width = '';
       if (capsule.matches || !G) return;
       bar.style.width = (G.Wb - 2 * G.bp) + 'px';
@@ -953,6 +963,10 @@ void main(){
       for (const c of ['tight', 'tighter']) { if (!over()) break; bar.classList.add(c); }
       if (over()) { bar.classList.remove('tight', 'tighter'); bar.style.width = ''; }
     };
+    // not while the language morph plays (a change of class then cancelled the morph in English, whose page loads first); base.js asks for one fit
+    // (rh:fit-now) just before the morph takes its picture, so the new bar is already the right one, and again (rh:fit) when it ends
+    const fitBar = () => { if (!root.classList.contains('rh-lang-vt')) fitNow(); };
+    addEventListener('rh:fit-now', fitNow);
     if (window.ResizeObserver) { const ro = new ResizeObserver(() => requestAnimationFrame(fitBar)); [...bar.children].forEach(k => ro.observe(k)); }
     addEventListener('resize', () => setTimeout(fitBar, 160)); capsule.addEventListener('change', fitBar); fitBar();   // after place() (120 ms)
     // again once the fonts and the translation are in: the words' widths change then
@@ -1029,6 +1043,7 @@ void main(){
   fontsIn.then(() => { if (ready) { buildAtlases(); wake(); } });
   // the French dictionary can arrive after the first paint
   addEventListener('i18n:ready', () => { if (ready) { buildAtlases(); wake(); } });
+  root.classList.add('rh-placed');   // geometry and controls are in: the bar and the stage show (hub.css)
   // the veil (head script, hub.css) lifts once the fonts and the translation are in, the top bar is fitted again and
   // the room has drawn its first frame with the cards; the head script's own timer lifts it after 1.2 s at most
   if (window.rhUnveil) {

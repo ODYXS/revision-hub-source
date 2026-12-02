@@ -2,24 +2,9 @@
 # Word, Excel and TOSA stay as they are. The domains and levels are the official TOSA ones (French names of the blueprints).
 
 # ---------- the hub's Word / Excel view ----------
-Train for the TOSA certification in Word and Excel, with questions and tasks in the software, as in the real exam.||Prépare la certification TOSA sur Word et Excel, avec des questions et des manipulations dans le logiciel, comme à l'examen.
-Documents, styles, tables and page layout||Documents, styles, tableaux et mise en page
-Formatting text and paragraphs||Mise en forme du texte et des paragraphes
-Styles, lists and tabs||Styles, listes et tabulations
-Page layout, headers and footers||Mise en page, en-têtes et pieds de page
-Tables, pictures and shapes||Tableaux, images et formes
-Formulas, functions, tables and charts||Formules, fonctions, tableaux et graphiques
-Formulas and functions||Formules et fonctions
-Number formats and conditional formatting||Formats de nombre et mise en forme conditionnelle
-Sorting, filters and tables||Tris, filtres et tableaux
-Charts and pivot tables||Graphiques et tableaux croisés dynamiques
-Enter Training||Commencer l'entraînement
-TOSA is a certification by Isograd. This is independent practice, not an official TOSA test.||Le TOSA est une certification d'Isograd. Cet entraînement est indépendant : ce n'est pas un test TOSA officiel.
 
 # ---------- the training pages: Overview ----------
 TOSA training||Entraînement TOSA
-Cases||Cas
-Exam||Examen
 Get ready for the TOSA Word.||Prépare le TOSA Word.
 Get ready for the TOSA Excel.||Prépare le TOSA Excel.
 Questions and tasks in a Word that runs in your browser, in the format of the real exam: 35 questions, 1 hour, a score out of 1000.||Des questions et des manipulations dans un Word qui tourne dans ton navigateur, au format de l'examen : 35 questions, 1 heure, un score sur 1000.
@@ -29,7 +14,6 @@ Practise without a timer||S'entraîner sans chrono
 best exam||meilleur examen
 best exam ({0})||meilleur examen ({0})
 best MCQ||meilleur QCM
-cases done||cas faits
 Your score, your level||Ton score, ton niveau
 The TOSA gives a score from 1 to 1000, which places you on one of five levels. From 351, the certification is earned.||Le TOSA donne un score de 1 à 1000, qui te place sur l'un des cinq niveaux. À partir de 351, la certification est obtenue.
 Beginner||Initial

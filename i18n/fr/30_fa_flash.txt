@@ -1,25 +1,11 @@
 # French dictionary, part 3: Financial Accounting, flashcards.
 
-Weakest cards first.||Les cartes les moins sues d'abord.
-Weakest cards come first.||Les cartes les moins sues passent d'abord.
-flips,||retourne la carte,
-grade.||note ta réponse.
-Space||Espace
 Card {0} of {1}||Carte {0} sur {1}
 New {0}||Nouvelles {0}
 Learning {0}||En cours {0}
 Known {0}||Connues {0}
 Mastered {0}||Maîtrisées {0}
-Flip card||Retourner la carte
-click or Space to flip||clique ou appuie sur Espace pour retourner
-Answer||Réponse
-1 Again · 2 Hard · 3 Got it||1 À revoir · 2 Difficile · 3 Je sais
-Again||À revoir
-Hard||Difficile
-Got it||Je sais
-Round complete||Série terminée
 {0} cards reviewed. Cards marked "Again" come back first next round.||{0} cartes revues. Les cartes marquées « À revoir » reviennent en premier à la prochaine série.
-New round||Nouvelle série
 Financial accounting||Comptabilité financière
 
 Accrual principle?||Principe de la comptabilité d'engagement ?

@@ -70,6 +70,10 @@ html[data-view]:not([data-view="hub"]) .back-main :is(.bm-l,.bm-s){opacity:0;tra
   .back-main .bm-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* still its full name */
   .back-main .bm-s{display:inline}
 }
+/* until hub.js has placed the room and mounted the controls (rh-placed) the bar and the stage do not show, so nothing jumps into
+   place on a slow load; if the script never gets there, they show after 3 s */
+html:not(.rh-placed) :is(.hubbar,.stage){visibility:hidden;animation:rh-unhide 0s 3s forwards}
+@keyframes rh-unhide{to{visibility:visible}}
 /* the three docks stand on their own; on phones .hubbar gathers them into one capsule */
 .hubbar{display:contents}
 .hubbar::before{content:none}
@@ -197,6 +201,8 @@ html[data-view]:not([data-view="hub"]) .back-main :is(.bm-l,.bm-s){opacity:0;tra
   transition:opacity var(--dur-2) var(--ease) calc(var(--k,0) * 35ms), translate var(--dur-3) var(--ease) calc(var(--k,0) * 35ms), scale var(--dur-3) var(--ease) calc(var(--k,0) * 35ms)}
 :is([data-view="more"] #more,[data-view="pricing"] #pricing,[data-view="about"] #about,[data-view="account"] #account,[data-view="software"] #software,[data-view="legal"] #legal) [data-anim]{opacity:1;translate:0 0;scale:1;
   transition:opacity var(--dur-3) var(--ease) calc(.5s + var(--i,0) * 70ms), translate var(--dur-4) var(--spring) calc(.5s + var(--i,0) * 70ms), scale var(--dur-4) var(--spring) calc(.5s + var(--i,0) * 70ms)}
+/* rims nothing shows (see restRims in hub.js): a view's own once hidden, the room's once a view covers it */
+.more.rest .irid::before,.more.rest .irid::after,.rh-away .stage .irid::before,.rh-away .stage .irid::after{animation-play-state:paused}
 .reviews-slot{width:100%;display:flex;flex-direction:column;align-items:center}
 /* the old hub's three notes: one quiet row, no glass of its own */
 .hub-notes{list-style:none;margin:0;padding:0;width:min(980px,100%);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-4)}

@@ -277,15 +277,17 @@
       root.classList.add('rh-lang-vt');
       const optIn = vtOptIn(), hold = document.createElement('link');
       hold.rel = 'expect'; hold.href = '#rh-end'; hold.setAttribute('blocking', 'render'); document.head.append(hold);
-      const done = () => { vtUnname(); optIn.remove(); hold.remove(); root.classList.remove('rh-lang-vt'); };   // the next way out is a plain one
+      // ?lang= only carried the change: the address goes back to what it was, but only once the morph is over (a history change during a
+      // cross-document transition can cancel it, which happened when the page was fast to load, English)
+      const clean = () => { const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(history.state, '', u.href); } };
+      const done = () => { vtUnname(); optIn.remove(); hold.remove(); root.classList.remove('rh-lang-vt'); clean(); dispatchEvent(new Event('rh:fit')); };   // the next way out is a plain one
       addEventListener('pagereveal', e => {
         rescroll(arrival.scroll);
+        dispatchEvent(new Event('rh:fit-now'));   // pages that fit parts of themselves to their words (the hub's top bar) do it before the picture is taken
         if (!e.viewTransition) { done(); frostIn(); return; }   // the browser dropped it (too slow): the frost instead
         vtName(); vtSame();
         e.viewTransition.finished.finally(done);
       }, { once: true });
-      // ?lang= only carried the change: the address goes back to what it was
-      addEventListener('DOMContentLoaded', () => { const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(history.state, '', u.href); } }, { once: true });
     } else if (arrival.lang) frostIn();
     else {
       root.classList.add(arrival.to === 'hub' ? 'rh-returning' : 'rh-arrive');

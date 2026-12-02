@@ -2,8 +2,6 @@
 
 {0} chapters||{0} chapitres
 Everything the course relies on, in chapters. Open one at a time: each starts with the rule in one sentence, then explains it with the IT-4U numbers, the entries and the common mistakes.||Tout ce sur quoi repose le cours, en chapitres. Ouvre-les un par un : chacun commence par la règle en une phrase, puis l'explique avec les chiffres d'IT-4U, les écritures et les erreurs fréquentes.
-Open all||Tout ouvrir
-Close all||Tout fermer
 In one sentence||En une phrase
 Good to know ·||Bon à savoir ·
 Example||Exemple
@@ -29,7 +27,6 @@ Capital contributed + net income of the year||Capital apporté + résultat net d
 Equity (capital)||Capitaux propres (capital)
 Revenue and expenses are parts of equity: revenue increases it, expenses decrease it. At year-end their difference, the net income, is added to equity.||Les produits et les charges font partie des capitaux propres : les produits les augmentent, les charges les diminuent. En fin d'exercice, leur différence, le résultat net, s'ajoute aux capitaux propres.
 Event||Événement
-Situation||Situation
 It…||Elle…
 Partners contribute cash||Les associés apportent de la trésorerie
 The company takes a bank loan||L'entreprise contracte un emprunt bancaire
@@ -273,7 +270,6 @@ Unearned Revenues||Produits constatés d'avance
 after the expense or revenue is recognised||après que la charge ou le produit est reconnu
 Accrued Expenses (not covered here)||Charges à payer (non traitées ici)
 Accrued Revenues (not covered here)||Produits à recevoir (non traités ici)
-When||Quand
 The payment is made in advance||Le paiement est fait d'avance
 Dr Prepaid Expenses (+ Dr Input VAT if there is VAT) / Cr Cash||D Charges constatées d'avance (+ D TVA déductible s'il y a de la TVA) / C Trésorerie
 At year-end (adjusting entry), for the months used||En fin d'exercice (écriture de régularisation), pour les mois consommés

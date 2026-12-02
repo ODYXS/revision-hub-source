@@ -91,7 +91,7 @@
       const face = surface.firstElementChild, initial = shown === null, same = shown === view;
       shown = view;
       if (!same) {   // the morph: size from the old shape to the new one on the one surface, then the new face rises
-        const running = surface.getAnimations();
+        const running = surface.getAnimations().filter(a => !(a instanceof CSSTransition));   // the dot's own colour transition is not a morph: counting it measured the new size as the old one, so closing jumped
         const from = running.length ? measure(surface) : shape;   // an interrupted morph continues from where it is
         running.forEach(a => a.cancel());
         const to = measure(surface); shape = to; reserve(to.h);
