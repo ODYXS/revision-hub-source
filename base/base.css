@@ -59,6 +59,10 @@ html.rh-lang-in.rh-lang-go::after{animation-play-state:running}
 ::view-transition-old(.rh-vt-box),::view-transition-new(.rh-vt-box){block-size:100%}
 ::view-transition-old(.rh-vt-txt),::view-transition-new(.rh-vt-txt){block-size:100%;object-fit:none;object-position:left center}
 ::view-transition-old(.rh-vt-mid),::view-transition-new(.rh-vt-mid){block-size:100%;object-fit:none;object-position:center}
+/* Chrome does not blur the picture of an element that has a backdrop-filter in it: the glass bars and pills, their icons and thumbs stayed sharp while
+   their words blurred. So for the morph, on the page that leaves (rh-lang-swap, set in pageswap) and the page that arrives (rh-lang-vt), every
+   backdrop-filter is off: the pictures are plain, the blur takes them all, and the frost of the room behind is what the page's own blur shows. */
+html:is(.rh-lang-swap,.rh-lang-vt) *,html:is(.rh-lang-swap,.rh-lang-vt) *::before,html:is(.rh-lang-swap,.rh-lang-vt) *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 @keyframes rh-vt-frost{50%{filter:blur(20px)}}   /* every picture reaches the same 20px at the half: the page, each text box and each glass bar, none stays sharper than the rest */
 @keyframes rh-vt-swap-out{0%,35%{opacity:1}65%,100%{opacity:0}}
 @keyframes rh-vt-swap-in{0%,35%{opacity:0}65%,100%{opacity:1}}

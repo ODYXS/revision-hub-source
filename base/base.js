@@ -140,6 +140,7 @@
   addEventListener('pageswap', e => {
     if (!e.viewTransition) return;
     if (!langSwitch) { e.viewTransition.skipTransition(); return; }
+    root.classList.add('rh-lang-swap');   // no backdrop-filter in the picture (base.css)
     vtName(); try { sessionStorage.setItem(VT_TEXT, JSON.stringify(vtWords())); } catch (err) {}
   });
   // a load (not a reload) starts at the top: the new page takes back where the old one was scrolled (the window, and

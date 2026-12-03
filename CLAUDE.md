@@ -427,6 +427,9 @@ plain reload. Otherwise nothing moves on the page (the user's choice) and the ch
   (group easing `cubic-bezier(.78,0,.22,1)`). `base.js` cleans `?lang=` from the address only when the morph has ended, and the
   hub's top bar is fitted (`rh:fit-now`) just before the picture is taken and not while it plays (`fitBar` in `hub.js`): a class
   change at that moment cancelled the morph in English, whose page loads first, so French to English played no animation.
+  Chrome does not blur the picture of an element that has a backdrop-filter in it (the glass pills, bars and bubbles stayed sharp while
+  their words blurred): while the morph plays, the leaving page (`rh-lang-swap`, set in `pageswap`) and the arriving one (`rh-lang-vt`)
+  have every backdrop-filter off (`base.css`). Test it in real Chrome (`channel='chrome'`), not Playwright's bundled Chromium, which blurs them.
 - **The frost** elsewhere (Firefox): the page blurs into a deep frost of the room colour (70%, so the titles' shapes do not jump
   when the language changes) while the dictionary loads (`window.i18nLoad`), reloads under it, and the frost holds until the
   new page is drawn (load and fonts, at most 1.5 s) before it clears (a backdrop blur on `html::after`, `.rh-lang-out`,
