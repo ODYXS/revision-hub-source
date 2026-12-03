@@ -5,7 +5,6 @@
 (() => {
   const $ = id => document.getElementById(id);
   const COURSES = [
-    // Political Science and Business Software take the places of CCS and SGC; ccs.html and sgc.html stay online, unlinked.
     // An href starting with # opens a view of the hub (Business Software: Word or Excel) instead of a page.
     { id: 'pol', course: 'Political Science', color: '#3d5cff', href: 'polsci.html' },
     { id: 'fa', course: 'Financial Accounting', color: '#0f9d6b', href: 'accounting.html' },
@@ -705,9 +704,9 @@ void main(){
   });
 
   /* ---------- the dashboard: time on the site and results over time, read from RH.progress ---------- */
-  const COURSE_NAME = { fa: 'Financial Accounting', word: 'Word', excel: 'Excel', macro: 'Macroeconomics', pol: 'Political Science', ccs: 'Composition & Communication Skills', sgc: 'Societal and Global Challenges', hub: 'Hub' };
-  const MODE_NAME = { mcq: 'MCQ', exam: 'Exam', case: 'Case', quiz: 'Practice quiz', test: 'Mixed test', explain: 'Explain' };
-  const SERIES = { mcq: 1, exam: 2, case: 3, quiz: 2, test: 3, explain: 2 };   // a test type keeps its colour on every course
+  const COURSE_NAME = { fa: 'Financial Accounting', word: 'Word', excel: 'Excel', macro: 'Macroeconomics', pol: 'Political Science', ccs: 'CCS', sgc: 'SGC', hub: 'Hub' };
+  const MODE_NAME = { mcq: 'MCQ', exam: 'Exam', case: 'Case', explain: 'Explain' };
+  const SERIES = { mcq: 1, exam: 2, case: 3, explain: 2 };   // a test type keeps its colour on every course
   const NS = 'http://www.w3.org/2000/svg';
   const sv = (tag, at = {}, ...kids) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); for (const k of kids) if (k != null) e.append(k); return e; };
   const hd = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -726,7 +725,7 @@ void main(){
   const hover = (el, value, label) => { el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', value + ', ' + label);
     for (const ev of ['pointerenter', 'focus']) el.addEventListener(ev, () => showTip(el, value, label)); for (const ev of ['pointerleave', 'blur']) el.addEventListener(ev, hideTip); };
   // each course's colour and letter, for its badge (identity only: the charts keep the validated palette)
-  const TINT = { fa: ['#0f9d6b', 'FA'], word: ['#2b5fc4', 'W'], excel: ['#107c41', 'E'], macro: ['#d99a1e', 'M'], pol: ['#3d5cff', 'P'], ccs: ['#5b6cff', 'C'], sgc: ['#c23a7c', 'S'], hub: ['#7a8199', 'H'] };
+  const TINT = { fa: ['#0f9d6b', 'FA'], word: ['#2b5fc4', 'W'], excel: ['#107c41', 'E'], macro: ['#d99a1e', 'M'], pol: ['#3d5cff', 'P'], hub: ['#7a8199', 'H'] };
   const ICON = {
     week: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
     all: '<path d="M6.5 3.5h11M6.5 20.5h11M8 3.5v2.2a4 4 0 0 0 1.6 3.2L12 11l2.4-2.1A4 4 0 0 0 16 5.7V3.5M8 20.5v-2.2a4 4 0 0 1 1.6-3.2L12 13l2.4 2.1a4 4 0 0 1 1.6 3.2v2.2"/>',
@@ -845,7 +844,7 @@ void main(){
     $('dashTotal').replaceChildren(figure(null, span(days(0, 14))), hd('span', null, 'in 14 days'));
     timeChart($('dashTime'), v.time); byCourse($('dashBy'), v.time);
     const per = {}; for (const a of v.att) (per[a.c] ||= []).push(a);
-    const cards = ['fa', 'word', 'excel', 'macro', 'pol', 'ccs', 'sgc'].filter(c => per[c]).map(c => resultCard(c, per[c].sort((a, b) => a.t - b.t)));
+    const cards = ['fa', 'word', 'excel', 'macro', 'pol'].filter(c => per[c]).map(c => resultCard(c, per[c].sort((a, b) => a.t - b.t)));
     $('dashRes').replaceChildren(...(cards.length ? cards.map(k => k.card) : [hd('p', 'dash-empty', 'No results yet. Finish an MCQ, an exam or a case: it shows here.')]));
     for (const k of cards) k.draw();
     $('dashSync').textContent = dashMsg || (v.synced ? 'Saved to your account: every device you log in on adds up here.' : 'Not synced right now: this shows this device only. It syncs when you are back online.');

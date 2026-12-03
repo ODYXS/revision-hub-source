@@ -1,5 +1,5 @@
 /* ===== Reviews ===== */
-.fb-strip,.fb-ov,.fb-hub{--fb-acc:var(--accent,var(--pencil,var(--ccs,#2453d4)));--fb-acc-ink:var(--accent-ink,var(--pencil-ink,#fff));--fb-soft:var(--accent-soft,var(--pencil-soft,var(--ccs-soft,#e8eef8)));
+.fb-strip,.fb-ov,.fb-hub{--fb-acc:var(--accent,var(--pencil,#2453d4));--fb-acc-ink:var(--accent-ink,var(--pencil-ink,#fff));--fb-soft:var(--accent-soft,var(--pencil-soft,#e8eef8));
   --fb-line:var(--rule,var(--line,rgba(127,127,127,.3)));--fb-star:#e3a008;--fb-off:var(--fb-line);font-family:var(--f-body,system-ui,sans-serif)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fb-strip,:root:not([data-theme="light"]) .fb-ov,:root:not([data-theme="light"]) .fb-hub{--fb-star:#f5b83d}}
 :root[data-theme="dark"] .fb-strip,:root[data-theme="dark"] .fb-ov,:root[data-theme="dark"] .fb-hub{--fb-star:#f5b83d}

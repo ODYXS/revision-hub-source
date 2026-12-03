@@ -23,7 +23,7 @@
   };
   // first visit on the new design: a course's old dark/light choice becomes the site-wide one, before the first paint
   // (the course keeps its own S.theme saved as it was)
-  if (isRh && !read()) for (const k of ['it4u-ledger-lab-v1', 'ccs-revision-desk-v1', 'sgc-loop-lab-v1']) {
+  if (isRh && !read()) for (const k of ['it4u-ledger-lab-v1']) {
     let t = null;
     try { t = (JSON.parse(localStorage.getItem(k)) || {}).theme; } catch (e) {}
     if (t === 'dark' || t === 'light') { write(t === 'dark' ? 'night' : 'day'); break; }

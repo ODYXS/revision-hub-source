@@ -5,7 +5,7 @@
 // The host's own function calls reviews(request, env, store) (host/cloudflare/api/reviews.mjs, host/netlify/reviews.mjs);
 // store keeps one record per review: list() → every record, add(record), remove(id). Cloudflare: D1; Netlify: Blobs.
 
-const COURSES = ['ccs', 'sgc', 'fa', 'all'];
+const COURSES = ['fa', 'all'];   // courses a new review may name; stored reviews of the removed CCS and SGC stay listed
 const MAX_TEXT = 400, MAX_NAME = 30, MAX_LIST = 300;
 const json = (status, body, extra = {}) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...extra } });
 const fail = (status, error, message) => json(status, { error, message });
@@ -14,7 +14,7 @@ const clean = s => String(s || '').replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g
 
 function stats(list) {
   const mk = () => ({ n: 0, sum: 0, dist: [0, 0, 0, 0, 0] });
-  const s = { all: mk(), ccs: mk(), sgc: mk(), fa: mk() };
+  const s = { all: mk(), fa: mk() };
   for (const r of list) for (const k of ['all', r.course]) { const x = s[k]; if (!x) continue; x.n++; x.sum += r.stars; x.dist[r.stars - 1]++; }
   for (const k in s) { s[k].avg = s[k].n ? Math.round(10 * s[k].sum / s[k].n) / 10 : null; delete s[k].sum; }
   return s;

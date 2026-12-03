@@ -2,7 +2,7 @@
   /* Reviews: public, shown straight away. */
   const me = document.currentScript; if (!me || !/^https?:$/.test(location.protocol)) return;
   const MODE = me.dataset.mode || 'site', COURSE = me.dataset.course || 'all';
-  const NAMES = { ccs: 'Composition & Communication Skills', sgc: 'Societal and Global Challenges', fa: 'Financial Accounting', all: 'the revision hub' };
+  const NAMES = { fa: 'Financial Accounting', all: 'the revision hub' };
   const SHORT = { ccs: 'CCS', sgc: 'SGC', fa: 'Accounting', all: 'Hub' };
   const KEY = 'fb-v1';
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
@@ -22,7 +22,7 @@
   function addLocal(rev) {
     if (!DATA || DATA.error) DATA = { reviews: [], stats: null };
     DATA.reviews.unshift(rev);
-    const mk = () => ({ n: 0, avg: null, dist: [0, 0, 0, 0, 0] }), s = DATA.stats || { all: mk(), ccs: mk(), sgc: mk(), fa: mk() };
+    const mk = () => ({ n: 0, avg: null, dist: [0, 0, 0, 0, 0] }), s = DATA.stats || { all: mk(), fa: mk() };
     for (const k of ['all', rev.course]) { const x = s[k]; if (!x) continue; const sum = (x.avg || 0) * x.n + rev.stars; x.n++; x.dist[rev.stars - 1]++; x.avg = Math.round(10 * sum / x.n) / 10; }
     DATA.stats = s; subs.forEach(f => f());
   }
@@ -41,7 +41,7 @@
     const ta = el('textarea', { maxlength: '400', placeholder: 'What do you like? What could be better?', dir: 'auto' });
     const count = el('span', { class: 'fb-count', text: '0 / 400' }); ta.addEventListener('input', () => { count.textContent = `${ta.value.length} / 400`; });
     const nm = el('input', { type: 'text', maxlength: '30', placeholder: 'e.g. Léa (or leave empty)', autocomplete: 'given-name' });
-    const sel = course === 'all' && MODE === 'hub' ? el('select', null, ['all', 'ccs', 'sgc', 'fa'].map(k => el('option', { value: k, text: k === 'all' ? 'The whole hub' : NAMES[k] }))) : null;
+    const sel = course === 'all' && MODE === 'hub' ? el('select', null, ['all', 'fa'].map(k => el('option', { value: k, text: k === 'all' ? 'The whole hub' : NAMES[k] }))) : null;
     const hp = el('input', { type: 'text', name: 'website', class: 'fb-hp', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true' });
     const err = el('p', { class: 'fb-err', role: 'alert' });
     const send = el('button', { class: 'fb-btn main', type: 'submit', text: 'Post review', disabled: true });

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" class="rh">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Macroeconomics: chapters 2 to 8 of Business Economics in Learn, flashcards, an MCQ and cases with new numbers every time."><meta property="og:title" content="Macroeconomics"><meta property="og:description" content="Macroeconomics: chapters 2 to 8 of Business Economics in Learn, flashcards, an MCQ and cases with new numbers every time."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b07a10'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EM%3C/text%3E%3C/svg%3E"><style>@media (max-width:400px){#themeBtn{font-size:0!important;padding:5px 9px!important;line-height:1}#themeBtn::before{content:"\25D0";font-size:.95rem}}</style><style data-base>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Macroeconomics: chapters 2 to 8 of Business Economics in Learn, an MCQ and cases with new numbers every time."><meta property="og:title" content="Macroeconomics"><meta property="og:description" content="Macroeconomics: chapters 2 to 8 of Business Economics in Learn, an MCQ and cases with new numbers every time."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b07a10'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EM%3C/text%3E%3C/svg%3E"><style>@media (max-width:400px){#themeBtn{font-size:0!important;padding:5px 9px!important;line-height:1}#themeBtn::before{content:"\25D0";font-size:.95rem}}</style><style data-base>
 /* Revision Hub shared base: tokens, liquid glass, pills, docks, Night/Day control, focus and motion.
    Inlined into every page by build_site.py. Only pages with <html class="rh"> take the new look;
    the others keep their own styles until they are migrated.
@@ -469,7 +469,7 @@ html:has(.cc:not([data-view="dot"])) .rh-foot{--cc-pad:var(--cc-room,0px)}
   };
   // first visit on the new design: a course's old dark/light choice becomes the site-wide one, before the first paint
   // (the course keeps its own S.theme saved as it was)
-  if (isRh && !read()) for (const k of ['it4u-ledger-lab-v1', 'ccs-revision-desk-v1', 'sgc-loop-lab-v1']) {
+  if (isRh && !read()) for (const k of ['it4u-ledger-lab-v1']) {
     let t = null;
     try { t = (JSON.parse(localStorage.getItem(k)) || {}).theme; } catch (e) {}
     if (t === 'dark' || t === 'light') { write(t === 'dark' ? 'night' : 'day'); break; }
@@ -959,7 +959,7 @@ html:has(.cc:not([data-view="dot"])) .rh-foot{--cc-pad:var(--cc-room,0px)}
 
   /* ---------- progress: results and time ---------- */
   const PAGE = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '');
-  const COURSE = { index: 'hub', accounting: 'fa', word: 'word', excel: 'excel', ccs: 'ccs', sgc: 'sgc', macro: 'macro', polsci: 'pol' }[PAGE] || 'hub';
+  const COURSE = { index: 'hub', accounting: 'fa', word: 'word', excel: 'excel', macro: 'macro', polsci: 'pol' }[PAGE] || 'hub';
   const hist = () => { const h = load(HIST, null) || {}; h.dev = h.dev || rid(); h.att = h.att || []; h.time = h.time || {}; return h; };
   const day = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   // one finished MCQ, exam or case: { course, mode, score, max, level?, dur? (ms) }
@@ -1270,13 +1270,6 @@ main{padding-top:22px}
 .ltable td{padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
 .ltable td.r{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 .key{padding:10px 14px;border-radius:var(--r-md);background:var(--accent-soft);font-size:.95rem;line-height:1.5}
-/* Flashcards: one card, tap to turn it, then Again or Got it */
-.fcard{min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-3);text-align:center;border:0;border-radius:var(--r-xl);padding:28px 22px;cursor:pointer;font:inherit;color:var(--ink);width:100%;
-  background:radial-gradient(120% 100% at 0% 0%, color-mix(in oklab, var(--app) var(--tint), transparent), transparent 60%), var(--card);box-shadow:var(--card-shadow)}
-.fcard small{color:var(--muted);font-size:.82rem;font-weight:600}
-.fcard .front{font:600 clamp(1.3rem,3.4vw,1.75rem)/1.25 var(--f-display);letter-spacing:-.02em;max-width:30ch}
-.fcard .back{font-size:1.08rem;line-height:1.55;max-width:52ch}
-.fbar{height:8px;border-radius:var(--r-pill);background:var(--rule);overflow:hidden}.fbar i{display:block;height:100%;background:var(--accent-fill);border-radius:var(--r-pill)}
 /* the MCQ: a start page (the chapters as cards to tick, the length as a segmented choice), every question on one page with a
    progress bar, then the score as a ring with a bar per chapter, and the reasons */
 .grow{flex:1}
@@ -1373,12 +1366,12 @@ html.i18n-wait body{visibility:hidden}
   background:var(--sheet,#fff);color:var(--ink,#111);border:1px solid var(--rule-strong,var(--line,#ccc));border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
 .lang-menu[hidden]{display:none}
 .lang-menu button{border:none;background:none;color:inherit;font:inherit;font-size:.92rem;text-align:start;padding:8px 10px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
-.lang-menu button:hover,.lang-menu button:focus-visible{background:var(--accent-soft,var(--pencil-soft,var(--ccs-soft,#eef)));outline:none}
+.lang-menu button:hover,.lang-menu button:focus-visible{background:var(--accent-soft,var(--pencil-soft,#eef));outline:none}
 .lang-menu button[aria-checked="true"]{font-weight:700}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="b3081ff26217" data-parts="core,macro">
+<script data-i18n data-ver="e2277087b7e9" data-parts="core,macro">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -1533,7 +1526,6 @@ html.i18n-wait body{visibility:hidden}
     <button class="tab" role="tab" data-view="home">Overview</button>
     <button class="tab" role="tab" data-view="learn">Learn</button>
     <button class="tab" role="tab" data-view="formulas">Formulas</button>
-    <button class="tab" role="tab" data-view="flash">Flashcards</button>
     <button class="tab" role="tab" data-view="mcq">MCQ</button>
     <button class="tab" role="tab" data-view="cases">Cases</button>
   </nav>
@@ -1544,7 +1536,7 @@ html.i18n-wait body{visibility:hidden}
    Business Economics, Macroeconomics (EDHEC BBA 2026/2027), from the course slides of chapters 2 to 8:
    2 Representing economic activity, 3 The fundamental determinants of economic activity, 4 Economic growth,
    5 Inflation and money, 6 Labor market, 7 Economic policies, 8 Climate change, biodiversity and sustainability.
-   CHAPTERS feeds Learn (each section: points, formulas, a worked example, a table), FLASH the flashcards and QUIZ the MCQ
+   CHAPTERS feeds Learn (each section: points, formulas, a worked example, a table), and QUIZ the MCQ
    (q, options, the right one first in the data, why). The page shuffles the options. */
 const CHAPTERS = [
   { id: 'c2', n: 2, title: 'Representing economic activity', lead: 'Who the economic agents are, how GDP is measured three ways, and how money and goods flow around the economy.',
@@ -1926,225 +1918,6 @@ const FORMULAS = [
     { name: 'Government expenditure multiplier', eq: 'ΔY / ΔG = 1 / (1 − MPC)', why: 'Income rises by more than the extra public spending, so the multiplier is always above 1. MPC is the c of chapter 3.', ex: 'MPC = 0.8: 1 / (1 − 0.8) = 5, so $10 million of spending raises income by $50 million.' },
     { name: 'Tax multiplier', eq: 'ΔY / ΔT = − MPC / (1 − MPC)', why: 'The minus sign: a tax cut raises income, a tax rise lowers it. It is smaller than the spending multiplier because households save part of a tax cut.', ex: 'MPC = 0.8: −0.8 / 0.2 = −4, so a $10 million tax cut raises income by $40 million.' },
     { name: 'First round of a tax cut', eq: 'Planned expenditure rises by MPC × ΔT', why: 'For a tax cut of ΔT, households spend only the share MPC of it. That first round is then multiplied.', ex: 'ΔT = 10 and MPC = 0.8: spending rises by 8 in the first round.' }] }
-];
-
-// flashcards: [chapter, front, back]
-const FLASH = [
-  ['c2', 'Economic agent', 'A homogeneous group of economic units that perform the same main function.'],
-  ['c2', 'The five economic agents', 'Households, companies, the State, financial institutions, the rest of the world.'],
-  ['c2', 'Main function of households', 'To consume goods and services; they split their income between consumption and saving (they save, but do not invest).'],
-  ['c2', 'Main function of companies', 'To produce market goods and services, sold at a price that at least covers production costs (they invest, but do not save).'],
-  ['c2', 'Main function of the State', 'To produce non-market services, financed by taxes.'],
-  ['c2', 'Main function of financial institutions', 'To collect deposits and turn them into loans.'],
-  ['c2', 'Why is the rest of the world not really an agent?', 'It has no main function: it records trade between residents and the outside world.'],
-  ['c2', 'Aggregate', 'A statistical indicator that adds up individual economic quantities to measure something at national level (GDP, consumption, investment…).'],
-  ['c2', 'The three ways to measure GDP', 'The production approach, the income approach and the expenditure approach.'],
-  ['c2', 'Value added', 'Output sold − intermediate consumption (the inputs bought from other firms).'],
-  ['c2', 'GDP, production approach', 'The sum of the value added of every firm.'],
-  ['c2', 'GDP, income approach', 'GDP = wages + profits.'],
-  ['c2', 'GDP, expenditure approach', 'Y = C + I + G + (X − M).'],
-  ['c2', 'The fundamental accounting identity', 'Y + M = C + I + G + X, or Y = C + I + G + (X − M).'],
-  ['c2', 'Domestic demand', 'C + I + G.'],
-  ['c2', 'Net foreign demand', 'X − M, the balance of trade: positive is a surplus, negative a deficit.'],
-  ['c2', 'Leakages', 'W = S + T + M (saving, taxes, imports).'],
-  ['c2', 'Injections', 'J = I + G + X (investment, public spending, exports).'],
-  ['c2', 'Why is the simplified circular flow stationary?', 'No saving and no investment: with no leakages or injections, production stays the same every year.'],
-  ['c3', 'Disposable income', 'Yd = Y − T, and Yd = C + S.'],
-  ['c3', 'Keynes\' fundamental psychological law', 'As income increases, people increase their consumption, but by less than the increase in income: 0 < ΔC < ΔY.'],
-  ['c3', 'Marginal propensity to consume (c)', 'c = ΔC / ΔYd, between 0 and 1.'],
-  ['c3', 'Keynesian consumption function', 'C = C₀ + c·Yd.'],
-  ['c3', 'Autonomous consumption (C₀)', 'The minimum consumption, even when disposable income is zero.'],
-  ['c3', 'Average propensity to consume', 'APC = C / Yd; it falls as income rises.'],
-  ['c3', 'Saving function', 'S = Yd − C = s·Yd − C₀.'],
-  ['c3', 'Marginal propensity to save (s)', 's = 1 − c, so c + s = 1.'],
-  ['c3', 'Average propensity to save', 'APS = S / Yd = 1 − APC; it rises with income.'],
-  ['c3', 'Break-even income', 'Y_R = C₀ / (1 − c) = C₀ / s: below it households dissave, above it they save.'],
-  ['c3', 'What Kuznets found', 'Keynes holds in the short run (the APC falls), but in the long run the APC and APS stay fairly stable.'],
-  ['c3', 'Saving for Fisher', 'A temporary postponement of consumption, to pay for future consumption; not a residual.'],
-  ['c3', 'The interest rate for Fisher', 'The reward for postponing consumption: the price of moving purchasing power through time.'],
-  ['c3', 'Fisher: what decides saving', 'Intertemporal preferences, expected present and future income (wealth), and financial conditions (the interest rate).'],
-  ['c3', 'Productive investment', 'Turning financial resources into physical capital: machinery, buildings, factories, equipment (not shares or bonds).'],
-  ['c3', 'Examples of intangible investment', 'R&D, patents, licences, staff training, software, advertising, marketing.'],
-  ['c3', 'The two roles of investment', 'A part of aggregate demand, and a factor of production (capacity, productivity, growth).'],
-  ['c3', 'Keynesian multiplier', 'k = 1 / (1 − c) = 1 / s, so ΔY = k × ΔI.'],
-  ['c3', 'When is the multiplier stronger?', 'When the propensity to save is low, the economy is not very open, and capacity is underused.'],
-  ['c3', 'Investment function', 'I = f(i), with ∂I/∂i < 0: investment falls when the interest rate rises.'],
-  ['c4', 'Growth rate', '(GDPₙ₊₁ − GDPₙ) / GDPₙ × 100.'],
-  ['c4', 'Economic slowdown', 'Growth falls but stays positive.'],
-  ['c4', 'Recession (INSEE)', 'At least two consecutive quarters of falling GDP.'],
-  ['c4', 'Depression', 'A recession that lasts several years.'],
-  ['c4', 'GDP', 'The market value of all final goods and services produced in a country during a given period (territorial criterion).'],
-  ['c4', 'Intermediate good', 'A good used as a component of a final good; left out of GDP to avoid double counting.'],
-  ['c4', 'GNP', 'GDP + income national factors receive from abroad − income paid to foreign factors (nationality criterion).'],
-  ['c4', 'Nominal GDP', 'GDP at current prices: it mixes price rises and real growth.'],
-  ['c4', 'Real GDP', 'GDP at the constant prices of a base year: the best measure of growth over time.'],
-  ['c4', 'GDP per capita', 'GDP / population: best for comparing countries of different sizes, but an average that hides inequality.'],
-  ['c4', 'Purchasing power parity', 'A conversion rate that buys the same basket of goods in each country; it removes exchange-rate swings and takes the cost of living into account.'],
-  ['c4', 'What GDP leaves out', 'Household work, volunteering, the underground economy, negative externalities.'],
-  ['c4', 'The three dimensions of the HDI', 'Standard of living (GNI per capita, PPP), health and life expectancy, education.'],
-  ['c4', 'Creative destruction (Schumpeter)', 'Activities tied to old innovations disappear and are replaced by more productive ones tied to new innovations.'],
-  ['c4', 'Kondratiev cycles', 'Long waves of growth driven by clusters of innovations (steam, railways, electricity, electronics, digital, AI).'],
-  ['c4', 'Exogenous variables of growth', 'Natural resources (and natural disasters) and demography.'],
-  ['c5', 'Inflation', 'A general and sustained increase in prices, resulting in a loss of purchasing power for money.'],
-  ['c5', 'Inflation target of most industrialised countries', 'Less than 2%.'],
-  ['c5', 'Money supply', 'The money available in the economy, determined by central banks.'],
-  ['c5', 'Quantity equation', 'MV = PY: money supply × velocity of money = price level × output.'],
-  ['c5', 'Quantity theory, with V and Y fixed', 'Any change in M leads to a proportionate change in P: the price level depends on the money supply.'],
-  ['c5', 'Real interest rate', 'r = i − π: the nominal interest rate minus the rate of inflation.'],
-  ['c5', 'Disinflation', 'A reduction in inflation: prices still rise, but more slowly.'],
-  ['c5', 'Deflation', 'A fall in prices: the inflation rate is negative.'],
-  ['c5', 'Stagflation', 'High inflation together with low growth, or even recession.'],
-  ['c5', 'Hyperinflation', 'Inflation above 50% per month, generally after exogenous shocks.'],
-  ['c5', 'The record hyperinflation', 'Zimbabwe: 231,000,000% in 2008–2009, after the land reform.'],
-  ['c5', 'How INSEE measures inflation', 'With the consumer price index excluding tobacco (CPI): the average change in the prices of goods consumed by households.'],
-  ['c5', 'Inflation rate', '(CPIₙ₊₁ − CPIₙ) / CPIₙ × 100.'],
-  ['c5', 'HICP', 'The consumer price index harmonised by Eurostat at European level.'],
-  ['c5', 'Who suffers from poorly controlled inflation?', 'People with fixed pensions, banks with fixed-rate mortgages, and exports, which become less competitive.'],
-  ['c5', 'Why can inflation slow growth?', 'Pessimistic agents: companies invest less, households consume less (unless inflation is correctly anticipated).'],
-  ['c5', 'The four causes of inflation', 'Demand-led, cost-push, through money, strategic.'],
-  ['c5', 'Demand-led inflation', 'Demand for essential goods exceeds supply and firms cannot or will not produce more at once; typical of periods of growth.'],
-  ['c5', 'How to curb demand-led inflation', 'Reduce household consumption: raise interest rates (less credit) or reduce income (lower transfers, higher taxes).'],
-  ['c5', 'Cost-push inflation', 'Rising production costs, passed on in higher prices or lower output: supply-side inflation.'],
-  ['c5', 'Causes of cost-push inflation', 'Raw materials (oil), higher state taxation, dearer imports (imported inflation), higher wages.'],
-  ['c5', 'Wage-price spiral', 'Pay rises → higher production costs → higher prices → lower purchasing power → new pay demands.'],
-  ['c5', 'Inflation through money', 'Money supply > money demand: more money means less value, and agents spend it.'],
-  ['c5', 'How the ECB limits the money in circulation', 'It increases the required reserves (less lending) or raises its interest rate.'],
-  ['c5', 'Strategic inflation', 'Inflation the government tolerates or encourages: to reduce its debt, boost demand, discourage saving.'],
-  ['c5', 'Administered prices', 'Prices set not by the market but by agents: firms in imperfect competition, or the State in some sectors.'],
-  ['c5', 'Phillips curve (1958)', 'An empirical link between inflation and unemployment (UK, 1861–1957): the trade-offs the government can use.'],
-  ['c5', 'Keynesian reading of the Phillips curve', 'A trade-off: full employment comes at the price of higher inflation.'],
-  ['c5', 'Why the Keynesian trade-off failed in the 1970s', 'The oil shocks brought stagflation: intervention only made unemployment worse.'],
-  ['c5', 'Monetarist reading of the Phillips curve', 'Expectations adjust: lower unemployment bought with inflation leads to more unemployment and more inflation.'],
-  ['c5', 'Monetarists on monetary policy', 'Leave it to an independent central bank seeking near-stable prices, such as the ECB.'],
-  ['c6', 'Unemployment', 'A person without paid employment who is able to work, wishes to, is available and is actively seeking work, to receive an income and be integrated into society.'],
-  ['c6', 'Why is unemployment a problem?', 'It means lost incomes and production (benefits do not fully replace wages) and a loss of human capital.'],
-  ['c6', 'Working-age population', 'People aged 16 and older who are not in jail or hospital.'],
-  ['c6', 'Labor force', 'The working-age people who are employed or unemployed (looking for a job).'],
-  ['c6', 'Who is not in the labor force?', 'Students, retired people and people not seeking work.'],
-  ['c6', 'Eurostat: who is unemployed?', 'Persons aged 15 to 74 who are not employed, available to start within two weeks, and actively seeking work.'],
-  ['c6', 'Unemployment rate', 'Unemployed ÷ labor force × 100.'],
-  ['c6', 'Employment-to-population ratio', 'Employment ÷ working-age population × 100.'],
-  ['c6', 'Labor force participation rate', 'Labor force ÷ working-age population × 100.'],
-  ['c6', 'The US labor force, May 2021', 'Population 331 million, working-age population 261, labor force 161, employed 152, unemployed 9.'],
-  ['c6', 'US unemployment rate in 2010', '14.6 million unemployed ÷ 153.7 million in the labor force = 9.5%.'],
-  ['c6', 'The unemployment rate in a recession', 'It increases in a recession and reaches its peak value after the recession ends.'],
-  ['c6', 'The three forms of unemployment', 'Frictional, structural and cyclical.'],
-  ['c6', 'Frictional unemployment', 'A normal rotation of labor: people between jobs, or supply and demand that do not match at once for lack of information.'],
-  ['c6', 'Structural unemployment', 'The structure of the economy changes: demand, required qualifications or technology change, or industries are seasonal.'],
-  ['c6', 'Cyclical unemployment', 'Caused by a recession: actual growth is below potential growth because of insufficient spending (a deficiency in global demand).'],
-  ['c6', 'Natural unemployment', 'Frictional unemployment + structural unemployment.'],
-  ['c6', 'Passive employment policies', 'Social support for the unemployed by paying compensation.'],
-  ['c6', 'Active employment policies', 'They act on labor supply (training, information, advice, employment bonus) and on labor demand (subsidies, subsidized public jobs, exemptions from contributions).'],
-  ['c6', 'The classical view of labor', 'A commodity like any other, traded on a market like any other: the wage balances labor supply (households) and demand (businesses).'],
-  ['c6', 'Labor supply in the classical model', 'It increases with the wage.'],
-  ['c6', 'Labor demand in the classical model', 'It decreases as the wage rises.'],
-  ['c6', 'Equilibrium of the classical labor market', 'Full employment.'],
-  ['c6', 'Voluntary unemployment', 'Some jobseekers, prepared to work at the wage w₁, prefer to remain idle when the wage falls to w₂.'],
-  ['c6', 'What kinds of unemployment do liberals accept?', 'Only voluntary or frictional unemployment.'],
-  ['c6', 'Why is there massive unemployment for liberals?', 'Unions and/or governments prevent wages from playing their role as an adjustment variable.'],
-  ['c6', 'Classical employment policies', 'Lower the cost of labor: reduce wages (in particular the minimum wage, if it is above the equilibrium wage) or lower employers\' contributions.'],
-  ['c6', 'Keynes and the crisis of \'29', 'Massive involuntary unemployment, explained by the weakness of demand, not by excessive labor costs.'],
-  ['c6', 'What sets employment for Keynes?', 'Effective demand determines the level of production, which sets the level of employment. Wages are set afterwards.'],
-  ['c6', 'Involuntary unemployment', 'The output of the effective equilibrium (Y₁) is below the full-employment output (Y_fe).'],
-  ['c6', 'Underemployment equilibrium', 'A situation where effective demand is insufficient to ensure full employment.'],
-  ['c6', 'Keynesian reasoning', 'More C, I or G → more global demand → more production → more demand for labor → lower unemployment.'],
-  ['c6', 'Why would a fall in wages backfire (Keynes)?', 'It lowers consumption and effective demand, so unemployment increases.'],
-  ['c6', 'Keynesian employment policies', 'Lower taxes (more disposable income), raise the minimum wage, redistribute larger allowances.'],
-  ['c6', 'The three main causes of unemployment', 'Excessive labor costs; an insufficient level of activity (lack of demand); a mismatch between qualifications and job needs.'],
-  ['c7', 'The two purposes of the government budget', 'To finance government programs and activities, and to achieve macroeconomic objectives.'],
-  ['c7', 'Fiscal policy', 'The use of the government budget to achieve macroeconomic objectives: full employment, sustained growth, price stability.'],
-  ['c7', 'Main government receipts', 'Personal income taxes, corporate income taxes and indirect taxes (such as VAT).'],
-  ['c7', 'Main government expenses', 'Transfer payments, wages of public servants, expenditure on goods and services, and debt interest.'],
-  ['c7', 'Budget balance', 'Receipts − expenses (outlays).'],
-  ['c7', 'Budget surplus, deficit, balanced budget', 'Receipts > expenses; receipts < expenses; receipts = expenses.'],
-  ['c7', 'Government debt', 'The total amount the government has borrowed: the sum of past deficits minus past surpluses.'],
-  ['c7', 'Potential GDP', 'The real GDP produced by the full-employment quantity of labor.'],
-  ['c7', 'Effect of an income tax on labor', 'Labor supply falls (lower after-tax wage), employment falls, so potential GDP and aggregate supply fall.'],
-  ['c7', 'Tax wedge', 'The gap between the before-tax and after-tax wage rates.'],
-  ['c7', 'Tax wedge, with €35,000 of labor cost and €20,000 of net pay', '(35,000 − 20,000) / 35,000 × 100 = 42.9%.'],
-  ['c7', 'Taxes on consumption and the tax wedge', 'They raise prices, which is equivalent to a cut in the real wage: income tax 25% + consumption tax 10% gives a wedge of 35%.'],
-  ['c7', 'Laffer curve', 'The relationship between the tax rate and the tax revenue collected.'],
-  ['c7', 'Laffer curve: T*', 'The tax rate that maximises revenue. Below T* a rise in the rate increases revenue; above T* it decreases it.'],
-  ['c7', 'Fiscal stimulus', 'The use of fiscal policy to increase production and employment: automatic or discretionary.'],
-  ['c7', 'Automatic fiscal policy', 'Triggered by the state of the economy, with no government action.'],
-  ['c7', 'Discretionary fiscal policy', 'A policy action initiated by the government.'],
-  ['c7', 'The two items that change automatically', 'Tax revenues and needs-tested spending.'],
-  ['c7', 'The budget in a recession', 'Receipts fall and outlays rise: an automatic stimulus that helps shrink the recessionary gap.'],
-  ['c7', 'The budget in a boom', 'Receipts rise and outlays fall: automatic restraint that helps shrink the inflationary gap.'],
-  ['c7', 'Structural surplus or deficit', 'The budget balance that would occur at full employment, with real GDP equal to potential GDP.'],
-  ['c7', 'Cyclical surplus or deficit', 'The actual balance minus the structural balance: it occurs only because real GDP does not equal potential GDP.'],
-  ['c7', 'Government expenditure multiplier', 'ΔY / ΔG = 1 / (1 − MPC), always larger than 1.'],
-  ['c7', 'Tax multiplier', 'ΔY / ΔT = − MPC / (1 − MPC).'],
-  ['c7', 'Multipliers with MPC = 0.8', 'Government expenditure: 5. Tax: −4.'],
-  ['c7', 'Why is the spending multiplier larger than the tax multiplier?', 'Spending injects money directly; part of a tax cut is saved, used to repay debt or otherwise not spent at once.'],
-  ['c7', 'Long-term effect of persistent deficits', 'Higher interest rates slow investment and capital accumulation, so growth is slower.'],
-  ['c7', 'Crowding-out effect', 'Government borrowing reduces the funds available for private investment and pushes interest rates up.'],
-  ['c7', 'Challenges of high public debt', 'Higher debt servicing costs, crowding out, less fiscal flexibility, an intergenerational burden.'],
-  ['c7', 'When is debt sustainable?', 'When economic growth is strong enough to support future debt repayments.'],
-  ['c7', 'The fiscal trade-off', 'Short run: expansionary policy stimulates demand and cuts unemployment. Long run: persistent deficits raise debt, reduce investment and slow growth.'],
-  ['c7', 'Monetary policy', 'Implemented by the central bank, whose primary objective is price stability; it operates mainly through interest rates.'],
-  ['c7', 'Transmission mechanism', 'Policy rates → cost of credit for households and firms → consumption and investment decisions.'],
-  ['c7', 'Short-term effect of lower interest rates', 'Aggregate demand rises: more loans, more investment and more consumption.'],
-  ['c7', 'Long-term effect of monetary policy', 'The economy reaches its potential output, inflationary pressures emerge, and money is neutral: the effect falls on prices, not real output.'],
-  ['c7', 'Open market operations', 'The central bank buys or sells government securities to increase or decrease the money in circulation.'],
-  ['c7', 'Reserve requirements', 'Banks must hold a share of their deposits as reserves at the central bank, which limits their capacity to create loans.'],
-  ['c7', 'The ECB in 2022–2024', 'Faced with high inflation, it sharply raised its policy rate: demand and growth slowed and inflationary pressures eased.'],
-  ['c7', 'When are unconventional instruments used?', 'When conventional tools are insufficient, particularly near the zero lower bound.'],
-  ['c7', 'Quantitative easing (QE)', 'The central bank buys large quantities of financial assets to inject liquidity into the banking system.'],
-  ['c7', 'Forward guidance', 'The central bank communicates its intended future path of policy to shape expectations.'],
-  ['c7', 'Targeted refinancing operations', 'Long-term loans to commercial banks under favorable conditions, to encourage lending to the real economy.'],
-  ['c7', 'Liquidity trap', 'Rates are already very low and pessimism leads agents to hold cash rather than borrow, invest or spend.'],
-  ['c7', 'Limits of monetary policy', 'A liquidity trap, agents\' expectations, and transmission lags of several months.'],
-  ['c7', 'Euro area, 2007–2015', 'Policy rates were historically low, yet growth averaged only about 0.5% a year: low confidence limits monetary policy.'],
-  ['c7', 'Fiscal vs monetary policy: the channel', 'Fiscal policy acts directly (spending and taxes); monetary policy acts indirectly (the cost of borrowing and credit).'],
-  ['c7', 'What determines growth in the long run?', 'The quantity and productivity of the factors of production: fiscal policy is limited by debt, monetary policy by inflation and the neutrality of money.'],
-  ['c8', 'What has driven global economic growth since the Industrial Revolution?', 'Urban development, and the extraction and intensive use of fossil and renewable natural resources.'],
-  ['c8', 'What has growth generated as side effects?', 'Pollution, waste and greenhouse gas emissions (particularly CO₂).'],
-  ['c8', 'Consequences of greenhouse gas emissions', 'An enhanced greenhouse effect, major changes in the Earth\'s climate, and significant degradation of ecosystems and biodiversity.'],
-  ['c8', 'Effects of global warming', 'Melting glaciers and polar ice sheets, rising sea levels, accelerated desertification, and more frequent and severe extreme weather events.'],
-  ['c8', 'The Paris Agreement (2015)', 'Adopted by 195 Parties: hold warming well below 2°C above pre-industrial levels and pursue efforts to limit it to 1.5°C by the end of the century (1850–1900 baseline).'],
-  ['c8', 'Shares of the greenhouse gases in 2022', 'CO₂ 76%, CH₄ 18%, N₂O 4%, fluorinated gases 2%.'],
-  ['c8', 'CO₂ equivalent', 'The unit for expressing the total amount of greenhouse gas emissions.'],
-  ['c8', 'LULUCF', 'Land use, land-use change and forestry: a net negative emissions sector in France, because it sequesters carbon.'],
-  ['c8', 'World, Europe and France emissions, 1990–2022', 'World 53.8 Gt CO₂ eq in 2022, +62% (EDGAR estimate); Europe 3.4 Gt, −31%; France 396 Mt, −27%.'],
-  ['c8', 'Global warming already observed', '+1.2°C between 1850–1900 and 2014–2023.'],
-  ['c8', 'The 2030 emission objectives', 'European Union: −55% compared with 1990. France: −50% compared with 1990 (including overseas territories).'],
-  ['c8', 'IPCC AR6 (2023): when will warming reach 1.5°C?', 'During the early 2030s under most emissions scenarios. Without deep and sustained cuts, some scenarios give around 4°C by 2100.'],
-  ['c8', 'France\'s national reference scenario', '+4°C of warming by 2100, used for climate adaptation planning (CNTE, May 2023).'],
-  ['c8', 'France\'s largest source of emissions in 2023', 'Transport: 34% of emissions, up 3% since 1990.'],
-  ['c8', 'Emissions per capita in 2022: United States and India', 'United States 11.1 t CO₂ eq per capita; India 2.3 t.'],
-  ['c8', 'Nordhaus (2008) on climate policy', 'Cost–benefit optimization: in his DICE model the economically optimal pathway allows warming of around 3°C by 2100.'],
-  ['c8', 'Stern (2006) on climate policy', 'Climate change is a major market failure: act immediately, limit warming to around 1.5°C, because delay costs far more.'],
-  ['c8', 'Biological diversity (Convention on Biological Diversity, 1992)', 'The variability among living organisms from all sources: diversity within species, between species and of ecosystems.'],
-  ['c8', 'The three levels of biodiversity (E.O. Wilson, 1988)', 'Species diversity, genetic diversity and ecosystem diversity.'],
-  ['c8', 'Extinction risk since 1970', 'It has increased by a factor of 2 to 4 for the groups shown (amphibians, corals, mammals, birds, reptiles).'],
-  ['c8', 'Threatened species (IUCN Red List)', 'The vulnerable, endangered and critically endangered ones.'],
-  ['c8', 'Planetary boundaries', 'The environmental limits within which humanity can safely operate (Rockström et al., 2009): nine boundaries that should not be exceeded.'],
-  ['c8', 'Boundaries exceeded with high risk (2023)', 'Climate change, biosphere integrity, biogeochemical flows, and novel entities.'],
-  ['c8', 'Boundaries within safe limits (2023)', 'Ocean acidification, stratospheric ozone depletion and atmospheric aerosol loading.'],
-  ['c8', 'Common-pool resource', 'A rival but non-excludable good that cannot be efficiently managed by markets alone.'],
-  ['c8', 'The tragedy of the commons (Hardin, 1968)', 'A freely accessible, limited resource left unmanaged is overexploited and depleted, because each user maximizes their own benefit. Example: fisheries.'],
-  ['c8', 'Negative externality', 'A cost not reflected in market prices (for example deforestation, CO₂ emissions), because environmental goods often lack well-defined property rights: a market failure.'],
-  ['c8', 'Conditions of Coase\'s theorem', 'Clearly defined property rights, polluters and affected parties identifiable, and low or zero transaction costs.'],
-  ['c8', 'Transaction costs', 'All the costs of an exchange: negotiating and drafting contracts, search and recruitment, monitoring and enforcement after the transaction.'],
-  ['c8', 'Limits of Coase\'s theorem', 'High transaction costs, many stakeholders, imperfect information, and property rights that are hard to define or enforce.'],
-  ['c8', 'The polluter pays principle', 'The polluter bears the full social cost of the environmental damage caused: the cost of pollution is internalized.'],
-  ['c8', 'Pigou\'s approach to externalities', 'Government intervention is necessary to correct market failures caused by negative externalities (The Economics of Welfare, 1920).'],
-  ['c8', 'The three families of environmental policy instruments', 'Regulatory, market-based and voluntary (contractual) instruments.'],
-  ['c8', 'Regulatory instruments', 'Legally binding environmental standards; non-compliance may lead to administrative fines or criminal sanctions.'],
-  ['c8', 'Pigouvian tax', 'A charge on each unit of pollution emitted by a firm: it aligns private costs with social costs.'],
-  ['c8', 'Carbon market (ETS, cap-and-trade)', 'Firms buy and sell emission allowances, so reductions are achieved at the lowest overall economic cost.'],
-  ['c8', 'Voluntary (contractual) instruments: examples', 'Environmental charters, eco-labels and ISO standards such as ISO 14001.'],
-  ['c8', 'The energy transition', 'Transforming energy systems to reduce their environmental impacts, moving toward a more sustainable and low-carbon economy.'],
-  ['c8', 'Ostrom on the commons', 'The tragedy of the commons is not inevitable: communities can manage common-pool resources through collective action and self-governance (Nobel Prize, 2009).'],
-  ['c8', 'Sustainable development (Brundtland Report, 1987)', 'Development that meets the needs of the present without compromising the ability of future generations to meet their own needs.'],
-  ['c8', 'The three objectives of sustainable development', 'Environmental, social and economic sustainability.'],
-  ['c8', 'Solow and Stiglitz (1974) on sustainability', 'The optimistic view: physical, human and natural capital are substitutable, so growth can continue thanks to technological progress.'],
-  ['c8', 'Strong sustainability', 'The pessimistic view: natural capital is irreplaceable and must be preserved, so growth must stay within the planet\'s ecological limits.'],
-  ['c8', 'The precautionary principle', 'Preserve natural capital despite scientific uncertainty.'],
-  ['c8', 'The Meadows Report (1972)', 'The Limits to Growth: infinite growth is impossible on a finite planet.'],
-  ['c8', 'Circular economy', 'Keeping materials and products in use as long as possible through reuse, repair, remanufacturing and recycling.'],
-  ['c8', 'Functional (performance) economy', 'Selling the use of a product rather than the product itself: the focus moves from ownership to service.'],
 ];
 
 // the MCQ bank: [chapter, question, right answer, wrong, wrong, wrong, why]
@@ -2848,7 +2621,6 @@ function render() {
 }
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => go(t.dataset.view)));
 addEventListener('hashchange', render);
-const known = () => FLASH.filter((_, i) => S.fc[i] === 1).length;
 const casesDone = () => CASES.filter(c => S.cases[c.id]).length;
 
 /* ================= OVERVIEW: the hero and one line of progress, as on the other courses ================= */
@@ -2865,13 +2637,12 @@ VIEWS.home = function () {
   return h('section', null,
     h('div', { class: 'rh-hero wide stack', id: 'hero' },
       h('h1', { text: 'Macroeconomics' }),
-      h('p', { text: 'How economic activity is measured, what drives consumption, saving and investment, where growth comes from, and what causes inflation. Learn each chapter, then practise with flashcards, MCQs and cases with new numbers every time.' }),
+      h('p', { text: 'How economic activity is measured, what drives consumption, saving and investment, where growth comes from, and what causes inflation. Learn each chapter, then practise with MCQs and cases with new numbers every time.' }),
       h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => go('learn') }, 'Start learning'),
         h('button', { class: 'btn', type: 'button', onclick: () => go('cases') }, 'Try a case'))),
     h('div', { class: 'progress' },
       stat(`${casesDone()} / ${CASES.length}`, 'cases done'),
       stat(S.mcqBest != null ? `${S.mcqBest}%` : '—', 'best MCQ'),
-      stat(`${known()} / ${FLASH.length}`, 'flashcards known'),
       resetBtn));
 };
 
@@ -2971,7 +2742,7 @@ VIEWS.learn = function () {
     h('div', { class: 'stack' }, h('h2', { text: c.title }), h('p', { class: 'muted', text: c.lead })),
     c.sections.map(sec),
     h('div', { class: 'row center' },
-      i < CHAPTERS.length - 1 ? h('button', { class: 'btn primary', type: 'button', onclick: () => { S.chap = CHAPTERS[i + 1].id; save(); render(); } }, 'Next chapter') : h('button', { class: 'btn primary', type: 'button', onclick: () => go('flash') }, 'Practise with the flashcards')));
+      i < CHAPTERS.length - 1 ? h('button', { class: 'btn primary', type: 'button', onclick: () => { S.chap = CHAPTERS[i + 1].id; save(); render(); } }, 'Next chapter') : null));
 };
 
 /* An equation line with every " / " drawn as a stacked fraction. An operand is a (bracketed group), its brackets dropped, or a run
@@ -3007,29 +2778,6 @@ VIEWS.formulas = function () {
       h('button', { class: 'chip', type: 'button', 'aria-pressed': String(pick === id), onclick: () => { S.fchap = id; save(); render(); } }, t))),
     FORMULAS.filter(g => pick === 'all' || g.ch === pick).map(g => h('div', { class: 'stack fgroup', 'data-ch': g.ch },
       h('h3', { text: chapTitle(g.ch) }), h('div', { class: 'fgrid' }, g.items.map(card)))));
-};
-
-/* ================= FLASHCARDS ================= */
-VIEWS.flash = function () {
-  const ids = FLASH.map((_, i) => i).filter(i => S.deck === 'all' || FLASH[i][0] === S.deck);
-  const todo = shuffle(ids.filter(i => S.fc[i] !== 1)), queue = todo.length ? todo : shuffle(ids);
-  let k = 0, turned = false;
-  const card = h('button', { class: 'fcard', type: 'button', 'aria-live': 'polite' }), bar = h('i'), count = h('span', { class: 'muted' });
-  const draw = () => {
-    const i = queue[k % queue.length], [ch, front, back] = FLASH[i], n = ids.filter(x => S.fc[x] === 1).length;
-    put(card, h('small', { text: chapTitle(ch) }), h('span', { class: 'front', text: front }), turned ? h('span', { class: 'back', text: back }) : h('small', { text: 'Tap to see the answer' }));
-    bar.style.width = (ids.length ? n / ids.length * 100 : 0) + '%'; count.textContent = `Known: ${n} / ${ids.length}`;
-  };
-  card.onclick = () => { turned = !turned; draw(); };
-  const mark = v => { S.fc[queue[k % queue.length]] = v; save(); k++; turned = false; draw(); };
-  draw();
-  return h('section', null,
-    h('div', { class: 'chip-row', role: 'group', 'aria-label': 'Deck' }, [['all', 'All chapters'], ...CHAPTERS.map(c => [c.id, c.title])].map(([id, t]) =>
-      h('button', { class: 'chip', type: 'button', 'aria-pressed': String(S.deck === id), onclick: () => { S.deck = id; save(); render(); } }, t))),
-    h('div', { class: 'stack' }, h('div', { class: 'fbar' }, bar), count),
-    card,
-    h('div', { class: 'row center' }, h('button', { class: 'btn', type: 'button', onclick: () => mark(0) }, 'Again'), h('button', { class: 'btn primary', type: 'button', onclick: () => mark(1) }, 'Got it')),
-    h('div', { class: 'row center' }, h('button', { class: 'btn ghost small', type: 'button', onclick: () => { ids.forEach(i => delete S.fc[i]); save(); render(); } }, 'Start this deck again')));
 };
 
 /* ================= MCQ: pick the chapters and the length, then every question on one page ================= */
@@ -3413,7 +3161,7 @@ html.rh .ask-fab.ask-back{animation:ask-fab-in var(--dur-2) var(--soft-spring)}
 </script>
 <style data-fb>
 /* ===== Reviews ===== */
-.fb-strip,.fb-ov,.fb-hub{--fb-acc:var(--accent,var(--pencil,var(--ccs,#2453d4)));--fb-acc-ink:var(--accent-ink,var(--pencil-ink,#fff));--fb-soft:var(--accent-soft,var(--pencil-soft,var(--ccs-soft,#e8eef8)));
+.fb-strip,.fb-ov,.fb-hub{--fb-acc:var(--accent,var(--pencil,#2453d4));--fb-acc-ink:var(--accent-ink,var(--pencil-ink,#fff));--fb-soft:var(--accent-soft,var(--pencil-soft,#e8eef8));
   --fb-line:var(--rule,var(--line,rgba(127,127,127,.3)));--fb-star:#e3a008;--fb-off:var(--fb-line);font-family:var(--f-body,system-ui,sans-serif)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fb-strip,:root:not([data-theme="light"]) .fb-ov,:root:not([data-theme="light"]) .fb-hub{--fb-star:#f5b83d}}
 :root[data-theme="dark"] .fb-strip,:root[data-theme="dark"] .fb-ov,:root[data-theme="dark"] .fb-hub{--fb-star:#f5b83d}
@@ -3531,7 +3279,7 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
   /* Reviews: public, shown straight away. */
   const me = document.currentScript; if (!me || !/^https?:$/.test(location.protocol)) return;
   const MODE = me.dataset.mode || 'site', COURSE = me.dataset.course || 'all';
-  const NAMES = { ccs: 'Composition & Communication Skills', sgc: 'Societal and Global Challenges', fa: 'Financial Accounting', all: 'the revision hub' };
+  const NAMES = { fa: 'Financial Accounting', all: 'the revision hub' };
   const SHORT = { ccs: 'CCS', sgc: 'SGC', fa: 'Accounting', all: 'Hub' };
   const KEY = 'fb-v1';
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
@@ -3551,7 +3299,7 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
   function addLocal(rev) {
     if (!DATA || DATA.error) DATA = { reviews: [], stats: null };
     DATA.reviews.unshift(rev);
-    const mk = () => ({ n: 0, avg: null, dist: [0, 0, 0, 0, 0] }), s = DATA.stats || { all: mk(), ccs: mk(), sgc: mk(), fa: mk() };
+    const mk = () => ({ n: 0, avg: null, dist: [0, 0, 0, 0, 0] }), s = DATA.stats || { all: mk(), fa: mk() };
     for (const k of ['all', rev.course]) { const x = s[k]; if (!x) continue; const sum = (x.avg || 0) * x.n + rev.stars; x.n++; x.dist[rev.stars - 1]++; x.avg = Math.round(10 * sum / x.n) / 10; }
     DATA.stats = s; subs.forEach(f => f());
   }
@@ -3570,7 +3318,7 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
     const ta = el('textarea', { maxlength: '400', placeholder: 'What do you like? What could be better?', dir: 'auto' });
     const count = el('span', { class: 'fb-count', text: '0 / 400' }); ta.addEventListener('input', () => { count.textContent = `${ta.value.length} / 400`; });
     const nm = el('input', { type: 'text', maxlength: '30', placeholder: 'e.g. Léa (or leave empty)', autocomplete: 'given-name' });
-    const sel = course === 'all' && MODE === 'hub' ? el('select', null, ['all', 'ccs', 'sgc', 'fa'].map(k => el('option', { value: k, text: k === 'all' ? 'The whole hub' : NAMES[k] }))) : null;
+    const sel = course === 'all' && MODE === 'hub' ? el('select', null, ['all', 'fa'].map(k => el('option', { value: k, text: k === 'all' ? 'The whole hub' : NAMES[k] }))) : null;
     const hp = el('input', { type: 'text', name: 'website', class: 'fb-hp', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true' });
     const err = el('p', { class: 'fb-err', role: 'alert' });
     const send = el('button', { class: 'fb-btn main', type: 'submit', text: 'Post review', disabled: true });

@@ -469,7 +469,7 @@ html:has(.cc:not([data-view="dot"])) .rh-foot{--cc-pad:var(--cc-room,0px)}
   };
   // first visit on the new design: a course's old dark/light choice becomes the site-wide one, before the first paint
   // (the course keeps its own S.theme saved as it was)
-  if (isRh && !read()) for (const k of ['it4u-ledger-lab-v1', 'ccs-revision-desk-v1', 'sgc-loop-lab-v1']) {
+  if (isRh && !read()) for (const k of ['it4u-ledger-lab-v1']) {
     let t = null;
     try { t = (JSON.parse(localStorage.getItem(k)) || {}).theme; } catch (e) {}
     if (t === 'dark' || t === 'light') { write(t === 'dark' ? 'night' : 'day'); break; }
@@ -959,7 +959,7 @@ html:has(.cc:not([data-view="dot"])) .rh-foot{--cc-pad:var(--cc-room,0px)}
 
   /* ---------- progress: results and time ---------- */
   const PAGE = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '');
-  const COURSE = { index: 'hub', accounting: 'fa', word: 'word', excel: 'excel', ccs: 'ccs', sgc: 'sgc', macro: 'macro', polsci: 'pol' }[PAGE] || 'hub';
+  const COURSE = { index: 'hub', accounting: 'fa', word: 'word', excel: 'excel', macro: 'macro', polsci: 'pol' }[PAGE] || 'hub';
   const hist = () => { const h = load(HIST, null) || {}; h.dev = h.dev || rid(); h.att = h.att || []; h.time = h.time || {}; return h; };
   const day = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   // one finished MCQ, exam or case: { course, mode, score, max, level?, dur? (ms) }
@@ -1542,12 +1542,12 @@ html.i18n-wait body{visibility:hidden}
   background:var(--sheet,#fff);color:var(--ink,#111);border:1px solid var(--rule-strong,var(--line,#ccc));border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
 .lang-menu[hidden]{display:none}
 .lang-menu button{border:none;background:none;color:inherit;font:inherit;font-size:.92rem;text-align:start;padding:8px 10px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
-.lang-menu button:hover,.lang-menu button:focus-visible{background:var(--accent-soft,var(--pencil-soft,var(--ccs-soft,#eef)));outline:none}
+.lang-menu button:hover,.lang-menu button:focus-visible{background:var(--accent-soft,var(--pencil-soft,#eef));outline:none}
 .lang-menu button[aria-checked="true"]{font-weight:700}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="b3081ff26217" data-parts="core,bs">
+<script data-i18n data-ver="e2277087b7e9" data-parts="core,bs">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.

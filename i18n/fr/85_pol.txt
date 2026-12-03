@@ -1,11 +1,10 @@
-# Political Science (polsci.html): the course content of pol/site/p1_data.js (Learn, the flashcards, the MCQ), then the
+# Political Science (polsci.html): the course content of pol/site/p1_data.js (Learn, the MCQ), then the
 # few page texts that are new. Quotes are translated from the slides; names with years, French terms and figures stay as they are.
 Political Science I||Science politique I
 Sessions||Séances
 Previous session||Séance précédente
 Next session||Séance suivante
 All sessions||Toutes les séances
-Young people's relationship with politics and what the word "politics" evokes, session by session. Learn each session, then practise with flashcards and an MCQ.||Le rapport des jeunes à la politique et ce qu'évoque le mot « politique », séance par séance. Apprends chaque séance, puis entraîne-toi avec les fiches et un QCM.
 Young people's relationship with politics||Le rapport des jeunes à la politique
 Why political science matters for business students, and how researchers explain young people's abstention, disaffiliation and forms of participation.||Pourquoi la science politique compte pour des étudiants en école de commerce, et comment les chercheurs expliquent l'abstention, la désaffiliation et les formes de participation des jeunes.
 Why political science matters for business students||Pourquoi la science politique compte pour les étudiants en école de commerce
@@ -200,141 +199,23 @@ Populist blunt language||Le langage cru des populistes
 In the past decade some politicians and "populist" movements have used very offensive and unconventional language, often contradicted by their actions, and yet they win elections. Is it because their way of speaking contrasts with gobbledygook?||Au cours de la dernière décennie, certains responsables politiques et mouvements « populistes » ont employé un langage très offensant et non conventionnel, souvent contredit par leurs actes, et pourtant ils gagnent des élections. Est-ce parce que leur façon de parler contraste avec la langue de bois ?
 There is no doublespeak with Trump: he says everything he thinks. He pulls no punches and makes no attempt to please both sides [...]. Trump's bluntness breaks with the political tradition of polished discourse and gobbledygook.||Avec Trump, il n'y a pas de double langage : il dit tout ce qu'il pense. Il ne mâche pas ses mots et ne cherche pas à plaire aux deux camps [...]. La franchise brutale de Trump rompt avec la tradition politique du discours policé et de la langue de bois.
 Bluntness is the opposite of gobbledygook, and it can win votes.||La franchise brutale est le contraire de la langue de bois, et elle peut faire gagner des voix.
-Policy decisions affect businesses; geopolitical tensions affect them; businesses are political actors; political science builds skills useful for management.||Les décisions politiques touchent les entreprises ; les tensions géopolitiques les touchent ; les entreprises sont des acteurs politiques ; la science politique développe des compétences utiles pour la gestion.
-How many sessions does the course have?||Combien de séances compte le cours ?
-Nine two-hour sessions, 18 hours in all, alternating full-cohort and half-cohort classes.||Neuf séances de deux heures, soit 18 heures au total, en alternant cours en promotion entière et en demi-promotion.
-Group assignment: session and weight||Travail de groupe : séance et poids
-Session 6, 25% of the grade.||Séance 6, 25% de la note.
-Individual exam: weight and content||Examen individuel : poids et contenu
-75% of the grade; all the content of sessions 1-9, with a focus on defining key concepts and understanding empirical research.||75% de la note ; tout le contenu des séances 1-9, avec un accent sur la définition des concepts clés et la compréhension de la recherche empirique.
-Key concepts of sessions 3-6||Concepts clés des séances 3-6
-State, government, nation, authority, power and legitimacy.||L'État, le gouvernement, la nation, l'autorité, le pouvoir et la légitimité.
-Two classical ideologies of the course||Deux idéologies classiques du cours
-Liberalism and conservatism (sessions 5-9).||Le libéralisme et le conservatisme (séances 5-9).
-French 18-24 who did not vote, 2022 presidential election, second round||Jeunes Français de 18-24 ans qui n'ont pas voté, élection présidentielle de 2022, second tour
 41%, against an average of 28.01% of registered voters.||41%, contre une moyenne de 28.01% des inscrits.
-18-24 who did not vote, 2024 European Parliament elections||18-24 ans qui n'ont pas voté, élections européennes de 2024
 60%, against an average of 48.5%.||60%, contre une moyenne de 48.5%.
-18-24 who did not vote, 2026 municipal elections||18-24 ans qui n'ont pas voté, élections municipales de 2026
 56%, against an average of 44%.||56%, contre une moyenne de 44%.
-Hypothetico-deductive approach||Démarche hypothético-déductive
-A research method: formulate hypotheses about human behavior based on fundamental principles, then collect data and test them.||Une méthode de recherche : formuler des hypothèses sur le comportement humain à partir de principes fondamentaux, puis recueillir des données et les tester.
-Whatever their generation, young people abstain more while maturing into political adulthood (studies, work, settling down, family).||Quelle que soit leur génération, les jeunes s'abstiennent davantage en entrant dans l'âge adulte politique (études, travail, installation, famille).
-Anne Muxel's name for the period of maturation into political adulthood, which has become longer from one generation to the next.||Nom donné par Anne Muxel à la période de maturation vers l'âge adulte politique, devenue plus longue d'une génération à l'autre.
-The latest generation votes differently: it sees voting more as a right than a duty and shows growing political disaffiliation.||La dernière génération vote différemment : elle voit le vote davantage comme un droit que comme un devoir et montre une désaffiliation politique croissante.
-Right or duty: the figures||Droit ou devoir : les chiffres
 46% of people under 35 see voting as more of a "right" than a "duty", against 23% of people over 65.||46% des moins de 35 ans voient le vote davantage comme un « droit » que comme un « devoir », contre 23% des plus de 65 ans.
-Contextual factors that affect all age groups during a specific period.||Des facteurs contextuels qui touchent toutes les classes d'âge pendant une période précise.
-The general anti-establishment sentiment of the late 2010s and early 2020s, an example of a period effect.||Le sentiment antisystème général de la fin des années 2010 et du début des années 2020, un exemple d'effet de période.
-Not identifying with any political party or tendency, because of being unaware of them, uninterested or rejecting them.||Ne s'identifier à aucun parti ni à aucune tendance politique, par méconnaissance, désintérêt ou rejet.
-The French term for political disaffiliation.||Le terme français correspondant à « political disaffiliation » dans les diapositives en anglais.
-Who defined political disaffiliation in the slides, and from which survey?||Qui a défini la désaffiliation politique dans les diapositives, et à partir de quelle enquête ?
-Lazar & Galland (2022), in the Institut Montaigne survey of 18-24 year olds.||Lazar & Galland (2022), dans l'enquête de l'Institut Montaigne auprès des 18-24 ans.
-Greater lack of knowledge of politics, higher distrust in leaders and institutions, lower faith in representative democracy.||Une plus grande méconnaissance de la politique, une défiance plus forte envers les dirigeants et les institutions, une moindre confiance dans la démocratie représentative.
-Young people with no clear idea of their left-right position||Jeunes sans idée claire de leur position gauche-droite
-Young people who cannot indicate a party preference||Jeunes qui ne peuvent indiquer de préférence partisane
-55%: 36% do not know enough about the parties and 19% say none corresponds to their views.||55% : 36% ne connaissent pas assez les partis et 19% disent qu'aucun ne correspond à leurs opinions.
-Young people who think political leaders are corrupt||Jeunes qui pensent que les dirigeants politiques sont corrompus
 70%, against 67% of parents and 57% of baby boomers.||70%, contre 67% des parents et 57% des baby-boomers.
-Young people who think it is useful to vote||Jeunes qui pensent qu'il est utile de voter
 66%, against 68% of parents and 76% of baby boomers.||66%, contre 68% des parents et 76% des baby-boomers.
-Young Europeans who think their political system works well||Jeunes Européens qui pensent que leur système politique fonctionne bien
-Only 6% (TUI Stiftung, Jugendstudie 2025).||Seulement 6% (TUI Stiftung, Jugendstudie 2025).
-Young people not attached to democracy||Jeunes non attachés à la démocratie
 15%, against 11% of parents and 6% of baby boomers.||15%, contre 11% des parents et 6% des baby-boomers.
-Young Europeans who prefer democracy, and who favor an authoritarian government||Jeunes Européens qui préfèrent la démocratie, et qui sont favorables à un gouvernement autoritaire
-57% prefer democracy; 21% favor an authoritarian form of government.||57% préfèrent la démocratie ; 21% sont favorables à une forme de gouvernement autoritaire.
-Questionnaire effect (effet d'imposition)||Effet de questionnaire (effet d'imposition)
-Respondents choose an answer without really knowing what it represents.||Les répondants choisissent une réponse sans savoir vraiment ce qu'elle représente.
-How did the researchers limit the questionnaire effect?||Comment les chercheurs ont-ils limité l'effet de questionnaire ?
-They added a "no clear enough idea" option on the left-right scale and a "don't know enough about these parties" option.||Ils ont ajouté une option « pas d'idée assez claire » sur l'échelle gauche-droite et une option « ne connaît pas assez ces partis ».
-Two points not to overgeneralize||Deux points à ne pas trop généraliser
-Young people are not a homogeneous group; not voting or being disaffiliated is not the same as political apathy.||Les jeunes ne forment pas un groupe homogène ; ne pas voter ou être désaffilié n'est pas la même chose que l'apathie politique.
-Four factors that shape young people's political behavior||Quatre facteurs qui façonnent le comportement politique des jeunes
 Level of education, social background, cultural background and gender.||Le niveau d'études, l'origine sociale, l'origine culturelle et le genre.
-Overall figures of the Institut Montaigne survey||Chiffres d'ensemble de l'enquête de l'Institut Montaigne
-43% not positioned on the left-right scale; 55% close to no party or without opinion.||43% non positionnés sur l'échelle gauche-droite ; 55% proches d'aucun parti ou sans opinion.
-Young people with no books in parents' homes, not positioned on the left-right scale||Jeunes sans livre au domicile des parents, non positionnés sur l'échelle gauche-droite
-54%, against 33% where there are more than 200 books.||54%, contre 33% lorsqu'il y a plus de 200 livres.
-Men and women: not positioned on the left-right scale||Hommes et femmes : non positionnés sur l'échelle gauche-droite
 Men 37%, women 49%.||Hommes 37%, femmes 49%.
 Intimate politicization||Politisation intime
-Anne Muxel's term for the family as the place where people form their political identity and position themselves in or outside the political arena.||Expression d'Anne Muxel pour la famille comme lieu où l'on forge son identité politique et où l'on se positionne dans l'arène politique ou en dehors.
-"Any activity that shapes, affects, or involves the political sphere" (EU-Council of Europe Youth Partnership, 2019).||« Toute activité qui façonne, affecte ou implique la sphère politique » (Partenariat pour la jeunesse UE-Conseil de l'Europe, 2019).
-Conventional forms of participation||Formes conventionnelles de participation
-Voting, joining a party, taking part in party activities or youth wings, standing in elections.||Voter, adhérer à un parti, participer aux activités des partis ou de leurs organisations de jeunesse, se présenter aux élections.
-Loose interest groups, sharing opinions on social media, social movements, demonstrations, strikes, boycotts, petitions, individualized forms such as veganism.||Groupes d'intérêt informels, partage d'opinions sur les réseaux sociaux, mouvements sociaux, manifestations, grèves, boycotts, pétitions, formes individualisées comme le véganisme.
-Willingness to protest to defend one's ideas||Disposition à manifester pour défendre ses idées
-24% of young people "absolutely" willing; 56% "absolutely" or "somewhat" willing.||24% des jeunes « tout à fait » prêts ; 56% « tout à fait » ou « plutôt » prêts.
-The paradox announced for session 2||Le paradoxe annoncé pour la séance 2
-Young people seem to reject conventional participation increasingly, even as they are interested in a number of social issues.||Les jeunes semblent rejeter de plus en plus la participation conventionnelle, alors même qu'ils s'intéressent à un certain nombre d'enjeux sociaux.
-Substitution thesis||Thèse de la substitution
-Young people care about social and environmental issues but are disappointed with representative democracy, so they choose unconventional participation.||Les jeunes se soucient des enjeux sociaux et environnementaux mais sont déçus de la démocratie représentative, et choisissent donc la participation non conventionnelle.
-Who argued the substitution thesis?||Qui a défendu la thèse de la substitution ?
-Vincent Tiberj (Lardeux & Tiberj, 2021).||Vincent Tiberj (Lardeux & Tiberj, 2021).
-Steps of the substitution thesis||Étapes de la thèse de la substitution
-Concern about issues, disappointment with conventional participation, replacement by protest and demands for more direct democracy.||Préoccupation pour des enjeux, déception face à la participation conventionnelle, remplacement par la protestation et des demandes de démocratie plus directe.
-Young people "absolutely" ready to protest who think voting is useful||Jeunes « tout à fait » prêts à manifester qui pensent que voter est utile
-Young people "absolutely" ready to protest who find democracy "absolutely important"||Jeunes « tout à fait » prêts à manifester qui jugent la démocratie « tout à fait importante »
-If the substitution thesis were true...||Si la thèse de la substitution était vraie...
-Young people willing to protest should turn away from voting; Lazar & Galland find this is not the case.||Les jeunes prêts à manifester devraient se détourner du vote ; Lazar & Galland constatent que ce n'est pas le cas.
-Lazar & Galland's two groups of young people||Les deux groupes de jeunes de Lazar & Galland
-One group is active in all forms of participation, conventional or not; the other distances itself from all forms of engagement.||Un groupe est actif dans toutes les formes de participation, conventionnelles ou non ; l'autre prend ses distances avec toutes les formes d'engagement.
 Political socialization||Socialisation politique
 The process by which people acquire political values, beliefs and attitudes.||Le processus par lequel les individus acquièrent des valeurs, des croyances et des attitudes politiques.
-Major agent of political socialization||Agent majeur de socialisation politique
-The family.||La famille.
-The 200 books effect||L'effet des 200 livres
-Children whose parents have more than 200 books are almost twice as likely to be absolutely willing to protest as those with no books at home.||Les enfants dont les parents ont plus de 200 livres sont presque deux fois plus susceptibles d'être tout à fait prêts à manifester que ceux qui n'ont aucun livre à la maison.
-Why is the books effect "purely cultural"?||Pourquoi l'effet des livres est-il « purement culturel » ?
 Social background in the strict sense is controlled for and has no significant effect.||L'origine sociale au sens strict est contrôlée et n'a pas d'effet significatif.
-Author of pioneering work on the political socialization of children.||Autrice de travaux pionniers sur la socialisation politique des enfants.
 Municipal communism||Communisme municipal
-In 20th century France, an important framework of youth political socialization in communist working-class strongholds, such as the Parisian "red belt".||Dans la France du XXe siècle, un cadre important de socialisation politique des jeunes dans les bastions ouvriers communistes, comme la « ceinture rouge » parisienne.
-Sociologist: living a high-school movement marks a stage in politicization.||Sociologue : vivre un mouvement lycéen marque une étape de la politisation.
-Denotation of "politics"||Dénotation de « politique »
-The meaning people give the term; they define it in different ways.||Le sens que les gens donnent au terme ; ils le définissent de différentes façons.
-Definitional controversy: two questions||Controverse définitionnelle : deux questions
-The scope of politics, and the universal nature of politics.||La portée de la politique et le caractère universel de la politique.
-Scope of politics||Portée de la politique
-In which spaces and institutions politics takes place, and what types of activity it includes.||Dans quels espaces et quelles institutions la politique se déroule, et quels types d'activité elle inclut.
-Universal nature of politics||Caractère universel de la politique
 Whether politics necessarily exists in every society.||Si la politique existe nécessairement dans toute société.
-Pejorative connotation of politics||Connotation péjorative de la politique
-Evokes intrigue and base motives: "It's all just politics!"||Évoque l'intrigue et les motifs bas : « Tout ça, c'est de la politique ! »
-Positive connotation of politics||Connotation positive de la politique
-Refers to someone astute or skilled in communication: "What a shrewd politician he is!"||Désigne une personne habile ou douée pour la communication : « Quel fin politique ! »
-Disappointment with results, disappointment with practices, media and populist exploitation, liberal ideology's distrust of power, and limited understanding of institutions.||La déception face aux résultats, la déception face aux pratiques, l'exploitation par les médias et les populistes, la défiance de l'idéologie libérale envers le pouvoir, et une compréhension limitée des institutions.
-How did liberal ideology feed distrust of politicians?||Comment l'idéologie libérale a-t-elle nourri la défiance envers les responsables politiques ?
-By stressing the need to limit and control power, it fostered suspicion that politicians put their own interests first.||En insistant sur la nécessité de limiter et de contrôler le pouvoir, elle a nourri le soupçon que les responsables politiques placent leurs propres intérêts en premier.
-Disappointment is unavoidable because of pluralism: all values are contentious and any decision displeases those who disagree.||La déception est inévitable à cause du pluralisme : toutes les valeurs sont contestables et toute décision mécontente ceux qui ne sont pas d'accord.
-The ideal of free and equal citizens dealing rationally with common affairs can never be fully realized, so democracy always seems not democratic enough or too democratic.||L'idéal de citoyens libres et égaux traitant rationnellement des affaires communes ne peut jamais être pleinement réalisé, si bien que la démocratie semble toujours pas assez démocratique ou trop démocratique.
-Democracy can only disappoint because it makes endless promises; the astonishing thing is that it works at all.||La démocratie ne peut que décevoir parce qu'elle fait des promesses sans fin ; l'étonnant est qu'elle fonctionne.
-Democratic peoples cannot attain the equality they desire; the desire for equality grows more insatiable as equality grows.||Les peuples démocratiques ne peuvent atteindre l'égalité qu'ils désirent ; le désir d'égalité devient plus insatiable à mesure que l'égalité augmente.
 Gobbledygook (langue de bois)||Langue de bois (gobbledygook)
-Vague, evasive, wordy and hard to understand rhetoric that sounds important and official.||Une rhétorique vague, évasive, verbeuse et difficile à comprendre, qui paraît importante et officielle.
-When did "gobbledygook" first appear?||Quand le terme « gobbledygook » est-il apparu pour la première fois ?
-In 1944, in a memo by a Texas congressman.||En 1944, dans une note d'un élu texan.
-Doublespeak||Double langage
-Language that obscures or distorts the meaning of words; Lutz (1989) popularized the term.||Un langage qui obscurcit ou déforme le sens des mots ; Lutz (1989) a popularisé le terme.
-Lutz's four forms of doublespeak||Les quatre formes de double langage selon Lutz
-Gobbledygook (bureaucratese), euphemism, jargon and inflated language.||La langue de bois (« bureaucratese »), l'euphémisme, le jargon et le langage enflé.
 Why does Lutz criticize gobbledygook?||Pourquoi Lutz critique-t-il la langue de bois ?
-It endangers citizens' ability to make informed decisions.||Elle met en danger la capacité des citoyens à prendre des décisions éclairées.
-Politicians are pressured to voice opinions on topics outside their area of expertise.||Les responsables politiques sont poussés à donner leur avis sur des sujets qui échappent à leur domaine d'expertise.
-Politicians are used to the "discursive conventions" of professional politics.||Les responsables politiques sont habitués aux « conventions discursives » de la politique professionnelle.
-Strategic ambiguity (Eisenberg, 1984)||Ambiguïté stratégique (Eisenberg, 1984)
-Being deliberately ambiguous to appeal to different voters, keep room for manoeuvre and avoid accusations of inconsistency.||Être délibérément ambigu pour séduire différents électeurs, garder une marge de manœuvre et éviter les accusations d'incohérence.
-Strategic ambiguity: why a necessity for Sleat?||Ambiguïté stratégique : pourquoi une nécessité pour Sleat ?
-Politicians must appeal to shared values while leaving their content unspecified so as not to alienate those who interpret them differently.||Les responsables politiques doivent faire appel à des valeurs partagées tout en laissant leur contenu imprécis, afin de ne pas s'aliéner ceux qui les interprètent différemment.
-Hollande 2012 example||Exemple de Hollande en 2012
-His promise to "reverse the unemployment trend": a possible case of insufficient strategic ambiguity.||Sa promesse d'« inverser la courbe du chômage » : un cas possible d'ambiguïté stratégique insuffisante.
-Risks of clarity||Risques de la clarté
-Alienating voters or partners, closing off future options, and accusations of inconsistency or failure to keep promises.||S'aliéner des électeurs ou des partenaires, fermer des options futures et être accusé d'incohérence ou de ne pas tenir ses promesses.
-Risks of ambiguity||Risques de l'ambiguïté
-Confusing voters or partners, accusations of gobbledygook, and suspicion of hidden intentions.||Dérouter les électeurs ou les partenaires, être accusé de langue de bois et faire naître le soupçon d'intentions cachées.
-Viennot (2020) on Trump||Viennot (2020) sur Trump
-No doublespeak: he says everything he thinks, which breaks with polished discourse and gobbledygook.||Pas de double langage : il dit tout ce qu'il pense, ce qui rompt avec le discours policé et la langue de bois.
 How is the grade split in this course?||Comment la note est-elle répartie dans ce cours ?
 A group assignment worth 25% and an individual exam worth 75%.||Un travail de groupe à 25% et un examen individuel à 75%.
 A group assignment worth 50% and an individual exam worth 50%.||Un travail de groupe à 50% et un examen individuel à 50%.
@@ -1105,151 +986,12 @@ What is "politics"? What is "political science"?||Qu'est-ce que la « politique 
 Where the word "politics" comes from, how narrow and broad conceptions draw its boundaries, and how political science differs from political commentary.||D'où vient le mot « politique », comment les conceptions étroites et larges en tracent les frontières, et en quoi la science politique diffère du commentaire politique.
 The fundamental concepts of political science||Les concepts fondamentaux de la science politique
 State, government and nation, then power, authority and legitimacy: what each one means and how they differ.||État, gouvernement et nation, puis pouvoir, autorité et légitimité : ce que chacun signifie et en quoi ils diffèrent.
-Origin of the word "politics"||Origine du mot « politique »
-It is of ancient Greek origin, like "tyranny", "monarchy", "oligarchy", "aristocracy" and "democracy".||Il est d'origine grecque, comme « tyrannie », « monarchie », « oligarchie », « aristocratie » et « démocratie ».
-Two developments behind the birth of politics in Greece||Deux évolutions à l'origine de la politique en Grèce
-A new way of living together, the polis (8th century BC), and a new way of thinking, philosophía (6th century BC).||Une nouvelle façon de vivre ensemble, la polis (VIIIe siècle av. J.-C.), et une nouvelle façon de penser, la philosophía (VIe siècle av. J.-C.).
-The three meanings of polis||Les trois sens de polis
-A built city (and its surrounding area), its inhabitants as a community, and the way that community organizes itself (a polity or state): hence "city-state".||Une ville bâtie (et sa campagne), ses habitants en tant que communauté, et la manière dont cette communauté s'organise (une polity ou un État) : d'où « cité-État ».
-Aristotle's definition of the human being as a "political animal", since taking part in the life of the polis was a noble duty of citizens.||La définition de l'être humain par Aristote comme un « animal politique », puisque participer à la vie de la polis était un noble devoir des citoyens.
-The "love of wisdom": free inquiry into the foundations of all things (Socrates, Plato, Aristotle).||L'« amour de la sagesse » : l'examen libre des fondements de toutes choses (Socrate, Platon, Aristote).
-Founding text of political philosophy||Texte fondateur de la philosophie politique
-Aristotle's Politics (Politikḗ), "the affairs of the polis"; Plato pre-figured it in The Republic.||La Politique d'Aristote (Politikḗ), « les affaires de la polis » ; Platon l'avait préfigurée dans La République.
-Aristotle: ethos versus physis (Gadamer, 2007)||Aristote : ethos et physis (Gadamer, 2007)
-Human affairs (ethos) are not governed by the laws of nature (physis): they are institutions and behaviors that are mutable, so they are contingent.||Les affaires humaines (ethos) ne sont pas régies par les lois de la nature (physis) : ce sont des institutions et des comportements changeants, donc contingents.
-Lasswell (1936) on politics||Lasswell (1936) sur la politique
-"Who gets what, when, how."||« Qui obtient quoi, quand, comment. »
-Crick (1962) on politics||Crick (1962) sur la politique
-The activity by which differing interests within a given unit of rule are conciliated.||L'activité par laquelle des intérêts différents au sein d'une unité de gouvernement donnée sont conciliés.
-Dicophilo (2025) on politics||Dicophilo (2025) sur la politique
-The art of acquiring, exercising and maintaining power in institutions governing collective life, particularly in the state.||L'art d'acquérir, d'exercer et de conserver le pouvoir dans les institutions qui gouvernent la vie collective, en particulier dans l'État.
-Sleat (2013) on politics||Sleat (2013) sur la politique
-It arises from disagreement about what should be done where a binding decision is needed, and is also the response to that conflict.||Elle naît du désaccord sur ce qu'il faut faire là où une décision contraignante est nécessaire, et elle est aussi la réponse à ce conflit.
-Human activities; social; born of divergent views or interests; aiming at binding decisions; involving the exercise of power or authority.||Activités humaines ; sociales ; nées de points de vue ou d'intérêts divergents ; visant des décisions contraignantes ; impliquant l'exercice du pouvoir ou de l'autorité.
-Conditions for politics to exist||Conditions d'existence de la politique
-The social order is seen as contingent, and there are conflicting goals or interests.||L'ordre social est perçu comme contingent, et il existe des buts ou des intérêts conflictuels.
-Heywood (2004): where is politics absent?||Heywood (2004) : où la politique est-elle absente ?
-Why politics may be inevitable (Berlin, 1969; Laclau & Mouffe, 1985)||Pourquoi la politique pourrait être inévitable (Berlin, 1969 ; Laclau & Mouffe, 1985)
-Certain goods are inevitably scarce and values or interests are diverse in every society.||Certains biens sont inévitablement rares et les valeurs ou les intérêts sont divers dans toute société.
-Medieval France as an apolitical regime (Denquin, 2023)||La France médiévale, régime apolitique (Denquin, 2023)
-The king was seen as divine and immutable, famines as fate or punishment, and overthrowing him as unthinkable.||Le roi était vu comme divin et immuable, les famines comme un destin ou un châtiment, et le renverser comme impensable.
-Qualification of the medieval France view||Nuance sur la vision de la France médiévale
-Kings and royal families sought to justify and legitimise their power (for instance the gisants of Saint-Denis), so it was never entirely unchallenged.||Les rois et les familles royales cherchaient à justifier et à légitimer leur pouvoir (par exemple les gisants de Saint-Denis) : il n'a donc jamais été entièrement incontesté.
-Marx and Engels (1848) on a future without politics||Marx et Engels (1848) sur un avenir sans politique
-A "classless society" after capitalism's overthrow: with no classes or class conflict, politics would disappear.||Une « société sans classes » après le renversement du capitalisme : sans classes ni lutte des classes, la politique disparaîtrait.
-The "end of history" thesis: liberal and democratic values were expected to prevail with the end of the Cold War.||La thèse de la « fin de l'histoire » : les valeurs libérales et démocratiques devaient l'emporter avec la fin de la Guerre froide.
-Liberal or libertarian management thinkers: no inherent scarcity and no fundamental conflicts among a firm's stakeholders, so a stateless society could be largely free of conflict.||Penseurs libéraux ou libertariens du management : pas de rareté inhérente ni de conflits fondamentaux entre les parties prenantes d'une entreprise, donc une société sans État pourrait être largement exempte de conflits.
-Two things that draw the boundaries of politics||Deux éléments qui tracent les frontières de la politique
-The institutions within which it is thought to take place, and the intentions thought to guide it.||Les institutions dans lesquelles on pense qu'elle se déroule, et les intentions que l'on pense la guider.
-Narrow conceptions of politics: pros and cons||Conceptions étroites de la politique : pour et contre
-They make its boundaries easier to define and separate political science from sociology or economics, but risk overlooking activities that renegotiate the rules of collective life.||Elles facilitent la définition de ses frontières et séparent la science politique de la sociologie ou de l'économie, mais risquent de négliger des activités qui renégocient les règles de la vie collective.
-Broad conceptions of politics: pros and cons||Conceptions larges de la politique : pour et contre
-They capture important activities outside narrow conceptions, but risk becoming all-encompassing: "Politics is everywhere and everything is political!"||Elles saisissent des activités importantes hors des conceptions étroites, mais risquent de devenir omniprésentes : « La politique est partout et tout est politique ! »
-Institutional scope: narrow versus broad||Périmètre institutionnel : étroit et large
-Narrow: only the state, or more specifically government. Broad: both state institutions and civil society.||Étroit : seulement l'État, ou plus précisément le gouvernement. Large : à la fois les institutions de l'État et la société civile.
-Narrow view: politics is state activity in things "great and universal", while administration is the state's activity in "individual and small things".||Vision étroite : la politique est l'activité de l'État dans les choses « grandes et universelles », tandis que l'administration est son activité dans les « choses individuelles et petites ».
-Hay (2002) and Leftwich (1984) on the scope of politics||Hay (2002) et Leftwich (1984) sur le périmètre de la politique
-Broad views: the political encompasses the entire sphere of the social; politics is at the heart of all collective social activity, formal and informal, public and private.||Visions larges : le politique englobe toute la sphère du social ; la politique est au cœur de toute activité sociale collective, formelle et informelle, publique et privée.
-Intentions: narrow versus broad||Intentions : étroit et large
-Narrow: aiming at decisions serving the whole community (consensus or compromise). Broad: may also disregard the common good and impose one's will, even by violence.||Étroit : viser des décisions servant toute la communauté (consensus ou compromis). Large : peut aussi ignorer le bien commun et imposer sa volonté, même par la violence.
-Crick (1962) versus Von Clausewitz (1832)||Crick (1962) et Von Clausewitz (1832)
-Crick: politics is "a great and civilizing human activity" (narrow). Von Clausewitz: "War is merely the continuation of politics with other means" (broad).||Crick : la politique est « une grande activité humaine civilisatrice » (étroit). Von Clausewitz : « La guerre n'est que la continuation de la politique par d'autres moyens » (large).
-Gauchet (2025) on depoliticization||Gauchet (2025) sur la dépolitisation
-Citizenship once meant taking the perspective of society as a whole; today people can be highly engaged for particular causes without thinking politically.||La citoyenneté consistait à adopter le point de vue de la société dans son ensemble ; aujourd'hui on peut être très engagé pour des causes particulières sans penser politiquement.
-Why this course adopts a broad conception||Pourquoi ce cours adopte une conception large
-It reflects current use in political science (e.g. "governance" goes beyond governments) and includes mobilisation by businesses or consumers; but states and governments stay central and not everything is political.||Elle reflète l'usage actuel en science politique (par ex. la « gouvernance » dépasse les gouvernements) et inclut la mobilisation d'entreprises ou de consommateurs ; mais l'État et le gouvernement restent centraux et tout n'est pas politique.
-Key criterion to tell political from non-political activities||Critère clé pour distinguer activités politiques et non politiques
-Whether power or authority is employed in trying to reach binding decisions that solve conflicts.||Le pouvoir ou l'autorité sont-ils employés pour tenter d'aboutir à des décisions contraignantes qui résolvent des conflits ?
-Hay (2002) and Dahl (1991): limits of the political||Hay (2002) et Dahl (1991) : les limites du politique
-Politics may be everywhere but nothing is exhaustively political (Hay); people also have apolitical relationships such as love, respect and shared beliefs (Dahl).||La politique peut être partout mais rien n'est exclusivement politique (Hay) ; les gens ont aussi des relations apolitiques comme l'amour, le respect et les croyances partagées (Dahl).
-Politics: "what is done" (activities resolving conflicts). Policy: "the output" (laws, plans, guidelines). Polity: the "who" or "where" (the political community or institutions, usually the state).||Politics : « ce qui se fait » (activités résolvant des conflits). Policy : « le résultat » (lois, plans, orientations). Polity : le « qui » ou le « où » (la communauté politique ou les institutions, généralement l'État).
-Interpretation of political events, often meant to inform or persuade, with evidence and arguments of varying rigour; done by journalists, editorial writers, columnists, influencers.||Interprétation d'événements politiques, souvent destinée à informer ou à convaincre, avec des preuves et des arguments de rigueur variable ; pratiquée par des journalistes, éditorialistes, chroniqueurs, influenceurs.
-The scientific study of politics, using clearly defined concepts and rigorously established empirical facts; done by academics, polling organisations, think tanks.||L'étude scientifique de la politique, avec des concepts clairement définis et des faits empiriques rigoureusement établis ; pratiquée par des universitaires, instituts de sondage, groupes de réflexion.
-Commentary or science? Voting example||Commentaire ou science ? L'exemple du vote
-Giving an immediate, intuitive opinion on local election results is commentary; rigorously studying a population segment's voting behavior is political science.||Donner un avis immédiat et intuitif sur des résultats d'élections locales relève du commentaire ; étudier rigoureusement le comportement électoral d'un segment de la population relève de la science politique.
-Political philosophy (conceptual; normative, about what "should" be, or descriptive) and empirical political science (data; comparative politics, policy studies, political psychology, political sociology).||La philosophie politique (conceptuelle ; normative, sur ce qui « devrait » être, ou descriptive) et la science politique empirique (données ; politique comparée, politiques publiques, psychologie politique, sociologie politique).
-Hypothetico-deductive reasoning (hypotheses, then data to test them) and inductive reasoning (observation, then explanatory generalizations).||Le raisonnement hypothético-déductif (des hypothèses, puis des données pour les tester) et le raisonnement inductif (l'observation, puis des généralisations explicatives).
-Example of a hypothesis (session 3)||Exemple d'hypothèse (séance 3)
-All else being equal, lower-income Americans support a public healthcare coverage program (Obamacare) more than wealthier Americans.||Toutes choses égales par ailleurs, les Américains à faibles revenus soutiennent davantage un programme public de couverture santé (Obamacare) que les Américains plus aisés.
-Student protests front pages: what kind of activity?||Unes sur les manifestations lycéennes : quel type d'activité ?
-Political commentary: each cover interprets the same events (L'Humanité "Class act", Marianne "He's playing with fire", Le JDNews "The two Frances"), to inform or persuade.||Du commentaire politique : chaque une interprète les mêmes événements (L'Humanité « La classe », Marianne « Il joue avec le feu », Le JDNews « Les deux France »), pour informer ou convaincre.
-Meanings of a country's name in everyday language||Sens du nom d'un pays dans le langage courant
-A territory, a state, a government, a nation, all passport holders, or even an ideal or abstract idea.||Un territoire, un État, un gouvernement, une nation, tous les détenteurs d'un passeport, ou même un idéal ou une idée abstraite.
-Carré de Malberg (1921): the state||Carré de Malberg (1921) : l'État
-A community of people settled in a specific territory with an organization that gives the group supreme power to act, command and coerce.||Une communauté d'hommes fixée sur un territoire propre, dotée d'une organisation qui donne au groupe une puissance suprême d'action, de commandement et de coercition.
-Max Weber (1918): the state||Max Weber (1918) : l'État
-The only human community that (successfully) claims the monopoly on the legitimate use of physical force within a given territory.||La seule communauté humaine qui revendique (avec succès) le monopole de l'usage légitime de la force physique sur un territoire donné.
-Sage Encyclopedia (2011): the state||Sage Encyclopedia (2011) : l'État
-Institutions and specialized personnel that regulate a territorially bounded population, extract resources through taxation, back rules by force and are recognized internationally.||Des institutions et un personnel spécialisé qui règlent la vie d'une population territorialement délimitée, prélèvent des ressources par l'impôt, soutiennent leurs règles par la force et sont reconnus internationalement.
-Defining elements of a state||Éléments qui définissent un État
-Institutions with specialized personnel, managing public affairs, tied to a territory and population, sovereign, and a legal entity recognized in international law.||Des institutions avec un personnel spécialisé, gérant les affaires publiques, liées à un territoire et à une population, souveraines, et une entité juridique reconnue en droit international.
 Sovereignty||Souveraineté
-The highest form of authority over a territory and population: a monopoly on making and enforcing the law.||La forme d'autorité la plus élevée sur un territoire et une population : le monopole de l'élaboration et de l'application de la loi.
-De jure versus de facto sovereignty||Souveraineté de jure et de facto
-The slides distinguish them because sovereignty is not always a useful description of a state's political reality; a failed state is sovereign on paper but not in practice.||Les diapositives les distinguent parce que la souveraineté ne décrit pas toujours utilement la réalité politique d'un État ; un État failli est souverain sur le papier mais pas dans la pratique.
 Failed state||État failli
-A state recognized as sovereign that has been unable to maintain its sovereignty in practice, i.e. to claim the monopoly on legitimate physical force within its borders.||Un État reconnu comme souverain qui n'a pas réussi à maintenir sa souveraineté dans la pratique, c'est-à-dire à revendiquer le monopole de la force physique légitime dans ses frontières.
-First "failed state" and examples||Premier « État failli » et exemples
-Somalia after the fall of Siad Barre (1990s); later Afghanistan, Haiti, Libya, Yemen, Mali, Myanmar.||La Somalie après la chute de Siad Barre (années 1990) ; ensuite l'Afghanistan, Haïti, la Libye, le Yémen, le Mali, la Birmanie.
-Essential state functions that failed states cannot perform||Fonctions essentielles de l'État que les États faillis n'assurent pas
-Controlling territory and borders, collecting taxes, enforcing the law, ensuring security and public order, maintaining critical infrastructure.||Contrôler le territoire et les frontières, percevoir l'impôt, faire respecter la loi, assurer la sécurité et l'ordre public, entretenir les infrastructures critiques.
-To govern, in the broadest sense||Gouverner, au sens le plus large
-To rule or control others: decide how they should behave and ensure it is followed (parents, teachers, managers).||Diriger ou contrôler les autres : décider de la façon dont ils doivent se comporter et veiller à ce que ce soit suivi (parents, enseignants, managers).
-Government in politics||Le gouvernement en politique
-The state institutions that organize and regulate collective action by making, implementing and interpreting laws.||Les institutions de l'État qui organisent et régulent l'action collective en élaborant, mettant en œuvre et interprétant les lois.
-Three functions of government||Trois fonctions du gouvernement
-Legislative (drafting and passing laws), executive (implementing laws, decrees, security) and judicial (interpreting and applying laws to settle disputes).||Législative (rédiger et adopter les lois), exécutive (mettre en œuvre les lois, décrets, sécurité) et judiciaire (interpréter et appliquer les lois pour régler les litiges).
 "Government" with a capital G||« Gouvernement » avec une majuscule
-Used even more narrowly, for the executive branch.||Employé de façon encore plus étroite, pour le pouvoir exécutif.
-A group who feel united by shared characteristics they identify with (ancestry, history, culture, religion, language) and who wish to live together.||Un groupe qui se sent uni par des caractéristiques communes auxquelles il s'identifie (ascendance, histoire, culture, religion, langue) et qui souhaite vivre ensemble.
-Nation-state||État-nation
 A type of state whose population mostly shares the same nationality.||Un type d'État dont la population partage en majorité la même nationalité.
-States and nations: do they always match?||États et nations : coïncident-ils toujours ?
-No: a state may contain several national communities, and a nation may be spread across several states or lack a state.||Non : un État peut contenir plusieurs communautés nationales, et une nation peut être répartie sur plusieurs États ou ne pas avoir d'État.
-Heywood (2021): how can a nation be defined?||Heywood (2021) : comment définir une nation ?
-Only subjectively, by a people's awareness of its nationality (national consciousness), with a sense of belonging or loyalty called patriotism.||Seulement subjectivement, par la conscience qu'un peuple a de sa nationalité (conscience nationale), avec un sentiment d'appartenance ou de loyauté appelé patriotisme.
-Nationality versus citizenship (Heywood, 2021)||Nationalité et citoyenneté (Heywood, 2021)
-"Nationality" is often used for membership of a state, which is more properly "citizenship"; the United Nations is an organization of states, not nations.||« Nationalité » sert souvent à désigner l'appartenance à un État, plus justement appelée « citoyenneté » ; les Nations unies sont une organisation d'États, pas de nations.
-The doctrine that each nation is entitled to self-determination, so that the boundaries of the nation and the state should coincide as far as possible.||La doctrine selon laquelle chaque nation a droit à l'autodétermination, de sorte que les frontières de la nation et de l'État doivent coïncider autant que possible.
-Austrians who said "the Austrians are a nation": 1956 and 2007||Autrichiens disant « les Autrichiens sont une nation » : 1956 et 2007
-49% in 1956, 82% in 2007: national consciousness gradually increased after the Second World War.||49% en 1956, 82% en 2007 : la conscience nationale a progressivement augmenté après la Seconde Guerre mondiale.
-Pew 2024: most agreed criteria for nationality||Pew 2024 : critères de nationalité les plus partagés
-Speaking the most common language (median 91%) and sharing customs and traditions (81%).||Parler la langue la plus répandue (médiane 91%) et partager les coutumes et traditions (81%).
-Pew 2024: most divisive criteria for nationality||Pew 2024 : critères de nationalité les plus clivants
-Birthplace (median 58%) and being a member of the predominant religion (42%).||Le lieu de naissance (médiane 58%) et l'appartenance à la religion dominante (42%).
-Pew: migrants and the importance of birthplace||Pew : migrants et importance du lieu de naissance
-Birthplace is considered less important where international migrants are a larger share of the population (correlation -0.86).||Le lieu de naissance est jugé moins important là où les migrants internationaux représentent une plus grande part de la population (corrélation -0,86).
-Power: etymology and basic idea||Pouvoir (power) : étymologie et idée de base
-From the Latin posse or potere, "to be able to": the ability to exert force on something or someone.||Du latin posse ou potere, « être capable de » : la capacité d'exercer une force sur quelque chose ou quelqu'un.
-The ability to influence or control others' behavior, implying an asymmetrical relationship (Dahl, Lukes, Weber).||La capacité d'influencer ou de contrôler le comportement des autres, impliquant une relation asymétrique (Dahl, Lukes, Weber).
-Power-with and power-to||« Power-with » et « power-to »
-Power-with: a group acting together for collective outcomes (Follett, Arendt). Power-to: an actor's ability to achieve outcomes (Pitkin, Morris).||« Power-with » : un groupe agissant ensemble pour des résultats collectifs (Follett, Arendt). « Power-to » : la capacité d'un acteur à obtenir des résultats (Pitkin, Morris).
-Dahl (1957) on power||Dahl (1957) sur le pouvoir
 A has power over B to the extent that he can get B to do something B would not otherwise do.||A a du pouvoir sur B dans la mesure où il peut obtenir de B qu'il fasse quelque chose qu'il ne ferait pas autrement.
-Lukes (1974) on power||Lukes (1974) sur le pouvoir
-A exercises power over B when A affects B in a manner contrary to B's interests (in 2005 Lukes admitted power can also serve others' interests).||A exerce un pouvoir sur B lorsque A affecte B d'une manière contraire aux intérêts de B (en 2005, Lukes a admis que le pouvoir peut aussi servir les intérêts des autres).
-Lukes's three dimensions of power||Les trois dimensions du pouvoir selon Lukes
-Decision-making power, agenda-setting power ("non-decision-making", Bachrach & Baratz) and ideological power.||Pouvoir de décision, pouvoir de fixer l'agenda (« non-décision », Bachrach & Baratz) et pouvoir idéologique.
-Meanings of "authority"||Sens d'« autorité »
-A state body with legal powers, a high-ranking or recognised expert person, a synonym of power-over, or a particular form of power-over (Arendt, Weber).||Un organe de l'État doté de pouvoirs légaux, une personne de haut rang ou experte reconnue, un synonyme de « power-over », ou une forme particulière de « power-over » (Arendt, Weber).
-Arendt (1954): authority versus coercion and persuasion||Arendt (1954) : autorité, coercition et persuasion
-Authority excludes coercion (where force is used, authority has failed) and is incompatible with persuasion (arguments presuppose equality); it is hierarchical.||L'autorité exclut la coercition (là où la force est employée, l'autorité a échoué) et est incompatible avec la persuasion (les arguments présupposent l'égalité) ; elle est hiérarchique.
-Arendt's "crisis of authority"||La « crise de l'autorité » selon Arendt
-Religion and tradition have receded, so we have lost our sense of what authority is; the crisis reaches prepolitical areas such as child-rearing and education.||La religion et la tradition ont reculé, nous avons donc perdu le sens de ce qu'est l'autorité ; la crise touche des domaines prépolitiques comme l'éducation des enfants et l'enseignement.
-Evidence for a crisis of authority, and its limit||Preuves d'une crise de l'autorité, et leur limite
-Trust in family, religious or state figures has fallen (Ifop, Gallup), but this does not conclusively prove a general decline of authority as distinct from coercion and persuasion.||La confiance envers les figures familiales, religieuses ou étatiques a baissé (Ifop, Gallup), mais cela ne prouve pas de façon concluante un déclin général de l'autorité distincte de la coercition et de la persuasion.
-Weber: sources of power||Weber : sources du pouvoir
-Coercion (threat of violence or economic sanctions), discipline (automatic obedience) and authority (Herrschaft, domination).||La coercition (menace de violence ou de sanctions économiques), la discipline (obéissance automatique) et l'autorité (Herrschaft, domination).
-Weber: authority and voluntary compliance||Weber : autorité et obéissance volontaire
-Every genuine form of authority implies a minimum of voluntary compliance: it is power regarded as legitimate by those subject to it.||Toute forme authentique d'autorité implique un minimum d'obéissance volontaire : c'est un pouvoir considéré comme légitime par ceux qui y sont soumis.
-Weber's three kinds of authority||Les trois types d'autorité selon Weber
-Traditional (customs; village elders), charismatic (personality; prophets, fascist leaders) and rational-legal (formal powers of offices; a minister).||Traditionnelle (coutumes ; anciens du village), charismatique (personnalité ; prophètes, dirigeants fascistes) et rationnelle-légale (pouvoirs formels des fonctions ; un ministre).
 Legitimacy||Légitimité
-The "rightfulness" (actual or perceived) of a power, a rule, a government or a political officeholder.||Le caractère « juste » (réel ou perçu) d'un pouvoir, d'une règle, d'un gouvernement ou d'un titulaire de fonction politique.
-Aristotle on legitimacy||Aristote sur la légitimité
-A ruler is legitimate when governing in the interest of the broader community.||Un dirigeant est légitime lorsqu'il gouverne dans l'intérêt de la communauté au sens large.
-Beetham's three conditions of legitimate power||Les trois conditions du pouvoir légitime selon Beetham
-It follows established rules; the rules rest on beliefs shared by rulers and ruled; there is evidence of the ruled's consent (e.g. a voting majority).||Il suit des règles établies ; ces règles reposent sur des croyances partagées par gouvernants et gouvernés ; il existe des preuves du consentement des gouvernés (par ex. une majorité de votes).
 Which two developments combined to produce the notion of politics in ancient Greece?||Quelles deux évolutions se sont combinées pour produire la notion de politique dans la Grèce antique ?
 The polis, a new way of living together, and philosophía, a new way of thinking.||La polis, une nouvelle façon de vivre ensemble, et la philosophía, une nouvelle façon de penser.
 The Roman Republic and Christian theology.||La République romaine et la théologie chrétienne.

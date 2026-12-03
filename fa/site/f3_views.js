@@ -54,7 +54,6 @@ const entryText = lines => lines.map(([a, d, c]) => (d ? 'Dr ' : 'Cr ') + a + ' 
 
 /* ================= OVERVIEW ================= */
 VIEWS.home = function () {
-  const known = FC.filter(f => (S.fc[f.id] ?? -1) >= 2).length;
   const cases = FCASES.filter(C => S.fx && S.fx[C.id] && S.fx[C.id].best != null).length;
   let confirmBox = null;
   const resetBtn = h('button', { class: 'btn ghost small', type: 'button', onclick: () => {
@@ -74,7 +73,6 @@ VIEWS.home = function () {
     h('div', { class: 'progress' },
       stat(`${cases} / ${FCASES.length}`, 'full cases completed'),
       stat(S.mcqBestPct != null ? `${S.mcqBestPct}%` : '—', 'best MCQ'),
-      stat(`${known} / ${FC.length}`, 'flashcards known'),
       resetBtn));
 };
 

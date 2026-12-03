@@ -19,7 +19,6 @@ Only the user's own requests live here; the project rules stay in `CLAUDE.md`.
 ## Content
 
 - [ ] Macroeconomics: add chapter 1 when the course material is given.
-- [ ] Composition & Communication Skills (`ccs.html`) and Societal and Global Challenges (`sgc.html`) are hidden: decide whether they come back, and finish their French if so.
 - [ ] Check the French of the new text after each change (`tests/french_ui_test.py`).
 
 ## Before each release

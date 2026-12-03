@@ -14,7 +14,7 @@ FR = "try { localStorage.setItem('ui-lang', 'fr') } catch (e) {}"
 LEFT = """async () => {
   const dict = await (await fetch('i18n/fr.json')).json();
   const exact = new Map(Object.entries(dict).filter(([k]) => !/\\{\\d\\}/.test(k)).map(([k, v]) => [k.replace(/\\s+/g, ' ').trim(), v]));
-  const EN = /(^|[^A-Za-zÀ-ÿ'])(the|and|of|is|are|for|with|from|this|that|will|be|paid|(?<!(?:\\b(?:[Ll]es?|[Uu]n|[Dd]es|[Dd]u|[Cc]es?|[Cc]haque|[Qq]uelques|[Cc]ertains|[Aa]utres|[Ee]ntre|[Pp]lusieurs|[Nn]os|[Vv]os|[Ll]eurs|[Dd]eux|[Tt]rois|[Qq]uels?)|,) )pays|owes|owed|to|at|its|not|now|yet|per|month|months|year|years|invoice|customer|supplier|entry|Submit|Start|Next|Back|Show|Open|Close|Cancel|Score|Learn|Flashcards|Overview)(?=$|[^A-Za-zÀ-ÿ'])/;
+  const EN = /(^|[^A-Za-zÀ-ÿ'])(the|and|of|is|are|for|with|from|this|that|will|be|paid|(?<!(?:\\b(?:[Ll]es?|[Uu]n|[Dd]es|[Dd]u|[Cc]es?|[Cc]haque|[Qq]uelques|[Cc]ertains|[Aa]utres|[Ee]ntre|[Pp]lusieurs|[Nn]os|[Vv]os|[Ll]eurs|[Dd]eux|[Tt]rois|[Qq]uels?)|,) )pays|owes|owed|to|at|its|not|now|yet|per|month|months|year|years|invoice|customer|supplier|entry|Submit|Start|Next|Back|Show|Open|Close|Cancel|Score|Learn|Overview)(?=$|[^A-Za-zÀ-ÿ'])/;
   const KEEP = /^(IT-4U|EDHEC|LinkedIn|WhatsApp|Instagram|Revision Hub|CCS|SGC|EN|FR|T\\d+|IS|BS|Score( \\d+ \\/ \\d+)?)$/;
   const SKIP = 'script,style,textarea,code,pre,[data-noi18n],.fb-rev p,.fb-rev-top b,.ask-msg:not(.err),.kc-hist';
   const out = new Set(), norm = s => s.replace(/\\s+/g, ' ').trim();
@@ -87,7 +87,7 @@ async def main():
             await p.wait_for_selector('.tq'); await p.click('.tq-foot .btn:not(.primary)')
         await p.wait_for_selector('.result'); await p.click('.result ~ .row .btn:not(.primary)'); await p.wait_for_timeout(300); await left(p, 'word result and corrections', seen)
         await p.context.close()
-        # ---------- Macroeconomics: every tab, the six chapters, every card, an MCQ answered and corrected, each case checked ----------
+        # ---------- Macroeconomics: every tab, the six chapters, an MCQ answered and corrected, each case checked ----------
         p = await page(b)
         M = BASE + 'macro.html'
         await p.goto(M); await p.wait_for_timeout(1200); await left(p, 'macro overview', seen)
@@ -97,9 +97,6 @@ async def main():
             if k: await p.click('.chapnext'); await p.wait_for_timeout(650)
             await left(p, f'macro learn chapter {k + 2}', seen)
         await p.goto(M + '#formulas'); await p.wait_for_timeout(500); await left(p, 'macro formulas', seen)
-        await p.goto(M + '#flash'); await p.wait_for_timeout(500)
-        for k in range(215):   # every card, front and back
-            await p.click('.fcard'); await p.wait_for_timeout(15); await left(p, 'macro flashcards', seen); await p.click('.row.center .btn.primary'); await p.wait_for_timeout(15)
         await p.goto(M + '#mcq'); await p.wait_for_timeout(400); await left(p, 'macro mcq start', seen)
         for ch in ('c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8'):   # one chapter at a time: a run of 30 shows its whole bank (30 at most), with the reasons
             await p.evaluate("id => { const s = JSON.parse(localStorage.getItem('macro-lab-v1') || '{}'); s.pick = [id]; s.mcq = null; localStorage.setItem('macro-lab-v1', JSON.stringify(s)); }", ch)
@@ -167,8 +164,6 @@ async def main():
         await p.goto(F); await p.wait_for_timeout(1200); await left(p, 'overview', seen)
         await p.click('.ask-fab'); await p.wait_for_timeout(600); await left(p, 'ask', seen); await p.click('.ask-x'); await p.wait_for_timeout(600)
         await p.goto(F + '#learn'); await p.wait_for_timeout(800); await left(p, 'learn', seen)
-        await p.goto(F + '#flash'); await p.wait_for_timeout(600)
-        for _ in range(8): await p.keyboard.press('Space'); await p.wait_for_timeout(60); await left(p, 'flashcards', seen); await p.keyboard.press('3'); await p.wait_for_timeout(60)
         await p.goto(F + '#spot'); await p.wait_for_timeout(600)
         await p.click('.calcbtn'); await p.wait_for_timeout(200); await left(p, 'calculator', seen)
         for r in range(3):
@@ -219,7 +214,7 @@ async def main():
         await p.context.close()
         # ---------- phones: the French texts are longer ----------
         for w in (390, 360):
-            for url in (BASE, BASE + '#pricing', BASE + '#about', BASE + '#account', BASE + '#software', BASE + '#legal', BASE + 'word.html', BASE + 'excel.html', BASE + 'macro.html', BASE + 'macro.html#learn', BASE + 'macro.html#formulas', BASE + 'macro.html#cases', BASE + 'polsci.html', BASE + 'polsci.html#learn', BASE + 'polsci.html#explain', BASE + 'polsci.html#mcq', F, F + '#learn', F + '#full', F + '#mcq', F + '#spot', F + '#flash'):
+            for url in (BASE, BASE + '#pricing', BASE + '#about', BASE + '#account', BASE + '#software', BASE + '#legal', BASE + 'word.html', BASE + 'excel.html', BASE + 'macro.html', BASE + 'macro.html#learn', BASE + 'macro.html#formulas', BASE + 'macro.html#cases', BASE + 'polsci.html', BASE + 'polsci.html#learn', BASE + 'polsci.html#explain', BASE + 'polsci.html#mcq', F, F + '#learn', F + '#full', F + '#mcq', F + '#spot'):
                 p = await page(b, w, 800); await p.goto(url); await p.wait_for_timeout(900)
                 over = await p.evaluate("document.documentElement.scrollWidth - innerWidth")
                 brand = await p.evaluate("(e => e ? e.scrollWidth - e.clientWidth : 0)(document.querySelector('.rh-brand b'))")

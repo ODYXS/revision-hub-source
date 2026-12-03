@@ -12,11 +12,6 @@ const COURSES = {
     scope: 'Introductory financial accounting at the level of the IT-4U case: the accounting equation, debit and credit, journal entries, VAT at 20% (Input VAT, Output VAT, VAT Payable, VAT Receivable), revenue and expenses, receivables and payables, bank loans and interest (principal × rate × months ÷ 12), fixed assets and straight-line depreciation by month, prepaid expenses, unearned revenues, inventory and cost of goods sold, the income statement, the balance sheet and corporate income tax at 25%.',
     extra: () => `Use only these account names: ${ACCOUNTS.join(', ')}. The course has not covered accrued expenses, salaries payable or interest payable yet: do not use them. Corporate income tax payable is recorded in Other Liabilities. Show journal entries as a markdown table with the columns Account | Debit | Credit and amounts with two decimals.`
   },
-  ccs: {
-    name: 'Composition & Communication Skills (CCS Revision Desk)',
-    scope: 'Academic writing as a way of thinking (sessions S1 to S5: writing reveals, develops, directs, organizes and tests thought), thesis statements, claims and evidence, paragraph structure, essay planning, connectors, and the grammar sheets (capitalization, relative clauses, dates in US and UK English, punctuation).',
-    extra: () => 'When you correct or improve a sentence, show the improved version and explain the rule in one line.'
-  },
   macro: {
     name: 'Macroeconomics (Business Economics, EDHEC BBA)',
     scope: 'Chapters 2 to 4 of Business Economics: economic agents, aggregates, GDP by the production, income and expenditure approaches, the circular flow, the accounting identity Y = C + I + G + (X − M), leakages and injections; disposable income, the Keynesian consumption and saving functions (MPC, APC, MPS, APS, break-even income), Fisher\'s intertemporal choice, investment and its determinants, the Keynesian multiplier k = 1/(1 − c); the growth rate, GDP and GNP, nominal and real GDP, GDP per capita, PPP, the limits of GDP, the HDI, and the drivers of growth (Schumpeter, Kondratiev).',
@@ -26,11 +21,6 @@ const COURSES = {
     name: 'Political Science (Political Science I, EDHEC BBA)',
     scope: 'Sessions 1 and 2 of Political Science I: young people\'s relationship with politics (youth abstention, the age, generation and period effects, political disaffiliation and its explanatory factors, conventional and unconventional political participation, the substitution thesis and why surveys contradict it, political socialization and the family), and what the word "politics" evokes (denotations and connotations, why politics has a negative image, disappointment with politics and democracy, gobbledygook and doublespeak, strategic ambiguity).',
     extra: () => 'Name the researchers and their year as the course does (for example Lazar & Galland (2022)), and keep to what the course says.'
-  },
-  sgc: {
-    name: 'Societal and Global Challenges (SGC Loop Lab)',
-    scope: 'Systems thinking and causal loop diagrams (+ and − links, reinforcing and balancing loops), heatwaves, sustainable development, ecology, planetary boundaries, the Doughnut, poverty and inequality, and our economic model.',
-    extra: () => 'For causal links, write them as "A →(+) B" or "A →(−) B" and say whether a loop is reinforcing or balancing.'
   }
 };
 
@@ -115,7 +105,7 @@ export async function ask(req, env) {
   let body; try { body = await req.json(); } catch (e) { return fail(400, 'bad', 'Invalid request.'); }
   const course = String(body && body.course || '');
   const question = String(body && body.question || '').trim();
-  if (!COURSES[course]) return fail(400, 'bad', 'Unknown course.');
+  if (!Object.hasOwn(COURSES, course)) return fail(400, 'bad', 'Unknown course.');
   if (question.length < 2) return fail(400, 'bad', 'Type a question first.');
   if (question.length > MAX_Q) return fail(400, 'bad', `Questions are limited to ${MAX_Q} characters.`);
   const history = (Array.isArray(body.history) ? body.history : []).slice(-MAX_HIST)

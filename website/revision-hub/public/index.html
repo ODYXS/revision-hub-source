@@ -470,7 +470,7 @@ html:has(.cc:not([data-view="dot"])) .rh-foot{--cc-pad:var(--cc-room,0px)}
   };
   // first visit on the new design: a course's old dark/light choice becomes the site-wide one, before the first paint
   // (the course keeps its own S.theme saved as it was)
-  if (isRh && !read()) for (const k of ['it4u-ledger-lab-v1', 'ccs-revision-desk-v1', 'sgc-loop-lab-v1']) {
+  if (isRh && !read()) for (const k of ['it4u-ledger-lab-v1']) {
     let t = null;
     try { t = (JSON.parse(localStorage.getItem(k)) || {}).theme; } catch (e) {}
     if (t === 'dark' || t === 'light') { write(t === 'dark' ? 'night' : 'day'); break; }
@@ -960,7 +960,7 @@ html:has(.cc:not([data-view="dot"])) .rh-foot{--cc-pad:var(--cc-room,0px)}
 
   /* ---------- progress: results and time ---------- */
   const PAGE = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '');
-  const COURSE = { index: 'hub', accounting: 'fa', word: 'word', excel: 'excel', ccs: 'ccs', sgc: 'sgc', macro: 'macro', polsci: 'pol' }[PAGE] || 'hub';
+  const COURSE = { index: 'hub', accounting: 'fa', word: 'word', excel: 'excel', macro: 'macro', polsci: 'pol' }[PAGE] || 'hub';
   const hist = () => { const h = load(HIST, null) || {}; h.dev = h.dev || rid(); h.att = h.att || []; h.time = h.time || {}; return h; };
   const day = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   // one finished MCQ, exam or case: { course, mode, score, max, level?, dur? (ms) }
@@ -1201,7 +1201,7 @@ html.intro-on{overflow:hidden}
 
 <meta name="description" content="Interactive revision sites for EDHEC courses: Political Science, Financial Accounting, Business Software and Macroeconomics.">
 <meta property="og:title" content="Revision Hub">
-<meta property="og:description" content="Full cases, MCQs, flashcards and exercises for EDHEC courses. Free, works on phone and computer.">
+<meta property="og:description" content="Full cases, MCQs and exercises for EDHEC courses. Free, works on phone and computer.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0a0d1a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='13 13 74 74'%3E%3Cstyle%3Epath%7Bfill:%23000%7D%40media (prefers-color-scheme:dark)%7Bpath%7Bfill:%23fff%7D%7D%3C/style%3E%3Cdefs%3E%3Cmask id='m'%3E%3Crect width='100' height='100' fill='%23fff'/%3E%3Crect x='33.4' y='0' width='7.6' height='100' fill='%23000'/%3E%3Crect x='55' y='0' width='7' height='100' fill='%23000'/%3E%3Crect x='34' y='32.5' width='28' height='7' fill='%23000'/%3E%3C/mask%3E%3C/defs%3E%3Cpath transform='translate(1 0)' d='M18 14H52A22 22 0 0 1 60 56.5L80 86H59L41 58H34V86H18Z' mask='url(%23m)'/%3E%3C/svg%3E">
@@ -1734,12 +1734,12 @@ html.i18n-wait body{visibility:hidden}
   background:var(--sheet,#fff);color:var(--ink,#111);border:1px solid var(--rule-strong,var(--line,#ccc));border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
 .lang-menu[hidden]{display:none}
 .lang-menu button{border:none;background:none;color:inherit;font:inherit;font-size:.92rem;text-align:start;padding:8px 10px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
-.lang-menu button:hover,.lang-menu button:focus-visible{background:var(--accent-soft,var(--pencil-soft,var(--ccs-soft,#eef)));outline:none}
+.lang-menu button:hover,.lang-menu button:focus-visible{background:var(--accent-soft,var(--pencil-soft,#eef));outline:none}
 .lang-menu button[aria-checked="true"]{font-weight:700}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="b3081ff26217" data-parts="core">
+<script data-i18n data-ver="e2277087b7e9" data-parts="core">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -1918,7 +1918,7 @@ html.i18n-wait body{visibility:hidden}
     <div class="reviews-slot" data-reviews-slot data-anim></div>
     <ul class="hub-notes" data-anim>
       <li><b>Always up to date</b><span>Open the sites from this page: every update reaches you automatically.</span></li>
-      <li><b>Your progress stays with you</b><span>Scores and flashcards are saved in your browser on this device. No account needed.</span></li>
+      <li><b>Your progress stays with you</b><span>Scores and progress are saved in your browser on this device. No account needed.</span></li>
       <li><b>Like an app on your phone</b><span>Use your browser's "Add to Home Screen" to open the hub in one tap.</span></li>
     </ul>
     <footer class="contact lg" data-anim>
@@ -1991,7 +1991,7 @@ html.i18n-wait body{visibility:hidden}
         <h3>Your data</h3>
         <p>The hub collects as little as it can. There is no advertising, no tracking cookie and no visitor statistics. Zadig Colin is responsible for the data described here (the data controller): write to support@revision-hub.fr.</p>
         <dl class="legal-dl">
-          <dt>On your device</dt><dd>Your scores, flashcards, Night / Day and language choices, your login and your number of Ask AI questions today are kept in your browser's storage. They stay on this device, unless you log in to an account. This storage only serves the hub's own features and is never used to track you, so it needs no consent. The cookie button at the bottom right asks whether the hub may remember the last course you opened: that is the only optional item, it stays off until you accept, and your choice is kept in the same storage.</dd>
+          <dt>On your device</dt><dd>Your scores and progress, Night / Day and language choices, your login and your number of Ask AI questions today are kept in your browser's storage. They stay on this device, unless you log in to an account. This storage only serves the hub's own features and is never used to track you, so it needs no consent. The cookie button at the bottom right asks whether the hub may remember the last course you opened: that is the only optional item, it stays off until you accept, and your choice is kept in the same storage.</dd>
           <dt>Ask AI</dt><dd>Your question and the conversation so far are sent to Google (the Gemini API, Google LLC, United States), whose AI writes the answer, or to Groq, Inc. (United States) when Google's service does not answer. Google may use what it receives to improve its products, so do not write personal information in your questions. The hub does not keep them.</dd>
           <dt>Explain (Political Science)</dt><dd>Your written answers are sent to Google (the Gemini API, Google LLC, United States), whose AI grades them against the course's key ideas, or to Groq, Inc. (United States) when Google's service does not answer. Google may use what it receives to improve its products, so do not write personal information in your answers. The hub does not keep them; your grades stay on your device and, logged in, in your progress.</dd>
           <dt>Reviews</dt><dd>Your stars, your text, your first name if you give one and the course are stored with the host and shown to everyone, until the review is removed.</dd>
@@ -2175,7 +2175,6 @@ html.i18n-wait body{visibility:hidden}
 (() => {
   const $ = id => document.getElementById(id);
   const COURSES = [
-    // Political Science and Business Software take the places of CCS and SGC; ccs.html and sgc.html stay online, unlinked.
     // An href starting with # opens a view of the hub (Business Software: Word or Excel) instead of a page.
     { id: 'pol', course: 'Political Science', color: '#3d5cff', href: 'polsci.html' },
     { id: 'fa', course: 'Financial Accounting', color: '#0f9d6b', href: 'accounting.html' },
@@ -2875,9 +2874,9 @@ void main(){
   });
 
   /* ---------- the dashboard: time on the site and results over time, read from RH.progress ---------- */
-  const COURSE_NAME = { fa: 'Financial Accounting', word: 'Word', excel: 'Excel', macro: 'Macroeconomics', pol: 'Political Science', ccs: 'Composition & Communication Skills', sgc: 'Societal and Global Challenges', hub: 'Hub' };
-  const MODE_NAME = { mcq: 'MCQ', exam: 'Exam', case: 'Case', quiz: 'Practice quiz', test: 'Mixed test', explain: 'Explain' };
-  const SERIES = { mcq: 1, exam: 2, case: 3, quiz: 2, test: 3, explain: 2 };   // a test type keeps its colour on every course
+  const COURSE_NAME = { fa: 'Financial Accounting', word: 'Word', excel: 'Excel', macro: 'Macroeconomics', pol: 'Political Science', ccs: 'CCS', sgc: 'SGC', hub: 'Hub' };
+  const MODE_NAME = { mcq: 'MCQ', exam: 'Exam', case: 'Case', explain: 'Explain' };
+  const SERIES = { mcq: 1, exam: 2, case: 3, explain: 2 };   // a test type keeps its colour on every course
   const NS = 'http://www.w3.org/2000/svg';
   const sv = (tag, at = {}, ...kids) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); for (const k of kids) if (k != null) e.append(k); return e; };
   const hd = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -2896,7 +2895,7 @@ void main(){
   const hover = (el, value, label) => { el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', value + ', ' + label);
     for (const ev of ['pointerenter', 'focus']) el.addEventListener(ev, () => showTip(el, value, label)); for (const ev of ['pointerleave', 'blur']) el.addEventListener(ev, hideTip); };
   // each course's colour and letter, for its badge (identity only: the charts keep the validated palette)
-  const TINT = { fa: ['#0f9d6b', 'FA'], word: ['#2b5fc4', 'W'], excel: ['#107c41', 'E'], macro: ['#d99a1e', 'M'], pol: ['#3d5cff', 'P'], ccs: ['#5b6cff', 'C'], sgc: ['#c23a7c', 'S'], hub: ['#7a8199', 'H'] };
+  const TINT = { fa: ['#0f9d6b', 'FA'], word: ['#2b5fc4', 'W'], excel: ['#107c41', 'E'], macro: ['#d99a1e', 'M'], pol: ['#3d5cff', 'P'], hub: ['#7a8199', 'H'] };
   const ICON = {
     week: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
     all: '<path d="M6.5 3.5h11M6.5 20.5h11M8 3.5v2.2a4 4 0 0 0 1.6 3.2L12 11l2.4-2.1A4 4 0 0 0 16 5.7V3.5M8 20.5v-2.2a4 4 0 0 1 1.6-3.2L12 13l2.4 2.1a4 4 0 0 1 1.6 3.2v2.2"/>',
@@ -3015,7 +3014,7 @@ void main(){
     $('dashTotal').replaceChildren(figure(null, span(days(0, 14))), hd('span', null, 'in 14 days'));
     timeChart($('dashTime'), v.time); byCourse($('dashBy'), v.time);
     const per = {}; for (const a of v.att) (per[a.c] ||= []).push(a);
-    const cards = ['fa', 'word', 'excel', 'macro', 'pol', 'ccs', 'sgc'].filter(c => per[c]).map(c => resultCard(c, per[c].sort((a, b) => a.t - b.t)));
+    const cards = ['fa', 'word', 'excel', 'macro', 'pol'].filter(c => per[c]).map(c => resultCard(c, per[c].sort((a, b) => a.t - b.t)));
     $('dashRes').replaceChildren(...(cards.length ? cards.map(k => k.card) : [hd('p', 'dash-empty', 'No results yet. Finish an MCQ, an exam or a case: it shows here.')]));
     for (const k of cards) k.draw();
     $('dashSync').textContent = dashMsg || (v.synced ? 'Saved to your account: every device you log in on adds up here.' : 'Not synced right now: this shows this device only. It syncs when you are back online.');
@@ -3228,7 +3227,7 @@ void main(){
 </script>
 <style data-fb>
 /* ===== Reviews ===== */
-.fb-strip,.fb-ov,.fb-hub{--fb-acc:var(--accent,var(--pencil,var(--ccs,#2453d4)));--fb-acc-ink:var(--accent-ink,var(--pencil-ink,#fff));--fb-soft:var(--accent-soft,var(--pencil-soft,var(--ccs-soft,#e8eef8)));
+.fb-strip,.fb-ov,.fb-hub{--fb-acc:var(--accent,var(--pencil,#2453d4));--fb-acc-ink:var(--accent-ink,var(--pencil-ink,#fff));--fb-soft:var(--accent-soft,var(--pencil-soft,#e8eef8));
   --fb-line:var(--rule,var(--line,rgba(127,127,127,.3)));--fb-star:#e3a008;--fb-off:var(--fb-line);font-family:var(--f-body,system-ui,sans-serif)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fb-strip,:root:not([data-theme="light"]) .fb-ov,:root:not([data-theme="light"]) .fb-hub{--fb-star:#f5b83d}}
 :root[data-theme="dark"] .fb-strip,:root[data-theme="dark"] .fb-ov,:root[data-theme="dark"] .fb-hub{--fb-star:#f5b83d}
@@ -3346,7 +3345,7 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
   /* Reviews: public, shown straight away. */
   const me = document.currentScript; if (!me || !/^https?:$/.test(location.protocol)) return;
   const MODE = me.dataset.mode || 'site', COURSE = me.dataset.course || 'all';
-  const NAMES = { ccs: 'Composition & Communication Skills', sgc: 'Societal and Global Challenges', fa: 'Financial Accounting', all: 'the revision hub' };
+  const NAMES = { fa: 'Financial Accounting', all: 'the revision hub' };
   const SHORT = { ccs: 'CCS', sgc: 'SGC', fa: 'Accounting', all: 'Hub' };
   const KEY = 'fb-v1';
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
@@ -3366,7 +3365,7 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
   function addLocal(rev) {
     if (!DATA || DATA.error) DATA = { reviews: [], stats: null };
     DATA.reviews.unshift(rev);
-    const mk = () => ({ n: 0, avg: null, dist: [0, 0, 0, 0, 0] }), s = DATA.stats || { all: mk(), ccs: mk(), sgc: mk(), fa: mk() };
+    const mk = () => ({ n: 0, avg: null, dist: [0, 0, 0, 0, 0] }), s = DATA.stats || { all: mk(), fa: mk() };
     for (const k of ['all', rev.course]) { const x = s[k]; if (!x) continue; const sum = (x.avg || 0) * x.n + rev.stars; x.n++; x.dist[rev.stars - 1]++; x.avg = Math.round(10 * sum / x.n) / 10; }
     DATA.stats = s; subs.forEach(f => f());
   }
@@ -3385,7 +3384,7 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
     const ta = el('textarea', { maxlength: '400', placeholder: 'What do you like? What could be better?', dir: 'auto' });
     const count = el('span', { class: 'fb-count', text: '0 / 400' }); ta.addEventListener('input', () => { count.textContent = `${ta.value.length} / 400`; });
     const nm = el('input', { type: 'text', maxlength: '30', placeholder: 'e.g. Léa (or leave empty)', autocomplete: 'given-name' });
-    const sel = course === 'all' && MODE === 'hub' ? el('select', null, ['all', 'ccs', 'sgc', 'fa'].map(k => el('option', { value: k, text: k === 'all' ? 'The whole hub' : NAMES[k] }))) : null;
+    const sel = course === 'all' && MODE === 'hub' ? el('select', null, ['all', 'fa'].map(k => el('option', { value: k, text: k === 'all' ? 'The whole hub' : NAMES[k] }))) : null;
     const hp = el('input', { type: 'text', name: 'website', class: 'fb-hp', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true' });
     const err = el('p', { class: 'fb-err', role: 'alert' });
     const send = el('button', { class: 'fb-btn main', type: 'submit', text: 'Post review', disabled: true });

@@ -19,13 +19,19 @@ These are free revision websites for the EDHEC BBA1 courses, made by Zadig Colin
 | Page | Site | Course |
 |---|---|---|
 | `index.html` | Revision Hub | Landing page: the course carousel (Political Science, Financial Accounting, Business Software, Macroeconomics; Business Software's Enter course opens the Word / Excel view, `#software`; Macroeconomics opens macro.html, Political Science opens polsci.html), Review & Contact (reviews, notes, contact, copyright, and Legal information: the `#legal` view with the legal notice, terms, data and copyright; keep it true to what the code does), Pricing (Entry Plan free, its list left out for now; Premium Plan 5.99€ a month, all taxes included; nothing is billed yet. **Closed to visitors since 2 November 2026** while the user and partners work on it: it has no link in the top bar for now (About, `#about`, holds its slot: "Who we are" in one glass card, with a Visit Nexus Hub pill to `MAIN_PAGE_URL`, `{{MAIN_URL}}` in the template); an address with `?pricing` opens it for the tab, e.g. `/?pricing#pricing`; `PRICING_OPEN` in `hub/hub.js` reopens it), Account (log in, register, Continue with Google, forgotten password through Supabase Auth, shared with Nexus; logged in, the progress dashboard), Back to Main (a link to the main page, https://nexusandhub.com/, `MAIN_PAGE_URL` in `build_site.py`, in the same tab; About the project names it too), English / French |
-| `ccs.html` | (hidden for now) | Composition & Communication Skills: still built and online by link; its hub card is now Political Science (`polsci.html`). Tabs: Overview, Learn, Flashcards, Quiz & mock MCQ, Essay trainer |
-| `sgc.html` | (hidden for now) | Societal and Global Challenges: still built and online by link; its hub card is now Business Software |
 | `word.html` | Word | Business Software, TOSA training for Word: Overview, Cases (placeholder for now), MCQ, Exam. Exam: 35 adaptive TOSA questions in 1 hour, no feedback until the end. MCQ: open practice (December 2026): no set number, the right answer and why after each question, a Finish button always there, the header counts answered and right, Finish gives the score so far and the level (`RH.progress.record` with right answers out of answered); the tasks open in a Word built for the site (w1/w2: Word's title bar, ribbon with Fluent icons, File backstage, ruler, status bar, right-click menu, Font / Paragraph / Zoom dialogs), "find the command" in the same Word |
 | `excel.html` | Excel | The same page for Excel (one source, `bs/site/`, built twice). MCQ (open practice) and Exam (35 adaptive TOSA questions); the tasks open in Univer (a real spreadsheet), "find the command" in a copy of Excel's ribbon |
-| `accounting.html` | Financial Accounting | Journal entries, VAT, prepaid expenses, unearned revenues, inventory and COGS, statements (IT-4U = the course case company): Overview, Learn (16 chapters), Full cases (13), Spot the error, MCQ, Flashcards |
-| `macro.html` | Macroeconomics | Business Economics, chapters 2 to 8 (the slides are in `course-material/macro/`; chapter 5, Inflation and money, then 6, Labor market, and 7, Economic policies, added in November 2026; chapter 8, Climate change, biodiversity and sustainability, in December 2026: 42 Learn sections, 47 flashcards, 30 MCQ, no formulas and no cases because the slides give no equation or method to compute): Overview, Learn (the chapters slide round without end, the open one always in the middle: arrows, drag or swipe, a sideways scroll, the arrow keys; three in view, one on phones with its neighbours peeking in), Formulas (every equation of the course as a card, `FORMULAS` in `m1_data.js`: the equation, what it means, a worked line; chapter pills, remembered in `S.fchap`; the cards are a wrapping flex row, so a chapter's last row stretches to the full width (two cards: half each, one: all); divisions, here and in Learn's formula sheets, are drawn as stacked fractions by `eqNode` in `m3_app.js`, so multi-word operands are bracketed in the data), Flashcards, MCQ (on one page, chapters and length chosen), Cases (fifteen cases, each drawing one of several stories, new numbers and a changing set of questions) |
-| `polsci.html` | Political Science | Political Science I, sessions 1 to 4 (the course text is in `course-material/polsci/`, `s1.txt` to `s4.txt`; session 3 holds the student protests front pages as a political commentary case, session 4 covers state, government, nation, power, authority and legitimacy; about 120 MCQ and 48 Explain questions in all): Overview, Learn (the sessions slide round like Macroeconomics' chapters; a section may carry a quotation from a researcher with its author and year), Flashcards, MCQ (no Cases tab). Saved progress: `pol-lab-v1` |
+| `accounting.html` | Financial Accounting | Journal entries, VAT, prepaid expenses, unearned revenues, inventory and COGS, statements (IT-4U = the course case company): Overview, Learn (16 chapters), Full cases (13), Spot the error, MCQ |
+| `macro.html` | Macroeconomics | Business Economics, chapters 2 to 8 (the slides are in `course-material/macro/`; chapter 5, Inflation and money, then 6, Labor market, and 7, Economic policies, added in November 2026; chapter 8, Climate change, biodiversity and sustainability, in December 2026: 42 Learn sections, 30 MCQ, no formulas and no cases because the slides give no equation or method to compute): Overview, Learn (the chapters slide round without end, the open one always in the middle: arrows, drag or swipe, a sideways scroll, the arrow keys; three in view, one on phones with its neighbours peeking in), Formulas (every equation of the course as a card, `FORMULAS` in `m1_data.js`: the equation, what it means, a worked line; chapter pills, remembered in `S.fchap`; the cards are a wrapping flex row, so a chapter's last row stretches to the full width (two cards: half each, one: all); divisions, here and in Learn's formula sheets, are drawn as stacked fractions by `eqNode` in `m3_app.js`, so multi-word operands are bracketed in the data), MCQ (on one page, chapters and length chosen), Cases (fifteen cases, each drawing one of several stories, new numbers and a changing set of questions) |
+| `polsci.html` | Political Science | Political Science I, sessions 1 to 4 (the course text is in `course-material/polsci/`, `s1.txt` to `s4.txt`; session 3 holds the student protests front pages as a political commentary case, session 4 covers state, government, nation, power, authority and legitimacy; about 120 MCQ and 48 Explain questions in all): Overview, Learn (the sessions slide round like Macroeconomics' chapters; a section may carry a quotation from a researcher with its author and year), MCQ (no Cases tab). Saved progress: `pol-lab-v1` |
+
+**Flashcards were removed from every course on 3 December 2026** (asked by the user): no tab, view or deck anywhere. Each course's card
+text lives on in a server-side-only file (`macro/site/m1_cards.js`, `fa/site/f1_cards.js`, and `pol/site/p1_cards.js`) that only `ask/kb_build.js` reads, so Ask AI's notes are unchanged; the pages never load them. The saved
+fields `S.fc` and `S.deck` stay in each saved object, unused (saved-data compatibility). Do not bring flashcards back unless asked.
+
+**CCS and SGC were deleted on 3 December 2026** (asked by the user, dead weight): sources, pages, course-material, tests and
+their Ask AI notes. They stay in git history. `/api/progress` still accepts their old `ccs`/`sgc` results and `/api/reviews`
+still shows old reviews tagged with them, so nothing stored is lost; new reviews and Ask AI requests for them answer 400.
 
 ## Commands
 
@@ -74,8 +80,6 @@ hub/                   the hub room: WebGL carousel of the course cards (flat gl
                        outline. The cards are kept a little more opaque over it, their wobble calmer
 acct/                  progress.mjs (/api/progress: the dashboard's data per user, host-neutral), auth.mjs (currentUser: the
                        user check, the one place that knows the login service)
-ccs/site/              CCS: p1_head.html (HTML+CSS), p2_data1-5.js (content), p3_app.js (app)
-sgc/site/              SGC: h_head.html, d1_diagrams d2_content d3_practice d4_more (content), e1_engine e2_causal e3_views (app)
 bs/site/               Business Software (word.html, excel.html): b_head.html (HTML+CSS), b1_data.js (content), b2_app.js (app);
                        the build fills {{APP}} {{NAME}} {{COLOR}} {{EMU_CSS}} for each page. Saved progress: bs-word-v1, bs-excel-v1.
                        b3_adapt.js (adaptive TOSA score), b4_test.js (MCQ and Exam screens), x1_engine.js (Excel formulas and
@@ -85,11 +89,11 @@ bs/site/               Business Software (word.html, excel.html): b_head.html (H
                        Microsoft's Fluent System Icons, MIT, copied once as SVG data), w2_ui.js + wd.css (the Word window:
                        ribbon, page, dialogs, also "find the command"), w3_bank.js (Word questions)
 bs/univer/entry.js     Univer's setup, bundled by the build (esbuild) into public/vendor/univer.js + .css + its licence
-macro/site/            Macroeconomics: m_head.html (HTML+CSS), m1_data.js (Learn chapters, flashcards, the MCQ bank), m2_cases.js
+macro/site/            Macroeconomics: m_head.html (HTML+CSS), m1_data.js (Learn chapters, the MCQ bank), m2_cases.js
                        (the case generators), m3_app.js (app). Saved progress: macro-lab-v1
-pol/site/              Political Science: p_head.html (HTML+CSS), p1_data.js (Learn sessions 1 to 4, flashcards, the MCQ bank, the Explain bank), p3_app.js (app,
+pol/site/              Political Science: p_head.html (HTML+CSS), p1_data.js (Learn sessions 1 to 4, the MCQ bank, the Explain bank), p3_app.js (app,
                        the same as Macroeconomics without Cases). Saved progress: pol-lab-v1
-fa/site/               Accounting: h_head.html, f1_data (accounts, IT-4U case, flashcards), f2_engine (helpers, router, runner),
+fa/site/               Accounting: h_head.html, f1_data (accounts, IT-4U case), f2_engine (helpers, router, runner),
                        f3_views (Overview, Learn, spot the error, calculator, the case generator and the MCQ built on it;
                        the old trainer/drills/MCQ generators are still in the file but no tab uses them),
                        f4_cases (full-case builder fxCase + rules), f5_casedata (the 13 full cases; `fxCase` helpers prepay / use / advance / earn / stock / cogs), f6_full (full-case UI + grading)
@@ -103,8 +107,7 @@ i18n/                  English / French: i18n.js (the translator), fr/*.txt (the
 dev/devserver.mjs      local stand-in for the host used by the tests: runs the layout the build wrote (its store, emptied at each
                        start: dev/.d1-data/<port>.sqlite for Cloudflare, dev/.blobs-data/<port> for Netlify)
 tests/                 run_all.py + Playwright suites + fullcase_data_test.js (node)
-course-material/       text extracted from the course slides/PDFs (ccs: sessions 1-5 + grammar sheets; sgc: sessions 1-6;
-                       macro: chapters 2-8 of Business Economics, s2.txt to s8.txt; accounting: sessions 5-7, s5.txt to s7.txt; polsci: sessions 1 and 2, s1.txt and s2.txt)
+course-material/       text extracted from the course slides/PDFs (macro: chapters 2-8 of Business Economics, s2.txt to s8.txt; accounting: sessions 5-7, s5.txt to s7.txt; polsci: sessions 1 and 2, s1.txt and s2.txt)
 website/revision-hub/  BUILD OUTPUT, committed: what Cloudflare Pages deploys. Never edit by hand: the build overwrites it.
 ```
 
@@ -130,7 +133,7 @@ nothing of the other layout is left behind) and clears only those. Each build al
   - Tabs are the `.tab[data-view]` buttons in the head HTML.
   - Accounting maps the old `#case` to `#full`.
 - **State:**
-  - The object `S` is saved with `save()` to localStorage under a versioned key: `ccs-revision-desk-v1`, `sgc-loop-lab-v1`, `it4u-ledger-lab-v1`,
+  - The object `S` is saved with `save()` to localStorage under a versioned key: `it4u-ledger-lab-v1`,
     `bs-word-v1`, `bs-excel-v1`, `macro-lab-v1`, `pol-lab-v1`.
   - **Never rename these keys**, or students lose their progress. Add new fields with defaults instead.
   - Other keys: `fb-v1` (review state; old survey fields may linger, unused), `ask-ai-v1` (daily AI count), `rh-theme-v1` (Night/Day), `rh-cookies-v1` (the cookie consent: `{ v: 1, preferences, at }`), `rh-hub-v1` (the course last entered,
@@ -142,11 +145,11 @@ nothing of the other layout is left behind) and clears only those. Each build al
   as it crosses the middle (asked on 13 November 2026).
 - **Shared base:** `build_site.py` inlines `base/base.css` and `base/base.js` at the top of every page. The pages in `RH_PAGES` (all four) get
   `<html class="rh">` and the font (Geist, the only typeface, weights 300 to 700); `RH.pick(select)` wraps a select as a glass pill
-  (the CCS flashcard deck picker).
+  (a select wrapped as a glass pill).
   - Base rules are written under `:where(.rh)`, so a site's own CSS wins at equal specificity.
   - Each site head keeps only its own component CSS, on the base tokens (`--room`, `--ink`, `--muted`, `--glass`, `--edge`, `--card`,
     `--card-shadow`, `--accent`, `--accent-fill`) plus its own per-mood tokens under `html.rh[data-mood]` (`--sheet`, `--rule`, `--good`, `--bad`, ...).
-  - `--edge` is the glass rim. SGC's diagram colour is `--cld-edge`.
+  - `--edge` is the glass rim.
   - Study surfaces are content glass (`--card`, no backdrop blur); ledgers, diagrams and inputs sit on the opaque `--sheet`.
 - **Design system** (asked on 7 November 2026): one typeface, **Geist** (weights 300 to 700, `--w-*`; figures use tabular numerals
   where a table once used a monospace face; Univer and the Word / Excel replicas keep Microsoft's own look), and one scale in
@@ -170,7 +173,7 @@ nothing of the other layout is left behind) and clears only those. Each build al
   lifts the course content away (`html.rh-leave`) and the hub arrives melted and settles (`html.rh-returning`). The handoff is `rh-enter-v1` in
   sessionStorage (ignored after 5 s). No cross-document view transition for these (only the English / French change uses one).
   Reduced motion: plain navigation.
-- **Quiz-finish events:** the code calls `window.trackEvent(id, 'Finished: ' + id)` with these ids: `ccs-mock-mcq`, `ccs-practice-quiz`, `sgc-practice-quiz`, `sgc-mixed-test`, `fa-mcq`, `fa-full-case`, `macro-mcq`, `pol-mcq` (`fa-mini-case` went with the Mini-cases tab).
+- **Quiz-finish events:** the code calls `window.trackEvent(id, 'Finished: ' + id)` with these ids: `fa-mcq`, `fa-full-case`, `macro-mcq`, `pol-mcq` (`fa-mini-case` went with the Mini-cases tab).
   - Every finished MCQ, exam and case also calls `RH.progress.record({ course, mode, score, max })`: the account dashboard reads it.
     Modes: `mcq`, `exam`, `case`, `quiz`, `test`, `explain` (Political Science's graded answers); `MODES` in `acct/progress.mjs`
     and `MODE_NAME` / `SERIES` in `hub/hub.js` list them (a new mode goes in all three).
@@ -224,7 +227,7 @@ nothing of the other layout is left behind) and clears only those. Each build al
   - Scoring: +1 per correct journal line, −1 per extra line (an entry can't go below 0), +1 per correct statement figure. The result is a % out of 100.
   - After editing cases, run `node tests/fullcase_data_test.js`. It checks balance, allowed accounts and statements, and must print `ALL OK`.
 
-### CCS, SGC and Macroeconomics
+### Macroeconomics and Political Science
 Questions and cards must stay faithful to `course-material/`. Don't invent course facts. Macroeconomics follows the slides'
 notation (C₀, c, s, Yd, APC, APS, Y_R, k = 1 / (1 − c)); chapter 1 of the course was not given yet.
 
@@ -438,9 +441,8 @@ plain reload. Otherwise nothing moves on the page (the user's choice) and the ch
 Both use the `rh-enter-v1` handoff with `lang: true` (the morph adds `vt` and the scroll).
 
 - **What is translated:** in French, *everything* the student sees on the hub, in Financial Accounting, Word, Excel and Macroeconomics: interface, Learn,
-  flashcards, the thirteen full cases, Spot the error, the generated MCQ cases and their corrections, Pricing, reviews and Ask AI's own
+  the thirteen full cases, Spot the error, the generated MCQ cases and their corrections, Pricing, reviews and Ask AI's own
   messages (not the AI's answers, not visitors' reviews, not what students type). The user asked for the whole site in French.
-  CCS and SGC (unlinked) are only partly translated.
 - **How:** `i18n/i18n.js` swaps the page's text for the dictionary's (a MutationObserver follows every redraw): exact sentences,
   then patterns with `{0} {1}…` for text built from numbers and names (the values are translated too: account names, months).
   Text joined by " · " is translated piece by piece, and entry lines ("Dr Cash €100 / Cr …") line by line. In French, amounts
@@ -450,11 +452,11 @@ Both use the `rh-enter-v1` handoff with `lang: true` (the morph adds `vt` and th
   - CSS `content:` text needs its own `html[lang="fr"]` rule (the ✗ wrong / ✓ corrected markers).
   - `[data-noi18n]` keeps an element in English (the glossary's English column).
 - **Dictionary:** `i18n/fr/*.txt`, one `english||français` pair per line, merged in name order by the build into
-  `public/i18n/fr.json` (10 core, 20 Learn, 30 flashcards, 40 full cases, 45 the cases' content, 50 Spot the error, 60 MCQ,
+  `public/i18n/fr.json` (10 core, 20 Learn, 30 (empty, flashcards were removed), 40 full cases, 45 the cases' content, 50 Spot the error, 60 MCQ,
   70-73 Word and Excel, 80 Macroeconomics).
   The build also splits it into parts, so a page loads only what it needs: `fr-core.json` (10 core, 12 shared: keys other pages
   also show, and every `{0}` pattern), `fr-fa.json` (20-60 Accounting), `fr-bs.json` (70-73 Word and Excel), `fr-macro.json` (80) and
-  `fr-pol.json` (85); the hub, CCS and SGC load core only, and each page lists its parts in `data-parts` on the i18n script tag
+  `fr-pol.json` (85); the hub loads core only, and each page lists its parts in `data-parts` on the i18n script tag
   (cached per part as `ui-dict-fr-<part>-<VER>`). A string that two areas show goes in `12_shared.txt`; patterns always live in
   core. `fr.json` is still written whole (the French test fetches it).
   Keep amounts in the English format there (the page reformats them). Avoid loose patterns such as "{0} of {1}": a pattern matches

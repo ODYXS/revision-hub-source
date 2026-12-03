@@ -1,4 +1,4 @@
-"""Liquid-glass redesign, phase 2: the shared course shell (RH.shell), the Accounting views, CCS and SGC on the base."""
+"""Liquid-glass redesign, phase 2: the shared course shell (RH.shell), the Accounting views on the base."""
 import os, sys, re, json
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 BASE = os.environ.get('BASE', 'http://localhost:8766/')   # the dev server (python tests/run_all.py starts it)
@@ -60,7 +60,7 @@ async def no_view_motion_inside_a_quiz(b, errs):
         await p.context.close()
 
 async def active_tab_fully_visible(b, errs):
-    for v in ('spot', 'mcq', 'flash'):
+    for v in ('spot', 'mcq'):
         p = await page(b, 360, 740); await p.goto(BASE + 'accounting.html#' + v); await p.wait_for_timeout(500)
         r = await p.evaluate("""() => { const d = document.getElementById('tabs'), t = d.querySelector('[aria-selected=true]'), a = d.getBoundingClientRect(), b = t.getBoundingClientRect(),
             f = d.dataset.fade || ''; return [b.left - (a.left + (f.includes('l') ? 36 : 0)), (a.right - (f.includes('r') ? 36 : 0)) - b.right]; }""")
@@ -68,7 +68,7 @@ async def active_tab_fully_visible(b, errs):
         await p.context.close()
 
 async def scrolled_dock_rim(b, errs):
-    for site, v in (('ccs.html', 'essay'), ('accounting.html', 'flash')):
+    for site, v in (('accounting.html', 'mcq'),):
         p = await page(b, 390, 844); await p.goto(BASE + site + '#' + v); await p.wait_for_timeout(500)
         r = await p.evaluate("(d => [d.scrollLeft, getComputedStyle(d, '::before').content, getComputedStyle(d).boxShadow.includes('inset')])(document.getElementById('tabs'))")
         ok(r[0] > 0 and r[1] == 'none' and r[2], f'{site} 390 px: the scrolled tabs dock keeps its rim in place (no ring that scrolls with the tabs) {r}')
@@ -83,8 +83,8 @@ async def short_screen_header(b, errs):
         await p.context.close()
 
 # every view of Accounting, opened as far as its study surfaces: (hash, steps to click)
-FA_VIEWS = [('learn', []), ('full', ['.fx-tile .btn >> nth=0', '.btn.primary']), ('spot', []), ('mcq', []), ('flash', [])]
-CARDS = '.kcard,.chap,.idea,.fx-tile,.fx-sheet,.fx-card,.mq,.tacc,.dbtn,.qcard,.face,.kcalc,.sheet'
+FA_VIEWS = [('learn', []), ('full', ['.fx-tile .btn >> nth=0', '.btn.primary']), ('spot', []), ('mcq', [])]
+CARDS = '.kcard,.chap,.idea,.fx-tile,.fx-sheet,.fx-card,.mq,.tacc,.dbtn,.qcard,.kcalc,.sheet'
 OLD_FACES = ('bitter', 'source sans', 'ibm plex', 'jetbrains', 'archivo', 'bricolage', 'mona sans')
 SURFACES = """card => [...document.querySelectorAll('#app :is(""" + CARDS + """)')].filter(e => e.offsetParent).map(e => { const s = getComputedStyle(e);
     return { c: e.className, bg: s.backgroundColor, sh: s.boxShadow, bf: s.backdropFilter }; })"""
@@ -131,9 +131,8 @@ FA_SAVED = {'fxVer': 2, 'theme': 'system', 'fc': {'f0': 2, 'f1': 0, 'f2': 4},
                 '3': {'rows': [], 'none': True, 'done': True, 'pts': 0, 'skip': False}}}},
             'fxLast': None}
 
-# read from the build before the restyle: 2 + 1 + 0 of 64 points = 5%, 754 s = 12:34; 53 cards, one per box
+# read from the build before the restyle: 2 + 1 + 0 of 64 points = 5%, 754 s = 12:34
 FA_COVER = 'In progress: 3 of 21 parts submitted, 5% so far, 12:34 spent.'
-FA_BOXES = 'New 50\nLearning 1\nKnown 1\nMastered 1'
 
 async def fa_state_survives(b, errs):
     p = await page(b, 1280)
@@ -141,8 +140,6 @@ async def fa_state_survives(b, errs):
     await p.goto(BASE + 'accounting.html#full'); await p.wait_for_timeout(400)
     await p.click('.fx-tile .btn >> nth=0'); await p.wait_for_timeout(300)
     ok(FA_COVER in await p.inner_text('.fx-status'), 'a half-done full case keeps its parts, score and time')
-    await p.goto(BASE + 'accounting.html#flash'); await p.wait_for_timeout(300)
-    ok(await p.inner_text('.boxes') == FA_BOXES, 'flashcard boxes carry over')
     await p.context.close()
 
 async def full_case_sheet_jump(b, errs):
@@ -180,42 +177,6 @@ async def course_shell(b, site, name, n_tabs, view, course):
     ok('Geist' in fonts and not any(f in fonts for f in ('Bricolage', 'JetBrains', 'Archivo', 'IBM+Plex')), f'{name}: only the base fonts are requested')
     await p.context.close()
 
-async def ccs_shell(b, errs):
-    await course_shell(b, 'ccs.html', 'CCS', 5, 'quiz', 'ccs')
-
-async def ccs_seed_from_legacy(b, errs):
-    p = await page(b, 1280, color_scheme='light'); await p.goto(BASE + 'ccs.html')
-    await p.evaluate("localStorage.clear(); localStorage.setItem('ccs-revision-desk-v1', JSON.stringify({theme:'dark', quizBest: 72}))")
-    await p.reload(); await p.wait_for_timeout(600)
-    ok(await p.evaluate("document.documentElement.dataset.mood") == 'night', 'CCS: old dark theme carries over')
-    s = await p.evaluate("JSON.parse(localStorage.getItem('ccs-revision-desk-v1'))")
-    ok(s['theme'] == 'dark' and s['quizBest'] == 72, 'CCS: saved progress untouched')
-    await p.evaluate("location.hash='quiz'"); await p.wait_for_timeout(400)
-    ok('Best: 72%' in await p.inner_text('#app'), 'CCS: the quiz shows the saved best')
-    await p.context.close()
-
-CCS_SAVED = {'theme': 'system', 'fc': {}, 'drills': {}, 'quizBest': None, 'mockInstant': False,
-             'mock': [{'score': 41, 'at': '2026-10-12'}, {'score': 37, 'at': '2026-10-15'}],
-             'essay': {'claim': 'Remote work helps focus', 'sup1': 'fewer interruptions', 'essayText': 'One two three four five six seven.'}}
-# hand-derived: the last attempts newest first, a 7-word draft, the thesis built from claim + reason
-CCS_MOCKS = 'Last attempts: 37/50 · 41/50'
-CCS_WC = '7 words'
-CCS_THESIS = 'Remote work helps focus because fewer interruptions.'
-
-async def ccs_state_survives(b, errs):
-    p = await page(b, 1280)
-    await p.add_init_script("localStorage.setItem('ccs-revision-desk-v1', " + json.dumps(json.dumps(CCS_SAVED)) + ")")
-    await p.goto(BASE + 'ccs.html'); await p.wait_for_timeout(500)
-    ok('41 / 50' in await p.inner_text('#app .progress'), 'CCS: Today keeps the best mock score')
-    await p.goto(BASE + 'ccs.html#quiz'); await p.wait_for_timeout(400)
-    t = await p.inner_text('#app')
-    ok(CCS_MOCKS in t, 'CCS: the mock history is listed as before')
-    await p.goto(BASE + 'ccs.html#essay'); await p.wait_for_timeout(400)
-    ok(await p.evaluate("[...document.querySelectorAll('#app textarea')].some(t => t.value === 'One two three four five six seven.')"), 'CCS: the essay draft is still there')
-    ok(CCS_WC in await p.inner_text('.wc'), 'CCS: the word count reads the saved draft')
-    ok(await p.inner_text('.thesis-out') == CCS_THESIS, 'CCS: the thesis is rebuilt from the saved claims')
-    await p.context.close()
-
 async def hero_clear_of_ask(b, site, name, sel):
     for w, hgt in ((360, 640), (360, 740), (390, 844)):
         p = await page(b, w, hgt); await p.goto(BASE + site); await p.wait_for_timeout(600)
@@ -224,9 +185,6 @@ async def hero_clear_of_ask(b, site, name, sel):
           return r.width && r.top < innerHeight && !(r.right <= f.left || r.left >= f.right || r.bottom <= f.top || r.top >= f.bottom); }).map(e => e.textContent.trim().slice(0, 24)); }""", sel)
         ok(not hit, f'{name} {w}x{hgt}: Ask AI button clear of the first view\'s buttons {hit or ""}')
         await p.context.close()
-
-async def ccs_hero_clear_of_ask(b, errs):
-    await hero_clear_of_ask(b, 'ccs.html', 'CCS', '#hero a, #hero button')
 
 async def enter_morph(b, course, url, name):
     p = await page(b, 1280)
@@ -241,81 +199,11 @@ async def enter_morph(b, course, url, name):
 async def fa_enter_morph(b, errs):
     await enter_morph(b, 'fa', 'accounting.html', 'Accounting')
 
-async def sgc_shell(b, errs):
-    await course_shell(b, 'sgc.html', 'SGC', 8, 'loops', 'sgc')
-    p = await page(b, 1280); await p.goto(BASE + 'sgc.html'); await p.wait_for_timeout(500)
-    ok(await p.locator('#tabs .tab.star[data-view=loops]').count() == 1, 'SGC: the Causal diagrams tab keeps its dot')
-    await p.context.close()
-
-async def sgc_seed_from_legacy(b, errs):
-    p = await page(b, 1280, color_scheme='dark'); await p.goto(BASE + 'sgc.html')
-    await p.evaluate("localStorage.clear(); localStorage.setItem('sgc-loop-lab-v1', JSON.stringify({theme:'light', loopBest: 9}))")
-    await p.reload(); await p.wait_for_timeout(600)
-    ok(await p.evaluate("document.documentElement.dataset.mood") == 'day', 'SGC: old light theme carries over')
-    s = await p.evaluate("JSON.parse(localStorage.getItem('sgc-loop-lab-v1'))")
-    ok(s['theme'] == 'light' and s['loopBest'] == 9, 'SGC: saved progress untouched')
-    ok('9' in await p.inner_text('.tiles .tile:nth-child(4) .v'), 'SGC: Overview shows the saved loop streak')
-    await p.context.close()
-
-# a builder the student extended: the course seed plus one variable and one link of their own
-SGC_SAVED = {'theme': 'system', 'loopBest': 4, 'builder': {
-    'nodes': [['n1', 'Global average temperature', 'env', 150, 70], ['n2', 'Indoor temperatures', 'soc', 430, 70], ['n3', 'Air-conditioning use', 'soc', 430, 230],
-              ['n4', 'CO₂ emissions', 'env', 150, 230], ['n5', 'Urban greening', 'env', 700, 150]],
-    'edges': [['n1', 'n2', 1], ['n2', 'n3', 1, {'bend': 26}], ['n3', 'n2', -1, {'bend': 26}], ['n3', 'n4', 1], ['n4', 'n1', 1], ['n5', 'n1', -1]]}}
-SGC_TO_BUILDER = ['.subtabs .chip:has-text("Build your own")']
-SGC_NODE, SGC_EDGES = 'Urban greening', 6
-
-async def sgc_state_survives(b, errs):
-    p = await page(b, 1280)
-    await p.add_init_script("localStorage.setItem('sgc-loop-lab-v1', " + json.dumps(json.dumps(SGC_SAVED)) + ")")
-    await p.goto(BASE + 'sgc.html#loops'); await p.wait_for_timeout(400)
-    for s in SGC_TO_BUILDER:
-        await p.click(s); await p.wait_for_timeout(300)
-    labels = await p.evaluate("[...document.querySelectorAll('.canvas .cld-node text')].map(t => t.textContent).join('|')")
-    ok(SGC_NODE in labels, f'SGC: the saved builder reloads with its own variable ({labels[:80]})')
-    ok(await p.locator('.canvas .cld-edge').count() == SGC_EDGES, 'SGC: and with its links')
-    await p.context.close()
-
-async def sgc_diagram_legible(b, errs):
-    for mood in ('night', 'day'):
-        p = await page(b, 1280, mood=mood); await p.goto(BASE + 'sgc.html#loops'); await p.wait_for_timeout(400)
-        await p.click('.subtabs .chip:has-text("Explore the course diagrams")'); await p.wait_for_timeout(500)
-        canvas = await p.evaluate("getComputedStyle(document.querySelector('.canvas')).backgroundColor")
-        ok(canvas.startswith('rgb(') or canvas.endswith(', 1)'), f'{mood}: the diagram sits on an opaque panel ({canvas})')
-        stroke = await p.evaluate("getComputedStyle(document.querySelector('.cld-edge path.vis')).stroke")
-        ok(stroke.startswith('rgb(') and contrast(stroke, canvas) >= 3, f'{mood}: links are solid and visible ({stroke}, {contrast(stroke, canvas):.2f})')
-        head = await p.evaluate("getComputedStyle(document.querySelector('.canvas marker[id$=\"-def\"] path')).fill")
-        ok(head.startswith('rgb(') and contrast(head, canvas) >= 3, f'{mood}: arrowheads are solid and visible ({head}, {contrast(head, canvas):.2f})')
-        strips = await p.evaluate("['env','soc','eco'].map(k => { const r = document.querySelector('.cld-node.' + k + ' rect.strip'); return r && getComputedStyle(r).fill; })")
-        ok(all(strips) and len(set(strips)) == 3, f'{mood}: environmental, social and economic strips keep three colours {strips}')
-        badges = await p.evaluate("""[...document.querySelectorAll('.loopbadge')].map(g => [getComputedStyle(g.querySelector('text')).fill, getComputedStyle(g.querySelector('.lbg')).fill])""")
-        low = [round(contrast(t, f), 2) for t, f in badges if contrast(t, f) < 4.5]
-        ok(badges and not low, f'{mood}: loop badges readable ({len(badges)} badges, low {low})')
-        signs = await p.evaluate("""[...document.querySelectorAll('.cld-edge')].slice(0, 6).map(e => [getComputedStyle(e.querySelector('text.sgn')).fill, getComputedStyle(e.querySelector('.sbg')).fill])""")
-        low = [round(contrast(t, f), 2) for t, f in signs if contrast(t, f) < 4.5]
-        ok(signs and not low, f'{mood}: link signs readable (low {low})')
-        await p.context.close()
-
-async def sgc_hero_clear_of_ask(b, errs):
-    await hero_clear_of_ask(b, 'sgc.html', 'SGC', '#hero a, #hero button')
-
-async def sgc_enter_morph(b, errs):   # SGC and CCS are hidden for now: the hub cannot enter them, even when one was the last course
-    for last in ('sgc', 'ccs'):
-        p = await page(b, 1280); await p.goto(BASE)
-        await p.evaluate("localStorage.setItem('rh-hub-v1', JSON.stringify({last:'" + last + "'}))"); await p.reload(); await p.wait_for_timeout(900)
-        ok(await p.get_attribute('#enterBtn', 'aria-label') == 'Enter Financial Accounting' and await p.locator('#enterBtn').is_visible(),
-           f'{last} last entered: the hub reopens on a course that can be entered (Financial Accounting)')
-        await p.context.close()
-
-# timed tests in exam mode: answer, go back, rest the pointer on the answer you picked
-EXAMS = [('accounting.html#mcq', None, []),
-         ('ccs.html#quiz', {'mockInstant': False}, ['button:has-text("Start mock MCQ")']),
-         ('sgc.html#quiz', None, ['button:has-text("Start the mixed test")'])]
+EXAMS = [('accounting.html#mcq', None, [])]
 
 async def picked_answer_stays_marked_on_hover(b, errs):
     for url, saved, steps in EXAMS:
         p = await page(b, 1280)
-        if saved: await p.add_init_script("localStorage.setItem('ccs-revision-desk-v1', " + json.dumps(json.dumps(saved)) + ")")
         await p.goto(BASE + url); await p.wait_for_timeout(500)
         for s in steps: await p.click(s); await p.wait_for_timeout(400)
         await p.click('.opt >> nth=0'); await p.wait_for_timeout(150)
@@ -333,7 +221,7 @@ def _over(fg, bg):   # an rgba colour laid over an opaque one
     return 'rgb(%d, %d, %d)' % tuple(round(f[i] * a + g[i] * (1 - a)) for i in range(3))
 
 async def right_wrong_pills_readable(b, errs):
-    for site, steps in (('accounting.html#mcq', ['.mq >> nth=0 >> .opt >> nth=0', '.mq-foot button:has-text("Submit")', 'button:has-text("Submit anyway")']), ('ccs.html#quiz', ['button:has-text("Start practice")']), ('sgc.html#drills', ['.dbtn >> nth=0'])):
+    for site, steps in (('accounting.html#mcq', ['.mq >> nth=0 >> .opt >> nth=0', '.mq-foot button:has-text("Submit")', 'button:has-text("Submit anyway")']),):
         for mood in ('day', 'night'):
             p = await page(b, 1280, mood=mood); await p.goto(BASE + site); await p.wait_for_timeout(400)
             for s in steps: await p.click(s); await p.wait_for_timeout(300)
@@ -345,14 +233,14 @@ async def right_wrong_pills_readable(b, errs):
             await p.context.close()
 
 async def theme_control_same_everywhere(b, errs):
-    for site in ('', 'accounting.html', 'ccs.html', 'sgc.html'):
+    for site in ('', 'accounting.html'):
         p = await page(b, 1280); await p.goto(BASE + site); await p.wait_for_timeout(400)
         sh = await p.evaluate("getComputedStyle(document.querySelector('#themeHost .seg[role=radiogroup]')).boxShadow")
         ok(sh == 'none', f'{site or "hub"}: the Night/Day control carries no extra ring from the site styles ({sh[:40]})')
         await p.context.close()
 
 async def generic_names(b, errs):
-    for site, name in (('accounting.html', 'Financial Accounting'), ('ccs.html', 'Composition & Communication Skills')):
+    for site, name in (('accounting.html', 'Financial Accounting'),):
         p = await page(b, 1280); await p.goto(BASE + site); await p.wait_for_timeout(400)
         r = await p.evaluate("[document.title, document.querySelector('.rh-brand b').textContent, document.querySelectorAll('.rh-brand span').length]")
         ok(r == [name, name, 0], f'{site}: named "{name}" everywhere a student sees the site name {r}')
@@ -366,7 +254,7 @@ async def generic_names(b, errs):
 async def fa_tabs(b, errs):
     p = await page(b, 1280); await p.goto(BASE + 'accounting.html'); await p.wait_for_timeout(400)
     tabs = await p.evaluate("[...document.querySelectorAll('#tabs .tab[data-view]')].map(t => [t.dataset.view, t.textContent])")
-    ok(tabs == [['home', 'Overview'], ['learn', 'Learn'], ['full', 'Full cases'], ['spot', 'Spot the error'], ['mcq', 'MCQ'], ['flash', 'Flashcards']], f'Accounting tabs {tabs}')
+    ok(tabs == [['home', 'Overview'], ['learn', 'Learn'], ['full', 'Full cases'], ['spot', 'Spot the error'], ['mcq', 'MCQ']], f'Accounting tabs {tabs}')
     for gone in ('cases', 'trainer', 'drills'):
         await p.goto(BASE + 'accounting.html#' + gone); await p.wait_for_timeout(250)
         ok(await p.get_attribute('.tab[data-view=home]', 'aria-selected') == 'true', f'#{gone} (removed) opens the Overview')
@@ -417,44 +305,8 @@ async def fa_mcq_phone(b, errs):
     ok(await p.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0, 'MCQ phone: no horizontal scroll')
     await p.context.close()
 
-async def ccs_tabs(b, errs):
-    p = await page(b, 1280); await p.goto(BASE + 'ccs.html'); await p.wait_for_timeout(400)
-    tabs = await p.evaluate("[...document.querySelectorAll('#tabs .tab[data-view]')].map(t => [t.dataset.view, t.textContent])")
-    ok(tabs == [['today', 'Overview'], ['learn', 'Learn'], ['flash', 'Flashcards'], ['quiz', 'Quiz & mock MCQ'], ['essay', 'Essay trainer']], f'CCS tabs {tabs}')
-    await p.goto(BASE + 'ccs.html#cards'); await p.wait_for_timeout(250)
-    ok(await p.get_attribute('.tab[data-view=learn]', 'aria-selected') == 'true', 'an old link to Key cards opens Learn')
-    for gone in ('drills', 'lab'):
-        await p.goto(BASE + 'ccs.html#' + gone); await p.wait_for_timeout(250)
-        ok(await p.get_attribute('.tab[data-view=today]', 'aria-selected') == 'true', f'#{gone} (removed) opens Today')
-    await p.context.close()
-
-async def ccs_learn_chapters(b, errs):
-    p = await page(b, 1280); await p.goto(BASE + 'ccs.html#learn'); await p.wait_for_timeout(400)
-    r = await p.evaluate("""[KEYCARDS.length, document.querySelectorAll('#app details.chap').length,
-        [...document.querySelectorAll('#app details.chap')].every((d, i) => d.querySelector('summary .ckey').textContent === KEYCARDS[i].must && d.querySelector('summary .ctitle').textContent === KEYCARDS[i].title)]""")
-    ok(r[0] == r[1] and r[2], f'CCS Learn: one chapter per key card, its title and "must know" line in the summary {r}')
-    await p.click('#app details.chap >> nth=1 >> summary'); await p.wait_for_timeout(150)
-    box = await p.inner_text('#app details.chap >> nth=1 >> .ckeybox')
-    must = await p.evaluate('KEYCARDS[1].must')
-    ok(must in box and await p.locator('#app details.chap >> nth=1 >> .ll li').count() > 0, 'CCS Learn: an open chapter starts with the rule, then the details')
-    ok(await p.locator('#app .kcard').count() == 0, 'CCS Learn: no key cards left')
-    await p.context.close()
-
-async def ccs_original_questions_only(b, errs):
-    p = await page(b, 1280); await p.goto(BASE + 'ccs.html#quiz'); await p.wait_for_timeout(400)
-    ok(await p.locator('.seg.src').count() == 0, 'CCS quiz: no choice of question source any more')
-    # a question taken from the PDFs = same stem and same right answer as one in QUIZ (generic stems like "Choose the correct sentence." recur)
-    r = await p.evaluate("""(() => { const pdf = new Set(QUIZ.map(q => q[1] + '|' + q[2])), mine = new Set(QUIZ_NEW.map(q => q[1] + '|' + q[2])), mock = buildMock();
-        return [mock.length, mock.filter(q => pdf.has(q.prompt + '|' + q.a)).length, mock.filter(q => !mine.has(q.prompt + '|' + q.a)).length]; })()""")
-    ok(r[1] == 0 and r[2] == 0 and r[0] >= 50, f'CCS mock MCQ: only the original practice questions [count, from PDFs, other] = {r}')
-    await p.click('button:has-text("Start practice")'); await p.wait_for_timeout(300)
-    q = await p.inner_text('.qcard .prompt')
-    ok(await p.evaluate("q => QUIZ_NEW.some(x => x[1] === q)", q), 'CCS practice quiz: a question from the original bank')
-    await p.context.close()
-
 async def overview_hero_and_progress(b, errs):
-    for site, saved, key, expect in (('accounting.html', {'mcqBestPct': 80, 'fc': {'f0': 2, 'f1': 3}}, 'it4u-ledger-lab-v1', ['80%', '2 / 53']),
-                                     ('ccs.html', {'quizBest': 64, 'mock': [{'score': 41, 'at': '2026-10-12'}]}, 'ccs-revision-desk-v1', ['64%', '41 / 50'])):
+    for site, saved, key, expect in (('accounting.html', {'mcqBestPct': 80, 'fc': {'f0': 2, 'f1': 3}}, 'it4u-ledger-lab-v1', ['80%'])):
         for w in (1280, 390):
             p = await page(b, w, 844)
             await p.add_init_script("localStorage.setItem('" + key + "', " + json.dumps(json.dumps(saved)) + ")")
@@ -548,7 +400,7 @@ async def fa_spot_result_links(b, errs):
     await p.context.close()
 
 async def no_removed_features_in_copy(b, errs):
-    for site, gone in (('accounting.html', ['mini-case', 'journal trainer', 'drills']), ('ccs.html', ['key cards', 'drills', 'paragraph lab'])):
+    for site, gone in (('accounting.html', ['mini-case', 'journal trainer', 'drills'])):
         p = await page(b, 1280); await p.goto(BASE + site); await p.wait_for_timeout(300)
         meta = (await p.evaluate("[...document.querySelectorAll('meta[name=description], meta[property=\"og:description\"]')].map(m => m.content).join(' | ')")).lower()
         ok(meta and not [g for g in gone if g in meta], f'{site}: the link preview names only the exercises still there ({meta[:90]})')
@@ -559,34 +411,6 @@ async def no_removed_features_in_copy(b, errs):
 
 VERBS = "['reveals', 'develops', 'directs', 'organizes', 'tests']"
 
-async def ccs_headline_one_line(b, errs):
-    # the verb that changes in the CCS headline never wraps it onto a second line, so the hero keeps its size
-    for w in (1280, 390, 360):
-        p = await page(b, w, 844); await p.goto(BASE + 'ccs.html'); await p.wait_for_timeout(500)
-        r = await p.evaluate("""(() => { const h1 = document.querySelector('#hero h1'), ins = h1.querySelector('.ins'), hero = document.getElementById('hero'), hs = getComputedStyle(hero);
-            const room = hero.clientWidth - parseFloat(hs.paddingLeft) - parseFloat(hs.paddingRight), lh = parseFloat(getComputedStyle(h1).lineHeight);
-            return """ + VERBS + """.map(v => { ins.textContent = v; const r = h1.getBoundingClientRect();
-              return [Math.round(r.height), Math.round(hero.getBoundingClientRect().height), r.width <= room + 1, r.height < lh * 1.5]; }); })()""")
-        ok(len({x[0] for x in r}) == 1 and len({x[1] for x in r}) == 1 and all(x[2] and x[3] for x in r),
-           f'CCS {w} px: every verb keeps the headline on one line and the hero the same size {r}')
-        ok(await p.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0, f'CCS {w} px: the one-line headline causes no sideways scroll')
-        await p.context.close()
-
-async def ccs_deck_picker(b, errs):
-    for w, mood in ((1280, 'night'), (1280, 'day'), (360, 'night')):
-        p = await page(b, w, 844, mood=mood); await p.goto(BASE + 'ccs.html#flash'); await p.wait_for_timeout(500)
-        r = await p.evaluate("""(() => { const s = document.getElementById('fcTopic'), w = s.parentElement;
-            return [w.classList.contains('rh-pick'), getComputedStyle(s).appearance, getComputedStyle(w).borderRadius, !!w.querySelector('.rh-chev'),
-                    Math.round(s.getBoundingClientRect().height), w.getBoundingClientRect().right <= innerWidth]; })()""")
-        ok(r[0] and r[1] == 'none' and r[2] == '999px' and r[3] and r[4] >= 44 and r[5], f'CCS flashcards {w} px {mood}: the deck picker is a glass pill with its own chevron {r}')
-        await p.select_option('#fcTopic', index=1); await p.wait_for_timeout(200)
-        opt = await p.evaluate("document.getElementById('fcTopic').selectedOptions[0].textContent")
-        lab = await p.inner_text('.flash-area .label')
-        ok(lab.endswith(opt.rsplit('(', 1)[1].rstrip(')')), f'CCS flashcards {w} px: choosing a deck still changes the cards ({opt} / {lab})')
-        ok(await p.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0, f'CCS flashcards {w} px: no sideways scroll')
-        await p.context.close()
-
-# ---- hub and course batch (October 24): work-in-progress courses, Pricing, Back to Main, English / French ----
 async def hub_wip_courses(b, errs):
     p = await page(b, 1280); await p.goto(BASE); await p.wait_for_timeout(900)
     ok(await p.locator('#track .dot').count() == 4 and await p.get_attribute('#enterBtn', 'aria-label') == 'Enter Financial Accounting', 'hub: four courses, it opens on Financial Accounting')
@@ -836,7 +660,7 @@ async def lang_switch_everywhere(b, errs):
         ok(g and g['box'][2] >= end - 40 and g['box'][1] < 120 and clear and g['over'] <= 0 and dock[0] >= 0 and dock[2] <= w,
            f'hub {w} px: the switch sits at the right end of the top, clear of the top bar\'s buttons {g and g["box"]} {dock}')
         await p.context.close()
-        for site in ('accounting.html', 'ccs.html'):
+        for site in ('accounting.html',):
             p = await page(b, w, 800); await p.goto(BASE + site); await p.wait_for_timeout(600)
             g = await p.evaluate(LANG)
             inacts = await p.evaluate("!!document.querySelector('.rh-acts .seg.lang') && !!document.querySelector('.rh-acts .seg:not(.lang)')")
@@ -1068,7 +892,7 @@ async def bs_training(b, errs):
         await p.context.close()
 
 async def courses_without_footer(b, errs):
-    for site in ('accounting.html', 'ccs.html', 'sgc.html'):
+    for site in ('accounting.html',):
         p = await page(b, 1280); await p.goto(BASE + site); await p.wait_for_timeout(500)
         r = await p.evaluate("[document.querySelectorAll('.site-foot, .fb-strip, .foot-who').length, document.querySelectorAll('#hero .label').length, /EDHEC BBA1/.test(document.getElementById('hero').textContent)]")
         ok(r == [0, 0, False], f'{site}: no footer block (creator, reviews, links) and no "EDHEC BBA1" line on the hero {r}')
@@ -1153,14 +977,12 @@ async def theme_switch_feel(b, errs):
 
 CHECKS = [shell_api, no_view_motion_inside_a_quiz, active_tab_fully_visible, scrolled_dock_rim, short_screen_header,
           fa_views_on_base, fa_calc_docks_opaque, fa_state_survives, full_case_sheet_jump,
-          ccs_shell, ccs_seed_from_legacy, ccs_state_survives, ccs_hero_clear_of_ask, fa_enter_morph,
-          sgc_shell, sgc_seed_from_legacy, sgc_state_survives, sgc_diagram_legible, sgc_hero_clear_of_ask, sgc_enter_morph,
+          fa_enter_morph,
           picked_answer_stays_marked_on_hover, right_wrong_pills_readable, theme_control_same_everywhere,
           generic_names, fa_tabs, fa_mcq_exam, fa_mcq_survives_reload, fa_mcq_phone,
-          ccs_tabs, ccs_learn_chapters, ccs_original_questions_only,
           overview_hero_and_progress,
           fa_mcq_phone_context, fa_mcq_foot_clear_of_ask, fa_mcq_focus_and_labels, fa_mcq_generator_version, fa_mcq_cards_no_stripe,
-          fa_spot_result_links, no_removed_features_in_copy, ccs_headline_one_line, ccs_deck_picker,
+          fa_spot_result_links, no_removed_features_in_copy,
           hub_wip_courses, hub_pricing_view, hub_about_view, hub_back_to_main, theme_switch_feel, hub_phone_layout, hub_top_one_line, hub_legal_view, lang_switch_everywhere, courses_without_footer, course_legal_foot, ask_icon_centred, ask_close_smooth,
           hub_account_view, hub_account_holds_still, lang_switch_blur, lang_switch_morph, bs_training]
 

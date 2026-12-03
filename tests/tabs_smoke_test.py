@@ -17,7 +17,7 @@ async def main():
             await p.goto(BASE); await p.wait_for_timeout(300)
             ov = await p.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
             ok(ov <= 0, f'{w}px hub: no horizontal scroll ({ov})')
-            for page in ('ccs.html', 'sgc.html', 'accounting.html', 'polsci.html'):
+            for page in ('accounting.html', 'polsci.html'):
                 await p.goto(BASE + page); await p.wait_for_timeout(400)
                 views = await p.evaluate("[...document.querySelectorAll('.tab[data-view]')].map(t => t.dataset.view)")
                 bad = []

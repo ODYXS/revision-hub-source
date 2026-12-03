@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" class="rh">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Financial Accounting: the rules chapter by chapter, thirteen full exam-style cases scored out of 100%, spot the error, an exam-format MCQ and flashcards."><meta property="og:title" content="Financial Accounting"><meta property="og:description" content="Financial Accounting: the rules chapter by chapter, thirteen full exam-style cases scored out of 100%, spot the error, an exam-format MCQ and flashcards."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f6b45'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EA%3C/text%3E%3C/svg%3E"><style>@media (max-width:400px){#themeBtn{font-size:0!important;padding:5px 9px!important;line-height:1}#themeBtn::before{content:"\25D0";font-size:.95rem}}</style><style data-base>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Financial Accounting: the rules chapter by chapter, thirteen full exam-style cases scored out of 100%, spot the error and an exam-format MCQ."><meta property="og:title" content="Financial Accounting"><meta property="og:description" content="Financial Accounting: the rules chapter by chapter, thirteen full exam-style cases scored out of 100%, spot the error and an exam-format MCQ."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f6b45'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EA%3C/text%3E%3C/svg%3E"><style>@media (max-width:400px){#themeBtn{font-size:0!important;padding:5px 9px!important;line-height:1}#themeBtn::before{content:"\25D0";font-size:.95rem}}</style><style data-base>
 /* Revision Hub shared base: tokens, liquid glass, pills, docks, Night/Day control, focus and motion.
    Inlined into every page by build_site.py. Only pages with <html class="rh"> take the new look;
    the others keep their own styles until they are migrated.
@@ -469,7 +469,7 @@ html:has(.cc:not([data-view="dot"])) .rh-foot{--cc-pad:var(--cc-room,0px)}
   };
   // first visit on the new design: a course's old dark/light choice becomes the site-wide one, before the first paint
   // (the course keeps its own S.theme saved as it was)
-  if (isRh && !read()) for (const k of ['it4u-ledger-lab-v1', 'ccs-revision-desk-v1', 'sgc-loop-lab-v1']) {
+  if (isRh && !read()) for (const k of ['it4u-ledger-lab-v1']) {
     let t = null;
     try { t = (JSON.parse(localStorage.getItem(k)) || {}).theme; } catch (e) {}
     if (t === 'dark' || t === 'light') { write(t === 'dark' ? 'night' : 'day'); break; }
@@ -959,7 +959,7 @@ html:has(.cc:not([data-view="dot"])) .rh-foot{--cc-pad:var(--cc-room,0px)}
 
   /* ---------- progress: results and time ---------- */
   const PAGE = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '');
-  const COURSE = { index: 'hub', accounting: 'fa', word: 'word', excel: 'excel', ccs: 'ccs', sgc: 'sgc', macro: 'macro', polsci: 'pol' }[PAGE] || 'hub';
+  const COURSE = { index: 'hub', accounting: 'fa', word: 'word', excel: 'excel', macro: 'macro', polsci: 'pol' }[PAGE] || 'hub';
   const hist = () => { const h = load(HIST, null) || {}; h.dev = h.dev || rid(); h.att = h.att || []; h.time = h.time || {}; return h; };
   const day = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   // one finished MCQ, exam or case: { course, mode, score, max, level?, dur? (ms) }
@@ -1299,7 +1299,7 @@ html[lang="fr"] .jt .fr{display:none}   /* in French the account name above is a
 .feedback{border-radius:var(--r-sm);padding:12px 14px;font-size:.97rem}
 .feedback.ok{background:var(--good-soft);border:1px solid var(--good)} .feedback.no{background:var(--bad-soft);border:1px solid var(--bad)}
 
-/* runner / flashcards */
+/* runner */
 .drill-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(235px,100%),1fr));gap:var(--sp-3)}
 .dbtn{text-align:left;background:var(--card);border:0;box-shadow:var(--card-shadow);border-radius:var(--r);padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:var(--sp-2);
   transition:transform var(--dur-2) var(--soft-spring),box-shadow var(--dur-2) var(--ease)}
@@ -1319,25 +1319,12 @@ html[lang="fr"] .jt .fr{display:none}   /* in French the account name above is a
 .review{display:flex;flex-direction:column;gap:var(--sp-3)}
 .rv{border-left:var(--bw-strong) solid var(--bad);padding:6px 12px;background:var(--sheet);border-radius:0 var(--r-sm) var(--r-sm) 0}
 .score{font-family:var(--f-display);font-size:3rem;font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.flash-area{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3);max-width:720px;margin:0 auto;width:100%}
-.card3d{perspective:1400px;cursor:pointer;min-height:280px}
-.card3d .inner{position:relative;width:100%;min-height:280px;transition:transform var(--dur-2);transform-style:preserve-3d}
-.card3d.flipped .inner{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:0;box-shadow:var(--card-shadow);border-radius:var(--r-xl);padding:28px;display:flex;flex-direction:column;justify-content:center;gap:var(--sp-3);overflow:auto;
-}
-.face.back{transform:rotateY(180deg);box-shadow:inset 0 0 0 1.5px var(--accent),var(--card-shadow)}
-.face .q{font-family:var(--f-display);font-size:clamp(1.2rem,3.3vw,1.5rem);font-weight:600;letter-spacing:-.02em;line-height:1.3}
-.face .a{font-size:1.06rem;white-space:pre-line}
-.face .hint{position:absolute;bottom:12px;right:16px;font-family:var(--f-mono);font-size:.7rem;color:var(--muted)}
-.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2)} .grade .btn{padding:12px 8px}
-.btn.again{color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--bad)} .btn.hard{color:var(--cr);box-shadow:inset 0 0 0 1.5px var(--cr)} .btn.good{color:var(--good);box-shadow:inset 0 0 0 1.5px var(--good)}
-.boxes{display:flex;gap:var(--sp-2);flex-wrap:wrap} .boxes span{font-family:var(--f-mono);font-size:.75rem;font-variant-numeric:tabular-nums;background:var(--glass);box-shadow:inset 0 0 0 1px var(--rule);border-radius:var(--r-pill);padding:3px 10px}
 .confirm{display:inline-flex;gap:var(--sp-2);align-items:center;flex-wrap:wrap;background:var(--bad-soft);border:1px solid var(--bad);border-radius:var(--r-sm);padding:8px 12px}
 kbd{font-family:var(--f-mono);font-size:.75rem;border:1px solid var(--rule-strong);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--sheet)}
 @media (hover:none){.chip{padding:8px 14px}.btn.small{padding:8px 12px}.tab{padding:11px 14px 12px}}
 @media (max-width:820px){
   .hero{grid-template-columns:minmax(0,1fr)} .tiles{grid-template-columns:repeat(2,minmax(0,1fr))} .steps{grid-template-columns:minmax(0,1fr)}
-  .brand .sub{display:none} .sheet{padding:16px} .face{padding:20px}
+  .brand .sub{display:none} .sheet{padding:16px}
   .erow,.totals{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px}
   .erow select{grid-column:1 / -1} .erow.hdr{display:none} .totals>span:first-child{display:none}
   .erow input::placeholder{color:var(--muted)}
@@ -1620,12 +1607,12 @@ html.i18n-wait body{visibility:hidden}
   background:var(--sheet,#fff);color:var(--ink,#111);border:1px solid var(--rule-strong,var(--line,#ccc));border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
 .lang-menu[hidden]{display:none}
 .lang-menu button{border:none;background:none;color:inherit;font:inherit;font-size:.92rem;text-align:start;padding:8px 10px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
-.lang-menu button:hover,.lang-menu button:focus-visible{background:var(--accent-soft,var(--pencil-soft,var(--ccs-soft,#eef)));outline:none}
+.lang-menu button:hover,.lang-menu button:focus-visible{background:var(--accent-soft,var(--pencil-soft,#eef));outline:none}
 .lang-menu button[aria-checked="true"]{font-weight:700}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="b3081ff26217" data-parts="core,fa">
+<script data-i18n data-ver="e2277087b7e9" data-parts="core,fa">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -1782,7 +1769,6 @@ html.i18n-wait body{visibility:hidden}
     <button class="tab" role="tab" data-view="full">Full cases</button>
     <button class="tab" role="tab" data-view="spot">Spot the error</button>
     <button class="tab" role="tab" data-view="mcq">MCQ</button>
-    <button class="tab" role="tab" data-view="flash">Flashcards</button>
   </nav>
 </header>
 <main class="wrap" id="app"></main>
@@ -2007,89 +1993,6 @@ const LEARN = [
   bullets:['VAT excl. read as incl. (T4) or incl. read as excl. (T15)','Input vs Output VAT mixed up (T8)','VAT on salaries (T14) or on only part of the amount (T10, T13)','Re-recording revenue/VAT or expense when cash is collected or paid (T11, T12)','Interest charged to the loan (T16); one month of depreciation instead of two (T19)','Tax debt booked in Accounts Payable (T21)'] }
 ];
 
-/* ================= FLASHCARDS ================= */
-const FLASH = [
-['The accounting equation?','Assets = Liabilities + Equity'],
-['Which accounts increase with a DEBIT?','Assets and expenses (and contra-liabilities). Mnemonic: DEA (Debit: Expenses, Assets).'],
-['Which accounts increase with a CREDIT?','Liabilities, equity, revenue — and contra-assets such as accumulated depreciation. Mnemonic: LER.'],
-['Golden rule of every journal entry?','Total debits = total credits.'],
-['Convert a VAT-excluded amount to VAT-included (20%)?','Multiply by 1.2. e.g. 8,000 → 9,600.'],
-['Convert a VAT-included amount to VAT-excluded (20%)?','Divide by 1.2. e.g. 2,400 → 2,000.'],
-['How much VAT is inside a VAT-included amount (20%)?','Divide by 6 (= 20/120). e.g. 800 → 133.33.'],
-['Output VAT?','VAT charged to customers on sales. A liability (owed to the State). Credited at the sale.'],
-['Input VAT?','VAT paid to suppliers on purchases. Recoverable → an asset. Debited at the purchase.'],
-['How is VAT settled at year-end?','Dr Output VAT (its balance), Cr Input VAT (its balance), Cr VAT Payable for the difference (or Dr VAT Receivable if input > output).'],
-['Is VAT revenue or an expense?','Neither. Revenue and expenses are recorded excluding VAT.'],
-['Do salaries carry VAT?','No. Salary Expense = the full amount.'],
-['Accrual principle?','Revenue is recognised when the service is performed; expenses when incurred — whatever the cash timing.'],
-['Service performed but not paid yet?','Dr Accounts Receivable (incl. VAT) / Cr Revenue (excl.) / Cr Output VAT.'],
-['Customer pays an existing receivable?','Dr Cash / Cr Accounts Receivable. No new revenue, no new VAT.'],
-['Company pays a supplier it already owes?','Dr Accounts Payable / Cr Cash. The expense was already recorded.'],
-['Capital contribution in kind (e.g. land)?','Dr the asset (PPE) at its agreed value / Cr Capital.'],
-['Receiving a bank loan?','Dr Cash / Cr Bank Loan. A loan is not revenue.'],
-['Interest formula?','Principal × annual rate × (months ÷ 12).'],
-['Interest on €50,000 at 6% for 4 months?','50,000 × 6% × 4/12 = €1,000.'],
-['Repaying loan principal?','Dr Bank Loan / Cr Cash. Not an expense.'],
-['Straight-line depreciation?','(Cost − residual value) ÷ useful life, spread evenly. Monthly = annual ÷ 12.'],
-['Depreciation of €12,000 equipment over 3 years, for 2 months?','12,000 ÷ 36 × 2 = €666.67.'],
-['Depreciation entry?','Dr Depreciation Expense / Cr Accumulated Depreciation.'],
-['What is accumulated depreciation?','A contra-asset account, deducted from PPE on the balance sheet.'],
-['Is land depreciated?','No.'],
-['At what amount is equipment recorded?','At cost excluding recoverable VAT.'],
-['Income tax entry when not yet paid?','Dr Income Tax Expense / Cr Other Liabilities.'],
-['Net income?','Revenue − expenses − income tax. IT-4U: €29,000.'],
-['Order of assets on the IT-4U balance sheet?','Least to most liquid: PPE, less accumulated depreciation, accounts receivable, cash.'],
-['Order of liabilities and equity?','Longest to shortest term: capital, net income, bank loan, accounts payable, other liabilities, VAT payable.'],
-['IT-4U final cash?','€87,200.'],
-['IT-4U total assets at 31 Dec 2026?','€215,533.33 = 117,000 − 666.67 + 12,000 + 87,200.'],
-['IT-4U profit before tax?','58,000 − 19,333.33 = €38,666.67.'],
-['IT-4U VAT payable?','Output 11,600 − Input 5,533.33 = €6,066.67.'],
-['IT-4U accounts payable at year-end?','€10,800: the three remaining equipment instalments.'],
-['IT-4U accounts receivable at year-end?','€12,000: the unpaid part of the December projects (42,000 − 30,000).'],
-['What does "None of the given answers" usually signal in the MCQ?','The right amount or side is missing from the list — compute it yourself first, then compare.']
-];
-FLASH.push(
-['Interest for m months?','Principal × annual rate × m/12. After a repayment, interest is on the remaining principal.'],
-['Straight-line depreciation?','Cost excl. VAT ÷ useful life (years). Per month: ÷ 12, × the number of months used.'],
-['Net book value?','Cost − accumulated depreciation.'],
-['Is land depreciated?','No: land does not wear out. A building on it is depreciated.'],
-['VAT payable at year-end?','Output VAT − Input VAT. If negative: VAT Receivable (the State owes the company).'],
-['VAT incl. → excl.?','÷ 1.2. The VAT inside the amount = ÷ 6.'],
-['VAT excl. → incl.?','× 1.2. The VAT = × 20%.'],
-['Does paying a supplier change profit?','No: the expense was recorded when the service was received. Paying only clears Accounts Payable.'],
-['Does collecting a receivable change revenue?','No: revenue was recorded at invoicing. Collecting swaps the receivable for cash.'],
-['Loan instalment: expense or not?','Principal: not an expense (reduces Bank Loan). Interest: an expense.'],
-['Income tax at 25%?','Tax = 25% × profit before tax. Net income = 75% of profit before tax.'],
-['Equity at the end of the first year?','Capital + net income of the year (when no dividends are paid).'],
-['Buying equipment on credit: effect on the equation?','Assets ↑ (PPE + Input VAT) and liabilities ↑ (Accounts Payable).'],
-['Paying salaries: effect on the equation?','Assets ↓ (Cash) and equity ↓ (Salary Expense reduces profit).'],
-['Revenue vs cash?','Revenue = when the work is done (accrual). Cash = when the customer pays. They can fall in different years.']
-);
-
-
-FLASH.push(
-['Prepaid expenses?','Advance cash payments that will ultimately become expenses. Until they are used, they are an asset (Prepaid Expenses).'],
-['Entry when a payment is made in advance (e.g. six months of rent, VAT excl. 6,000)?','Dr Prepaid Expenses 6,000 / Dr Input VAT 1,200 / Cr Cash 7,200. Not an expense yet.'],
-['Adjusting entry for prepaid expenses at year-end?','Dr the expense (Rent, Insurance, Advertising) / Cr Prepaid Expenses, for the months used. No cash moves.'],
-['6,000 of rent paid for 6 months in advance: expense after 4 months?','6,000 ÷ 6 × 4 = 4,000. 2,000 stays in Prepaid Expenses.'],
-['Where does Prepaid Expenses appear?','On the balance sheet, as an asset: the company has paid for something it has not used yet.'],
-['Unearned revenues?','Cash received from customers before any services or goods are provided. Until they are earned, they are a liability (Unearned Revenues).'],
-['Entry when cash is received in advance (e.g. 2,400 VAT excl.)?','Dr Cash 2,880 / Cr Unearned Revenues 2,400 / Cr Output VAT 480. Not revenue yet.'],
-['Adjusting entry for unearned revenues at year-end?','Dr Unearned Revenues / Cr Revenue, for the months served. No cash moves.'],
-['2,400 received for 12 months of service: revenue after 1 month?','2,400 ÷ 12 × 1 = 200. 2,200 stays in Unearned Revenues, a liability.'],
-['Why is unearned revenue a liability?','The company has the cash but still owes the service (or goods) to the customer.'],
-['Prepaid expenses or unearned revenues: which is an asset?','Prepaid Expenses (cash paid before the expense). Unearned Revenues is a liability (cash received before the revenue).'],
-['What is inventory?','Goods held to be used or sold: raw materials, work-in-progress, merchandises or finished products.'],
-['Where does inventory appear?','On the balance sheet, as a current asset. A service company has no inventory on its balance sheet.'],
-['Inventory and COGS: the flow?','Beginning balance of inventory + new purchases = goods available for sale; − goods sold (COGS) = closing balance of inventory.'],
-['Where do the beginning and closing inventory appear? And COGS?','Inventory (beginning and closing): balance sheet. Cost of goods sold: income statement.'],
-['Goods available for sale 20,000, closing inventory 7,500: COGS?','20,000 − 7,500 = 12,500.'],
-['Entry for goods bought for resale (VAT excl. 20,000)?','Dr Inventory 20,000 / Dr Input VAT 4,000 / Cr Cash or Accounts Payable 24,000. An asset, not an expense yet.'],
-['Year-end entry for the cost of the goods sold?','Dr Cost of Goods Sold / Cr Inventory, for goods available for sale minus closing inventory.'],
-['Which account records corporate income tax payable in this course?','Other Liabilities, not a separate Income Tax Payable account. It does not change net income or total liabilities.'],
-['Why is the VAT recorded only at year-end in IT-4U?','To simplify the exercise and reduce the number of journal entries. In practice, VAT is generally declared and settled monthly.'],
-['How is the monthly VAT position determined?','Offset Output VAT against Input VAT: VAT Payable if Output exceeds Input, VAT Receivable if Input exceeds Output.']
-);
 /* skip empty slots (null/false) so they never show up as the text "null" */
 (() => { const rc = Element.prototype.replaceChildren; Element.prototype.replaceChildren = function (...k) { return rc.apply(this, k.filter(x => x != null && x !== false)); }; })();
 
@@ -2291,57 +2194,6 @@ function runner(cfg) {
   return root;
 }
 
-/* ================= data prep ================= */
-const FC = FLASH.map((c, i) => ({ id: 'f' + i, t: 'all', q: c[0], a: c[1] }));
-/* ================= FLASHCARDS ================= */
-let flashTopic = 'all';
-VIEWS.flash = function () {
-
-  const boxes = h('div', { class: 'boxes' }); const area = h('div', { class: 'flash-area' });
-  let queue = [], idx = 0, flipped = false, done = 0;
-  const deckNow = () => FC.filter(f => flashTopic === 'all' || f.t === flashTopic);
-  function build() { queue = shuffle(deckNow()).sort((a, b) => (S.fc[a.id] ?? -1) - (S.fc[b.id] ?? -1)); idx = 0; done = 0; drawCard(); }
-  function drawBoxes() {
-    const c = { n: 0, l: 0, k: 0, m: 0 };
-    deckNow().forEach(f => { const b = S.fc[f.id]; if (b == null) c.n++; else if (b <= 1) c.l++; else if (b === 2) c.k++; else c.m++; });
-    boxes.replaceChildren(h('span', null, `New ${c.n}`), h('span', null, `Learning ${c.l}`), h('span', null, `Known ${c.k}`), h('span', null, `Mastered ${c.m}`));
-  }
-  function drawCard() {
-    drawBoxes(); flipped = false;
-    if (idx >= queue.length) {
-      area.replaceChildren(h('div', { class: 'sheet stack', style: 'text-align:center' }, h('h3', { text: 'Round complete' }),
-        h('p', { class: 'muted', text: `${done} cards reviewed. Cards marked "Again" come back first next round.` }),
-        h('div', { class: 'row', style: 'justify-content:center' }, h('button', { class: 'btn primary', type: 'button', onclick: build }, 'New round'))));
-      area._flip = null; return;
-    }
-    const c = queue[idx];
-    const card = h('div', { class: 'card3d', tabindex: '0', role: 'button', 'aria-label': 'Flip card', onclick: flip },
-      h('div', { class: 'inner' },
-        h('div', { class: 'face front' }, h('span', { class: 'tag', text: 'Financial accounting' }), h('div', { class: 'q', text: c.q }), h('span', { class: 'hint', text: 'click or Space to flip' })),
-        h('div', { class: 'face back' }, h('span', { class: 'tag', text: 'Answer' }), h('div', { class: 'a', text: c.a }), h('span', { class: 'hint', text: '1 Again · 2 Hard · 3 Got it' }))));
-    const gb = (cls, label, g) => h('button', { class: 'btn ' + cls, type: 'button', disabled: true, onclick: () => grade(g) }, label);
-    const grades = h('div', { class: 'grade' }, gb('again', 'Again', 0), gb('hard', 'Hard', 1), gb('good', 'Got it', 2));
-    area.replaceChildren(h('span', { class: 'label', text: `Card ${idx + 1} of ${queue.length}` }), h('div', { class: 'bar' }, h('i', { style: `width:${pct(idx, queue.length)}%` })), card, grades);
-    function flip() { flipped = !flipped; card.classList.toggle('flipped', flipped); grades.querySelectorAll('button').forEach(b => b.disabled = !flipped); }
-    area._flip = flip;
-  }
-  function grade(g) {
-    if (!flipped) return;
-    const c = queue[idx]; const b = S.fc[c.id] ?? 0;
-    S.fc[c.id] = g === 0 ? 0 : g === 1 ? Math.max(1, b) : Math.min(4, b + 1); save(); done++;
-    if (g === 0) queue.splice(Math.min(queue.length, idx + 4), 0, c);
-    idx++; drawCard();
-  }
-  onKeys(e => {
-    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); area._flip && area._flip(); }
-    else if (flipped && ['1', '2', '3'].includes(e.key)) grade(Number(e.key) - 1);
-  });
-  build();
-  return h('section', null,
-    h('div', { class: 'stack' }, h('h2', { text: 'Flashcards' }), h('p', { class: 'muted' }, 'Weakest cards first. ', h('kbd', { text: 'Space' }), ' flips, ', h('kbd', { text: '1' }), ' ', h('kbd', { text: '2' }), ' ', h('kbd', { text: '3' }), ' grade.')),
-    h('div', { class: 'row' }, boxes), area);
-};
-
 
 /* ================= money helpers & case computations ================= */
 const fmt = x => (Math.round((x + Number.EPSILON) * 100) / 100).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -2398,7 +2250,6 @@ const entryText = lines => lines.map(([a, d, c]) => (d ? 'Dr ' : 'Cr ') + a + ' 
 
 /* ================= OVERVIEW ================= */
 VIEWS.home = function () {
-  const known = FC.filter(f => (S.fc[f.id] ?? -1) >= 2).length;
   const cases = FCASES.filter(C => S.fx && S.fx[C.id] && S.fx[C.id].best != null).length;
   let confirmBox = null;
   const resetBtn = h('button', { class: 'btn ghost small', type: 'button', onclick: () => {
@@ -2418,7 +2269,6 @@ VIEWS.home = function () {
     h('div', { class: 'progress' },
       stat(`${cases} / ${FCASES.length}`, 'full cases completed'),
       stat(S.mcqBestPct != null ? `${S.mcqBestPct}%` : '—', 'best MCQ'),
-      stat(`${known} / ${FC.length}`, 'flashcards known'),
       resetBtn));
 };
 
@@ -4729,7 +4579,7 @@ html.rh .ask-fab.ask-back{animation:ask-fab-in var(--dur-2) var(--soft-spring)}
 </script>
 <style data-fb>
 /* ===== Reviews ===== */
-.fb-strip,.fb-ov,.fb-hub{--fb-acc:var(--accent,var(--pencil,var(--ccs,#2453d4)));--fb-acc-ink:var(--accent-ink,var(--pencil-ink,#fff));--fb-soft:var(--accent-soft,var(--pencil-soft,var(--ccs-soft,#e8eef8)));
+.fb-strip,.fb-ov,.fb-hub{--fb-acc:var(--accent,var(--pencil,#2453d4));--fb-acc-ink:var(--accent-ink,var(--pencil-ink,#fff));--fb-soft:var(--accent-soft,var(--pencil-soft,#e8eef8));
   --fb-line:var(--rule,var(--line,rgba(127,127,127,.3)));--fb-star:#e3a008;--fb-off:var(--fb-line);font-family:var(--f-body,system-ui,sans-serif)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fb-strip,:root:not([data-theme="light"]) .fb-ov,:root:not([data-theme="light"]) .fb-hub{--fb-star:#f5b83d}}
 :root[data-theme="dark"] .fb-strip,:root[data-theme="dark"] .fb-ov,:root[data-theme="dark"] .fb-hub{--fb-star:#f5b83d}
@@ -4847,7 +4697,7 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
   /* Reviews: public, shown straight away. */
   const me = document.currentScript; if (!me || !/^https?:$/.test(location.protocol)) return;
   const MODE = me.dataset.mode || 'site', COURSE = me.dataset.course || 'all';
-  const NAMES = { ccs: 'Composition & Communication Skills', sgc: 'Societal and Global Challenges', fa: 'Financial Accounting', all: 'the revision hub' };
+  const NAMES = { fa: 'Financial Accounting', all: 'the revision hub' };
   const SHORT = { ccs: 'CCS', sgc: 'SGC', fa: 'Accounting', all: 'Hub' };
   const KEY = 'fb-v1';
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
@@ -4867,7 +4717,7 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
   function addLocal(rev) {
     if (!DATA || DATA.error) DATA = { reviews: [], stats: null };
     DATA.reviews.unshift(rev);
-    const mk = () => ({ n: 0, avg: null, dist: [0, 0, 0, 0, 0] }), s = DATA.stats || { all: mk(), ccs: mk(), sgc: mk(), fa: mk() };
+    const mk = () => ({ n: 0, avg: null, dist: [0, 0, 0, 0, 0] }), s = DATA.stats || { all: mk(), fa: mk() };
     for (const k of ['all', rev.course]) { const x = s[k]; if (!x) continue; const sum = (x.avg || 0) * x.n + rev.stars; x.n++; x.dist[rev.stars - 1]++; x.avg = Math.round(10 * sum / x.n) / 10; }
     DATA.stats = s; subs.forEach(f => f());
   }
@@ -4886,7 +4736,7 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
     const ta = el('textarea', { maxlength: '400', placeholder: 'What do you like? What could be better?', dir: 'auto' });
     const count = el('span', { class: 'fb-count', text: '0 / 400' }); ta.addEventListener('input', () => { count.textContent = `${ta.value.length} / 400`; });
     const nm = el('input', { type: 'text', maxlength: '30', placeholder: 'e.g. Léa (or leave empty)', autocomplete: 'given-name' });
-    const sel = course === 'all' && MODE === 'hub' ? el('select', null, ['all', 'ccs', 'sgc', 'fa'].map(k => el('option', { value: k, text: k === 'all' ? 'The whole hub' : NAMES[k] }))) : null;
+    const sel = course === 'all' && MODE === 'hub' ? el('select', null, ['all', 'fa'].map(k => el('option', { value: k, text: k === 'all' ? 'The whole hub' : NAMES[k] }))) : null;
     const hp = el('input', { type: 'text', name: 'website', class: 'fb-hp', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true' });
     const err = el('p', { class: 'fb-err', role: 'alert' });
     const send = el('button', { class: 'fb-btn main', type: 'submit', text: 'Post review', disabled: true });

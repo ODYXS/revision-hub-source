@@ -14,38 +14,10 @@ function chunk(docs, title, text, max = 900) {
   if (cur.trim()) docs.push({ t: title, x: cur.trim() });
 }
 const card = (c, topics) => [c.must, ...(c.table || []).map(r => r.join(': ')), ...(c.bullets || [])].filter(Boolean).join('. ');
-const quizDoc = (docs, topics, [tp, q, right, , ex]) => chunk(docs, `${topics[tp] || 'Course'} · quiz`, `Question: ${q} Answer: ${right}. ${ex || ''}`);
 
-/* ---------- CCS ---------- */
-function ccs() {
-  const D = load(['ccs/site/p2_data1.js', 'ccs/site/p2_data2.js', 'ccs/site/p2_data3.js', 'ccs/site/p2_data4.js', 'ccs/site/p2_data5.js'].map(rd).join('\n'), ['TOPICS', 'FLASH', 'KEYCARDS', 'QUIZ', 'DRILLS', 'QUIZ_NEW']);
-  const docs = [], T = D.TOPICS;
-  D.KEYCARDS.forEach(c => chunk(docs, `${T[c.t] || ''} · ${c.title}`, card(c)));
-  D.FLASH.forEach(([tp, q, a]) => chunk(docs, `${T[tp] || 'Course'} · flashcard`, `${q} ${a}`));
-  [...D.QUIZ, ...D.QUIZ_NEW].forEach(q => quizDoc(docs, T, q));
-  D.DRILLS.forEach(d => chunk(docs, `${T[d.t] || 'Course'} · ${d.title}`, `${d.desc || ''} Examples: ` + (d.items || []).map(it => Array.isArray(it) ? `"${it[0]}" → ${it[1]}${it[2] ? ' (' + it[2] + ')' : ''}` : '').join('; ')));
-  return docs;
-}
-/* ---------- SGC ---------- */
-function sgc() {
-  const D = load(['sgc/site/d1_diagrams.js', 'sgc/site/d2_content.js', 'sgc/site/d3_practice.js', 'sgc/site/d4_more.js'].map(rd).join('\n'), ['DIAGRAMS', 'TOPICS', 'KEYCARDS', 'FLASH', 'QUIZ', 'DRILLS', 'TIMELINE']);
-  const docs = [], T = D.TOPICS;
-  D.KEYCARDS.forEach(c => chunk(docs, `${T[c.t] || ''} · ${c.title}`, card(c)));
-  D.FLASH.forEach(([tp, q, a]) => chunk(docs, `${T[tp] || 'Course'} · flashcard`, `${q} ${a}`));
-  D.QUIZ.forEach(q => quizDoc(docs, T, q));
-  D.DIAGRAMS.forEach(d => {
-    const lab = Object.fromEntries(d.nodes.map(n => [n[0], n[1]]));
-    chunk(docs, `Causal diagram · ${d.title}`, `${d.intro || ''} ${d.takeaway || ''} ` + (d.tour || []).map(s => `${s.t}: ${s.x}`).join(' '));
-    chunk(docs, `Causal diagram · ${d.title} · links`, d.edges.map(e => { const k = e[0] + '|' + e[1]; return `${lab[e[0]]} →(${e[2] > 0 ? '+' : '−'}) ${lab[e[1]]}${d.notes && d.notes[k] ? ': ' + d.notes[k] : ''}.`; }).join(' '));
-    if (d.loopNotes) chunk(docs, `Causal diagram · ${d.title} · feedback loops`, Object.entries(d.loopNotes).map(([k, v]) => `Loop ${k.split('|').map(x => lab[x] || x).join(' / ')}: ${v}`).join(' '));
-  });
-  D.DRILLS.forEach(d => chunk(docs, `${T[d.t] || 'Course'} · ${d.title}`, `${d.desc || ''} Examples: ` + (d.items || []).map(it => Array.isArray(it) ? `${it[0]} → ${it[1]}${it[2] ? ' (' + it[2] + ')' : ''}` : '').join('; ')));
-  chunk(docs, 'Timeline of key dates', D.TIMELINE.map(([y, e]) => `${y}: ${e}`).join('. '));
-  return docs;
-}
 /* ---------- FA ---------- */
 function fa() {
-  const f1 = rd('fa/site/f1_data.js'), f3 = rd('fa/site/f3_views.js');
+  const f1 = rd('fa/site/f1_data.js') + '\n' + rd('fa/site/f1_cards.js'), f3 = rd('fa/site/f3_views.js');
   const chap = f3.slice(f3.indexOf('const CHAPTERS = ['), f3.indexOf('];\nVIEWS.learn') + 2);
   const frSrc = f3.slice(f3.indexOf('const FR = {'), f3.indexOf('};', f3.indexOf('const FR = {')) + 2);
   const calcSrc = f3.slice(f3.indexOf('const CALC = {'), f3.indexOf('};', f3.indexOf('const CALC = {')) + 2);
@@ -76,7 +48,7 @@ function fa() {
 }
 /* ---------- Macroeconomics ---------- */
 function macro() {
-  const D = load(rd('macro/site/m1_data.js'), ['CHAPTERS', 'FLASH', 'QUIZ']), docs = [];
+  const D = load(rd('macro/site/m1_data.js') + '\n' + rd('macro/site/m1_cards.js'), ['CHAPTERS', 'FLASH', 'QUIZ']), docs = [];
   for (const c of D.CHAPTERS) for (const s of c.sections) {
     const parts = [...(s.p || []), ...(s.f || []).map(([l, f]) => `${l}: ${f}`), s.lh || '', ...(s.list || []), s.table ? s.table.rows.map(r => r.join(': ')).join('; ') : '',
       s.ex ? s.ex.t + ': ' + s.ex.rows.map(r => r.join(' → ')).join('; ') + (s.ex.note ? ' ' + s.ex.note : '') : '', s.key || ''];
@@ -88,7 +60,7 @@ function macro() {
 }
 /* ---------- Political Science ---------- */
 function pol() {
-  const D = load(rd('pol/site/p1_data.js'), ['CHAPTERS', 'FLASH', 'QUIZ'], ['EXPLAIN']), docs = [];
+  const D = load(rd('pol/site/p1_data.js') + '\n' + rd('pol/site/p1_cards.js'), ['CHAPTERS', 'FLASH', 'QUIZ'], ['EXPLAIN']), docs = [];
   // the Explain questions' rubric, for the grading function (ask/grade.mjs): never taken from the request
   for (const e of D.EXPLAIN || []) {
     if (!e || typeof e.id !== 'string' || typeof e.q !== 'string' || typeof e.model !== 'string' || !Array.isArray(e.ideas) || !e.ideas.length || !e.ideas.every(i => typeof i === 'string' && i.trim()) || EXPLAIN[e.id]) throw new Error('EXPLAIN: bad or duplicate item ' + (e && e.id));
@@ -118,7 +90,7 @@ function pack(docs) {
   return { notes: docs.map((d, i) => (i && d.t === docs[i - 1].t ? '' : d.t) + '\t' + d.x).join('\n'), index: '\n' + lines.join('\n') + '\n' };
 }
 const F = fa(), EXPLAIN = {};
-const KB = { ccs: ccs(), sgc: sgc(), fa: F.docs, macro: macro(), pol: pol() };
+const KB = { fa: F.docs, macro: macro(), pol: pol() };
 // the French account names as ask.mjs reads a question (normalised, without their brackets), to add the English name
 const FR_KEYS = F.fr.map(([en, fr]) => [en, S.norm(fr).replace(/\(.*?\)/g, '').trim()]).filter(([, f]) => f);
 const out = process.argv[2];

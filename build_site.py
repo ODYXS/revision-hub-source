@@ -1,4 +1,4 @@
-"""Build the hostable website folder: index.html (hub) + ccs.html + sgc.html + accounting.html + word.html + excel.html + macro.html + polsci.html
+"""Build the hostable website folder: index.html (hub) + accounting.html + word.html + excel.html + macro.html + polsci.html
 
 Usage: python build_site.py   (needs Python 3.10+, Node.js on PATH and `npm install` done once: the build bundles Univer)
 Output, laid out for DEPLOY_HOST:
@@ -90,12 +90,8 @@ def analytics():   # counts only after "Accept all" in the cookie pill (RH.cooki
 OUT = ROOT / 'website' / ('revision-hub' if DEPLOY_HOST == 'cloudflare' else 'revision-hub-netlify')
 HUB_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>'
 SITES = [
-  ('ccs.html', 'ccs/site/p1_head.html', ['ccs/site/p2_data1.js','ccs/site/p2_data2.js','ccs/site/p2_data3.js','ccs/site/p2_data4.js','ccs/site/p2_data5.js','ccs/site/p3_app.js'],
-   'Composition & Communication Skills: the course in chapters, flashcards, a 50-question mock MCQ and the essay trainer.', '%232453d4', 'C'),
-  ('sgc.html', 'sgc/site/h_head.html', ['sgc/site/' + x for x in ['d1_diagrams.js','d2_content.js','d3_practice.js','d4_more.js','e1_engine.js','e2_causal.js','e3_views.js']],
-   'Societal and Global Challenges: causal diagrams with guided tours, key cards, flashcards, drills, quiz, timeline and poverty lab.', '%237a1f48', 'S'),
   ('accounting.html', 'fa/site/h_head.html', ['fa/site/' + x for x in ['f1_data.js','f2_engine.js','f3_views.js','f4_cases.js','f5_casedata.js','f6_full.js']],
-   'Financial Accounting: the rules chapter by chapter, thirteen full exam-style cases scored out of 100%, spot the error, an exam-format MCQ and flashcards.', '%231f6b45', 'A'),
+   'Financial Accounting: the rules chapter by chapter, thirteen full exam-style cases scored out of 100%, spot the error and an exam-format MCQ.', '%231f6b45', 'A'),
   # Business Software: Word and Excel are one page built twice; {{APP}} {{NAME}} {{COLOR}} {{EMU_CSS}} are filled in for
   # each, and each page carries only its own software (the test engine, then its emulator and its question bank)
   ('word.html', 'bs/site/b_head.html', ['bs/site/' + x for x in ['b1_data.js', 'b3_adapt.js', 'w1_model.js', 'w0_icons.js', 'w2_ui.js', 'w3_bank.js', 'b4_test.js', 'b2_app.js']],
@@ -105,13 +101,11 @@ SITES = [
    'Excel for the TOSA: questions and tasks in an Excel that runs in the browser, in the format of the exam (35 questions, 1 hour).', '%23107c41', 'X',
    {'APP': 'excel', 'NAME': 'Excel', 'COLOR': '#107c41', 'EMU_CSS': (ROOT / 'bs' / 'site' / 'xl.css').read_text(encoding='utf-8')}),
   ('macro.html', 'macro/site/m_head.html', ['macro/site/' + x for x in ['m1_data.js', 'm2_cases.js', 'm3_app.js']],
-   'Macroeconomics: chapters 2 to 8 of Business Economics in Learn, flashcards, an MCQ and cases with new numbers every time.', '%23b07a10', 'M'),
+   'Macroeconomics: chapters 2 to 8 of Business Economics in Learn, an MCQ and cases with new numbers every time.', '%23b07a10', 'M'),
   ('polsci.html', 'pol/site/p_head.html', ['pol/site/' + x for x in ['p1_data.js', 'p3_app.js']],
-   'Political Science: young people\'s relationship with politics, what "politics" and "political science" are, and the concepts of state, government, nation, power, authority and legitimacy, in Learn, flashcards, Explain and an MCQ.', '%233d5cff', 'P'),
+   'Political Science: young people\'s relationship with politics, what "politics" and "political science" are, and the concepts of state, government, nation, power, authority and legitimacy, in Learn, Explain and an MCQ.', '%233d5cff', 'P'),
 ]
 ASK = {  # course id, display name, example questions for the Ask AI panel
-  'ccs.html': ('ccs', 'Composition & Communication Skills', ['What makes a strong thesis statement?', 'When do I use "which" or "that"?', 'Comment structurer un bon paragraphe ?']),
-  'sgc.html': ('sgc', 'Societal and Global Challenges', ['What is the difference between a reinforcing and a balancing loop?', 'Explain the Doughnut model simply.', "C'est quoi les limites planétaires ?"]),
   'accounting.html': ('fa', 'Financial Accounting', ['How do I record a sale on credit with VAT?', 'Quelle est la différence entre Input VAT et Output VAT ?', 'How do I calculate monthly depreciation?']),
   'macro.html': ('macro', 'Macroeconomics', ['How does the Keynesian multiplier work?', 'Quelle est la différence entre PIB nominal et PIB réel ?', 'Why is the APC falling when income rises?']),
   'polsci.html': ('pol', 'Political Science', ['What is the substitution thesis?', 'Quelle est la différence entre un État et une nation ?', 'What is the difference between power and authority?']),
@@ -166,7 +160,7 @@ def ask_block(out):
     cid, name, ex = ASK[out]
     css = (ROOT / 'ask' / 'ask.css').read_text(encoding='utf-8'); js = (ROOT / 'ask' / 'ask_client.js').read_text(encoding='utf-8')
     return (f'<style data-ask>\n{css}</style>\n<script data-ask data-course="{cid}" data-name="{html.escape(name)}" data-examples="{html.escape(json.dumps(ex, ensure_ascii=False))}">\n{js}</script>\n')
-RH_PAGES = {'index.html', 'accounting.html', 'ccs.html', 'sgc.html', 'word.html', 'excel.html', 'macro.html', 'polsci.html'}   # pages already on the liquid-glass base (<html class="rh">); the others keep their old look until migrated
+RH_PAGES = {'index.html', 'accounting.html', 'word.html', 'excel.html', 'macro.html', 'polsci.html'}   # pages already on the liquid-glass base (<html class="rh">); the others keep their old look until migrated
 RH_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">\n')
 def base_block(out):

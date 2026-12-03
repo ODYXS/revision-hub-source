@@ -6,7 +6,7 @@ html.i18n-wait body{visibility:hidden}
   background:var(--sheet,#fff);color:var(--ink,#111);border:1px solid var(--rule-strong,var(--line,#ccc));border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
 .lang-menu[hidden]{display:none}
 .lang-menu button{border:none;background:none;color:inherit;font:inherit;font-size:.92rem;text-align:start;padding:8px 10px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
-.lang-menu button:hover,.lang-menu button:focus-visible{background:var(--accent-soft,var(--pencil-soft,var(--ccs-soft,#eef)));outline:none}
+.lang-menu button:hover,.lang-menu button:focus-visible{background:var(--accent-soft,var(--pencil-soft,#eef));outline:none}
 .lang-menu button[aria-checked="true"]{font-weight:700}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}

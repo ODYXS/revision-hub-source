@@ -12,7 +12,7 @@ def ok(c,m):
 async def main():
     async with async_playwright() as pw:
         b=await pw.chromium.launch()
-        for page_, course in [('accounting.html','fa'),('ccs.html','ccs'),('sgc.html','sgc')]:
+        for page_, course in [('accounting.html','fa'),('macro.html','macro'),('polsci.html','pol')]:
             ctx=await b.new_context(viewport={'width':1280,'height':860}); p=await ctx.new_page()
             p.on('pageerror',lambda e: errs.append('pageerror '+str(e)))
             await p.goto(B+page_); await p.wait_for_timeout(400)
@@ -61,9 +61,9 @@ async def main():
             await ctx.close()
         # dark mode
         ctx=await b.new_context(viewport={'width':1280,'height':860},color_scheme='dark'); p=await ctx.new_page()
-        await p.goto(B+'sgc.html'); await p.wait_for_timeout(300); await p.locator('.ask-fab').click()
+        await p.goto(B+'macro.html'); await p.wait_for_timeout(300); await p.locator('.ask-fab').click()
         await p.locator('.ask-chips button').nth(0).click(); await p.wait_for_selector('.ask-msg.bot strong', timeout=8000)
-        await p.screenshot(path=SH+'ask_sgc_dark.png'); await ctx.close()
+        await p.screenshot(path=SH+'ask_macro_dark.png'); await ctx.close()
         # hub page has no button (its cards show the course name only)
         ctx=await b.new_context(); p=await ctx.new_page(); await p.goto(B); await p.wait_for_timeout(200)
         ok(await p.locator('.ask-fab').count()==0, 'hub: no Ask AI panel')

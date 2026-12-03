@@ -1,17 +1,11 @@
-# Strings shown by more than one page (found in another course, the hub or the unlinked CCS / SGC pages): they live here so every page has them in core.
+# Strings shown by more than one page (found in another course or the hub): they live here so every page has them in core.
 Open all||Tout ouvrir
 Close all||Tout fermer
 Situation||Situation
 When||Quand
 Space||Espace
-Flip card||Retourner la carte
-click or Space to flip||clique ou appuie sur Espace pour retourner
 Answer||Réponse
-1 Again · 2 Hard · 3 Got it||1 À revoir · 2 Difficile · 3 Je sais
-Again||À revoir
 Hard||Difficile
-Got it||Je sais
-Round complete||Série terminée
 New round||Nouvelle série
 Open||Ouvrir
 Standard||Intermédiaire
@@ -47,7 +41,6 @@ GDP||PIB
 France||France
 GDP per capita||PIB par habitant
 Start learning||Commencer
-Deck||Paquet
 Right||Juste
 Not answered||Sans réponse
 Wrong||Faux
@@ -101,9 +94,5 @@ Narrow||Étroite
 Statement||Citation
 Year||Année
 What is the difference between power and authority?||Quelle est la différence entre pouvoir et autorité ?
-Weakest cards first.||Les cartes les moins sues d'abord.
-Weakest cards come first.||Les cartes les moins sues passent d'abord.
-flips,||retourne la carte,
-grade.||note ta réponse.
 Not quite.||Pas tout à fait.
 Answer:||Réponse :

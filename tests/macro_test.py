@@ -1,4 +1,4 @@
-"""Macroeconomics (macro.html): the hub card opens it; Overview, Learn (six chapters), Flashcards, MCQ (a full run, the
+"""Macroeconomics (macro.html): the hub card opens it; Overview, Learn (six chapters), Formulas, MCQ (a full run, the
 score, the reasons), Cases (each of the fifteen answered right, then wrong, with the working shown); results reach the dashboard's
 history; phones at 390 and 360 px never scroll sideways."""
 import os, sys, asyncio, json
@@ -26,7 +26,7 @@ async def views(b):
     p = await page(b)
     await p.goto(BASE + 'macro.html'); await p.wait_for_timeout(800)
     tabs = await p.evaluate("[...document.querySelectorAll('.tab')].map(t => t.textContent)")
-    ok(tabs == ['Overview', 'Learn', 'Formulas', 'Flashcards', 'MCQ', 'Cases'], f'six tabs {tabs}')
+    ok(tabs == ['Overview', 'Learn', 'Formulas', 'MCQ', 'Cases'], f'five tabs {tabs}')
     ok('Macroeconomics' in await p.inner_text('#hero') and await p.locator('.progress').count() == 1 and await p.locator('.kcard').count() == 0, 'Overview: the hero and the progress line, as on the other courses')
     await p.click('#hero .btn.primary'); await p.wait_for_timeout(300)
     ok(await p.evaluate('location.hash') == '#learn' and await p.inner_text('#app h2') == 'Representing economic activity', 'Start learning opens Learn; chapters are named by their title')
@@ -61,22 +61,6 @@ async def views(b):
     ok(await p.locator('.fgroup').count() == 1, 'Formulas: the chapter chosen is remembered')
     await p.click('.chip >> nth=0'); await p.wait_for_timeout(200)
     ok(await p.locator('.fgroup').count() == 6, 'Formulas: All chapters shows them all again')
-    # flashcards
-    await p.click('.tab[data-view=flash]'); await p.wait_for_timeout(200)
-    front = await p.inner_text('.fcard .front'); await p.click('.fcard'); await p.wait_for_timeout(80)
-    ok(await p.locator('.fcard .back').count() == 1, 'Flashcards: a tap turns the card')
-    await p.click('.row .btn.primary'); await p.wait_for_timeout(80)
-    ok('Known: 1 / 215' in await p.inner_text('#app'), 'Flashcards: Got it counts the card as known')
-    await p.click('.chip >> nth=3'); await p.wait_for_timeout(100)
-    ok('/ 16' in await p.inner_text('#app'), 'Flashcards: the chapter 4 deck')
-    await p.click('.chip >> nth=4'); await p.wait_for_timeout(100)
-    ok('/ 31' in await p.inner_text('#app') and 'Inflation and money' in await p.inner_text('.fcard'), 'Flashcards: the chapter 5 deck, Inflation and money')
-    await p.click('.chip >> nth=5'); await p.wait_for_timeout(100)
-    ok('/ 35' in await p.inner_text('#app') and 'Labor market' in await p.inner_text('.fcard'), 'Flashcards: the chapter 6 deck, Labor market')
-    await p.click('.chip >> nth=6'); await p.wait_for_timeout(100)
-    ok('/ 47' in await p.inner_text('#app') and 'Economic policies' in await p.inner_text('.fcard'), 'Flashcards: the chapter 7 deck, Economic policies')
-    await p.click('.chip >> nth=7'); await p.wait_for_timeout(100)
-    ok('/ 47' in await p.inner_text('#app') and 'Climate change' in await p.inner_text('.fcard'), 'Flashcards: the chapter 8 deck, Climate change, biodiversity and sustainability')
     # the MCQ: a run of 20, every answer right
     await p.click('.tab[data-view=mcq]'); await p.wait_for_timeout(200)
     ok(await p.locator('.mcq-ch').count() == 7 and await p.locator('.mcq-len [aria-checked="true"]').inner_text() != '' and 'Start: 20 questions' in await p.inner_text('.mcq-go'), 'MCQ start: the chapters to tick, the length, the start button')
@@ -149,7 +133,7 @@ async def phones(b):
     for w in (390, 360):
         p = await page(b, w, 800)
         bad = []
-        for v in ('home', 'learn', 'formulas', 'flash', 'mcq', 'cases'):
+        for v in ('home', 'learn', 'formulas', 'mcq', 'cases'):
             await p.goto(BASE + 'macro.html#' + v); await p.wait_for_timeout(300)
             if v == 'mcq':
                 o = await p.evaluate('document.documentElement.scrollWidth - innerWidth')

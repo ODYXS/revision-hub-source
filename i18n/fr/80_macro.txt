@@ -1,4 +1,4 @@
-# Macroeconomics (macro.html): the course content of macro/site/m1_data.js (Learn, the flashcards, the MCQ), then the
+# Macroeconomics (macro.html): the course content of macro/site/m1_data.js (Learn, the MCQ), then the
 # page and the cases of m2_cases.js. A case text with numbers is a template: {0} {1}… stand for the numbers.
 # Formulas with no words (Yd = Y − T, C = C₀ + c·Yd…) stay as they are.
 
@@ -265,99 +265,25 @@ Exogenous variables||Les variables exogènes
 Natural resources: countries with gas, oil or farm products can grow by processing and exporting them; natural disasters and climate change can hurt growth.||Les ressources naturelles : les pays riches en gaz, pétrole ou produits agricoles peuvent croître en les transformant et en les exportant ; les catastrophes naturelles et le changement climatique peuvent freiner la croissance.
 Demography: a larger population needs more production, which drives growth, and offers a larger labour force.||La démographie : une population plus nombreuse a besoin de plus de production, ce qui stimule la croissance, et offre une main-d'œuvre plus large.
 Economic agent||Agent économique
-A homogeneous group of economic units that perform the same main function.||Un regroupement homogène d'unités économiques qui exercent la même fonction principale.
-The five economic agents||Les cinq agents économiques
-Households, companies, the State, financial institutions, the rest of the world.||Les ménages, les entreprises, l'État, les institutions financières, le reste du monde.
-Main function of households||Fonction principale des ménages
-To consume goods and services; they split their income between consumption and saving (they save, but do not invest).||Consommer des biens et services ; ils répartissent leur revenu entre consommation et épargne (ils épargnent, mais n'investissent pas).
-Main function of companies||Fonction principale des entreprises
-To produce market goods and services, sold at a price that at least covers production costs (they invest, but do not save).||Produire des biens et services marchands, vendus à un prix qui couvre au moins les coûts de production (elles investissent, mais n'épargnent pas).
-Main function of the State||Fonction principale de l'État
-To produce non-market services, financed by taxes.||Produire des services non marchands, financés par l'impôt.
-Main function of financial institutions||Fonction principale des institutions financières
-To collect deposits and turn them into loans.||Collecter des dépôts et les transformer en crédits.
-Why is the rest of the world not really an agent?||Pourquoi le reste du monde n'est-il pas vraiment un agent ?
 It has no main function: it records trade between residents and the outside world.||Il n'a pas de fonction principale : il retrace les échanges entre les résidents et l'extérieur.
 Aggregate||Agrégat
-A statistical indicator that adds up individual economic quantities to measure something at national level (GDP, consumption, investment…).||Un indicateur statistique qui additionne des grandeurs économiques individuelles pour mesurer un phénomène à l'échelle nationale (PIB, consommation, investissement…).
-The three ways to measure GDP||Les trois façons de mesurer le PIB
-The production approach, the income approach and the expenditure approach.||L'optique de la production, celle des revenus et celle des dépenses.
-Output sold − intermediate consumption (the inputs bought from other firms).||Production vendue − consommations intermédiaires (les intrants achetés aux autres entreprises).
 GDP, production approach||PIB, optique de la production
-The sum of the value added of every firm.||La somme des valeurs ajoutées de toutes les entreprises.
 GDP, income approach||PIB, optique des revenus
-GDP = wages + profits.||PIB = salaires + profits.
 GDP, expenditure approach||PIB, optique des dépenses
-Y + M = C + I + G + X, or Y = C + I + G + (X − M).||Y + M = C + I + G + X, ou Y = C + I + G + (X − M).
 Domestic demand||Demande intérieure
 Net foreign demand||Demande extérieure nette
-X − M, the balance of trade: positive is a surplus, negative a deficit.||X − M, le solde commercial : positif, c'est un excédent ; négatif, un déficit.
-W = S + T + M (saving, taxes, imports).||W = S + T + M (épargne, impôts, importations).
-J = I + G + X (investment, public spending, exports).||J = I + G + X (investissement, dépenses publiques, exportations).
-Why is the simplified circular flow stationary?||Pourquoi le circuit simplifié est-il stationnaire ?
-No saving and no investment: with no leakages or injections, production stays the same every year.||Ni épargne ni investissement : sans fuites ni injections, la production reste la même chaque année.
-Yd = Y − T, and Yd = C + S.||Yd = Y − T, et Yd = C + S.
-Keynes' fundamental psychological law||La loi psychologique fondamentale de Keynes
-As income increases, people increase their consumption, but by less than the increase in income: 0 < ΔC < ΔY.||Quand le revenu augmente, les individus augmentent leur consommation, mais moins que l'augmentation du revenu : 0 < ΔC < ΔY.
-Marginal propensity to consume (c)||Propension marginale à consommer (c)
-c = ΔC / ΔYd, between 0 and 1.||c = ΔC / ΔYd, entre 0 et 1.
 Keynesian consumption function||Fonction de consommation keynésienne
-Autonomous consumption (C₀)||Consommation autonome (C₀)
-The minimum consumption, even when disposable income is zero.||La consommation minimale, même quand le revenu disponible est nul.
 Average propensity to consume||Propension moyenne à consommer
-APC = C / Yd; it falls as income rises.||PMC = C / Yd ; elle diminue quand le revenu augmente.
 Saving function||Fonction d'épargne
-Marginal propensity to save (s)||Propension marginale à épargner (s)
-s = 1 − c, so c + s = 1.||s = 1 − c, donc c + s = 1.
-APS = S / Yd = 1 − APC; it rises with income.||PME = S / Yd = 1 − PMC ; elle augmente avec le revenu.
-Y_R = C₀ / (1 − c) = C₀ / s: below it households dissave, above it they save.||Y_R = C₀ / (1 − c) = C₀ / s : en dessous, les ménages désépargnent ; au-dessus, ils épargnent.
-What Kuznets found||Ce qu'a montré Kuznets
-Keynes holds in the short run (the APC falls), but in the long run the APC and APS stay fairly stable.||Keynes se vérifie à court terme (la PMC baisse), mais à long terme la PMC et la PME restent assez stables.
-Saving for Fisher||L'épargne selon Fisher
-A temporary postponement of consumption, to pay for future consumption; not a residual.||Un report temporaire de la consommation, pour financer la consommation future ; pas un résidu.
-The interest rate for Fisher||Le taux d'intérêt selon Fisher
-The reward for postponing consumption: the price of moving purchasing power through time.||La récompense du report de la consommation : le prix du transfert de pouvoir d'achat dans le temps.
-Fisher: what decides saving||Fisher : ce qui décide de l'épargne
-Intertemporal preferences, expected present and future income (wealth), and financial conditions (the interest rate).||Les préférences intertemporelles, le revenu présent et futur anticipé (le patrimoine), et les conditions financières (le taux d'intérêt).
 Productive investment||Investissement productif
-Turning financial resources into physical capital: machinery, buildings, factories, equipment (not shares or bonds).||Transformer des ressources financières en capital physique : machines, bâtiments, usines, équipements (pas des actions ni des obligations).
-Examples of intangible investment||Exemples d'investissement immatériel
-R&D, patents, licences, staff training, software, advertising, marketing.||R&D, brevets, licences, formation du personnel, logiciels, publicité, marketing.
 The two roles of investment||Les deux rôles de l'investissement
-A part of aggregate demand, and a factor of production (capacity, productivity, growth).||Une composante de la demande globale, et un facteur de production (capacités, productivité, croissance).
 Keynesian multiplier||Multiplicateur keynésien
-k = 1 / (1 − c) = 1 / s, so ΔY = k × ΔI.||k = 1 / (1 − c) = 1 / s, donc ΔY = k × ΔI.
-When is the multiplier stronger?||Quand le multiplicateur est-il plus fort ?
-When the propensity to save is low, the economy is not very open, and capacity is underused.||Quand la propension à épargner est faible, l'économie peu ouverte et les capacités sous-utilisées.
-I = f(i), with ∂I/∂i < 0: investment falls when the interest rate rises.||I = f(i), avec ∂I/∂i < 0 : l'investissement baisse quand le taux d'intérêt augmente.
-(GDPₙ₊₁ − GDPₙ) / GDPₙ × 100.||(PIBₙ₊₁ − PIBₙ) / PIBₙ × 100.
 Economic slowdown||Ralentissement économique
-Growth falls but stays positive.||La croissance baisse mais reste positive.
-Recession (INSEE)||Récession (INSEE)
-At least two consecutive quarters of falling GDP.||Au moins deux trimestres consécutifs de baisse du PIB.
-Depression||Dépression
-A recession that lasts several years.||Une récession qui dure plusieurs années.
-The market value of all final goods and services produced in a country during a given period (territorial criterion).||La valeur marchande de tous les biens et services finaux produits dans un pays pendant une période donnée (critère territorial).
 Intermediate good||Bien intermédiaire
-A good used as a component of a final good; left out of GDP to avoid double counting.||Un bien utilisé comme composant d'un bien final ; exclu du PIB pour éviter les doubles comptes.
-GDP + income national factors receive from abroad − income paid to foreign factors (nationality criterion).||PIB + revenus que les facteurs nationaux reçoivent de l'étranger − revenus versés aux facteurs étrangers (critère de nationalité).
 Nominal GDP||PIB nominal
-GDP at current prices: it mixes price rises and real growth.||Le PIB aux prix courants : il mélange la hausse des prix et la croissance réelle.
 Real GDP||PIB réel
-GDP at the constant prices of a base year: the best measure of growth over time.||Le PIB aux prix constants d'une année de base : la meilleure mesure de la croissance dans le temps.
-GDP / population: best for comparing countries of different sizes, but an average that hides inequality.||PIB / population : le meilleur pour comparer des pays de tailles différentes, mais une moyenne qui cache les inégalités.
 Purchasing power parity||Parité de pouvoir d'achat
-A conversion rate that buys the same basket of goods in each country; it removes exchange-rate swings and takes the cost of living into account.||Un taux de conversion qui achète le même panier de biens dans chaque pays ; il élimine les variations des taux de change et tient compte du coût de la vie.
-What GDP leaves out||Ce que le PIB oublie
-Household work, volunteering, the underground economy, negative externalities.||Le travail domestique, le bénévolat, l'économie souterraine, les externalités négatives.
-The three dimensions of the HDI||Les trois dimensions de l'IDH
-Standard of living (GNI per capita, PPP), health and life expectancy, education.||Le niveau de vie (RNB par habitant, en PPA), la santé et l'espérance de vie, l'éducation.
-Creative destruction (Schumpeter)||Destruction créatrice (Schumpeter)
-Activities tied to old innovations disappear and are replaced by more productive ones tied to new innovations.||Les activités liées aux anciennes innovations disparaissent et sont remplacées par des activités plus productives liées aux nouvelles.
 Kondratiev cycles||Cycles de Kondratiev
-Long waves of growth driven by clusters of innovations (steam, railways, electricity, electronics, digital, AI).||De longues vagues de croissance portées par des grappes d'innovations (vapeur, chemin de fer, électricité, électronique, numérique, IA).
-Exogenous variables of growth||Variables exogènes de la croissance
-Natural resources (and natural disasters) and demography.||Les ressources naturelles (et les catastrophes naturelles) et la démographie.
 What is the main function of companies?||Quelle est la fonction principale des entreprises ?
 Producing market goods and services||Produire des biens et services marchands
 Consuming goods and services||Consommer des biens et services
@@ -670,22 +596,16 @@ Overview||Vue d'ensemble
 MCQ||QCM
 Business Economics, chapters 2 to 4: how economic activity is measured, what drives consumption, saving and investment, and where growth comes from.||Économie d'entreprise, chapitres 2 à 4 : comment on mesure l'activité économique, ce qui guide la consommation, l'épargne et l'investissement, et d'où vient la croissance.
 Take an MCQ||Faire un QCM
-flashcards known||fiches sues
 The three chapters||Les trois chapitres
 Chapter {0}||Chapitre {0}
 How to revise||Comment réviser
 Each chapter in short sections, with the formulas and worked examples of the course.||Chaque chapitre en courtes sections, avec les formules et les exemples du cours.
-The definitions and formulas to know by heart. Cards you miss come back.||Les définitions et les formules à connaître par cœur. Les fiches ratées reviennent.
 20 questions on the chapters you choose, then your score and the reason for every answer.||20 questions sur les chapitres de ton choix, puis ton score et l'explication de chaque réponse.
 Exercises with new numbers every time: GDP three ways, the multiplier, real growth…||Des exercices avec de nouveaux chiffres à chaque fois : le PIB de trois façons, le multiplicateur, la croissance réelle…
 Built from the EDHEC BBA course slides (2026/2027). A student project to help with revision, not an official EDHEC website.||Construit à partir des diapositives du cours EDHEC BBA (2026/2027). Un projet étudiant pour aider à réviser, pas un site officiel de l'EDHEC.
 Chapters||Chapitres
 Next chapter||Chapitre suivant
-Practise with the flashcards||S'entraîner avec les fiches
 All chapters||Tous les chapitres
-Tap to see the answer||Touche pour voir la réponse
-Known: {0} / {1}||Sues : {0} / {1}
-Start this deck again||Recommencer ce paquet
 Multiple-choice questions||Questions à choix multiples
 Pick the chapters and the number of questions. You see every question on one page, answer them in any order, then submit.||Choisis les chapitres et le nombre de questions. Toutes les questions sont sur une page : réponds dans l'ordre que tu veux, puis valide.
 {0} questions||{0} questions
@@ -952,7 +872,6 @@ the population criterion||le critère de population
 GDP adds up the production of every resident unit; GNP follows nationality.||Le PIB additionne la production de chaque unité résidente ; le PNB suit la nationalité.
 
 # ---------- the page: the new MCQ and the Overview ----------
-How economic activity is measured, what drives consumption, saving and investment, and where growth comes from. Learn each chapter, then practise with flashcards, MCQs and cases with new numbers every time.||Comment on mesure l'activité économique, ce qui guide la consommation, l'épargne et l'investissement, et d'où vient la croissance. Apprends chaque chapitre, puis entraîne-toi avec les fiches, les QCM et des cas aux chiffres toujours nouveaux.
 Try a case||Essayer un cas
 Erase your progress on this device?||Effacer ta progression sur cet appareil ?
 Erase||Effacer
@@ -1083,59 +1002,15 @@ employees adjust their expectations and demand pay rises;||les salariés ajusten
 business costs rise: prices go up and output falls, so unemployment rises.||les coûts des entreprises augmentent : les prix montent et la production baisse, donc le chômage augmente.
 Expansionary policies may help employment in the short term but backfire in the long term, with more unemployment and more inflation. So monetary policy should be left not to a government but to an independent central bank seeking near-stable prices, such as the ECB.||Les politiques expansionnistes peuvent aider l'emploi à court terme mais se retournent contre lui à long terme, avec plus de chômage et plus d'inflation. La politique monétaire doit donc être confiée non pas à un gouvernement mais à une banque centrale indépendante qui recherche la quasi-stabilité des prix, comme la BCE.
 
-# ---------- chapter 5: the flashcards ----------
-A general and sustained increase in prices, resulting in a loss of purchasing power for money.||Une hausse générale et durable des prix, qui entraîne une perte de pouvoir d'achat de la monnaie.
-Inflation target of most industrialised countries||Objectif d'inflation de la plupart des pays industrialisés
-Less than 2%.||Moins de 2%.
+# ---------- chapter 5: more course content ----------
 Money supply||Masse monétaire
-The money available in the economy, determined by central banks.||La monnaie disponible dans l'économie, déterminée par les banques centrales.
-MV = PY: money supply × velocity of money = price level × output.||MV = PY : masse monétaire × vitesse de circulation = niveau des prix × production.
-Quantity theory, with V and Y fixed||Théorie quantitative, avec V et Y fixes
-Any change in M leads to a proportionate change in P: the price level depends on the money supply.||Toute variation de M entraîne une variation proportionnelle de P : le niveau des prix dépend de la masse monétaire.
-r = i − π: the nominal interest rate minus the rate of inflation.||r = i − π : le taux d'intérêt nominal moins le taux d'inflation.
 Disinflation||Désinflation
-A reduction in inflation: prices still rise, but more slowly.||Une baisse de l'inflation : les prix montent encore, mais plus lentement.
 Deflation||Déflation
-A fall in prices: the inflation rate is negative.||Une baisse des prix : le taux d'inflation est négatif.
 Stagflation||Stagflation
-High inflation together with low growth, or even recession.||Une forte inflation accompagnée d'une faible croissance, voire d'une récession.
-Inflation above 50% per month, generally after exogenous shocks.||Une inflation supérieure à 50% par mois, en général après des chocs exogènes.
-The record hyperinflation||Le record d'hyperinflation
-Zimbabwe: 231,000,000% in 2008–2009, after the land reform.||Le Zimbabwe : 231,000,000% en 2008–2009, après la réforme agraire.
-How INSEE measures inflation||Comment l'INSEE mesure l'inflation
-With the consumer price index excluding tobacco (CPI): the average change in the prices of goods consumed by households.||Avec l'indice des prix à la consommation hors tabac (IPC) : la variation moyenne des prix des biens consommés par les ménages.
-(CPIₙ₊₁ − CPIₙ) / CPIₙ × 100.||(IPCₙ₊₁ − IPCₙ) / IPCₙ × 100.
 HICP||IPCH
-The consumer price index harmonised by Eurostat at European level.||L'indice des prix à la consommation harmonisé par Eurostat au niveau européen.
-Who suffers from poorly controlled inflation?||Qui souffre d'une inflation mal maîtrisée ?
-People with fixed pensions, banks with fixed-rate mortgages, and exports, which become less competitive.||Les personnes à pension fixe, les banques qui ont prêté à taux fixe pour l'immobilier, et les exportations, qui deviennent moins compétitives.
 Why can inflation slow growth?||Pourquoi l'inflation peut-elle ralentir la croissance ?
-Pessimistic agents: companies invest less, households consume less (unless inflation is correctly anticipated).||Des agents pessimistes : les entreprises investissent moins, les ménages consomment moins (sauf si l'inflation est bien anticipée).
-Demand-led, cost-push, through money, strategic.||Par la demande, par les coûts, monétaire, stratégique.
-Demand for essential goods exceeds supply and firms cannot or will not produce more at once; typical of periods of growth.||La demande de biens essentiels dépasse l'offre et les entreprises ne peuvent ou ne veulent pas produire plus tout de suite ; typique des périodes de croissance.
-How to curb demand-led inflation||Comment freiner l'inflation par la demande
-Reduce household consumption: raise interest rates (less credit) or reduce income (lower transfers, higher taxes).||Réduire la consommation des ménages : relever les taux d'intérêt (moins de crédit) ou réduire les revenus (moins de transferts, plus d'impôts).
-Rising production costs, passed on in higher prices or lower output: supply-side inflation.||La hausse des coûts de production, répercutée par des prix plus élevés ou une production plus faible : l'inflation par l'offre.
-Causes of cost-push inflation||Causes de l'inflation par les coûts
-Raw materials (oil), higher state taxation, dearer imports (imported inflation), higher wages.||Les matières premières (pétrole), une fiscalité plus lourde, des importations plus chères (inflation importée), des salaires plus élevés.
-Wage-price spiral||Spirale prix-salaires
-Pay rises → higher production costs → higher prices → lower purchasing power → new pay demands.||Hausses de salaire → coûts de production plus élevés → prix plus élevés → pouvoir d'achat plus faible → nouvelles revendications salariales.
-Money supply > money demand: more money means less value, and agents spend it.||Offre de monnaie > demande de monnaie : plus de monnaie, c'est moins de valeur, et les agents la dépensent.
-How the ECB limits the money in circulation||Comment la BCE limite la monnaie en circulation
-It increases the required reserves (less lending) or raises its interest rate.||Elle relève les réserves obligatoires (moins de crédit) ou son taux d'intérêt.
-Inflation the government tolerates or encourages: to reduce its debt, boost demand, discourage saving.||Une inflation que l'État tolère ou encourage : pour alléger sa dette, relancer la demande, décourager l'épargne.
 Administered prices||Prix administrés
-Prices set not by the market but by agents: firms in imperfect competition, or the State in some sectors.||Des prix fixés non par le marché mais par des agents : des entreprises en concurrence imparfaite, ou l'État dans certains secteurs.
 Phillips curve (1958)||Courbe de Phillips (1958)
-An empirical link between inflation and unemployment (UK, 1861–1957): the trade-offs the government can use.||Un lien empirique entre inflation et chômage (Royaume-Uni, 1861–1957) : les arbitrages dont l'État peut se servir.
-Keynesian reading of the Phillips curve||Lecture keynésienne de la courbe de Phillips
-A trade-off: full employment comes at the price of higher inflation.||Un arbitrage : le plein emploi se paie d'une inflation plus forte.
-Why the Keynesian trade-off failed in the 1970s||Pourquoi l'arbitrage keynésien a échoué dans les années 1970
-The oil shocks brought stagflation: intervention only made unemployment worse.||Les chocs pétroliers ont apporté la stagflation : l'intervention n'a fait qu'aggraver le chômage.
-Monetarist reading of the Phillips curve||Lecture monétariste de la courbe de Phillips
-Expectations adjust: lower unemployment bought with inflation leads to more unemployment and more inflation.||Les anticipations s'ajustent : une baisse du chômage obtenue par l'inflation mène à plus de chômage et plus d'inflation.
-Monetarists on monetary policy||Les monétaristes et la politique monétaire
-Leave it to an independent central bank seeking near-stable prices, such as the ECB.||La confier à une banque centrale indépendante qui recherche la quasi-stabilité des prix, comme la BCE.
 
 # ---------- chapter 5: the MCQ ----------
 Inflation is…||L'inflation est…
@@ -1405,10 +1280,10 @@ trade unions||les syndicats
 Expansionary policies backfire in the long run, so an independent central bank, such as the ECB, should seek near-stable prices.||Les politiques expansionnistes se retournent contre l'emploi à long terme : une banque centrale indépendante, comme la BCE, doit donc rechercher la quasi-stabilité des prix.
 
 # ---------- chapter 5: the Overview ----------
-How economic activity is measured, what drives consumption, saving and investment, where growth comes from, and what causes inflation. Learn each chapter, then practise with flashcards, MCQs and cases with new numbers every time.||Comment on mesure l'activité économique, ce qui guide la consommation, l'épargne et l'investissement, d'où vient la croissance, et ce qui cause l'inflation. Apprends chaque chapitre, puis entraîne-toi avec des fiches, des QCM et des cas aux chiffres nouveaux à chaque fois.
+How economic activity is measured, what drives consumption, saving and investment, where growth comes from, and what causes inflation. Learn each chapter, then practise with MCQs and cases with new numbers every time.||Comment on mesure l'activité économique, ce qui guide la consommation, l'épargne et l'investissement, d'où vient la croissance, et ce qui cause l'inflation. Apprends chaque chapitre, puis entraîne-toi avec des QCM et des cas aux chiffres nouveaux à chaque fois.
 Previous chapter||Chapitre précédent
 
-# ---------- chapters 6 (Labor market) and 7 (Economic policies), added in November 2026: Learn, the flashcards, the MCQ, the new cases ----------
+# ---------- chapters 6 (Labor market) and 7 (Economic policies), added in November 2026: Learn, the MCQ, the new cases ----------
 Labor market||Marché du travail
 How unemployment is defined and measured, its three forms, the policies against it, and the classical and Keynesian explanations.||Comment le chômage est défini et mesuré, ses trois formes, les politiques pour le combattre, et les explications classique et keynésienne.
 Why is unemployment a problem?||Pourquoi le chômage pose-t-il problème ?
@@ -1685,148 +1560,20 @@ The transmission channels differ: fiscal policy influences the economy directly 
 The stimulus is primarily a short-term effect: both temporarily support economic activity by stimulating consumption and investment, the main components of aggregate demand.||La relance est surtout un effet à court terme : toutes deux soutiennent temporairement l'activité économique en stimulant la consommation et l'investissement, principales composantes de la demande globale.
 Their effectiveness is constrained by structural factors: rising public debt, pessimistic expectations among households and firms, and the time lags involved in policy transmission.||Leur efficacité est limitée par des facteurs structurels : la hausse de la dette publique, les anticipations pessimistes des ménages et des entreprises, et les délais de transmission des politiques.
 In the long run, real factors determine economic growth: activity depends on the quantity and productivity of the factors of production. Fiscal policy is constrained by public debt sustainability, while monetary policy is constrained by inflationary pressures and the long-run neutrality of money.||À long terme, ce sont des facteurs réels qui déterminent la croissance économique : l'activité dépend de la quantité et de la productivité des facteurs de production. La politique budgétaire est limitée par la soutenabilité de la dette publique, tandis que la politique monétaire l'est par les pressions inflationnistes et la neutralité de la monnaie à long terme.
-A person without paid employment who is able to work, wishes to, is available and is actively seeking work, to receive an income and be integrated into society.||Une personne sans emploi rémunéré qui est capable de travailler, souhaite le faire, est disponible et cherche activement un emploi, pour obtenir un revenu et s'intégrer dans la société.
-It means lost incomes and production (benefits do not fully replace wages) and a loss of human capital.||Cela signifie une perte de revenus et de production (les allocations ne remplacent pas entièrement les salaires) et une perte de capital humain.
-People aged 16 and older who are not in jail or hospital.||Les personnes de 16 ans et plus qui ne sont ni en prison ni à l'hôpital.
-The working-age people who are employed or unemployed (looking for a job).||Les personnes en âge de travailler qui sont en emploi ou au chômage (à la recherche d'un emploi).
-Who is not in the labor force?||Qui est hors de la population active ?
-Students, retired people and people not seeking work.||Les étudiants, les retraités et les personnes qui ne cherchent pas d'emploi.
-Eurostat: who is unemployed?||Eurostat : qui est chômeur ?
-Persons aged 15 to 74 who are not employed, available to start within two weeks, and actively seeking work.||Les personnes de 15 à 74 ans sans emploi, disponibles pour commencer dans les deux semaines et à la recherche active d'un emploi.
-Unemployed ÷ labor force × 100.||Chômeurs ÷ population active × 100.
 Employment ÷ working-age population × 100.||Emploi ÷ population en âge de travailler × 100.
-Labor force ÷ working-age population × 100.||Population active ÷ population en âge de travailler × 100.
-The US labor force, May 2021||La population active américaine, mai 2021
-Population 331 million, working-age population 261, labor force 161, employed 152, unemployed 9.||Population 331 millions, population en âge de travailler 261, population active 161, en emploi 152, chômeurs 9.
-US unemployment rate in 2010||Taux de chômage américain en 2010
-14.6 million unemployed ÷ 153.7 million in the labor force = 9.5%.||14.6 millions de chômeurs ÷ 153.7 millions d'actifs = 9.5%.
-The unemployment rate in a recession||Le taux de chômage en récession
-It increases in a recession and reaches its peak value after the recession ends.||Il augmente pendant une récession et atteint son sommet après la fin de la récession.
-Frictional, structural and cyclical.||Frictionnel, structurel et conjoncturel.
-A normal rotation of labor: people between jobs, or supply and demand that do not match at once for lack of information.||Une rotation normale de la main-d'œuvre : des personnes entre deux emplois, ou une offre et une demande qui ne se rencontrent pas tout de suite faute d'information.
-The structure of the economy changes: demand, required qualifications or technology change, or industries are seasonal.||La structure de l'économie change : la demande, les qualifications requises ou la technologie évoluent, ou les industries sont saisonnières.
-Caused by a recession: actual growth is below potential growth because of insufficient spending (a deficiency in global demand).||Causé par une récession : la croissance effective est inférieure à la croissance potentielle à cause d'une dépense insuffisante (une insuffisance de la demande globale).
-Natural unemployment||Chômage naturel
-Frictional unemployment + structural unemployment.||Chômage frictionnel + chômage structurel.
-Passive employment policies||Politiques passives de l'emploi
-Social support for the unemployed by paying compensation.||Un soutien social aux chômeurs par le versement d'une indemnisation.
-Active employment policies||Politiques actives de l'emploi
-They act on labor supply (training, information, advice, employment bonus) and on labor demand (subsidies, subsidized public jobs, exemptions from contributions).||Elles agissent sur l'offre de travail (formation, information, conseil, prime à l'emploi) et sur la demande de travail (aides, emplois publics aidés, exonérations de cotisations).
-The classical view of labor||La vision classique du travail
-A commodity like any other, traded on a market like any other: the wage balances labor supply (households) and demand (businesses).||Une marchandise comme une autre, échangée sur un marché comme un autre : le salaire équilibre l'offre de travail (les ménages) et la demande (les entreprises).
-Labor supply in the classical model||L'offre de travail dans le modèle classique
-It increases with the wage.||Elle augmente avec le salaire.
-Labor demand in the classical model||La demande de travail dans le modèle classique
-It decreases as the wage rises.||Elle diminue quand le salaire augmente.
-Equilibrium of the classical labor market||Équilibre du marché du travail classique
-Full employment.||Le plein emploi.
-Some jobseekers, prepared to work at the wage w₁, prefer to remain idle when the wage falls to w₂.||Certains demandeurs d'emploi, prêts à travailler au salaire w₁, préfèrent rester inactifs quand le salaire tombe à w₂.
-What kinds of unemployment do liberals accept?||Quelles formes de chômage les libéraux admettent-ils ?
-Only voluntary or frictional unemployment.||Seulement le chômage volontaire ou frictionnel.
-Why is there massive unemployment for liberals?||Pourquoi y a-t-il un chômage massif pour les libéraux ?
-Unions and/or governments prevent wages from playing their role as an adjustment variable.||Les syndicats et/ou les gouvernements empêchent les salaires de jouer leur rôle de variable d'ajustement.
-Classical employment policies||Politiques classiques de l'emploi
-Lower the cost of labor: reduce wages (in particular the minimum wage, if it is above the equilibrium wage) or lower employers' contributions.||Baisser le coût du travail : réduire les salaires (en particulier le salaire minimum, s'il est supérieur au salaire d'équilibre) ou baisser les cotisations patronales.
-Keynes and the crisis of '29||Keynes et la crise de 29
-Massive involuntary unemployment, explained by the weakness of demand, not by excessive labor costs.||Un chômage involontaire massif, expliqué par la faiblesse de la demande et non par un coût du travail excessif.
-What sets employment for Keynes?||Qu'est-ce qui fixe l'emploi pour Keynes ?
-Effective demand determines the level of production, which sets the level of employment. Wages are set afterwards.||La demande effective détermine le niveau de production, qui fixe le niveau de l'emploi. Les salaires sont fixés ensuite.
-The output of the effective equilibrium (Y₁) is below the full-employment output (Y_fe).||La production de l'équilibre effectif (Y₁) est inférieure à la production de plein emploi (Y_fe).
-Underemployment equilibrium||Équilibre de sous-emploi
-A situation where effective demand is insufficient to ensure full employment.||Une situation où la demande effective est insuffisante pour assurer le plein emploi.
-More C, I or G → more global demand → more production → more demand for labor → lower unemployment.||Plus de C, de I ou de G → plus de demande globale → plus de production → plus de demande de travail → moins de chômage.
-Why would a fall in wages backfire (Keynes)?||Pourquoi une baisse des salaires se retournerait-elle contre l'objectif (Keynes) ?
-It lowers consumption and effective demand, so unemployment increases.||Elle réduit la consommation et la demande effective, donc le chômage augmente.
-Lower taxes (more disposable income), raise the minimum wage, redistribute larger allowances.||Baisser les impôts (plus de revenu disponible), augmenter le salaire minimum, redistribuer des allocations plus élevées.
-The three main causes of unemployment||Les trois grandes causes du chômage
-Excessive labor costs; an insufficient level of activity (lack of demand); a mismatch between qualifications and job needs.||Un coût du travail excessif ; un niveau d'activité insuffisant (manque de demande) ; un décalage entre les qualifications et les besoins en emplois.
-The two purposes of the government budget||Les deux buts du budget de l'État
-To finance government programs and activities, and to achieve macroeconomic objectives.||Financer les programmes et les activités de l'État, et atteindre des objectifs macroéconomiques.
 Fiscal policy||Politique budgétaire
-The use of the government budget to achieve macroeconomic objectives: full employment, sustained growth, price stability.||L'usage du budget de l'État pour atteindre des objectifs macroéconomiques : plein emploi, croissance soutenue, stabilité des prix.
-Main government receipts||Principales recettes de l'État
-Personal income taxes, corporate income taxes and indirect taxes (such as VAT).||L'impôt sur le revenu des personnes, l'impôt sur les sociétés et les impôts indirects (comme la TVA).
-Main government expenses||Principales dépenses de l'État
-Transfer payments, wages of public servants, expenditure on goods and services, and debt interest.||Les transferts, les salaires des fonctionnaires, les dépenses en biens et services, et les intérêts de la dette.
-Receipts − expenses (outlays).||Recettes − dépenses (sorties).
-Budget surplus, deficit, balanced budget||Excédent, déficit, budget équilibré
-Receipts > expenses; receipts < expenses; receipts = expenses.||Recettes > dépenses ; recettes < dépenses ; recettes = dépenses.
-The total amount the government has borrowed: the sum of past deficits minus past surpluses.||Le montant total que l'État a emprunté : la somme des déficits passés moins les excédents passés.
 Potential GDP||PIB potentiel
-The real GDP produced by the full-employment quantity of labor.||Le PIB réel produit par la quantité de travail de plein emploi.
-Effect of an income tax on labor||Effet d'un impôt sur le revenu sur le travail
-Labor supply falls (lower after-tax wage), employment falls, so potential GDP and aggregate supply fall.||L'offre de travail baisse (salaire après impôt plus faible), l'emploi baisse, donc le PIB potentiel et l'offre globale baissent.
-The gap between the before-tax and after-tax wage rates.||L'écart entre le salaire avant impôt et le salaire après impôt.
-Tax wedge, with €35,000 of labor cost and €20,000 of net pay||Coin fiscal, avec €35,000 de coût du travail et €20,000 de salaire net
-Taxes on consumption and the tax wedge||Taxes sur la consommation et coin fiscal
-They raise prices, which is equivalent to a cut in the real wage: income tax 25% + consumption tax 10% gives a wedge of 35%.||Elles font monter les prix, ce qui équivaut à une baisse du salaire réel : impôt sur le revenu de 25% + taxe sur la consommation de 10% donnent un coin de 35%.
 Laffer curve||Courbe de Laffer
-The relationship between the tax rate and the tax revenue collected.||La relation entre le taux d'imposition et les recettes fiscales collectées.
-Laffer curve: T*||Courbe de Laffer : T*
-The tax rate that maximises revenue. Below T* a rise in the rate increases revenue; above T* it decreases it.||Le taux d'imposition qui maximise les recettes. Sous T*, une hausse du taux augmente les recettes ; au-dessus de T*, elle les diminue.
 Fiscal stimulus||Relance budgétaire
-The use of fiscal policy to increase production and employment: automatic or discretionary.||L'usage de la politique budgétaire pour augmenter la production et l'emploi : automatique ou discrétionnaire.
 Automatic fiscal policy||Politique budgétaire automatique
-Triggered by the state of the economy, with no government action.||Déclenchée par l'état de l'économie, sans action du gouvernement.
 Discretionary fiscal policy||Politique budgétaire discrétionnaire
-A policy action initiated by the government.||Une action de politique décidée par le gouvernement.
-The two items that change automatically||Les deux postes qui varient automatiquement
-Tax revenues and needs-tested spending.||Les recettes fiscales et les dépenses sous condition de ressources.
-The budget in a recession||Le budget en récession
-Receipts fall and outlays rise: an automatic stimulus that helps shrink the recessionary gap.||Les recettes baissent et les dépenses augmentent : une relance automatique qui aide à réduire l'écart récessionniste.
-The budget in a boom||Le budget en période de boom
-Receipts rise and outlays fall: automatic restraint that helps shrink the inflationary gap.||Les recettes augmentent et les dépenses baissent : une retenue automatique qui aide à réduire l'écart inflationniste.
-Structural surplus or deficit||Excédent ou déficit structurel
-The budget balance that would occur at full employment, with real GDP equal to potential GDP.||Le solde budgétaire qui existerait au plein emploi, avec un PIB réel égal au PIB potentiel.
-Cyclical surplus or deficit||Excédent ou déficit conjoncturel
-The actual balance minus the structural balance: it occurs only because real GDP does not equal potential GDP.||Le solde effectif moins le solde structurel : il n'existe que parce que le PIB réel n'est pas égal au PIB potentiel.
 ΔY / ΔG = 1 / (1 − MPC), always larger than 1.||ΔY / ΔG = 1 / (1 − PMC), toujours supérieur à 1.
-ΔY / ΔT = − MPC / (1 − MPC).||ΔY / ΔT = − PMC / (1 − PMC).
-Multipliers with MPC = 0.8||Multiplicateurs avec PMC = 0.8
-Government expenditure: 5. Tax: −4.||Dépenses publiques : 5. Impôts : −4.
 Why is the spending multiplier larger than the tax multiplier?||Pourquoi le multiplicateur des dépenses est-il plus grand que le multiplicateur fiscal ?
-Spending injects money directly; part of a tax cut is saved, used to repay debt or otherwise not spent at once.||Les dépenses injectent directement de l'argent ; une partie d'une baisse d'impôts est épargnée, sert à rembourser des dettes ou n'est pas dépensée tout de suite.
-Long-term effect of persistent deficits||Effet à long terme des déficits persistants
-Higher interest rates slow investment and capital accumulation, so growth is slower.||Des taux d'intérêt plus élevés freinent l'investissement et l'accumulation de capital, donc la croissance est plus lente.
-Crowding-out effect||Effet d'éviction
-Government borrowing reduces the funds available for private investment and pushes interest rates up.||L'emprunt public réduit les fonds disponibles pour l'investissement privé et fait monter les taux d'intérêt.
-Challenges of high public debt||Difficultés d'une dette publique élevée
-Higher debt servicing costs, crowding out, less fiscal flexibility, an intergenerational burden.||Coût du service de la dette plus élevé, éviction, moindre marge de manœuvre budgétaire, charge intergénérationnelle.
-When is debt sustainable?||Quand la dette est-elle soutenable ?
-When economic growth is strong enough to support future debt repayments.||Quand la croissance économique est assez forte pour supporter les remboursements futurs.
-The fiscal trade-off||L'arbitrage budgétaire
-Short run: expansionary policy stimulates demand and cuts unemployment. Long run: persistent deficits raise debt, reduce investment and slow growth.||À court terme : une politique expansionniste stimule la demande et réduit le chômage. À long terme : des déficits persistants font monter la dette, réduisent l'investissement et ralentissent la croissance.
-Implemented by the central bank, whose primary objective is price stability; it operates mainly through interest rates.||Mise en œuvre par la banque centrale, dont l'objectif premier est la stabilité des prix ; elle agit surtout par les taux d'intérêt.
-Transmission mechanism||Mécanisme de transmission
-Policy rates → cost of credit for households and firms → consumption and investment decisions.||Taux directeurs → coût du crédit pour les ménages et les entreprises → décisions de consommation et d'investissement.
-Short-term effect of lower interest rates||Effet à court terme de taux d'intérêt plus bas
-Aggregate demand rises: more loans, more investment and more consumption.||La demande globale augmente : plus de prêts, plus d'investissement et plus de consommation.
-Long-term effect of monetary policy||Effet à long terme de la politique monétaire
-The economy reaches its potential output, inflationary pressures emerge, and money is neutral: the effect falls on prices, not real output.||L'économie atteint sa production potentielle, des pressions inflationnistes apparaissent, et la monnaie est neutre : l'effet porte sur les prix, pas sur la production réelle.
 Open market operations||Opérations d'open market
-The central bank buys or sells government securities to increase or decrease the money in circulation.||La banque centrale achète ou vend des titres publics pour augmenter ou diminuer la monnaie en circulation.
 Reserve requirements||Réserves obligatoires
-Banks must hold a share of their deposits as reserves at the central bank, which limits their capacity to create loans.||Les banques doivent détenir une part de leurs dépôts en réserves auprès de la banque centrale, ce qui limite leur capacité à créer des prêts.
-The ECB in 2022–2024||La BCE en 2022–2024
-Faced with high inflation, it sharply raised its policy rate: demand and growth slowed and inflationary pressures eased.||Face à une forte inflation, elle a fortement relevé son taux directeur : la demande et la croissance ont ralenti et les pressions inflationnistes se sont atténuées.
-When are unconventional instruments used?||Quand utilise-t-on les instruments non conventionnels ?
-When conventional tools are insufficient, particularly near the zero lower bound.||Quand les outils conventionnels ne suffisent pas, en particulier près de la borne inférieure zéro.
 Quantitative easing (QE)||Assouplissement quantitatif (QE)
-The central bank buys large quantities of financial assets to inject liquidity into the banking system.||La banque centrale achète de grandes quantités d'actifs financiers pour injecter de la liquidité dans le système bancaire.
 Forward guidance||Communication prospective (forward guidance)
-The central bank communicates its intended future path of policy to shape expectations.||La banque centrale communique la trajectoire future prévue de sa politique pour façonner les anticipations.
 Targeted refinancing operations||Opérations de refinancement ciblées
-Long-term loans to commercial banks under favorable conditions, to encourage lending to the real economy.||Des prêts à long terme aux banques commerciales à des conditions favorables, pour encourager le crédit à l'économie réelle.
-Liquidity trap||Trappe à liquidité
-Rates are already very low and pessimism leads agents to hold cash rather than borrow, invest or spend.||Les taux sont déjà très bas et le pessimisme pousse les agents à garder du cash plutôt qu'à emprunter, investir ou dépenser.
-Limits of monetary policy||Limites de la politique monétaire
-A liquidity trap, agents' expectations, and transmission lags of several months.||Une trappe à liquidité, les anticipations des agents et des délais de transmission de plusieurs mois.
-Euro area, 2007–2015||Zone euro, 2007–2015
-Policy rates were historically low, yet growth averaged only about 0.5% a year: low confidence limits monetary policy.||Les taux directeurs étaient historiquement bas, et pourtant la croissance n'a été que d'environ 0.5% par an : une faible confiance limite la politique monétaire.
-Fiscal vs monetary policy: the channel||Politiques budgétaire et monétaire : le canal
-Fiscal policy acts directly (spending and taxes); monetary policy acts indirectly (the cost of borrowing and credit).||La politique budgétaire agit directement (dépenses et impôts) ; la politique monétaire agit indirectement (le coût de l'emprunt et le crédit).
-What determines growth in the long run?||Qu'est-ce qui détermine la croissance à long terme ?
-The quantity and productivity of the factors of production: fiscal policy is limited by debt, monetary policy by inflation and the neutrality of money.||La quantité et la productivité des facteurs de production : la politique budgétaire est limitée par la dette, la politique monétaire par l'inflation et la neutralité de la monnaie.
 A person is counted as unemployed when they…||Une personne est comptée comme chômeur quand elle…
 have no job, are available and are actively seeking work||n'a pas d'emploi, est disponible et cherche activement un emploi
 have no job||n'a pas d'emploi
@@ -2466,7 +2213,7 @@ working-age population||population en âge de travailler
 labor cost − net pay||coût du travail − salaire net
 labor cost||coût du travail
 
-# ---------- chapter 8: Climate change, biodiversity and sustainability (added December 2026): Learn, the flashcards, the MCQ ----------
+# ---------- chapter 8: Climate change, biodiversity and sustainability (added December 2026): Learn, the MCQ ----------
 Climate change, biodiversity and sustainability||Changement climatique, biodiversité et durabilité
 The ecological limits to growth, how economics integrates the environment (externalities, the commons, Coase, Pigou, carbon markets) and what sustainability means.||Les limites écologiques de la croissance, la façon dont l'économie intègre l'environnement (externalités, biens communs, Coase, Pigou, marchés du carbone) et ce que signifie la durabilité.
 Growth and its ecological cost||La croissance et son coût écologique
@@ -2691,93 +2438,17 @@ Reduces waste through reuse, repair, remanufacturing and recycling||Réduit les 
 Encourages durability, maintenance, repair and resource efficiency||Encourage la durabilité, l'entretien, la réparation et l'efficacité des ressources
 Encourages short and local supply chains||Encourage les circuits courts et locaux
 Shifts the focus from ownership to service||Déplace l'accent de la propriété vers le service
-What has driven global economic growth since the Industrial Revolution?||Qu'est-ce qui a porté la croissance économique mondiale depuis la révolution industrielle ?
-Urban development, and the extraction and intensive use of fossil and renewable natural resources.||Le développement urbain, et l'extraction et l'utilisation intensive des ressources naturelles, fossiles et renouvelables.
-What has growth generated as side effects?||Quels effets secondaires la croissance a-t-elle engendrés ?
-Pollution, waste and greenhouse gas emissions (particularly CO₂).||La pollution, les déchets et les émissions de gaz à effet de serre (en particulier le CO₂).
-Consequences of greenhouse gas emissions||Conséquences des émissions de gaz à effet de serre
-An enhanced greenhouse effect, major changes in the Earth's climate, and significant degradation of ecosystems and biodiversity.||Un effet de serre renforcé, de profonds changements du climat de la Terre et une dégradation importante des écosystèmes et de la biodiversité.
-Effects of global warming||Effets du réchauffement climatique
-Melting glaciers and polar ice sheets, rising sea levels, accelerated desertification, and more frequent and severe extreme weather events.||Fonte des glaciers et des calottes polaires, hausse du niveau des mers, désertification accélérée, et phénomènes météorologiques extrêmes plus fréquents et plus graves.
 The Paris Agreement (2015)||L'Accord de Paris (2015)
-Adopted by 195 Parties: hold warming well below 2°C above pre-industrial levels and pursue efforts to limit it to 1.5°C by the end of the century (1850–1900 baseline).||Adopté par 195 Parties : maintenir le réchauffement bien en dessous de 2°C par rapport aux niveaux préindustriels et poursuivre les efforts pour le limiter à 1.5°C d'ici la fin du siècle (référence 1850–1900).
-Shares of the greenhouse gases in 2022||Parts des gaz à effet de serre en 2022
-CO₂ 76%, CH₄ 18%, N₂O 4%, fluorinated gases 2%.||CO₂ 76%, CH₄ 18%, N₂O 4%, gaz fluorés 2%.
 CO₂ equivalent||Équivalent CO₂
-The unit for expressing the total amount of greenhouse gas emissions.||L'unité qui exprime la quantité totale d'émissions de gaz à effet de serre.
 LULUCF||UTCATF (LULUCF)
-Land use, land-use change and forestry: a net negative emissions sector in France, because it sequesters carbon.||Utilisation des terres, changement d'affectation des terres et foresterie : un secteur à émissions nettes négatives en France, car il séquestre du carbone.
-World, Europe and France emissions, 1990–2022||Émissions du monde, de l'Europe et de la France, 1990–2022
-World 53.8 Gt CO₂ eq in 2022, +62% (EDGAR estimate); Europe 3.4 Gt, −31%; France 396 Mt, −27%.||Monde : 53.8 Gt CO₂ eq en 2022, +62% (estimation EDGAR) ; Europe : 3.4 Gt, −31% ; France : 396 Mt, −27%.
-Global warming already observed||Réchauffement déjà observé
-+1.2°C between 1850–1900 and 2014–2023.||+1.2°C entre 1850–1900 et 2014–2023.
-The 2030 emission objectives||Les objectifs d'émissions pour 2030
-European Union: −55% compared with 1990. France: −50% compared with 1990 (including overseas territories).||Union européenne : −55% par rapport à 1990. France : −50% par rapport à 1990 (territoires d'outre-mer inclus).
-IPCC AR6 (2023): when will warming reach 1.5°C?||GIEC AR6 (2023) : quand le réchauffement atteindra-t-il 1.5°C ?
-During the early 2030s under most emissions scenarios. Without deep and sustained cuts, some scenarios give around 4°C by 2100.||Au début des années 2030 dans la plupart des scénarios d'émissions. Sans réductions profondes et durables, certains scénarios donnent environ 4°C d'ici 2100.
-France's national reference scenario||Le scénario de référence national de la France
-+4°C of warming by 2100, used for climate adaptation planning (CNTE, May 2023).||+4°C de réchauffement d'ici 2100, utilisé pour planifier l'adaptation au changement climatique (CNTE, mai 2023).
-France's largest source of emissions in 2023||Première source d'émissions de la France en 2023
-Transport: 34% of emissions, up 3% since 1990.||Les transports : 34% des émissions, en hausse de 3% depuis 1990.
-Emissions per capita in 2022: United States and India||Émissions par habitant en 2022 : États-Unis et Inde
-United States 11.1 t CO₂ eq per capita; India 2.3 t.||États-Unis : 11.1 t CO₂ eq par habitant ; Inde : 2.3 t.
-Nordhaus (2008) on climate policy||Nordhaus (2008) sur la politique climatique
-Cost–benefit optimization: in his DICE model the economically optimal pathway allows warming of around 3°C by 2100.||Optimisation coûts-avantages : dans son modèle DICE, la trajectoire économiquement optimale autorise un réchauffement d'environ 3°C d'ici 2100.
-Stern (2006) on climate policy||Stern (2006) sur la politique climatique
-Climate change is a major market failure: act immediately, limit warming to around 1.5°C, because delay costs far more.||Le changement climatique est une défaillance majeure du marché : agir immédiatement, limiter le réchauffement à environ 1.5°C, car attendre coûte bien plus cher.
-Biological diversity (Convention on Biological Diversity, 1992)||Diversité biologique (Convention sur la diversité biologique, 1992)
-The variability among living organisms from all sources: diversity within species, between species and of ecosystems.||La variabilité des organismes vivants de toute origine : la diversité au sein des espèces, entre espèces et celle des écosystèmes.
-The three levels of biodiversity (E.O. Wilson, 1988)||Les trois niveaux de biodiversité (E.O. Wilson, 1988)
-Species diversity, genetic diversity and ecosystem diversity.||La diversité des espèces, la diversité génétique et la diversité des écosystèmes.
-Extinction risk since 1970||Risque d'extinction depuis 1970
-It has increased by a factor of 2 to 4 for the groups shown (amphibians, corals, mammals, birds, reptiles).||Il a été multiplié par 2 à 4 pour les groupes présentés (amphibiens, coraux, mammifères, oiseaux, reptiles).
-Threatened species (IUCN Red List)||Espèces menacées (Liste rouge de l'UICN)
-The vulnerable, endangered and critically endangered ones.||Les espèces vulnérables, en danger et en danger critique.
-The environmental limits within which humanity can safely operate (Rockström et al., 2009): nine boundaries that should not be exceeded.||Les limites environnementales à l'intérieur desquelles l'humanité peut vivre en sécurité (Rockström et al., 2009) : neuf limites à ne pas dépasser.
-Boundaries exceeded with high risk (2023)||Limites dépassées avec un risque élevé (2023)
-Climate change, biosphere integrity, biogeochemical flows, and novel entities.||Le changement climatique, l'intégrité de la biosphère, les flux biogéochimiques et les entités nouvelles.
-Boundaries within safe limits (2023)||Limites dans les zones sûres (2023)
-Ocean acidification, stratospheric ozone depletion and atmospheric aerosol loading.||L'acidification des océans, l'appauvrissement de l'ozone stratosphérique et la charge en aérosols atmosphériques.
 Common-pool resource||Ressource commune
-A rival but non-excludable good that cannot be efficiently managed by markets alone.||Un bien rival mais non exclusif, que les marchés seuls ne peuvent pas gérer efficacement.
-The tragedy of the commons (Hardin, 1968)||La tragédie des biens communs (Hardin, 1968)
-A freely accessible, limited resource left unmanaged is overexploited and depleted, because each user maximizes their own benefit. Example: fisheries.||Une ressource limitée en libre accès et non gérée est surexploitée puis épuisée, car chacun maximise son propre avantage. Exemple : la pêche.
-Negative externality||Externalité négative
-A cost not reflected in market prices (for example deforestation, CO₂ emissions), because environmental goods often lack well-defined property rights: a market failure.||Un coût qui n'apparaît pas dans les prix du marché (par exemple la déforestation, les émissions de CO₂), car les biens environnementaux n'ont souvent pas de droits de propriété bien définis : une défaillance du marché.
-Conditions of Coase's theorem||Conditions du théorème de Coase
-Clearly defined property rights, polluters and affected parties identifiable, and low or zero transaction costs.||Des droits de propriété clairement définis, des pollueurs et des personnes touchées identifiables, et des coûts de transaction faibles ou nuls.
 Transaction costs||Coûts de transaction
-All the costs of an exchange: negotiating and drafting contracts, search and recruitment, monitoring and enforcement after the transaction.||Tous les coûts d'un échange : négocier et rédiger les contrats, rechercher et recruter, contrôler et faire appliquer après la transaction.
-Limits of Coase's theorem||Limites du théorème de Coase
-High transaction costs, many stakeholders, imperfect information, and property rights that are hard to define or enforce.||Des coûts de transaction élevés, de nombreuses parties prenantes, une information imparfaite et des droits de propriété difficiles à définir ou à faire respecter.
 The polluter pays principle||Le principe pollueur-payeur
-The polluter bears the full social cost of the environmental damage caused: the cost of pollution is internalized.||Le pollueur supporte le coût social total des dommages environnementaux qu'il cause : le coût de la pollution est internalisé.
-Pigou's approach to externalities||L'approche de Pigou face aux externalités
-Government intervention is necessary to correct market failures caused by negative externalities (The Economics of Welfare, 1920).||L'intervention de l'État est nécessaire pour corriger les défaillances du marché causées par les externalités négatives (The Economics of Welfare, 1920).
-The three families of environmental policy instruments||Les trois familles d'instruments de politique environnementale
-Regulatory, market-based and voluntary (contractual) instruments.||Les instruments réglementaires, de marché et volontaires (contractuels).
-Legally binding environmental standards; non-compliance may lead to administrative fines or criminal sanctions.||Des normes environnementales juridiquement contraignantes ; le non-respect peut entraîner des amendes administratives ou des sanctions pénales.
 Pigouvian tax||Taxe pigouvienne
-A charge on each unit of pollution emitted by a firm: it aligns private costs with social costs.||Une charge sur chaque unité de pollution émise par une entreprise : elle aligne les coûts privés sur les coûts sociaux.
-Carbon market (ETS, cap-and-trade)||Marché du carbone (SEQE, cap-and-trade)
-Firms buy and sell emission allowances, so reductions are achieved at the lowest overall economic cost.||Les entreprises achètent et vendent des quotas d'émission, de sorte que les réductions se font au plus faible coût économique global.
-Voluntary (contractual) instruments: examples||Instruments volontaires (contractuels) : exemples
-Environmental charters, eco-labels and ISO standards such as ISO 14001.||Les chartes environnementales, les écolabels et les normes ISO comme ISO 14001.
 The energy transition||La transition énergétique
-Transforming energy systems to reduce their environmental impacts, moving toward a more sustainable and low-carbon economy.||Transformer les systèmes énergétiques pour réduire leurs impacts environnementaux, en allant vers une économie plus durable et bas carbone.
-Ostrom on the commons||Ostrom sur les biens communs
-The tragedy of the commons is not inevitable: communities can manage common-pool resources through collective action and self-governance (Nobel Prize, 2009).||La tragédie des biens communs n'est pas inévitable : les communautés peuvent gérer des ressources communes par l'action collective et l'autogouvernance (prix Nobel, 2009).
-Sustainable development (Brundtland Report, 1987)||Développement durable (rapport Brundtland, 1987)
-Environmental, social and economic sustainability.||La durabilité environnementale, sociale et économique.
-Solow and Stiglitz (1974) on sustainability||Solow et Stiglitz (1974) sur la durabilité
-The optimistic view: physical, human and natural capital are substitutable, so growth can continue thanks to technological progress.||La vision optimiste : les capitaux physique, humain et naturel sont substituables, donc la croissance peut continuer grâce au progrès technique.
 Strong sustainability||Durabilité forte
-The pessimistic view: natural capital is irreplaceable and must be preserved, so growth must stay within the planet's ecological limits.||La vision pessimiste : le capital naturel est irremplaçable et doit être préservé, donc la croissance doit rester dans les limites écologiques de la planète.
 The precautionary principle||Le principe de précaution
-Preserve natural capital despite scientific uncertainty.||Préserver le capital naturel malgré l'incertitude scientifique.
 The Limits to Growth: infinite growth is impossible on a finite planet.||The Limits to Growth : une croissance infinie est impossible sur une planète finie.
-Keeping materials and products in use as long as possible through reuse, repair, remanufacturing and recycling.||Garder les matières et les produits en usage le plus longtemps possible par le réemploi, la réparation, le reconditionnement et le recyclage.
-Selling the use of a product rather than the product itself: the focus moves from ownership to service.||Vendre l'usage d'un produit plutôt que le produit lui-même : l'accent passe de la propriété au service.
 Which gas accounted for the largest share of greenhouse gas emissions in 2022?||Quel gaz représentait la plus grande part des émissions de gaz à effet de serre en 2022 ?
 Fluorinated gases (2%)||Gaz fluorés (2%)
 CO₂ made up 76% of emissions, CH₄ 18%, N₂O 4% and fluorinated gases 2%.||Le CO₂ représentait 76% des émissions, le CH₄ 18%, le N₂O 4% et les gaz fluorés 2%.

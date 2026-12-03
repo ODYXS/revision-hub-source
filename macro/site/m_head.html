@@ -128,13 +128,6 @@ main{padding-top:22px}
 .ltable td{padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
 .ltable td.r{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 .key{padding:10px 14px;border-radius:var(--r-md);background:var(--accent-soft);font-size:.95rem;line-height:1.5}
-/* Flashcards: one card, tap to turn it, then Again or Got it */
-.fcard{min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-3);text-align:center;border:0;border-radius:var(--r-xl);padding:28px 22px;cursor:pointer;font:inherit;color:var(--ink);width:100%;
-  background:radial-gradient(120% 100% at 0% 0%, color-mix(in oklab, var(--app) var(--tint), transparent), transparent 60%), var(--card);box-shadow:var(--card-shadow)}
-.fcard small{color:var(--muted);font-size:.82rem;font-weight:600}
-.fcard .front{font:600 clamp(1.3rem,3.4vw,1.75rem)/1.25 var(--f-display);letter-spacing:-.02em;max-width:30ch}
-.fcard .back{font-size:1.08rem;line-height:1.55;max-width:52ch}
-.fbar{height:8px;border-radius:var(--r-pill);background:var(--rule);overflow:hidden}.fbar i{display:block;height:100%;background:var(--accent-fill);border-radius:var(--r-pill)}
 /* the MCQ: a start page (the chapters as cards to tick, the length as a segmented choice), every question on one page with a
    progress bar, then the score as a ring with a bar per chapter, and the reasons */
 .grow{flex:1}
@@ -232,7 +225,6 @@ main{padding-top:22px}
     <button class="tab" role="tab" data-view="home">Overview</button>
     <button class="tab" role="tab" data-view="learn">Learn</button>
     <button class="tab" role="tab" data-view="formulas">Formulas</button>
-    <button class="tab" role="tab" data-view="flash">Flashcards</button>
     <button class="tab" role="tab" data-view="mcq">MCQ</button>
     <button class="tab" role="tab" data-view="cases">Cases</button>
   </nav>

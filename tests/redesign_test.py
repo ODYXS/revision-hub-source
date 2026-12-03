@@ -9,10 +9,10 @@ def ok(c, m): print(('PASS ' if c else 'FAIL ') + m)
 
 async def base_inlined(b, errs):
     ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page(); p.on('pageerror', lambda e: errs.append(str(e)))
-    for page in ('', 'ccs.html', 'sgc.html', 'accounting.html'):
+    for page in ('', 'macro.html', 'accounting.html'):
         await p.goto(BASE + page); await p.wait_for_timeout(300)
         ok(await p.evaluate("!!document.querySelector('style[data-base]') && typeof RH === 'object' && typeof RH.theme.set === 'function'"), f'{page or "hub"}: base inlined')
-    for page in ('', 'ccs.html', 'sgc.html', 'accounting.html'):
+    for page in ('', 'macro.html', 'accounting.html'):
         await p.goto(BASE + page); await p.wait_for_timeout(200)
         ok(await p.evaluate("document.documentElement.classList.contains('rh') && !!document.documentElement.dataset.mood"), f'{page or "hub"}: on the base (html.rh, a mood)')
     await ctx.close()
@@ -134,12 +134,12 @@ async def fa_overview(b, errs):
 
 
 
-async def ccs_widgets_on_base(b, errs):
+async def macro_widgets_on_base(b, errs):
     ctx = await b.new_context(viewport={'width': 1280, 'height': 860}); p = await ctx.new_page()
-    await p.goto(BASE + 'ccs.html'); await p.wait_for_timeout(500)
+    await p.goto(BASE + 'macro.html'); await p.wait_for_timeout(500)
     ok('Geist' in await p.evaluate("getComputedStyle(document.querySelector('.ask-fab')).fontFamily")
-       and await p.evaluate("getComputedStyle(document.querySelector('.ask-fab')).backdropFilter") != 'none', 'CCS: Ask AI button on the base (Geist, glass)')
-    ok(await p.locator('.site-foot').count() == 0, 'CCS: no footer block (removed on every course)')
+       and await p.evaluate("getComputedStyle(document.querySelector('.ask-fab')).backdropFilter") != 'none', 'Macro: Ask AI button on the base (Geist, glass)')
+    ok(await p.locator('.site-foot').count() == 0, 'Macro: no footer block (removed on every course)')
     await ctx.close()
 
 async def course_page_idle(b, errs):
@@ -157,7 +157,7 @@ async def first_paint_not_held(b, errs):
 
 async def hub_seeds_legacy_theme(b, errs):
     ctx = await b.new_context(color_scheme='light'); p = await ctx.new_page()
-    await p.goto(BASE + 'ccs.html')
+    await p.goto(BASE + 'accounting.html')
     await p.evaluate("localStorage.clear(); localStorage.setItem('it4u-ledger-lab-v1', JSON.stringify({theme: 'dark'}))")
     await p.goto(BASE); await p.wait_for_timeout(400)
     ok(await p.evaluate("document.documentElement.dataset.mood") == 'night', 'the hub carries over an old course theme')
@@ -440,7 +440,7 @@ async def flat_links_go(errs):
 
 CHECKS = [base_inlined, theme_api, hub_page, reviews_view, reviews_error_state, reviews_open_at_top, fa_shell, seed_from_legacy, widgets_on_base, ask_fab_clear_of_controls, fa_overview,
           enter_melts_then_cascades, all_courses_reverse, transitions_reduced_motion, stale_handoff_ignored,
-          ccs_widgets_on_base, course_page_idle, first_paint_not_held, hub_seeds_legacy_theme, hub_short_screens, ask_fab_clear_of_hero, reviews_drift, hub_restore_from_history,
+          macro_widgets_on_base, course_page_idle, first_paint_not_held, hub_seeds_legacy_theme, hub_short_screens, ask_fab_clear_of_hero, reviews_drift, hub_restore_from_history,
           enter_is_a_link, macro_not_announced, carousel_focus_ring, drift_capped, dialog_closes_on_back, enter_link_not_draggable, show_all_keeps_focus,
           dot_hover_stays_in_bubble, dot_click_goes_straight, sgc_not_available,
           ask_panel_grows_from_button]

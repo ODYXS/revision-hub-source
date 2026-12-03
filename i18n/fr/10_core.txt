@@ -8,8 +8,6 @@ Financial Accounting||Comptabilité financière
 Political Science||Science politique
 Business Software||Logiciels bureautiques
 Macroeconomics||Macroéconomie
-Composition & Communication Skills||Expression écrite et communication
-Societal and Global Challenges||Enjeux sociétaux et mondiaux
 Enter course||Entrer dans le cours
 Work in progress for now||En préparation pour l'instant
 work in progress for now||en préparation pour l'instant
@@ -32,7 +30,7 @@ Pricing||Tarifs
 Always up to date||Toujours à jour
 Open the sites from this page: every update reaches you automatically.||Ouvre les sites depuis cette page : chaque mise à jour t'arrive automatiquement.
 Your progress stays with you||Ta progression te suit
-Scores and flashcards are saved in your browser on this device. No account needed.||Les scores et les fiches sont enregistrés dans ton navigateur, sur cet appareil. Aucun compte n'est nécessaire.
+Scores and progress are saved in your browser on this device. No account needed.||Les scores et la progression sont enregistrés dans ton navigateur, sur cet appareil. Aucun compte n'est nécessaire.
 Like an app on your phone||Comme une appli sur ton téléphone
 Use your browser's "Add to Home Screen" to open the hub in one tap.||Utilise « Ajouter à l'écran d'accueil » dans ton navigateur pour ouvrir le hub en un geste.
 Created by Zadig Colin||Créé par Zadig Colin
@@ -99,7 +97,7 @@ These terms can change. The date at the bottom of this page shows the version in
 These terms follow French law.||Ces conditions relèvent du droit français.
 The hub collects as little as it can. There is no advertising, no tracking cookie and no visitor statistics. Zadig Colin is responsible for the data described here (the data controller): write to support@revision-hub.fr.||Le hub collecte le moins de données possible : pas de publicité, pas de cookie de suivi, pas de statistiques de visite. Zadig Colin est responsable des données décrites ici (le responsable du traitement) : écris à support@revision-hub.fr.
 On your device||Sur ton appareil
-Your scores, flashcards, Night / Day and language choices, your login and your number of Ask AI questions today are kept in your browser's storage. They stay on this device, unless you log in to an account. This storage only serves the hub's own features and is never used to track you, so it needs no consent. The cookie button at the bottom right asks whether the hub may remember the last course you opened: that is the only optional item, it stays off until you accept, and your choice is kept in the same storage.||Tes scores, tes fiches, tes choix Nuit / Jour et de langue, ta connexion et ton nombre de questions à l'IA du jour sont gardés dans le stockage de ton navigateur. Ils restent sur cet appareil, sauf si tu te connectes à un compte. Ce stockage ne sert qu'aux fonctions du hub et jamais à te suivre : il ne demande donc aucun consentement. Le bouton cookies, en bas à droite, demande si le hub peut retenir le dernier cours que tu as ouvert : c'est le seul élément facultatif, il reste désactivé tant que tu n'acceptes pas, et ton choix est gardé dans le même stockage.
+Your scores and progress, Night / Day and language choices, your login and your number of Ask AI questions today are kept in your browser's storage. They stay on this device, unless you log in to an account. This storage only serves the hub's own features and is never used to track you, so it needs no consent. The cookie button at the bottom right asks whether the hub may remember the last course you opened: that is the only optional item, it stays off until you accept, and your choice is kept in the same storage.||Tes scores et ta progression, tes choix Nuit / Jour et de langue, ta connexion et ton nombre de questions à l'IA du jour sont gardés dans le stockage de ton navigateur. Ils restent sur cet appareil, sauf si tu te connectes à un compte. Ce stockage ne sert qu'aux fonctions du hub et jamais à te suivre : il ne demande donc aucun consentement. Le bouton cookies, en bas à droite, demande si le hub peut retenir le dernier cours que tu as ouvert : c'est le seul élément facultatif, il reste désactivé tant que tu n'acceptes pas, et ton choix est gardé dans le même stockage.
 Your question and the conversation so far are sent to Google (the Gemini API, Google LLC, United States), whose AI writes the answer, or to Groq, Inc. (United States) when Google's service does not answer. Google may use what it receives to improve its products, so do not write personal information in your questions. The hub does not keep them.||Ta question et la conversation en cours sont envoyées à Google (l'API Gemini, Google LLC, États-Unis), dont l'IA rédige la réponse, ou à Groq, Inc. (États-Unis) quand le service de Google ne répond pas. Google peut utiliser ce qu'il reçoit pour améliorer ses produits : n'écris donc pas d'informations personnelles dans tes questions. Le hub ne les garde pas.
 Explain (Political Science)||Expliquer (Science politique)
 Your written answers are sent to Google (the Gemini API, Google LLC, United States), whose AI grades them against the course's key ideas, or to Groq, Inc. (United States) when Google's service does not answer. Google may use what it receives to improve its products, so do not write personal information in your answers. The hub does not keep them; your grades stay on your device and, logged in, in your progress.||Tes réponses écrites sont envoyées à Google (l'API Gemini, Google LLC, États-Unis), dont l'IA les corrige d'après les idées clés du cours, ou à Groq, Inc. (États-Unis) quand le service de Google ne répond pas. Google peut utiliser ce qu'il reçoit pour améliorer ses produits : n'écris donc pas d'informations personnelles dans tes réponses. Le hub ne les garde pas ; tes notes restent sur ton appareil et, connecté, dans ta progression.
@@ -138,7 +136,6 @@ Premium Plan||Offre Premium
 All taxes included||Toutes taxes comprises
 Soon||Bientôt
 Every course on the hub||Tous les cours du hub
-Full cases, MCQs, flashcards and quizzes||Cas complets, QCM, fiches et quiz
 Ask AI: 30 questions a day||Demander à l'IA : 30 questions par jour
 Your progress saved on this device||Ta progression enregistrée sur cet appareil
 Your current plan||Ton offre actuelle
@@ -237,8 +234,6 @@ Test||Test
 Score||Score
 Full case||Cas complet
 Case||Cas
-Practice quiz||Quiz d'entraînement
-Mixed test||Test mixte
 Saved to your account: every device you log in on adds up here.||Enregistré dans ton compte : chaque appareil où tu te connectes s'ajoute ici.
 Not synced right now: this shows this device only. It syncs when you are back online.||Pas synchronisé pour l'instant : seul cet appareil est affiché. La synchronisation reprend quand tu es de nouveau en ligne.
 Delete my saved progress||Supprimer ma progression enregistrée
@@ -353,7 +348,6 @@ Learn||Apprendre
 Full cases||Cas complets
 Spot the error||Trouve l'erreur
 MCQ||QCM
-Flashcards||Fiches
 Reset progress||Réinitialiser la progression
 Erase your progress on this device?||Effacer ta progression sur cet appareil ?
 Erase||Effacer
@@ -366,7 +360,6 @@ debit||débit
 credit||crédit
 full cases completed||cas complets réussis
 best MCQ||meilleur QCM
-flashcards known||fiches connues
 
 # ---------- accounts ----------
 Cash||Trésorerie

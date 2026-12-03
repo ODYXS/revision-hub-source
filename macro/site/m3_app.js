@@ -45,7 +45,6 @@ function render() {
 }
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => go(t.dataset.view)));
 addEventListener('hashchange', render);
-const known = () => FLASH.filter((_, i) => S.fc[i] === 1).length;
 const casesDone = () => CASES.filter(c => S.cases[c.id]).length;
 
 /* ================= OVERVIEW: the hero and one line of progress, as on the other courses ================= */
@@ -62,13 +61,12 @@ VIEWS.home = function () {
   return h('section', null,
     h('div', { class: 'rh-hero wide stack', id: 'hero' },
       h('h1', { text: 'Macroeconomics' }),
-      h('p', { text: 'How economic activity is measured, what drives consumption, saving and investment, where growth comes from, and what causes inflation. Learn each chapter, then practise with flashcards, MCQs and cases with new numbers every time.' }),
+      h('p', { text: 'How economic activity is measured, what drives consumption, saving and investment, where growth comes from, and what causes inflation. Learn each chapter, then practise with MCQs and cases with new numbers every time.' }),
       h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => go('learn') }, 'Start learning'),
         h('button', { class: 'btn', type: 'button', onclick: () => go('cases') }, 'Try a case'))),
     h('div', { class: 'progress' },
       stat(`${casesDone()} / ${CASES.length}`, 'cases done'),
       stat(S.mcqBest != null ? `${S.mcqBest}%` : '—', 'best MCQ'),
-      stat(`${known()} / ${FLASH.length}`, 'flashcards known'),
       resetBtn));
 };
 
@@ -168,7 +166,7 @@ VIEWS.learn = function () {
     h('div', { class: 'stack' }, h('h2', { text: c.title }), h('p', { class: 'muted', text: c.lead })),
     c.sections.map(sec),
     h('div', { class: 'row center' },
-      i < CHAPTERS.length - 1 ? h('button', { class: 'btn primary', type: 'button', onclick: () => { S.chap = CHAPTERS[i + 1].id; save(); render(); } }, 'Next chapter') : h('button', { class: 'btn primary', type: 'button', onclick: () => go('flash') }, 'Practise with the flashcards')));
+      i < CHAPTERS.length - 1 ? h('button', { class: 'btn primary', type: 'button', onclick: () => { S.chap = CHAPTERS[i + 1].id; save(); render(); } }, 'Next chapter') : null));
 };
 
 /* An equation line with every " / " drawn as a stacked fraction. An operand is a (bracketed group), its brackets dropped, or a run
@@ -204,29 +202,6 @@ VIEWS.formulas = function () {
       h('button', { class: 'chip', type: 'button', 'aria-pressed': String(pick === id), onclick: () => { S.fchap = id; save(); render(); } }, t))),
     FORMULAS.filter(g => pick === 'all' || g.ch === pick).map(g => h('div', { class: 'stack fgroup', 'data-ch': g.ch },
       h('h3', { text: chapTitle(g.ch) }), h('div', { class: 'fgrid' }, g.items.map(card)))));
-};
-
-/* ================= FLASHCARDS ================= */
-VIEWS.flash = function () {
-  const ids = FLASH.map((_, i) => i).filter(i => S.deck === 'all' || FLASH[i][0] === S.deck);
-  const todo = shuffle(ids.filter(i => S.fc[i] !== 1)), queue = todo.length ? todo : shuffle(ids);
-  let k = 0, turned = false;
-  const card = h('button', { class: 'fcard', type: 'button', 'aria-live': 'polite' }), bar = h('i'), count = h('span', { class: 'muted' });
-  const draw = () => {
-    const i = queue[k % queue.length], [ch, front, back] = FLASH[i], n = ids.filter(x => S.fc[x] === 1).length;
-    put(card, h('small', { text: chapTitle(ch) }), h('span', { class: 'front', text: front }), turned ? h('span', { class: 'back', text: back }) : h('small', { text: 'Tap to see the answer' }));
-    bar.style.width = (ids.length ? n / ids.length * 100 : 0) + '%'; count.textContent = `Known: ${n} / ${ids.length}`;
-  };
-  card.onclick = () => { turned = !turned; draw(); };
-  const mark = v => { S.fc[queue[k % queue.length]] = v; save(); k++; turned = false; draw(); };
-  draw();
-  return h('section', null,
-    h('div', { class: 'chip-row', role: 'group', 'aria-label': 'Deck' }, [['all', 'All chapters'], ...CHAPTERS.map(c => [c.id, c.title])].map(([id, t]) =>
-      h('button', { class: 'chip', type: 'button', 'aria-pressed': String(S.deck === id), onclick: () => { S.deck = id; save(); render(); } }, t))),
-    h('div', { class: 'stack' }, h('div', { class: 'fbar' }, bar), count),
-    card,
-    h('div', { class: 'row center' }, h('button', { class: 'btn', type: 'button', onclick: () => mark(0) }, 'Again'), h('button', { class: 'btn primary', type: 'button', onclick: () => mark(1) }, 'Got it')),
-    h('div', { class: 'row center' }, h('button', { class: 'btn ghost small', type: 'button', onclick: () => { ids.forEach(i => delete S.fc[i]); save(); render(); } }, 'Start this deck again')));
 };
 
 /* ================= MCQ: pick the chapters and the length, then every question on one page ================= */

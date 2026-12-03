@@ -1,7 +1,7 @@
 {
   "name": "revision-hub-project",
   "private": true,
-  "description": "Source of the EDHEC revision sites (CCS, SGC, Financial Accounting + hub). Build output goes to website/revision-hub/.",
+  "description": "Source of the EDHEC revision sites (Financial Accounting, Macroeconomics, Political Science, Business Software + hub). Build output goes to website/revision-hub/.",
   "scripts": {
     "build": "python build_site.py",
     "dev": "node dev/devserver.mjs",
