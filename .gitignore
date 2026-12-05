@@ -12,3 +12,6 @@ website/revision-hub-netlify/
 .impeccable/
 # /brag launch videos: output only, never committed
 brag-output*/
+
+# spoken Learn chapters (Listen bar): needed in the deployed folder, so the build copies it; whether to commit it is a separate decision
+course-audio/

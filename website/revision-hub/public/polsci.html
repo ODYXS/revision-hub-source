@@ -1138,6 +1138,193 @@ html:has(.cc:not([data-view="dot"])) .rh-foot{--cc-pad:var(--cc-room,0px)}
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
 })();
 </script>
+<style data-voice>
+/* Listen bar (base/voice.js): a glass pill with the Listen button, a stop control and the Man / Woman switch */
+:where(.rh) .voice{display:flex;flex-direction:column;align-items:stretch;gap:var(--sp-2);width:100%;max-width:100%}
+:where(.rh) .vbar{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-1);width:100%;box-sizing:border-box;max-width:100%;padding:5px;border-radius:var(--r-pill)}
+:where(.rh) .vbar button{font-family:var(--f-display);font-weight:600;font-size:.88rem;cursor:pointer;border:0;color:var(--ink)}
+:where(.rh) .vbar .vplay{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:36px;padding:7px 16px 7px 12px;border-radius:var(--r-pill);background:var(--ink);color:var(--room)}
+:where(.rh) .vplay .vic{display:inline-flex}
+:where(.rh) .vbar svg{width:var(--ic-sm);height:var(--ic-sm);fill:currentColor;stroke:none}
+:where(.rh) .vstop{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 var(--bw) var(--edge)}
+:where(.rh) .vstop[hidden]{display:none}
+:where(.rh) .voice-seg{margin-left:auto}
+:where(.rh) .voice-seg button{min-width:64px}
+:where(.rh) .vbar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:where(.rh) .vmsg{margin:0;font-size:.88rem;color:var(--bad,var(--muted))}
+@media (max-width:420px){:where(.rh) .vplay{padding:7px 12px 7px 10px}:where(.rh) .voice-seg button{min-width:0;padding:7px 10px}}
+@media (prefers-reduced-motion:reduce){:where(.rh) .voice-seg .thumb{transition:none}}
+/* the speed menu (base/voice.js): the button shows the speed and a chevron bubble; the list is a glass body that opens under it (ODYXS's Select) */
+:where(.rh) .vspd{position:relative;flex:none}
+:where(.rh) .vspdbtn{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:36px;padding:6px 6px 6px 14px;border:0;border-radius:var(--r-pill);cursor:pointer;background:var(--glass);color:var(--ink);font:600 .88rem var(--f-display);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);transition:background-color var(--dur-2) var(--ease)}
+:where(.rh) .vspdbtn:hover{background:var(--glass-hi)}
+:where(.rh) .vspdbtn[aria-expanded="true"]{box-shadow:inset 0 1px 0 var(--edge), 0 0 0 2px var(--accent)}
+:where(.rh) .vspdc{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:color-mix(in oklab, var(--accent) 16%, transparent);transition:background-color var(--dur-2) var(--ease)}
+:where(.rh) .vspdbtn:hover .vspdc{background:color-mix(in oklab, var(--accent) 26%, transparent)}
+:where(.rh) .vspdc svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--dur-2) var(--ease)}
+:where(.rh) .vspdbtn[aria-expanded="true"] .vspdc svg{transform:rotate(180deg)}
+:where(.rh) .vspdbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:where(.rh) .vlist{position:absolute;top:calc(100% + var(--sp-2));left:0;z-index:20;margin:0;padding:var(--sp-1);list-style:none;min-width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;border-radius:var(--r-lg);background:var(--solid);color:var(--ink);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair), var(--shadow-2);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6)}
+:where(.rh) .vlist[hidden]{display:none}
+:where(.rh) .vlist li{min-height:36px;display:flex;align-items:center;padding:6px 14px;border-radius:var(--r-pill);cursor:pointer;font:600 .88rem var(--f-display);white-space:nowrap}
+:where(.rh) .vlist li:hover,:where(.rh) .vlist li:focus-visible{background:var(--glass-hi);outline:none}
+:where(.rh) .vlist li[aria-selected="true"]{background:var(--accent-fill);color:#fff}
+:where(.rh) .vlist li:focus-visible{box-shadow:0 0 0 2px var(--accent)}
+@media (prefers-reduced-motion:reduce){:where(.rh) .vspdc svg,:where(.rh) .vspdbtn{transition:none}}
+</style>
+<script data-voice>
+/* Listen bar for the Learn view (Macroeconomics, Political Science): a round Listen / Pause / Resume button, a stop control, a speed menu
+   and a Man / Woman switch. The speech is pre-made Opus (audio/<course>/<lang>/<homme|femme>/<chapter>.opus, see tools/voice/); the language
+   is the site's, the voice is the switch's. One audio element at a time, made at the first press (nothing is fetched before). The speed is
+   the browser's playback rate (the pitch stays). The menu follows ODYXS's Select: a glass body grows from the button and the options arrive
+   one after another. Reduced motion: no animation. */
+(() => {
+  const KEY = 'voice-gender-v1', SPEED_KEY = 'voice-speed-v1', SPEEDS = [0.75, 1, 1.25, 1.5];
+  const getSpeed = () => { try { const v = parseFloat(localStorage.getItem(SPEED_KEY)); return SPEEDS.includes(v) ? v : 1; } catch (e) { return 1; } };
+  const setSpeed = v => { try { localStorage.setItem(SPEED_KEY, String(v)); } catch (e) {} };
+  const ICON = {
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>',
+    stop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5h11v11h-11z"/></svg>',
+    chev: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg>'
+  };
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const token = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const ms = name => parseFloat(token(name)) * (token(name).endsWith('ms') ? 1 : 1000) || 300;
+  const EASE = () => token('--ease') || 'ease';
+  const lang = () => (window.UI_LANG || document.documentElement.lang || 'en').slice(0, 2) === 'fr' ? 'fr' : 'en';
+  const getGender = () => { try { return localStorage.getItem(KEY) === 'femme' ? 'femme' : 'homme'; } catch (e) { return 'homme'; } };
+  const setGender = g => { try { localStorage.setItem(KEY, g); } catch (e) {} };
+  let cur = null;   // { bar, stop }: the bar on the page and what ends its sound
+  const stopCur = () => { if (cur) cur.stop(); };
+  // the bar leaves the page when the view changes (a new chapter draws a new bar and stops the old one; another tab does not)
+  addEventListener('hashchange', () => setTimeout(() => { if (cur && !cur.bar.isConnected) { cur.stop(); cur = null; } }));   // after render() has run
+  addEventListener('pagehide', stopCur);
+
+  // the width of an element changes from its old size to its new one (the Listen button becomes Pause or Resume and back)
+  const morphWidth = (el, change) => {
+    const a = el.getBoundingClientRect().width; change();
+    if (reduced() || !el.animate) return;
+    const b = el.getBoundingClientRect().width;
+    if (Math.abs(a - b) > 1) el.animate([{ width: a + 'px' }, { width: b + 'px' }], { duration: ms('--dur-2'), easing: EASE() });
+  };
+  // an element appears or disappears: it grows from its own middle, or shrinks back into it, and is then hidden
+  const show = (el, on) => {
+    if (on) { el.hidden = false; if (!reduced() && el.animate) el.animate([{ opacity: 0, transform: 'scale(.5)' }, { opacity: 1, transform: 'none' }], { duration: ms('--dur-2'), easing: EASE() }); return; }
+    if (el.hidden) return;
+    if (reduced() || !el.animate) { el.hidden = true; return; }
+    const a = el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.5)' }], { duration: ms('--dur-1'), easing: EASE(), fill: 'forwards' });
+    a.onfinish = () => { el.hidden = true; a.cancel(); };
+  };
+
+  function mount(course, chap) {
+    stopCur();
+    let audio = null, state = 'idle', gender = getGender(), speed = getSpeed(), menuOpen = false;   // state: idle, playing, paused
+    const wrap = document.createElement('div'); wrap.className = 'voice';
+    wrap.innerHTML = '<div class="vbar lg">' +
+      '<button type="button" class="vplay" aria-pressed="false"><span class="vic"></span><span class="vt">Listen</span></button>' +
+      '<button type="button" class="vstop" aria-label="Stop" title="Stop" hidden>' + ICON.stop + '</button>' +
+      '<div class="vspd"><button type="button" class="vspdbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Speed"><span class="vspdv"></span><span class="vspdc">' + ICON.chev + '</span></button>' +
+      '<ul class="vlist" role="listbox" aria-label="Speed" hidden>' + SPEEDS.map(v => '<li role="option" tabindex="-1" data-v="' + v + '" aria-selected="false">' + v + 'x</li>').join('') + '</ul></div>' +
+      '<div class="seg voice-seg' + (gender === 'femme' ? ' is-2' : '') + '" role="radiogroup" aria-label="Voice"><span class="thumb" aria-hidden="true"></span>' +
+      '<button type="button" role="radio" data-g="homme">Man</button><button type="button" role="radio" data-g="femme">Woman</button></div></div>' +
+      '<p class="vmsg" role="status" hidden>The audio could not be loaded. Try again later.</p>';
+    const bar = wrap.firstChild, play = bar.querySelector('.vplay'), stopBtn = bar.querySelector('.vstop'), seg = bar.querySelector('.seg'),
+      spdBox = bar.querySelector('.vspd'), spdBtn = bar.querySelector('.vspdbtn'), spdVal = bar.querySelector('.vspdv'), list = bar.querySelector('.vlist'),
+      opts = [...list.querySelectorAll('li')], radios = [...seg.querySelectorAll('button')], msg = wrap.lastChild;
+    const paintSpeed = () => { spdVal.textContent = speed + 'x'; opts.forEach(li => li.setAttribute('aria-selected', String(Number(li.dataset.v) === speed))); };
+    const paint = () => {
+      const label = state === 'playing' ? 'Pause' : state === 'paused' ? 'Resume' : 'Listen';
+      morphWidth(play, () => {
+        play.querySelector('.vic').innerHTML = state === 'playing' ? ICON.pause : ICON.play;
+        play.querySelector('.vt').textContent = label; play.setAttribute('aria-label', label);
+        play.setAttribute('aria-pressed', String(state === 'playing'));
+      });
+      if (!reduced() && play.querySelector('.vt').animate) play.querySelector('.vt').animate([{ opacity: 0, transform: 'translateX(-4px)' }, { opacity: 1, transform: 'none' }], { duration: ms('--dur-1'), easing: EASE() });
+      show(stopBtn, state !== 'idle');
+      seg.classList.toggle('is-2', gender === 'femme');
+      radios.forEach(b => { b.setAttribute('aria-checked', String(b.dataset.g === gender)); b.tabIndex = b.dataset.g === gender ? 0 : -1; });
+    };
+    const fail = () => { state = 'idle'; msg.hidden = false; paint(); };
+    const reset = () => {   // back to the beginning, nothing loaded
+      if (audio) { audio.pause(); audio.removeAttribute('src'); audio.load(); audio = null; }
+      state = 'idle'; paint();
+    };
+    const start = () => {
+      msg.hidden = true;
+      audio = new Audio(); audio.preload = 'none';
+      audio.addEventListener('ended', reset); audio.addEventListener('error', fail);
+      audio.src = `audio/${course}/${lang()}/${gender}/${chap}.opus`; audio.playbackRate = speed;
+      state = 'playing'; paint();
+      audio.play().catch(e => { if (e.name !== 'AbortError') fail(); });
+    };
+    play.onclick = () => {
+      if (state === 'idle') start();
+      else if (state === 'playing') { audio.pause(); state = 'paused'; paint(); }
+      else { audio.play().catch(fail); state = 'playing'; paint(); }
+    };
+    stopBtn.onclick = () => { reset(); play.focus(); };
+
+    // the speed menu: Enter, Space or arrows open it; arrows move; Enter picks; Escape and Tab close
+    const setMenu = on => {
+      if (on === menuOpen) return;
+      menuOpen = on; spdBtn.setAttribute('aria-expanded', String(on));
+      if (on) {
+        list.hidden = false;
+        const li = opts.find(x => Number(x.dataset.v) === speed) || opts[0];
+        li.focus();
+        if (!reduced() && list.animate) {
+          list.animate([{ opacity: 0, transform: 'translateY(-6px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: ms('--dur-2'), easing: EASE() });
+          opts.forEach((o, i) => o.animate && o.animate([{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], { duration: ms('--dur-1'), delay: 60 + i * 35, easing: EASE(), fill: 'backwards' }));
+        }
+      } else {
+        const done = () => { list.hidden = true; };
+        if (reduced() || !list.animate) done();
+        else { const a = list.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms('--dur-1'), easing: EASE(), fill: 'forwards' }); a.onfinish = () => { done(); a.cancel(); }; }
+      }
+    };
+    const pickSpeed = v => {
+      speed = v; setSpeed(v); paintSpeed();
+      if (audio) audio.playbackRate = speed;   // the sound carries on at the new speed
+      setMenu(false); spdBtn.focus();
+    };
+    spdBtn.onclick = () => setMenu(!menuOpen);
+    spdBtn.onkeydown = e => {
+      if (['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); setMenu(true); }
+      else if (e.key === 'Escape') setMenu(false);
+    };
+    opts.forEach((li, k) => {
+      li.onclick = () => pickSpeed(Number(li.dataset.v));
+      li.onkeydown = e => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); opts[(k + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length].focus(); }
+        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickSpeed(Number(li.dataset.v)); }
+        else if (e.key === 'Escape' || e.key === 'Tab') { setMenu(false); spdBtn.focus(); }
+      };
+    });
+    // a click outside the menu closes it
+    const outside = e => { if (menuOpen && !spdBox.contains(e.target)) setMenu(false); };
+    document.addEventListener('pointerdown', outside);
+
+    const pick = g => {   // a new voice starts again from the beginning (playing carries on, paused or idle waits for Listen)
+      if (g === gender) return;
+      const was = state === 'playing'; reset(); gender = g; setGender(g); paint();
+      if (was) start();
+    };
+    radios.forEach((b, k) => {
+      b.onclick = () => pick(b.dataset.g);
+      b.onkeydown = e => {
+        const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (!d) return;
+        e.preventDefault(); const n = radios[(k + d + 2) % 2]; pick(n.dataset.g); n.focus();
+      };
+    });
+    paintSpeed(); paint();
+    cur = { bar: wrap, stop: () => { reset(); document.removeEventListener('pointerdown', outside); } };
+    return wrap;
+  }
+  (window.RH = window.RH || {}).voice = { mount };
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">
 
 <title>Political Science</title>
@@ -1333,7 +1520,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="e2277087b7e9" data-parts="core,pol">
+<script data-i18n data-ver="bfe7bf56a87d" data-parts="core,pol">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -2248,7 +2435,7 @@ VIEWS.learn = function () {
     s.key ? h('p', { class: 'key', text: s.key }) : null);
   const i = CHAPTERS.indexOf(c);
   return h('section', null, nav,
-    h('div', { class: 'stack' }, h('h2', { text: c.title }), h('p', { class: 'muted', text: c.lead })),
+    h('div', { class: 'stack' }, RH.voice.mount('pol', c.id), h('h2', { text: c.title }), h('p', { class: 'muted', text: c.lead })),
     c.sections.map(sec),
     h('div', { class: 'row center' },
       i < CHAPTERS.length - 1 ? h('button', { class: 'btn primary', type: 'button', onclick: () => { S.chap = CHAPTERS[i + 1].id; save(); render(); } }, 'Next session') : h('button', { class: 'btn primary', type: 'button', onclick: () => go('explain') }, 'Practise with Explain')));

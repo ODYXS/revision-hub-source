@@ -96,3 +96,11 @@ Year||Année
 What is the difference between power and authority?||Quelle est la différence entre pouvoir et autorité ?
 Not quite.||Pas tout à fait.
 Answer:||Réponse :
+Listen||Écouter
+Pause||Pause
+Resume||Reprendre
+Stop||Arrêter
+Voice||Voix
+Man||Homme
+Woman||Femme
+The audio could not be loaded. Try again later.||L'audio n'a pas pu être chargé. Réessaie plus tard.

@@ -167,7 +167,9 @@ def base_block(out):
     css = (ROOT / 'base' / 'base.css').read_text(encoding='utf-8')
     js = (ROOT / 'base' / 'base.js').read_text(encoding='utf-8') + supabase_slot((ROOT / 'base' / 'progress.js').read_text(encoding='utf-8'), 'base/progress.js')
     ck_css = (ROOT / 'base' / 'cookies.css').read_text(encoding='utf-8'); ck_js = (ROOT / 'base' / 'cookies.js').read_text(encoding='utf-8')   # the cookie pill, on every page
-    return f'<style data-base>\n{css}{ck_css}</style>\n<script data-base>\n{js}</script>\n<script data-cookies>\n{ck_js}</script>\n' + (RH_FONTS if out in RH_PAGES else '')
+    vo = ''   # the Listen bar (base/voice.js), on the Learn views of Macroeconomics and Political Science only
+    if out in ('macro.html', 'polsci.html'): vo = '<style data-voice>\n' + (ROOT / 'base' / 'voice.css').read_text(encoding='utf-8') + '</style>\n<script data-voice>\n' + (ROOT / 'base' / 'voice.js').read_text(encoding='utf-8') + '</script>\n'
+    return f'<style data-base>\n{css}{ck_css}</style>\n<script data-base>\n{js}</script>\n<script data-cookies>\n{ck_js}</script>\n' + vo + (RH_FONTS if out in RH_PAGES else '')
 # the last element of every page's body, after all its scripts: after a change of language the browser holds the first
 # paint until it is read (base.js), so the English / French morph starts from the whole page, translated
 END = '<i id="rh-end" hidden></i>\n'
@@ -237,6 +239,7 @@ def build():
         global I18N_VER; I18N_VER = hashlib.sha1(''.join(dicts).encode('utf-8')).hexdigest()[:12]
     shutil.copy(ROOT / 'fb' / 'reviews-admin.html', PUB / 'reviews-admin.html')
     (PUB / 'intro').mkdir(); shutil.copy(ROOT / 'hub' / 'intro' / 'revision-hub-intro.mp4', PUB / 'intro' / 'revision-hub-intro.mp4')   # the hub's opening video (hub/intro.js)
+    if (ROOT / 'course-audio').is_dir(): shutil.copytree(ROOT / 'course-audio', PUB / 'audio')   # the spoken Learn chapters (Listen bar; made with tools/voice/)
     # Univer (Apache-2.0), the spreadsheet of the Excel tasks: bundled from node_modules (npm install), served from the site
     # itself (no CDN), loaded by excel.html only when a task needs it
     VEND = PUB / 'vendor'; VEND.mkdir()

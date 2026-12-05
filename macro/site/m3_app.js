@@ -163,7 +163,7 @@ VIEWS.learn = function () {
     s.key ? h('p', { class: 'key', text: s.key }) : null);
   const i = CHAPTERS.indexOf(c);
   return h('section', null, nav,
-    h('div', { class: 'stack' }, h('h2', { text: c.title }), h('p', { class: 'muted', text: c.lead })),
+    h('div', { class: 'stack' }, RH.voice.mount('macro', c.id), h('h2', { text: c.title }), h('p', { class: 'muted', text: c.lead })),
     c.sections.map(sec),
     h('div', { class: 'row center' },
       i < CHAPTERS.length - 1 ? h('button', { class: 'btn primary', type: 'button', onclick: () => { S.chap = CHAPTERS[i + 1].id; save(); render(); } }, 'Next chapter') : null));

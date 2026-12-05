@@ -1,0 +1,7 @@
+# Left out of the knowledge graph: build output, course texts and old files.
+# (node_modules, brag-output* and the dev stores are already skipped through .gitignore.)
+website/
+course-material/
+i18n/out/
+docs/
+graphify-out/
