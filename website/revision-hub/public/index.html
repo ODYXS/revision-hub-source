@@ -1602,6 +1602,7 @@ html[data-mood="night"] .dash{--dash-bg:#1a1a19;--dash-ink:#f0efec;--dash-muted:
 /* the tiles: an icon, the figure with its units set small, and a line of context (the last tile: the 30 days as squares) */
 .dash-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3)}
 .dash-tile{display:flex;flex-direction:column;gap:var(--sp-1);padding:16px 16px 15px;border-radius:var(--r-xl);min-width:0}
+.dash-admin-note{grid-column:span 2;justify-content:center;margin:0;font-size:.92rem;line-height:1.45;color:var(--muted)}   /* the admin card's note fills the rest of its row, in the same glass as the tiles */
 .dash-tile>*{position:relative;z-index:3}
 .dash-ic{width:34px;height:34px;margin-bottom:8px;border-radius:var(--r-sm);display:grid;place-items:center;color:color-mix(in oklab, var(--c) 62%, var(--ink));
   background:color-mix(in oklab, var(--c) 16%, transparent);box-shadow:inset 0 0 0 1px color-mix(in oklab, var(--c) 28%, transparent)}
@@ -2155,7 +2156,7 @@ html.i18n-wait body{visibility:hidden}
       <div class="dash-tiles dash-admin" id="dashAdmin" role="group" aria-label="Visitors now and today (admin only)" hidden>
         <div class="dash-tile lg"><span class="dash-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9"/></svg></span><b class="dash-tv" id="adminNow">0</b><span class="dash-tl">On the site now</span></div>
         <div class="dash-tile lg"><span class="dash-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><b class="dash-tv" id="adminToday">0</b><span class="dash-tl">Visitors today</span></div>
-        <p class="dash-admin-note">Only you see this card. Visitors counted once a day, in Paris time.</p>
+        <p class="dash-tile lg dash-admin-note">Only you see this card. Visitors counted once a day, in Paris time.</p>
       </div>
       <section class="dash-card" aria-labelledby="dashTimeT">
         <div class="dash-top">
