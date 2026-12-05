@@ -123,7 +123,7 @@
       </article>
       <article class="legal-card" id="lgData" data-anim>
         <h3>Your data</h3>
-        <p>The hub collects as little as it can. There is no advertising, no tracking cookie and no visitor statistics. Zadig Colin is responsible for the data described here (the data controller): write to support@revision-hub.fr.</p>
+        <p>The hub collects as little as it can. There is no advertising and no tracking cookie. The hub counts the visitors on it, for its owner only: each visit adds a salted daily hash of the IP address and browser, never the address itself, kept for about a week. Zadig Colin is responsible for the data described here (the data controller): write to support@revision-hub.fr.</p>
         <dl class="legal-dl">
           <dt>On your device</dt><dd>Your scores and progress, Night / Day, language and voice choices, your login and your number of Ask AI questions today are kept in your browser's storage. They stay on this device, unless you log in to an account. This storage only serves the hub's own features and is never used to track you, so it needs no consent. The cookie button at the bottom right asks whether the hub may remember the last course you opened: that is the only optional item, it stays off until you accept, and your choice is kept in the same storage.</dd>
           <dt>Ask AI</dt><dd>Your question and the conversation so far are sent to Google (the Gemini API, Google LLC, United States), whose AI writes the answer, or to Groq, Inc. (United States) when Google's service does not answer. Google may use what it receives to improve its products, so do not write personal information in your questions. The hub does not keep them.</dd>
@@ -281,6 +281,11 @@
         <button class="pill" id="dashOut" type="button">Log out</button>
       </header>
       <div class="dash-tiles" id="dashTiles"></div>
+      <div class="dash-tiles dash-admin" id="dashAdmin" role="group" aria-label="Visitors now and today (admin only)" hidden>
+        <div class="dash-tile lg"><span class="dash-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9"/></svg></span><b class="dash-tv" id="adminNow">0</b><span class="dash-tl">On the site now</span></div>
+        <div class="dash-tile lg"><span class="dash-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><b class="dash-tv" id="adminToday">0</b><span class="dash-tl">Visitors today</span></div>
+        <p class="dash-admin-note">Only you see this card. Visitors counted once a day, in Paris time.</p>
+      </div>
       <section class="dash-card" aria-labelledby="dashTimeT">
         <div class="dash-top">
           <div><h3 id="dashTimeT">Time on the site</h3><p class="dash-sub">Minutes a day, the last 14 days</p></div>

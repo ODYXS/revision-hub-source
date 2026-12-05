@@ -376,5 +376,10 @@
     document.body ? lens() : document.addEventListener('DOMContentLoaded', lens);
   }
 
+  // presence: an open, visible page says so once a minute (/api/presence; the admin's card in the dashboard counts it). Nothing is stored
+  // on the device; the server keeps only a salted daily hash of the visitor. Local previews send it too (the dev server answers 503).
+  const beat = () => { if (document.visibilityState === 'visible') fetch('/api/presence', { method: 'POST', keepalive: true }).catch(() => {}); };
+  beat(); setInterval(beat, 60000); document.addEventListener('visibilitychange', beat);
+
   window.RH = { theme, mountThemeControl, mountLangControl, bubble, scrollFades, go, arrival, shell, pick, reduced };
 })();

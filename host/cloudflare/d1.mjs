@@ -7,6 +7,7 @@ const SCHEMA = [
   'CREATE TABLE IF NOT EXISTS reviews (id TEXT PRIMARY KEY, t INTEGER NOT NULL, stars INTEGER NOT NULL, text TEXT NOT NULL, name TEXT NOT NULL, course TEXT NOT NULL)',
   'CREATE TABLE IF NOT EXISTS progress (uid TEXT PRIMARY KEY, doc TEXT NOT NULL, t INTEGER NOT NULL)',
   'CREATE TABLE IF NOT EXISTS hits (k TEXT PRIMARY KEY, n INTEGER NOT NULL, until INTEGER NOT NULL)',
+  'CREATE TABLE IF NOT EXISTS visits (day TEXT NOT NULL, vid TEXT NOT NULL, last INTEGER NOT NULL, PRIMARY KEY (day, vid))',
 ];
 let made = false;   // once per isolate
 async function open(env) {
@@ -27,6 +28,18 @@ export const progressStore = env => ({
   get: async id => { const row = await (await open(env)).prepare('SELECT doc FROM progress WHERE uid = ?').bind(id).first(); return row ? JSON.parse(row.doc) : null; },
   put: async (id, doc) => { await (await open(env)).prepare('INSERT INTO progress (uid, doc, t) VALUES (?, ?, ?) ON CONFLICT (uid) DO UPDATE SET doc = excluded.doc, t = excluded.t').bind(id, JSON.stringify(doc), Date.now()).run(); },
   remove: async id => { await (await open(env)).prepare('DELETE FROM progress WHERE uid = ?').bind(id).run(); },
+});
+
+// one row per visitor per Paris day (stats.mjs): the key is a salted hash, the last time seen
+export const statsStore = env => ({
+  beat: async (day, vid, t) => { await (await open(env)).prepare('INSERT INTO visits (day, vid, last) VALUES (?, ?, ?) ON CONFLICT (day, vid) DO UPDATE SET last = excluded.last').bind(day, vid, t).run(); },
+  count: async (day, since) => {
+    const db = await open(env);
+    const now = (await db.prepare('SELECT COUNT(*) AS n FROM visits WHERE day = ? AND last >= ?').bind(day, since).first()).n;
+    const today = (await db.prepare('SELECT COUNT(*) AS n FROM visits WHERE day = ?').bind(day).first()).n;
+    return { now, today };
+  },
+  prune: async day => { await (await open(env)).prepare('DELETE FROM visits WHERE day < ?').bind(day).run(); },
 });
 
 // Netlify's rateLimit, the Cloudflare way (Pages Functions have no rate-limiting binding, and a WAF rule needs a custom

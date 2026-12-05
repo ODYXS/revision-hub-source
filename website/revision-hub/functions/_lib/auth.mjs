@@ -11,7 +11,7 @@ const service = env => env.RH_AUTH_URL ? { url: env.RH_AUTH_URL.replace(/\/$/, '
   : SUPABASE.url ? { url: SUPABASE.url + '/auth/v1', key: SUPABASE.key } : null;
 export const accountsOpen = env => !!service(env);
 
-// the user behind the request's Bearer token, { id }, or null; nothing but the token is trusted from the browser
+// the user behind the request's Bearer token, { id, email }, or null; nothing but the token is trusted from the browser
 export async function currentUser(req, env) {
   const h = req.headers.get('authorization') || '', s = service(env);
   if (!s || !/^Bearer [\w.-]{10,4096}$/.test(h)) return null;
@@ -19,6 +19,6 @@ export async function currentUser(req, env) {
     const r = await fetch(s.url + '/user', { headers: Object.assign({ authorization: h }, s.key ? { apikey: s.key } : null) });
     if (!r.ok) return null;
     const u = await r.json();
-    return u && typeof u.id === 'string' && /^[\w-]{6,64}$/.test(u.id) ? { id: u.id } : null;
+    return u && typeof u.id === 'string' && /^[\w-]{6,64}$/.test(u.id) ? { id: u.id, email: typeof u.email === 'string' ? u.email : '' } : null;
   } catch (e) { return null; }
 }

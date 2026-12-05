@@ -828,8 +828,18 @@ void main(){
   }
   let dashData = null, dashMsg = '', introT = 0;
   const dashNote = m => { dashMsg = m; drawDash(); };
+  // the admin's card (visitors now and today): /api/stats answers 403 to every account but the admin's, so the card stays hidden for the others
+  async function adminCard() {
+    const box = $('dashAdmin'), t = await RH.auth.token();
+    const r = t ? await fetch('/api/stats', { headers: { authorization: 'Bearer ' + t }, cache: 'no-store' }).catch(() => null) : null;
+    if (!r || !r.ok) { box.hidden = true; return; }
+    const d = await r.json();
+    $('adminNow').textContent = String(d.now); $('adminToday').textContent = String(d.today); box.hidden = false;
+  }
+  setInterval(() => { if (!$('dashAdmin').hidden) adminCard(); }, 60000);
   function drawDash() {
     const u = RH.auth.user(); if (!u || !dashData) return;
+    adminCard();
     $('dashWho').textContent = u.name ? u.name + ' · ' + u.email : u.email;
     $('dashAv').textContent = (u.name ? u.name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('') : u.email[0] || '').toUpperCase();
     const v = dashData, days = (a, b) => { let s = 0; for (let k = a; k < b; k++) s += daySum(v.time, k); return s; };

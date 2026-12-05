@@ -823,6 +823,11 @@ html:has(.cc:not([data-view="dot"])) .rh-foot{--cc-pad:var(--cc-room,0px)}
     document.body ? lens() : document.addEventListener('DOMContentLoaded', lens);
   }
 
+  // presence: an open, visible page says so once a minute (/api/presence; the admin's card in the dashboard counts it). Nothing is stored
+  // on the device; the server keeps only a salted daily hash of the visitor. Local previews send it too (the dev server answers 503).
+  const beat = () => { if (document.visibilityState === 'visible') fetch('/api/presence', { method: 'POST', keepalive: true }).catch(() => {}); };
+  beat(); setInterval(beat, 60000); document.addEventListener('visibilitychange', beat);
+
   window.RH = { theme, mountThemeControl, mountLangControl, bubble, scrollFades, go, arrival, shell, pick, reduced };
 })();
 /* ================= Accounts and progress (every page) =================
@@ -1739,7 +1744,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="bfe7bf56a87d" data-parts="core">
+<script data-i18n data-ver="5ad931328c43" data-parts="core">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -1989,7 +1994,7 @@ html.i18n-wait body{visibility:hidden}
       </article>
       <article class="legal-card" id="lgData" data-anim>
         <h3>Your data</h3>
-        <p>The hub collects as little as it can. There is no advertising, no tracking cookie and no visitor statistics. Zadig Colin is responsible for the data described here (the data controller): write to support@revision-hub.fr.</p>
+        <p>The hub collects as little as it can. There is no advertising and no tracking cookie. The hub counts the visitors on it, for its owner only: each visit adds a salted daily hash of the IP address and browser, never the address itself, kept for about a week. Zadig Colin is responsible for the data described here (the data controller): write to support@revision-hub.fr.</p>
         <dl class="legal-dl">
           <dt>On your device</dt><dd>Your scores and progress, Night / Day, language and voice choices, your login and your number of Ask AI questions today are kept in your browser's storage. They stay on this device, unless you log in to an account. This storage only serves the hub's own features and is never used to track you, so it needs no consent. The cookie button at the bottom right asks whether the hub may remember the last course you opened: that is the only optional item, it stays off until you accept, and your choice is kept in the same storage.</dd>
           <dt>Ask AI</dt><dd>Your question and the conversation so far are sent to Google (the Gemini API, Google LLC, United States), whose AI writes the answer, or to Groq, Inc. (United States) when Google's service does not answer. Google may use what it receives to improve its products, so do not write personal information in your questions. The hub does not keep them.</dd>
@@ -2147,6 +2152,11 @@ html.i18n-wait body{visibility:hidden}
         <button class="pill" id="dashOut" type="button">Log out</button>
       </header>
       <div class="dash-tiles" id="dashTiles"></div>
+      <div class="dash-tiles dash-admin" id="dashAdmin" role="group" aria-label="Visitors now and today (admin only)" hidden>
+        <div class="dash-tile lg"><span class="dash-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9"/></svg></span><b class="dash-tv" id="adminNow">0</b><span class="dash-tl">On the site now</span></div>
+        <div class="dash-tile lg"><span class="dash-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><b class="dash-tv" id="adminToday">0</b><span class="dash-tl">Visitors today</span></div>
+        <p class="dash-admin-note">Only you see this card. Visitors counted once a day, in Paris time.</p>
+      </div>
       <section class="dash-card" aria-labelledby="dashTimeT">
         <div class="dash-top">
           <div><h3 id="dashTimeT">Time on the site</h3><p class="dash-sub">Minutes a day, the last 14 days</p></div>
@@ -2999,8 +3009,18 @@ void main(){
   }
   let dashData = null, dashMsg = '', introT = 0;
   const dashNote = m => { dashMsg = m; drawDash(); };
+  // the admin's card (visitors now and today): /api/stats answers 403 to every account but the admin's, so the card stays hidden for the others
+  async function adminCard() {
+    const box = $('dashAdmin'), t = await RH.auth.token();
+    const r = t ? await fetch('/api/stats', { headers: { authorization: 'Bearer ' + t }, cache: 'no-store' }).catch(() => null) : null;
+    if (!r || !r.ok) { box.hidden = true; return; }
+    const d = await r.json();
+    $('adminNow').textContent = String(d.now); $('adminToday').textContent = String(d.today); box.hidden = false;
+  }
+  setInterval(() => { if (!$('dashAdmin').hidden) adminCard(); }, 60000);
   function drawDash() {
     const u = RH.auth.user(); if (!u || !dashData) return;
+    adminCard();
     $('dashWho').textContent = u.name ? u.name + ' · ' + u.email : u.email;
     $('dashAv').textContent = (u.name ? u.name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('') : u.email[0] || '').toUpperCase();
     const v = dashData, days = (a, b) => { let s = 0; for (let k = a; k < b; k++) s += daySum(v.time, k); return s; };
