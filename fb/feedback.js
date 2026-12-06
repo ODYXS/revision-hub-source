@@ -155,9 +155,9 @@
     if (document.querySelector('.fb-ask')) return;
     const mark = () => { const s = load(); s.asked = true; save(s); };
     const box = el('div', { class: 'fb-ask lg', role: 'region', 'aria-label': 'Leave a review' },
-      el('p', { text: 'Enjoying the revision hub? Leave a review.' }),
       el('div', { class: 'fb-row' },
         el('button', { class: 'fb-btn main', type: 'button', text: 'Leave a review', onclick: () => { mark(); box.remove(); dialog('all', ASK_NAME[course]); } }),
+        el('p', { text: 'Enjoying the revision hub? Leave a review.' }),
         el('button', { class: 'fb-btn', type: 'button', text: 'Not now', onclick: () => { mark(); box.remove(); } })));
     document.body.append(box);
     box.querySelector('.fb-btn.main').focus({ preventScroll: true });
