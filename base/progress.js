@@ -142,6 +142,7 @@
     const h = hist();
     h.att.push(Object.assign({ id: rid(), c: o.course, m: o.mode, s: Math.round(o.score * 10) / 10, x: o.max, t: Date.now() }, o.level ? { lv: String(o.level).slice(0, 20) } : null, o.dur ? { d: Math.round(o.dur / 1000) } : null));
     h.att = h.att.slice(-1000); keep(HIST, h); sync(true);
+    document.dispatchEvent(new CustomEvent('rh:finished', { detail: { course: o.course, mode: o.mode } }));   // the review prompt (fb/feedback.js) listens
   }
   // time on the site: counted in steps of at most 30 s while the page is visible and was used in the last 2 minutes
   let used = Date.now(), tick = Date.now();

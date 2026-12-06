@@ -974,6 +974,7 @@ html:has(.cc:not([data-view="dot"])) .rh-foot{--cc-pad:var(--cc-room,0px)}
     const h = hist();
     h.att.push(Object.assign({ id: rid(), c: o.course, m: o.mode, s: Math.round(o.score * 10) / 10, x: o.max, t: Date.now() }, o.level ? { lv: String(o.level).slice(0, 20) } : null, o.dur ? { d: Math.round(o.dur / 1000) } : null));
     h.att = h.att.slice(-1000); keep(HIST, h); sync(true);
+    document.dispatchEvent(new CustomEvent('rh:finished', { detail: { course: o.course, mode: o.mode } }));   // the review prompt (fb/feedback.js) listens
   }
   // time on the site: counted in steps of at most 30 s while the page is visible and was used in the last 2 minutes
   let used = Date.now(), tick = Date.now();
@@ -1746,7 +1747,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="5ad931328c43" data-parts="core">
+<script data-i18n data-ver="37ce0980f870" data-parts="core">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -1935,7 +1936,7 @@ html.i18n-wait body{visibility:hidden}
         <a class="pill lg" href="mailto:support@revision-hub.fr" title="support@revision-hub.fr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email</span></a>
         <a class="pill lg" href="https://www.instagram.com/zadig.cln/" target="_blank" rel="noopener noreferrer" title="@zadig.cln"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Instagram</span></a>
       </nav>
-      <p class="updated">Last updated 5 December 2026</p>
+      <p class="updated">Last updated 6 December 2026</p>
     </footer>
     <div class="legal-foot" data-anim>
       <p class="official">A student project to help with revision. Not an official EDHEC website.</p>
@@ -3362,6 +3363,15 @@ html.rh .fb-hub .fb-rev-top b{color:var(--ink)}
 html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
 @media (max-width:600px){html.rh .fb-hub .fb-sum{flex-direction:column;gap:var(--sp-3);width:100%}html.rh .fb-hub .fb-bars{width:100%}}
 @media print{.fb-ov{display:none!important}}
+
+/* the review prompt after a finished MCQ or exam (asked once per device): a glass bar at the bottom, above the course's controls */
+.fb-ask{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:55;box-sizing:border-box;width:min(440px,calc(100% - 32px));
+  padding:var(--sp-4);display:grid;gap:var(--sp-3);border-radius:var(--r-xl);color:var(--ink);background:var(--glass);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair), 0 18px 40px -20px rgba(0,0,0,.45)}
+.fb-ask p{margin:0;font-size:.95rem;line-height:1.45}
+.fb-ask .fb-row{justify-content:flex-end}
+@media (prefers-reduced-motion:no-preference){.fb-ask{animation:fb-ask-in var(--dur-2) var(--ease) both}}
+@keyframes fb-ask-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
 </style>
 <script data-fb data-mode="hub" data-course="all">
 (() => {
@@ -3436,13 +3446,13 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
   }
 
   /* ---------- dialog ---------- */
-  function dialog(course) {
+  function dialog(course, name) {
     const back = document.activeElement;
     const close = () => { ov.remove(); document.removeEventListener('keydown', esc, true); removeEventListener('hashchange', close); back && back.focus && back.focus(); };
     const esc = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
     const body = el('div');
     const ov = el('div', { class: 'fb-ov', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Leave a review' },
-      el('div', { class: 'fb-dlg' }, el('div', { class: 'fb-dlg-head' }, el('b', { text: `Rate ${NAMES[course]}` }), el('button', { class: 'fb-x', type: 'button', 'aria-label': 'Close', text: '×', onclick: () => close() })), body));
+      el('div', { class: 'fb-dlg' }, el('div', { class: 'fb-dlg-head' }, el('b', { text: `Rate ${name || NAMES[course]}` }), el('button', { class: 'fb-x', type: 'button', 'aria-label': 'Close', text: '×', onclick: () => close() })), body));
     body.append(reviewForm(course, () => { put(body, el('p', { class: 'fb-ok', text: 'Thank you! Your review is now on the site.' })); setTimeout(close, 1600); }));
     ov.addEventListener('click', e => { if (e.target === ov) close(); });
     document.addEventListener('keydown', esc, true);
@@ -3506,7 +3516,31 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
     if (!slot && location.hash === '#reviews') { let once = false; subs.push(() => { if (!once) { once = true; sec.scrollIntoView({ block: 'start' }); } }); }
   }
 
+  /* ---------- asked once, after a finished MCQ or exam: on this device only (the flag is kept in fb-v1) ---------- */
+  // Reviews from the course pages are posted for the whole hub ('all'); the dialog names the course the student just finished.
+  const ASK_NAME = { fa: 'Financial Accounting', macro: 'Macroeconomics', pol: 'Political Science', word: 'Word', excel: 'Excel' };
+  function askOnce() {
+    document.addEventListener('rh:finished', e => {
+      const d = e.detail || {};
+      if (!['mcq', 'exam'].includes(d.mode)) return;
+      const s = load(); if (s.asked || (s.reviewed || {}).all) return;   // asked once on this device, whatever the answer
+      setTimeout(() => prompt(d.course), 1500);   // after the result has been drawn
+    });
+  }
+  function prompt(course) {
+    if (document.querySelector('.fb-ask')) return;
+    const mark = () => { const s = load(); s.asked = true; save(s); };
+    const box = el('div', { class: 'fb-ask lg', role: 'region', 'aria-label': 'Leave a review' },
+      el('p', { text: 'Enjoying the revision hub? Leave a review.' }),
+      el('div', { class: 'fb-row' },
+        el('button', { class: 'fb-btn main', type: 'button', text: 'Leave a review', onclick: () => { mark(); box.remove(); dialog('all', ASK_NAME[course]); } }),
+        el('button', { class: 'fb-btn', type: 'button', text: 'Not now', onclick: () => { mark(); box.remove(); } })));
+    document.body.append(box);
+    box.querySelector('.fb-btn.main').focus({ preventScroll: true });
+  }
+
   if (MODE === 'hub') hub(); else strip();
+  if (MODE !== 'hub') askOnce();
   fetchReviews();
 })();
 </script>

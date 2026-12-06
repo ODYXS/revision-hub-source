@@ -70,13 +70,13 @@
   }
 
   /* ---------- dialog ---------- */
-  function dialog(course) {
+  function dialog(course, name) {
     const back = document.activeElement;
     const close = () => { ov.remove(); document.removeEventListener('keydown', esc, true); removeEventListener('hashchange', close); back && back.focus && back.focus(); };
     const esc = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
     const body = el('div');
     const ov = el('div', { class: 'fb-ov', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Leave a review' },
-      el('div', { class: 'fb-dlg' }, el('div', { class: 'fb-dlg-head' }, el('b', { text: `Rate ${NAMES[course]}` }), el('button', { class: 'fb-x', type: 'button', 'aria-label': 'Close', text: '×', onclick: () => close() })), body));
+      el('div', { class: 'fb-dlg' }, el('div', { class: 'fb-dlg-head' }, el('b', { text: `Rate ${name || NAMES[course]}` }), el('button', { class: 'fb-x', type: 'button', 'aria-label': 'Close', text: '×', onclick: () => close() })), body));
     body.append(reviewForm(course, () => { put(body, el('p', { class: 'fb-ok', text: 'Thank you! Your review is now on the site.' })); setTimeout(close, 1600); }));
     ov.addEventListener('click', e => { if (e.target === ov) close(); });
     document.addEventListener('keydown', esc, true);
@@ -140,6 +140,30 @@
     if (!slot && location.hash === '#reviews') { let once = false; subs.push(() => { if (!once) { once = true; sec.scrollIntoView({ block: 'start' }); } }); }
   }
 
+  /* ---------- asked once, after a finished MCQ or exam: on this device only (the flag is kept in fb-v1) ---------- */
+  // Reviews from the course pages are posted for the whole hub ('all'); the dialog names the course the student just finished.
+  const ASK_NAME = { fa: 'Financial Accounting', macro: 'Macroeconomics', pol: 'Political Science', word: 'Word', excel: 'Excel' };
+  function askOnce() {
+    document.addEventListener('rh:finished', e => {
+      const d = e.detail || {};
+      if (!['mcq', 'exam'].includes(d.mode)) return;
+      const s = load(); if (s.asked || (s.reviewed || {}).all) return;   // asked once on this device, whatever the answer
+      setTimeout(() => prompt(d.course), 1500);   // after the result has been drawn
+    });
+  }
+  function prompt(course) {
+    if (document.querySelector('.fb-ask')) return;
+    const mark = () => { const s = load(); s.asked = true; save(s); };
+    const box = el('div', { class: 'fb-ask lg', role: 'region', 'aria-label': 'Leave a review' },
+      el('p', { text: 'Enjoying the revision hub? Leave a review.' }),
+      el('div', { class: 'fb-row' },
+        el('button', { class: 'fb-btn main', type: 'button', text: 'Leave a review', onclick: () => { mark(); box.remove(); dialog('all', ASK_NAME[course]); } }),
+        el('button', { class: 'fb-btn', type: 'button', text: 'Not now', onclick: () => { mark(); box.remove(); } })));
+    document.body.append(box);
+    box.querySelector('.fb-btn.main').focus({ preventScroll: true });
+  }
+
   if (MODE === 'hub') hub(); else strip();
+  if (MODE !== 'hub') askOnce();
   fetchReviews();
 })();
