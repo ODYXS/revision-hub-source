@@ -1564,7 +1564,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="1e692e0fd016" data-parts="core,macro">
+<script data-i18n data-ver="41ce884532c2" data-parts="core,macro">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -2863,7 +2863,14 @@ const KEY_TERMS = ['gross domestic product', 'GDP', 'gross national product', 'G
   'government debt', 'tax wedge', 'Laffer curve', 'automatic stabilizers', 'fiscal policy', 'monetary policy',
   'transmission mechanism', 'central bank', 'greenhouse gas', 'climate change', 'Paris Agreement', 'biodiversity',
   'planetary boundaries', 'tragedy of the commons', 'externality', 'Pigouvian tax', 'polluter pays principle',
-  'sustainable development', 'circular economy', ];
+  'sustainable development', 'circular economy',
+  'income', 'wages', 'wage', 'minimum wage', 'profits', 'value added', 'intermediate consumption', 'final consumption', 'output',
+  'production', 'household', 'firm', 'economic agents', 'leakages', 'injections', 'fiscal stimulus', 'public spending',
+  'taxes', 'recession', 'budget deficit', 'budget surplus', 'public debt', 'productivity', 'labor market', 'money supply',
+  'price level', 'real wage', 'natural resources', 'exports', 'imports', 'net exports', 'Keynesian', 'monetarist',
+  'classical model', 'wage-price spiral', 'cost-push inflation', 'demand-led inflation', 'Solow', 'Schumpeter',
+  'carbon price', 'emissions', 'Pigou', 'Coase', 'transaction costs', 'Ostrom', 'precautionary principle',
+  'strong sustainability', 'Phillips', 'tax revenues', 'expenditure'];
 const emph = t => {
   const fr = (window.UI_LANG || 'en') !== 'en';
   const shown = fr ? window.uiT(t) : t, low = shown.toLowerCase(), taken = [];

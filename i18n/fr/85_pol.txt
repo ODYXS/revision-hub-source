@@ -1508,3 +1508,26 @@ ambiguity||ambiguïté
 political actors||acteurs politiques
 sovereignty||souveraineté
 polis||polis
+socialization||socialisation
+generation||génération
+vote||vote
+voting||vote
+elections||élections
+turnout||taux de participation
+ideology||idéologie
+political parties||partis politiques
+party||parti
+institutions||institutions
+citizenship||citoyenneté
+domination||domination
+territory||territoire
+legitimate use of physical force||usage légitime de la force physique
+nationality||nationalité
+national consciousness||conscience nationale
+mobilization||mobilisation
+social movements||mouvements sociaux
+public opinion||opinion publique
+legitimate power||pouvoir légitime
+traditional authority||autorité traditionnelle
+charismatic authority||autorité charismatique
+legal-rational authority||autorité légale-rationnelle

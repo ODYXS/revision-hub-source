@@ -94,7 +94,14 @@ const KEY_TERMS = ['gross domestic product', 'GDP', 'gross national product', 'G
   'government debt', 'tax wedge', 'Laffer curve', 'automatic stabilizers', 'fiscal policy', 'monetary policy',
   'transmission mechanism', 'central bank', 'greenhouse gas', 'climate change', 'Paris Agreement', 'biodiversity',
   'planetary boundaries', 'tragedy of the commons', 'externality', 'Pigouvian tax', 'polluter pays principle',
-  'sustainable development', 'circular economy', ];
+  'sustainable development', 'circular economy',
+  'income', 'wages', 'wage', 'minimum wage', 'profits', 'value added', 'intermediate consumption', 'final consumption', 'output',
+  'production', 'household', 'firm', 'economic agents', 'leakages', 'injections', 'fiscal stimulus', 'public spending',
+  'taxes', 'recession', 'budget deficit', 'budget surplus', 'public debt', 'productivity', 'labor market', 'money supply',
+  'price level', 'real wage', 'natural resources', 'exports', 'imports', 'net exports', 'Keynesian', 'monetarist',
+  'classical model', 'wage-price spiral', 'cost-push inflation', 'demand-led inflation', 'Solow', 'Schumpeter',
+  'carbon price', 'emissions', 'Pigou', 'Coase', 'transaction costs', 'Ostrom', 'precautionary principle',
+  'strong sustainability', 'Phillips', 'tax revenues', 'expenditure'];
 const emph = t => {
   const fr = (window.UI_LANG || 'en') !== 'en';
   const shown = fr ? window.uiT(t) : t, low = shown.toLowerCase(), taken = [];

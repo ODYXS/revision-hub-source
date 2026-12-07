@@ -81,7 +81,11 @@ const KEY_TERMS = ['political science', 'politics', 'policy', 'polity', 'state',
   'failed state', 'power', 'authority', 'legitimacy', 'democracy', 'political participation', 'political disaffiliation',
   'political socialization', 'abstention', 'unconventional participation', 'substitution thesis', 'political commentary',
   'political science', 'apolitical', 'populism', 'populist', 'hypothetico-deductive', 'questionnaire effect', 'ambiguity',
-  'political actors', 'sovereignty', 'polis'];
+  'political actors', 'sovereignty', 'polis', 'subdiscipline', 'political socialization', 'socialization', 'generation',
+  'vote', 'voting', 'elections', 'turnout', 'ideology', 'political parties', 'party', 'institutions', 'citizenship',
+  'domination', 'territory', 'legitimate use of physical force', 'nationality', 'national consciousness', 'mobilization',
+  'social movements', 'public opinion', 'Aristotle', 'Weber', 'Arendt', 'Dahl', 'Lukes', 'Gauchet',
+  'legitimate power', 'traditional authority', 'charismatic authority', 'legal-rational authority'];
 const emph = t => {
   const fr = (window.UI_LANG || 'en') !== 'en';
   const shown = fr ? window.uiT(t) : t, low = shown.toLowerCase(), taken = [];

@@ -2674,3 +2674,41 @@ sustainable development||développement durable
 circular economy||économie circulaire
 marginal propensity to consume||propension marginale à consommer
 average propensity to consume||propension moyenne à consommer
+income||revenu
+wage||salaire
+wages||salaires
+minimum wage||salaire minimum
+profits||profits
+value added||valeur ajoutée
+intermediate consumption||consommations intermédiaires
+final consumption||consommation finale
+output||production
+production||production
+household||ménage
+firm||entreprise
+recession||récession
+budget deficit||déficit budgétaire
+budget surplus||excédent budgétaire
+public debt||dette publique
+productivity||productivité
+price level||niveau des prix
+real wage||salaire réel
+imports||importations
+net exports||exportations nettes
+Keynesian||keynésien
+monetarist||monétariste
+classical model||modèle classique
+wage-price spiral||spirale prix-salaires
+carbon price||prix du carbone
+emissions||émissions
+precautionary principle||principe de précaution
+tax revenues||recettes fiscales
+expenditure||dépenses
+public spending||dépenses publiques
+taxes||impôts
+leakages||fuites
+injections||injections
+fiscal stimulus||relance budgétaire
+money supply||masse monétaire
+natural resources||ressources naturelles
+exports||exportations
