@@ -1280,7 +1280,7 @@ trade unions||les syndicats
 Expansionary policies backfire in the long run, so an independent central bank, such as the ECB, should seek near-stable prices.||Les politiques expansionnistes se retournent contre l'emploi à long terme : une banque centrale indépendante, comme la BCE, doit donc rechercher la quasi-stabilité des prix.
 
 # ---------- chapter 5: the Overview ----------
-How economic activity is measured, what drives consumption, saving and investment, where growth comes from, and what causes inflation. Learn each chapter, then practise with MCQs and cases with new numbers every time.||Comment on mesure l'activité économique, ce qui guide la consommation, l'épargne et l'investissement, d'où vient la croissance, et ce qui cause l'inflation. Apprends chaque chapitre, puis entraîne-toi avec des QCM et des cas aux chiffres nouveaux à chaque fois.
+How economic activity is measured, what drives consumption, saving and investment, where growth comes from, and what causes inflation. Learn each chapter, then practise with MCQs, and sit the final exam in its own format with new numbers every time.||Comment l'activité économique se mesure, ce qui guide la consommation, l'épargne et l'investissement, d'où vient la croissance, et ce qui cause l'inflation. Apprenez chaque chapitre, puis entraînez-vous avec les QCM, et passez l'examen final dans son format, avec de nouveaux chiffres à chaque fois.
 Previous chapter||Chapitre précédent
 
 # ---------- chapters 6 (Labor market) and 7 (Economic policies), added in November 2026: Learn, the MCQ, the new cases ----------
@@ -2712,3 +2712,7 @@ fiscal stimulus||relance budgétaire
 money supply||masse monétaire
 natural resources||ressources naturelles
 exports||exportations
+
+Final exam||Examen final
+exams done||examens faits
+Start the exam||Commencer l'examen

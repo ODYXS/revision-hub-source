@@ -100,8 +100,8 @@ SITES = [
   ('excel.html', 'bs/site/b_head.html', ['bs/site/' + x for x in ['b1_data.js', 'b3_adapt.js', 'x1_engine.js', 'x2_ui.js', 'x3_bank.js', 'x4_univer.js', 'b4_test.js', 'b2_app.js']],
    'Excel for the TOSA: questions and tasks in an Excel that runs in the browser, in the format of the exam (35 questions, 1 hour).', '%23107c41', 'X',
    {'APP': 'excel', 'NAME': 'Excel', 'COLOR': '#107c41', 'EMU_CSS': (ROOT / 'bs' / 'site' / 'xl.css').read_text(encoding='utf-8')}),
-  ('macro.html', 'macro/site/m_head.html', ['macro/site/' + x for x in ['m1_data.js', 'm2_cases.js', 'm3_app.js']],
-   'Macroeconomics: chapters 2 to 8 of Business Economics in Learn, an MCQ and cases with new numbers every time.', '%23b07a10', 'M'),
+  ('macro.html', 'macro/site/m_head.html', ['macro/site/' + x for x in ['m1_data.js', 'm2_exam.js', 'm3_app.js']],
+   'Macroeconomics: chapters 2 to 8 of Business Economics in Learn, an MCQ and the final exam, in its format, with new numbers every time.', '%23b07a10', 'M'),
   ('polsci.html', 'pol/site/p_head.html', ['pol/site/' + x for x in ['p1_data.js', 'p3_app.js']],
    'Political Science: young people\'s relationship with politics, what "politics" and "political science" are, and the concepts of state, government, nation, power, authority and legitimacy, in Learn, Explain and an MCQ.', '%233d5cff', 'P'),
 ]
@@ -186,7 +186,7 @@ def BUILT(f):  # files produced by this build (skips .git, node_modules, .netlif
     return f.relative_to(OUT).parts[0] in OWNED
 # The server side: one host-neutral module per function (ask/ask.mjs, ask/grade.mjs with their AI call ask/groq.mjs,
 # fb/reviews.mjs, acct/progress.mjs with its user check acct/auth.mjs), wrapped by the host's own functions and storage (host/cloudflare/, host/netlify/).
-SHARED = ['ask/groq.mjs', 'ask/ask.mjs', 'ask/grade.mjs', 'fb/reviews.mjs', 'acct/progress.mjs', 'acct/auth.mjs', 'acct/stats.mjs']
+SHARED = ['ask/groq.mjs', 'ask/ask.mjs', 'ask/grade.mjs', 'ask/exam.mjs', 'fb/reviews.mjs', 'acct/progress.mjs', 'acct/auth.mjs', 'acct/stats.mjs']
 def copy_shared(f, lib):   # the user check gets the Supabase project baked in; the others are copied as they are
     if f == 'acct/auth.mjs': (lib / 'auth.mjs').write_text(supabase_slot((ROOT / f).read_text(encoding='utf-8'), f), encoding='utf-8', newline='\n')
     else: shutil.copy(ROOT / f, lib)

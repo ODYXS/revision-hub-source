@@ -20,7 +20,7 @@ const chapTitle = id => CH[id].title;   // chapters are named by their title, as
 
 /* ================= storage (per-viewer convenience) ================= */
 const KEY = 'macro-lab-v1';
-let S = { fc: {}, deck: 'all', chap: 'c2', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, cases: {}, open: null, fchap: 'all' };
+let S = { fc: {}, deck: 'all', chap: 'c2', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, cases: {}, exams: [], exam: null, open: null, fchap: 'all' };
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
 // chapters came later (5 in November 2026, then 6, 7 and 8): an MCQ choice that had every earlier chapter ticked gets the new ones, once
 // (S.chs is the number of chapters the saved choice knew)
@@ -45,7 +45,6 @@ function render() {
 }
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => go(t.dataset.view)));
 addEventListener('hashchange', render);
-const casesDone = () => CASES.filter(c => S.cases[c.id]).length;
 
 /* ================= OVERVIEW: the hero and one line of progress, as on the other courses ================= */
 VIEWS.home = function () {
@@ -53,7 +52,7 @@ VIEWS.home = function () {
   const resetBtn = h('button', { class: 'btn ghost small', type: 'button', onclick: () => {
     if (confirmBox) return;
     confirmBox = h('span', { class: 'confirm' }, 'Erase your progress on this device?',
-      h('button', { class: 'btn small', type: 'button', onclick: () => { S = { fc: {}, deck: 'all', chap: 'c2', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, cases: {}, open: null, fchap: 'all' }; save(); render(); } }, 'Erase'),
+      h('button', { class: 'btn small', type: 'button', onclick: () => { S = { fc: {}, deck: 'all', chap: 'c2', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, cases: {}, exams: [], exam: null, open: null, fchap: 'all' }; save(); render(); } }, 'Erase'),
       h('button', { class: 'btn small ghost', type: 'button', onclick: () => { confirmBox.remove(); confirmBox = null; } }, 'Cancel'));
     resetBtn.after(confirmBox);
   } }, 'Reset progress');
@@ -61,11 +60,11 @@ VIEWS.home = function () {
   return h('section', null,
     h('div', { class: 'rh-hero wide stack', id: 'hero' },
       h('h1', { text: 'Macroeconomics' }),
-      h('p', { text: 'How economic activity is measured, what drives consumption, saving and investment, where growth comes from, and what causes inflation. Learn each chapter, then practise with MCQs and cases with new numbers every time.' }),
+      h('p', { text: 'How economic activity is measured, what drives consumption, saving and investment, where growth comes from, and what causes inflation. Learn each chapter, then practise with MCQs, and sit the final exam in its own format with new numbers every time.' }),
       h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => go('learn') }, 'Start learning'),
-        h('button', { class: 'btn', type: 'button', onclick: () => go('cases') }, 'Try a case'))),
+        h('button', { class: 'btn', type: 'button', onclick: () => go('exam') }, 'Final exam'))),
     h('div', { class: 'progress' },
-      stat(`${casesDone()} / ${CASES.length}`, 'cases done'),
+      stat(`${(S.exams || []).length}`, 'exams done'),
       stat(S.mcqBest != null ? `${S.mcqBest}%` : '—', 'best MCQ'),
       resetBtn));
 };
@@ -324,51 +323,168 @@ VIEWS.mcq = function () {
   draw(); return wrap;
 };
 
-/* ================= CASES: exercises with new stories and numbers every time (m2_cases.js) ================= */
-VIEWS.cases = function () {
-  const open = S.open && CASES.find(c => c.id === S.open.id);
-  const fresh = c => ({ id: c.id, inst: c.make(), given: {}, checked: false });
-  if (!open) return h('section', null,
-    h('div', { class: 'stack' }, h('h2', { text: 'Cases' }), h('p', { class: 'muted', text: 'Each case is a small economy with a new story and new numbers every time. Answer with a number or a choice, then check: every answer shows its working.' })),
-    h('div', { class: 'cgrid' }, CASES.map(c => h('button', { class: 'ccard', type: 'button', 'data-case': c.id, onclick: () => { S.open = fresh(c); save(); render(); } },
-      h('small', { text: chapTitle(c.ch) }), h('h3', { text: c.title }), h('p', { text: c.lead }), S.cases[c.id] ? h('span', { class: 'best', text: `Best: ${S.cases[c.id].best}%` } ) : null))));
-  const run = S.open, inst = run.inst, wrap = h('section', null);
-  const isRight = (q, k) => q.kind === 'num' ? rightNum(q, run.given[k]) : run.given[k] === 0;
-  const fmtAns = q => q.unit === '€' ? eur(q.ans, q.dp) : q.unit === '€ bn' ? bn(q.ans) : q.unit === '%' ? sg(q.ans, q.dp) + '%' : sg(q.ans, q.dp);
-  function check() {
-    run.checked = true; const ok = inst.qs.filter((q, k) => isRight(q, k)).length, p = Math.round(ok / inst.qs.length * 100);
-    const best = Math.max(p, (S.cases[open.id] || {}).best || 0); S.cases[open.id] = { best, done: ((S.cases[open.id] || {}).done || 0) + 1 };
-    save(); draw();
-    window.RH && RH.progress && RH.progress.record({ course: 'macro', mode: 'case', score: p, max: 100 });   // for the account dashboard
-  }
-  function draw() {
-    const ok = inst.qs.filter((q, k) => isRight(q, k)).length;
-    if (!run.order) run.order = {};
-    put(wrap,
-      h('div', { class: 'row' }, h('button', { class: 'btn ghost small', type: 'button', onclick: () => { S.open = null; save(); render(); } }, 'All cases')),
-      h('div', { class: 'stack' }, h('small', { class: 'muted', text: chapTitle(open.ch) }), h('h2', { text: open.title }), inst.story.map(t => h('p', { text: t }))),
-      h('table', { class: 'data' }, inst.head ? h('thead', null, h('tr', null, inst.head.map(t => h('th', { text: t })))) : null,
-        h('tbody', null, inst.data.map(row => h('tr', null, row.map((t, i) => h('td', { class: i ? 'r' : null, text: t })))))),
-      inst.qs.map((q, k) => {
-        const res = run.checked ? h('div', { class: 'cq-res' }, h('span', { class: 'pill ' + (isRight(q, k) ? 'ok' : 'err'), text: isRight(q, k) ? 'Right' : 'Not quite' }),
-          q.kind === 'num' && !isRight(q, k) ? h('span', null, 'Answer: ', h('span', { class: 'ans', text: fmtAns(q) })) : null,
-          h('span', { class: 'why', text: q.why })) : null;
-        if (q.kind === 'choice' && !run.order[k]) run.order[k] = shuffle(q.opts.map((_, j) => j));
-        const body = q.kind === 'num'
-          ? h('div', { class: 'cq-in' }, h('input', { type: 'text', inputmode: 'decimal', 'aria-label': q.q, value: run.given[k] ?? '', disabled: run.checked ? true : null, autocomplete: 'off',
-              oninput: e => { run.given[k] = e.target.value; save(); } }), q.unit ? h('span', { class: 'unit', text: q.unit }) : null)
-          : h('div', { class: 'copts' }, run.order[k].map(o =>
-              h('button', { class: 'opt' + (run.checked ? (o === 0 ? ' right' : run.given[k] === o ? ' wrong' : '') : ''), type: 'button', disabled: run.checked ? true : null, 'aria-pressed': String(run.given[k] === o),
-                onclick: () => { run.given[k] = o; save(); draw(); } }, q.opts[o])));
-        return h('div', { class: 'cq' + (run.checked ? (isRight(q, k) ? ' ok' : ' no') : ''), 'data-k': k }, h('p', { class: 'cq-q' }, `${k + 1}. `, q.q), body, res);
-      }),
-      run.checked
-        ? h('div', { class: 'sheet stack', style: 'align-items:center;text-align:center' }, h('h2', { class: 'num', text: `${ok} / ${inst.qs.length}` }), h('p', { class: 'muted', text: ok === inst.qs.length ? 'Every answer is right.' : 'Read the working under each answer, then try a new version.' }),
-            h('div', { class: 'row center' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { S.open = fresh(open); save(); render(); } }, 'New version'),
-              h('button', { class: 'btn', type: 'button', onclick: () => { S.open = null; save(); render(); } }, 'All cases')))
-        : h('div', { class: 'mq-foot' }, h('button', { class: 'btn primary', type: 'button', onclick: check }, 'Check my answers')));
-  }
-  draw(); return wrap;
+/* ================= EXAM: the final exam in its format, with new numbers and an essay topic every time (m2_exam.js) ================= */
+const EXAM_MS = 120 * 60 * 1000;   // two hours
+let examClock = null;
+const examLang = () => (window.UI_LANG === 'fr' ? 'fr' : 'en');
+const examDate = t => new Date(t).toLocaleDateString(tx('en-GB', 'fr-FR'), { day: 'numeric', month: 'short', year: 'numeric' });
+const clockText = ms => { const s = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(s / 60); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
+const examRules = () => [
+  tx('2 hours. The timer starts when you press Start, and the paper is handed in at 0:00.', '2 heures. Le chronomètre démarre au bouton Commencer, et l\'épreuve est rendue à 0:00.'),
+  tx('No documents and no appendix.', 'Aucun document et aucune annexe.'),
+  tx('Non-programmable calculator (one of the 4 models approved by EDHEC).', 'Calculatrice non programmable (l\'un des 4 modèles approuvés par l\'EDHEC).'),
+  tx('Marked out of 20: Part 1 (exercises) 12 points, Part 2 (essay) 8 points.', 'Noté sur 20 : partie 1 (exercices) 12 points, partie 2 (dissertation) 8 points.'),
+  tx('The written answers are marked by the AI against key ideas; the figures are checked to two decimal places.', 'Les réponses écrites sont corrigées par l\'IA selon des idées clés ; les chiffres sont vérifiés à deux décimales.')];
+
+// the marks of a paper: each item's points, and the totals out of 12 (Part 1) and 8 (Part 2)
+function scoreOf(run, items) {
+  const num = gradeNumeric(items, run.ans), pts = {};
+  for (const it of items) pts[it.id] = it.kind === 'num' ? num[it.id] : writtenPts(it, run.ai);
+  const p2 = pts.essay || 0, p1 = Object.entries(pts).filter(([id]) => id !== 'essay').reduce((s, [, v]) => s + v, 0);
+  return { pts, p1: rnd(p1, 2), p2: rnd(p2, 2), total: rnd(p1 + p2, 2) };
+}
+
+VIEWS.exam = function () {
+  clearInterval(examClock); examClock = null;
+  const run = S.exam;
+  if (!run) return examIntro();
+  const P = paperOf(run.seed), items = itemsOf(P, examLang());
+  if (run.phase === 'paper') return examPaper(run, P, items);
+  if (run.phase === 'done') return examResults(run, items);
+  return examMarking(run);
 };
+
+function examIntro() {
+  const past = S.exams || [];
+  const start = () => { S.exam = { seed: Math.floor(Math.random() * 4294967296), start: Date.now(), ans: {}, phase: 'paper' }; save(); render(); };
+  const stat = (v, l) => h('div', { class: 'exam-stat' }, h('b', { text: v }), h('span', { text: l }));
+  return h('section', { class: 'exam-intro' },
+    h('div', { class: 'mcq-start' },
+      h('div', { class: 'mcq-intro' },
+        h('h1', { text: tx('Final exam', 'Examen final') }),
+        h('p', { text: tx('The course\'s final exam in its own format: new numbers and a new essay topic every time.',
+          'L\'examen final du cours, dans son format : de nouveaux chiffres et un nouveau sujet de dissertation à chaque fois.') }),
+        h('div', { class: 'exam-stats' }, stat('2 h', tx('no documents', 'sans documents')), stat('20', tx('points', 'points')), stat(String(past.length), tx('exams finished', 'examens terminés')))),
+      h('div', { class: 'mcq-set' },
+        h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: tx('Rules', 'Règles') }),
+          h('ul', { class: 'exam-rules' }, examRules().map(t => h('li', { text: t })))),
+        h('button', { class: 'btn primary mcq-go', type: 'button', onclick: start }, tx('Start the exam', 'Commencer l\'examen')))),
+    past.length ? h('div', { class: 'sheet stack exam-past' }, h('h3', { text: tx('Past exams', 'Examens passés') }),
+      h('ul', { class: 'past' }, past.map(e => h('li', null,
+        h('span', { text: examDate(e.date) }), h('b', { class: 'num', text: `${sf(e.total)} / 20` }),
+        h('button', { class: 'btn small ghost', type: 'button', onclick: () => { S.exam = Object.assign({}, e, { phase: 'done', review: true }); save(); render(); } }, tx('Open', 'Ouvrir')))))) : null);
+}
+
+function examPaper(run, P, items) {
+  const A = run.ans;
+  const inp = (id, unit) => h('span', { class: 'exam-field' }, h('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', class: 'exam-in', 'aria-label': id, value: A[id] ?? '', oninput: e => { A[id] = e.target.value; save(); } }), unit ? h('span', { class: 'unit', text: unit }) : null);
+  const area = (id, rows, label) => h('textarea', { class: 'exam-area', rows, maxlength: 2500, 'aria-label': label, oninput: e => { A[id] = e.target.value; save(); words(); } }, A[id] ?? '');
+  const wc = h('span', { class: 'exam-words muted', text: '' });
+  const words = () => { const n = (A.essay || '').trim().split(/\s+/).filter(Boolean).length; wc.textContent = tx(`${n} words`, `${n} mots`); };
+  const clock = h('span', { class: 'exam-clock', id: 'examClock', text: clockText(run.start + EXAM_MS - Date.now()) });
+  const tick = () => {
+    const left = run.start + EXAM_MS - Date.now(), el = $('#examClock');
+    if (el) el.textContent = clockText(left);
+    if (left <= 0) submitExam('time');
+  };
+  examClock = setInterval(tick, 1000);
+  // a question: a figure in a box with its unit, or a written answer
+  const answer = it => (it.kind === 'num' ? inp(it.id, it.unit) : area(it.id, 3, it.id));
+  const q = it => h('div', { class: 'exam-q' }, h('p', { class: 'cq-q', text: it.text }), answer(it));
+  // a data table of the exercise: the first column names the row, the others are the values
+  const dataTable = t => h('div', { class: 'tw' }, h('table', { class: 'ltable exam-t' },
+    h('thead', null, h('tr', null, t.head.map((c, k) => (k ? h('th', { class: 'r', text: c }) : h('th', { text: c }))))),
+    h('tbody', null, t.rows.map(r => h('tr', null, r.map((c, k) => (k ? h('td', { class: 'r', text: c }) : h('td', { text: c }))))))));
+  // an answer grid: one row per question, one box per year (null = no box)
+  const gridTable = g => h('div', { class: 'tw' }, h('table', { class: 'ltable exam-t' },
+    h('thead', null, h('tr', null, g.head.map((c, k) => (k ? h('th', { class: 'r', text: c }) : h('th', { text: c }))))),
+    h('tbody', null, g.rows.map(r => h('tr', null, h('td', { text: r.label }), r.ids.map(id => h('td', null, id ? inp(id) : h('span', { class: 'muted', text: '—' }))))))));
+  words(); tick();
+  const family = fam => h('div', { class: 'sheet stack' },
+    h('h4', { text: fam.title }),
+    h('p', { text: fam.lead }),
+    fam.list ? h('ul', null, fam.list.map(t => h('li', { text: t }))) : null,
+    fam.table ? dataTable(fam.table) : null,
+    fam.grid ? gridTable(fam.grid) : null,
+    fam.qs.map(q));
+  const essay = items.find(it => it.id === 'essay');
+  return h('section', { class: 'exam' },
+    h('div', { class: 'row exam-top' }, h('h2', { text: tx('Final exam', 'Examen final') }), h('span', { class: 'grow' }), clock,
+      h('button', { class: 'btn primary', type: 'button', onclick: () => submitExam('hand-in') }, tx('Hand in the exam', 'Rendre l\'examen'))),
+    h('h3', { class: 'exam-part', text: tx('Part 1: exercises (12 points)', 'Partie 1 : exercices (12 points)') }),
+    family(P.ex1),
+    family(P.ex2),
+    h('h3', { class: 'exam-part', text: tx('Part 2: essay (8 points)', 'Partie 2 : dissertation (8 points)') }),
+    h('div', { class: 'sheet stack' },
+      h('p', { text: essay.text }),
+      h('p', { class: 'muted', text: tx('Your answer should be no longer than about 20 lines.', 'Votre réponse ne doit pas dépasser environ 20 lignes.') }),
+      area('essay', 12, 'essay'), wc),
+    h('div', { class: 'mq-foot' }, h('button', { class: 'btn primary', type: 'button', onclick: () => submitExam('hand-in') }, tx('Hand in the exam', 'Rendre l\'examen'))));
+}
+
+// the paper is handed in: the numbers are checked at once, the written answers go to the AI marker
+function submitExam(why) {
+  const run = S.exam;
+  if (!run || run.phase !== 'paper') return;
+  clearInterval(examClock); examClock = null;
+  run.phase = 'marking'; run.why = why; run.aiErr = null; save(); render();
+  markWritten();
+}
+async function markWritten() {
+  const run = S.exam, lang = examLang(), items = itemsOf(paperOf(run.seed), lang);
+  try {
+    run.ai = await gradeWritten(lang, items, run.ans);
+    run.phase = 'done'; run.date = Date.now();
+    const sc = scoreOf(run, items);
+    S.exams = [{ seed: run.seed, date: run.date, total: sc.total, p1: sc.p1, p2: sc.p2, ans: run.ans, ai: run.ai }].concat(S.exams || []).slice(0, 30);
+    save();
+    window.RH && RH.progress && RH.progress.record({ course: 'macro', mode: 'exam', score: sc.total, max: 20 });   // for the account dashboard
+  } catch (e) {
+    run.aiErr = true; save();
+  }
+  if (location.hash.slice(1) === 'exam') render();
+}
+
+function examMarking(run) {
+  return h('section', { class: 'sheet stack', style: 'align-items:center;text-align:center' },
+    h('h2', { text: tx('Marking your exam', 'Correction de votre examen') }),
+    run.aiErr
+      ? h('p', { class: 'muted', text: tx('The AI marker did not answer. Your answers are saved: try again.', 'Le correcteur IA n\'a pas répondu. Vos réponses sont enregistrées : réessayez.') })
+      : h('p', { class: 'muted', text: tx('The figures are checked; the written answers are being marked by the AI.', 'Les chiffres sont vérifiés ; les réponses écrites sont en cours de correction par l\'IA.') }),
+    h('div', { class: 'row center' }, h('button', { class: 'btn primary', type: 'button', onclick: e => { e.currentTarget.disabled = true; run.aiErr = null; save(); markWritten(); render(); } }, tx('Mark the written answers', 'Corriger les réponses écrites'))));
+}
+
+function examResults(run, items) {
+  const sc = scoreOf(run, items), num = gradeNumeric(items, run.ans), lang = examLang();
+  const status = (it, pts) => {
+    const full = pts >= it.pts - 1e-9;
+    return h('span', { class: 'pill ' + (full ? 'ok' : pts > 0 ? 'mid' : 'err'), text: full ? tx('Right', 'Juste') : pts > 0 ? tx('Partly', 'En partie') : tx('Not quite', 'Pas tout à fait') });
+  };
+  const mark = { 1: tx('present', 'présente'), 0.5: tx('partly', 'en partie'), 0: tx('missing', 'absente') };
+  const row = it => {
+    const pts = sc.pts[it.id];
+    if (it.kind === 'num') {
+      return h('div', { class: 'cq ' + (pts >= it.pts - 1e-9 ? 'ok' : 'no') }, h('p', { class: 'cq-q', text: it.text }),
+        h('div', { class: 'cq-res' }, status(it, pts), h('span', null, `${tx('Your answer', 'Votre réponse')} : `, h('span', { class: 'ans', text: run.ans[it.id] || '—' })),
+          h('span', null, `${tx('Answer', 'Réponse')} : `, h('span', { class: 'ans', text: nf(it.ans, 2) + (it.unit ? ' ' + it.unit : '') })), h('span', { class: 'muted', text: `${sf(pts)} / ${sf(it.pts)}` })));
+    }
+    const g = (run.ai || []).find(x => x.id === it.id) || { ideas: [], comment: '' };
+    return h('div', { class: 'cq ' + (pts >= it.pts - 1e-9 ? 'ok' : 'no') }, h('p', { class: 'cq-q', text: it.text }),
+      h('div', { class: 'cq-res' }, status(it, pts), h('span', { class: 'muted', text: `${sf(pts)} / ${sf(it.pts)}` })),
+      h('ul', { class: 'exam-ideas' }, it.ideas.map((t, k) => h('li', null, h('span', { class: 'pill ' + (g.ideas[k] === 1 ? 'ok' : g.ideas[k] === 0.5 ? 'mid' : 'err'), text: mark[g.ideas[k] ?? 0] }), ' ', t))),
+      g.comment ? h('p', { class: 'why', text: g.comment }) : null,
+      h('details', null, h('summary', { text: tx('Your answer', 'Votre réponse') }), h('p', { class: 'exam-text', text: run.ans[it.id] || '—' })));
+  };
+  const close = () => { S.exam = null; save(); render(); };
+  return h('section', { class: 'stack' },
+    h('div', { class: 'sheet stack', style: 'align-items:center;text-align:center' },
+      h('h2', { class: 'num', text: `${sf(sc.total)} / 20` }),
+      h('p', { class: 'muted', text: `${tx('Part 1', 'Partie 1')} : ${sf(sc.p1)} / 12 · ${tx('Part 2', 'Partie 2')} : ${sf(sc.p2)} / 8` }),
+      h('div', { class: 'row center' }, h('button', { class: 'btn primary', type: 'button', onclick: close }, run.review ? tx('Close', 'Fermer') : tx('Back to the exam page', 'Retour à l\'examen')))),
+    h('h3', { class: 'exam-part', text: tx('Part 1: exercises', 'Partie 1 : exercices') }),
+    items.filter(it => it.id !== 'essay').map(row),
+    h('h3', { class: 'exam-part', text: tx('Part 2: essay', 'Partie 2 : dissertation') }),
+    row(items.find(it => it.id === 'essay')));
+}
 
 render();

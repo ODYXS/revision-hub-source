@@ -27,7 +27,7 @@ globalThis.fetch = async (url, opt) => {
   const b = JSON.parse(opt.body); const q = b.messages[b.messages.length - 1].content;
   CALLS.push({ url: String(url), model: b.model, q, sys: b.messages[0].content, n: b.messages.length, params: Object.keys(b) });
   if (gemini && q.includes('GEMINIDOWN')) return new Response('{"error":{"message":"internal"}}', { status: 500 });
-  if (b.messages[0].content.includes('RH-GRADE v1')) return fakeGrade(q);
+  if (b.messages[0].content.includes('RH-GRADE v1') || b.messages[0].content.includes('RH-EXAM v1')) return fakeGrade(q);
   if (q.includes('BUSY')) return new Response('{"error":{"message":"rate"}}', { status: 429 });
   if (q.includes('FALLBACK') && (gemini || b.model === 'openai/gpt-oss-120b')) return new Response('{"error":{"message":"rate"}}', { status: 429 });
   if (q.includes('LATEX')) return new Response(JSON.stringify({ choices: [{ message: { content: 'Cost of the asset **excluding recoverable VAT** minus any residual value.\n\n- **Step 2 – Annual depreciation**\n\n\\[\n\\text{Annual Depreciation}= \\frac{\\text{Cost – Residual Value}}{\\text{Useful life (years)}}\n\\]\n\n- **Step 3 – Monthly depreciation**\n\n\\[\n\\text{Monthly Depreciation}= \\frac{\\text{Annual Depreciation}}{12}\n\\]\n\nInline: \\( 12{,}000 \\times 20\\% = 2{,}400 \\) and $$\\frac{12\\,000}{3} = 4\\,000$$ cost $5 only.' } }] }), { status: 200 });
@@ -81,7 +81,7 @@ async function cloudflare() {
     const m = await imp(path.join(ROOT, 'functions', 'api', name + '.mjs'));
     return request => (m['onRequest' + request.method[0] + request.method.slice(1).toLowerCase()] || m.onRequest)({ request, env, params: {}, data: {}, waitUntil() {}, next: () => new Response('nf', { status: 404 }) });
   };
-  return { ask: await fn('ask'), grade: await fn('grade'), reviews: await fn('reviews'), progress: await fn('progress'), presence: await fn('presence'), stats: await fn('stats') };
+  return { ask: await fn('ask'), grade: await fn('grade'), exam: await fn('exam'), reviews: await fn('reviews'), progress: await fn('progress'), presence: await fn('presence'), stats: await fn('stats') };
 }
 // Netlify: each /api/<name> is netlify/functions/<name>/<name>.mjs, on a Blobs server
 async function netlify() {
@@ -257,7 +257,7 @@ globalThis.FORMS = [];
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
 http.createServer(async (req, res) => {
   if (req.url.startsWith('/api/ask') && req.url.includes('calls')) { res.end(JSON.stringify(CALLS)); return; }
-  const api = ['ask', 'grade', 'reviews', 'progress', 'presence', 'stats'].find(n => req.url.startsWith('/api/' + n));
+  const api = ['ask', 'grade', 'exam', 'reviews', 'progress', 'presence', 'stats'].find(n => req.url.startsWith('/api/' + n));
   if (api) {   // the request as the host hands it over (Cloudflare's cf-connecting-ip: the caller's address)
     const chunks = []; for await (const c of req) chunks.push(c);
     const r = await API[api](new Request('http://localhost:' + PORT + req.url, { method: req.method, headers: { ...req.headers, 'cf-connecting-ip': req.socket.remoteAddress },

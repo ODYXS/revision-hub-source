@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" class="rh">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Macroeconomics: chapters 2 to 8 of Business Economics in Learn, an MCQ and cases with new numbers every time."><meta property="og:title" content="Macroeconomics"><meta property="og:description" content="Macroeconomics: chapters 2 to 8 of Business Economics in Learn, an MCQ and cases with new numbers every time."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b07a10'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EM%3C/text%3E%3C/svg%3E"><style>@media (max-width:400px){#themeBtn{font-size:0!important;padding:5px 9px!important;line-height:1}#themeBtn::before{content:"\25D0";font-size:.95rem}}</style><style data-base>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Macroeconomics: chapters 2 to 8 of Business Economics in Learn, an MCQ and the final exam, in its format, with new numbers every time."><meta property="og:title" content="Macroeconomics"><meta property="og:description" content="Macroeconomics: chapters 2 to 8 of Business Economics in Learn, an MCQ and the final exam, in its format, with new numbers every time."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b07a10'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EM%3C/text%3E%3C/svg%3E"><style>@media (max-width:400px){#themeBtn{font-size:0!important;padding:5px 9px!important;line-height:1}#themeBtn::before{content:"\25D0";font-size:.95rem}}</style><style data-base>
 /* Revision Hub shared base: tokens, liquid glass, pills, docks, Night/Day control, focus and motion.
    Inlined into every page by build_site.py. Only pages with <html class="rh"> take the new look;
    the others keep their own styles until they are migrated.
@@ -1549,6 +1549,40 @@ main{padding-top:22px}
 .copts .opt{padding:9px 14px}
 @media (max-width:820px){.sheet{padding:16px}.kgrid.three{grid-template-columns:minmax(0,1fr)}.formula{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.example .ltable tr{display:flex;flex-direction:column;gap:var(--sp-1);padding:7px 0;border-bottom:1px solid var(--rule)}.example .ltable td{padding:0 2px;border:0}.ltable td.r{white-space:normal;overflow-wrap:anywhere}}
+/* the final exam: a timed paper in the format of the course's exam */
+.exam{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.exam-top{padding:var(--sp-2) 0}
+.exam-clock{font-family:var(--f-mono);font-size:1.05rem;font-weight:600;padding:6px 12px;border-radius:var(--r-md);background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule)}
+.exam-part{font-size:1.1rem;margin-top:var(--sp-2)}
+.exam-q{display:flex;flex-direction:column;gap:var(--sp-2)}
+.exam-q .cq-q{font-weight:600}
+.exam-sub{display:flex;flex-direction:column;gap:var(--sp-2);padding-left:var(--sp-3);border-left:2px solid var(--rule)}
+.exam-sub p{margin:0;color:var(--muted);font-size:.95rem}
+.exam-rules{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:var(--sp-1);color:var(--muted);font-size:.95rem;line-height:1.45}
+.exam-intro{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.exam-intro .mcq-start{align-items:start}
+.exam-stats{display:flex;flex-wrap:wrap;gap:var(--sp-5, 24px);margin-top:var(--sp-2)}
+.exam-stat{display:flex;flex-direction:column;gap:2px}
+.exam-stat b{font-family:var(--f-display);font-weight:600;font-size:1.5rem;letter-spacing:-.03em;color:var(--accent)}
+.exam-stat span{font-size:.82rem;color:var(--muted)}
+.exam-rules{gap:var(--sp-2);padding-left:0;list-style:none}
+.exam-rules li{position:relative;padding-left:22px}
+.exam-rules li::before{content:'';position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.exam-past{gap:var(--sp-3)}
+.exam-past h3{font-size:1rem}
+.exam-field{display:inline-flex;align-items:center;gap:var(--sp-2);max-width:100%}
+.exam-in{width:12ch;max-width:100%;font:inherit;padding:8px 10px;border:0;border-radius:var(--r-md);background:var(--sheet);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule);font-variant-numeric:tabular-nums}
+.exam-in:focus-visible,.exam-area:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.exam-area{width:100%;box-sizing:border-box;font:inherit;line-height:1.5;padding:10px 12px;border:0;border-radius:var(--r-md);background:var(--sheet);color:var(--ink);resize:vertical;box-shadow:inset 0 0 0 1px var(--rule)}
+.exam-words{font-size:.85rem;text-align:right}
+.exam-t td,.exam-t th{white-space:nowrap}
+.exam-ideas{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--sp-1)}
+.exam-ideas li{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2)}
+.exam-text{white-space:pre-wrap;margin:var(--sp-2) 0 0}
+.past{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.past li{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap}
+.past li span{margin-right:auto}
+.pill.mid{color:var(--accent);background:var(--glass-hi)}
 </style>
 <style data-i18n>
 html.i18n-wait body{visibility:hidden}
@@ -1564,7 +1598,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="41ce884532c2" data-parts="core,macro">
+<script data-i18n data-ver="5973e8ae3d71" data-parts="core,macro">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -1720,7 +1754,7 @@ html.i18n-wait body{visibility:hidden}
     <button class="tab" role="tab" data-view="learn">Learn</button>
     <button class="tab" role="tab" data-view="formulas">Formulas</button>
     <button class="tab" role="tab" data-view="mcq">MCQ</button>
-    <button class="tab" role="tab" data-view="cases">Cases</button>
+    <button class="tab" role="tab" data-view="exam">Exam</button>
   </nav>
 </header>
 <main class="wrap" id="app"></main>
@@ -2296,477 +2330,433 @@ const QUIZ = [
   ['c8', 'What does the Meadows Report (1972), The Limits to Growth, conclude?', 'Infinite growth is impossible on a finite planet', 'Growth can be infinite thanks to technology', 'Markets always manage resources efficiently', 'Pollution has no effect on growth', 'The report belongs to the pessimistic view of strong sustainability.'],
   ['c8', 'The circular economy aims to…', 'keep materials and products in use as long as possible through reuse, repair, remanufacturing and recycling', 'sell the use of a product rather than the product', 'increase the volume of new products sold', 'lengthen supply chains', 'Selling use rather than the product is the functional (performance) economy; the circular economy also favors short and local supply chains.'],
 ];
-/* ================= Macroeconomics: the cases =================
-   Each case draws one of several stories (an industry, a country, a household, an investment), new numbers, and a set of
-   questions that changes from one try to the next. Answers are a number (any of 1,250.5 · 1 250,5 · 1250.5 is fine; % and
-   € can be typed or not) or an option. Every answer comes with its working. A text with numbers is a template (fill), so
-   the French dictionary can translate it; the stories and labels are fixed sentences. */
-const rint = (a, b, step = 1) => a + step * Math.floor(Math.random() * (Math.floor((b - a) / step) + 1));
-const pickOne = a => a[Math.floor(Math.random() * a.length)];
-const someOf = (a, n) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n); };
-const n0 = (x, dp = 2) => (Math.round(x * 10 ** dp) / 10 ** dp).toLocaleString('en-GB', { maximumFractionDigits: dp });
-const eur = (x, dp = 0) => (x < 0 ? '−€' : '€') + n0(Math.abs(x), dp);
-const bn = x => (x < 0 ? '−€' : '€') + n0(Math.abs(x)) + ' bn';
-const fill = (t, ...v) => v.reduce((s, x, i) => s.replace('{' + i + '}', x), t);
-// a number question: q, the answer, its decimals, the unit shown next to the box, the working; a choice: q, options (right first), the working
-const num = (q, ans, dp, unit, why) => ({ kind: 'num', q, ans, dp, unit, why });
-const choice = (q, opts, why) => ({ kind: 'choice', q, opts, why });
+/* ================= Exam: the final exam of the course, in its format, with new numbers every time (m2_exam.js) =================
+   Part 1 (12 points): Exercise 1 (7 points) and Exercise 2 (5 points). Each exercise is drawn from a family of questions
+   that covers the course: Exercise 1 from an open economy (chapter 3, 7), the multiplier and the tax multiplier (chapters 3,
+   4, 7), inflation, money and real rates (chapter 5), or a firm facing a pollution tax and abatement (chapter 8); Exercise 2
+   from the GDP, deflator and CPI of a fictional economy (chapter 2, 5), the labour market (chapter 6), or growth and
+   purchasing power parity (chapters 2, 4). Part 2 (8 points): an essay on one of 11 topics. A paper is drawn from a seed, so
+   its numbers, families and topic are new every time, and a past exam can be opened again from the same seed.
+   Figures are checked here (to the tolerance of each question); written answers (kind 'ai') are marked by the AI
+   (ask/exam.mjs) against their key ideas. Text is bilingual: tx(english, french) picks the language of the page at build time.
+   A family returns { title, pts, lead, list, table, grid, qs }: qs are the questions, in order, each with an id, its text and
+   points; kind 'num' is checked here, kind 'ai' is marked by the AI. */
+const tx = (en, fr) => (window.UI_LANG === 'fr' ? fr : en);
+const rnd = (x, dp = 2) => Math.round(x * 10 ** dp) / 10 ** dp;
+const rng = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+const between = (r, a, b, step = 1) => a + step * Math.floor(r() * ((b - a) / step + 1));
+const pickR = (r, a) => a[Math.floor(r() * a.length)];
+const pf = x => String(x).replace('.', tx('.', ','));   // a parameter as written: 0.75, 120
+const nf = (x, dp = 2) => (x < 0 ? '−' : '') + Math.abs(rnd(x, dp)).toLocaleString(tx('en-GB', 'fr-FR'), { minimumFractionDigits: dp, maximumFractionDigits: dp });
+const sf = x => rnd(x, 2).toLocaleString(tx('en-GB', 'fr-FR'), { maximumFractionDigits: 2 });   // a score: 0.75, 12, 6.5
+// a figure typed by the student: spaces, the French comma and the true minus are accepted
+const parseNum = v => { const s = String(v ?? '').replace(/[\s  ]/g, '').replace('−', '-').replace(',', '.'); return /^-?\d+(\.\d+)?$/.test(s) ? parseFloat(s) : null; };
+const numQ = (id, text, pts, ans, tol, unit = '') => ({ id, kind: 'num', text, pts, ans, tol, unit });
+const aiQ = (id, text, pts, ideas) => ({ id, kind: 'ai', text, pts, ideas });
 
-/* ---------- GDP, three ways: a production chain from the first firm to the household ---------- */
-const CHAINS = [
-  { story: ['A mining company extracts gold without buying any input, and sells it to a jeweller.', 'The jeweller turns the gold into jewellery and sells it to households. There is no State and no foreign trade.'],
-    sales: ['Sale of the gold to the jeweller', 'Sale of the jewellery to households'], va: ['Value added of the mining company', 'Value added of the jeweller'],
-    wages: ['Wages paid by the mining company', 'Wages paid by the jeweller'], final: 'the households\' purchase of the jewellery' },
-  { story: ['A farmer grows wheat without buying any input and sells it to a miller. The miller makes flour and sells it to a baker.', 'The baker sells bread to households. There is no State and no foreign trade.'],
-    sales: ['Sale of the wheat to the miller', 'Sale of the flour to the baker', 'Sale of the bread to households'], va: ['Value added of the farmer', 'Value added of the miller', 'Value added of the baker'],
-    wages: ['Wages paid by the farmer', 'Wages paid by the miller', 'Wages paid by the baker'], final: 'the households\' purchase of the bread' },
-  { story: ['A cotton farm sells its cotton to a weaving mill without buying any input. The mill weaves it into fabric and sells the fabric to a clothing maker.', 'The clothing maker sells shirts to households. There is no State and no foreign trade.'],
-    sales: ['Sale of the cotton to the weaving mill', 'Sale of the fabric to the clothing maker', 'Sale of the shirts to households'], va: ['Value added of the cotton farm', 'Value added of the weaving mill', 'Value added of the clothing maker'],
-    wages: ['Wages paid by the cotton farm', 'Wages paid by the weaving mill', 'Wages paid by the clothing maker'], final: 'the households\' purchase of the shirts' },
-  { story: ['A forestry company cuts timber without buying any input and sells it to a sawmill. The sawmill turns it into planks and sells them to a furniture maker.', 'The furniture maker sells tables to households. There is no State and no foreign trade.'],
-    sales: ['Sale of the timber to the sawmill', 'Sale of the planks to the furniture maker', 'Sale of the tables to households'], va: ['Value added of the forestry company', 'Value added of the sawmill', 'Value added of the furniture maker'],
-    wages: ['Wages paid by the forestry company', 'Wages paid by the sawmill', 'Wages paid by the furniture maker'], final: 'the households\' purchase of the tables' },
-  { story: ['A cocoa grower sells its beans to a chocolate maker without buying any input.', 'The chocolate maker sells chocolate bars to households. There is no State and no foreign trade.'],
-    sales: ['Sale of the cocoa beans to the chocolate maker', 'Sale of the chocolate to households'], va: ['Value added of the cocoa grower', 'Value added of the chocolate maker'],
-    wages: ['Wages paid by the cocoa grower', 'Wages paid by the chocolate maker'], final: 'the households\' purchase of the chocolate' },
-];
-function gdpCase() {
-  const ch = pickOne(CHAINS), n = ch.sales.length, P = [];
-  for (let k = 0; k < n; k++) P.push((k ? P[k - 1] : 0) + rint(k ? 30 : 60, k ? 140 : 160, 10) * 1000);
-  const VA = P.map((p, k) => p - (k ? P[k - 1] : 0)), GDP = P[n - 1];
-  const withWages = Math.random() < .6, W = VA.map(v => Math.round(v * rint(2, 7) / 10 / 1000) * 1000), Wt = W.reduce((a, b) => a + b, 0);
-  const data = ch.sales.map((l, k) => [l, eur(P[k])]).concat(withWages ? ch.wages.slice(0, n).map((l, k) => [l, eur(W[k])]) : []);
-  const qs = VA.map((v, k) => num(ch.va[k], v, 0, '€', k === 0 ? fill('It buys no input: VA = {0} − €0 = {1}.', eur(P[0]), eur(P[0])) : fill('Value added = sales − inputs = {0}.', `${eur(P[k])} − ${eur(P[k - 1])} = ${eur(v)}`)));
-  qs.push(num('GDP by the production approach', GDP, 0, '€', fill('GDP = the sum of value added = {0}.', `${VA.map(v => eur(v)).join(' + ')} = ${eur(GDP)}`)));
-  const extra = [];
-  if (withWages) extra.push(
-    [num('Total profits in the economy', GDP - Wt, 0, '€', fill('Income approach: GDP = wages + profits, so profits = {0}.', `${eur(GDP)} − ${eur(Wt)} = ${eur(GDP - Wt)}`)),
-      num('Share of wages in GDP', Wt / GDP * 100, 1, '%', fill('Wages / GDP = {0}.', `${eur(Wt)} / ${eur(GDP)} = ${n0(Wt / GDP * 100, 1)}%`))]);
-  extra.push([num('The total of all sales, adding everything', P.reduce((a, b) => a + b, 0), 0, '€', fill('All sales = {0}: more than GDP.', `${P.map(p => eur(p)).join(' + ')} = ${eur(P.reduce((a, b) => a + b, 0))}`)),
-    choice('Why is GDP not the total of all sales?', ['The inputs would be counted again at every stage', 'Households do not produce', 'The last firm pays no tax', 'Only services count in GDP'],
-      'Each input is already inside the next product: GDP adds up value added, which comes to the value of the final good.')]);
-  extra.push([choice('By the expenditure approach, GDP is…', [ch.final, 'the sum of all the sales', 'the first sale', 'the wages paid'], fill('Only final purchases count: C = {0}; I, G and X − M are zero here.', eur(GDP)))]);
-  return { story: ch.story, data, qs: qs.concat(...someOf(extra, 2)) };
+/* ---------- Exercise 1 families (7 points) ---------- */
+
+// open economy: AD = C + I + G + X − M, the government reaches a full-employment income, then investment falls with income
+function fOpen(r) {
+  const c0 = between(r, 100, 140, 10), c = pickR(r, [0.6, 0.65, 0.7, 0.75, 0.8]), I = between(r, 150, 200, 10),
+    G = between(r, 200, 240, 10), X = between(r, 120, 180, 10), m = pickR(r, [0.1, 0.15, 0.2, 0.25]),
+    M0 = between(r, 5, 20, 5), T = between(r, 80, 120, 10), T2 = T - 20, b = pickR(r, [0.05, 0.1, 0.15]);
+  const a1 = 1 - c + m;
+  const Y1 = (c0 - c * T + I + G + X - M0) / a1, Y2 = (c0 - c * T2 + I + G + X - M0) / a1;
+  const Yfe = Math.round(Y2 * 1.25 / 50) * 50;
+  const G2 = Yfe * a1 - (c0 - c * T2) - I - X + M0, BB = T2 - G2;
+  const Y3 = (c0 - c * T2 + I + G2 + X - M0) / (1 - c + b + m);
+  const yr = tx('bn €', 'Md €');
+  return {
+    title: tx('Exercise 1 (7 points)', 'Exercice 1 (7 points)'), pts: 7,
+    lead: tx('Consider an open economy with the following data, in billions of euros:', 'Considérez une économie ouverte avec les données suivantes, en milliards d\'euros :'),
+    list: [tx(`Consumption function: C = ${c0} + ${pf(c)}·Yd, where Yd = Y − T`, `Fonction de consommation : C = ${c0} + ${pf(c)}·Yd, où Yd = Y − T`),
+      `${tx('Investment', 'Investissement')} : I = ${I}`, `${tx('Government spending', 'Dépenses publiques')} : G = ${G}`,
+      `${tx('Exports', 'Exportations')} : X = ${X}`, `${tx('Imports', 'Importations')} : M = ${pf(m)}·Y + ${M0}`, `${tx('Lump-sum taxes', 'Impôts forfaitaires')} : T = ${T}`],
+    qs: [
+      aiQ('e1q1', tx(`1. Explain the parameters of the import function: M = ${pf(m)}·Y + ${M0}. (1 point)`, `1. Expliquez les paramètres de la fonction d'importation : M = ${pf(m)}·Y + ${M0}. (1 point)`), 1,
+        [tx(`M0 = ${M0} is autonomous imports: the imports bought even when income is zero`, `M0 = ${M0} est le niveau des importations autonomes : celles achetées même quand le revenu est nul`),
+          tx(`${pf(m)} is the marginal propensity to import: each extra euro of income adds ${pf(m)} euro of imports`, `${pf(m)} est la propension marginale à importer : chaque euro de revenu en plus ajoute ${pf(m)} euro d'importations`),
+          tx('Imports rise with income, so they leak out of the circular flow and reduce demand', 'Les importations croissent avec le revenu : elles fuient hors du circuit et réduisent la demande')]),
+      aiQ('e1q2', tx('2. Write the expression for aggregate demand (AD) in this open economy. (1 point)', '2. Écrivez l\'expression de la demande globale (AD) dans cette économie ouverte. (1 point)'), 1,
+        [tx('AD = C + I + G + X − M', 'AD = C + I + G + X − M'), tx(`C = ${c0} + ${pf(c)}(Y − ${T}), with the given consumption function`, `C = ${c0} + ${pf(c)}(Y − ${T}), selon la fonction de consommation donnée`),
+          tx(`Imports are subtracted: M = ${pf(m)}·Y + ${M0}, and investment, government spending and exports are added`, `Les importations sont soustraites : M = ${pf(m)}·Y + ${M0}, et l'investissement, les dépenses publiques et les exportations sont ajoutés`)]),
+      numQ('e1q3', tx('3. Determine equilibrium income Y* in the initial situation. (1 point)', '3. Déterminez le revenu d\'équilibre Y* dans la situation initiale. (1 point)'), 1, Y1, 0.05, yr),
+      numQ('e1q4', tx(`4. Determine the new equilibrium income when taxes are reduced to T = ${T2}. (1 point)`, `4. Déterminez le nouveau revenu d'équilibre quand les impôts baissent à T = ${T2}. (1 point)`), 1, Y2, 0.05, yr),
+      numQ('e1q5a', tx(`5a. The government aims for full-employment income Yfe = ${Yfe} with T = ${T2}: the final level of government spending G (initial amount plus the increase). (0.75 point)`,
+        `5a. Le gouvernement vise un revenu de plein emploi Yfe = ${Yfe} avec T = ${T2} : le niveau final des dépenses publiques G (montant initial plus la hausse). (0,75 point)`), 0.75, G2, 0.05, yr),
+      numQ('e1q5b', tx('5b. The corresponding budget balance (negative = deficit). (0.75 point)', '5b. Le solde budgétaire correspondant (négatif = déficit). (0,75 point)'), 0.75, BB, 0.05, yr),
+      numQ('e1q6', tx(`6. Keeping T = ${T2} and the new G from question 5, determine the new equilibrium income when investment becomes I = ${I} − ${pf(b)}·Y. (1.5 points)`,
+        `6. En gardant T = ${T2} et le nouveau G de la question 5, déterminez le nouveau revenu d'équilibre quand l'investissement devient I = ${I} − ${pf(b)}·Y. (1,5 point)`), 1.5, Y3, 0.05, yr)
+    ]
+  };
 }
 
-/* ---------- the accounting identity and the circular flow ---------- */
-const COUNTRIES = [
-  'A country\'s national accounts for one year, in billions of euros. All income goes to households, who pay the taxes (net of transfers), consume and save the rest.',
-  'An island economy that trades a lot with its neighbours, in billions of euros. Households receive all the income, pay the taxes (net of transfers), consume and save the rest.',
-  'A large economy for one year, in billions of euros. Its households receive all the income, pay the taxes (net of transfers), consume and save the rest.',
-];
-function flowCase() {
-  let C, I, G, X, M, T, Y, S;
-  do { C = rint(500, 700, 10); I = rint(150, 260, 10); G = rint(200, 300, 10); X = rint(240, 400, 10); M = rint(240, 400, 10); T = rint(200, 320, 10); Y = C + I + G + X - M; S = Y - T - C; } while (X === M || T === G || S < 40 || S > 220);
-  const hide = pickOne(['Y', 'M', 'I', 'X']);
-  const all = { C: ['Household consumption C', bn(C)], I: ['Investment I', bn(I)], G: ['Public spending G', bn(G)], X: ['Exports X', bn(X)], M: ['Imports M', bn(M)], T: ['Taxes T', bn(T)], Y: ['GDP (Y)', bn(Y)] };
-  const data = ['Y', 'C', 'I', 'G', 'X', 'M', 'T'].filter(k => k !== hide && (k !== 'Y' || hide !== 'Y')).map(k => all[k]);
-  const find = {
-    Y: num('GDP (Y)', Y, 0, '€ bn', fill('Y = C + I + G + (X − M) = {0}.', `${C} + ${I} + ${G} + (${X} − ${M}) = ${Y}`)),
-    M: num('Imports M', M, 0, '€ bn', fill('From Y = C + I + G + (X − M): M = C + I + G + X − Y = {0}.', `${C} + ${I} + ${G} + ${X} − ${Y} = ${M}`)),
-    I: num('Investment I', I, 0, '€ bn', fill('From Y = C + I + G + (X − M): I = Y − C − G − (X − M) = {0}.', `${Y} − ${C} − ${G} − (${X} − ${M}) = ${I}`)),
-    X: num('Exports X', X, 0, '€ bn', fill('From Y = C + I + G + (X − M): X = Y − C − I − G + M = {0}.', `${Y} − ${C} − ${I} − ${G} + ${M} = ${X}`)) }[hide];
-  const pool = [
-    num('Domestic demand', C + I + G, 0, '€ bn', fill('C + I + G = {0}.', `${C} + ${I} + ${G} = ${C + I + G}`)),
-    num('Net foreign demand', X - M, 0, '€ bn', fill('X − M = {0}.', `${X} − ${M} = ${X - M}`)),
-    choice('The trade balance is…', X > M ? ['a surplus', 'a deficit', 'balanced'] : ['a deficit', 'a surplus', 'balanced'], X > M ? 'X > M: the country sells more abroad than it buys.' : 'X < M: the country buys more abroad than it sells.'),
-    num('Household saving S', S, 0, '€ bn', fill('Disposable income Y − T is consumed or saved: S = Y − T − C = {0}.', `${Y} − ${T} − ${C} = ${S}`)),
-    num('Leakages W', S + T + M, 0, '€ bn', fill('W = S + T + M = {0}.', `${S} + ${T} + ${M} = ${S + T + M}`)),
-    num('Injections J', I + G + X, 0, '€ bn', fill('J = I + G + X = {0}: overall, leakages equal injections.', `${I} + ${G} + ${X} = ${I + G + X}`)),
-    choice('The government\'s budget shows…', G > T ? ['a deficit (G > T)', 'a surplus (G < T)', 'a balance (G = T)'] : ['a surplus (G < T)', 'a deficit (G > T)', 'a balance (G = T)'], fill('G = {0} and T = {1}.', G, T)),
-    choice('Here, household saving and investment are…', S === I ? ['exactly the same', 'different from each other'] : ['different from each other', 'exactly the same'], fill('S = {0} and I = {1}: they depend on separate decisions, so they rarely match.', S, I))];
-  return { story: [pickOne(COUNTRIES)], data, qs: [find].concat(someOf(pool, 6)) };
+// the multiplier: Y = (c0 − c·T + I + G) / (1 − c); the spending needed for a target income; the tax multiplier; the budget
+function fMultiplier(r) {
+  const c0 = between(r, 60, 100, 10), c = pickR(r, [0.6, 0.7, 0.75, 0.8]), I = between(r, 80, 120, 10),
+    G = between(r, 100, 140, 10), T = between(r, 60, 100, 10), gap = between(r, 100, 200, 20);
+  const Y0 = (c0 - c * T + I + G) / (1 - c), Yt = Y0 + gap, k = 1 / (1 - c);
+  const Gn = G + (Yt - Y0) * (1 - c), dY = -c * 10 / (1 - c), BB = T - Gn;
+  const yr = tx('bn €', 'Md €');
+  return {
+    title: tx('Exercise 1 (7 points)', 'Exercice 1 (7 points)'), pts: 7,
+    lead: tx('A closed economy without foreign trade. Consumption, investment and government spending, in billions of euros:', 'Une économie fermée, sans commerce extérieur. Consommation, investissement et dépenses publiques, en milliards d\'euros :'),
+    list: [tx(`Consumption function: C = ${c0} + ${pf(c)}·Yd, where Yd = Y − T`, `Fonction de consommation : C = ${c0} + ${pf(c)}·Yd, où Yd = Y − T`),
+      `${tx('Investment', 'Investissement')} : I = ${I}`, `${tx('Government spending', 'Dépenses publiques')} : G = ${G}`, `${tx('Lump-sum taxes', 'Impôts forfaitaires')} : T = ${T}`],
+    qs: [
+      aiQ('e1q1', tx('1. Explain what the multiplier is, and why the spending multiplier here is 1 / (1 − c). (1 point)', '1. Expliquez ce qu\'est le multiplicateur, et pourquoi le multiplicateur des dépenses vaut ici 1 / (1 − c). (1 point)'), 1,
+        [tx('The multiplier is the total change in income for a change in autonomous spending', 'Le multiplicateur est la variation totale du revenu pour une variation des dépenses autonomes'),
+          tx('k = 1 / (1 − c): each round of income is partly spent again (consumption c), and the rest leaks out as saving', 'k = 1 / (1 − c) : chaque tour de revenu est en partie dépensé à nouveau (consommation c), le reste fuit sous forme d\x27épargne'),
+          tx('Taxes and saving are the leakages; with lump-sum taxes the multiplier is 1 / (1 − c)', 'Les impôts et l\x27épargne sont les fuites ; avec des impôts forfaitaires, le multiplicateur vaut 1 / (1 − c)')]),
+      numQ('e1q2', tx('2. Determine the equilibrium income Y0. (1 point)', '2. Déterminez le revenu d\'équilibre Y0. (1 point)'), 1, Y0, 0.05, yr),
+      numQ('e1q3', tx('3. Give the value of the spending multiplier k. (1 point)', '3. Donnez la valeur du multiplicateur des dépenses k. (1 point)'), 1, k, 0.01, ''),
+      numQ('e1q4', tx(`4. The government wants an equilibrium income of Yt = ${Yt}, with T unchanged. What level of government spending G is needed? (1.5 points)`,
+        `4. Le gouvernement veut un revenu d'équilibre Yt = ${Yt}, avec T inchangé. Quel niveau de dépenses publiques G faut-il ? (1,5 point)`), 1.5, Gn, 0.05, yr),
+      numQ('e1q5', tx('5. Taxes rise by 10 with spending unchanged at its initial level G. By how much does equilibrium income change? (negative = fall) (1 point)',
+        '5. Les impôts augmentent de 10, les dépenses restant à leur niveau initial G. De combien le revenu d\'équilibre varie-t-il ? (négatif = baisse) (1 point)'), 1, dY, 0.05, yr),
+      numQ('e1q6', tx(`6. With the new G from question 4 and T unchanged, what is the budget balance (negative = deficit)? (0.5 point)`,
+        `6. Avec le nouveau G de la question 4 et T inchangé, quel est le solde budgétaire (négatif = déficit) ? (0,5 point)`), 0.5, BB, 0.05, yr),
+      aiQ('e1q7', tx('7. Why is the tax multiplier smaller in absolute value than the spending multiplier? (1 point)', '7. Pourquoi le multiplicateur fiscal est-il plus petit en valeur absolue que le multiplicateur des dépenses ? (1 point)'), 1,
+        [tx('A tax change works only through consumption: a tax cut raises disposable income, but only the share c of it is spent', 'Une variation d\x27impôt agit seulement par la consommation : une baisse d\x27impôt augmente le revenu disponible, mais seule la part c en est dépensée'),
+          tx('Public spending enters demand directly, so its first round is the full amount of the change', 'Les dépenses publiques entrent directement dans la demande, donc leur premier tour est le montant plein de la variation'),
+          tx('The tax multiplier is −c / (1 − c), which is c times the spending multiplier', 'Le multiplicateur fiscal vaut −c / (1 − c), soit c fois le multiplicateur des dépenses')])
+    ]
+  };
 }
 
-/* ---------- Keynes' consumption function ---------- */
-const HOUSEHOLDS = ['A household\'s consumption follows Keynes\' consumption function.', 'A young couple\'s spending follows Keynes\' consumption function.', 'A retired household\'s consumption follows Keynes\' consumption function.'];
-function keynesCase() {
-  const c = pickOne([0.6, 0.7, 0.75, 0.8, 0.9]), s = Math.round((1 - c) * 100) / 100, C0 = rint(2, 6) * 500, YR = C0 / s;
-  const Y1 = Math.ceil(YR * rint(15, 25) / 10 / 1000) * 1000, Y2 = Math.max(500, Math.floor(YR / 2 / 500) * 500), dY = pickOne([500, 1000, 2000]);
-  const Cy = C0 + c * Y1, Sy = Y1 - Cy, S2 = s * Y2 - C0, way = pickOne(['given', 'mps', 'observed']);
-  let data, first = [];
-  if (way === 'given') data = [['Autonomous consumption C₀', eur(C0)], ['Marginal propensity to consume c', n0(c)], ['Disposable income this year', eur(Y1)]];
-  else if (way === 'mps') { data = [['Autonomous consumption C₀', eur(C0)], ['Marginal propensity to save s', n0(s)], ['Disposable income this year', eur(Y1)]];
-    first = [num('Marginal propensity to consume c', c, 2, '', fill('c = 1 − s = {0}.', `1 − ${n0(s)} = ${n0(c)}`))]; }
-  else { const Ya = Y1 - 2000, Ca = C0 + c * Ya;
-    data = [['Disposable income last year', eur(Ya)], ['Consumption last year', eur(Ca)], ['Disposable income this year', eur(Y1)], ['Consumption this year', eur(Cy)]];
-    first = [num('Marginal propensity to consume c', c, 2, '', fill('c = ΔC / ΔYd = {0}.', `${n0(Cy - Ca)} / ${n0(Y1 - Ya)} = ${n0(c)}`)),
-      num('Autonomous consumption C₀', C0, 0, '€', fill('C₀ = C − c·Yd = {0}.', `${n0(Cy)} − ${n0(c)} × ${n0(Y1)} = ${eur(C0)}`))]; }
-  const pool = [
-    way !== 'observed' ? num('Consumption this year', Cy, 0, '€', fill('C = C₀ + c·Yd = {0}.', `${n0(C0)} + ${n0(c)} × ${n0(Y1)} = ${eur(Cy)}`)) : null,
-    num('Saving this year', Sy, 0, '€', fill('S = Yd − C = {0}.', `${n0(Y1)} − ${n0(Cy)} = ${eur(Sy)}`)),
-    num('Average propensity to consume', Cy / Y1, 2, '', fill('APC = C / Yd = {0}.', `${n0(Cy)} / ${n0(Y1)} = ${n0(Cy / Y1)}`)),
-    num('Average propensity to save', Sy / Y1, 2, '', fill('APS = S / Yd = 1 − APC = {0}.', `${n0(Sy)} / ${n0(Y1)} = ${n0(Sy / Y1)}`)),
-    way !== 'mps' ? num('Marginal propensity to save s', s, 2, '', fill('s = 1 − c = {0}.', `1 − ${n0(c)} = ${n0(s)}`)) : null,
-    num('Break-even income Y_R', YR, 0, '€', fill('Y_R = C₀ / (1 − c) = {0}.', `${n0(C0)} / ${n0(s)} = ${eur(YR)}`)),
-    num(fill('Saving if disposable income were {0}', eur(Y2)), S2, 0, '€', fill('S = s·Yd − C₀ = {0}.', `${n0(s)} × ${n0(Y2)} − ${n0(C0)} = ${eur(S2)}`)),
-    choice(fill('With a disposable income of {0}, the household…', eur(Y2)), ['dissaves: it consumes more than its income', 'saves part of its income', 'consumes nothing'], fill('{0} is below the break-even income {1}: saving is negative.', eur(Y2), eur(YR))),
-    num(fill('Extra consumption if disposable income rises by {0}', eur(dY)), c * dY, 0, '€', fill('ΔC = c × ΔYd = {0}.', `${n0(c)} × ${n0(dY)} = ${eur(c * dY)}`))].filter(Boolean);
-  return { story: [pickOne(HOUSEHOLDS)], data, qs: first.concat(someOf(pool, 6 - first.length)) };
+// money and prices: the quantity equation MV = PY, the inflation rate, the Fisher relation and real wages
+function fInflation(r) {
+  const M0 = between(r, 400, 800, 100), V = pickR(r, [2, 2.5, 3, 4]), Y0 = between(r, 1000, 2000, 100),
+    gM = between(r, 4, 10) / 100, gY = between(r, 1, 3, 0.5) / 100, i = between(r, 4, 8) / 100, s = between(r, 2, 6) / 100,
+    S0 = between(r, 2000, 3000, 100);
+  const P0 = M0 * V / Y0, M1 = M0 * (1 + gM), Y1 = Y0 * (1 + gY), P1 = M1 * V / Y1;
+  const pi = (P1 / P0 - 1) * 100, rr = ((1 + i) / (P1 / P0) - 1) * 100;
+  const S1 = S0 * (1 + s), real = (S1 / S0 / (P1 / P0) - 1) * 100;
+  return {
+    title: tx('Exercise 1 (7 points)', 'Exercice 1 (7 points)'), pts: 7,
+    lead: tx('In a country, the quantity equation MV = PY holds, with M the money supply, V the velocity of money, P the price level and Y real output. Two years are compared:', 'Dans un pays, l\'équation quantitative MV = PY s\'applique, avec M la masse monétaire, V la vitesse de circulation de la monnaie, P le niveau des prix et Y la production réelle. Deux années sont comparées :'),
+    list: [tx(`Year 1: money supply M = ${M0}, velocity V = ${pf(V)}, real output Y = ${Y0}`, `Année 1 : masse monétaire M = ${M0}, vitesse V = ${pf(V)}, production réelle Y = ${Y0}`),
+      tx(`Year 2: money supply grows by ${pf(rnd(gM * 100, 1))}%, velocity stays at ${pf(V)}, real output grows by ${pf(rnd(gY * 100, 1))}%`,
+        `Année 2 : la masse monétaire croît de ${pf(rnd(gM * 100, 1))} %, la vitesse reste à ${pf(V)}, la production réelle croît de ${pf(rnd(gY * 100, 1))} %`),
+      tx(`A nominal interest rate of ${pf(rnd(i * 100, 1))}% in year 2; a salary of €${S0} in year 1, rising ${pf(rnd(s * 100, 1))}% in year 2`,
+        `Un taux d'intérêt nominal de ${pf(rnd(i * 100, 1))} % en année 2 ; un salaire de ${S0} € en année 1, qui augmente de ${pf(rnd(s * 100, 1))} % en année 2`)],
+    qs: [
+      aiQ('e1q1', tx('1. Explain the quantity theory of money: why does faster money growth lead to inflation when velocity and output are stable? (1 point)',
+        '1. Expliquez la théorie quantitative de la monnaie : pourquoi une croissance plus rapide de la monnaie entraîne-t-elle de l\'inflation quand la vitesse et la production sont stables ? (1 point)'), 1,
+        [tx('MV = PY: with V and Y given, the price level P moves in proportion to M', 'MV = PY : à V et Y donnés, le niveau des prix P varie proportionnellement à M'),
+          tx('Velocity and real output are assumed stable, so money growth passes into prices', 'La vitesse et la production réelle sont supposées stables, donc la croissance de la monnaie se transmet aux prix'),
+          tx('In the long run, inflation is the growth of money minus the growth of output (and velocity)', 'À long terme, l\x27inflation est la croissance de la monnaie moins celle de la production (et de la vitesse)')]),
+      numQ('e1q2', tx('2. Compute the price level P in year 1 (MV / Y). (1 point)', '2. Calculez le niveau des prix P de l\'année 1 (MV / Y). (1 point)'), 1, P0, 0.01, ''),
+      numQ('e1q3', tx('3. Compute the price level P in year 2. (1 point)', '3. Calculez le niveau des prix P de l\'année 2. (1 point)'), 1, P1, 0.01, ''),
+      numQ('e1q4', tx('4. Compute the inflation rate of year 2 (%). (1 point)', '4. Calculez le taux d\'inflation de l\'année 2 (%). (1 point)'), 1, pi, 0.05, '%'),
+      numQ('e1q5', tx('5. Compute the real interest rate of year 2 (%), exactly: (1 + nominal) / (1 + inflation) − 1. (1.5 points)', '5. Calculez le taux d\'intérêt réel de l\'année 2 (%), exactement : (1 + nominal) / (1 + inflation) − 1. (1,5 point)'), 1.5, rr, 0.05, '%'),
+      numQ('e1q6', tx('6. Compute the change in real salary between the two years (%). (1 point)', '6. Calculez la variation du salaire réel entre les deux années (%). (1 point)'), 1, real, 0.05, '%'),
+      aiQ('e1q7', tx('7. Name one cost of inflation for savers and one for firms. (0.5 point)', '7. Donnez un coût de l\'inflation pour les épargnants et un pour les entreprises. (0,5 point)'), 0.5,
+        [tx('Savers and lenders lose when inflation exceeds the nominal interest rate: the real rate falls', 'Les épargnants et les prêteurs perdent quand l\x27inflation dépasse le taux d\x27intérêt nominal : le taux réel baisse'),
+          tx('Menu costs: firms must change prices and catalogues, which takes time and money', 'Coûts de menu : les entreprises doivent changer leurs prix et catalogues, ce qui prend du temps et de l\x27argent'),
+          tx('Uncertainty about future prices makes investment and long contracts harder', 'L\x27incertitude sur les prix futurs rend l\x27investissement et les contrats longs plus difficiles')])
+    ]
+  };
 }
 
-/* ---------- the Keynesian multiplier ---------- */
-const PLANS = ['A car maker builds a new factory next year.', 'Firms plan to invest in robots and software next year.', 'A wave of new office buildings starts next year.', 'Energy companies invest in new wind farms next year.'];
-function multCase() {
-  const c = pickOne([0.5, 0.6, 0.75, 0.8, 0.9]), s = Math.round((1 - c) * 100) / 100, k = 1 / s, dI = rint(2, 20), target = Math.round(k * rint(5, 30)), way = pickOne(['c', 's', 'observed']);
-  let data, first;
-  if (way === 'observed') {
-    data = [['Extra investment ΔI', bn(dI)], ['Rise in national income ΔY', bn(k * dI)]];
-    first = [num('The multiplier k', k, 2, '', fill('k = ΔY / ΔI = {0}.', `${n0(k * dI)} / ${dI} = ${n0(k)}`)),
-      num('Marginal propensity to save s', s, 2, '', fill('k = 1 / s, so s = 1 / k = {0}.', `1 / ${n0(k)} = ${n0(s)}`)),
-      num('Marginal propensity to consume c', c, 2, '', fill('c = 1 − s = {0}.', `1 − ${n0(s)} = ${n0(c)}`))];
-  } else {
-    data = [[way === 'c' ? 'Marginal propensity to consume c' : 'Marginal propensity to save s', n0(way === 'c' ? c : s)], ['Extra investment ΔI', bn(dI)]];
-    first = [way === 'c' ? num('Marginal propensity to save s', s, 2, '', fill('s = 1 − c = {0}.', `1 − ${n0(c)} = ${n0(s)}`)) : num('Marginal propensity to consume c', c, 2, '', fill('c = 1 − s = {0}.', `1 − ${n0(s)} = ${n0(c)}`)),
-      num('The multiplier k', k, 2, '', fill('k = 1 / (1 − c) = 1 / s = {0}.', `1 / ${n0(s)} = ${n0(k)}`)),
-      num('The rise in national income ΔY', k * dI, 1, '€ bn', fill('ΔY = k × ΔI = {0}.', `${n0(k)} × ${dI} = ${n0(k * dI, 1)}`))];
+// a firm and a pollution tax: the abatement it chooses, its cost and its tax bill (figures in thousands of tonnes and € thousand)
+function fClimate(r) {
+  const E = between(r, 120, 160, 20), t = pickR(r, [40, 50, 60]), a = pickR(r, [0.5, 1]);
+  const q = t / a, rem = E - q, cost = a * q * q / 2, tax = t * rem, total = cost + tax;
+  const ek = tx('€ thousand', 'k€');
+  return {
+    title: tx('Exercise 1 (7 points)', 'Exercice 1 (7 points)'), pts: 7,
+    lead: tx('A chemical plant emits CO₂. Quantities are in thousand tonnes (kt), money in € thousand, prices per tonne in €.', 'Une usine chimique émet du CO₂. Les quantités sont en milliers de tonnes (kt), les montants en milliers d\'euros, les prix par tonne en €.'),
+    list: [tx(`Emissions without abatement: E = ${E} kt a year`, `Émissions sans réduction : E = ${E} kt par an`),
+      tx(`Marginal abatement cost of cutting q thousand tonnes: MAC(q) = ${pf(a)}·q (in € per tonne)`, `Coût marginal de réduction de q milliers de tonnes : CMR(q) = ${pf(a)}·q (en € par tonne)`),
+      tx(`The government sets a tax of t = ${t} € per tonne, equal to the marginal damage of emissions`, `L'État fixe une taxe de t = ${t} € par tonne, égale au dommage marginal des émissions`)],
+    qs: [
+      aiQ('e1q1', tx('1. Explain what a negative externality is, and what the polluter pays principle means. (0.5 point)', '1. Expliquez ce qu\'est une externalité négative, et ce que signifie le principe pollueur-payeur. (0,5 point)'), 0.5,
+        [tx('A negative externality is a cost imposed on third parties (here, damage from emissions) that the polluter does not pay', 'Une externalité négative est un coût imposé à des tiers (ici, les dégâts des émissions) que le pollueur ne paie pas'),
+          tx('The polluter pays principle: the polluter bears the external cost, for example through a tax equal to the marginal damage (Pigou)', 'Principe pollueur-payeur : le pollueur supporte le coût externe, par exemple par une taxe égale au dommage marginal (Pigou)')]),
+      numQ('e1q2', tx('2. How many thousand tonnes does the firm abate? It abates until its marginal abatement cost equals the tax. (1 point)', '2. Combien de milliers de tonnes le producteur réduit-il ? Il réduit jusqu\'à ce que son coût marginal soit égal à la taxe. (1 point)'), 1, q, 0.05, 'kt'),
+      numQ('e1q3', tx('3. What are the remaining emissions after abatement? (1 point)', '3. Quelles sont les émissions restantes après réduction ? (1 point)'), 1, rem, 0.05, 'kt'),
+      numQ('e1q4', tx('4. What is the total abatement cost, the area under the MAC curve up to q? (1.5 points)', '4. Quel est le coût total de réduction, l\'aire sous la courbe CMR jusqu\'à q ? (1,5 point)'), 1.5, cost, 0.5, ek),
+      numQ('e1q5', tx('5. What is the tax paid on the remaining emissions? (1 point)', '5. Quelle est la taxe payée sur les émissions restantes ? (1 point)'), 1, tax, 0.5, ek),
+      numQ('e1q6', tx('6. What is the firm\'s total cost (abatement cost plus tax)? (1 point)', '6. Quel est le coût total du producteur (coût de réduction plus taxe) ? (1 point)'), 1, total, 0.5, ek),
+      aiQ('e1q7', tx('7. Explain why the tax makes the firm abate exactly where its marginal abatement cost equals the tax. Why is this efficient? (1 point)', '7. Expliquez pourquoi la taxe conduit le producteur à réduire jusqu\'au point où son coût marginal égale la taxe. Pourquoi est-ce efficace ? (1 point)'), 1,
+        [tx('Each tonne is abated while abating costs less than paying the tax; at q the marginal cost equals the tax', 'Chaque tonne est réduite tant que la réduction coûte moins que la taxe ; en q, le coût marginal égale la taxe'),
+          tx('The total cost (abatement plus tax) is the lowest possible for the emissions reduction achieved', 'Le coût total (réduction plus taxe) est le plus bas possible pour la baisse d\x27émissions obtenue'),
+          tx('The same result can come from a cap-and-trade market when the allowance price equals the tax', 'Le même résultat peut venir d\x27un marché de quotas (cap-and-trade) quand le prix du quota égale la taxe')])
+    ]
+  };
+}
+
+/* ---------- Exercise 2 families (5 points) ---------- */
+
+// the economy of Francos: nominal and real GDP, the deflator, the CPI and inflation (a grid of answers)
+function fGdp(r) {
+  const years = [{ p1: between(r, 400, 600, 50), p2: between(r, 30, 60, 5) / 10, q1: between(r, 800, 1200, 100), q2: between(r, 15000, 25000, 1000) }];
+  for (let k = 1; k < 3; k++) {
+    const p = years[k - 1];
+    years.push({ p1: Math.round(p.p1 * (1.02 + r() * 0.18) / 10) * 10, p2: rnd(p.p2 * (0.9 + r() * 0.5), 2),
+      q1: Math.round(p.q1 * (0.85 + r() * 0.35) / 50) * 50, q2: Math.round(p.q2 * (0.9 + r() * 0.25) / 1000) * 1000 });
   }
-  const pool = [
-    num(fill('Extra investment needed to raise income by {0}', bn(target)), target / k, 1, '€ bn', fill('ΔI = ΔY / k = {0}.', `${target} / ${n0(k)} = ${n0(target / k, 1)}`)),
-    choice('If households decided to save a larger share of each extra euro, the multiplier would…', ['fall', 'rise', 'stay the same'], 'k = 1 / s: a higher propensity to save means a smaller multiplier.'),
-    choice('In a very open economy that imports a lot, the effect on national income is…', ['weaker', 'stronger', 'the same'], 'Imports are a leakage: part of the extra spending goes abroad.'),
-    choice('The multiplier effect is strongest when the economy has…', ['unemployment and spare capacity', 'full employment', 'very high imports'], 'With idle workers and machines, the extra demand turns into extra production.')];
-  return { story: [pickOne(PLANS), 'Households spend a fixed share of every extra euro of income.'], data, qs: first.concat(someOf(pool, 2)) };
-}
-
-/* ---------- nominal and real growth ---------- */
-const GOODS = [
-  { story: 'A small economy produces only bikes and meals. Year 1 is the base year.', a: ['Bikes, year 1', 'Bikes, year 2'], b: ['Meals, year 1', 'Meals, year 2'], pa: [60, 200], pb: [8, 20] },
-  { story: 'A small economy produces only phones and haircuts. Year 1 is the base year.', a: ['Phones, year 1', 'Phones, year 2'], b: ['Haircuts, year 1', 'Haircuts, year 2'], pa: [150, 400], pb: [15, 30] },
-  { story: 'A small economy produces only cars and concert tickets. Year 1 is the base year.', a: ['Cars, year 1', 'Cars, year 2'], b: ['Concert tickets, year 1', 'Concert tickets, year 2'], pa: [8000, 20000], pb: [30, 90] },
-  { story: 'A small economy produces only bread and books. Year 1 is the base year.', a: ['Bread, year 1', 'Bread, year 2'], b: ['Books, year 1', 'Books, year 2'], pa: [1, 4], pb: [10, 25] },
-];
-function growthCase() {
-  const g = pickOne(GOODS), step = x => x >= 1000 ? 500 : x >= 100 ? 10 : 1;
-  const qa1 = rint(100, 200, 10), qb1 = rint(200, 400, 20), pa1 = rint(g.pa[0], g.pa[1], step(g.pa[0])), pb1 = rint(g.pb[0], g.pb[1], step(g.pb[0]));
-  const fall = Math.random() < .3;   // sometimes a price falls: then real growth beats nominal growth
-  const qa2 = Math.round(qa1 * (1 + rint(1, 10) / 100)), qb2 = Math.round(qb1 * (1 + rint(-4, 8) / 100));
-  const pa2 = fall ? Math.max(step(pa1), pa1 - step(pa1) * rint(1, 2)) : pa1 + step(pa1) * rint(1, 4), pb2 = fall ? Math.max(step(pb1), pb1 - step(pb1)) : pb1 + step(pb1) * rint(1, 2);
-  const N1 = qa1 * pa1 + qb1 * pb1, N2 = qa2 * pa2 + qb2 * pb2, R2 = qa2 * pa1 + qb2 * pb1;
-  const qs = [num('Nominal GDP, year 1', N1, 0, '€', fill('{0}.', `${qa1} × ${n0(pa1)} + ${qb1} × ${n0(pb1)} = ${eur(N1)}`)),
-    num('Nominal GDP, year 2', N2, 0, '€', fill('At year-2 prices: {0}.', `${qa2} × ${n0(pa2)} + ${qb2} × ${n0(pb2)} = ${eur(N2)}`)),
-    num('Real GDP, year 2, at year-1 prices', R2, 0, '€', fill('Year-2 quantities at base-year prices: {0}.', `${qa2} × ${n0(pa1)} + ${qb2} × ${n0(pb1)} = ${eur(R2)}`))];
-  const pool = [
-    num('Nominal growth rate', (N2 - N1) / N1 * 100, 1, '%', fill('(GDP₂ − GDP₁) / GDP₁ × 100 = {0}.', `(${n0(N2)} − ${n0(N1)}) / ${n0(N1)} × 100 = ${n0((N2 - N1) / N1 * 100, 1)}%`)),
-    num('Real growth rate', (R2 - N1) / N1 * 100, 1, '%', fill('(real GDP₂ − GDP₁) / GDP₁ × 100 = {0}.', `(${n0(R2)} − ${n0(N1)}) / ${n0(N1)} × 100 = ${n0((R2 - N1) / N1 * 100, 1)}%`)),
-    fall ? choice('Why is real growth higher than nominal growth here?', ['Prices fell between the two years', 'More goods were imported', 'Real GDP counts intermediate goods', 'Nominal GDP leaves out services'], 'Prices fell, so current prices understate the rise in production; real GDP keeps the base-year prices.')
-      : choice('Why is nominal growth higher than real growth?', ['Prices rose between the two years', 'Fewer goods were produced', 'Real GDP counts intermediate goods', 'Nominal GDP leaves out services'], 'Nominal GDP mixes the rise in prices with the rise in quantities; real GDP keeps the base-year prices.'),
-    choice('To compare growth over time, the better measure is…', ['real GDP', 'nominal GDP', 'the total of all sales'], 'Real GDP removes the change in prices: it shows the change in the quantities produced.')];
-  return { story: [g.story], data: [[g.a[0], fill('{0} at {1}', qa1, eur(pa1))], [g.b[0], fill('{0} at {1}', qb1, eur(pb1))], [g.a[1], fill('{0} at {1}', qa2, eur(pa2))], [g.b[1], fill('{0} at {1}', qb2, eur(pb2))]],
-    qs: qs.concat(someOf(pool, 3)) };
-}
-
-/* ---------- GDP, GNP and the business cycle ---------- */
-const ECONOMIES = [
-  { story: 'A country whose firms own many factories abroad: its figures for the year, in billions of euros, and its GDP growth over the last three quarters.', abroad: 'more' },
-  { story: 'A country where many foreign firms have set up factories: its figures for the year, in billions of euros, and its GDP growth over the last three quarters.', abroad: 'less' },
-  { story: 'A country\'s figures for the year, in billions of euros, and its GDP growth over the last three quarters.', abroad: 'any' },
-];
-function gnpCase() {
-  const e = pickOne(ECONOMIES), GDP = rint(300, 900, 10), pop = rint(8, 40), GDP0 = Math.round(GDP / (1 + rint(5, 30) / 1000));
-  let rec = rint(10, 40), paid = rint(10, 40);
-  if (e.abroad === 'more') { rec = rint(30, 60); paid = rint(5, 25); } else if (e.abroad === 'less') { rec = rint(5, 25); paid = rint(30, 60); }
-  const kind = pickOne(['recession', 'slowdown', 'expansion']);
-  const q = kind === 'recession' ? pickOne([['+0.3%', '−0.2%', '−0.4%'], ['+0.1%', '−0.5%', '−0.3%']]) : kind === 'slowdown' ? pickOne([['+0.8%', '+0.5%', '+0.2%'], ['+0.6%', '+0.4%', '+0.1%']]) : pickOne([['+0.2%', '+0.5%', '+0.7%'], ['+0.4%', '+0.6%', '+0.9%']]);
-  const pool = [
-    choice('Compared with GDP, GNP is…', rec > paid ? ['higher', 'lower', 'equal'] : rec < paid ? ['lower', 'higher', 'equal'] : ['equal', 'higher', 'lower'], fill('National factors earn {0} abroad; foreign factors earn {1} here.', bn(rec), bn(paid))),
-    num('GDP per capita', GDP * 1e3 / pop, 0, '€', fill('GDP / population = {0}.', `${bn(GDP)} / ${pop} million = ${eur(GDP * 1e3 / pop)}`)),
-    num('Growth rate of GDP over the year', (GDP - GDP0) / GDP0 * 100, 1, '%', fill('(GDPₙ₊₁ − GDPₙ) / GDPₙ × 100 = {0}.', `(${GDP} − ${GDP0}) / ${GDP0} × 100 = ${n0((GDP - GDP0) / GDP0 * 100, 1)}%`)),
-    choice('Which criterion does GDP follow?', ['the territorial criterion', 'the nationality criterion', 'the population criterion'], 'GDP adds up the production of every resident unit; GNP follows nationality.')];
-  return { story: [e.story],
-    data: [['GDP this year', bn(GDP)], ['GDP last year', bn(GDP0)], ['Income earned abroad by national factors', bn(rec)], ['Income earned in the country by foreign factors', bn(paid)], ['Population', fill('{0} million', pop)], ['Quarterly GDP growth', q.join(', ')]],
-    qs: [num('GNP', GDP + rec - paid, 0, '€ bn', fill('GNP = GDP + income received from abroad − income paid abroad = {0}.', `${GDP} + ${rec} − ${paid} = ${GDP + rec - paid}`))].concat(someOf(pool, 3),
-      [choice('Over the last three quarters, the economy is in…', kind === 'recession' ? ['a recession', 'a slowdown', 'an expansion'] : kind === 'slowdown' ? ['a slowdown', 'a recession', 'an expansion'] : ['an expansion', 'a slowdown', 'a recession'],
-        kind === 'recession' ? 'Two quarters in a row of falling GDP: a recession, as INSEE defines it.' : kind === 'slowdown' ? 'GDP still grows, but more slowly each quarter: a slowdown.' : 'Growth is positive and speeding up.')]) };
-}
-
-/* ---------- measuring inflation: a consumer price index over four years ---------- */
-const sg = (x, dp = 1) => (x < 0 ? '−' : '') + n0(Math.abs(x), dp);   // a signed number, with a true minus
-const pc = (x, dp = 1) => sg(x, dp) + '%';
-const PRICES = [
-  { story: 'A euro-area country\'s consumer price index over four years (year 1 = 100), and the interest rate its banks pay on savings.', rate: 'Interest rate on savings accounts' },
-  { story: 'A small economy\'s consumer price index over four years (year 1 = 100), and the interest rate of a savings account.', rate: 'Interest rate of the savings account' },
-  { story: 'A country\'s consumer price index over four years (year 1 = 100), and the interest rate banks charge on loans.', rate: 'Interest rate on bank loans' },
-];
-function cpiCase() {
-  const pr = pickOne(PRICES), kind = pickOne(['disinflation', 'deflation', 'rising']), cp = x => x.toFixed(1), B = pickOne([50, 80, 120, 200, 250]);
-  let cpi, I, i;
-  do {   // the index is shown to one decimal, so the rates are worked out from the rounded index, as the student does
-    const a = rint(15, 60) / 10, b = kind === 'rising' ? a + rint(5, 20) / 10 : Math.max(0.8, a - rint(3, 10) / 10);
-    const c = kind === 'rising' ? b + rint(5, 20) / 10 : kind === 'deflation' ? -rint(3, 15) / 10 : Math.max(0.3, b - rint(5, 15) / 10);
-    cpi = [100]; [a, b, c].forEach(x => cpi.push(Math.round(cpi[cpi.length - 1] * (1 + x / 100) * 10) / 10));
-    I = [1, 2, 3].map(k => (cpi[k] - cpi[k - 1]) / cpi[k - 1] * 100); i = rint(2, 12) / 2;
-  } while ((kind === 'rising' ? I[2] < I[1] + 0.3 : kind === 'deflation' ? I[2] > -0.2 : I[2] < 0.2 || I[2] > I[1] - 0.3) || Math.abs(I[2] - 2) < 0.2);
-  const why = k => fill('Inflation rate = (CPIₙ₊₁ − CPIₙ) / CPIₙ × 100 = {0}.', `(${cp(cpi[k])} − ${cp(cpi[k - 1])}) / ${cp(cpi[k - 1])} × 100 = ${pc(I[k - 1])}`);
-  const rate = k => num(fill('Inflation rate from year {0} to year {1}', k, k + 1), I[k - 1], 1, '%', why(k));
-  const r = i - I[2];
-  const qs = [rate(1), rate(3),
-    choice('Between year 3 and year 4, the economy is in…', kind === 'rising' ? ['rising inflation', 'disinflation', 'deflation'] : kind === 'deflation' ? ['deflation', 'disinflation', 'rising inflation'] : ['disinflation', 'deflation', 'rising inflation'],
-      kind === 'rising' ? fill('Inflation goes up from {0} to {1}.', pc(I[1]), pc(I[2])) : kind === 'deflation' ? fill('The inflation rate is negative ({0}): prices fall.', pc(I[2]))
-        : fill('Inflation falls from {0} to {1}: prices still rise, but more slowly.', pc(I[1]), pc(I[2])))];
-  const pool = [rate(2),
-    num('Real interest rate in year 4', r, 1, '%', fill('r = i − π = {0}.', `${pc(i)} − ${I[2] < 0 ? '(' + pc(I[2]) + ')' : pc(I[2])} = ${pc(r)}`)),
-    choice('Compared with the target of most industrialised countries (less than 2%), inflation in year 4 is…', I[2] > 2 ? ['above the target', 'below the target'] : ['below the target', 'above the target'], fill('Inflation in year 4: {0}.', pc(I[2]))),
-    num(fill('Price in year 4 of a basket of goods that cost {0} in year 1', eur(B)), B * cpi[3] / 100, 2, '€', fill('The index rose from 100 to {0}: {1}.', cp(cpi[3]), `${eur(B)} × ${cp(cpi[3])} / 100 = ${eur(B * cpi[3] / 100, 2)}`)),
-    num('Rise in prices over the whole period, from year 1 to year 4', cpi[3] - 100, 1, '%', fill('(CPI₄ − CPI₁) / CPI₁ × 100 = {0}.', `(${cp(cpi[3])} − 100.0) / 100.0 × 100 = ${pc(cpi[3] - 100)}`)),
-    choice('Between year 3 and year 4, a retired person whose pension stays the same in euros…', I[2] > 0 ? ['loses purchasing power', 'gains purchasing power', 'keeps the same purchasing power'] : ['gains purchasing power', 'loses purchasing power', 'keeps the same purchasing power'],
-      I[2] > 0 ? 'Prices rise while the pension stays the same: inflation hurts people with fixed pensions.' : 'Prices fall while the pension stays the same, so it buys a little more.')];
-  return { story: [pr.story], data: [1, 2, 3, 4].map(y => [fill('Consumer price index, year {0}', y), cp(cpi[y - 1])]).concat([[pr.rate, pc(i)]]), qs: qs.concat(someOf(pool, 4)) };
-}
-
-/* ---------- the quantity theory of money: MV = PY ---------- */
-const BANKS = [
-  'A central bank sets the money supply of a small economy. Output is measured at base-year prices, in billions of euros.',
-  'An island economy with its own currency: its central bank decides how much money circulates. Output is measured at base-year prices, in billions of euros.',
-  'A country\'s central bank has let the money supply grow fast this year. Output is measured at base-year prices, in billions of euros.',
-];
-function qtmCase() {
-  const V = pickOne([2, 4, 5]), P = pickOne([1, 1.2, 1.5, 2]), Y = rint(5, 30) * 100, M = P * Y / V, m = pickOne([5, 8, 10, 12, 20, 25]), g = pickOne([2, 3, 4]);
-  const M2 = M * (1 + m / 100), P2 = M2 * V / Y;
-  const first = [
-    num('Price level P', P, 2, '', fill('MV = PY, so P = MV / Y = {0}.', `${n0(M, 1)} × ${V} / ${n0(Y)} = ${n0(P)}`)),
-    num(fill('Money supply after a rise of {0}%', m), M2, 1, '€ bn', fill('M × (1 + {0}%) = {1}.', m, `${n0(M, 1)} × ${n0(1 + m / 100)} = ${n0(M2, 1)}`)),
-    num('New price level, with V and Y unchanged', P2, 2, '', fill('P = MV / Y = {0}.', `${n0(M2, 1)} × ${V} / ${n0(Y)} = ${n0(P2, 3)}`)),
-    num('Inflation rate over the year', m, 1, '%', fill('(P₂ − P₁) / P₁ × 100 = {0}: the same rise as the money supply.', `(${n0(P2, 3)} − ${n0(P)}) / ${n0(P)} × 100 = ${m}%`))];
-  const pool = [
-    num('Nominal output PY, before the rise', M * V, 1, '€ bn', fill('PY = MV = {0}.', `${n0(M, 1)} × ${V} = ${n0(M * V, 1)}`)),
-    num(fill('Money supply that would keep prices stable if output grew by {0}% instead', g), M * (1 + g / 100), 1, '€ bn',
-      fill('With V and P fixed, M must grow like Y: M = PY / V = {0}.', `${n0(P)} × ${n0(Y * (1 + g / 100))} / ${V} = ${n0(M * (1 + g / 100), 1)}`)),
-    choice('With V and Y fixed, after a rise in the money supply, the price level…', ['rises in the same proportion', 'stays the same', 'falls', 'rises twice as fast'], 'MV = PY: with V and Y fixed, any change in M leads to a proportionate change in P.'),
-    choice('To limit the money in circulation, the ECB can…', ['raise the required reserves or its interest rate', 'lower its interest rate', 'cut the required reserves', 'raise public spending'], 'Higher required reserves restrict lending, and a higher interest rate makes credit dearer.'),
-    choice('When the money supply exceeds money demand, prices rise because…', ['more money means less value, and agents spend it', 'firms produce more', 'imports fall', 'wages fall'], 'More money is needed to buy a good, and firms raise their prices as agents spend the extra money: inflation through money.')];
-  return { story: [pickOne(BANKS), 'The velocity of money stays the same.'], data: [['Money supply M', bn(M)], ['Velocity of money V', n0(V)], ['Output Y, at base-year prices', bn(Y)]], qs: first.concat(someOf(pool, 3)) };
-}
-
-/* ---------- the causes of inflation and the Phillips curve ---------- */
-const CAUSES = ['demand-led inflation', 'cost-push inflation', 'inflation through money', 'strategic inflation'];
-const NEWS = [   // [the news, its cause in CAUSES, why]
-  ['Oil prices jump, and firms pass the higher cost on to their customers.', 1, 'A rise in the price of raw materials raises production costs, which firms pass on in their prices: cost-push inflation.'],
-  ['The price of imported goods rises sharply.', 1, 'Dearer imports raise costs and prices: imported inflation, one of the causes of cost-push inflation.'],
-  ['Trade unions win large pay rises, and firms raise their prices to cover them.', 1, 'Higher wages raise production costs: cost-push inflation, which can turn into a wage-price spiral.'],
-  ['The State raises the taxes paid by companies, and they raise their prices.', 1, 'A higher level of state taxation raises production costs: cost-push inflation.'],
-  ['In a boom, households want more of some essential goods than firms can produce right away.', 0, 'Demand exceeds supply and firms cannot increase production immediately: demand-led inflation.'],
-  ['Household spending surges in a period of strong growth, and firms cannot keep up.', 0, 'Excess demand in a period of growth pushes prices up: demand-led inflation.'],
-  ['The central bank lets the money supply grow much faster than the demand for money.', 2, 'Money supply > money demand: more money means less value, and agents spend it: inflation through money.'],
-  ['There is far more money in circulation than agents want to hold, and they spend it.', 2, 'Money supply > money demand: firms raise their prices as the extra money is spent: inflation through money.'],
-  ['The government lets prices rise to reduce the burden of its debt.', 3, 'The government deliberately tolerates inflation to reach an economic objective: strategic inflation.'],
-  ['A company with almost no competitor raises its prices.', 3, 'Its price is an administered price, set by a firm that benefits from imperfect competition: strategic inflation.'],
-  ['The government tolerates higher inflation to discourage saving and encourage investment.', 3, 'The government deliberately tolerates inflation to reach an economic objective: strategic inflation.'],
-];
-function causesCase() {
-  const news = someOf([0, 1, 2, 3], 3).map(c => pickOne(NEWS.filter(n => n[1] === c)))
-    .map(([q, c, why]) => choice(q, [CAUSES[c], ...CAUSES.filter((_, k) => k !== c)], why));
-  const kind = pickOne(['phillips', 'stagflation', 'deflation']), r1 = x => Math.round(x * 10) / 10;
-  let u = [rint(70, 110) / 10], p = [rint(5, 20) / 10];
-  for (let y = 1; y < 4; y++) {
-    const last = y === 3;
-    if (kind === 'deflation') { u.push(r1(u[y - 1] + rint(4, 10) / 10)); p.push(r1(p[y - 1] - rint(6, 10) / 10)); }
-    else if (kind === 'stagflation' && last) { u.push(r1(u[y - 1] + rint(10, 20) / 10)); p.push(r1(p[y - 1] + rint(25, 50) / 10)); }
-    else { u.push(r1(u[y - 1] - rint(5, 12) / 10)); p.push(r1(p[y - 1] + rint(5, 10) / 10)); }
+  const base = years[0];
+  const nom = years.map(y => y.p1 * y.q1 + y.p2 * y.q2);
+  const real = years.map(y => base.p1 * y.q1 + base.p2 * y.q2);
+  const def = years.map((y, k) => nom[k] / real[k] * 100);
+  const basket = base.p1 * base.q1 + base.p2 * base.q2;
+  const cpi = years.map(y => (y.p1 * base.q1 + y.p2 * base.q2) / basket * 100);
+  const infl = a => [null, (a[1] / a[0] - 1) * 100, (a[2] / a[1] - 1) * 100];
+  const icpi = infl(cpi), idef = infl(def);
+  const yrs = ['2022 (base)', '2023', '2024'];
+  const cell = (id, text, pts, ans, tol, unit) => numQ(id, text, pts, ans, tol, unit);
+  const qs = [], rowsOf = [];
+  const rowDef = [
+    ['n', tx('1. Nominal GDP (€)', '1. PIB nominal (€)'), nom, 0.25, 1, '€'],
+    ['r', tx('2. Real GDP (€)', '2. PIB réel (€)'), real, 0.25, 1, '€'],
+    ['d', tx('3. GDP deflator (index)', '3. Déflateur du PIB (indice)'), def, 0.25, 0.05, ''],
+    ['c', tx('4. CPI (index)', '4. IPC (indice)'), cpi, 0.25, 0.05, '']];
+  for (const [k, label, vals, pts, tol, unit] of rowDef) {
+    rowsOf.push({ label, ids: vals.map((v, j) => { const id = `e2${k}${j}`; qs.push(cell(id, `${label.replace(/^\d\. /, '')} — ${yrs[j]}`, pts, v, tol, unit)); return id; }) });
   }
-  if (kind === 'deflation' && p[3] >= -0.1) p[3] = r1(-rint(2, 8) / 10);   // year 4 is in deflation
-  const read = kind === 'phillips'
-    ? choice('From year 1 to year 4, as unemployment fell, inflation…', ['rose, as the Phillips curve shows', 'fell', 'stayed the same'], 'Low unemployment pushes wages, consumption and then prices up: the trade-off of the Phillips curve.')
-    : kind === 'stagflation'
-      ? choice('In year 4, inflation and unemployment rise together. This is…', ['stagflation', 'deflation', 'disinflation'], 'High inflation with low growth and rising unemployment: stagflation, as after the oil shocks of the 1970s.')
-      : choice('In year 4, prices fall and unemployment keeps rising. Why does deflation raise unemployment?', ['Falling prices cut profits, so firms lay off staff', 'Wages rise too fast', 'The money supply is too large'], 'Falling prices cut companies\' profits, and they lay off staff because the wage bill is too high to maintain profits.');
-  const change = num('Change in the inflation rate from year 1 to year 4, in percentage points', p[3] - p[0], 1, '', fill('{0} − {1} = {2} points.', pc(p[3]), pc(p[0]), sg(p[3] - p[0])));
-  const pool = [
-    choice('For a Keynesian, pushing unemployment even lower would…', ['cost more inflation', 'lower inflation too', 'have no effect on prices'], 'Keynesians see a trade-off: full employment comes at the price of higher inflation.'),
-    choice('For a monetarist, an expansionary policy to cut unemployment leads in the long run to…', ['more inflation and more unemployment', 'lasting full employment', 'lower prices'], 'Employees adjust their expectations and demand pay rises; costs rise, prices rise and output falls, so unemployment rises again.'),
-    choice('To curb demand-led inflation, the government can…', ['raise interest rates or reduce household income', 'lower interest rates', 'raise transfer income', 'cut taxes'], 'Higher interest rates restrict credit; lower transfer income or higher taxes reduce income and consumption.'),
-    choice('Monetarists want monetary policy to be run by…', ['an independent central bank seeking stable prices', 'the government', 'trade unions', 'INSEE'], 'Expansionary policies backfire in the long run, so an independent central bank, such as the ECB, should seek near-stable prices.')];
-  return { story: ['A country\'s unemployment and inflation rates over four years, and some news from its economy. What kind of inflation does each piece of news cause?'],
-    head: ['', 'Unemployment', 'Inflation'], data: [0, 1, 2, 3].map(y => [fill('Year {0}', y + 1), pc(u[y]), pc(p[y])]), qs: [change, read].concat(news, someOf(pool, 2)) };   // the table first, then the news
-}
-
-/* ---------- chapter 6: the labor force and its indicators ---------- */
-const SURVEYS = [
-  'A country\'s labor force survey, in millions of people.',
-  'A national statistics office publishes its labor market figures, in millions of people.',
-  'A small economy\'s labor force survey for the year, in millions of people.',
-];
-function lfsCase() {
-  const r1 = x => Math.round(x * 10) / 10;
-  const pop = rint(30, 90), wap = r1(pop * rint(76, 84) / 100), lf = r1(wap * rint(58, 68) / 100), un = r1(lf * rint(40, 120) / 1000), em = r1(lf - un);
-  const ur = un / lf * 100, er = em / wap * 100, pr = lf / wap * 100, out = r1(wap - lf);
-  const first = [
-    num('Labor force, in millions', lf, 1, '', fill('Labor force = employed + unemployed = {0}.', `${n0(em, 1)} + ${n0(un, 1)} = ${n0(lf, 1)}`)),
-    num('Unemployment rate', ur, 1, '%', fill('Unemployed ÷ labor force × 100 = {0}.', `${n0(un, 1)} / ${n0(lf, 1)} × 100 = ${pc(ur)}`)),
-    num('Employment-to-population ratio', er, 1, '%', fill('Employment ÷ working-age population × 100 = {0}.', `${n0(em, 1)} / ${n0(wap, 1)} × 100 = ${pc(er)}`)),
-    num('Labor force participation rate', pr, 1, '%', fill('Labor force ÷ working-age population × 100 = {0}.', `${n0(lf, 1)} / ${n0(wap, 1)} × 100 = ${pc(pr)}`))];
-  const pool = [
-    num('People of working age who are not in the labor force, in millions', out, 1, '', fill('Working-age population − labor force = {0}.', `${n0(wap, 1)} − ${n0(lf, 1)} = ${n0(out, 1)}`)),
-    choice('A student who is not looking for a job is…', ['not in the labor force', 'unemployed', 'employed', 'in the labor force'], 'Students, retired people and people not seeking work are not in the labor force.'),
-    choice('A person with no job, available to start and actively seeking work is…', ['unemployed, and so in the labor force', 'not in the labor force', 'employed', 'outside the working-age population'], 'The unemployed are not employed, available for work and actively seeking it. They are part of the labor force.'),
-    choice('Which indicator is the percentage of the working-age population who have jobs?', ['The employment-to-population ratio', 'The unemployment rate', 'The labor force participation rate', 'The inflation rate'], 'Employment ÷ working-age population × 100.'),
-    choice('In a recession, the unemployment rate usually…', ['rises, and reaches its peak after the recession ends', 'falls', 'peaks before the recession starts', 'stays unchanged'], 'The unemployment rate increases in a recession and reaches its peak value after the recession ends.')];
-  return { story: [pickOne(SURVEYS)], data: [['Population', n0(pop, 1)], ['Working-age population', n0(wap, 1)], ['Employed', n0(em, 1)], ['Unemployed', n0(un, 1)]], qs: first.concat(someOf(pool, 3)) };
-}
-
-/* ---------- chapter 6: the forms of unemployment, the policies and the two models ---------- */
-const FORMS = ['frictional unemployment', 'structural unemployment', 'cyclical unemployment'];
-const NEWS6 = [   // [the news, its form in FORMS, why]
-  ['Many employees quit to look for better-paid jobs and spend a few weeks between two jobs.', 0, 'Employees who leave a job to find a more rewarding one are temporarily unemployed: a normal rotation of labor, so frictional unemployment.'],
-  ['Vacancies and jobseekers exist, but they take time to find each other because information on the labor market is poor.', 0, 'Supply and demand do not always match immediately for lack of information: frictional unemployment.'],
-  ['A sector shrinks as technology changes, and its workers lack the qualifications that growing sectors ask for.', 1, 'A change in the qualifications required or in technology changes the structure of the economy: structural unemployment.'],
-  ['The demand for a product falls for good, while employment rises in another sector.', 1, 'Employment falls in one sector and rises in another: the structure of demand changes, so structural unemployment.'],
-  ['A seasonal industry lays off its staff outside the season.', 1, 'Seasonal industries are one of the reasons for structural unemployment.'],
-  ['A recession cuts spending, so firms produce less and lay off workers.', 2, 'A cyclical contraction of the economy causes cyclical unemployment: a deficiency in global demand.'],
-  ['Actual growth falls below potential growth because spending is insufficient.', 2, 'Potential growth is higher than actual growth, mainly because of insufficient spending: cyclical unemployment.'],
-];
-function unempCase() {
-  const r1 = x => Math.round(x * 10) / 10, lf = rint(20, 60), un = r1(lf * rint(40, 110) / 1000), ur = un / lf * 100;
-  const news = someOf([0, 1, 2], 3).map(c => pickOne(NEWS6.filter(n => n[1] === c))).map(([q, c, why]) => choice(q, [FORMS[c], ...FORMS.filter((_, k) => k !== c)], why));
-  const pool = [
-    choice('Paying unemployment compensation is…', ['a passive policy', 'an active policy acting on labor supply', 'an active policy acting on labor demand', 'a classical wage policy'], 'Passive policies provide social support for the unemployed by paying compensation.'),
-    choice('Vocational training for the unemployed is…', ['an active policy acting on labor supply', 'a passive policy', 'an active policy acting on labor demand', 'a Keynesian policy only'], 'Active policies act on the labor supply through vocational training, information, advice, etc.'),
-    choice('Subsidized public-sector jobs are…', ['an active policy acting on labor demand', 'a passive policy', 'an active policy acting on labor supply', 'a classical wage policy'], 'Subsidies, subsidized public-sector jobs and exemptions from contributions act on the demand for labor.'),
-    choice('For a classical economist, massive unemployment is caused by…', ['wages kept from adjusting by unions or the State', 'weak effective demand', 'a lack of money', 'rising productivity'], 'For liberals, unions and/or governments prevent wages from playing their role as an adjustment variable.'),
-    choice('A classical economist would fight unemployment by…', ['lowering the cost of labor', 'raising the minimum wage', 'raising allowances', 'raising public spending'], 'To restore full employment, the cost of labor must be lowered: wages, the minimum wage or employers\' contributions.'),
-    choice('For Keynes, unemployment is fought by…', ['promoting consumption, investment and public spending', 'cutting wages', 'cutting employers\' contributions', 'cutting the minimum wage'], 'The government can lower taxes, increase the minimum wage and redistribute larger allowances.'),
-    choice('In the Keynesian model, a general fall in wages would…', ['cut consumption and effective demand, so unemployment rises', 'restore full employment', 'raise output', 'cut involuntary unemployment'], 'Any fall in wages leads to a fall in consumption, so to a fall in effective demand.')];
-  return { story: ['A country\'s labor market, and some news from its economy. Which form of unemployment does each piece of news describe?'],
-    data: [['Labor force, in millions', n0(lf)], ['Unemployed, in millions', n0(un, 1)]],
-    qs: [num('Unemployment rate', ur, 1, '%', fill('Unemployed ÷ labor force × 100 = {0}.', `${n0(un, 1)} / ${n0(lf)} × 100 = ${pc(ur)}`))].concat(news, someOf(pool, 3)) };
-}
-
-/* ---------- chapter 7: the government budget ---------- */
-const STATES = [
-  'A government\'s budget for the year, in billions of euros.',
-  'A country\'s public finances for the year, in billions of euros.',
-  'The State\'s receipts and expenses for the year, in billions of euros.',
-];
-function budgetCase() {
-  let A, C, V, T, W, G, I, R, O, B;
-  for (let tries = 0; tries < 200; tries++) {
-    A = rint(15, 30) * 10; C = rint(3, 7) * 10; V = rint(6, 12) * 10; T = rint(15, 26) * 10; W = rint(6, 11) * 10; G = rint(5, 10) * 10; I = rint(2, 4) * 10;
-    R = A + C + V; O = T + W + G + I; B = R - O;
-    if (Math.abs(B) >= 10 && (tries % 3 === 0 ? B > 0 : B < 0)) break;
+  const ri = [['ic', tx('5. Inflation with the CPI (%)', '5. Inflation avec l\'IPC (%)'), icpi], ['id', tx('6. Inflation with the GDP deflator (%)', '6. Inflation avec le déflateur du PIB (%)'), idef]];
+  for (const [k, label, vals] of ri) {
+    rowsOf.push({ label, ids: vals.map((v, j) => { if (j === 0) return null; const id = `e2${k}${j}`; qs.push(cell(id, `${label.replace(/^\d\. /, '')} — ${yrs[j]}`, 0.25, v, 0.05, '%')); return id; }) });
   }
-  const GDP = Math.round(O / (rint(30, 50) / 100) / 10) * 10, D0 = rint(10, 30) * 100, cyc = pickOne([-30, -20, -10, 10, 20, 30]), struct = B - cyc;
-  const names = [['Personal income taxes', A], ['Corporate income taxes', C], ['Indirect taxes (such as VAT)', V]], big = names.reduce((m, x) => x[1] > m[1] ? x : m);
-  const first = [
-    num('Total receipts', R, 0, '€ bn', fill('Personal income taxes + corporate income taxes + indirect taxes = {0}.', `${A} + ${C} + ${V} = ${R}`)),
-    num('Total expenses', O, 0, '€ bn', fill('Transfers + wages + goods and services + debt interest = {0}.', `${T} + ${W} + ${G} + ${I} = ${O}`)),
-    num('Budget balance', B, 0, '€ bn', fill('Budget balance = receipts − expenses = {0}.', `${R} − ${O} = ${sg(B, 0)}`)),
-    choice('The government has…', B > 0 ? ['a budget surplus', 'a budget deficit', 'a balanced budget'] : ['a budget deficit', 'a budget surplus', 'a balanced budget'], B > 0 ? 'Receipts exceed expenses: a surplus.' : 'Expenses exceed receipts: a deficit.')];
-  const pool = [
-    num('Total expenses as a percentage of GDP', O / GDP * 100, 1, '%', fill('Expenses ÷ GDP × 100 = {0}.', `${O} / ${GDP} × 100 = ${pc(O / GDP * 100)}`)),
-    num('Government debt at the end of the year', D0 - B, 0, '€ bn', fill('Debt is the sum of past deficits minus past surpluses: debt at the start − balance = {0}.', `${D0} − (${sg(B, 0)}) = ${D0 - B}`)),
-    num('Structural balance', struct, 0, '€ bn', fill('The cyclical balance is the actual balance minus the structural balance, so structural = actual − cyclical = {0}.', `${sg(B, 0)} − (${sg(cyc, 0)}) = ${sg(struct, 0)}`)),
-    choice('Which is the largest source of receipts here?', [big[0], ...names.filter(x => x !== big).map(x => x[0]), 'Transfer payments'], fill('{0} brings in the most: {1}.', big[0], bn(big[1]))),
-    choice('In a recession, receipts and outlays…', ['receipts fall and outlays rise: an automatic stimulus', 'receipts rise and outlays fall: an automatic restraint', 'both rise', 'both stay the same'], 'Tax revenues fall and needs-tested spending, such as unemployment benefits, rises: the budget provides an automatic stimulus.'),
-    choice(fill('The cyclical balance is {0}. Real GDP is…', bn(cyc)), cyc < 0 ? ['below potential GDP', 'above potential GDP', 'equal to potential GDP'] : ['above potential GDP', 'below potential GDP', 'equal to potential GDP'],
-      cyc < 0 ? 'A cyclical deficit occurs when real GDP is below potential GDP.' : 'A cyclical surplus occurs when real GDP is above potential GDP.')];
-  return { story: [pickOne(STATES), 'The cyclical balance is the part of the balance that comes only from real GDP differing from potential GDP.'],
-    data: [['Personal income taxes', bn(A)], ['Corporate income taxes', bn(C)], ['Indirect taxes (such as VAT)', bn(V)], ['Transfer payments', bn(T)], ['Wages of public servants', bn(W)], ['Goods and services', bn(G)], ['Debt interest', bn(I)], ['GDP', bn(GDP)], ['Government debt at the start of the year', bn(D0)], ['Cyclical balance', bn(cyc)]],
-    qs: first.concat(someOf(pool, 3)) };
+  qs.push(aiQ('e2q7', tx('7. Compare the CPI and the GDP deflator for 2024. Explain economically why the two figures differ, referring to the structure of the economy of Francos that year. (1 point)',
+    '7. Comparez l\'IPC et le déflateur du PIB pour 2024. Expliquez économiquement pourquoi les deux chiffres diffèrent, en vous référant à la structure de l\'économie de Francos cette année-là. (1 point)'), 1,
+    [tx('The CPI uses a fixed basket: the consumption quantities of 2022', 'L\x27IPC utilise un panier fixe : les quantités consommées en 2022'),
+      tx('The GDP deflator uses the quantities produced in each year, so its weights change with production', 'Le déflateur du PIB utilise les quantités produites chaque année, donc ses pondérations changent avec la production'),
+      tx('The two indices differ because their weights differ: 2022 consumption for the CPI, current production for the deflator', 'Les deux indices diffèrent parce que leurs pondérations diffèrent : consommation de 2022 pour l\x27IPC, production courante pour le déflateur')]));
+  return {
+    title: tx('Exercise 2 (5 points)', 'Exercice 2 (5 points)'), pts: 5,
+    lead: tx('You are analysing the fictional economy of “Francos”, a small country that produces and consumes only two goods: electric scooters (a manufactured good) and avocados (a food product). The table gives price and production data for 2022 (base), 2023 and 2024. To calculate the CPI, assume the representative household\'s basket is fixed and corresponds to the quantities consumed in 2022. Round your calculations to two decimal places.',
+      'Vous analysez l\'économie fictive de « Francos », un petit pays qui ne produit et ne consomme que deux biens : des trottinettes électriques (un bien manufacturé) et des avocats (un produit alimentaire). Le tableau donne les prix et les productions de 2022 (base), 2023 et 2024. Pour calculer l\'IPC, supposez que le panier du ménage représentatif est fixe et correspond aux quantités consommées en 2022. Arrondissez vos calculs à deux décimales.'),
+    list: null,
+    table: { head: [tx('Data', 'Données'), ...yrs], rows: [
+      [tx('Price of an electric scooter (€)', 'Prix d\'une trottinette électrique (€)'), ...years.map(y => nf(y.p1, 0))],
+      [tx('Price of 1 kg of avocados (€)', 'Prix d\'1 kg d\'avocats (€)'), ...years.map(y => nf(y.p2, 2))],
+      [tx('Electric scooters produced', 'Trottinettes produites'), ...years.map(y => nf(y.q1, 0))],
+      [tx('Avocados produced (kg)', 'Avocats produits (kg)'), ...years.map(y => nf(y.q2, 0))]] },
+    grid: { head: [tx('Answers', 'Réponses'), ...yrs], rows: rowsOf },
+    qs
+  };
 }
 
-/* ---------- chapter 7: the fiscal multipliers ---------- */
-const PROGRAMMES = [
-  'A government plans to spend more on new infrastructure and to cut taxes. The marginal propensity to consume is MPC.',
-  'A government studies two ways to support demand: more public purchases or lower taxes. The marginal propensity to consume is MPC.',
-  'In a slowdown, a government considers a stimulus of public spending or a tax cut. The marginal propensity to consume is MPC.',
-];
-function fiscalCase() {
-  const mpc = pickOne([0.5, 0.6, 0.75, 0.8, 0.9]), km = 1 / (1 - mpc), kt = -mpc / (1 - mpc), dG = rint(2, 10) * 5, dT = rint(2, 10) * 5, yG = km * dG, yT = -kt * dT;
-  const first = [
-    num('Government expenditure multiplier', km, 2, '', fill('ΔY / ΔG = 1 / (1 − MPC) = {0}.', `1 / (1 − ${n0(mpc)}) = ${n0(km)}`)),
-    num('Tax multiplier', kt, 2, '', fill('ΔY / ΔT = − MPC / (1 − MPC) = {0}.', `−${n0(mpc)} / (1 − ${n0(mpc)}) = ${sg(kt, 2)}`)),
-    num('Rise in income from the increase in government spending', yG, 1, '€ bn', fill('ΔY = multiplier × ΔG = {0}.', `${n0(km)} × ${dG} = ${n0(yG, 1)}`)),
-    num('Rise in income from the tax cut', yT, 1, '€ bn', fill('ΔY = tax multiplier × ΔT = {0}.', `${sg(kt, 2)} × (−${dT}) = ${n0(yT, 1)}`))];
-  const pool = [
-    num('Total rise in income if both measures are taken together', yG + yT, 1, '€ bn', fill('The two effects add up: {0}.', `${n0(yG, 1)} + ${n0(yT, 1)} = ${n0(yG + yT, 1)}`)),
-    choice('For the same amount of money, which has the larger effect on income?', ['The increase in government spending', 'The tax cut', 'They have the same effect'], 'The government spending multiplier is greater than the tax multiplier: spending directly injects money into the economy.'),
-    choice('Why is the spending multiplier larger than the tax multiplier?', ['Spending injects money directly, while part of a tax cut is saved or used to repay debt', 'Households spend all of a tax cut', 'Taxes are always smaller than spending', 'Spending has no effect on demand'], 'A tax cut raises disposable income, but its impact on demand is weaker: part of it may not lead to immediate consumption.'),
-    choice('A tax cut of ΔT raises planned expenditure by…', ['MPC × ΔT', 'ΔT', '(1 − MPC) × ΔT', 'MPC × ΔG'], 'A decrease in taxes of ΔT raises planned expenditure by MPC × ΔT for any given level of income.'),
-    choice('The government expenditure multiplier is…', ['always larger than 1', 'always smaller than 1', 'equal to 1', 'negative'], 'ΔY is larger than ΔG: the ratio is always larger than 1.')];
-  return { story: [pickOne(PROGRAMMES)], data: [['Marginal propensity to consume (MPC)', n0(mpc)], ['Increase in government spending', bn(dG)], ['Cut in taxes', bn(dT)]], qs: first.concat(someOf(pool, 3)) };
+// the labour market: labour force, unemployment and participation rates, change in the unemployed, the type of unemployment
+function fLabour(r) {
+  const wap22 = between(r, 40000, 45000, 500), part22 = pickR(r, [0.70, 0.72, 0.74]), u22 = pickR(r, [0.06, 0.07, 0.08, 0.09]);
+  const L22 = Math.round(wap22 * part22), U22 = Math.round(L22 * u22), E22 = L22 - U22;
+  const wap23 = Math.round(wap22 * (1 + between(r, 2, 10) / 1000)), L23 = Math.round(wap23 * (part22 + pickR(r, [-0.01, 0, 0.01]))),
+    U23 = Math.round(L23 * (u22 + pickR(r, [-0.01, 0.01, 0.02]))), E23 = L23 - U23;
+  const k = n => nf(n, 0);
+  const ur22 = U22 / L22 * 100, ur23 = U23 / L23 * 100, pr23 = L23 / wap23 * 100, er23 = E23 / wap23 * 100;
+  const kind = tx('thousands', 'milliers');
+  return {
+    title: tx('Exercise 2 (5 points)', 'Exercice 2 (5 points)'), pts: 5,
+    lead: tx(`The fictional economy of “Lamara” in 2022 and 2023. The table gives figures in ${kind} for people aged 15 to 64. The labour force is the employed plus the unemployed. Round your answers to two decimal places.`,
+      `L'économie fictive de « Lamara » en 2022 et 2023. Le tableau donne des chiffres en ${kind} pour les personnes de 15 à 64 ans. La population active est la somme des personnes en emploi et des chômeurs. Arrondissez vos réponses à deux décimales.`),
+    list: null,
+    table: { head: [tx('Data (thousands)', 'Données (milliers)'), '2022', '2023'], rows: [
+      [tx('Working-age population', 'Population en âge de travailler'), k(wap22), k(wap23)],
+      [tx('Employed', 'Personnes en emploi'), k(E22), k(E23)],
+      [tx('Unemployed', 'Chômeurs'), k(U22), k(U23)]] },
+    grid: null,
+    qs: [
+      numQ('e2q1', tx('1. What is the labour force in 2023 (thousands)? (0.75 point)', '1. Quelle est la population active en 2023 (milliers) ? (0,75 point)'), 0.75, L23, 1, ''),
+      numQ('e2q2', tx('2. What is the unemployment rate in 2022 (%)? (0.75 point)', '2. Quel est le taux de chômage en 2022 (%) ? (0,75 point)'), 0.75, ur22, 0.05, '%'),
+      numQ('e2q3', tx('3. What is the unemployment rate in 2023 (%)? (0.75 point)', '3. Quel est le taux de chômage en 2023 (%) ? (0,75 point)'), 0.75, ur23, 0.05, '%'),
+      numQ('e2q4', tx('4. What is the participation rate in 2023 (labour force / working-age population, %)? (0.75 point)', '4. Quel est le taux d\'activité en 2023 (population active / population en âge de travailler, %) ? (0,75 point)'), 0.75, pr23, 0.05, '%'),
+      numQ('e2q5', tx('5. What is the employment-to-population ratio in 2023 (%)? (0.75 point)', '5. Quel est le taux d\'emploi en 2023 (personnes en emploi / population en âge de travailler, %) ? (0,75 point)'), 0.75, er23, 0.05, '%'),
+      numQ('e2q6', tx('6. By how many thousand did the number of unemployed change between 2022 and 2023 (negative = fall)? (0.5 point)', '6. De combien de milliers le nombre de chômeurs a-t-il varié entre 2022 et 2023 (négatif = baisse) ? (0,5 point)'), 0.5, U23 - U22, 1, ''),
+      aiQ('e2q7', tx(`7. The unemployed went from ${k(U22)} to ${k(U23)} thousand while the labour force went from ${k(L22)} to ${k(L23)} thousand. Which type of unemployment (frictional, structural or cyclical) does this suggest, and why? (0.75 point)`,
+        `7. Les chômeurs sont passés de ${k(U22)} à ${k(U23)} milliers, tandis que la population active est passée de ${k(L22)} à ${k(L23)} milliers. Quel type de chômage (frictionnel, structurel ou conjoncturel) cela suggère-t-il, et pourquoi ? (0,75 point)`), 0.75,
+        [tx('Cyclical unemployment rises with a slowdown of demand and output, when job creation falls', 'Le chômage conjoncturel augmente avec le ralentissement de la demande et de la production, quand les créations d\x27emplois baissent'),
+          tx('Frictional unemployment is short spells while changing jobs; structural unemployment is a mismatch of skills or sectors and lasts longer', 'Le chômage frictionnel correspond à de courtes périodes de changement d\x27emploi ; le chômage structurel est un décalage de compétences ou de secteurs et dure plus longtemps'),
+          tx('The answer should use the change in the number of unemployed and in the labour force given in the question', 'La réponse doit utiliser la variation du nombre de chômeurs et de la population active donnée dans l\x27énoncé')])
+    ]
+  };
 }
 
-/* ---------- chapter 7: the tax wedge and the Laffer curve ---------- */
-const TAXES = [
-  'An employer pays a salary, and the employee pays taxes on income and on consumption.',
-  'A firm hires an employee. Part of the labor cost goes to taxes and contributions, and spending is taxed too.',
-  'A worker\'s pay is taxed before and after it is spent.',
-];
-function wedgeCase() {
-  const L = rint(30, 60) * 1000, N = Math.round(L * (1 - rint(30, 55) / 100) / 100) * 100, w = (L - N) / L * 100, t = pickOne([15, 20, 25, 30, 35]), c = pickOne([5, 10, 15]);
-  const first = [
-    num('Tax wedge on the labor cost', w, 1, '%', fill('(labor cost − net pay) / labor cost × 100 = {0}.', `(${n0(L)} − ${n0(N)}) / ${n0(L)} × 100 = ${pc(w)}`)),
-    num('Taxes and contributions per employee', L - N, 0, '€', fill('Labor cost − net pay = {0}.', `${n0(L)} − ${n0(N)} = ${eur(L - N)}`)),
-    num('Value, in cents, of the goods that one euro earned buys, after both taxes', 100 - t - c, 0, '', fill('A euro earned buys only (100 − income tax − tax on consumption) cents\' worth of goods: {0}.', `100 − ${t} − ${c} = ${100 - t - c}`)),
-    num('Tax wedge from the two tax rates', t + c, 0, '%', fill('Income tax rate + tax on consumption expenditure = {0}.', `${t}% + ${c}% = ${t + c}%`))];
-  const pool = [
-    choice('A rise in the income tax rate… the supply of labor.', ['decreases', 'increases', 'does not change', 'doubles'], 'The tax decreases the after-tax wage rate, and so the incentive to work.'),
-    choice('When the quantity of labor employed decreases, potential GDP…', ['decreases', 'increases', 'does not change'], 'The supply-side effect of a rise in the income tax decreases potential GDP and aggregate supply.'),
-    choice('A tax on consumption adds to the tax wedge because it…', ['raises prices, which is equivalent to a cut in the real wage', 'raises the wage', 'lowers prices', 'raises labor supply'], 'A tax on consumption raises the prices paid for goods and services.'),
-    choice('On the Laffer curve, tax revenue is maximised at…', ['the tax rate T*', 'a rate of 100%', 'a rate of 0%', 'the highest rate possible'], 'At T*, tax revenue is maximised.'),
-    choice('On the Laffer curve, above T*, a rise in the tax rate…', ['decreases tax revenue', 'increases tax revenue', 'has no effect on tax revenue'], 'For a tax rate above T*, a rise in the tax rate decreases tax revenue.'),
-    choice('On the Laffer curve, below T*, a rise in the tax rate…', ['increases tax revenue', 'decreases tax revenue', 'has no effect on tax revenue'], 'For a tax rate below T*, a rise in the tax rate increases tax revenue.')];
-  return { story: [pickOne(TAXES)], data: [['Labor cost paid by the employer', eur(L)], ['Net pay received by the employee', eur(N)], ['Income tax rate', t + '%'], ['Tax rate on consumption expenditure', c + '%']], qs: first.concat(someOf(pool, 3)) };
+// growth and purchasing power parity: growth rates, GDP per capita, years to double, the PPP exchange rate
+function fGrowth(r) {
+  const Y22 = between(r, 1200, 2000, 50), g1 = between(r, 10, 40, 5) / 1000, g2 = between(r, 5, 35, 5) / 1000;
+  const Y23 = Math.round(Y22 * (1 + g1) * 10) / 10, Y24 = Math.round(Y23 * (1 + g2) * 10) / 10;
+  const P22 = between(r, 30, 60, 1), P23 = Math.round(P22 * 1.005 * 10) / 10, P24 = Math.round(P23 * 1.005 * 10) / 10;
+  const pe = between(r, 35, 60, 5) / 10, pu = between(r, 40, 65, 5) / 10;
+  const ppp = pe / pu, mkt = rnd(ppp * (1 + pickR(r, [-0.1, 0.1, 0.15, -0.05])), 2);
+  const g23 = (Y23 / Y22 - 1) * 100, g24 = (Y24 / Y23 - 1) * 100;
+  const pc = Y24 / P24 * 1000, years = Math.log(2) / Math.log(1 + g2 * 1), dev = (mkt / ppp - 1) * 100;
+  return {
+    title: tx('Exercise 2 (5 points)', 'Exercice 2 (5 points)'), pts: 5,
+    lead: tx('The fictional economy of “Lamara”: real GDP in billions of euros (2022 prices) and population in millions. Round your answers to two decimal places.',
+      'L\'économie fictive de « Lamara » : PIB réel en milliards d\'euros (prix de 2022) et population en millions. Arrondissez vos réponses à deux décimales.'),
+    list: [tx(`A basket of goods costs €${pf(pe)} in Lamara and $${pf(pu)} in the United States`, `Un panier de biens coûte ${pf(pe)} € à Lamara et ${pf(pu)} $ aux États-Unis`),
+      tx(`The market exchange rate is €${pf(mkt)} for $1`, `Le taux de change du marché est de ${pf(mkt)} € pour 1 $`)],
+    table: { head: [tx('Data', 'Données'), '2022', '2023', '2024'], rows: [
+      [tx('Real GDP (€ bn)', 'PIB réel (Md €)'), nf(Y22, 1), nf(Y23, 1), nf(Y24, 1)],
+      [tx('Population (millions)', 'Population (millions)'), nf(P22, 1), nf(P23, 1), nf(P24, 1)]] },
+    grid: null,
+    qs: [
+      numQ('e2q1', tx('1. What is the real GDP growth rate in 2023 (%)? (0.75 point)', '1. Quel est le taux de croissance du PIB réel en 2023 (%) ? (0,75 point)'), 0.75, g23, 0.05, '%'),
+      numQ('e2q2', tx('2. What is the real GDP growth rate in 2024 (%)? (0.75 point)', '2. Quel est le taux de croissance du PIB réel en 2024 (%) ? (0,75 point)'), 0.75, g24, 0.05, '%'),
+      numQ('e2q3', tx('3. What is GDP per capita in 2024, in euros? (GDP in € bn / population in millions × 1,000) (0.75 point)', '3. Quel est le PIB par habitant en 2024, en euros ? (PIB en Md € / population en millions × 1 000) (0,75 point)'), 0.75, pc, 1, '€'),
+      numQ('e2q4', tx(`4. At the 2024 growth rate (${nf(g2 * 100, 1)}%), how many years does real GDP take to double? Use ln 2 / ln (1 + g). (0.5 point)`,
+        `4. Au taux de croissance de 2024 (${nf(g2 * 100, 1)} %), combien d'années faut-il au PIB réel pour doubler ? Utilisez ln 2 / ln (1 + g). (0,5 point)`), 0.5, years, 0.1, tx('years', 'ans')),
+      numQ('e2q5', tx('5. What is the PPP exchange rate, in euros per dollar? (0.75 point)', '5. Quel est le taux de change PPA, en euros par dollar ? (0,75 point)'), 0.75, ppp, 0.01, '€ / $'),
+      numQ('e2q6', tx('6. By how much is the market rate above (+) or below (−) the PPP rate, in %? (market ÷ PPP − 1) (0.5 point)', '6. De combien le taux du marché est-il au-dessus (+) ou en dessous (−) du taux PPA, en % ? (marché ÷ PPA − 1) (0,5 point)'), 0.5, dev, 0.05, '%'),
+      aiQ('e2q7', tx('7. Give two reasons why GDP per capita is an incomplete measure of living standards. (1 point)', '7. Donnez deux raisons pour lesquelles le PIB par habitant est une mesure incomplète du niveau de vie. (1 point)'), 1,
+        [tx('GDP hides inequality: the average says nothing about how income is shared', 'Le PIB masque les inégalités : la moyenne ne dit rien de la répartition des revenus'),
+          tx('It ignores unpaid work, household production and the informal economy', 'Il ignore le travail non rémunéré, la production domestique et l\x27économie informelle'),
+          tx('It ignores environmental damage and the depletion of natural resources', 'Il ignore les dégâts environnementaux et l\x27épuisement des ressources naturelles'),
+          tx('It says little about well-being, health, education and leisure (the Human Development Index covers some of these)', 'Il dit peu du bien-être, de la santé, de l\x27éducation et des loisirs (l\x27indice de développement humain en couvre une partie)')])
+    ]
+  };
 }
 
-/* ---------- chapter 7: monetary policy ---------- */
-const INSTR = ['open market operations', 'reserve requirements', 'quantitative easing', 'forward guidance', 'targeted refinancing operations'];
-const MPNEWS = [   // [the news, its instrument in INSTR, why]
-  ['The central bank buys government securities to increase the money in circulation.', 0, 'Open market operations: the central bank buys or sells government securities to manage liquidity.'],
-  ['The central bank sells government securities to reduce the money in circulation.', 0, 'Open market operations: selling securities decreases the amount of money circulating in the economy.'],
-  ['The central bank requires banks to keep a larger share of their deposits as reserves.', 1, 'Reserve requirements mechanically limit the banks\' capacity to create new loans.'],
-  ['With rates close to zero, the central bank buys large quantities of financial assets to inject liquidity.', 2, 'Quantitative easing: an unconventional instrument that increases liquidity in the banking system.'],
-  ['The central bank announces the path its policy is intended to follow, to shape what households and firms expect.', 3, 'Forward guidance shapes expectations by communicating the future path of monetary policy.'],
-  ['The central bank offers banks long-term loans on favorable conditions, to encourage them to lend to the real economy.', 4, 'Targeted refinancing operations provide funding to commercial banks under favorable conditions.'],
+// the families of each exercise: one of each is drawn for the paper
+const EX1_FAMILIES = [fOpen, fMultiplier, fInflation, fClimate];
+const EX2_FAMILIES = [fGdp, fLabour, fGrowth];
+
+/* ---------- Part 2: eleven essay topics. Each draws its figures from the seed and comes with the key ideas the AI marks against. */
+const TOPICS = [
+  r => { const s = between(r, 15, 25), d = between(r, 3, 12); return {
+    en: `In a fictional economy, households save ${s}% of their disposable income and spend the rest. Investment fell by ${d}% over the last year as interest rates rose. Drawing on the Keynesian and classical explanations, analyse how the split of income between consumption and saving, together with investment, influences economic growth. Briefly discuss the limits of these theories in the current economic context.`,
+    fr: `Dans une économie fictive, les ménages épargnent ${s} % de leur revenu disponible et dépensent le reste. L'investissement a reculé de ${d} % sur un an, les taux d'intérêt ayant monté. En vous appuyant sur les explications keynésienne et classique, analysez comment la répartition du revenu entre consommation et épargne, ainsi que l'investissement, influencent la croissance économique. Discutez brièvement les limites de ces théories dans le contexte économique actuel.`,
+    ideas: [tx('Keynes: consumption depends on current income; saving leaks out of the circular flow and lowers demand', 'Keynes : la consommation dépend du revenu courant ; l\x27épargne fuit hors du circuit et réduit la demande'),
+      tx('Classical: saving finances investment through the interest rate; more saving lowers the rate and raises investment', 'Classique : l\x27épargne finance l\x27investissement par le taux d\x27intérêt ; plus d\x27épargne baisse le taux et accroît l\x27investissement'),
+      tx('Investment is a component of aggregate demand and adds productive capacity, which drives long-run growth', 'L\x27investissement est une composante de la demande globale et ajoute de la capacité productive, ce qui porte la croissance de long terme'),
+      tx('The paradox of thrift: if everyone saves more, demand falls in the short run (Keynesian)', 'Paradoxe de l\x27épargne : si tout le monde épargne davantage, la demande baisse à court terme (keynésien)'),
+      tx('Limit: the saving-investment link of the classical view weakens when rates are low or when banks lend without saving', 'Limite : le lien épargne-investissement de la vision classique s\x27affaiblit quand les taux sont bas ou quand les banques prêtent sans épargne'),
+      tx('Limit: the short-run Keynesian view ignores supply constraints and long-run drivers such as productivity and innovation', 'Limite : la vision keynésienne de court terme ignore les contraintes d\x27offre et les moteurs de long terme comme la productivité et l\x27innovation')] }; },
+  r => { const k = between(r, 0.5, 3, 0.25); return {
+    en: `The central bank raised its key interest rate by ${k} percentage points. Households saved more and investment slowed. Analyse, with the Keynesian and classical views, how interest rates affect saving, investment and economic growth. Briefly discuss the limits of these two views.`,
+    fr: `La banque centrale a relevé son taux directeur de ${pf(k)} point(s) de pourcentage. Les ménages ont davantage épargné et l'investissement a ralenti. Analysez, avec les analyses keynésienne et classique, comment les taux d'intérêt influencent l'épargne, l'investissement et la croissance économique. Discutez brièvement les limites de ces deux analyses.`,
+    ideas: [tx('Classical: a higher interest rate raises saving and lowers consumption today', 'Classique : un taux d\x27intérêt plus élevé accroît l\x27épargne et réduit la consommation d\x27aujourd\x27hui'),
+      tx('Classical: a higher rate makes investment more expensive, so investment falls', 'Classique : un taux plus élevé rend l\x27investissement plus cher, donc l\x27investissement baisse'),
+      tx('Keynesian: rates act on investment and so on aggregate demand and growth, more than on consumption in the short run', 'Keynésien : les taux agissent sur l\x27investissement, donc sur la demande globale et la croissance, plus que sur la consommation à court terme'),
+      tx('Investment adds productive capacity; a slowdown in investment lowers long-run growth', 'L\x27investissement ajoute de la capacité productive ; un ralentissement de l\x27investissement réduit la croissance de long terme'),
+      tx('Limit: the classical link between saving and investment through the rate may fail in a recession', 'Limite : le lien classique entre épargne et investissement par le taux peut échouer en récession'),
+      tx('Limit: the Keynesian short-run view ignores supply constraints and long-run growth drivers', 'Limite : la vision keynésienne de court terme ignore les contraintes d\x27offre et les moteurs de la croissance de long terme')] }; },
+  r => { const g = between(r, 10, 50, 5), c = pickR(r, [0.6, 0.7, 0.8]); return {
+    en: `The government raises its spending by ${g} billion euros. Households' marginal propensity to consume is ${pf(c)}. Analyse, with the Keynesian multiplier and the classical view, the effect of this spending on income, saving and growth. Discuss the limits of this reasoning.`,
+    fr: `Le gouvernement augmente ses dépenses de ${g} milliards d'euros. La propension marginale à consommer des ménages est de ${pf(c)}. Analysez, avec le multiplicateur keynésien et la vision classique, l'effet de ces dépenses sur le revenu, l'épargne et la croissance. Discutez les limites de ce raisonnement.`,
+    ideas: [tx('Keynesian: extra spending raises demand and income by a multiple, 1 / (1 − c)', 'Keynésien : une dépense supplémentaire accroît la demande et le revenu par un multiple, 1 / (1 − c)'),
+      tx('The multiplier depends on the marginal propensity to consume: a higher c gives a larger multiplier', 'Le multiplicateur dépend de la propension marginale à consommer : un c plus élevé donne un multiplicateur plus grand'),
+      tx('Part of the extra income is saved and leaks out of the circular flow, which reduces the multiplier', 'Une partie du revenu supplémentaire est épargnée et fuit hors du circuit, ce qui réduit le multiplicateur'),
+      tx('Classical: public spending competes with private investment (crowding out), especially at full employment', 'Classique : les dépenses publiques concurrencent l\x27investissement privé (effet d\x27éviction), surtout au plein emploi'),
+      tx('Limit: the multiplier ignores how the spending is financed, by taxes or by debt', 'Limite : le multiplicateur ignore le mode de financement de la dépense, par l\x27impôt ou par la dette'),
+      tx('Limit: the multiplier assumes unused capacity and fixed prices; at full employment its effect is much smaller', 'Limite : le multiplicateur suppose des capacités inutilisées et des prix fixes ; au plein emploi, son effet est bien plus faible')] }; },
+  r => { const u = between(r, 4, 9); return {
+    en: `In this economy, prices and wages adjust freely, and unemployment is ${u}%. Some economists say the economy returns to full employment by itself; others say demand must be supported. Using Say's law, the loanable funds view and the Keynesian theory, analyse how saving, investment and demand determine output. Briefly discuss the limits of these views.`,
+    fr: `Dans cette économie, les prix et les salaires s'ajustent librement, et le chômage est de ${u} %. Certains économistes disent que l'économie retrouve seule le plein emploi ; d'autres que la demande doit être soutenue. En vous appuyant sur la loi de Say, la théorie des fonds prêtables et la théorie keynésienne, analysez comment l'épargne, l'investissement et la demande déterminent la production. Discutez brièvement les limites de ces analyses.`,
+    ideas: [tx('Say\'s law: supply creates its own demand, so output tends to full employment', 'Loi de Say : l\'offre crée sa propre demande, donc la production tend vers le plein emploi'),
+      tx('Loanable funds: saving is lent to firms through the interest rate, which balances saving and investment', 'Fonds prêtables : l\x27épargne est prêtée aux entreprises via le taux d\x27intérêt, qui équilibre épargne et investissement'),
+      tx('Keynesian: demand can fall short of supply, so the economy can stay below full employment', 'Keynésien : la demande peut être inférieure à l\x27offre, donc l\x27économie peut rester sous le plein emploi'),
+      tx('Sticky prices and wages slow the self-correction of the classical model', 'Des prix et salaires rigides ralentissent l\x27autocorrection du modèle classique'),
+      tx('Limit: the classical model assumes flexible prices and full information, which rarely hold in a recession', 'Limite : le modèle classique suppose des prix flexibles et une information complète, rarement vraies en récession'),
+      tx('Limit: the Keynesian view explains short-run unemployment well but says less about long-run growth', 'Limite : la vision keynésienne explique bien le chômage de court terme, mais dit moins de choses sur la croissance de long terme')] }; },
+  r => { const pi = between(r, 2, 8), u = between(r, 4, 9); return {
+    en: `Consumer prices rose by ${pi}% over the year while unemployment stood at ${u}%. Using the quantity theory of money and the Phillips curve, analyse the causes of inflation and the trade-off with unemployment. Briefly discuss the limits of these two approaches.`,
+    fr: `Les prix à la consommation ont augmenté de ${pi} % sur l'année, tandis que le chômage s'établissait à ${u} %. En vous appuyant sur la théorie quantitative de la monnaie et la courbe de Phillips, analysez les causes de l'inflation et l'arbitrage avec le chômage. Discutez brièvement les limites de ces deux approches.`,
+    ideas: [tx('Quantity theory: MV = PY, so money growth faster than output raises prices', 'Théorie quantitative : MV = PY, donc une croissance de la monnaie plus rapide que la production fait monter les prix'),
+      tx('The quantity theory assumes velocity and output are stable, which may not hold in the short run', 'La théorie quantitative suppose la vitesse et la production stables, ce qui peut ne pas tenir à court terme'),
+      tx('Phillips curve: inflation and unemployment move in opposite directions in the short run', 'Courbe de Phillips : inflation et chômage évoluent en sens inverse à court terme'),
+      tx('Two causes: demand-led inflation (strong demand) and cost-push inflation (wages or energy costs)', 'Deux causes : l\x27inflation par la demande (forte demande) et l\x27inflation par les coûts (salaires ou coûts de l\x27énergie)'),
+      tx('Limit: the Phillips trade-off broke down in the 1970s, when inflation and unemployment rose together (stagflation)', 'Limite : l\x27arbitrage de Phillips s\x27est effondré dans les années 1970, quand inflation et chômage ont monté ensemble (stagflation)'),
+      tx('Limit: expectations of future inflation change how wages and prices move, which the simple curve ignores', 'Limite : les anticipations d\x27inflation modifient la façon dont salaires et prix évoluent, ce que la courbe simple ignore')] }; },
+  r => { const u = between(r, 6, 12); return {
+    en: `In this economy, ${u}% of the labor force is unemployed and wages do not fall. Analyse, with the classical and Keynesian views, why unemployment exists and which policies can reduce it. Briefly discuss the limits of these views today.`,
+    fr: `Dans cette économie, ${u} % de la population active est au chômage et les salaires ne baissent pas. Analysez, avec les analyses classique et keynésienne, pourquoi le chômage existe et quelles politiques peuvent le réduire. Discutez brièvement les limites de ces analyses aujourd'hui.`,
+    ideas: [tx('Classical: unemployment is voluntary or frictional, and falls when real wages adjust', 'Classique : le chômage est volontaire ou frictionnel, et baisse quand les salaires réels s\x27ajustent'),
+      tx('Classical: minimum wages and generous benefits keep wages above the market level, which causes unemployment', 'Classique : le salaire minimum et des allocations généreuses maintiennent les salaires au-dessus du niveau de marché, ce qui crée du chômage'),
+      tx('Keynesian: involuntary unemployment comes from insufficient demand for goods and labor', 'Keynésien : le chômage involontaire vient d\x27une demande insuffisante de biens et de travail'),
+      tx('Keynesian policy: public spending or lower taxes raise demand and employment in a recession', 'Politique keynésienne : dépenses publiques ou baisse d\x27impôts relancent la demande et l\x27emploi en récession'),
+      tx('Limit: frictional and structural unemployment need training, matching and reforms, not only demand', 'Limite : le chômage frictionnel et structurel demande formation, appariement et réformes, pas seulement de la demande'),
+      tx('Limit: debt-financed stimulus has limits, and labor market reforms have distributional effects', 'Limite : la relance financée par la dette a des limites, et les réformes du marché du travail ont des effets redistributifs')] }; },
+  r => { const s = between(r, 10, 25), n = between(r, 1, 3); return {
+    en: `Over ten years, this economy saves ${s}% of its income, and its labor force grows by ${n}% a year. Using the classical growth view and Keynesian ideas, analyse what drives long-run economic growth. Briefly discuss the limits of these theories.`,
+    fr: `Sur dix ans, cette économie épargne ${s} % de son revenu, et sa population active croît de ${n} % par an. En vous appuyant sur la vision classique de la croissance et sur les idées keynésiennes, analysez ce qui porte la croissance économique à long terme. Discutez brièvement les limites de ces théories.`,
+    ideas: [tx('Saving finances investment, which raises the capital stock and output per worker', 'L\x27épargne finance l\x27investissement, qui accroît le stock de capital et la production par travailleur'),
+      tx('Diminishing returns to capital: each extra unit of capital adds less output over time', 'Rendements décroissants du capital : chaque unité supplémentaire ajoute moins de production dans le temps'),
+      tx('Productivity growth from technical progress and innovation sustains growth in the long run', 'La hausse de productivité, issue du progrès technique et de l\x27innovation, soutient la croissance de long terme'),
+      tx('Keynesian: in the short run, growth depends on demand and on the use of existing capacity', 'Keynésien : à court terme, la croissance dépend de la demande et de l\x27utilisation des capacités existantes'),
+      tx('Limit: growth models often assume full employment, which does not hold in recessions', 'Limite : les modèles de croissance supposent souvent le plein emploi, qui ne tient pas en récession'),
+      tx('Limit: growth also depends on institutions, education and natural resources, not only on saving and investment', 'Limite : la croissance dépend aussi des institutions, de l\x27éducation et des ressources naturelles, pas seulement de l\x27épargne et de l\x27investissement')] }; },
+  r => { const d = between(r, 80, 120, 5), bd = between(r, 2, 6); return {
+    en: `Public debt is ${d}% of GDP and the budget deficit is ${bd}% of GDP. Using the classical view of crowding out and the Keynesian view of fiscal policy, analyse the effects of public debt on saving, investment and growth. Briefly discuss the limits of these views.`,
+    fr: `La dette publique représente ${d} % du PIB et le déficit budgétaire ${bd} % du PIB. En vous appuyant sur l'effet d'éviction de la vision classique et sur la politique budgétaire keynésienne, analysez les effets de la dette publique sur l'épargne, l'investissement et la croissance. Discutez brièvement les limites de ces analyses.`,
+    ideas: [tx('Classical: public borrowing absorbs saving, raising interest rates and reducing private investment (crowding out)', 'Classique : l\x27emprunt public absorbe l\x27épargne, fait monter les taux et réduit l\x27investissement privé (effet d\x27éviction)'),
+      tx('Ricardian equivalence: households may save more in anticipation of future taxes, which weakens the effect', 'Équivalence ricardienne : les ménages peuvent épargner davantage en anticipation d\x27impôts futurs, ce qui affaiblit l\x27effet'),
+      tx('Keynesian: in a recession, deficit spending supports demand and income, so the effect on growth can be positive', 'Keynésien : en récession, le déficit soutient la demande et le revenu, donc l\x27effet sur la croissance peut être positif'),
+      tx('Debt service and higher interest rates can slow growth in the long run', 'Le service de la dette et des taux plus élevés peuvent freiner la croissance à long terme'),
+      tx('Limit: crowding out depends on full employment, which often does not hold in a recession', 'Limite : l\x27effet d\x27éviction dépend du plein emploi, qui souvent ne tient pas en récession'),
+      tx('Limit: the effects depend on how the debt is financed and what it is spent on, which simple models ignore', 'Limite : les effets dépendent du financement de la dette et de l\x27usage des dépenses, que les modèles simples ignorent')] }; },
+  r => { const s = between(r, 10, 16), s2 = s + between(r, 2, 5); return {
+    en: `Household consumption fell as saving rose from ${s}% to ${s2}% of disposable income. Using Keynes' consumption function and the paradox of thrift, analyse how this change affects output. Compare with the classical view of saving, and discuss the limits.`,
+    fr: `La consommation des ménages a reculé lorsque l'épargne est passée de ${s} % à ${s2} % du revenu disponible. En vous appuyant sur la fonction de consommation de Keynes et le paradoxe de l'épargne, analysez l'effet de ce changement sur la production. Comparez avec la vision classique de l'épargne et discutez les limites.`,
+    ideas: [tx('Keynes\' consumption function: consumption depends on disposable income, so saving rises when income rises', 'Fonction de consommation de Keynes : la consommation dépend du revenu disponible, donc l\'épargne augmente quand le revenu augmente'),
+      tx('Paradox of thrift: if everyone saves more, demand and income fall, and total saving may not rise', 'Paradoxe de l\x27épargne : si tout le monde épargne davantage, demande et revenu baissent, et l\x27épargne totale peut ne pas augmenter'),
+      tx('Classical view: higher saving lowers the interest rate and finances investment, so output is not hurt', 'Vision classique : une épargne plus haute baisse le taux d\x27intérêt et finance l\x27investissement, donc la production n\x27en souffre pas'),
+      tx('Limit: the classical view assumes the interest rate balances saving and investment, which may fail in a recession', 'Limite : la vision classique suppose que le taux équilibre épargne et investissement, ce qui peut échouer en récession'),
+      tx('Limit: the Keynesian short-run analysis ignores the long-run benefit of saving for investment and growth', 'Limite : l\x27analyse keynésienne de court terme ignore le bénéfice de long terme de l\x27épargne pour l\x27investissement et la croissance'),
+      tx('Limit: the paradox of thrift depends on unused capacity and sticky prices', 'Limite : le paradoxe de l\x27épargne suppose des capacités inutilisées et des prix rigides')] }; },
+  r => { const q = between(r, 10, 40, 5); return {
+    en: `A factory's emissions impose a cost of ${q} million euros a year on its neighbours, who do not pay for it. Analyse, using the Pigouvian tax and a cap-and-trade carbon market, how to correct this negative externality. Discuss the limits of market instruments for climate and biodiversity.`,
+    fr: `Les émissions d'une usine imposent un coût de ${q} millions d'euros par an à ses voisins, qui n'en paient rien. Analysez, en vous appuyant sur la taxe pigouvienne et sur un marché carbone de type cap-and-trade, comment corriger cette externalité négative. Discutez les limites des instruments de marché pour le climat et la biodiversité.`,
+    ideas: [tx('A negative externality is a cost borne by third parties; the market price ignores it, so there is too much pollution', 'Une externalité négative est un coût supporté par des tiers ; le prix de marché l\x27ignore, donc il y a trop de pollution'),
+      tx('Pigouvian tax: a tax equal to the marginal external damage makes the polluter pay and internalises the externality', 'Taxe pigouvienne : une taxe égale au dommage externe marginal fait payer le pollueur et internalise l\x27externalité'),
+      tx('Cap-and-trade: a fixed cap with tradable allowances sets the quantity and lets the price find the cheapest abatement', 'Cap-and-trade : un plafond fixe avec des quotas échangeables fixe la quantité et laisse le prix trouver la réduction la moins chère'),
+      tx('Coase: with clear property rights and low transaction costs, bargaining can correct the externality', 'Coase : avec des droits de propriété clairs et de faibles coûts de transaction, la négociation peut corriger l\x27externalité'),
+      tx('Limit: damage is hard to measure, and the tax or cap may be politically hard to set at the right level', 'Limite : le dommage est difficile à mesurer, et la taxe ou le plafond peut être politiquement difficile à fixer au bon niveau'),
+      tx('Limit: tragedy of the commons and biodiversity loss involve irreversible, global effects that market prices capture poorly', 'Limite : la tragédie des communs et la perte de biodiversité impliquent des effets irréversibles et globaux que les prix de marché captent mal')] }; },
+  r => { const g = between(r, 15, 35, 5); return {
+    en: `GDP grew by ${g}% over the last decade, while natural resources were depleted and emissions rose. Analyse, with the concept of sustainable development, what GDP measures and what it misses. Discuss the difference between weak and strong sustainability and the limits of each view.`,
+    fr: `Le PIB a augmenté de ${g} % sur la dernière décennie, tandis que les ressources naturelles s'épuisaient et que les émissions augmentaient. Analysez, à l'aide du concept de développement durable, ce que mesure le PIB et ce qu'il ignore. Discutez la différence entre soutenabilité faible et forte, et les limites de chaque vision.`,
+    ideas: [tx('GDP measures the flow of production and income; it does not subtract the depletion of natural capital', 'Le PIB mesure le flux de production et de revenu ; il ne déduit pas l\x27épuisement du capital naturel'),
+      tx('Sustainable development rests on three objectives: economic, social and environmental', 'Le développement durable repose sur trois objectifs : économique, social et environnemental'),
+      tx('Weak sustainability (Solow, Stiglitz): natural capital can be replaced by produced or human capital, so growth can be sustainable', 'Soutenabilité faible (Solow, Stiglitz) : le capital naturel peut être remplacé par du capital produit ou humain, donc la croissance peut être soutenable'),
+      tx('Strong sustainability: some natural capital is irreplaceable, so the precautionary principle applies', 'Soutenabilité forte : une partie du capital naturel est irremplaçable, donc le principe de précaution s\x27applique'),
+      tx('Limit: the substitution assumption of weak sustainability is doubtful for ecosystems and climate', 'Limite : l\x27hypothèse de substitution de la soutenabilité faible est douteuse pour les écosystèmes et le climat'),
+      tx('Limit: alternative indicators such as the HDI or green accounts are harder to measure and compare across countries', 'Limite : les indicateurs alternatifs (IDH, comptes verts) sont plus difficiles à mesurer et à comparer entre pays')] }; }
 ];
-function moneyCase() {
-  const tight = Math.random() < 0.5, step = rint(4, 12) / 10, i1 = rint(5, 25) / 10, r1 = x => Math.round(x * 10) / 10;
-  const i = [0, 1, 2].map(k => r1(i1 + (tight ? 1 : -1) * k * step)).map(x => r1(Math.max(x, 0.1)));
-  const p = tight ? [r1(rint(60, 90) / 10), 0, 0] : [r1(rint(5, 20) / 10), 0, 0];
-  p[1] = r1(p[0] + (tight ? -1 : 1) * rint(3, 10) / 10); p[2] = r1(p[1] + (tight ? -1 : 1) * rint(3, 10) / 10);
-  const news = someOf([0, 1, 2, 3, 4], 3).map(c => pickOne(MPNEWS.filter(n => n[1] === c))).map(([q, c, why]) => choice(q, [INSTR[c], ...someOf(INSTR.filter((_, k) => k !== c), 3)], why));
-  const first = [
-    num('Change in the policy rate from year 1 to year 3, in percentage points', i[2] - i[0], 1, '', fill('{0} − {1} = {2} points.', pc(i[2]), pc(i[0]), sg(i[2] - i[0]))),
-    choice(fill('The policy rate goes from {0} to {1}. This is…', pc(i[0]), pc(i[2])), tight ? ['a contractionary policy', 'an expansionary policy'] : ['an expansionary policy', 'a contractionary policy'],
-      tight ? 'A higher policy rate makes credit dearer: a contractionary (restrictive) policy.' : 'A lower policy rate makes credit cheaper: an expansionary policy.'),
-    num('Real policy rate in year 3', i[2] - p[2], 1, '%', fill('r = i − π = {0}.', `${pc(i[2])} − ${p[2] < 0 ? '(' + pc(p[2]) + ')' : pc(p[2])} = ${pc(i[2] - p[2])}`))];
-  const pool = [
-    choice('In the short run, the effect of this policy on aggregate demand is…', tight ? ['lower: borrowing costs more, so consumption and investment fall', 'higher: borrowing costs less, so consumption and investment rise', 'none'] : ['higher: borrowing costs less, so consumption and investment rise', 'lower: borrowing costs more, so consumption and investment fall', 'none'],
-      tight ? 'Higher borrowing costs reduce households\' consumption and firms\' investment.' : 'Lower interest rates stimulate aggregate demand: cheaper borrowing encourages loans, consumption and investment.'),
-    choice('In the long run, because money is neutral, the policy mainly affects…', ['the price level, not real output', 'real output for good', 'the budget balance', 'potential output'], 'The initial monetary stimulus has no lasting effect on real output: it primarily affects the overall price level.'),
-    choice('Rates are very low, but pessimistic agents hold cash rather than borrow or spend. This is…', ['a liquidity trap', 'a transmission lag', 'quantitative easing', 'a reserve requirement'], 'When interest rates are already very low, pessimism can keep households and firms from borrowing, investing or spending.'),
-    choice('The central bank\'s decisions take several months to reach the real economy. This is…', ['a transmission lag', 'a liquidity trap', 'neutrality of money', 'forward guidance'], 'Decisions take several months to be fully transmitted through the banking system, financial markets and spending decisions.'),
-    choice('Households fear a recession and spend less despite cheap credit. This shows that…', ['expectations can weaken monetary policy', 'monetary policy always works', 'credit is too dear', 'the central bank has no instrument'], 'If households and businesses fear a future recession, they may reduce consumption and investment despite favorable borrowing conditions.')];
-  return { story: ['A central bank\'s policy interest rate and the inflation rate over three years, and some of its decisions. Which instrument does each one use?'],
-    head: ['', 'Policy interest rate', 'Inflation'], data: [0, 1, 2].map(y => [fill('Year {0}', y + 1), pc(i[y]), pc(p[y])]), qs: first.concat(news, someOf(pool, 2)) };
+
+/* a paper: one family of each exercise and one essay topic, all from the seed */
+function paperOf(seed) {
+  const r = rng(seed);
+  const ex1 = pickR(r, EX1_FAMILIES)(r), ex2 = pickR(r, EX2_FAMILIES)(r);
+  const k = Math.floor(r() * TOPICS.length), essay = TOPICS[k](r);
+  return { seed, ex1, ex2, topic: k, essay };
 }
 
-const CASES = [
-  { id: 'gdp3', ch: 'c2', title: 'GDP, three ways', lead: 'Follow a product from the first firm to the household, then measure GDP by production, income and expenditure.', make: gdpCase },
-  { id: 'flow', ch: 'c2', title: 'The accounting identity and the circular flow', lead: 'Rebuild GDP from its uses, find a missing figure, then the leakages and the injections of an open economy.', make: flowCase },
-  { id: 'keynes', ch: 'c3', title: 'Keynes\' consumption function', lead: 'Use C = C₀ + c·Yd to find consumption, saving, the propensities and the break-even income.', make: keynesCase },
-  { id: 'mult', ch: 'c3', title: 'The Keynesian multiplier', lead: 'An investment plan, a propensity to consume: how much does national income rise?', make: multCase },
-  { id: 'growth', ch: 'c4', title: 'Nominal and real growth', lead: 'Two goods, two years: separate the change in prices from the change in production.', make: growthCase },
-  { id: 'gnp', ch: 'c4', title: 'GDP, GNP and the business cycle', lead: 'From GDP to GNP and GDP per capita, then read a series of quarterly figures.', make: gnpCase },
-  { id: 'cpi', ch: 'c5', title: 'Measuring inflation', lead: 'A price index over four years: inflation rates, disinflation or deflation, and the real interest rate.', make: cpiCase },
-  { id: 'qtm', ch: 'c5', title: 'The quantity theory of money', lead: 'Use MV = PY to see what happens to prices when the central bank adds money.', make: qtmCase },
-  { id: 'causes', ch: 'c5', title: 'Causes of inflation and the Phillips curve', lead: 'Name the cause behind each piece of news, then read unemployment and inflation over four years.', make: causesCase },
-  { id: 'lfs', ch: 'c6', title: 'The labor force and its indicators', lead: 'From a labor force survey: the labor force, the unemployment rate, the employment-to-population ratio and the participation rate.', make: lfsCase },
-  { id: 'unemp', ch: 'c6', title: 'Forms of unemployment and employment policies', lead: 'Name the form of unemployment behind each piece of news, then the policies and the classical and Keynesian readings.', make: unempCase },
-  { id: 'budget', ch: 'c7', title: 'The government budget', lead: 'Receipts and expenses, the balance, the debt, and the structural and cyclical balance.', make: budgetCase },
-  { id: 'fiscal', ch: 'c7', title: 'Fiscal multipliers', lead: 'More public spending or a tax cut, a propensity to consume: how much does income rise?', make: fiscalCase },
-  { id: 'wedge', ch: 'c7', title: 'The tax wedge and the Laffer curve', lead: 'From a labor cost and two tax rates to the tax wedge, then the effects of taxes on labor and revenue.', make: wedgeCase },
-  { id: 'money', ch: 'c7', title: 'Monetary policy', lead: 'Read a central bank\'s rates, name its instruments and the limits it meets.', make: moneyCase },
-];
-// what the student typed, as a number: 1,250.5 · 1 250,5 · 1250,5 · 12.5% · €300 · −40 all work
-function parseNum(v) {
-  v = String(v).trim().replace(/[\s  €%]/g, '').replace(/^[−–]/, '-');
-  if (!v) return NaN;
-  if (v.includes('.') && v.includes(',')) v = v.replace(/,/g, '');
-  else if (v.includes(',')) { const p = v.split(','); v = p.length === 2 && p[1].length !== 3 ? p[0] + '.' + p[1] : v.replace(/,/g, ''); }
-  return /^-?\d*\.?\d+$/.test(v) ? Number(v) : NaN;
+/* every question of the paper, in order, with its points: ex1, ex2 and the essay ('essay', 8 points) */
+function itemsOf(p, lang) {
+  const tt = (en, fr) => (lang === 'fr' ? fr : en);
+  const ess = { id: 'essay', kind: 'ai', pts: 8, text: lang === 'fr' ? p.essay.fr : p.essay.en, ideas: p.essay.ideas };
+  return [...p.ex1.qs, ...p.ex2.qs, ess];
 }
-const rightNum = (q, v) => { const n = parseNum(v); return !isNaN(n) && Math.abs(n - q.ans) <= 0.5 * 10 ** -q.dp + 1e-9; };
+
+/* the numbers are checked: the points of each right one; the tolerance is the question's own */
+function gradeNumeric(items, ans) {
+  const out = {};
+  for (const it of items) if (it.kind === 'num') {
+    const v = parseNum(ans[it.id]);
+    out[it.id] = v != null && Math.abs(v - it.ans) <= it.tol ? it.pts : 0;
+  }
+  return out;
+}
+/* the AI's marks of the written answers: points = max × the mean of the key ideas (1, 0.5 or 0 each) */
+const writtenPts = (it, res) => {
+  const g = res && res.find(x => x.id === it.id);
+  return g ? it.pts * g.ideas.reduce((s, v) => s + v, 0) / g.ideas.length : 0;
+};
+
+/* the written answers go to the marker, with their key ideas; the answer comes back as one mark per idea */
+async function gradeWritten(lang, items, ans) {
+  const list = items.filter(it => it.kind === 'ai').map(it => ({ id: it.id, question: it.text, ideas: it.ideas, answer: ans[it.id] || '' }));
+  const r = await fetch('/api/exam', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lang, items: list }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !Array.isArray(j.results)) throw new Error(j.message || 'marking');
+  return j.results;
+}
 /* ================= helpers ================= */
 const $ = (s, r = document) => r.querySelector(s);
 function h(tag, props, ...kids) {
@@ -2789,7 +2779,7 @@ const chapTitle = id => CH[id].title;   // chapters are named by their title, as
 
 /* ================= storage (per-viewer convenience) ================= */
 const KEY = 'macro-lab-v1';
-let S = { fc: {}, deck: 'all', chap: 'c2', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, cases: {}, open: null, fchap: 'all' };
+let S = { fc: {}, deck: 'all', chap: 'c2', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, cases: {}, exams: [], exam: null, open: null, fchap: 'all' };
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
 // chapters came later (5 in November 2026, then 6, 7 and 8): an MCQ choice that had every earlier chapter ticked gets the new ones, once
 // (S.chs is the number of chapters the saved choice knew)
@@ -2814,7 +2804,6 @@ function render() {
 }
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => go(t.dataset.view)));
 addEventListener('hashchange', render);
-const casesDone = () => CASES.filter(c => S.cases[c.id]).length;
 
 /* ================= OVERVIEW: the hero and one line of progress, as on the other courses ================= */
 VIEWS.home = function () {
@@ -2822,7 +2811,7 @@ VIEWS.home = function () {
   const resetBtn = h('button', { class: 'btn ghost small', type: 'button', onclick: () => {
     if (confirmBox) return;
     confirmBox = h('span', { class: 'confirm' }, 'Erase your progress on this device?',
-      h('button', { class: 'btn small', type: 'button', onclick: () => { S = { fc: {}, deck: 'all', chap: 'c2', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, cases: {}, open: null, fchap: 'all' }; save(); render(); } }, 'Erase'),
+      h('button', { class: 'btn small', type: 'button', onclick: () => { S = { fc: {}, deck: 'all', chap: 'c2', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, cases: {}, exams: [], exam: null, open: null, fchap: 'all' }; save(); render(); } }, 'Erase'),
       h('button', { class: 'btn small ghost', type: 'button', onclick: () => { confirmBox.remove(); confirmBox = null; } }, 'Cancel'));
     resetBtn.after(confirmBox);
   } }, 'Reset progress');
@@ -2830,11 +2819,11 @@ VIEWS.home = function () {
   return h('section', null,
     h('div', { class: 'rh-hero wide stack', id: 'hero' },
       h('h1', { text: 'Macroeconomics' }),
-      h('p', { text: 'How economic activity is measured, what drives consumption, saving and investment, where growth comes from, and what causes inflation. Learn each chapter, then practise with MCQs and cases with new numbers every time.' }),
+      h('p', { text: 'How economic activity is measured, what drives consumption, saving and investment, where growth comes from, and what causes inflation. Learn each chapter, then practise with MCQs, and sit the final exam in its own format with new numbers every time.' }),
       h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => go('learn') }, 'Start learning'),
-        h('button', { class: 'btn', type: 'button', onclick: () => go('cases') }, 'Try a case'))),
+        h('button', { class: 'btn', type: 'button', onclick: () => go('exam') }, 'Final exam'))),
     h('div', { class: 'progress' },
-      stat(`${casesDone()} / ${CASES.length}`, 'cases done'),
+      stat(`${(S.exams || []).length}`, 'exams done'),
       stat(S.mcqBest != null ? `${S.mcqBest}%` : '—', 'best MCQ'),
       resetBtn));
 };
@@ -3093,52 +3082,169 @@ VIEWS.mcq = function () {
   draw(); return wrap;
 };
 
-/* ================= CASES: exercises with new stories and numbers every time (m2_cases.js) ================= */
-VIEWS.cases = function () {
-  const open = S.open && CASES.find(c => c.id === S.open.id);
-  const fresh = c => ({ id: c.id, inst: c.make(), given: {}, checked: false });
-  if (!open) return h('section', null,
-    h('div', { class: 'stack' }, h('h2', { text: 'Cases' }), h('p', { class: 'muted', text: 'Each case is a small economy with a new story and new numbers every time. Answer with a number or a choice, then check: every answer shows its working.' })),
-    h('div', { class: 'cgrid' }, CASES.map(c => h('button', { class: 'ccard', type: 'button', 'data-case': c.id, onclick: () => { S.open = fresh(c); save(); render(); } },
-      h('small', { text: chapTitle(c.ch) }), h('h3', { text: c.title }), h('p', { text: c.lead }), S.cases[c.id] ? h('span', { class: 'best', text: `Best: ${S.cases[c.id].best}%` } ) : null))));
-  const run = S.open, inst = run.inst, wrap = h('section', null);
-  const isRight = (q, k) => q.kind === 'num' ? rightNum(q, run.given[k]) : run.given[k] === 0;
-  const fmtAns = q => q.unit === '€' ? eur(q.ans, q.dp) : q.unit === '€ bn' ? bn(q.ans) : q.unit === '%' ? sg(q.ans, q.dp) + '%' : sg(q.ans, q.dp);
-  function check() {
-    run.checked = true; const ok = inst.qs.filter((q, k) => isRight(q, k)).length, p = Math.round(ok / inst.qs.length * 100);
-    const best = Math.max(p, (S.cases[open.id] || {}).best || 0); S.cases[open.id] = { best, done: ((S.cases[open.id] || {}).done || 0) + 1 };
-    save(); draw();
-    window.RH && RH.progress && RH.progress.record({ course: 'macro', mode: 'case', score: p, max: 100 });   // for the account dashboard
-  }
-  function draw() {
-    const ok = inst.qs.filter((q, k) => isRight(q, k)).length;
-    if (!run.order) run.order = {};
-    put(wrap,
-      h('div', { class: 'row' }, h('button', { class: 'btn ghost small', type: 'button', onclick: () => { S.open = null; save(); render(); } }, 'All cases')),
-      h('div', { class: 'stack' }, h('small', { class: 'muted', text: chapTitle(open.ch) }), h('h2', { text: open.title }), inst.story.map(t => h('p', { text: t }))),
-      h('table', { class: 'data' }, inst.head ? h('thead', null, h('tr', null, inst.head.map(t => h('th', { text: t })))) : null,
-        h('tbody', null, inst.data.map(row => h('tr', null, row.map((t, i) => h('td', { class: i ? 'r' : null, text: t })))))),
-      inst.qs.map((q, k) => {
-        const res = run.checked ? h('div', { class: 'cq-res' }, h('span', { class: 'pill ' + (isRight(q, k) ? 'ok' : 'err'), text: isRight(q, k) ? 'Right' : 'Not quite' }),
-          q.kind === 'num' && !isRight(q, k) ? h('span', null, 'Answer: ', h('span', { class: 'ans', text: fmtAns(q) })) : null,
-          h('span', { class: 'why', text: q.why })) : null;
-        if (q.kind === 'choice' && !run.order[k]) run.order[k] = shuffle(q.opts.map((_, j) => j));
-        const body = q.kind === 'num'
-          ? h('div', { class: 'cq-in' }, h('input', { type: 'text', inputmode: 'decimal', 'aria-label': q.q, value: run.given[k] ?? '', disabled: run.checked ? true : null, autocomplete: 'off',
-              oninput: e => { run.given[k] = e.target.value; save(); } }), q.unit ? h('span', { class: 'unit', text: q.unit }) : null)
-          : h('div', { class: 'copts' }, run.order[k].map(o =>
-              h('button', { class: 'opt' + (run.checked ? (o === 0 ? ' right' : run.given[k] === o ? ' wrong' : '') : ''), type: 'button', disabled: run.checked ? true : null, 'aria-pressed': String(run.given[k] === o),
-                onclick: () => { run.given[k] = o; save(); draw(); } }, q.opts[o])));
-        return h('div', { class: 'cq' + (run.checked ? (isRight(q, k) ? ' ok' : ' no') : ''), 'data-k': k }, h('p', { class: 'cq-q' }, `${k + 1}. `, q.q), body, res);
-      }),
-      run.checked
-        ? h('div', { class: 'sheet stack', style: 'align-items:center;text-align:center' }, h('h2', { class: 'num', text: `${ok} / ${inst.qs.length}` }), h('p', { class: 'muted', text: ok === inst.qs.length ? 'Every answer is right.' : 'Read the working under each answer, then try a new version.' }),
-            h('div', { class: 'row center' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { S.open = fresh(open); save(); render(); } }, 'New version'),
-              h('button', { class: 'btn', type: 'button', onclick: () => { S.open = null; save(); render(); } }, 'All cases')))
-        : h('div', { class: 'mq-foot' }, h('button', { class: 'btn primary', type: 'button', onclick: check }, 'Check my answers')));
-  }
-  draw(); return wrap;
+/* ================= EXAM: the final exam in its format, with new numbers and an essay topic every time (m2_exam.js) ================= */
+const EXAM_MS = 120 * 60 * 1000;   // two hours
+let examClock = null;
+const examLang = () => (window.UI_LANG === 'fr' ? 'fr' : 'en');
+const examDate = t => new Date(t).toLocaleDateString(tx('en-GB', 'fr-FR'), { day: 'numeric', month: 'short', year: 'numeric' });
+const clockText = ms => { const s = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(s / 60); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
+const examRules = () => [
+  tx('2 hours. The timer starts when you press Start, and the paper is handed in at 0:00.', '2 heures. Le chronomètre démarre au bouton Commencer, et l\'épreuve est rendue à 0:00.'),
+  tx('No documents and no appendix.', 'Aucun document et aucune annexe.'),
+  tx('Non-programmable calculator (one of the 4 models approved by EDHEC).', 'Calculatrice non programmable (l\'un des 4 modèles approuvés par l\'EDHEC).'),
+  tx('Marked out of 20: Part 1 (exercises) 12 points, Part 2 (essay) 8 points.', 'Noté sur 20 : partie 1 (exercices) 12 points, partie 2 (dissertation) 8 points.'),
+  tx('The written answers are marked by the AI against key ideas; the figures are checked to two decimal places.', 'Les réponses écrites sont corrigées par l\'IA selon des idées clés ; les chiffres sont vérifiés à deux décimales.')];
+
+// the marks of a paper: each item's points, and the totals out of 12 (Part 1) and 8 (Part 2)
+function scoreOf(run, items) {
+  const num = gradeNumeric(items, run.ans), pts = {};
+  for (const it of items) pts[it.id] = it.kind === 'num' ? num[it.id] : writtenPts(it, run.ai);
+  const p2 = pts.essay || 0, p1 = Object.entries(pts).filter(([id]) => id !== 'essay').reduce((s, [, v]) => s + v, 0);
+  return { pts, p1: rnd(p1, 2), p2: rnd(p2, 2), total: rnd(p1 + p2, 2) };
+}
+
+VIEWS.exam = function () {
+  clearInterval(examClock); examClock = null;
+  const run = S.exam;
+  if (!run) return examIntro();
+  const P = paperOf(run.seed), items = itemsOf(P, examLang());
+  if (run.phase === 'paper') return examPaper(run, P, items);
+  if (run.phase === 'done') return examResults(run, items);
+  return examMarking(run);
 };
+
+function examIntro() {
+  const past = S.exams || [];
+  const start = () => { S.exam = { seed: Math.floor(Math.random() * 4294967296), start: Date.now(), ans: {}, phase: 'paper' }; save(); render(); };
+  const stat = (v, l) => h('div', { class: 'exam-stat' }, h('b', { text: v }), h('span', { text: l }));
+  return h('section', { class: 'exam-intro' },
+    h('div', { class: 'mcq-start' },
+      h('div', { class: 'mcq-intro' },
+        h('h1', { text: tx('Final exam', 'Examen final') }),
+        h('p', { text: tx('The course\'s final exam in its own format: new numbers and a new essay topic every time.',
+          'L\'examen final du cours, dans son format : de nouveaux chiffres et un nouveau sujet de dissertation à chaque fois.') }),
+        h('div', { class: 'exam-stats' }, stat('2 h', tx('no documents', 'sans documents')), stat('20', tx('points', 'points')), stat(String(past.length), tx('exams finished', 'examens terminés')))),
+      h('div', { class: 'mcq-set' },
+        h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: tx('Rules', 'Règles') }),
+          h('ul', { class: 'exam-rules' }, examRules().map(t => h('li', { text: t })))),
+        h('button', { class: 'btn primary mcq-go', type: 'button', onclick: start }, tx('Start the exam', 'Commencer l\'examen')))),
+    past.length ? h('div', { class: 'sheet stack exam-past' }, h('h3', { text: tx('Past exams', 'Examens passés') }),
+      h('ul', { class: 'past' }, past.map(e => h('li', null,
+        h('span', { text: examDate(e.date) }), h('b', { class: 'num', text: `${sf(e.total)} / 20` }),
+        h('button', { class: 'btn small ghost', type: 'button', onclick: () => { S.exam = Object.assign({}, e, { phase: 'done', review: true }); save(); render(); } }, tx('Open', 'Ouvrir')))))) : null);
+}
+
+function examPaper(run, P, items) {
+  const A = run.ans;
+  const inp = (id, unit) => h('span', { class: 'exam-field' }, h('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', class: 'exam-in', 'aria-label': id, value: A[id] ?? '', oninput: e => { A[id] = e.target.value; save(); } }), unit ? h('span', { class: 'unit', text: unit }) : null);
+  const area = (id, rows, label) => h('textarea', { class: 'exam-area', rows, maxlength: 2500, 'aria-label': label, oninput: e => { A[id] = e.target.value; save(); words(); } }, A[id] ?? '');
+  const wc = h('span', { class: 'exam-words muted', text: '' });
+  const words = () => { const n = (A.essay || '').trim().split(/\s+/).filter(Boolean).length; wc.textContent = tx(`${n} words`, `${n} mots`); };
+  const clock = h('span', { class: 'exam-clock', id: 'examClock', text: clockText(run.start + EXAM_MS - Date.now()) });
+  const tick = () => {
+    const left = run.start + EXAM_MS - Date.now(), el = $('#examClock');
+    if (el) el.textContent = clockText(left);
+    if (left <= 0) submitExam('time');
+  };
+  examClock = setInterval(tick, 1000);
+  // a question: a figure in a box with its unit, or a written answer
+  const answer = it => (it.kind === 'num' ? inp(it.id, it.unit) : area(it.id, 3, it.id));
+  const q = it => h('div', { class: 'exam-q' }, h('p', { class: 'cq-q', text: it.text }), answer(it));
+  // a data table of the exercise: the first column names the row, the others are the values
+  const dataTable = t => h('div', { class: 'tw' }, h('table', { class: 'ltable exam-t' },
+    h('thead', null, h('tr', null, t.head.map((c, k) => (k ? h('th', { class: 'r', text: c }) : h('th', { text: c }))))),
+    h('tbody', null, t.rows.map(r => h('tr', null, r.map((c, k) => (k ? h('td', { class: 'r', text: c }) : h('td', { text: c }))))))));
+  // an answer grid: one row per question, one box per year (null = no box)
+  const gridTable = g => h('div', { class: 'tw' }, h('table', { class: 'ltable exam-t' },
+    h('thead', null, h('tr', null, g.head.map((c, k) => (k ? h('th', { class: 'r', text: c }) : h('th', { text: c }))))),
+    h('tbody', null, g.rows.map(r => h('tr', null, h('td', { text: r.label }), r.ids.map(id => h('td', null, id ? inp(id) : h('span', { class: 'muted', text: '—' }))))))));
+  words(); tick();
+  const family = fam => h('div', { class: 'sheet stack' },
+    h('h4', { text: fam.title }),
+    h('p', { text: fam.lead }),
+    fam.list ? h('ul', null, fam.list.map(t => h('li', { text: t }))) : null,
+    fam.table ? dataTable(fam.table) : null,
+    fam.grid ? gridTable(fam.grid) : null,
+    fam.qs.map(q));
+  const essay = items.find(it => it.id === 'essay');
+  return h('section', { class: 'exam' },
+    h('div', { class: 'row exam-top' }, h('h2', { text: tx('Final exam', 'Examen final') }), h('span', { class: 'grow' }), clock,
+      h('button', { class: 'btn primary', type: 'button', onclick: () => submitExam('hand-in') }, tx('Hand in the exam', 'Rendre l\'examen'))),
+    h('h3', { class: 'exam-part', text: tx('Part 1: exercises (12 points)', 'Partie 1 : exercices (12 points)') }),
+    family(P.ex1),
+    family(P.ex2),
+    h('h3', { class: 'exam-part', text: tx('Part 2: essay (8 points)', 'Partie 2 : dissertation (8 points)') }),
+    h('div', { class: 'sheet stack' },
+      h('p', { text: essay.text }),
+      h('p', { class: 'muted', text: tx('Your answer should be no longer than about 20 lines.', 'Votre réponse ne doit pas dépasser environ 20 lignes.') }),
+      area('essay', 12, 'essay'), wc),
+    h('div', { class: 'mq-foot' }, h('button', { class: 'btn primary', type: 'button', onclick: () => submitExam('hand-in') }, tx('Hand in the exam', 'Rendre l\'examen'))));
+}
+
+// the paper is handed in: the numbers are checked at once, the written answers go to the AI marker
+function submitExam(why) {
+  const run = S.exam;
+  if (!run || run.phase !== 'paper') return;
+  clearInterval(examClock); examClock = null;
+  run.phase = 'marking'; run.why = why; run.aiErr = null; save(); render();
+  markWritten();
+}
+async function markWritten() {
+  const run = S.exam, lang = examLang(), items = itemsOf(paperOf(run.seed), lang);
+  try {
+    run.ai = await gradeWritten(lang, items, run.ans);
+    run.phase = 'done'; run.date = Date.now();
+    const sc = scoreOf(run, items);
+    S.exams = [{ seed: run.seed, date: run.date, total: sc.total, p1: sc.p1, p2: sc.p2, ans: run.ans, ai: run.ai }].concat(S.exams || []).slice(0, 30);
+    save();
+    window.RH && RH.progress && RH.progress.record({ course: 'macro', mode: 'exam', score: sc.total, max: 20 });   // for the account dashboard
+  } catch (e) {
+    run.aiErr = true; save();
+  }
+  if (location.hash.slice(1) === 'exam') render();
+}
+
+function examMarking(run) {
+  return h('section', { class: 'sheet stack', style: 'align-items:center;text-align:center' },
+    h('h2', { text: tx('Marking your exam', 'Correction de votre examen') }),
+    run.aiErr
+      ? h('p', { class: 'muted', text: tx('The AI marker did not answer. Your answers are saved: try again.', 'Le correcteur IA n\'a pas répondu. Vos réponses sont enregistrées : réessayez.') })
+      : h('p', { class: 'muted', text: tx('The figures are checked; the written answers are being marked by the AI.', 'Les chiffres sont vérifiés ; les réponses écrites sont en cours de correction par l\'IA.') }),
+    h('div', { class: 'row center' }, h('button', { class: 'btn primary', type: 'button', onclick: e => { e.currentTarget.disabled = true; run.aiErr = null; save(); markWritten(); render(); } }, tx('Mark the written answers', 'Corriger les réponses écrites'))));
+}
+
+function examResults(run, items) {
+  const sc = scoreOf(run, items), num = gradeNumeric(items, run.ans), lang = examLang();
+  const status = (it, pts) => {
+    const full = pts >= it.pts - 1e-9;
+    return h('span', { class: 'pill ' + (full ? 'ok' : pts > 0 ? 'mid' : 'err'), text: full ? tx('Right', 'Juste') : pts > 0 ? tx('Partly', 'En partie') : tx('Not quite', 'Pas tout à fait') });
+  };
+  const mark = { 1: tx('present', 'présente'), 0.5: tx('partly', 'en partie'), 0: tx('missing', 'absente') };
+  const row = it => {
+    const pts = sc.pts[it.id];
+    if (it.kind === 'num') {
+      return h('div', { class: 'cq ' + (pts >= it.pts - 1e-9 ? 'ok' : 'no') }, h('p', { class: 'cq-q', text: it.text }),
+        h('div', { class: 'cq-res' }, status(it, pts), h('span', null, `${tx('Your answer', 'Votre réponse')} : `, h('span', { class: 'ans', text: run.ans[it.id] || '—' })),
+          h('span', null, `${tx('Answer', 'Réponse')} : `, h('span', { class: 'ans', text: nf(it.ans, 2) + (it.unit ? ' ' + it.unit : '') })), h('span', { class: 'muted', text: `${sf(pts)} / ${sf(it.pts)}` })));
+    }
+    const g = (run.ai || []).find(x => x.id === it.id) || { ideas: [], comment: '' };
+    return h('div', { class: 'cq ' + (pts >= it.pts - 1e-9 ? 'ok' : 'no') }, h('p', { class: 'cq-q', text: it.text }),
+      h('div', { class: 'cq-res' }, status(it, pts), h('span', { class: 'muted', text: `${sf(pts)} / ${sf(it.pts)}` })),
+      h('ul', { class: 'exam-ideas' }, it.ideas.map((t, k) => h('li', null, h('span', { class: 'pill ' + (g.ideas[k] === 1 ? 'ok' : g.ideas[k] === 0.5 ? 'mid' : 'err'), text: mark[g.ideas[k] ?? 0] }), ' ', t))),
+      g.comment ? h('p', { class: 'why', text: g.comment }) : null,
+      h('details', null, h('summary', { text: tx('Your answer', 'Votre réponse') }), h('p', { class: 'exam-text', text: run.ans[it.id] || '—' })));
+  };
+  const close = () => { S.exam = null; save(); render(); };
+  return h('section', { class: 'stack' },
+    h('div', { class: 'sheet stack', style: 'align-items:center;text-align:center' },
+      h('h2', { class: 'num', text: `${sf(sc.total)} / 20` }),
+      h('p', { class: 'muted', text: `${tx('Part 1', 'Partie 1')} : ${sf(sc.p1)} / 12 · ${tx('Part 2', 'Partie 2')} : ${sf(sc.p2)} / 8` }),
+      h('div', { class: 'row center' }, h('button', { class: 'btn primary', type: 'button', onclick: close }, run.review ? tx('Close', 'Fermer') : tx('Back to the exam page', 'Retour à l\'examen')))),
+    h('h3', { class: 'exam-part', text: tx('Part 1: exercises', 'Partie 1 : exercices') }),
+    items.filter(it => it.id !== 'essay').map(row),
+    h('h3', { class: 'exam-part', text: tx('Part 2: essay', 'Partie 2 : dissertation') }),
+    row(items.find(it => it.id === 'essay')));
+}
 
 render();
 </script>
