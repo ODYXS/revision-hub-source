@@ -221,6 +221,13 @@ main{padding-top:22px}
 .exam-part{font-size:1.1rem;margin-top:var(--sp-2)}
 .exam-q{display:flex;flex-direction:column;gap:var(--sp-2)}
 .exam-q .cq-q{font-weight:600}
+.exam-hint-wrap{display:flex;flex-direction:column;gap:var(--sp-1);align-items:flex-start}
+.exam-hint-btn{width:26px;height:26px;padding:0;border-radius:999px;border:0;font:inherit;font-weight:700;background:var(--sheet);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule);cursor:pointer}
+.exam-hint-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.exam-hint{margin:0;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-md);background:var(--sheet);color:var(--muted);font-size:.95em}
+.exam-hint[hidden]{display:none}
+/* the Ask AI button and panel stay away during the exam paper */
+body:has(section.exam) .ask-fab,body:has(section.exam) .ask-panel{display:none!important}
 .exam-sub{display:flex;flex-direction:column;gap:var(--sp-2);padding-left:var(--sp-3);border-left:2px solid var(--rule)}
 .exam-sub p{margin:0;color:var(--muted);font-size:.95rem}
 .exam-rules{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:var(--sp-1);color:var(--muted);font-size:.95rem;line-height:1.45}

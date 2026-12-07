@@ -36,6 +36,7 @@ function fOpen(r) {
   const Y3 = (c0 - c * T2 + I + G2 + X - M0) / (1 - c + b + m);
   const yr = tx('bn €', 'Md €');
   return {
+    key: 'open',
     title: tx('Exercise 1 (7 points)', 'Exercice 1 (7 points)'), pts: 7,
     lead: tx('Consider an open economy with the following data, in billions of euros:', 'Considérez une économie ouverte avec les données suivantes, en milliards d\'euros :'),
     list: [tx(`Consumption function: C = ${c0} + ${pf(c)}·Yd, where Yd = Y − T`, `Fonction de consommation : C = ${c0} + ${pf(c)}·Yd, où Yd = Y − T`),
@@ -68,6 +69,7 @@ function fMultiplier(r) {
   const Gn = G + (Yt - Y0) * (1 - c), dY = -c * 10 / (1 - c), BB = T - Gn;
   const yr = tx('bn €', 'Md €');
   return {
+    key: 'mult',
     title: tx('Exercise 1 (7 points)', 'Exercice 1 (7 points)'), pts: 7,
     lead: tx('A closed economy without foreign trade. Consumption, investment and government spending, in billions of euros:', 'Une économie fermée, sans commerce extérieur. Consommation, investissement et dépenses publiques, en milliards d\'euros :'),
     list: [tx(`Consumption function: C = ${c0} + ${pf(c)}·Yd, where Yd = Y − T`, `Fonction de consommation : C = ${c0} + ${pf(c)}·Yd, où Yd = Y − T`),
@@ -102,6 +104,7 @@ function fInflation(r) {
   const pi = (P1 / P0 - 1) * 100, rr = ((1 + i) / (P1 / P0) - 1) * 100;
   const S1 = S0 * (1 + s), real = (S1 / S0 / (P1 / P0) - 1) * 100;
   return {
+    key: 'infl',
     title: tx('Exercise 1 (7 points)', 'Exercice 1 (7 points)'), pts: 7,
     lead: tx('In a country, the quantity equation MV = PY holds, with M the money supply, V the velocity of money, P the price level and Y real output. Two years are compared:', 'Dans un pays, l\'équation quantitative MV = PY s\'applique, avec M la masse monétaire, V la vitesse de circulation de la monnaie, P le niveau des prix et Y la production réelle. Deux années sont comparées :'),
     list: [tx(`Year 1: money supply M = ${M0}, velocity V = ${pf(V)}, real output Y = ${Y0}`, `Année 1 : masse monétaire M = ${M0}, vitesse V = ${pf(V)}, production réelle Y = ${Y0}`),
@@ -134,6 +137,7 @@ function fClimate(r) {
   const q = t / a, rem = E - q, cost = a * q * q / 2, tax = t * rem, total = cost + tax;
   const ek = tx('€ thousand', 'k€');
   return {
+    key: 'clim',
     title: tx('Exercise 1 (7 points)', 'Exercice 1 (7 points)'), pts: 7,
     lead: tx('A chemical plant emits CO₂. Quantities are in thousand tonnes (kt), money in € thousand, prices per tonne in €.', 'Une usine chimique émet du CO₂. Les quantités sont en milliers de tonnes (kt), les montants en milliers d\'euros, les prix par tonne en €.'),
     list: [tx(`Emissions without abatement: E = ${E} kt a year`, `Émissions sans réduction : E = ${E} kt par an`),
@@ -183,11 +187,11 @@ function fGdp(r) {
     ['d', tx('3. GDP deflator (index)', '3. Déflateur du PIB (indice)'), def, 0.25, 0.05, ''],
     ['c', tx('4. CPI (index)', '4. IPC (indice)'), cpi, 0.25, 0.05, '']];
   for (const [k, label, vals, pts, tol, unit] of rowDef) {
-    rowsOf.push({ label, ids: vals.map((v, j) => { const id = `e2${k}${j}`; qs.push(cell(id, `${label.replace(/^\d\. /, '')} — ${yrs[j]}`, pts, v, tol, unit)); return id; }) });
+    rowsOf.push({ key: k, label, ids: vals.map((v, j) => { const id = `e2${k}${j}`; qs.push(cell(id, `${label.replace(/^\d\. /, '')} — ${yrs[j]}`, pts, v, tol, unit)); return id; }) });
   }
   const ri = [['ic', tx('5. Inflation with the CPI (%)', '5. Inflation avec l\'IPC (%)'), icpi], ['id', tx('6. Inflation with the GDP deflator (%)', '6. Inflation avec le déflateur du PIB (%)'), idef]];
   for (const [k, label, vals] of ri) {
-    rowsOf.push({ label, ids: vals.map((v, j) => { if (j === 0) return null; const id = `e2${k}${j}`; qs.push(cell(id, `${label.replace(/^\d\. /, '')} — ${yrs[j]}`, 0.25, v, 0.05, '%')); return id; }) });
+    rowsOf.push({ key: k, label, ids: vals.map((v, j) => { if (j === 0) return null; const id = `e2${k}${j}`; qs.push(cell(id, `${label.replace(/^\d\. /, '')} — ${yrs[j]}`, 0.25, v, 0.05, '%')); return id; }) });
   }
   qs.push(aiQ('e2q7', tx('7. Compare the CPI and the GDP deflator for 2024. Explain economically why the two figures differ, referring to the structure of the economy of Francos that year. (1 point)',
     '7. Comparez l\'IPC et le déflateur du PIB pour 2024. Expliquez économiquement pourquoi les deux chiffres diffèrent, en vous référant à la structure de l\'économie de Francos cette année-là. (1 point)'), 1,
@@ -195,6 +199,7 @@ function fGdp(r) {
       tx('The GDP deflator uses the quantities produced in each year, so its weights change with production', 'Le déflateur du PIB utilise les quantités produites chaque année, donc ses pondérations changent avec la production'),
       tx('The two indices differ because their weights differ: 2022 consumption for the CPI, current production for the deflator', 'Les deux indices diffèrent parce que leurs pondérations diffèrent : consommation de 2022 pour l\x27IPC, production courante pour le déflateur')]));
   return {
+    key: 'gdp',
     title: tx('Exercise 2 (5 points)', 'Exercice 2 (5 points)'), pts: 5,
     lead: tx('You are analysing the fictional economy of “Francos”, a small country that produces and consumes only two goods: electric scooters (a manufactured good) and avocados (a food product). The table gives price and production data for 2022 (base), 2023 and 2024. To calculate the CPI, assume the representative household\'s basket is fixed and corresponds to the quantities consumed in 2022. Round your calculations to two decimal places.',
       'Vous analysez l\'économie fictive de « Francos », un petit pays qui ne produit et ne consomme que deux biens : des trottinettes électriques (un bien manufacturé) et des avocats (un produit alimentaire). Le tableau donne les prix et les productions de 2022 (base), 2023 et 2024. Pour calculer l\'IPC, supposez que le panier du ménage représentatif est fixe et correspond aux quantités consommées en 2022. Arrondissez vos calculs à deux décimales.'),
@@ -219,6 +224,7 @@ function fLabour(r) {
   const ur22 = U22 / L22 * 100, ur23 = U23 / L23 * 100, pr23 = L23 / wap23 * 100, er23 = E23 / wap23 * 100;
   const kind = tx('thousands', 'milliers');
   return {
+    key: 'lab',
     title: tx('Exercise 2 (5 points)', 'Exercice 2 (5 points)'), pts: 5,
     lead: tx(`The fictional economy of “Lamara” in 2022 and 2023. The table gives figures in ${kind} for people aged 15 to 64. The labour force is the employed plus the unemployed. Round your answers to two decimal places.`,
       `L'économie fictive de « Lamara » en 2022 et 2023. Le tableau donne des chiffres en ${kind} pour les personnes de 15 à 64 ans. La population active est la somme des personnes en emploi et des chômeurs. Arrondissez vos réponses à deux décimales.`),
@@ -254,6 +260,7 @@ function fGrowth(r) {
   const g23 = (Y23 / Y22 - 1) * 100, g24 = (Y24 / Y23 - 1) * 100;
   const pc = Y24 / P24 * 1000, years = Math.log(2) / Math.log(1 + g2 * 1), dev = (mkt / ppp - 1) * 100;
   return {
+    key: 'gro',
     title: tx('Exercise 2 (5 points)', 'Exercice 2 (5 points)'), pts: 5,
     lead: tx('The fictional economy of “Lamara”: real GDP in billions of euros (2022 prices) and population in millions. Round your answers to two decimal places.',
       'L\'économie fictive de « Lamara » : PIB réel en milliards d\'euros (prix de 2022) et population en millions. Arrondissez vos réponses à deux décimales.'),

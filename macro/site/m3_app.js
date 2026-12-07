@@ -390,23 +390,36 @@ function examPaper(run, P, items) {
   examClock = setInterval(tick, 1000);
   // a question: a figure in a box with its unit, or a written answer
   const answer = it => (it.kind === 'num' ? inp(it.id, it.unit) : area(it.id, 3, it.id));
-  const q = it => h('div', { class: 'exam-q' }, h('p', { class: 'cq-q', text: it.text }), answer(it));
+  const q = (it, key) => h('div', { class: 'exam-q' }, h('p', { class: 'cq-q', text: it.text }), hint(key, it.id), answer(it));
   // a data table of the exercise: the first column names the row, the others are the values
   const dataTable = t => h('div', { class: 'tw' }, h('table', { class: 'ltable exam-t' },
     h('thead', null, h('tr', null, t.head.map((c, k) => (k ? h('th', { class: 'r', text: c }) : h('th', { text: c }))))),
     h('tbody', null, t.rows.map(r => h('tr', null, r.map((c, k) => (k ? h('td', { class: 'r', text: c }) : h('td', { text: c }))))))));
   // an answer grid: one row per question, one box per year (null = no box)
-  const gridTable = g => h('div', { class: 'tw' }, h('table', { class: 'ltable exam-t' },
+  const gridTable = (g, key) => h('div', { class: 'tw' }, h('table', { class: 'ltable exam-t' },
     h('thead', null, h('tr', null, g.head.map((c, k) => (k ? h('th', { class: 'r', text: c }) : h('th', { text: c }))))),
-    h('tbody', null, g.rows.map(r => h('tr', null, h('td', { text: r.label }), r.ids.map(id => h('td', null, id ? inp(id) : h('span', { class: 'muted', text: '—' }))))))));
+    h('tbody', null, g.rows.map(r => h('tr', null, h('td', null, h('span', { text: r.label }), hint(key, r.key)), r.ids.map(id => h('td', null, id ? inp(id) : h('span', { class: 'muted', text: '—' }))))))));
+  // the "?" of a question: the method, shown on demand (never the answer)
+  const hint = (key, id) => {
+    const text = HINTS[`${key}.${id}`] || (id === 'essay' ? HINTS.essay : null);
+    if (!text) return null;
+    const box = h('p', { class: 'exam-hint', hidden: true, text: text[examLang()] });
+    const btn = h('button', { class: 'exam-hint-btn', type: 'button', 'aria-expanded': 'false', 'aria-label': tx('Method for this question', 'Méthode pour cette question'), text: '?',
+      onclick: e => { box.toggleAttribute('hidden'); e.currentTarget.setAttribute('aria-expanded', String(!box.hasAttribute('hidden'))); } });
+    return h('div', { class: 'exam-hint-wrap' }, btn, box);
+  };
   words(); tick();
-  const family = fam => h('div', { class: 'sheet stack' },
-    h('h4', { text: fam.title }),
-    h('p', { text: fam.lead }),
-    fam.list ? h('ul', null, fam.list.map(t => h('li', { text: t }))) : null,
-    fam.table ? dataTable(fam.table) : null,
-    fam.grid ? gridTable(fam.grid) : null,
-    fam.qs.map(q));
+  // a grid is answered in its boxes only: its questions are not repeated below it
+  const family = fam => {
+    const inGrid = new Set(fam.grid ? fam.grid.rows.flatMap(r => r.ids).filter(Boolean) : []);
+    return h('div', { class: 'sheet stack' },
+      h('h4', { text: fam.title }),
+      h('p', { text: fam.lead }),
+      fam.list ? h('ul', null, fam.list.map(t => h('li', { text: t }))) : null,
+      fam.table ? dataTable(fam.table) : null,
+      fam.grid ? gridTable(fam.grid, fam.key) : null,
+      fam.qs.filter(x => !inGrid.has(x.id)).map(x => q(x, fam.key)));
+  };
   const essay = items.find(it => it.id === 'essay');
   return h('section', { class: 'exam' },
     h('div', { class: 'row exam-top' }, h('h2', { text: tx('Final exam', 'Examen final') }), h('span', { class: 'grow' }), clock,
@@ -416,7 +429,7 @@ function examPaper(run, P, items) {
     family(P.ex2),
     h('h3', { class: 'exam-part', text: tx('Part 2: essay (8 points)', 'Partie 2 : dissertation (8 points)') }),
     h('div', { class: 'sheet stack' },
-      h('p', { text: essay.text }),
+      h('p', { text: essay.text }), hint('', 'essay'),
       h('p', { class: 'muted', text: tx('Your answer should be no longer than about 20 lines.', 'Votre réponse ne doit pas dépasser environ 20 lignes.') }),
       area('essay', 12, 'essay'), wc),
     h('div', { class: 'mq-foot' }, h('button', { class: 'btn primary', type: 'button', onclick: () => submitExam('hand-in') }, tx('Hand in the exam', 'Rendre l\'examen'))));

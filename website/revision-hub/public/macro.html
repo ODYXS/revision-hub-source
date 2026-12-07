@@ -1556,6 +1556,13 @@ main{padding-top:22px}
 .exam-part{font-size:1.1rem;margin-top:var(--sp-2)}
 .exam-q{display:flex;flex-direction:column;gap:var(--sp-2)}
 .exam-q .cq-q{font-weight:600}
+.exam-hint-wrap{display:flex;flex-direction:column;gap:var(--sp-1);align-items:flex-start}
+.exam-hint-btn{width:26px;height:26px;padding:0;border-radius:999px;border:0;font:inherit;font-weight:700;background:var(--sheet);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule);cursor:pointer}
+.exam-hint-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.exam-hint{margin:0;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-md);background:var(--sheet);color:var(--muted);font-size:.95em}
+.exam-hint[hidden]{display:none}
+/* the Ask AI button and panel stay away during the exam paper */
+body:has(section.exam) .ask-fab,body:has(section.exam) .ask-panel{display:none!important}
 .exam-sub{display:flex;flex-direction:column;gap:var(--sp-2);padding-left:var(--sp-3);border-left:2px solid var(--rule)}
 .exam-sub p{margin:0;color:var(--muted);font-size:.95rem}
 .exam-rules{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:var(--sp-1);color:var(--muted);font-size:.95rem;line-height:1.45}
@@ -2330,6 +2337,120 @@ const QUIZ = [
   ['c8', 'What does the Meadows Report (1972), The Limits to Growth, conclude?', 'Infinite growth is impossible on a finite planet', 'Growth can be infinite thanks to technology', 'Markets always manage resources efficiently', 'Pollution has no effect on growth', 'The report belongs to the pessimistic view of strong sustainability.'],
   ['c8', 'The circular economy aims to…', 'keep materials and products in use as long as possible through reuse, repair, remanufacturing and recycling', 'sell the use of a product rather than the product', 'increase the volume of new products sold', 'lengthen supply chains', 'Selling use rather than the product is the functional (performance) economy; the circular economy also favors short and local supply chains.'],
 ];
+/* ================= Exam hints: the method for each question, never the answer (m2_hints.js) =================
+   Each question of the paper has a "?" button. It opens the way to work the question out (which formula, which step),
+   in the language of the page. Keys: '<family>.<question id>' (the families are in m2_exam.js: open, mult, infl, clim
+   for Exercise 1; gdp, lab, gro for Exercise 2; grid rows of the GDP table are keyed by their row, 'gdp.n', 'gdp.r', ...).
+   'essay' is the method for every essay topic. */
+const HINTS = {
+  'open.e1q1': { en: 'Read each parameter: M0 is the level of imports when income is zero, the number in front of Y is the marginal propensity to import. Say what each one does to the flow of income.',
+    fr: 'Lisez chaque paramètre : M0 est le niveau des importations quand le revenu est nul, le nombre devant Y est la propension marginale à importer. Dites ce que chacun fait au flux de revenu.' },
+  'open.e1q2': { en: 'Start from AD = C + I + G + X − M. Replace C with its consumption function and M with the import function.',
+    fr: 'Partez de AD = C + I + G + X − M. Remplacez C par sa fonction de consommation et M par la fonction d\'importation.' },
+  'open.e1q3': { en: 'Equilibrium means Y = AD. Set your AD expression from question 2 equal to Y, gather the terms in Y on one side and divide by the number in front of Y.',
+    fr: 'L\'équilibre signifie Y = AD. Égalisez l\'expression de la question 2 à Y, regroupez les termes en Y d\'un côté et divisez par le nombre devant Y.' },
+  'open.e1q4': { en: 'Same method as question 3, with the new tax in the consumption function. Only the tax changes, so recompute the constant term.',
+    fr: 'Même méthode que la question 3, avec le nouvel impôt dans la fonction de consommation. Seul l\'impôt change : recalculez le terme constant.' },
+  'open.e1q5a': { en: 'Full-employment income is the target. Use Y = AD with G unknown, and solve for G with Y equal to the target.',
+    fr: 'Le revenu de plein emploi est la cible. Utilisez Y = AD avec G inconnu, et résolvez pour G en prenant Y égal à la cible.' },
+  'open.e1q5b': { en: 'Budget balance = taxes − government spending. Use the new G from 5a and the tax T.',
+    fr: 'Solde budgétaire = impôts − dépenses publiques. Utilisez le nouveau G de 5a et l\'impôt T.' },
+  'open.e1q6': { en: 'Replace I with its new expression, which depends on Y. Then solve Y = AD again, moving the term in Y to the left side.',
+    fr: 'Remplacez I par sa nouvelle expression, qui dépend de Y. Puis résolvez Y = AD à nouveau, en passant le terme en Y à gauche.' },
+
+  'mult.e1q1': { en: 'Define the multiplier as the change in equilibrium income divided by the change in spending. Show that each round is c times the one before, and that the rounds add up to 1 / (1 − c).',
+    fr: 'Définissez le multiplicateur comme la variation du revenu d\'équilibre divisée par la variation de la dépense. Montrez que chaque tour vaut c fois le précédent, et que la somme des tours donne 1 / (1 − c).' },
+  'mult.e1q2': { en: 'Equilibrium: Y = AD, with AD = C + I + G and C = c0 + c(Y − T). This is a linear equation in Y: collect the terms and divide.',
+    fr: 'Équilibre : Y = AD, avec AD = C + I + G et C = c0 + c(Y − T). C\'est une équation linéaire en Y : regroupez et divisez.' },
+  'mult.e1q3': { en: 'The spending multiplier is 1 / (1 − c). Only the propensity to consume is needed.',
+    fr: 'Le multiplicateur des dépenses vaut 1 / (1 − c). Seule la propension à consommer est nécessaire.' },
+  'mult.e1q4': { en: 'Take the gap between target and initial income, multiply it by the leakage (1 − c) to get the extra spending, and add it to G.',
+    fr: 'Prenez l\'écart entre le revenu visé et le revenu initial, multipliez-le par la fuite (1 − c) pour obtenir la dépense supplémentaire, et ajoutez-la à G.' },
+  'mult.e1q5': { en: 'Tax multiplier: a tax change moves consumption by −c times the change, then the multiplier 1 / (1 − c) applies to that.',
+    fr: 'Multiplicateur fiscal : une variation d\'impôt modifie la consommation de −c fois la variation, puis le multiplicateur 1 / (1 − c) s\'applique.' },
+  'mult.e1q6': { en: 'Budget balance = taxes − government spending. Use the new G from question 4.',
+    fr: 'Solde budgétaire = impôts − dépenses publiques. Utilisez le nouveau G de la question 4.' },
+  'mult.e1q7': { en: 'Compare the first round: a tax change reaches demand only through consumption, so only the share c is spent. Spending enters demand in full.',
+    fr: 'Comparez le premier tour : une variation d\'impôt n\'agit que par la consommation, donc seule la part c est dépensée. La dépense publique entre dans la demande en entier.' },
+
+  'infl.e1q1': { en: 'Use MV = PY. Keep V and Y fixed and ask how P reacts to M. Then say what that means for inflation in the long run.',
+    fr: 'Utilisez MV = PY. Gardez V et Y fixes et demandez comment P réagit à M. Dites ensuite ce que cela signifie pour l\'inflation à long terme.' },
+  'infl.e1q2': { en: 'P = M × V / Y, with the values of year 1.',
+    fr: 'P = M × V / Y, avec les valeurs de l\'année 1.' },
+  'infl.e1q3': { en: 'Same formula for year 2, with the new money supply and the new output.',
+    fr: 'Même formule pour l\'année 2, avec la nouvelle masse monétaire et la nouvelle production.' },
+  'infl.e1q4': { en: 'Inflation = (P2 / P1 − 1) × 100, with the two price levels from questions 2 and 3.',
+    fr: 'Inflation = (P2 / P1 − 1) × 100, avec les deux niveaux de prix des questions 2 et 3.' },
+  'infl.e1q5': { en: 'Use the exact Fisher relation: (1 + nominal rate) / (1 + inflation) − 1, with the rates in decimals, then × 100. Do not use the shortcut nominal − inflation.',
+    fr: 'Utilisez la relation de Fisher exacte : (1 + taux nominal) / (1 + inflation) − 1, les taux en décimales, puis × 100. N\'utilisez pas le raccourci nominal − inflation.' },
+  'infl.e1q6': { en: 'Real salary = nominal salary / price level. Compare the real salary of year 2 with year 1, using the price levels you found.',
+    fr: 'Salaire réel = salaire nominal / niveau des prix. Comparez le salaire réel de l\'année 2 à celui de l\'année 1, avec les niveaux de prix trouvés.' },
+  'infl.e1q7': { en: 'Name the cost and who bears it: savers and lenders when inflation is higher than expected, firms when they must change prices.',
+    fr: 'Nommez le coût et qui le supporte : les épargnants et les prêteurs quand l\'inflation dépasse les attentes, les entreprises quand elles doivent changer leurs prix.' },
+
+  'clim.e1q1': { en: 'Define an externality (a cost or benefit for third parties that is not priced). Then say who should pay for it.',
+    fr: 'Définissez l\'externalité (un coût ou un avantage pour des tiers qui n\'est pas dans le prix). Dites ensuite qui doit le payer.' },
+  'clim.e1q2': { en: 'The firm abates until its marginal abatement cost equals the tax: solve MAC(q) = t, with MAC(q) = a × q.',
+    fr: 'Le producteur réduit jusqu\'à ce que son coût marginal de réduction égale la taxe : résolvez CMR(q) = t, avec CMR(q) = a × q.' },
+  'clim.e1q3': { en: 'Remaining emissions = emissions without abatement − abatement q.',
+    fr: 'Émissions restantes = émissions sans réduction − réduction q.' },
+  'clim.e1q4': { en: 'The total abatement cost is the area under the MAC curve from 0 to q: a triangle, so ½ × base × height, with height MAC(q).',
+    fr: 'Le coût total de réduction est l\'aire sous la courbe CMR de 0 à q : un triangle, donc ½ × base × hauteur, la hauteur étant CMR(q).' },
+  'clim.e1q5': { en: 'Tax paid = tax per tonne × tonnes still emitted.',
+    fr: 'Taxe payée = taxe par tonne × tonnes encore émises.' },
+  'clim.e1q6': { en: 'Total cost = abatement cost + tax paid. Add the results of questions 4 and 5.',
+    fr: 'Coût total = coût de réduction + taxe payée. Additionnez les résultats des questions 4 et 5.' },
+  'clim.e1q7': { en: 'Compare the marginal cost of abating one more tonne with the tax saved on that tonne. Each tonne is cut at the lowest possible cost.',
+    fr: 'Comparez le coût marginal de réduction d\'une tonne de plus à la taxe économisée sur cette tonne. Chaque tonne est réduite au moindre coût.' },
+
+  'gdp.n': { en: 'Nominal GDP = price × quantity for each good, added up, at the prices of that year.',
+    fr: 'PIB nominal = prix × quantité pour chaque bien, additionnés, aux prix de l\'année.' },
+  'gdp.r': { en: 'Real GDP = the quantities of that year valued at the prices of the base year (2022).',
+    fr: 'PIB réel = les quantités de l\'année valorisées aux prix de l\'année de base (2022).' },
+  'gdp.d': { en: 'GDP deflator = nominal GDP / real GDP × 100.',
+    fr: 'Déflateur du PIB = PIB nominal / PIB réel × 100.' },
+  'gdp.c': { en: 'CPI = cost of the 2022 basket at this year\'s prices / cost of the same basket at 2022 prices × 100.',
+    fr: 'IPC = coût du panier de 2022 aux prix de l\'année / coût du même panier aux prix de 2022 × 100.' },
+  'gdp.ic': { en: 'Inflation (%) = (CPI of the year / CPI of the year before − 1) × 100.',
+    fr: 'Inflation (%) = (IPC de l\'année / IPC de l\'année précédente − 1) × 100.' },
+  'gdp.id': { en: 'Same formula as for the CPI, applied to the deflator row.',
+    fr: 'Même formule que pour l\'IPC, appliquée à la ligne du déflateur.' },
+  'gdp.e2q7': { en: 'Compare the weights: the CPI keeps the 2022 basket, the deflator follows the production of each year. Say which one moves with the economy and why.',
+    fr: 'Comparez les pondérations : l\'IPC garde le panier de 2022, le déflateur suit la production de chaque année. Dites lequel évolue avec l\'économie et pourquoi.' },
+
+  'lab.e2q1': { en: 'Labour force = employed + unemployed, for the year asked.',
+    fr: 'Population active = personnes en emploi + chômeurs, pour l\'année demandée.' },
+  'lab.e2q2': { en: 'Unemployment rate = unemployed / labour force × 100. Use the labour force, not the working-age population.',
+    fr: 'Taux de chômage = chômeurs / population active × 100. Utilisez la population active, pas la population en âge de travailler.' },
+  'lab.e2q3': { en: 'Same method as question 2, for 2023.',
+    fr: 'Même méthode que la question 2, pour 2023.' },
+  'lab.e2q4': { en: 'Participation rate = labour force / working-age population × 100.',
+    fr: 'Taux d\'activité = population active / population en âge de travailler × 100.' },
+  'lab.e2q5': { en: 'Employment rate = employed / working-age population × 100.',
+    fr: 'Taux d\'emploi = personnes en emploi / population en âge de travailler × 100.' },
+  'lab.e2q6': { en: 'Change = value of 2023 − value of 2022, for the unemployed.',
+    fr: 'Variation = valeur de 2023 − valeur de 2022, pour les chômeurs.' },
+  'lab.e2q7': { en: 'Link each type to its cause: cyclical = slowdown of demand, frictional = time spent changing job, structural = mismatch of skills or sectors. Use the change in unemployed and in labour force to choose.',
+    fr: 'Reliez chaque type à sa cause : conjoncturel = ralentissement de la demande, frictionnel = temps passé à changer d\'emploi, structurel = décalage de compétences ou de secteurs. Appuyez-vous sur la variation des chômeurs et de la population active.' },
+
+  'gro.e2q1': { en: 'Growth rate = (GDP of the year / GDP of the year before − 1) × 100.',
+    fr: 'Taux de croissance = (PIB de l\'année / PIB de l\'année précédente − 1) × 100.' },
+  'gro.e2q2': { en: 'Same method as question 1, for 2024.',
+    fr: 'Même méthode que la question 1, pour 2024.' },
+  'gro.e2q3': { en: 'GDP per capita = GDP / population. Check the units: GDP is in billions and population in millions, so multiply by 1,000 to get euros per person.',
+    fr: 'PIB par habitant = PIB / population. Vérifiez les unités : le PIB est en milliards et la population en millions, donc multipliez par 1 000 pour des euros par personne.' },
+  'gro.e2q4': { en: 'Doubling time at growth rate g = ln 2 / ln (1 + g), with g as a decimal.',
+    fr: 'Temps de doublement au taux g = ln 2 / ln (1 + g), avec g en décimal.' },
+  'gro.e2q5': { en: 'PPP rate = price of the basket in euros / price of the same basket in dollars.',
+    fr: 'Taux PPA = prix du panier en euros / prix du même panier en dollars.' },
+  'gro.e2q6': { en: 'Compare the market rate with the PPP rate: (market rate / PPP rate − 1) × 100. A positive value means the currency is overvalued at market rates.',
+    fr: 'Comparez le taux de marché au taux PPA : (taux de marché / taux PPA − 1) × 100. Une valeur positive signifie que la monnaie est surévaluée au taux de marché.' },
+  'gro.e2q7': { en: 'List what GDP leaves out (distribution, unpaid work, the environment, well-being), and give one example for each.',
+    fr: 'Listez ce que le PIB laisse de côté (répartition, travail non rémunéré, environnement, bien-être), avec un exemple pour chacun.' },
+
+  'essay': { en: 'Plan: 1) define the key terms; 2) explain the mechanism of each view; 3) link the figures of the topic to that mechanism; 4) give the limit of each view; 5) end with a short conclusion. Name the authors of the course.',
+    fr: 'Plan : 1) définissez les termes clés ; 2) expliquez le mécanisme de chaque analyse ; 3) reliez les chiffres du sujet à ce mécanisme ; 4) donnez la limite de chaque analyse ; 5) terminez par une courte conclusion. Citez les auteurs du cours.' }
+};
 /* ================= Exam: the final exam of the course, in its format, with new numbers every time (m2_exam.js) =================
    Part 1 (12 points): Exercise 1 (7 points) and Exercise 2 (5 points). Each exercise is drawn from a family of questions
    that covers the course: Exercise 1 from an open economy (chapter 3, 7), the multiplier and the tax multiplier (chapters 3,
@@ -2368,6 +2489,7 @@ function fOpen(r) {
   const Y3 = (c0 - c * T2 + I + G2 + X - M0) / (1 - c + b + m);
   const yr = tx('bn €', 'Md €');
   return {
+    key: 'open',
     title: tx('Exercise 1 (7 points)', 'Exercice 1 (7 points)'), pts: 7,
     lead: tx('Consider an open economy with the following data, in billions of euros:', 'Considérez une économie ouverte avec les données suivantes, en milliards d\'euros :'),
     list: [tx(`Consumption function: C = ${c0} + ${pf(c)}·Yd, where Yd = Y − T`, `Fonction de consommation : C = ${c0} + ${pf(c)}·Yd, où Yd = Y − T`),
@@ -2400,6 +2522,7 @@ function fMultiplier(r) {
   const Gn = G + (Yt - Y0) * (1 - c), dY = -c * 10 / (1 - c), BB = T - Gn;
   const yr = tx('bn €', 'Md €');
   return {
+    key: 'mult',
     title: tx('Exercise 1 (7 points)', 'Exercice 1 (7 points)'), pts: 7,
     lead: tx('A closed economy without foreign trade. Consumption, investment and government spending, in billions of euros:', 'Une économie fermée, sans commerce extérieur. Consommation, investissement et dépenses publiques, en milliards d\'euros :'),
     list: [tx(`Consumption function: C = ${c0} + ${pf(c)}·Yd, where Yd = Y − T`, `Fonction de consommation : C = ${c0} + ${pf(c)}·Yd, où Yd = Y − T`),
@@ -2434,6 +2557,7 @@ function fInflation(r) {
   const pi = (P1 / P0 - 1) * 100, rr = ((1 + i) / (P1 / P0) - 1) * 100;
   const S1 = S0 * (1 + s), real = (S1 / S0 / (P1 / P0) - 1) * 100;
   return {
+    key: 'infl',
     title: tx('Exercise 1 (7 points)', 'Exercice 1 (7 points)'), pts: 7,
     lead: tx('In a country, the quantity equation MV = PY holds, with M the money supply, V the velocity of money, P the price level and Y real output. Two years are compared:', 'Dans un pays, l\'équation quantitative MV = PY s\'applique, avec M la masse monétaire, V la vitesse de circulation de la monnaie, P le niveau des prix et Y la production réelle. Deux années sont comparées :'),
     list: [tx(`Year 1: money supply M = ${M0}, velocity V = ${pf(V)}, real output Y = ${Y0}`, `Année 1 : masse monétaire M = ${M0}, vitesse V = ${pf(V)}, production réelle Y = ${Y0}`),
@@ -2466,6 +2590,7 @@ function fClimate(r) {
   const q = t / a, rem = E - q, cost = a * q * q / 2, tax = t * rem, total = cost + tax;
   const ek = tx('€ thousand', 'k€');
   return {
+    key: 'clim',
     title: tx('Exercise 1 (7 points)', 'Exercice 1 (7 points)'), pts: 7,
     lead: tx('A chemical plant emits CO₂. Quantities are in thousand tonnes (kt), money in € thousand, prices per tonne in €.', 'Une usine chimique émet du CO₂. Les quantités sont en milliers de tonnes (kt), les montants en milliers d\'euros, les prix par tonne en €.'),
     list: [tx(`Emissions without abatement: E = ${E} kt a year`, `Émissions sans réduction : E = ${E} kt par an`),
@@ -2515,11 +2640,11 @@ function fGdp(r) {
     ['d', tx('3. GDP deflator (index)', '3. Déflateur du PIB (indice)'), def, 0.25, 0.05, ''],
     ['c', tx('4. CPI (index)', '4. IPC (indice)'), cpi, 0.25, 0.05, '']];
   for (const [k, label, vals, pts, tol, unit] of rowDef) {
-    rowsOf.push({ label, ids: vals.map((v, j) => { const id = `e2${k}${j}`; qs.push(cell(id, `${label.replace(/^\d\. /, '')} — ${yrs[j]}`, pts, v, tol, unit)); return id; }) });
+    rowsOf.push({ key: k, label, ids: vals.map((v, j) => { const id = `e2${k}${j}`; qs.push(cell(id, `${label.replace(/^\d\. /, '')} — ${yrs[j]}`, pts, v, tol, unit)); return id; }) });
   }
   const ri = [['ic', tx('5. Inflation with the CPI (%)', '5. Inflation avec l\'IPC (%)'), icpi], ['id', tx('6. Inflation with the GDP deflator (%)', '6. Inflation avec le déflateur du PIB (%)'), idef]];
   for (const [k, label, vals] of ri) {
-    rowsOf.push({ label, ids: vals.map((v, j) => { if (j === 0) return null; const id = `e2${k}${j}`; qs.push(cell(id, `${label.replace(/^\d\. /, '')} — ${yrs[j]}`, 0.25, v, 0.05, '%')); return id; }) });
+    rowsOf.push({ key: k, label, ids: vals.map((v, j) => { if (j === 0) return null; const id = `e2${k}${j}`; qs.push(cell(id, `${label.replace(/^\d\. /, '')} — ${yrs[j]}`, 0.25, v, 0.05, '%')); return id; }) });
   }
   qs.push(aiQ('e2q7', tx('7. Compare the CPI and the GDP deflator for 2024. Explain economically why the two figures differ, referring to the structure of the economy of Francos that year. (1 point)',
     '7. Comparez l\'IPC et le déflateur du PIB pour 2024. Expliquez économiquement pourquoi les deux chiffres diffèrent, en vous référant à la structure de l\'économie de Francos cette année-là. (1 point)'), 1,
@@ -2527,6 +2652,7 @@ function fGdp(r) {
       tx('The GDP deflator uses the quantities produced in each year, so its weights change with production', 'Le déflateur du PIB utilise les quantités produites chaque année, donc ses pondérations changent avec la production'),
       tx('The two indices differ because their weights differ: 2022 consumption for the CPI, current production for the deflator', 'Les deux indices diffèrent parce que leurs pondérations diffèrent : consommation de 2022 pour l\x27IPC, production courante pour le déflateur')]));
   return {
+    key: 'gdp',
     title: tx('Exercise 2 (5 points)', 'Exercice 2 (5 points)'), pts: 5,
     lead: tx('You are analysing the fictional economy of “Francos”, a small country that produces and consumes only two goods: electric scooters (a manufactured good) and avocados (a food product). The table gives price and production data for 2022 (base), 2023 and 2024. To calculate the CPI, assume the representative household\'s basket is fixed and corresponds to the quantities consumed in 2022. Round your calculations to two decimal places.',
       'Vous analysez l\'économie fictive de « Francos », un petit pays qui ne produit et ne consomme que deux biens : des trottinettes électriques (un bien manufacturé) et des avocats (un produit alimentaire). Le tableau donne les prix et les productions de 2022 (base), 2023 et 2024. Pour calculer l\'IPC, supposez que le panier du ménage représentatif est fixe et correspond aux quantités consommées en 2022. Arrondissez vos calculs à deux décimales.'),
@@ -2551,6 +2677,7 @@ function fLabour(r) {
   const ur22 = U22 / L22 * 100, ur23 = U23 / L23 * 100, pr23 = L23 / wap23 * 100, er23 = E23 / wap23 * 100;
   const kind = tx('thousands', 'milliers');
   return {
+    key: 'lab',
     title: tx('Exercise 2 (5 points)', 'Exercice 2 (5 points)'), pts: 5,
     lead: tx(`The fictional economy of “Lamara” in 2022 and 2023. The table gives figures in ${kind} for people aged 15 to 64. The labour force is the employed plus the unemployed. Round your answers to two decimal places.`,
       `L'économie fictive de « Lamara » en 2022 et 2023. Le tableau donne des chiffres en ${kind} pour les personnes de 15 à 64 ans. La population active est la somme des personnes en emploi et des chômeurs. Arrondissez vos réponses à deux décimales.`),
@@ -2586,6 +2713,7 @@ function fGrowth(r) {
   const g23 = (Y23 / Y22 - 1) * 100, g24 = (Y24 / Y23 - 1) * 100;
   const pc = Y24 / P24 * 1000, years = Math.log(2) / Math.log(1 + g2 * 1), dev = (mkt / ppp - 1) * 100;
   return {
+    key: 'gro',
     title: tx('Exercise 2 (5 points)', 'Exercice 2 (5 points)'), pts: 5,
     lead: tx('The fictional economy of “Lamara”: real GDP in billions of euros (2022 prices) and population in millions. Round your answers to two decimal places.',
       'L\'économie fictive de « Lamara » : PIB réel en milliards d\'euros (prix de 2022) et population en millions. Arrondissez vos réponses à deux décimales.'),
@@ -3149,23 +3277,36 @@ function examPaper(run, P, items) {
   examClock = setInterval(tick, 1000);
   // a question: a figure in a box with its unit, or a written answer
   const answer = it => (it.kind === 'num' ? inp(it.id, it.unit) : area(it.id, 3, it.id));
-  const q = it => h('div', { class: 'exam-q' }, h('p', { class: 'cq-q', text: it.text }), answer(it));
+  const q = (it, key) => h('div', { class: 'exam-q' }, h('p', { class: 'cq-q', text: it.text }), hint(key, it.id), answer(it));
   // a data table of the exercise: the first column names the row, the others are the values
   const dataTable = t => h('div', { class: 'tw' }, h('table', { class: 'ltable exam-t' },
     h('thead', null, h('tr', null, t.head.map((c, k) => (k ? h('th', { class: 'r', text: c }) : h('th', { text: c }))))),
     h('tbody', null, t.rows.map(r => h('tr', null, r.map((c, k) => (k ? h('td', { class: 'r', text: c }) : h('td', { text: c }))))))));
   // an answer grid: one row per question, one box per year (null = no box)
-  const gridTable = g => h('div', { class: 'tw' }, h('table', { class: 'ltable exam-t' },
+  const gridTable = (g, key) => h('div', { class: 'tw' }, h('table', { class: 'ltable exam-t' },
     h('thead', null, h('tr', null, g.head.map((c, k) => (k ? h('th', { class: 'r', text: c }) : h('th', { text: c }))))),
-    h('tbody', null, g.rows.map(r => h('tr', null, h('td', { text: r.label }), r.ids.map(id => h('td', null, id ? inp(id) : h('span', { class: 'muted', text: '—' }))))))));
+    h('tbody', null, g.rows.map(r => h('tr', null, h('td', null, h('span', { text: r.label }), hint(key, r.key)), r.ids.map(id => h('td', null, id ? inp(id) : h('span', { class: 'muted', text: '—' }))))))));
+  // the "?" of a question: the method, shown on demand (never the answer)
+  const hint = (key, id) => {
+    const text = HINTS[`${key}.${id}`] || (id === 'essay' ? HINTS.essay : null);
+    if (!text) return null;
+    const box = h('p', { class: 'exam-hint', hidden: true, text: text[examLang()] });
+    const btn = h('button', { class: 'exam-hint-btn', type: 'button', 'aria-expanded': 'false', 'aria-label': tx('Method for this question', 'Méthode pour cette question'), text: '?',
+      onclick: e => { box.toggleAttribute('hidden'); e.currentTarget.setAttribute('aria-expanded', String(!box.hasAttribute('hidden'))); } });
+    return h('div', { class: 'exam-hint-wrap' }, btn, box);
+  };
   words(); tick();
-  const family = fam => h('div', { class: 'sheet stack' },
-    h('h4', { text: fam.title }),
-    h('p', { text: fam.lead }),
-    fam.list ? h('ul', null, fam.list.map(t => h('li', { text: t }))) : null,
-    fam.table ? dataTable(fam.table) : null,
-    fam.grid ? gridTable(fam.grid) : null,
-    fam.qs.map(q));
+  // a grid is answered in its boxes only: its questions are not repeated below it
+  const family = fam => {
+    const inGrid = new Set(fam.grid ? fam.grid.rows.flatMap(r => r.ids).filter(Boolean) : []);
+    return h('div', { class: 'sheet stack' },
+      h('h4', { text: fam.title }),
+      h('p', { text: fam.lead }),
+      fam.list ? h('ul', null, fam.list.map(t => h('li', { text: t }))) : null,
+      fam.table ? dataTable(fam.table) : null,
+      fam.grid ? gridTable(fam.grid, fam.key) : null,
+      fam.qs.filter(x => !inGrid.has(x.id)).map(x => q(x, fam.key)));
+  };
   const essay = items.find(it => it.id === 'essay');
   return h('section', { class: 'exam' },
     h('div', { class: 'row exam-top' }, h('h2', { text: tx('Final exam', 'Examen final') }), h('span', { class: 'grow' }), clock,
@@ -3175,7 +3316,7 @@ function examPaper(run, P, items) {
     family(P.ex2),
     h('h3', { class: 'exam-part', text: tx('Part 2: essay (8 points)', 'Partie 2 : dissertation (8 points)') }),
     h('div', { class: 'sheet stack' },
-      h('p', { text: essay.text }),
+      h('p', { text: essay.text }), hint('', 'essay'),
       h('p', { class: 'muted', text: tx('Your answer should be no longer than about 20 lines.', 'Votre réponse ne doit pas dépasser environ 20 lignes.') }),
       area('essay', 12, 'essay'), wc),
     h('div', { class: 'mq-foot' }, h('button', { class: 'btn primary', type: 'button', onclick: () => submitExam('hand-in') }, tx('Hand in the exam', 'Rendre l\'examen'))));
