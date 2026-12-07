@@ -75,6 +75,32 @@ const ARROW = d => {   // the hub's chevrons
   svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); path.setAttribute('d', d); svg.append(path);
   return svg;
 };
+/* the key notions of Learn, in bold the first time each one comes up in a paragraph or list item. In French the text
+   is the dictionary's sentence (uiT) and each notion is found by its French name, so the sentence stays whole */
+const KEY_TERMS = ['political science', 'politics', 'policy', 'polity', 'state', 'government', 'nation', 'nationalism',
+  'failed state', 'power', 'authority', 'legitimacy', 'democracy', 'political participation', 'political disaffiliation',
+  'political socialization', 'abstention', 'unconventional participation', 'substitution thesis', 'political commentary',
+  'political science', 'apolitical', 'populism', 'populist', 'hypothetico-deductive', 'questionnaire effect', 'ambiguity',
+  'political actors', 'sovereignty', 'polis'];
+const emph = t => {
+  const fr = (window.UI_LANG || 'en') !== 'en';
+  const shown = fr ? window.uiT(t) : t, low = shown.toLowerCase(), taken = [];
+  const word = i => /[\p{L}\d]/u.test(low[i] || '');
+  for (const k of [...new Set(KEY_TERMS)].sort((a, b) => b.length - a.length)) {   // longest first
+    const label = (fr ? window.uiT(k) : k).toLowerCase();
+    if (!label) continue;
+    let at = low.indexOf(label);
+    while (at >= 0 && (word(at - 1) || word(at + label.length))) at = low.indexOf(label, at + 1);
+    if (at < 0 || taken.some(([a, b]) => at < b && a < at + label.length)) continue;
+    taken.push([at, at + label.length]);
+  }
+  const out = []; let last = 0;
+  for (const [a, b] of taken.sort((x, y) => x[0] - y[0])) { out.push(shown.slice(last, a), h('b', { text: shown.slice(a, b) })); last = b; }
+  out.push(shown.slice(last)); return out;
+};
+// the French page draws its Learn once the dictionary is in (the first draw may have come before it)
+window.addEventListener('i18n:ready', () => { if (typeof render === 'function') render(); });
+
 VIEWS.learn = function () {
   const c = CH[S.chap] || CHAPTERS[0], N = CHAPTERS.length, at = CHAPTERS.indexOf(c);
   const track = h('div', { class: 'chapnav' }, Array.from({ length: 2 * RING + 1 }, (_, k) => {
@@ -145,13 +171,13 @@ VIEWS.learn = function () {
       h('button', { class: 'chaparrow chapnext', type: 'button', 'aria-label': 'Next session', onclick: () => slide(1, '.chapnext') }, ARROW('M9 5l7 7-7 7'))));
   const sec = s => h('article', { class: 'sheet lsec' },
     h('h3', { text: s.t }),
-    (s.p || []).map(t => h('p', { text: t })),
+    (s.p || []).map(t => h('p', null, ...emph(t))),
     s.quote ? h('blockquote', { class: 'lquote' }, h('p', { text: s.quote.text }), h('cite', { text: s.quote.by })) : null,
     s.lh ? h('p', { class: 'lh', text: s.lh }) : null,
-    s.list ? h('ul', null, s.list.map(t => h('li', { text: t }))) : null,
+    s.list ? h('ul', null, s.list.map(t => h('li', null, ...emph(t)))) : null,
     s.table ? h('div', { class: 'tw' }, h('table', { class: 'ltable' }, h('thead', null, h('tr', null, s.table.head.map(t => h('th', { text: t })))),
       h('tbody', null, s.table.rows.map(r => h('tr', null, r.map((t, k) => h('td', { class: k && /^[\d.,%–\s]+%?$/.test(t) ? 'r' : null, text: t }))))))) : null,
-    s.key ? h('p', { class: 'key', text: s.key }) : null);
+    s.key ? h('p', { class: 'key' }, ...emph(s.key)) : null);
   const i = CHAPTERS.indexOf(c);
   return h('section', null, nav,
     h('div', { class: 'stack' }, RH.voice.mount('pol', c.id), h('h2', { text: c.title }), h('p', { class: 'muted', text: c.lead })),

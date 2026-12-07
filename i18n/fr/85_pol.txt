@@ -1479,3 +1479,32 @@ Aristotle: a ruler is legitimate when governing in the interest of the broader c
 Beetham: power is legitimate if it follows established rules, these rules rest on beliefs shared by rulers and ruled, and there is evidence of the ruled's consent.||Beetham : un pouvoir est légitime s'il suit des règles établies, si ces règles reposent sur des croyances partagées par gouvernants et gouvernés, et s'il existe des preuves du consentement des gouvernés.
 Legitimacy can be strengthened (legitimation) or weakened (delegitimation), and democracies can face legitimation crises (Habermas, 1975).||La légitimité peut être renforcée (légitimation) ou affaiblie (délégitimation), et les démocraties peuvent connaître des crises de légitimation (Habermas, 1975).
 Sage Encyclopedia of Political Science (2011)||« Sage Encyclopedia of Political Science » (2011)
+political science||science politique
+politics||politique
+policy||politique
+polity||polity
+state||État
+government||gouvernement
+nation||nation
+nationalism||nationalisme
+failed state||État failli
+power||pouvoir
+authority||autorité
+legitimacy||légitimité
+democracy||démocratie
+political participation||participation politique
+political disaffiliation||désaffiliation politique
+political socialization||socialisation politique
+abstention||abstention
+unconventional participation||participation non conventionnelle
+substitution thesis||thèse de la substitution
+political commentary||commentaire politique
+apolitical||apolitique
+populism||populisme
+populist||populiste
+hypothetico-deductive||hypothético-déductif
+questionnaire effect||effet de questionnaire
+ambiguity||ambiguïté
+political actors||acteurs politiques
+sovereignty||souveraineté
+polis||polis

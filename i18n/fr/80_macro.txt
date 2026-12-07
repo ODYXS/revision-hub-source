@@ -2619,3 +2619,58 @@ sell the use of a product rather than the product||vendre l'usage d'un produit p
 increase the volume of new products sold||augmenter le volume de produits neufs vendus
 lengthen supply chains||allonger les chaînes d'approvisionnement
 Selling use rather than the product is the functional (performance) economy; the circular economy also favors short and local supply chains.||Vendre l'usage plutôt que le produit relève de l'économie de la fonctionnalité (de la performance) ; l'économie circulaire favorise aussi les circuits courts et locaux.
+gross domestic product||PIB
+gross national product||PNB
+real GDP||PIB réel
+nominal GDP||PIB nominal
+potential GDP||PIB potentiel
+aggregate demand||demande globale
+aggregate supply||offre globale
+consumption||consommation
+disposable income||revenu disponible
+saving||épargne
+propensity to consume||propension à consommer
+break-even income||revenu d'équilibre
+multiplier||multiplicateur
+investment||investissement
+interest rate||taux d'intérêt
+real interest rate||taux d'intérêt réel
+nominal interest rate||taux d'intérêt nominal
+purchasing power parity||parité de pouvoir d'achat
+PPP||PPA
+Human Development Index||indice de développement humain
+economic growth||croissance économique
+growth rate||taux de croissance
+inflation||inflation
+consumer price index||indice des prix à la consommation
+quantity theory of money||théorie quantitative de la monnaie
+Phillips curve||courbe de Phillips
+unemployment rate||taux de chômage
+unemployment||chômage
+labor force||population active
+frictional unemployment||chômage frictionnel
+structural unemployment||chômage structurel
+cyclical unemployment||chômage conjoncturel
+involuntary unemployment||chômage involontaire
+voluntary unemployment||chômage volontaire
+full employment||plein emploi
+budget balance||solde budgétaire
+government debt||dette publique
+tax wedge||coin fiscal
+automatic stabilizers||stabilisateurs automatiques
+fiscal policy||politique budgétaire
+monetary policy||politique monétaire
+transmission mechanism||mécanisme de transmission
+central bank||banque centrale
+greenhouse gas||gaz à effet de serre
+climate change||changement climatique
+Paris Agreement||accord de Paris
+biodiversity||biodiversité
+planetary boundaries||limites planétaires
+tragedy of the commons||tragédie des biens communs
+externality||externalité
+polluter pays principle||principe pollueur-payeur
+sustainable development||développement durable
+circular economy||économie circulaire
+marginal propensity to consume||propension marginale à consommer
+average propensity to consume||propension moyenne à consommer
