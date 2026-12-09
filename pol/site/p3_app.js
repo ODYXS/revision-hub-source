@@ -222,28 +222,35 @@ VIEWS.explain = function () {
   if (!run) {   // the start page
     const pick = new Set(S.exPick && S.exPick.length ? S.exPick : CHAPTERS.map(c => c.id));
     const bankOf = id => BANK.filter(q => q.ch === id).length;
+    const paint = () => {   // the selected state changes in place: no redraw, so it glides
+      const n = Math.min(S.exLen, CHAPTERS.filter(c => pick.has(c.id)).reduce((s, c) => s + bankOf(c.id), 0));
+      wrap.querySelectorAll('.mcq-ch').forEach((b, k) => b.setAttribute('aria-pressed', String(pick.has(CHAPTERS[k].id))));
+      wrap.querySelectorAll('.mcq-len button').forEach((b, k) => b.setAttribute('aria-checked', String([3, 5, 10][k] === S.exLen)));
+      const go = wrap.querySelector('.mcq-go'); if (go) { go.disabled = !n; go.textContent = `Start: ${n} questions`; }
+    };
     const draw = () => {
       const pool = CHAPTERS.filter(c => pick.has(c.id)).reduce((s, c) => s + bankOf(c.id), 0), n = Math.min(S.exLen, pool);
       const toggle = c => { const b = h('button', { class: 'mcq-ch', type: 'button', 'aria-pressed': String(pick.has(c.id)),
-        onclick: () => { if (pick.has(c.id) && pick.size > 1) pick.delete(c.id); else pick.add(c.id); S.exPick = [...pick]; save(); draw(); } },
-        h('span', { class: 'tick', 'aria-hidden': 'true' }), h('b', { text: c.title }), h('small', { text: `${bankOf(c.id)} questions` }));
+        onclick: () => { if (pick.has(c.id) && pick.size > 1) pick.delete(c.id); else pick.add(c.id); S.exPick = [...pick]; save(); paint(); } },
+        h('span', { class: 'tick', 'aria-hidden': 'true' }), h('b', { text: c.title }));
         b.querySelector('.tick').innerHTML = CHECK; return b; };
       put(wrap,
         h('div', { class: 'mcq-start', id: 'hero' },
           h('div', { class: 'mcq-intro' }, h('h1', { text: 'Explain' }),
-            h('p', { text: 'Answer in your own words. An AI checks the key ideas of the course, not the exact words, and grades each answer out of 10.' })),
+            h('p', { text: 'Answer in your own words. An AI grades the key ideas, out of 10.' })),
           h('div', { class: 'mcq-set' },
             h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Sessions' }), h('div', { class: 'mcq-chs', role: 'group', 'aria-label': 'Sessions' }, CHAPTERS.map(toggle))),
             h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Length' }),
-              h('div', { class: 'mcq-len', role: 'radiogroup', 'aria-label': 'Length' }, [3, 5, 10].map(x => h('button', { type: 'button', role: 'radio', 'aria-checked': String(S.exLen === x), onclick: () => { S.exLen = x; save(); draw(); } },
+              h('div', { class: 'mcq-len', role: 'radiogroup', 'aria-label': 'Length' }, [3, 5, 10].map(x => h('button', { type: 'button', role: 'radio', 'aria-checked': String(S.exLen === x), onclick: () => { S.exLen = x; save(); paint(); } },
                 h('b', { text: String(x) }), h('small', { text: 'questions' }))))),
             h('button', { class: 'btn primary mcq-go', type: 'button', disabled: n ? null : true, onclick: () => {
               const ids = BANK.filter(q => pick.has(q.ch)).map(q => q.id);
-              S.ex = { ids: shuffle(ids).slice(0, n), ans: {}, done: false, res: null, self: null }; save(); render(); } }, `Start: ${n} questions`))),
+              S.ex = { ids: shuffle(ids).slice(0, Math.min(S.exLen, ids.length)), ans: {}, done: false, res: null, self: null }; save(); render(); } }, `Start: ${n} questions`))),
         h('div', { class: 'facts' },
           h('div', { class: 'fact' }, h('b', { text: S.exBest != null ? `${S.exBest}%` : '—' }), h('span', { text: 'your best score' })),
           h('div', { class: 'fact' }, h('b', { text: S.exLast != null ? `${S.exLast}%` : '—' }), h('span', { text: 'your last score' })),
           h('div', { class: 'fact' }, h('b', { text: String(S.exDone || 0) }), h('span', { text: 'tests graded' }))));
+      wrap.querySelector('#hero .mcq-intro').append(wrap.querySelector('.facts'));   // the stats sit under the title, so the starter fits the screen
     };
     draw(); return wrap;
   }
@@ -347,28 +354,35 @@ VIEWS.mcq = function () {
   if (!run) {   // the start page
     const pick = new Set(S.pick && S.pick.length ? S.pick : CHAPTERS.map(c => c.id));
     const bankOf = id => QUIZ.filter(q => q[0] === id).length;
+    const paint = () => {   // the selected state changes in place: no redraw, so it glides
+      const n = Math.min(S.len, CHAPTERS.filter(c => pick.has(c.id)).reduce((s, c) => s + bankOf(c.id), 0));
+      wrap.querySelectorAll('.mcq-ch').forEach((b, k) => b.setAttribute('aria-pressed', String(pick.has(CHAPTERS[k].id))));
+      wrap.querySelectorAll('.mcq-len button').forEach((b, k) => b.setAttribute('aria-checked', String([10, 20, 30][k] === S.len)));
+      const go = wrap.querySelector('.mcq-go'); if (go) { go.disabled = !n; go.textContent = `Start: ${n} questions`; }
+    };
     const draw = () => {
       const pool = CHAPTERS.filter(c => pick.has(c.id)).reduce((s, c) => s + bankOf(c.id), 0), n = Math.min(S.len, pool);
       const toggle = c => { const b = h('button', { class: 'mcq-ch', type: 'button', 'aria-pressed': String(pick.has(c.id)),
-        onclick: () => { if (pick.has(c.id) && pick.size > 1) pick.delete(c.id); else pick.add(c.id); S.pick = [...pick]; save(); draw(); } },
-        h('span', { class: 'tick', 'aria-hidden': 'true' }), h('b', { text: c.title }), h('small', { text: `${bankOf(c.id)} questions` }));
+        onclick: () => { if (pick.has(c.id) && pick.size > 1) pick.delete(c.id); else pick.add(c.id); S.pick = [...pick]; save(); paint(); } },
+        h('span', { class: 'tick', 'aria-hidden': 'true' }), h('b', { text: c.title }));
         b.querySelector('.tick').innerHTML = CHECK; return b; };
       put(wrap,
         h('div', { class: 'mcq-start', id: 'hero' },
           h('div', { class: 'mcq-intro' }, h('h1', { text: 'Test yourself' }),
-            h('p', { text: 'Questions from the course, mixed at random. Answer them in any order on one page, then see your score and the reason for every answer.' })),
+            h('p', { text: 'Mixed questions from the course, on one page.' })),
           h('div', { class: 'mcq-set' },
             h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Sessions' }), h('div', { class: 'mcq-chs', role: 'group', 'aria-label': 'Sessions' }, CHAPTERS.map(toggle))),
             h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Length' }),
-              h('div', { class: 'mcq-len', role: 'radiogroup', 'aria-label': 'Length' }, [10, 20, 30].map(x => h('button', { type: 'button', role: 'radio', 'aria-checked': String(S.len === x), onclick: () => { S.len = x; save(); draw(); } },
+              h('div', { class: 'mcq-len', role: 'radiogroup', 'aria-label': 'Length' }, [10, 20, 30].map(x => h('button', { type: 'button', role: 'radio', 'aria-checked': String(S.len === x), onclick: () => { S.len = x; save(); paint(); } },
                 h('b', { text: String(x) }), h('small', { text: `about ${Math.round(x * 0.6)} min` }))))),
             h('button', { class: 'btn primary mcq-go', type: 'button', onclick: () => {
               const ids = QUIZ.map((_, i) => i).filter(i => pick.has(QUIZ[i][0]));
-              S.mcq = { ids: shuffle(ids).slice(0, n).map(i => ({ i, order: shuffle([0, 1, 2, 3]) })), ans: {}, done: false }; save(); render(); } }, `Start: ${n} questions`))),
+              S.mcq = { ids: shuffle(ids).slice(0, Math.min(S.len, ids.length)).map(i => ({ i, order: shuffle([0, 1, 2, 3]) })), ans: {}, done: false }; save(); render(); } }, `Start: ${n} questions`))),
         h('div', { class: 'facts' },
           h('div', { class: 'fact' }, h('b', { text: S.mcqBest != null ? `${S.mcqBest}%` : '—' }), h('span', { text: 'your best score' })),
           h('div', { class: 'fact' }, h('b', { text: S.mcqLast != null ? `${S.mcqLast}%` : '—' }), h('span', { text: 'your last score' })),
           h('div', { class: 'fact' }, h('b', { text: String(S.mcqDone || 0) }), h('span', { text: 'MCQs finished' }))));
+      wrap.querySelector('#hero .mcq-intro').append(wrap.querySelector('.facts'));   // the stats sit under the title, so the starter fits the screen
     };
     draw(); return wrap;
   }
@@ -476,16 +490,15 @@ function examIntro() {
   const start = () => { S.exam = { start: Date.now(), ans: {}, phase: 'paper', topic: 'essay' }; save(); render(); };
   const stat = (v, l) => h('div', { class: 'exam-stat' }, h('b', { text: v }), h('span', { text: l }));
   const rules = [
-    tx(`${POL_EXAM.minutes / 60} hours, on your own, without documents.`, `${POL_EXAM.minutes / 60} heures, seul, sans documents.`),
-    tx('Part 1: two knowledge questions, 8 points.', 'Partie 1 : deux questions de connaissance, 8 points.'),
-    tx('Part 2: choose one topic, the essay or the case study, 12 points.', 'Partie 2 : choisissez un sujet, la dissertation ou l\'étude de cas, 12 points.'),
-    tx('The written answers are marked by the AI against key ideas. The exam is out of 20.', 'Les réponses sont corrigées par l\'IA selon des idées clés. L\'examen est noté sur 20.')];
+    tx('Part 1 · 8 points', 'Partie 1 · 8 points'),
+    tx('Part 2 · 12 points', 'Partie 2 · 12 points'),
+    tx('Marked by AI', 'Corrigé par l'IA')];
   return h('section', { class: 'exam-intro' },
     h('div', { class: 'mcq-start' },
       h('div', { class: 'mcq-intro' },
         h('h1', { text: tx('Final exam', 'Examen final') }),
-        h('p', { text: tx('The individual exam of the course, in the format of its mock exam: the same paper every time, so your exams can be compared.',
-          'L\'examen individuel du cours, dans le format de son examen blanc : le même sujet à chaque fois, pour comparer vos examens.') }),
+        h('p', { text: tx('The course exam, the same paper every time.',
+          'L\'examen du cours, le même sujet à chaque fois.') }),
         h('div', { class: 'exam-stats' }, stat(`${POL_EXAM.minutes / 60} h`, tx('no documents', 'sans documents')), stat('20', tx('points', 'points')), stat(String(past.length), tx('exams finished', 'examens terminés')))),
       h('div', { class: 'mcq-set' },
         h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: tx('Rules', 'Règles') }), h('ul', { class: 'exam-rules' }, rules.map(t => h('li', { text: t })))),

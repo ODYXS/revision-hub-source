@@ -505,6 +505,40 @@ main#app{min-height:62vh}
 /* (9 December 2026) the case sheet's own thumb starts below its rounded corners; questions clear the fixed header when jumped to */
 .fx-sheet::-webkit-scrollbar-track{margin:24px 0}
 .mq{scroll-margin-top:calc(var(--toph,110px) + 16px)}
+
+/* (9 December 2026) starters fit one screen: shorter copy, tighter cards, no scroll */
+.mcq-start{padding:clamp(18px,2.6vw,28px);gap:clamp(14px,2.4vw,24px)}
+.mcq-intro{gap:var(--sp-2)}
+.mcq-intro h1{font-size:clamp(2rem,4vw,2.9rem)}
+.mcq-intro p{font-size:.95rem;max-width:40ch}
+.mcq-set{gap:var(--sp-3)}
+.mcq-len button{padding:6px 6px}
+.mcq-len b{font-size:.98rem}
+.mcq-go{min-height:46px}
+
+/* (10 December 2026) starters: a centred title, one centred glass card, the stats as one quiet line; a selection glides */
+.mcq-start{display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(10px,1.6vw,16px);width:min(880px,100%);margin:0 auto;padding:clamp(16px,2.4vw,26px)}
+.mcq-intro{align-items:center;gap:var(--sp-2);width:100%}
+.mcq-intro h1{font-size:clamp(2.2rem,4.6vw,3.2rem)}
+.mcq-intro p{margin:0 auto;max-width:46ch;font-size:.98rem}
+.mcq-set{width:100%;gap:var(--sp-3)}
+.mcq-field{align-items:center;width:100%}
+.mcq-len,.mcq-chs{width:100%}
+.mcq-chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:var(--sp-2)}
+.mcq-ch{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:center;gap:var(--sp-2);padding:8px 10px;text-align:left}
+.mcq-ch b{font-size:.84rem;line-height:1.25}
+.mcq-ch small{grid-column:2;font-size:.72rem;white-space:nowrap}
+.mcq-ch .tick{width:18px;height:18px}
+.mcq-len button,.mcq-len small,.mcq-ch{transition:background-color var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease),color var(--dur-2) var(--ease)}
+.mcq-go{width:100%}
+.mcq-intro .facts{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);margin:0;width:100%}
+.mcq-intro .fact{display:flex;align-items:baseline;gap:6px;background:none;box-shadow:none;padding:0}
+.mcq-intro .fact b{font:600 .95rem/1 var(--f-display);color:var(--ink)}
+.mcq-intro .fact span{color:var(--muted);font-size:.8rem}
+.exam-stats{justify-content:center;gap:var(--sp-5)}
+.exam-intro .mcq-start{align-items:center}
+.exam-rules{list-style:none;padding:0;margin:0;text-align:center;display:flex;flex-direction:column;gap:var(--sp-2)}
+.exam-past{width:min(760px,100%)}
 </style>
 
 <header class="top">

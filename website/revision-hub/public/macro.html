@@ -1694,7 +1694,7 @@ body:has(section.exam) .ask-fab,body:has(section.exam) .ask-panel{display:none!i
 .exam-stat span{font-size:.82rem;color:var(--muted)}
 .exam-rules{gap:var(--sp-2);padding-left:0;list-style:none}
 .exam-rules li{position:relative;padding-left:22px}
-.exam-rules li::before{content:'';position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.exam-rules li::before{content:none}
 .exam-past{gap:var(--sp-3)}
 .exam-past h3{font-size:1rem}
 .exam-field{display:inline-flex;align-items:center;gap:var(--sp-2);max-width:100%}
@@ -1710,6 +1710,72 @@ body:has(section.exam) .ask-fab,body:has(section.exam) .ask-panel{display:none!i
 .past li{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap}
 .past li span{margin-right:auto}
 .pill.mid{color:var(--accent);background:var(--glass-hi)}
+
+/* (9 December 2026) starters fit one screen: shorter copy, tighter cards, no scroll */
+.mcq-start{padding:clamp(18px,2.6vw,28px);gap:clamp(14px,2.4vw,24px)}
+.mcq-intro{gap:var(--sp-2)}
+.mcq-intro h1{font-size:clamp(2rem,4vw,2.9rem)}
+.mcq-intro p{font-size:.95rem;max-width:40ch}
+.mcq-set{gap:var(--sp-3)}
+.mcq-len button{padding:6px 6px}
+.mcq-len b{font-size:.98rem}
+.mcq-go{min-height:46px}
+.exam-past{padding:var(--sp-3) var(--sp-4)}
+.exam-past h3{font-size:.9rem}
+.exam-past .past{display:flex;flex-wrap:wrap;gap:var(--sp-2);list-style:none;padding:0;margin:0}
+.exam-past .past li{display:flex;align-items:center;gap:var(--sp-2);padding:4px 6px 4px 12px;border-radius:var(--r-pill);background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule)}
+/* Formulas: the chapters as equal cards, the active one lit */
+.fchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:var(--sp-2)}
+.fchip{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:58px;padding:10px 14px;border:0;border-radius:var(--r-md);background:var(--card);box-shadow:var(--card-shadow);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.fchip small{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fchip b{font:600 .92rem/1.25 var(--f-display)}
+.fchip[aria-pressed="true"]{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent), var(--card-shadow)}
+/* (9 December 2026) chapter choice: two columns of compact cards, titles wrap, so the starter fits the screen */
+.mcq-chs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
+.mcq-ch{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:var(--sp-2);padding:7px 10px}
+.mcq-ch b{font-size:.86rem;line-height:1.25}
+.mcq-ch small{font-size:.72rem;white-space:nowrap;grid-column:auto}
+.mcq-ch .tick{width:18px;height:18px}
+
+/* (10 December 2026) starters: a centred title, one centred glass card, the stats as one quiet line; a selection glides */
+.mcq-start{display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(10px,1.6vw,16px);width:min(880px,100%);margin:0 auto;padding:clamp(16px,2.4vw,26px)}
+.mcq-intro{align-items:center;gap:var(--sp-2);width:100%}
+.mcq-intro h1{font-size:clamp(2.2rem,4.6vw,3.2rem)}
+.mcq-intro p{margin:0 auto;max-width:46ch;font-size:.98rem}
+.mcq-set{width:100%;gap:var(--sp-3)}
+.mcq-field{align-items:center;width:100%}
+.mcq-len,.mcq-chs{width:100%}
+.mcq-chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:var(--sp-2)}
+.mcq-ch{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:center;gap:var(--sp-2);padding:8px 10px;text-align:left}
+.mcq-ch b{font-size:.84rem;line-height:1.25}
+.mcq-ch small{grid-column:2;font-size:.72rem;white-space:nowrap}
+.mcq-ch .tick{width:18px;height:18px}
+.mcq-len button,.mcq-len small,.mcq-ch{transition:background-color var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease),color var(--dur-2) var(--ease)}
+.mcq-go{width:100%}
+.mcq-intro .facts{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);margin:0;width:100%}
+.mcq-intro .fact{display:flex;align-items:baseline;gap:6px;background:none;box-shadow:none;padding:0}
+.mcq-intro .fact b{font:600 .95rem/1 var(--f-display);color:var(--ink)}
+.mcq-intro .fact span{color:var(--muted);font-size:.8rem}
+.exam-stats{justify-content:center;gap:var(--sp-5)}
+.exam-intro .mcq-start{align-items:center}
+.exam-rules{list-style:none;padding:0;margin:0;text-align:center;display:flex;flex-direction:column;gap:var(--sp-2)}
+.exam-past{width:min(760px,100%)}
+/* (11 December 2026) rules as three boxes; the formula chapters in rows of three, All chapters across the top, a number on each */
+.exam-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2)}
+.exam-rules li{background:var(--sheet);border-radius:var(--r-md);box-shadow:inset 0 0 0 1px var(--rule);padding:12px;font-size:.88rem;line-height:1.35;display:flex;align-items:center;justify-content:center;min-height:64px}
+@media (max-width:620px){.exam-rules{grid-template-columns:1fr}}
+/* (11 December 2026) formulas: chapters in rows of three, All chapters across the top, a number on each card */
+.fchips{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3)}
+.fchip{flex-direction:row;align-items:center;gap:var(--sp-3);min-height:64px;padding:14px 16px}
+.fchip.all{grid-column:1 / -1;justify-content:center;min-height:52px;text-align:center}
+.fchip .fnum{flex:0 0 auto;font:600 1.5rem/1 var(--f-display);letter-spacing:-.03em;color:var(--accent)}
+.fchip b{font:600 .95rem/1.25 var(--f-display)}
+@media (max-width:560px){.fchips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* (11 December 2026) chapter tiles share each row, the last row stretches to the full width; the rule boxes have no bullet */
+.mcq-chs{display:flex;flex-direction:row;flex-wrap:wrap;gap:var(--sp-2)}
+.mcq-ch{flex:1 1 170px}
+.exam-rules li{list-style:none}
+.exam-rules li::before{content:none}
 </style>
 <style data-i18n>
 html.i18n-wait body{visibility:hidden}
@@ -1725,7 +1791,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="49cea9e9b984" data-parts="core,macro">
+<script data-i18n data-ver="909c208af6a7" data-parts="core,macro">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -3074,7 +3140,7 @@ VIEWS.home = function () {
   return h('section', null,
     h('div', { class: 'rh-hero wide stack', id: 'hero' },
       h('h1', { text: 'Macroeconomics' }),
-      h('p', { text: 'How economic activity is measured, what drives consumption, saving and investment, where growth comes from, and what causes inflation. Learn each chapter, then practise with MCQs, and sit the final exam in its own format with new numbers every time.' }),
+      h('p', { text: 'Learn each chapter, practise with MCQs, then sit the final exam.' }),
       h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => go('learn') }, 'Start learning'),
         h('button', { class: 'btn', type: 'button', onclick: () => go('exam') }, 'Final exam'))),
     h('div', { class: 'progress' },
@@ -3249,8 +3315,9 @@ VIEWS.formulas = function () {
   return h('section', null,
     h('div', { class: 'stack' }, h('h2', { text: 'Formulas' }),
       h('p', { class: 'muted', text: 'Every equation of the course in one place, with a line on what it means. Read the line under the equation, then check it on the example.' })),
-    h('div', { class: 'chip-row', role: 'group', 'aria-label': 'Chapters' }, [['all', 'All chapters'], ...CHAPTERS.filter(c => FORMULAS.some(g => g.ch === c.id)).map(c => [c.id, c.title])].map(([id, t]) =>   // a chapter with no equation (8) has no pill
-      h('button', { class: 'chip', type: 'button', 'aria-pressed': String(pick === id), onclick: () => { S.fchap = id; save(); render(); } }, t))),
+    h('div', { class: 'fchips', role: 'group', 'aria-label': 'Chapters' }, [['all', 'All chapters', null], ...CHAPTERS.filter(c => FORMULAS.some(g => g.ch === c.id)).map(c => [c.id, c.title, c.n])].map(([id, t, num]) =>   // a chapter with no equation (8) has no card
+      h('button', { class: id === 'all' ? 'fchip all' : 'fchip', type: 'button', 'aria-pressed': String(pick === id), onclick: () => { S.fchap = id; save(); render(); } },
+        num ? h('span', { class: 'fnum', text: String(num), 'aria-hidden': 'true' }) : null, h('b', { text: t })))),
     FORMULAS.filter(g => pick === 'all' || g.ch === pick).map(g => h('div', { class: 'stack fgroup', 'data-ch': g.ch },
       h('h3', { text: chapTitle(g.ch) }), h('div', { class: 'fgrid' }, g.items.map(card)))));
 };
@@ -3263,28 +3330,35 @@ VIEWS.mcq = function () {
   if (!run) {   // the start page
     const pick = new Set(S.pick && S.pick.length ? S.pick : CHAPTERS.map(c => c.id));
     const bankOf = id => QUIZ.filter(q => q[0] === id).length;
+    const paint = () => {   // the selected state changes in place: no redraw, so it glides
+      const n = Math.min(S.len, CHAPTERS.filter(c => pick.has(c.id)).reduce((s, c) => s + bankOf(c.id), 0));
+      wrap.querySelectorAll('.mcq-ch').forEach((b, k) => b.setAttribute('aria-pressed', String(pick.has(CHAPTERS[k].id))));
+      wrap.querySelectorAll('.mcq-len button').forEach((b, k) => b.setAttribute('aria-checked', String([10, 20, 30][k] === S.len)));
+      const go = wrap.querySelector('.mcq-go'); if (go) { go.disabled = !n; go.textContent = `Start: ${n} questions`; }
+    };
     const draw = () => {
       const pool = CHAPTERS.filter(c => pick.has(c.id)).reduce((s, c) => s + bankOf(c.id), 0), n = Math.min(S.len, pool);
       const toggle = c => { const b = h('button', { class: 'mcq-ch', type: 'button', 'aria-pressed': String(pick.has(c.id)),
-        onclick: () => { if (pick.has(c.id) && pick.size > 1) pick.delete(c.id); else pick.add(c.id); S.pick = [...pick]; save(); draw(); } },
-        h('span', { class: 'tick', 'aria-hidden': 'true' }), h('b', { text: c.title }), h('small', { text: `${bankOf(c.id)} questions` }));
+        onclick: () => { if (pick.has(c.id) && pick.size > 1) pick.delete(c.id); else pick.add(c.id); S.pick = [...pick]; save(); paint(); } },
+        h('span', { class: 'tick', 'aria-hidden': 'true' }), h('b', { text: c.title }));
         b.querySelector('.tick').innerHTML = CHECK; return b; };
       put(wrap,
         h('div', { class: 'mcq-start', id: 'hero' },
           h('div', { class: 'mcq-intro' }, h('h1', { text: 'Test yourself' }),
-            h('p', { text: 'Questions from the course, mixed at random. Answer them in any order on one page, then see your score and the reason for every answer.' })),
+            h('p', { text: 'Mixed questions from the course, on one page.' })),
           h('div', { class: 'mcq-set' },
             h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Chapters' }), h('div', { class: 'mcq-chs', role: 'group', 'aria-label': 'Chapters' }, CHAPTERS.map(toggle))),
             h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Length' }),
-              h('div', { class: 'mcq-len', role: 'radiogroup', 'aria-label': 'Length' }, [10, 20, 30].map(x => h('button', { type: 'button', role: 'radio', 'aria-checked': String(S.len === x), onclick: () => { S.len = x; save(); draw(); } },
+              h('div', { class: 'mcq-len', role: 'radiogroup', 'aria-label': 'Length' }, [10, 20, 30].map(x => h('button', { type: 'button', role: 'radio', 'aria-checked': String(S.len === x), onclick: () => { S.len = x; save(); paint(); } },
                 h('b', { text: String(x) }), h('small', { text: `about ${Math.round(x * 0.6)} min` }))))),
             h('button', { class: 'btn primary mcq-go', type: 'button', onclick: () => {
               const ids = QUIZ.map((_, i) => i).filter(i => pick.has(QUIZ[i][0]));
-              S.mcq = { ids: shuffle(ids).slice(0, n).map(i => ({ i, order: shuffle([0, 1, 2, 3]) })), ans: {}, done: false }; save(); render(); } }, `Start: ${n} questions`))),
+              S.mcq = { ids: shuffle(ids).slice(0, Math.min(S.len, ids.length)).map(i => ({ i, order: shuffle([0, 1, 2, 3]) })), ans: {}, done: false }; save(); render(); } }, `Start: ${n} questions`))),
         h('div', { class: 'facts' },
           h('div', { class: 'fact' }, h('b', { text: S.mcqBest != null ? `${S.mcqBest}%` : '—' }), h('span', { text: 'your best score' })),
           h('div', { class: 'fact' }, h('b', { text: S.mcqLast != null ? `${S.mcqLast}%` : '—' }), h('span', { text: 'your last score' })),
           h('div', { class: 'fact' }, h('b', { text: String(S.mcqDone || 0) }), h('span', { text: 'MCQs finished' }))));
+      wrap.querySelector('#hero .mcq-intro').append(wrap.querySelector('.facts'));   // the stats sit under the title, so the starter fits the screen
     };
     draw(); return wrap;
   }
@@ -3348,11 +3422,9 @@ const examLang = () => (window.UI_LANG === 'fr' ? 'fr' : 'en');
 const examDate = t => new Date(t).toLocaleDateString(tx('en-GB', 'fr-FR'), { day: 'numeric', month: 'short', year: 'numeric' });
 const clockText = ms => { const s = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(s / 60); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
 const examRules = () => [
-  tx('2 hours. The timer starts when you press Start, and the paper is handed in at 0:00.', '2 heures. Le chronomètre démarre au bouton Commencer, et l\'épreuve est rendue à 0:00.'),
-  tx('No documents and no appendix.', 'Aucun document et aucune annexe.'),
-  tx('Non-programmable calculator (one of the 4 models approved by EDHEC).', 'Calculatrice non programmable (l\'un des 4 modèles approuvés par l\'EDHEC).'),
-  tx('Marked out of 20: Part 1 (exercises) 12 points, Part 2 (essay) 8 points.', 'Noté sur 20 : partie 1 (exercices) 12 points, partie 2 (dissertation) 8 points.'),
-  tx('The written answers are marked by the AI against key ideas; the figures are checked to two decimal places.', 'Les réponses écrites sont corrigées par l\'IA selon des idées clés ; les chiffres sont vérifiés à deux décimales.')];
+  tx('Part 1 · 12 points', 'Partie 1 · 12 points'),
+  tx('Part 2 · 8 points', 'Partie 2 · 8 points'),
+  tx('Non-programmable calculator', 'Calculatrice non programmable')];
 
 // the marks of a paper: each item's points, and the totals out of 12 (Part 1) and 8 (Part 2)
 function scoreOf(run, items) {
@@ -3380,8 +3452,8 @@ function examIntro() {
     h('div', { class: 'mcq-start' },
       h('div', { class: 'mcq-intro' },
         h('h1', { text: tx('Final exam', 'Examen final') }),
-        h('p', { text: tx('The course\'s final exam in its own format: new numbers and a new essay topic every time.',
-          'L\'examen final du cours, dans son format : de nouveaux chiffres et un nouveau sujet de dissertation à chaque fois.') }),
+        h('p', { text: tx('New numbers and a new essay topic each time.',
+          'L\'examen final : de nouveaux chiffres et un nouveau sujet à chaque fois.') }),
         h('div', { class: 'exam-stats' }, stat('2 h', tx('no documents', 'sans documents')), stat('20', tx('points', 'points')), stat(String(past.length), tx('exams finished', 'examens terminés')))),
       h('div', { class: 'mcq-set' },
         h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: tx('Rules', 'Règles') }),

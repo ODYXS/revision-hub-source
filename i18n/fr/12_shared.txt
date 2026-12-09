@@ -104,3 +104,13 @@ Voice||Voix
 Man||Homme
 Woman||Femme
 The audio could not be loaded. Try again later.||L'audio n'a pas pu être chargé. Réessaie plus tard.
+A new made-up company each time. Pick a difficulty.||Une nouvelle entreprise fictive à chaque fois. Choisis une difficulté.
+simplest||le plus simple
+mixed||mixte
+harder||plus difficile
+full exam||examen complet
+A new company each time: a case sheet, one question beside each.||Une nouvelle entreprise à chaque fois : une feuille de cas, une question à côté de chaque ligne.
+The course in chapters, in the order you need them. Slide with the arrows or a swipe.||Le cours en chapitres, dans l'ordre utile. Glisse avec les flèches ou un balayage.
+Answer in your own words. An AI grades the key ideas, out of 10.||Réponds avec tes mots. Une IA note les idées clés, sur 10.
+Mixed questions from the course, on one page.||Des questions du cours mélangées, sur une seule page.
+Learn each chapter, practise with MCQs, then sit the final exam.||Étudie chaque chapitre, entraîne-toi avec les QCM, puis passe l'examen final.

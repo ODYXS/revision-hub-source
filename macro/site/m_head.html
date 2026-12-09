@@ -246,7 +246,7 @@ body:has(section.exam) .ask-fab,body:has(section.exam) .ask-panel{display:none!i
 .exam-stat span{font-size:.82rem;color:var(--muted)}
 .exam-rules{gap:var(--sp-2);padding-left:0;list-style:none}
 .exam-rules li{position:relative;padding-left:22px}
-.exam-rules li::before{content:'';position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.exam-rules li::before{content:none}
 .exam-past{gap:var(--sp-3)}
 .exam-past h3{font-size:1rem}
 .exam-field{display:inline-flex;align-items:center;gap:var(--sp-2);max-width:100%}
@@ -262,6 +262,72 @@ body:has(section.exam) .ask-fab,body:has(section.exam) .ask-panel{display:none!i
 .past li{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap}
 .past li span{margin-right:auto}
 .pill.mid{color:var(--accent);background:var(--glass-hi)}
+
+/* (9 December 2026) starters fit one screen: shorter copy, tighter cards, no scroll */
+.mcq-start{padding:clamp(18px,2.6vw,28px);gap:clamp(14px,2.4vw,24px)}
+.mcq-intro{gap:var(--sp-2)}
+.mcq-intro h1{font-size:clamp(2rem,4vw,2.9rem)}
+.mcq-intro p{font-size:.95rem;max-width:40ch}
+.mcq-set{gap:var(--sp-3)}
+.mcq-len button{padding:6px 6px}
+.mcq-len b{font-size:.98rem}
+.mcq-go{min-height:46px}
+.exam-past{padding:var(--sp-3) var(--sp-4)}
+.exam-past h3{font-size:.9rem}
+.exam-past .past{display:flex;flex-wrap:wrap;gap:var(--sp-2);list-style:none;padding:0;margin:0}
+.exam-past .past li{display:flex;align-items:center;gap:var(--sp-2);padding:4px 6px 4px 12px;border-radius:var(--r-pill);background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule)}
+/* Formulas: the chapters as equal cards, the active one lit */
+.fchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:var(--sp-2)}
+.fchip{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:58px;padding:10px 14px;border:0;border-radius:var(--r-md);background:var(--card);box-shadow:var(--card-shadow);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.fchip small{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fchip b{font:600 .92rem/1.25 var(--f-display)}
+.fchip[aria-pressed="true"]{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent), var(--card-shadow)}
+/* (9 December 2026) chapter choice: two columns of compact cards, titles wrap, so the starter fits the screen */
+.mcq-chs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
+.mcq-ch{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:var(--sp-2);padding:7px 10px}
+.mcq-ch b{font-size:.86rem;line-height:1.25}
+.mcq-ch small{font-size:.72rem;white-space:nowrap;grid-column:auto}
+.mcq-ch .tick{width:18px;height:18px}
+
+/* (10 December 2026) starters: a centred title, one centred glass card, the stats as one quiet line; a selection glides */
+.mcq-start{display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(10px,1.6vw,16px);width:min(880px,100%);margin:0 auto;padding:clamp(16px,2.4vw,26px)}
+.mcq-intro{align-items:center;gap:var(--sp-2);width:100%}
+.mcq-intro h1{font-size:clamp(2.2rem,4.6vw,3.2rem)}
+.mcq-intro p{margin:0 auto;max-width:46ch;font-size:.98rem}
+.mcq-set{width:100%;gap:var(--sp-3)}
+.mcq-field{align-items:center;width:100%}
+.mcq-len,.mcq-chs{width:100%}
+.mcq-chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:var(--sp-2)}
+.mcq-ch{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:center;gap:var(--sp-2);padding:8px 10px;text-align:left}
+.mcq-ch b{font-size:.84rem;line-height:1.25}
+.mcq-ch small{grid-column:2;font-size:.72rem;white-space:nowrap}
+.mcq-ch .tick{width:18px;height:18px}
+.mcq-len button,.mcq-len small,.mcq-ch{transition:background-color var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease),color var(--dur-2) var(--ease)}
+.mcq-go{width:100%}
+.mcq-intro .facts{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);margin:0;width:100%}
+.mcq-intro .fact{display:flex;align-items:baseline;gap:6px;background:none;box-shadow:none;padding:0}
+.mcq-intro .fact b{font:600 .95rem/1 var(--f-display);color:var(--ink)}
+.mcq-intro .fact span{color:var(--muted);font-size:.8rem}
+.exam-stats{justify-content:center;gap:var(--sp-5)}
+.exam-intro .mcq-start{align-items:center}
+.exam-rules{list-style:none;padding:0;margin:0;text-align:center;display:flex;flex-direction:column;gap:var(--sp-2)}
+.exam-past{width:min(760px,100%)}
+/* (11 December 2026) rules as three boxes; the formula chapters in rows of three, All chapters across the top, a number on each */
+.exam-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2)}
+.exam-rules li{background:var(--sheet);border-radius:var(--r-md);box-shadow:inset 0 0 0 1px var(--rule);padding:12px;font-size:.88rem;line-height:1.35;display:flex;align-items:center;justify-content:center;min-height:64px}
+@media (max-width:620px){.exam-rules{grid-template-columns:1fr}}
+/* (11 December 2026) formulas: chapters in rows of three, All chapters across the top, a number on each card */
+.fchips{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3)}
+.fchip{flex-direction:row;align-items:center;gap:var(--sp-3);min-height:64px;padding:14px 16px}
+.fchip.all{grid-column:1 / -1;justify-content:center;min-height:52px;text-align:center}
+.fchip .fnum{flex:0 0 auto;font:600 1.5rem/1 var(--f-display);letter-spacing:-.03em;color:var(--accent)}
+.fchip b{font:600 .95rem/1.25 var(--f-display)}
+@media (max-width:560px){.fchips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* (11 December 2026) chapter tiles share each row, the last row stretches to the full width; the rule boxes have no bullet */
+.mcq-chs{display:flex;flex-direction:row;flex-wrap:wrap;gap:var(--sp-2)}
+.mcq-ch{flex:1 1 170px}
+.exam-rules li{list-style:none}
+.exam-rules li::before{content:none}
 </style>
 <header class="top">
   <div class="rh-top lg">

@@ -1953,6 +1953,40 @@ main#app{min-height:62vh}
 /* (9 December 2026) the case sheet's own thumb starts below its rounded corners; questions clear the fixed header when jumped to */
 .fx-sheet::-webkit-scrollbar-track{margin:24px 0}
 .mq{scroll-margin-top:calc(var(--toph,110px) + 16px)}
+
+/* (9 December 2026) starters fit one screen: shorter copy, tighter cards, no scroll */
+.mcq-start{padding:clamp(18px,2.6vw,28px);gap:clamp(14px,2.4vw,24px)}
+.mcq-intro{gap:var(--sp-2)}
+.mcq-intro h1{font-size:clamp(2rem,4vw,2.9rem)}
+.mcq-intro p{font-size:.95rem;max-width:40ch}
+.mcq-set{gap:var(--sp-3)}
+.mcq-len button{padding:6px 6px}
+.mcq-len b{font-size:.98rem}
+.mcq-go{min-height:46px}
+
+/* (10 December 2026) starters: a centred title, one centred glass card, the stats as one quiet line; a selection glides */
+.mcq-start{display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(10px,1.6vw,16px);width:min(880px,100%);margin:0 auto;padding:clamp(16px,2.4vw,26px)}
+.mcq-intro{align-items:center;gap:var(--sp-2);width:100%}
+.mcq-intro h1{font-size:clamp(2.2rem,4.6vw,3.2rem)}
+.mcq-intro p{margin:0 auto;max-width:46ch;font-size:.98rem}
+.mcq-set{width:100%;gap:var(--sp-3)}
+.mcq-field{align-items:center;width:100%}
+.mcq-len,.mcq-chs{width:100%}
+.mcq-chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:var(--sp-2)}
+.mcq-ch{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:center;gap:var(--sp-2);padding:8px 10px;text-align:left}
+.mcq-ch b{font-size:.84rem;line-height:1.25}
+.mcq-ch small{grid-column:2;font-size:.72rem;white-space:nowrap}
+.mcq-ch .tick{width:18px;height:18px}
+.mcq-len button,.mcq-len small,.mcq-ch{transition:background-color var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease),color var(--dur-2) var(--ease)}
+.mcq-go{width:100%}
+.mcq-intro .facts{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);margin:0;width:100%}
+.mcq-intro .fact{display:flex;align-items:baseline;gap:6px;background:none;box-shadow:none;padding:0}
+.mcq-intro .fact b{font:600 .95rem/1 var(--f-display);color:var(--ink)}
+.mcq-intro .fact span{color:var(--muted);font-size:.8rem}
+.exam-stats{justify-content:center;gap:var(--sp-5)}
+.exam-intro .mcq-start{align-items:center}
+.exam-rules{list-style:none;padding:0;margin:0;text-align:center;display:flex;flex-direction:column;gap:var(--sp-2)}
+.exam-past{width:min(760px,100%)}
 </style>
 
 <style data-i18n>
@@ -1969,7 +2003,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="49cea9e9b984" data-parts="core,fa">
+<script data-i18n data-ver="909c208af6a7" data-parts="core,fa">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -2865,8 +2899,7 @@ VIEWS.learn = function () {
   const sec = s => h('article', { class: 'sheet lsec' }, h('h3', { text: s.t }), s.b.map(block));
   const i = CHAPTERS.indexOf(c);
   return h('section', null,
-    h('div', { class: 'stack' }, h('h2', { text: 'Learn the framework' }),
-      h('p', { class: 'muted', text: 'Everything the course relies on, in chapters, in the order you need them: the equation and the rules first, then the transactions, then the year-end and the statements. Slide between the chapters with the arrows, a drag or a sideways swipe.' })),
+    h('div', { class: 'stack' }, h('h2', { text: 'Learn the framework' })),
     nav,
     h('div', { class: 'stack' }, RH.voice.mount('fa', c.id), h('h2', { text: c.title }), h('p', { class: 'muted', text: c.key })),
     c.sections.map(sec),
@@ -3354,7 +3387,7 @@ VIEWS.mcq = function () {
   window.addEventListener('resize', setTop);
   cleanup.push(() => { clearInterval(timer); window.removeEventListener('resize', setTop); save(); });
   // the main page: a difficulty slider and Start (like the full cases); the exam begins after Start
-  const MCQ_LV = [1, 2, 3, 4], MCQ_HINT = ['no prepayment, no unearned revenue', 'mixed events', 'prepaid and unearned revenue, half payment', 'everything, with equipment on account'];
+  const MCQ_LV = [1, 2, 3, 4], MCQ_HINT = ['simplest', 'mixed', 'harder', 'full exam'];
   function starter() {
     clearInterval(timer);
     let pick = S.mcqLevel || 2;
@@ -3363,7 +3396,7 @@ VIEWS.mcq = function () {
       h('b', { text: FX_LEVELS[l] }), h('small', { text: MCQ_HINT[k] }))));
     wrap.replaceChildren(h('div', { class: 'mcq-start', id: 'hero' },
       h('div', { class: 'mcq-intro' }, h('h1', { text: 'MCQ' }),
-        h('p', { text: 'A new company each time, its transactions on the case sheet and one question beside each. No score while you answer: Submit gives the mark, the corrections and the full solution.' })),
+        h('p', { text: 'A new company each time: a case sheet, one question beside each.' })),
       h('div', { class: 'mcq-set' },
         h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Difficulty' }), radios),
         h('button', { class: 'btn primary mcq-go', type: 'button', onclick: () => begin(pick) }, 'Start the MCQ'))));
@@ -3845,7 +3878,7 @@ VIEWS.full = function () {
       h('b', { text: FX_LEVELS[l] }), h('small', { text: `about ${mins[k]} min` }))));
     wrap.replaceChildren(h('div', { class: 'mcq-start', id: 'hero' },
       h('div', { class: 'mcq-intro' }, h('h1', { text: 'Full cases' }),
-        h('p', { text: 'A new made-up company every time: its transactions, then its income statement and balance sheet. Pick a difficulty and start the case. Every entry is scored and corrected at once.' })),
+        h('p', { text: 'A new made-up company each time. Pick a difficulty.' })),
       h('div', { class: 'mcq-set' },
         h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Difficulty' }), radios),
         h('button', { class: 'btn primary mcq-go', type: 'button', onclick: () => newCase(pick) }, 'Start the case'))));

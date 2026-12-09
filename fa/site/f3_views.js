@@ -312,8 +312,7 @@ VIEWS.learn = function () {
   const sec = s => h('article', { class: 'sheet lsec' }, h('h3', { text: s.t }), s.b.map(block));
   const i = CHAPTERS.indexOf(c);
   return h('section', null,
-    h('div', { class: 'stack' }, h('h2', { text: 'Learn the framework' }),
-      h('p', { class: 'muted', text: 'Everything the course relies on, in chapters, in the order you need them: the equation and the rules first, then the transactions, then the year-end and the statements. Slide between the chapters with the arrows, a drag or a sideways swipe.' })),
+    h('div', { class: 'stack' }, h('h2', { text: 'Learn the framework' })),
     nav,
     h('div', { class: 'stack' }, RH.voice.mount('fa', c.id), h('h2', { text: c.title }), h('p', { class: 'muted', text: c.key })),
     c.sections.map(sec),
@@ -801,7 +800,7 @@ VIEWS.mcq = function () {
   window.addEventListener('resize', setTop);
   cleanup.push(() => { clearInterval(timer); window.removeEventListener('resize', setTop); save(); });
   // the main page: a difficulty slider and Start (like the full cases); the exam begins after Start
-  const MCQ_LV = [1, 2, 3, 4], MCQ_HINT = ['no prepayment, no unearned revenue', 'mixed events', 'prepaid and unearned revenue, half payment', 'everything, with equipment on account'];
+  const MCQ_LV = [1, 2, 3, 4], MCQ_HINT = ['simplest', 'mixed', 'harder', 'full exam'];
   function starter() {
     clearInterval(timer);
     let pick = S.mcqLevel || 2;
@@ -810,7 +809,7 @@ VIEWS.mcq = function () {
       h('b', { text: FX_LEVELS[l] }), h('small', { text: MCQ_HINT[k] }))));
     wrap.replaceChildren(h('div', { class: 'mcq-start', id: 'hero' },
       h('div', { class: 'mcq-intro' }, h('h1', { text: 'MCQ' }),
-        h('p', { text: 'A new company each time, its transactions on the case sheet and one question beside each. No score while you answer: Submit gives the mark, the corrections and the full solution.' })),
+        h('p', { text: 'A new company each time: a case sheet, one question beside each.' })),
       h('div', { class: 'mcq-set' },
         h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Difficulty' }), radios),
         h('button', { class: 'btn primary mcq-go', type: 'button', onclick: () => begin(pick) }, 'Start the MCQ'))));

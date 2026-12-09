@@ -81,7 +81,7 @@ VIEWS.full = function () {
       h('b', { text: FX_LEVELS[l] }), h('small', { text: `about ${mins[k]} min` }))));
     wrap.replaceChildren(h('div', { class: 'mcq-start', id: 'hero' },
       h('div', { class: 'mcq-intro' }, h('h1', { text: 'Full cases' }),
-        h('p', { text: 'A new made-up company every time: its transactions, then its income statement and balance sheet. Pick a difficulty and start the case. Every entry is scored and corrected at once.' })),
+        h('p', { text: 'A new made-up company each time. Pick a difficulty.' })),
       h('div', { class: 'mcq-set' },
         h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Difficulty' }), radios),
         h('button', { class: 'btn primary mcq-go', type: 'button', onclick: () => newCase(pick) }, 'Start the case'))));
