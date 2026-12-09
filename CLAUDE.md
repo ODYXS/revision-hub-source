@@ -1,6 +1,6 @@
 # Revision Hub: project guide for Claude Code
 
-These are free revision websites for the EDHEC BBA1 courses, made by Zadig Colin for his classmates. Malo maintains them. Grok, a SpaceXAI product, participated in the construction of the website.
+These are free revision websites for the EDHEC BBA1 courses, made by Zadig Colin for his classmates. Malo maintains them. Claude IA made the main building of the website. Grok, a SpaceXAI product, participated in the construction of the website.
 
 - **Live site:** **https://revision-hub.fr/**, the site's own domain (bought by the user at IONOS on 1 November 2026, its DNS
   on Cloudflare, attached to the Pages project as a custom domain; live since 2 November; `www.revision-hub.fr` to be added
