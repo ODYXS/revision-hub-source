@@ -84,13 +84,5 @@ html.rh .ask-form textarea{background:var(--solid);border-color:var(--hair)}
 html.rh .ask-form textarea:focus{outline-color:var(--ink)}
 html.rh .ask-send{border-radius:var(--r-pill);padding:10px 16px;background:var(--accent-fill);color:#fff;font-family:var(--f-display);font-weight:600}
 @media (max-width:600px){html.rh .ask-fab{padding:13px}html.rh .ask-panel{border-radius:0;box-shadow:none;background:var(--room);-webkit-backdrop-filter:none;backdrop-filter:none}}
-/* opening: the panel grows out of the button in the bottom-left corner; closing shrinks it back */
-html.rh .ask-panel{transform-origin:28px calc(100% - 24px)}
-html.rh .ask-panel:not([hidden]){animation:ask-grow var(--dur-2) var(--soft-spring)}
-html.rh .ask-panel.ask-closing{animation:ask-shrink var(--dur-2) cubic-bezier(.5,0,.75,.35) forwards;pointer-events:none;will-change:transform,opacity}
-html.rh .ask-fab.ask-back{animation:ask-fab-in var(--dur-2) var(--soft-spring)}
-@keyframes ask-grow{from{opacity:0;transform:translateY(18px) scale(.3)}60%{opacity:1}}
-/* closing: the panel speeds up into the button (the reverse of opening) and fades in its last stretch */
-@keyframes ask-shrink{55%{opacity:1}to{opacity:0;transform:translateY(16px) scale(.24)}}
-@keyframes ask-fab-in{from{opacity:0;transform:scale(.7)}}
-@media (prefers-reduced-motion:reduce){html.rh .ask-fab::before{animation:none}html.rh .ask-fab{transition:none}html.rh .ask-panel:not([hidden]),html.rh .ask-panel.ask-closing,html.rh .ask-fab.ask-back{animation:none}}
+/* opening and closing: the morph is in ask_client.js (a clip from the button's box to the panel's, as the cookie surface) */
+@media (prefers-reduced-motion:reduce){html.rh .ask-fab::before{animation:none}html.rh .ask-fab{transition:none}}

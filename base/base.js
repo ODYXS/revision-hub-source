@@ -35,8 +35,8 @@
     addEventListener('pageshow', e => { if (e.persisted && root.dataset.mood !== mood()) apply(mood()); });
   }
 
-  const MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
-  const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  const MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486C20.8912 14.2221 20.2966 15.894 19.273 17.2994C18.2494 18.7048 16.8406 19.7837 15.217 20.4055C13.5933 21.0274 11.8243 21.1656 10.1237 20.8035C8.42318 20.4414 6.86392 19.5945 5.63442 18.3651C4.40493 17.1358 3.55785 15.5766 3.19558 13.8761C2.83331 12.1756 2.97136 10.4065 3.59304 8.78279C4.21472 7.15906 5.29342 5.75016 6.69874 4.72641C8.10406 3.70265 9.77583 3.10788 11.512 3.01397C11.917 2.99197 12.129 3.47397 11.914 3.81697C11.1949 4.96753 10.8869 6.32784 11.0405 7.67592C11.194 9.024 11.7999 10.2803 12.7593 11.2396C13.7187 12.199 14.9749 12.805 16.323 12.9585C17.6711 13.112 19.0314 12.8041 20.182 12.085C20.526 11.87 21.007 12.081 20.985 12.486Z"/></svg>';
+  const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2V4M12 20V22M4.93005 4.93018L6.34005 6.34018M17.66 17.6602L19.07 19.0702M2 12H4M20 12H22M6.34005 17.6602L4.93005 19.0702M19.07 4.93018L17.66 6.34018M16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z"/></svg>';
   function mountThemeControl(host) {
     const seg = document.createElement('div');
     seg.className = 'seg mode'; seg.setAttribute('role', 'radiogroup'); seg.setAttribute('aria-label', 'Theme');
@@ -78,6 +78,28 @@
     addEventListener('rh:theme', sync); sync();
     host.append(seg);
     return seg;
+  }
+
+  // Full screen: a glass button in the top bar, left of English / French. It asks the browser for the whole screen (the
+  // Fullscreen API) and is not shown where that API is missing (iPhone Safari).
+  const FULL_IN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  const FULL_OUT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+  function mountFullscreenControl(host) {
+    if (!document.fullscreenEnabled) return null;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'rh-full';
+    const sync = () => {
+      const on = !!document.fullscreenElement;
+      b.innerHTML = on ? FULL_OUT : FULL_IN;
+      b.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen'); b.title = on ? 'Exit full screen' : 'Full screen';
+    };
+    b.addEventListener('click', () => {
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      else document.documentElement.requestFullscreen().catch(() => {});
+    });
+    document.addEventListener('fullscreenchange', sync); sync();
+    host.append(b);
+    return b;
   }
 
   // English / French: the same pill as Night / Day. The choice is saved (ui-lang) and the page reloads in that language
@@ -326,7 +348,7 @@
   function shell({ course, hub, color, legacyTheme, hero }) {
     theme.seed(legacyTheme);
     const tabs = document.getElementById('tabs'), host = document.getElementById('themeHost'), app = document.getElementById('app');
-    if (host) { mountLangControl(host); mountThemeControl(host); }
+    if (host) { mountFullscreenControl(host); mountLangControl(host); mountThemeControl(host); }
     const jelly = tabs && bubble(tabs);
     if (tabs) scrollFades(tabs);
     if (window.rhUnveil && document.fonts) Promise.all(['400 16px "Geist"', '600 16px "Geist"', '700 16px "Geist"'].map(f => document.fonts.load(f))).catch(() => {})
@@ -337,7 +359,7 @@
       foot.className = 'rh-foot';
       foot.innerHTML = '<p>A student project to help with revision. Not an official EDHEC website.</p>'
         + '<p>© ' + new Date().getFullYear() + ' Zadig Colin. All rights reserved.</p>'
-        + '<a class="pill lg rh-legal" href="./#legal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg><span>Legal information</span></a>';
+        + '<a class="pill lg rh-legal" href="./#legal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6C5.46957 2 4.96086 2.21072 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8M14 2C14.3166 1.99949 14.6301 2.06161 14.9225 2.18277C15.215 2.30394 15.4806 2.48176 15.704 2.706L19.292 6.294C19.5168 6.51751 19.6952 6.78335 19.8167 7.07616C19.9382 7.36898 20.0005 7.68297 20 8M14 2V7C14 7.26522 14.1054 7.51957 14.2929 7.70711C14.4804 7.89464 14.7348 8 15 8L20 8M10 9H8M16 13H8M16 17H8"/></svg><span>Legal information</span></a>';
       app.after(foot);
     }
     // All courses and Legal information leave with the page transition
@@ -381,5 +403,56 @@
   const beat = () => { if (document.visibilityState === 'visible') fetch('/api/presence', { method: 'POST', keepalive: true }).catch(() => {}); };
   beat(); setInterval(beat, 60000); document.addEventListener('visibilitychange', beat);
 
-  window.RH = { theme, mountThemeControl, mountLangControl, bubble, scrollFades, go, arrival, shell, pick, reduced };
+  // Page scrollbar (asked 10 December 2026): a glass thumb drawn over the page, so it can grow smoothly under the pointer (a
+  // native bar cannot animate its size). Mouse and pen only: touch keeps the system bar. The native bar of the page is hidden
+  // (html.rh-sb, base.css); scrolling panels keep theirs. Dragging the thumb or clicking the track scrolls.
+  if (isRh && matchMedia('(pointer: fine)').matches) {
+    const mount = () => {
+      const track = document.createElement('div'), thumb = document.createElement('div');
+      track.className = 'rh-sb-track'; thumb.className = 'rh-sb-thumb'; track.setAttribute('aria-hidden', 'true');
+      track.append(thumb); document.body.append(track);
+      root.classList.add('rh-sb');
+      let h = 0, top = 0, raf = 0, drag = null;
+      const room = () => Math.max(0, document.documentElement.scrollHeight - innerHeight);
+      const paint = () => {
+        raf = 0;
+        const m = room();
+        track.hidden = m <= 1;
+        if (track.hidden) return;
+        h = Math.max(44, innerHeight * innerHeight / document.documentElement.scrollHeight);
+        top = (scrollY / m) * (innerHeight - h);
+        thumb.style.height = h + 'px'; thumb.style.transform = `translateY(${top}px)`;
+      };
+      const queue = () => { if (!raf) raf = requestAnimationFrame(paint); };
+      // when the page itself changes (a view or a section, the window resized, the content grows or shrinks) the thumb glides
+      // to its new size and place instead of jumping; while the user scrolls it follows at once
+      let gt = 0, lastRoom = room();
+      const glide = () => { track.classList.add('rh-sb-glide'); clearTimeout(gt); gt = setTimeout(() => track.classList.remove('rh-sb-glide'), 900); };
+      addEventListener('hashchange', glide);
+      addEventListener('resize', glide);
+      new ResizeObserver(() => { if (Math.abs(room() - lastRoom) > 2) glide(); lastRoom = room(); queue(); }).observe(document.body);
+      addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue);
+      thumb.addEventListener('pointerdown', e => {
+        if (e.button) return;
+        e.preventDefault(); thumb.setPointerCapture(e.pointerId); thumb.classList.add('rh-sb-drag');
+        drag = { y: e.clientY, s: scrollY, top, h };
+      });
+      thumb.addEventListener('pointermove', e => {
+        if (!drag) return;
+        const span = innerHeight - drag.h;
+        if (span > 0) scrollTo(0, drag.s + (e.clientY - drag.y) * (room() / span));
+      });
+      const endDrag = () => { drag = null; thumb.classList.remove('rh-sb-drag'); };
+      thumb.addEventListener('pointerup', endDrag); thumb.addEventListener('pointercancel', endDrag);
+      track.addEventListener('pointerdown', e => {   // a press on the track, off the thumb, pages towards it
+        if (e.button || e.target === thumb) return;
+        const y = e.clientY, back = y < top;
+        scrollBy({ top: back ? -innerHeight * 0.9 : innerHeight * 0.9, behavior: reduced ? 'auto' : 'smooth' });
+      });
+      paint();
+    };
+    if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+  }
+
+  window.RH = { theme, mountThemeControl, mountLangControl, mountFullscreenControl, bubble, scrollFades, go, arrival, shell, pick, reduced };
 })();

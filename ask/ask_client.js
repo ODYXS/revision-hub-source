@@ -97,19 +97,50 @@
     showLeft();
   }
   function bubble(cls, html, text) { const b = el('div', { class: 'ask-msg ' + cls, dir: 'auto' }); if (html != null) b.innerHTML = html; else b.textContent = text; log.append(b); scroll(); return b; }
-  function open() { back = document.activeElement; panel.hidden = false; fab.hidden = true; document.documentElement.classList.add('ask-lock'); if (!log.childElementCount) intro(); showLeft(); setTimeout(() => ta.focus(), 30); track('ask-open', 'Ask AI: opened'); }
-  function shut() {
-    const done = () => { panel.classList.remove('ask-closing'); panel.hidden = true; fab.hidden = false; document.documentElement.classList.remove('ask-lock'); (back && back.focus ? back : fab).focus(); };
-    // the panel shrinks back into the button first, where an animation runs (the redesigned pages); otherwise it just closes.
-    // The button eases back in while the panel is still shrinking, so one hands over to the other.
-    if (panel.classList.contains('ask-closing')) return;
-    panel.classList.add('ask-closing');
-    const a = panel.getAnimations().find(x => x.animationName === 'ask-shrink');
-    if (!a) { done(); return; }
-    setTimeout(() => { fab.hidden = false; fab.classList.remove('ask-back'); void fab.offsetWidth; fab.classList.add('ask-back'); }, a.effect.getTiming().duration * 0.55);
-    a.finished.then(done, done);
+  /* The morph (as the cookie surface, base/cookies.js): one glass shape that changes size. The panel's box animates from the
+     button's box to its own (left, top, width, height, radius and colour), on the spring; its content rises from a short blur,
+     and the button's content leaves at once. Closing runs it back into the button, which fades in as the panel lands.
+     Reduced motion: no morph. */
+  let closing = false;
+  const token = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const ms = name => parseFloat(token(name)) * 1000;
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const boxOf = n => {
+    const b = n.getBoundingClientRect(), cs = getComputedStyle(n);
+    const r = Math.min(parseFloat(cs.borderTopLeftRadius) || 0, b.height / 2);   // the button's pill radius is capped to half its height
+    return { left: b.left, top: b.top, width: b.width, height: b.height, r, bg: cs.backgroundColor };
+  };
+  const frame = f => ({ left: f.left + 'px', top: f.top + 'px', width: f.width + 'px', height: f.height + 'px', borderRadius: f.r + 'px', backgroundColor: f.bg });
+  // the panel's content keeps the panel's final width while the box is smaller (as the cookie face): it is clipped, not reflowed
+  const keepWidth = w => [...panel.children].forEach(c => { c.style.width = w ? w + 'px' : ''; });
+  function open() {
+    if (!panel.hidden || closing) return;
+    back = document.activeElement;
+    const from = boxOf(fab);
+    panel.hidden = false; fab.hidden = true; document.documentElement.classList.add('ask-lock');
+    if (!log.childElementCount) intro(); showLeft();
+    if (!calm()) {
+      const to = boxOf(panel);
+      keepWidth(to.width);
+      panel.animate([frame(from), frame(to)], { duration: ms('--dur-3'), easing: token('--spring') }).finished.then(() => keepWidth(0), () => keepWidth(0));
+      [...panel.children].forEach(c => c.animate([{ opacity: 0, transform: 'translateY(10px)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],
+        { duration: ms('--dur-2'), delay: 140, easing: token('--ease'), fill: 'backwards' }));
+    }
+    setTimeout(() => ta.focus(), 30); track('ask-open', 'Ask AI: opened');
   }
-  fab.addEventListener('animationend', e => { if (e.animationName === 'ask-fab-in') fab.classList.remove('ask-back'); });
+  function shut() {
+    if (panel.hidden || closing) return;
+    closing = true; panel.style.pointerEvents = 'none';
+    const finish = () => { closing = false; panel.hidden = true; panel.style.pointerEvents = ''; fab.hidden = false; document.documentElement.classList.remove('ask-lock'); (back && back.focus ? back : fab).focus(); };
+    if (calm()) { finish(); return; }
+    const from = boxOf(panel);
+    keepWidth(from.width);
+    fab.hidden = false;   // shown behind the panel (measured once shown), so it can land where the panel lands
+    const to = boxOf(fab);
+    fab.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms('--dur-2') * 0.6, delay: ms('--dur-2') * 0.5, fill: 'backwards' });
+    [...panel.children].forEach(c => c.animate([{ opacity: 1, filter: 'blur(0)' }, { opacity: 0, filter: 'blur(6px)', transform: 'translateY(10px)' }], { duration: ms('--dur-1'), easing: token('--ease') }));
+    panel.animate([frame(from), frame(to)], { duration: ms('--dur-2'), easing: token('--glide') }).finished.then(() => { keepWidth(0); finish(); }, () => { keepWidth(0); finish(); });
+  }
   fab.addEventListener('click', open); close.addEventListener('click', shut);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { e.stopPropagation(); shut(); } });
   const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(120, ta.scrollHeight + 2) + 'px'; };

@@ -242,7 +242,7 @@ VIEWS.formulas = function () {
 };
 
 /* ================= MCQ: pick the chapters and the length, then every question on one page ================= */
-const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
+const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17L4 12"/></svg>';
 VIEWS.mcq = function () {
   const run = S.mcq, wrap = h('section', null);
   let barPct = null;   // the last width of the progress fill, so the next one glides from it
