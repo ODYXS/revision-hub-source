@@ -184,8 +184,15 @@ main{padding-top:22px}
 .dom{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 4em;gap:var(--sp-3);align-items:center;text-align:left;font-size:.92rem}
 .dom .bar{height:8px;background:var(--rule);border-radius:var(--r-pill);overflow:hidden}.dom .bar i{display:block;height:100%;background:var(--accent-fill);border-radius:var(--r-pill)}
 .dom b{text-align:right}
-.mq-foot{display:flex;justify-content:flex-end;align-items:center;gap:var(--sp-3);position:sticky;bottom:12px;z-index:5}
-.mq-foot .count{margin-right:auto;display:flex;flex-direction:column;gap:var(--sp-1);min-width:min(260px,52vw);font-size:.9rem;color:var(--muted);background:var(--sheet);padding:8px 14px;border-radius:var(--r-md);box-shadow:0 0 0 1px var(--rule), 0 10px 26px -14px rgba(0,0,0,.45)}
+/* one bar: the progress line fills it, the count sits at its start, Submit ends it */
+.mq-foot{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;align-items:center;gap:var(--sp-3);padding:8px 8px 8px 18px;border-radius:var(--r-pill);
+  background:color-mix(in oklab, var(--room) 78%, transparent);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
+  box-shadow:inset 0 1px 0 var(--edge),0 0 0 1px var(--rule),0 12px 30px -16px rgba(0,0,0,.45)}
+.mq-foot .count{flex:1;min-width:0;display:flex;align-items:center;gap:var(--sp-3);font-size:.9rem;color:var(--muted);white-space:nowrap}
+.mq-foot .count .mq-bar{flex:1;min-width:48px}
+/* as wide as the MCQ card; the content stays clear of the Ask AI button (left) and the cookie dot (right) */
+@media (max-width:600px){.mq-foot{padding-left:56px;padding-right:52px}}
+@media (min-width:601px){.mq-foot{padding-left:124px;padding-right:124px}}
 .mq-bar{height:6px;border-radius:var(--r-pill);background:var(--rule);overflow:hidden}.mq-bar i{display:block;height:100%;background:var(--accent-fill);border-radius:var(--r-pill);transition:width var(--dur-1) var(--ease)}
 .confirm{display:flex;gap:var(--sp-2);align-items:center;flex-wrap:wrap;background:var(--bad-soft);border:1px solid var(--bad);border-radius:var(--r-md);padding:8px 12px}
 @media (max-width:820px){.mcq-start{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.dom{grid-template-columns:minmax(0,1fr) 4em}.dom .bar{grid-column:1 / -1;grid-row:2}}

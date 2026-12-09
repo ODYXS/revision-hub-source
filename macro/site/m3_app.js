@@ -245,6 +245,7 @@ VIEWS.formulas = function () {
 const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
 VIEWS.mcq = function () {
   const run = S.mcq, wrap = h('section', null);
+  let barPct = null;   // the last width of the progress fill, so the next one glides from it
   if (!run) {   // the start page
     const pick = new Set(S.pick && S.pick.length ? S.pick : CHAPTERS.map(c => c.id));
     const bankOf = id => QUIZ.filter(q => q[0] === id).length;
@@ -310,7 +311,8 @@ VIEWS.mcq = function () {
       return;
     }
     let ask = null;
-    const bar = h('div', { class: 'mq-bar' }, h('i', { style: `width:${answered() / N * 100}%` }));
+    // the fill keeps the width it had and glides to the new one after the redraw (see below)
+    const pctNow = answered() / N * 100, fill = h('i', { style: `width:${barPct == null ? pctNow : barPct}%` }), bar = h('div', { class: 'mq-bar' }, fill);
     const sub = h('button', { class: 'btn primary', type: 'button', onclick: () => {
       if (answered() === N) return submit();
       if (ask) return;
@@ -319,6 +321,8 @@ VIEWS.mcq = function () {
     const quit = h('button', { class: 'btn ghost small', type: 'button', onclick: again }, 'Leave this MCQ');
     const foot = h('div', { class: 'mq-foot' }, h('div', { class: 'count' }, h('span', { text: `${answered()} / ${N} answered` }), bar), sub);
     put(wrap, h('div', { class: 'row' }, h('h2', { text: 'Test yourself' }), h('span', { class: 'grow' }), quit), qs, foot);
+    if (barPct != null && barPct !== pctNow) { void fill.offsetWidth; fill.style.width = pctNow + '%'; }   // glide
+    barPct = pctNow;
   }
   draw(); return wrap;
 };
