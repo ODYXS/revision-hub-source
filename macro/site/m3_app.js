@@ -448,9 +448,9 @@ function submitExam(why) {
   markWritten();
 }
 async function markWritten() {
-  const run = S.exam, lang = examLang(), items = itemsOf(paperOf(run.seed), lang);
+  const run = S.exam, lang = examLang(), paper = paperOf(run.seed), items = itemsOf(paper, lang);
   try {
-    run.ai = await gradeWritten(lang, items, run.ans);
+    run.ai = await gradeWritten(lang, items, run.ans, paper);
     run.phase = 'done'; run.date = Date.now();
     const sc = scoreOf(run, items);
     S.exams = [{ seed: run.seed, date: run.date, total: sc.total, p1: sc.p1, p2: sc.p2, ans: run.ans, ai: run.ai }].concat(S.exams || []).slice(0, 30);

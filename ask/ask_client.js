@@ -127,10 +127,13 @@
     const wait = bubble('bot', '<span class="ask-dots" aria-label="Thinking"><i></i><i></i><i></i></span>');
     const ac = new AbortController(), timer = setTimeout(() => ac.abort(), 20000);
     try {
-      const r = await fetch('/api/ask', { method: 'POST', signal: ac.signal, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ course: COURSE, question: q, history: hist.slice(-4) }) });
+      const headers = { 'content-type': 'application/json' };
+      try { const tok = window.RH && RH.auth && await RH.auth.token(); if (tok) headers.authorization = 'Bearer ' + tok; } catch (e) {}
+      const r = await fetch('/api/ask', { method: 'POST', signal: ac.signal, headers, body: JSON.stringify({ course: COURSE, question: q, history: hist.slice(-4) }) });
       let data = null; try { data = await r.json(); } catch (e) {}
       if (!r.ok || !data || !data.answer) {
-        const msg = r.status === 429 ? 'Too many questions in a short time. Wait a minute and try again.'
+        const msg = data && data.error === 'daily' ? data.message
+          : r.status === 429 ? 'Too many questions in a short time. Wait a minute and try again.'
           : r.status === 404 ? 'The assistant is not available on this copy of the site. Open the website version to use it.'
           : (data && data.message) || 'Something went wrong. Try again in a moment.';
         throw Object.assign(new Error(msg), { retry: r.status !== 404 && !(data && data.error === 'config') });

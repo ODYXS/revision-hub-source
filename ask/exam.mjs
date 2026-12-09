@@ -1,13 +1,16 @@
 // Macroeconomics final exam: POST /api/exam  →  grades the written answers of a paper (Part 1's explanations and
 // expression, Part 2's essay) with Gemini (Groq when Gemini fails), generous on wording, strict on each key idea.
-// The host's own function calls exam(request, env) (host/cloudflare/api/exam.mjs). Unlike Explain, the key ideas come
-// with the request: they are the paper's own, shown to the student once the exam is marked anyway.
-//   request  { lang: 'en' | 'fr', items: [{ id, question, ideas: [text, ...], answer }] }
-//            (1 to 4 items; a question up to 600 characters, 2 to 8 ideas of up to 240 characters, answers up to 2500)
+// The host's own function calls exam(request, env) (host/cloudflare/api/exam.mjs). The key ideas stay here
+// (ask/exam_rubric.mjs), chosen by the exercise family and the question id. The request cannot supply them.
+//   request  { lang: 'en' | 'fr', items: [{ key, id, topic?, answer }] }
+//            (1 to 4 items; key is the family, open/mult/infl/clim/gdp/lab/gro, or essay with topic 0 to 10;
+//            answers up to 2500 characters)
 //   200      { results: [{ id, ideas: [0 | 0.5 | 1, ...], comment }], model }
 import { chat, fail, foreign, json } from './groq.mjs';
+import { RUBRIC } from './exam_rubric.mjs';
 
-const MAX_ITEMS = 4, MAX_QUESTION = 600, MAX_IDEAS = 8, MAX_IDEA = 240, MAX_ANSWER = 2500, MAX_BODY = 60_000, MAX_COMMENT = 280;
+const MAX_ITEMS = 4, MAX_ANSWER = 2500, MAX_BODY = 60_000, MAX_COMMENT = 280;
+const FAMILIES = ['open', 'mult', 'infl', 'clim', 'gdp', 'lab', 'gro'];
 const EMPTY = { en: 'No answer written.', fr: 'Aucune réponse écrite.' };
 
 function systemPrompt(lang) {
@@ -39,7 +42,18 @@ function readReply(text, asked) {
   }
   return out;
 }
-const clean = s => s.replace(/\s+/g, ' ').trim();
+// the official question and its key ideas, or null. An essay is topic 0 to 10; the other families are keyed by question id.
+function official(it, lang) {
+  if (!it || typeof it.key !== 'string' || typeof it.id !== 'string' || typeof it.answer !== 'string') return null;
+  if (it.key === 'essay') {
+    const topic = RUBRIC.essay[String(it.topic)];
+    if (it.id !== 'essay' || !Number.isInteger(it.topic) || !topic) return null;
+    return { id: 'essay', question: topic.q[lang], ideas: topic.ideas[lang] };
+  }
+  const row = FAMILIES.includes(it.key) && RUBRIC[it.key][it.id];
+  if (!row) return null;
+  return { id: it.id, question: row.q[lang], ideas: row.ideas[lang] };
+}
 
 export async function exam(req, env) {
   if (req.method !== 'POST') return fail(405, 'method', 'Use POST.');
@@ -53,13 +67,11 @@ export async function exam(req, env) {
   if (!Array.isArray(items) || !items.length || items.length > MAX_ITEMS) return fail(400, 'bad', `Send 1 to ${MAX_ITEMS} answers.`);
   const seen = new Set(), list = [];
   for (const it of items) {
-    if (!it || typeof it.id !== 'string' || !/^[a-z0-9_-]{1,20}$/i.test(it.id) || seen.has(it.id)) return fail(400, 'bad', 'Invalid request.');
-    if (typeof it.question !== 'string' || typeof it.answer !== 'string' || !Array.isArray(it.ideas)) return fail(400, 'bad', 'Invalid request.');
-    if (!it.ideas.length || it.ideas.length > MAX_IDEAS || it.ideas.some(x => typeof x !== 'string' || x.length > MAX_IDEA)) return fail(400, 'bad', 'Invalid key ideas.');
-    const question = clean(it.question), answer = it.answer.trim();
-    if (question.length > MAX_QUESTION) return fail(400, 'bad', 'The question is too long.');
+    const row = official(it, lang);
+    if (!row || seen.has(row.id)) return fail(400, 'bad', 'Invalid request.');
+    const answer = it.answer.trim();
     if (answer.length > MAX_ANSWER) return fail(400, 'bad', `Answers are limited to ${MAX_ANSWER} characters.`);
-    seen.add(it.id); list.push({ id: it.id, question, ideas: it.ideas.map(clean), answer });
+    seen.add(row.id); list.push({ ...row, answer });
   }
   // one call marks every written answer together; an empty one scores 0 without the AI
   const asked = list.filter(x => x.answer);

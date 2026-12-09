@@ -13,10 +13,11 @@ const GEMINI_TOKENS = 4000;
 
 export const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 export const fail = (status, error, message) => json(status, { error, message });
-// a call from another site (the browser sends Origin); this site and localhost are allowed
+// a call from another site. The browser sends Origin on these POSTs; a missing Origin is refused too,
+// so a script cannot spend the AI quota by simply leaving the header out. This site and localhost are allowed.
 export function foreign(req) {
   const origin = req.headers.get('origin');
-  if (!origin) return false;
+  if (!origin) return true;
   let oh = ''; try { oh = new URL(origin).host; } catch (e) {}
   return oh !== new URL(req.url).host && !/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(oh);
 }

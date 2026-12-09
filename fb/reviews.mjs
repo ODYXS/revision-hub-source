@@ -51,9 +51,14 @@ export async function reviews(req, env, store) {
   }
 
   if (req.method === 'DELETE') {
-    const key = env.REVIEWS_ADMIN_KEY;
-    if (!key || key.length < 12) return fail(403, 'admin', 'Deleting is switched off: add the REVIEWS_ADMIN_KEY secret (12+ characters) on the host first.');
-    if (req.headers.get('x-admin-key') !== key) return fail(403, 'admin', 'Wrong admin key.');
+    const key = env.REVIEWS_ADMIN_KEY || '';
+    const given = req.headers.get('x-admin-key') || '';
+    // hash both, then compare every byte, so the time does not track how much of the secret matched
+    const enc = new TextEncoder();
+    const dig = s => crypto.subtle.digest('SHA-256', enc.encode(s));
+    const a = new Uint8Array(await dig(given)), b = new Uint8Array(await dig(key));
+    let diff = given.length ^ key.length; for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+    if (key.length < 12 || diff !== 0) return fail(403, 'admin', 'Could not delete.');
     const id = url.searchParams.get('id') || '';
     if (!/^[a-z0-9-]{6,40}$/.test(id)) return fail(400, 'bad', 'Invalid id.');
     try { await store.remove(id); } catch (e) { return fail(500, 'storage', 'Could not delete.'); }

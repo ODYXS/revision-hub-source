@@ -198,7 +198,9 @@ const IDEA = { 1: ['✓', 'Covered'], 0.5: ['½', 'Partly'], 0: ['✗', 'Missing
 async function aiGrade(items) {
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 25000);
   try {
-    const r = await fetch('/api/grade', { method: 'POST', headers: { 'content-type': 'application/json' }, signal: ctl.signal,
+    const headers = { 'content-type': 'application/json' };
+    try { const tok = window.RH && RH.auth && await RH.auth.token(); if (tok) headers.authorization = 'Bearer ' + tok; } catch (e) {}
+    const r = await fetch('/api/grade', { method: 'POST', headers, signal: ctl.signal,
       body: JSON.stringify({ course: 'pol', lang: document.documentElement.lang.startsWith('fr') ? 'fr' : 'en', items }) });
     if (!r.ok) return null;
     const out = {}, list = (await r.json()).results;

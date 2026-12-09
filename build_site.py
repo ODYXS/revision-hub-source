@@ -186,7 +186,7 @@ def BUILT(f):  # files produced by this build (skips .git, node_modules, .netlif
     return f.relative_to(OUT).parts[0] in OWNED
 # The server side: one host-neutral module per function (ask/ask.mjs, ask/grade.mjs with their AI call ask/groq.mjs,
 # fb/reviews.mjs, acct/progress.mjs with its user check acct/auth.mjs), wrapped by the host's own functions and storage (host/cloudflare/, host/netlify/).
-SHARED = ['ask/groq.mjs', 'ask/ask.mjs', 'ask/grade.mjs', 'ask/exam.mjs', 'fb/reviews.mjs', 'acct/progress.mjs', 'acct/auth.mjs', 'acct/stats.mjs']
+SHARED = ['ask/groq.mjs', 'ask/ask.mjs', 'ask/grade.mjs', 'ask/exam.mjs', 'ask/exam_rubric.mjs', 'fb/reviews.mjs', 'acct/progress.mjs', 'acct/auth.mjs', 'acct/stats.mjs']
 def copy_shared(f, lib):   # the user check gets the Supabase project baked in; the others are copied as they are
     if f == 'acct/auth.mjs': (lib / 'auth.mjs').write_text(supabase_slot((ROOT / f).read_text(encoding='utf-8'), f), encoding='utf-8', newline='\n')
     else: shutil.copy(ROOT / f, lib)
@@ -214,6 +214,21 @@ def build():
         if (OUT / name).is_dir(): shutil.rmtree(OUT / name)
         elif (OUT / name).exists(): (OUT / name).unlink()
     PUB = OUT / 'public'; PUB.mkdir(parents=True)
+    supa = SUPABASE_URL.split('://', 1)[-1].strip('/')
+    # report-only for the script policy: the pages are one inline script, and Excel's spreadsheet is checked before this is enforced
+    (PUB / '_headers').write_text('\n'.join([
+        '/*',
+        '  X-Frame-Options: DENY',
+        '  Strict-Transport-Security: max-age=31536000; includeSubDomains',
+        '  X-Content-Type-Options: nosniff',
+        '  Referrer-Policy: strict-origin-when-cross-origin',
+        '  Permissions-Policy: camera=(), microphone=(), geolocation=()',
+        "  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline'; "
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; "
+        "img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://" + supa + "; "
+        "worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'",
+        '',
+    ]), encoding='utf-8', newline='\n')
     functions()
     if I18N_ON:
         (PUB / 'i18n').mkdir(); dicts = []

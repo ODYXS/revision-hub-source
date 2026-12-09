@@ -42,20 +42,38 @@ export const statsStore = env => ({
   prune: async day => { await (await open(env)).prepare('DELETE FROM visits WHERE day < ?').bind(day).run(); },
 });
 
-// Netlify's rateLimit, the Cloudflare way (Pages Functions have no rate-limiting binding, and a WAF rule needs a custom
-// domain): at most `max` requests a minute per IP address and route. Answers a 429 when over, else null. Only a hash of
-// the IP is kept, and only for its minute. If counting fails, the request goes through: a broken counter must not take
-// Ask AI down with it.
-export async function limit(env, req, route, max) {
-  const win = Math.floor(Date.now() / 60000), ip = req.headers.get('cf-connecting-ip') || '';
+// Shared counters on the hits table. Only a hash of the bucket is kept.
+// limit: at most `max` a minute. opt.who, when set, is the logged-in account, so a campus sharing one address does not
+// share one bucket; otherwise the caller's address is used. opt.closed: a broken counter refuses the call (the AI
+// routes). Left unset, a broken counter lets the call through, as before.
+// daily: at most `max` in one UTC day for a named bucket (one account, or the shared anonymous pool, or one address).
+const counted = (status, error, message, retry) => new Response(JSON.stringify({ error, message }),
+  { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...(retry ? { 'retry-after': retry } : {}) } });
+async function hit(env, seed, until) {
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(seed));
+  const k = [...new Uint8Array(hash).slice(0, 12)].map(b => b.toString(16).padStart(2, '0')).join('');
+  const db = await open(env);
+  const { n } = await db.prepare('INSERT INTO hits (k, n, until) VALUES (?, 1, ?) ON CONFLICT (k) DO UPDATE SET n = n + 1 RETURNING n').bind(k, until).first();
+  if (n === 1) await db.prepare('DELETE FROM hits WHERE until < ?').bind(Date.now()).run();   // a new window sweeps the old ones
+  return n;
+}
+export async function limit(env, req, route, max, opt = {}) {
+  const win = Math.floor(Date.now() / 60000), who = opt.who || req.headers.get('cf-connecting-ip') || '';
   try {
-    const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${route} ${ip} ${win}`));
-    const k = [...new Uint8Array(hash).slice(0, 12)].map(b => b.toString(16).padStart(2, '0')).join('');
-    const db = await open(env);
-    const { n } = await db.prepare('INSERT INTO hits (k, n, until) VALUES (?, 1, ?) ON CONFLICT (k) DO UPDATE SET n = n + 1 RETURNING n').bind(k, (win + 1) * 60000).first();
-    if (n === 1) await db.prepare('DELETE FROM hits WHERE until < ?').bind(Date.now()).run();   // a new window sweeps the old ones
+    const n = await hit(env, `${route}\n${who}\n${win}`, (win + 1) * 60000);
     if (n <= max) return null;
-  } catch (e) { return null; }
-  return new Response(JSON.stringify({ error: 'busy', message: 'Too many requests in a minute. Wait a moment and try again.' }),
-    { status: 429, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'retry-after': '60' } });
+  } catch (e) {
+    return opt.closed ? counted(503, 'busy', 'The assistant is not available right now. Try again in a minute.') : null;
+  }
+  return counted(429, 'busy', 'Too many requests in a minute. Wait a moment and try again.', '60');
+}
+export async function daily(env, bucket, max, opt = {}) {
+  const day = new Date().toISOString().slice(0, 10), until = Date.parse(day + 'T00:00:00Z') + 86400000;
+  try {
+    const n = await hit(env, `day\n${bucket}\n${day}`, until);
+    if (n <= max) return null;
+  } catch (e) {
+    return opt.closed ? counted(503, 'busy', 'The assistant is not available right now. Try again in a minute.') : null;
+  }
+  return counted(429, 'daily', opt.message || 'The free limit for today is used up. Come back tomorrow.');
 }

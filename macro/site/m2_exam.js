@@ -424,10 +424,17 @@ const writtenPts = (it, res) => {
   return g ? it.pts * g.ideas.reduce((s, v) => s + v, 0) / g.ideas.length : 0;
 };
 
-/* the written answers go to the marker, with their key ideas; the answer comes back as one mark per idea */
-async function gradeWritten(lang, items, ans) {
-  const list = items.filter(it => it.kind === 'ai').map(it => ({ id: it.id, question: it.text, ideas: it.ideas, answer: ans[it.id] || '' }));
-  const r = await fetch('/api/exam', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lang, items: list }) });
+/* the written answers go to the marker. The key ideas stay on the server: the page sends the family and the question id. */
+async function gradeWritten(lang, items, ans, paper) {
+  const keyOf = id => id === 'essay' ? 'essay' : (paper.ex1.qs.some(q => q.id === id) ? paper.ex1.key : paper.ex2.key);
+  const list = items.filter(it => it.kind === 'ai').map(it => {
+    const o = { key: keyOf(it.id), id: it.id, answer: ans[it.id] || '' };
+    if (it.id === 'essay') o.topic = paper.topic;
+    return o;
+  });
+  const headers = { 'content-type': 'application/json' };
+  try { const tok = window.RH && RH.auth && await RH.auth.token(); if (tok) headers.authorization = 'Bearer ' + tok; } catch (e) {}
+  const r = await fetch('/api/exam', { method: 'POST', headers, body: JSON.stringify({ lang, items: list }) });
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !Array.isArray(j.results)) throw new Error(j.message || 'marking');
   return j.results;

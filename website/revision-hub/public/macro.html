@@ -2884,10 +2884,17 @@ const writtenPts = (it, res) => {
   return g ? it.pts * g.ideas.reduce((s, v) => s + v, 0) / g.ideas.length : 0;
 };
 
-/* the written answers go to the marker, with their key ideas; the answer comes back as one mark per idea */
-async function gradeWritten(lang, items, ans) {
-  const list = items.filter(it => it.kind === 'ai').map(it => ({ id: it.id, question: it.text, ideas: it.ideas, answer: ans[it.id] || '' }));
-  const r = await fetch('/api/exam', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lang, items: list }) });
+/* the written answers go to the marker. The key ideas stay on the server: the page sends the family and the question id. */
+async function gradeWritten(lang, items, ans, paper) {
+  const keyOf = id => id === 'essay' ? 'essay' : (paper.ex1.qs.some(q => q.id === id) ? paper.ex1.key : paper.ex2.key);
+  const list = items.filter(it => it.kind === 'ai').map(it => {
+    const o = { key: keyOf(it.id), id: it.id, answer: ans[it.id] || '' };
+    if (it.id === 'essay') o.topic = paper.topic;
+    return o;
+  });
+  const headers = { 'content-type': 'application/json' };
+  try { const tok = window.RH && RH.auth && await RH.auth.token(); if (tok) headers.authorization = 'Bearer ' + tok; } catch (e) {}
+  const r = await fetch('/api/exam', { method: 'POST', headers, body: JSON.stringify({ lang, items: list }) });
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !Array.isArray(j.results)) throw new Error(j.message || 'marking');
   return j.results;
@@ -3342,9 +3349,9 @@ function submitExam(why) {
   markWritten();
 }
 async function markWritten() {
-  const run = S.exam, lang = examLang(), items = itemsOf(paperOf(run.seed), lang);
+  const run = S.exam, lang = examLang(), paper = paperOf(run.seed), items = itemsOf(paper, lang);
   try {
-    run.ai = await gradeWritten(lang, items, run.ans);
+    run.ai = await gradeWritten(lang, items, run.ans, paper);
     run.phase = 'done'; run.date = Date.now();
     const sc = scoreOf(run, items);
     S.exams = [{ seed: run.seed, date: run.date, total: sc.total, p1: sc.p1, p2: sc.p2, ans: run.ans, ai: run.ai }].concat(S.exams || []).slice(0, 30);
@@ -3628,10 +3635,13 @@ html.rh .ask-fab.ask-back{animation:ask-fab-in var(--dur-2) var(--soft-spring)}
     const wait = bubble('bot', '<span class="ask-dots" aria-label="Thinking"><i></i><i></i><i></i></span>');
     const ac = new AbortController(), timer = setTimeout(() => ac.abort(), 20000);
     try {
-      const r = await fetch('/api/ask', { method: 'POST', signal: ac.signal, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ course: COURSE, question: q, history: hist.slice(-4) }) });
+      const headers = { 'content-type': 'application/json' };
+      try { const tok = window.RH && RH.auth && await RH.auth.token(); if (tok) headers.authorization = 'Bearer ' + tok; } catch (e) {}
+      const r = await fetch('/api/ask', { method: 'POST', signal: ac.signal, headers, body: JSON.stringify({ course: COURSE, question: q, history: hist.slice(-4) }) });
       let data = null; try { data = await r.json(); } catch (e) {}
       if (!r.ok || !data || !data.answer) {
-        const msg = r.status === 429 ? 'Too many questions in a short time. Wait a minute and try again.'
+        const msg = data && data.error === 'daily' ? data.message
+          : r.status === 429 ? 'Too many questions in a short time. Wait a minute and try again.'
           : r.status === 404 ? 'The assistant is not available on this copy of the site. Open the website version to use it.'
           : (data && data.message) || 'Something went wrong. Try again in a moment.';
         throw Object.assign(new Error(msg), { retry: r.status !== 404 && !(data && data.error === 'config') });
@@ -3834,7 +3844,7 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
       try {
         const r = await fetch('/api/reviews', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ stars, text: ta.value, name: nm.value, course: c, website: hp.value }) });
         const d = await r.json().catch(() => ({}));
-        if (!r.ok) throw new Error(r.status === 429 ? 'Too many requests. Wait a minute and try again.' : d.message || 'Could not post your review. Try again.');
+        if (!r.ok) throw new Error(d.error === 'daily' ? (d.message || 'Too many reviews today. Try again tomorrow.') : r.status === 429 ? 'Too many requests. Wait a minute and try again.' : d.message || 'Could not post your review. Try again.');
         const s = load(); s.reviewed = s.reviewed || {}; s.reviewed[c] = true; save(s);
         if (d.review) addLocal(d.review);
         track('review-posted', 'Review posted'); onDone(d.review);
