@@ -1,5 +1,5 @@
 (() => {
-  /* Ask AI panel: text only. Talks to the site's own Netlify Function at /api/ask. */
+  /* Ask AI panel: text only. Talks to the site's own function at /api/ask. */
   const me = document.currentScript; if (!me || !/^https?:$/.test(location.protocol)) return;
   const COURSE = me.dataset.course, NAME = me.dataset.name || 'this course';
   let EX = []; try { EX = JSON.parse(me.dataset.examples || '[]'); } catch (e) {}

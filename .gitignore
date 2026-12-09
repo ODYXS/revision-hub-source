@@ -3,12 +3,10 @@ dev/.blobs-data/
 dev/.d1-data/
 tests/shots/
 __pycache__/
-.netlify/
 .wrangler/
 .superpowers/
-# the Cloudflare build, website/revision-hub/, is committed (Pages deploys it); its zip and the Netlify build are not
+# the Cloudflare build, website/revision-hub/, is committed (Pages deploys it); its zip is not
 website/*.zip
-website/revision-hub-netlify/
 .impeccable/
 # /brag launch videos: output only, never committed
 brag-output*/

@@ -8,7 +8,6 @@
     "test": "python tests/run_all.py"
   },
   "devDependencies": {
-    "@netlify/blobs": "11.1.2",
     "esbuild": "0.28.2"
   },
   "dependencies": {

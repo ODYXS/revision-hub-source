@@ -6,9 +6,8 @@ Only the user's own requests live here; the project rules stay in `CLAUDE.md`.
 ## Domain and hosting
 
 - [ ] Add `www.revision-hub.fr` to the Cloudflare Pages project as a custom domain (same way as `revision-hub.fr`).
-- [ ] Redirect the old address https://midterms-revison.netlify.app/ to https://revision-hub.fr/ (see `HANDOFF.md`, section 3).
-- [ ] Once that redirect works: retire the build-only repo `ODYXS/revision-hub` (nothing is pushed there any more).
-- [ ] Once the site runs on Cloudflare: remove `host/netlify/`, the Netlify branches of `build_site.py` and `dev/devserver.mjs`.
+- [ ] Retire the old build-only repo `ODYXS/revision-hub` (nothing is pushed there any more).
+- [x] The build and the dev server are Cloudflare only (9 December 2026).
 - [ ] Keep the mail records (MX, SPF, DKIM, DMARC, autodiscover) in Cloudflare DNS, untouched (`support@revision-hub.fr`).
 
 ## Pricing and accounts

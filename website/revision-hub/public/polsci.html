@@ -1533,7 +1533,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="5973e8ae3d71" data-parts="core,pol">
+<script data-i18n data-ver="556b6b67b0c6" data-parts="core,pol">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -2817,7 +2817,7 @@ html.rh .ask-fab.ask-back{animation:ask-fab-in var(--dur-2) var(--soft-spring)}
 </style>
 <script data-ask data-course="pol" data-name="Political Science" data-examples="[&quot;What is the substitution thesis?&quot;, &quot;Quelle est la différence entre un État et une nation ?&quot;, &quot;What is the difference between power and authority?&quot;]">
 (() => {
-  /* Ask AI panel: text only. Talks to the site's own Netlify Function at /api/ask. */
+  /* Ask AI panel: text only. Talks to the site's own function at /api/ask. */
   const me = document.currentScript; if (!me || !/^https?:$/.test(location.protocol)) return;
   const COURSE = me.dataset.course, NAME = me.dataset.name || 'this course';
   let EX = []; try { EX = JSON.parse(me.dataset.examples || '[]'); } catch (e) {}

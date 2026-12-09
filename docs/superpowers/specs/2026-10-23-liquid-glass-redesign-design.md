@@ -37,7 +37,7 @@ Anti-goals (would be a failure even if it "works")
 - `window.trackEvent` ids stay the same (the price survey hooks into them).
 - Real `<button>`s, aria labels, visible focus, `prefers-reduced-motion` respected, no horizontal scroll at 360 px, checked at 360, 390 and 1280 px.
 - The Ask AI floating button stays bottom-left and must not cover controls.
-- Netlify free plan: the whole redesign ships in **one** deploy, and only when the user says so.
+- The free plan: the whole redesign ships in **one** deploy, and only when the user says so.
 - The test suites select on these and they must keep working (or the tests are updated deliberately in the same change, see section 10): `.tab[data-view]`, `.btn.primary`, every `.fx-*` and `#fxc-*` in the full cases, every `.fb-*` and `#reviews`, every `.ask-*`, `details.chap`, `.label.grow`.
 
 ## 4. The shared base

@@ -80,7 +80,6 @@ Zadig Colin, a student publishing the hub as a private individual||Zadig Colin, 
 Director of publication||Directeur de la publication
 Contact||Contact
 Host||Hébergeur
-Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, United States||Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis
 Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, United States||Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, États-Unis
 Host's phone||Téléphone de l'hébergeur
 Host's website||Site de l'hébergeur

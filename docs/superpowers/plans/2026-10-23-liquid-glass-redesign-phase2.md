@@ -19,7 +19,7 @@
 - Test hooks that must keep working: `.tab[data-view]`, `.btn.primary`, every `.fx-*` and `#fxc-*`, `span.pill` badges, every `.fb-*` and `#reviews`, every `.ask-*`, `details.chap` (13 in Accounting Learn), `.label.grow`.
 - Content, quiz logic, scoring and course facts do not change (spec 2, non-goals). Only CSS, the shell markup in the three heads, the hero element of each first view and the shell calls in the three engines change.
 - Course colours (hub, glow, transition): CCS `#3d5cff`, FA `#0f9d6b`, SGC `#c23a7c`. Text in a course colour must reach 4.5:1 on that site's `--sheet` in both moods. Filled buttons use `--accent-fill` with white text.
-- No deploy. Task 7 stops for the user's choice of deploy method. Pushing costs 15 Netlify credits and only happens when the user says so.
+- No deploy. Task 7 stops for the user's choice of deploy method. A production push only happens when the user says so.
 
 ## Review Focus
 

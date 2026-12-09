@@ -45,7 +45,7 @@
 - [ ] **Step 1: Install the test tooling** (CLAUDE.md "once" commands)
 
 Run: `npm install` then `pip install playwright` then `python -m playwright install chromium`
-Expected: no errors; `node_modules/@netlify/blobs` exists.
+Expected: no errors; `node_modules/esbuild` exists.
 
 - [ ] **Step 2: Start a local git repository for the source** (local only, no remote; lets every task be committed and rolled back)
 

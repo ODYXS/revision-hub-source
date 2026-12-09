@@ -2,8 +2,8 @@
 //   GET    → published reviews + star statistics
 //   POST   → add a review (shown straight away)
 //   DELETE → remove a review (only with the REVIEWS_ADMIN_KEY secret set on the host; for spam or insults)
-// The host's own function calls reviews(request, env, store) (host/cloudflare/api/reviews.mjs, host/netlify/reviews.mjs);
-// store keeps one record per review: list() → every record, add(record), remove(id). Cloudflare: D1; Netlify: Blobs.
+// The host's own function calls reviews(request, env, store) (host/cloudflare/api/reviews.mjs);
+// store keeps one record per review: list() → every record, add(record), remove(id). Storage is D1.
 
 const COURSES = ['fa', 'all'];   // courses a new review may name; stored reviews of the removed CCS and SGC stay listed
 const MAX_TEXT = 400, MAX_NAME = 30, MAX_LIST = 300;

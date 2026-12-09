@@ -1,10 +1,8 @@
 // Local stand-in for the host, for testing only.
 //   node dev/devserver.mjs [siteFolder] [port]      (defaults: website/revision-hub 8766)
-// Serves public/ and runs the site's real functions, in the layout the build wrote (DEPLOY_HOST in build_site.py):
-//   Cloudflare Pages (functions/): the Pages Functions, with D1 stood in by a SQLite file (node:sqlite, Node 22.13+), so
-//     their SQL and the per-IP limits run as written;
-//   Netlify (netlify/functions/): the Netlify Functions on a local Blobs store (Netlify's rate limits are not applied).
-// Either way the AI (Gemini, then Groq) is FAKE (no API key, no cost), each start gets an empty store of its own (one per port, so servers side by
+// Serves public/ and runs the site's real Cloudflare Pages Functions, with D1 stood in by a SQLite file
+// (node:sqlite, Node 22.13+), so their SQL and the per-IP limits run as written.
+// The AI (Gemini, then Groq) is FAKE (no API key, no cost). Each start gets an empty store of its own (one per port, so servers side by
 // side never empty each other's), and it stands in for Supabase Auth at /auth/v1: the accounts, Google sign-in (a local
 // page plays Google), and the login service the progress function asks (the e-mailed links are read at /auth/v1/__mail).
 // Survey posts are recorded at /__forms.
@@ -59,7 +57,9 @@ const REAL = (process.env.RH_AUTH_URL || '').replace(/\/$/, '');
 if (REAL && !process.env.RH_AUTH_KEY) console.warn('RH_AUTH_URL is set without RH_AUTH_KEY: the real project will refuse the calls');
 process.env.RH_AUTH_URL = REAL || 'http://localhost:' + PORT + '/auth/v1';
 process.env.RH_AUTH_KEY = REAL ? process.env.RH_AUTH_KEY || '' : 'sb_publishable_dev';
-const CLOUDFLARE = fs.existsSync(path.join(ROOT, 'functions', 'api'));
+if (!fs.existsSync(path.join(ROOT, 'functions', 'api'))) {
+  console.error('No Pages Functions in ' + ROOT + '. Run python build_site.py first.'); process.exit(1);
+}
 // D1's API as the functions use it (prepare → bind → first / all / run, and batch), on a SQLite file
 function d1(db) {
   const statement = (sql, args = []) => ({ sql, args,
@@ -83,17 +83,7 @@ async function cloudflare() {
   };
   return { ask: await fn('ask'), grade: await fn('grade'), exam: await fn('exam'), reviews: await fn('reviews'), progress: await fn('progress'), presence: await fn('presence'), stats: await fn('stats') };
 }
-// Netlify: each /api/<name> is netlify/functions/<name>/<name>.mjs, on a Blobs server
-async function netlify() {
-  // @netlify/blobs comes from the project's node_modules (run `npm install` once at the project root)
-  const { BlobsServer } = await import('@netlify/blobs/server'); const { setEnvironmentContext } = await import('@netlify/blobs');
-  const DATA = path.join(HERE, '.blobs-data', String(PORT)); fs.rmSync(DATA, { recursive: true, force: true }); fs.mkdirSync(DATA, { recursive: true });
-  const bs = new BlobsServer({ directory: DATA, token: 'tok' }); const { port: bport } = await bs.start();
-  setEnvironmentContext({ edgeURL: 'http://localhost:' + bport, uncachedEdgeURL: 'http://localhost:' + bport, siteID: 'site1', token: 'tok' });
-  const fn = async name => (await imp(path.join(ROOT, 'netlify', 'functions', name, name + '.mjs'))).default;
-  return { ask: await fn('ask'), grade: await fn('grade'), reviews: await fn('reviews'), progress: await fn('progress') };
-}
-const API = CLOUDFLARE ? await cloudflare() : await netlify();
+const API = await cloudflare();
 // Supabase Auth (GoTrue) at /auth/v1, as the site uses it: signup (a confirmation e-mail), token (password, refresh_token
 // or pkce), user, verify (by token_hash), recover, logout (?scope=), and Google: /authorize serves a page standing in for
 // Google's, whose Continue comes back to <redirect_to>?code=… and whose Cancel comes back with ?error=…#error=…, as Supabase
@@ -274,4 +264,4 @@ http.createServer(async (req, res) => {
   const f = path.join(ROOT, 'public', p);
   if (!f.startsWith(path.join(ROOT, 'public')) || !fs.existsSync(f)) { res.writeHead(404); res.end('nf'); return; }
   res.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
-}).listen(PORT, () => console.log('dev server on http://localhost:' + PORT + '/  (' + (CLOUDFLARE ? 'Cloudflare' : 'Netlify') + ' functions, fake AI, local reviews, ' + (REAL ? 'REAL accounts: ' + REAL : 'local accounts') + ')'));
+}).listen(PORT, () => console.log('dev server on http://localhost:' + PORT + '/  (Cloudflare functions, fake AI, local reviews, ' + (REAL ? 'REAL accounts: ' + REAL : 'local accounts') + ')'));

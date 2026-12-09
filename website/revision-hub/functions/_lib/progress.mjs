@@ -4,8 +4,8 @@
 //   DELETE → forget it
 // The caller sends its login token (Authorization: Bearer …); currentUser (auth.mjs) asks the login service who that is.
 // No login service (accounts closed): 503 'off'; no valid user: 401. The host's own function calls
-// progress(request, env, store) (host/cloudflare/api/progress.mjs, host/netlify/progress.mjs); store keeps one entry per
-// user id: get(id), put(id, doc), remove(id) (Cloudflare: D1; Netlify: Blobs). No e-mail or name is stored, only results
+// progress(request, env, store) (host/cloudflare/api/progress.mjs); store keeps one entry per
+// user id: get(id), put(id, doc), remove(id) (D1). No e-mail or name is stored, only results
 // and minutes.
 import { accountsOpen, currentUser } from './auth.mjs';
 

@@ -1,5 +1,5 @@
 // Ask AI: POST /api/ask  →  answers a revision question with Gemini, or Groq when Gemini fails. The host's own function
-// calls ask(request, env) (host/cloudflare/api/ask.mjs, host/netlify/ask.mjs). env holds GEMINI_API_KEY and GROQ_API_KEY,
+// calls ask(request, env) (host/cloudflare/api/ask.mjs). env holds GEMINI_API_KEY and GROQ_API_KEY,
 // secrets set on the host and never in the site files, and the optional GEMINI_MODEL and GROQ_MODEL (the call itself: groq.mjs).
 import { KB, ACCOUNTS, FR_KEYS } from './kb.mjs';
 import { chat, fail, foreign, json } from './groq.mjs';

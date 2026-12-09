@@ -1,5 +1,4 @@
-"""Run every check against the built site in website/revision-hub/ (RH_SITE=<folder> tests another build, such as
-website/revision-hub-netlify).
+"""Run every check against the built site in website/revision-hub/ (RH_SITE=<folder> tests another build).
 
     python build_site.py        # build first
     python tests/run_all.py     # all suites

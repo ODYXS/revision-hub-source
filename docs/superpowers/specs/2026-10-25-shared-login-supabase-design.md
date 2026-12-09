@@ -36,8 +36,8 @@ its own progress." On 2 November the user created the Supabase project and asked
 ## Why
 
 A friend of the user (Nexus) is building a revision website with the same purpose. One account could then work on both
-sites: someone who registers on either site logs in on the other with the same e-mail and password. Each Netlify site's
-Identity had its own user list and could not share it, and Cloudflare has no login service of its own, so the site moves to
+sites: someone who registers on either site logs in on the other with the same e-mail and password. Each site's
+old login had its own user list and could not share it, and Cloudflare has no login service of its own, so the site moves to
 one login service that both sites can call.
 
 No accounts and no saved progress need moving: accounts were never open.
@@ -92,7 +92,7 @@ No accounts and no saved progress need moving: accounts were never open.
 ### The login service
 
 - **One Supabase project in Stockholm.** The page calls its Auth API, `https://dpmnavzzpdkyjstwenib.supabase.co/auth/v1`,
-  directly with `fetch`. Supabase Auth is GoTrue, the engine behind Netlify Identity, so the calls are close to the old ones.
+  directly with `fetch`. Supabase Auth is GoTrue, the same engine the old login used, so the calls are close to the old ones.
 - **Every call sends the publishable key in an `apikey` header.** The publishable key (`sb_publishable_…`) is public by
   design: it identifies the project, not a person, and it lives in the site's files.
 - **Supabase settings** (Authentication):
@@ -147,13 +147,12 @@ No accounts and no saved progress need moving: accounts were never open.
     `PARTNER_URL` (both already in `build_site.py` for the joint legal notice), and "Your data" says the account works there.
 - **The build bakes them in,** in two places, each with a placeholder it must find exactly once:
   - the page script (`base/progress.js`);
-  - the progress function's user check (`acct/auth.mjs`, written into `functions/_lib/auth.mjs`, or `netlify/lib/` in the
-    Netlify layout).
+  - the progress function's user check (`acct/auth.mjs`, written into `functions/_lib/auth.mjs`).
 - **Why not Cloudflare variables:** the values are public, `wrangler.toml` manages the project's variables (the dashboard
   shows them read-only), and baking them in serves both layouts from one place with nothing to keep in step.
 - **The function's environment still wins:** `RH_AUTH_URL` (the auth API base itself, `…/auth/v1`) and `RH_AUTH_KEY`. Only
   the dev server sets them. The names are deliberately not `SUPABASE_URL`, which hosts' Supabase integrations set on their own.
-  The Netlify wrapper no longer points them at its own Identity.
+  The host no longer points them at its own old login.
 - **While `SUPABASE_URL` is empty,** the site still builds and works, every account action says the `off` message, and
   `/api/progress` answers 503 `off`. That message changes from "Accounts are not switched on yet. Try again later." to
   "Accounts are not available right now. Try again later.", so it also covers a paused project. French: "Les comptes ne sont
@@ -295,7 +294,7 @@ Every check stays, updated for the new links, the Confirm button and `/auth/v1/_
 
 ### Documentation
 
-- `CLAUDE.md` and `HANDOFF.md`: Supabase replaces Netlify Identity everywhere it is described; HANDOFF's "Still open" gets
+- `CLAUDE.md` and `HANDOFF.md`: Supabase replaces the old login everywhere it is described; HANDOFF's "Still open" gets
   the setup checklist below.
 - The comments in `build_site.py`, `wrangler.toml`'s template and the functions.
 

@@ -82,7 +82,7 @@ All suites were green on the reviewer's own build; Playwright probes at 360-1280
 
 ### Requests during the fix pass (the user, in chat)
 
-- **The price survey is removed:** no card after a finished quiz, no hidden Netlify form, and its CSS, the docs and the tests are updated. The `fb-v1` key keeps the review state, and any old survey fields in it stay unused. Answers already collected stay in Netlify Forms.
+- **The price survey is removed:** no card after a finished quiz, no hidden form, and its CSS, the docs and the tests are updated. The `fb-v1` key keeps the review state, and any old survey fields in it stay unused. Answers already collected stay with the old form store.
 - **The CCS headline stays on one line:** "Writing *verb* thought." is sized to fit the longest verb ("organizes", 11.5 em) in the hero (`min(5.2rem, 8.2cqi)`, no wrapping), so the hero no longer grows when the verb changes. Ruling: one line at every width, as asked, so on a 360 px phone the headline is about 24 px. Cost if wrong: a fixed two-line layout on phones instead.
 - **The flashcard deck picker is restyled:** `RH.pick(select)` in the base turns a select into a glass pill with the iridescent hover rim, and the chevron sits in a bubble of the course colour; the native list still opens. Ruling: only the CCS deck picker uses it for now, and the form selects inside exercises stay plain. Cost if wrong: one call per select.
 
@@ -239,8 +239,8 @@ All suites were green on the reviewer's own build; Playwright probes at 360-1280
 
 ### Decided with the user
 
-- Accounts use Netlify Identity (its confirmation and "forgot password" e-mails); results and time are kept per user in Netlify
-  Blobs through /api/progress. Identity must be switched on in Netlify's settings.
+- Accounts use the host's login (its confirmation and "forgot password" e-mails); results and time are kept per user
+  through /api/progress. That login has to be switched on in the host's settings. This note is from 25 October; accounts are on Supabase now.
 - Entry Plan €1.45 and Premium Plan €5.99 a month, all taxes included ("/ month" beside the price, a badge for the taxes).
 - Macroeconomics: Overview, Learn, Flashcards, MCQ and Cases (exercises); no separate Exercises tab. Overview only the hero and the
   progress line, as on the other courses. Chapters are named by their title, never "Chapter 2". A case opened again gives

@@ -1,5 +1,5 @@
-// Cloudflare Pages Function: /api/reviews, stored in D1. The work is in _lib/reviews.mjs (fb/reviews.mjs), shared with
-// the Netlify build. env: the D1 binding DB, the REVIEWS_ADMIN_KEY secret (deleting).
+// Cloudflare Pages Function: /api/reviews, stored in D1. The work is in _lib/reviews.mjs (fb/reviews.mjs).
+// env: the D1 binding DB, the REVIEWS_ADMIN_KEY secret (deleting).
 import { reviews } from '../_lib/reviews.mjs';
 import { daily, limit, reviewStore } from '../_lib/d1.mjs';
 

@@ -1,13 +1,9 @@
 """Build the hostable website folder: index.html (hub) + accounting.html + word.html + excel.html + macro.html + polsci.html
 
 Usage: python build_site.py   (needs Python 3.10+, Node.js on PATH and `npm install` done once: the build bundles Univer)
-Output, laid out for DEPLOY_HOST:
-  Cloudflare Pages: website/revision-hub/ = public/ (the pages), functions/ (the Pages Functions), wrangler.toml.
-                    It is committed in this repo: Cloudflare Pages deploys it (its Root directory) on a push to main.
-  Netlify:          website/revision-hub-netlify/ = public/, netlify/ (the Netlify Functions), netlify.toml, package.json,
-                    for the old build-only repo ODYXS/revision-hub. Not committed (.gitignore), so a Netlify build can never
-                    take the place of the Cloudflare one.
-  Each with a zip of the same folder beside it (website/<folder>.zip, not committed).
+Output: website/revision-hub/ = public/ (the pages), functions/ (the Pages Functions), wrangler.toml.
+  It is committed in this repo: Cloudflare Pages deploys it (its Root directory) on a push to main.
+  A zip of the same folder is written beside it (website/revision-hub.zip, not committed).
 """
 import datetime, hashlib, html, json, pathlib, re, shutil, subprocess, urllib.parse, zipfile
 ROOT = pathlib.Path(__file__).parent
@@ -15,14 +11,10 @@ ROOT = pathlib.Path(__file__).parent
 GOATCOUNTER = ''   # your GoatCounter code, e.g. 'zadig-revision'  (turns on the private visitor dashboard)
 # the host named in the hub's Legal information (#legal): moving the site to another host is this one word.
 # Each host: its name and postal address, its phone ('' when it publishes none) and its website, from its own privacy page.
-LEGAL_HOST = 'cloudflare'   # the move from Netlify is under way (31 October 2026): publish this with it
+LEGAL_HOST = 'cloudflare'   # named in the hub's Legal information
 HOSTS = {
-    'netlify': ('Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, United States', '', 'www.netlify.com'),
     'cloudflare': ('Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, United States', '+1 650 319 8930', 'www.cloudflare.com'),
 }
-# the host the build is laid out for (its functions, storage and settings file). It follows the legal notice, so one word
-# moves both; the Netlify layout stays until the move to Cloudflare is done.
-DEPLOY_HOST = LEGAL_HOST   # 'cloudflare' or 'netlify'
 CF_PROJECT = 'revision-hub-source'   # the Cloudflare Pages project's name (wrangler.toml), as created on 1 November
 # the D1 database (reviews, account progress, request counts): Cloudflare → Storage & databases → D1 → create
 # "revision-hub", then copy its Database ID here. Empty: the build has no D1 binding, and reviews answer 500 on Cloudflare.
@@ -87,7 +79,7 @@ def analytics():   # counts only after "Accept all" in the cookie pill (RH.cooki
             'load();window.addEventListener("rh:cookies",load);'
             'window.trackEvent=function(p,t){if(!on())return;var n=0,i=setInterval(function(){if(window.goatcounter&&window.goatcounter.count){clearInterval(i);'
             'window.goatcounter.count({path:p,title:t||p,event:true})}else if(++n>50)clearInterval(i)},100)}})();</script>')
-OUT = ROOT / 'website' / ('revision-hub' if DEPLOY_HOST == 'cloudflare' else 'revision-hub-netlify')
+OUT = ROOT / 'website' / 'revision-hub'
 HUB_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>'
 SITES = [
   ('accounting.html', 'fa/site/h_head.html', ['fa/site/' + x for x in ['f1_data.js','f2_engine.js','f3_views.js','f4_cases.js','f5_casedata.js','f6_full.js']],
@@ -124,23 +116,6 @@ compatibility_date = "2025-09-01"
 # Secrets go in the dashboard (Settings > Variables and Secrets, type Secret), never here: GEMINI_API_KEY and GROQ_API_KEY
 # (Ask AI, Explain: Gemini first, Groq when it fails) and REVIEWS_ADMIN_KEY (deleting reviews, 12+ characters). The
 # accounts' Supabase address and publishable key need no variable: the build writes them into the functions (SUPABASE_URL, SUPABASE_KEY in build_site.py).
-'''
-NETLIFY_TOML = '''# Netlify settings for the revision sites
-[build]
-  publish = "public"
-  functions = "netlify/functions"
-
-[build.environment]
-  NODE_VERSION = "22"
-'''
-PACKAGE_JSON = '''{
-  "name": "revision-hub",
-  "private": true,
-  "description": "Revision sites: Netlify Functions for Ask AI, reviews and account progress",
-  "dependencies": {
-    "@netlify/blobs": "11.1.2"
-  }
-}
 '''
 I18N_LANGS = ['fr']   # dictionaries in i18n/out/ (also ready: es it ko zh nl tr ar)
 I18N_VER = '1'   # the dictionaries' version (the pages fetch and keep them under it): build() sets it from their content
@@ -181,33 +156,25 @@ def icon(color, letter):
 def hub_icon():   # hub/icon.svg as a data: URL, single quotes so it sits in href="…" (# stays encoded: it would end the URL)
     svg = re.sub(r'<!--.*?-->|\n\s*', '', (ROOT / 'hub' / 'icon.svg').read_text(encoding='utf-8'), flags=re.S).replace('"', "'")
     return 'data:image/svg+xml,' + urllib.parse.quote(svg, safe=" '=:/.,-()")
-OWNED = ('public', 'functions', 'wrangler.toml', 'netlify', 'netlify.toml', 'package.json')   # what the build writes, for either host
-def BUILT(f):  # files produced by this build (skips .git, node_modules, .netlify, .wrangler)
+OWNED = ('public', 'functions', 'wrangler.toml')   # what the build writes into website/revision-hub
+def BUILT(f):  # files produced by this build (skips .git, node_modules and .wrangler)
     return f.relative_to(OUT).parts[0] in OWNED
 # The server side: one host-neutral module per function (ask/ask.mjs, ask/grade.mjs with their AI call ask/groq.mjs,
-# fb/reviews.mjs, acct/progress.mjs with its user check acct/auth.mjs), wrapped by the host's own functions and storage (host/cloudflare/, host/netlify/).
+# fb/reviews.mjs, acct/progress.mjs with its user check acct/auth.mjs), wrapped by the Cloudflare functions and D1 (host/cloudflare/).
 SHARED = ['ask/groq.mjs', 'ask/ask.mjs', 'ask/grade.mjs', 'ask/exam.mjs', 'ask/exam_rubric.mjs', 'fb/reviews.mjs', 'acct/progress.mjs', 'acct/auth.mjs', 'acct/stats.mjs']
 def copy_shared(f, lib):   # the user check gets the Supabase project baked in; the others are copied as they are
     if f == 'acct/auth.mjs': (lib / 'auth.mjs').write_text(supabase_slot((ROOT / f).read_text(encoding='utf-8'), f), encoding='utf-8', newline='\n')
     else: shutil.copy(ROOT / f, lib)
 def functions():
-    if DEPLOY_HOST == 'cloudflare':   # Pages Functions: functions/api/<name>.mjs answers /api/<name>; _lib/ holds no routes
-        LIB = OUT / 'functions' / '_lib'; API = OUT / 'functions' / 'api'
-        LIB.mkdir(parents=True); API.mkdir()
-        for f in SHARED + ['host/cloudflare/d1.mjs']: copy_shared(f, LIB)
-        for f in sorted((ROOT / 'host' / 'cloudflare' / 'api').glob('*.mjs')): shutil.copy(f, API)
-        (OUT / 'wrangler.toml').write_text(wrangler_toml(), encoding='utf-8', newline='\n')
-        if not CF_D1_ID: print('note: CF_D1_ID is empty, so wrangler.toml has no D1 binding: reviews and progress will not work on Cloudflare yet')
-    else:   # Netlify Functions: netlify/functions/<name>/<name>.mjs, their shared modules in netlify/lib/
-        LIB = OUT / 'netlify' / 'lib'; LIB.mkdir(parents=True)
-        for f in SHARED + ['host/netlify/blobs.mjs']: copy_shared(f, LIB)
-        for name in ['ask', 'grade', 'reviews', 'progress']:
-            fn = OUT / 'netlify' / 'functions' / name; fn.mkdir(parents=True); shutil.copy(ROOT / 'host' / 'netlify' / f'{name}.mjs', fn)
-        (OUT / 'netlify.toml').write_text(NETLIFY_TOML, encoding='utf-8', newline='\n')
-        (OUT / 'package.json').write_text(PACKAGE_JSON, encoding='utf-8', newline='\n')
+    # Pages Functions: functions/api/<name>.mjs answers /api/<name>; _lib/ holds no routes
+    LIB = OUT / 'functions' / '_lib'; API = OUT / 'functions' / 'api'
+    LIB.mkdir(parents=True); API.mkdir()
+    for f in SHARED + ['host/cloudflare/d1.mjs']: copy_shared(f, LIB)
+    for f in sorted((ROOT / 'host' / 'cloudflare' / 'api').glob('*.mjs')): shutil.copy(f, API)
+    (OUT / 'wrangler.toml').write_text(wrangler_toml(), encoding='utf-8', newline='\n')
+    if not CF_D1_ID: print('note: CF_D1_ID is empty, so wrangler.toml has no D1 binding: reviews and progress will not work on Cloudflare yet')
     subprocess.run(['node', str(ROOT / 'ask' / 'kb_build.js'), str(LIB / 'kb.mjs')], check=True)   # Ask AI's course notes, Explain's rubric
 def build():
-    assert DEPLOY_HOST in ('cloudflare', 'netlify'), DEPLOY_HOST
     # clear only what the build owns (both hosts' layouts), so a git clone in OUT (its .git folder) survives
     OUT.mkdir(parents=True, exist_ok=True)
     for name in OWNED:

@@ -1,5 +1,5 @@
 // Explain: POST /api/grade  →  grades students' open answers with Gemini (Groq when Gemini fails), generous on wording,
-// strict on each question's key ideas. The host's own function calls grade(request, env) (host/cloudflare/api/grade.mjs, host/netlify/grade.mjs).
+// strict on each question's key ideas. The host's own function calls grade(request, env) (host/cloudflare/api/grade.mjs).
 // The rubric (question, key ideas, model answer) is EXPLAIN in kb.mjs, built from pol/site/p1_data.js: never the request's.
 //   request  { course: 'pol', lang: 'en' | 'fr', items: [{ id, answer }] }   (1 to 10 items, answers up to 1200 characters)
 //   200      { results: [{ id, ideas: [0 | 0.5 | 1, ...], score: 0 to 10, comment }], model }

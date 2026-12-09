@@ -6,14 +6,13 @@ This folder is the whole project:
 - the build script;
 - a local test server and the automated tests;
 - the course text the content was written from;
-- the current build (laid out for Cloudflare Pages, where the site is moving; the live site is still on Netlify).
+- the current build, laid out for Cloudflare Pages, which is the live site.
 
 `CLAUDE.md` is the technical guide. Claude Code reads it automatically when you open this folder.
 
 ## 1. What exists today
 
-**Live:** https://revision-hub.fr/ since 2 November 2026: Cloudflare Pages deploys it from this repo (section 3). The old
-address, https://midterms-revison.netlify.app/, still shows the last Netlify version until it redirects (section 3, step 7).
+**Live:** https://revision-hub.fr/ since 2 November 2026: Cloudflare Pages deploys it from this repo (section 3).
 Contact: support@revision-hub.fr (an IONOS forwarding address to your Gmail; its mail records live in Cloudflare's DNS).
 
 | Site | What's in it |
@@ -37,7 +36,7 @@ The site is in English, with an English / French switch at the top right: in Fre
 
 - **IT-4U solved:** the old tab was replaced by 10 made-up full cases (about 1 hour each at most).
 - **Accounts not yet covered in class were removed:** Salaries Payable, Interest Payable, Fees Expense, Supplies Expense, Unearned Revenue, Prepaid Expenses. Insurance Expense was kept.
-- **Ask AI:** voice was dropped for now; text only, on Groq through a Netlify Function. The button sits on the left. Maths show as plain text, not LaTeX.
+- **Ask AI:** voice was dropped for now; text only, on Groq through the site's own function. The button sits on the left. Maths show as plain text, not LaTeX.
 - **Reviews:** they appear instantly and are deleted only if they're spam or insults, so the reviews stay truthful.
 - **Price survey:** removed in October 2026 (it asked "How much would you pay per month?" after a finished quiz).
 - **Translation:** first 11 interface languages, then French only, then removed; in October 2026 brought back as a complete French version of the hub and Financial Accounting.
@@ -45,13 +44,9 @@ The site is in English, with an English / French switch at the top right: in Fre
 
 ## 3. Putting a new version online, and the host settings
 
-The site is moving from Netlify to **Cloudflare Pages** (decided 31 October 2026). Since 1 November, Cloudflare publishes the
+The site is on **Cloudflare Pages** (decided 31 October 2026, live 2 November). Cloudflare publishes the
 folder `website/revision-hub/` straight from this repo, `ODYXS/revision-hub-source`: the build output is committed with the
-source, and Cloudflare builds nothing. The live site stays on Netlify until the steps below are done.
-
-For one more upload to Netlify before that, set `LEGAL_HOST = 'netlify'` and rebuild: the build then writes the Netlify layout
-into `website/revision-hub-netlify/` (23 files, never committed), which goes to the old build-only repo `ODYXS/revision-hub`
-as before, and the legal notice names Netlify.
+source, and Cloudflare builds nothing.
 
 ### Moving to Cloudflare: once, in the Cloudflare dashboard (dash.cloudflare.com, free plan)
 
@@ -89,10 +84,8 @@ as before, and the legal notice names Netlify.
    `revision-hub.fr`, then again for `www.revision-hub.fr`. If it says a record already exists, delete the old IONOS records
    for `revision-hub.fr` and `www` under DNS → Records first (Cloudflare copied them from IONOS's parking page).
    `WEBSITE_URL` already said `https://revision-hub.fr/`; push them once the domain shows the site.
-7. **The old address.** Nothing is pushed to `ODYXS/revision-hub` any more, so Netlify stops deploying by itself; it keeps the
-   last Netlify version until the project is deleted. Reviews posted there stay there; if some are worth keeping, Claude can
-   copy them into D1. Netlify can then send visitors to the new address (a `_redirects` file, one Netlify deploy) or be
-   deleted, and the repo `ODYXS/revision-hub` archived.
+7. **The old build-only repo.** Nothing is pushed to `ODYXS/revision-hub` any more. Reviews that were posted only on that
+   older copy stay there; if some are worth keeping, they can be copied into D1. The repo can be archived.
 
 ### A new version: build, test, commit, push
 
@@ -160,7 +153,7 @@ reviews, account progress) don't run from it.
    - or copy the whole project folder, including the hidden `.git` folder, which holds the history.
 
    `node_modules` doesn't need copying, because step 4 installs it. `website/revision-hub/` is the built site, committed in
-   the repo: Cloudflare publishes it from there. (The old repo `ODYXS/revision-hub` held only the built site, for Netlify.)
+   the repo: Cloudflare publishes it from there. (The old repo `ODYXS/revision-hub` held only the built site.)
 4. In a terminal inside that folder, run `claude`. Ask it:
    > Set up the project: run npm install, install Playwright with Chromium, build, and run the tests.
 5. Log in to GitHub once when git asks: pushing to `main` is how a new version goes online (section 3).
@@ -190,11 +183,9 @@ Account first in the top bar, and the top of the hub stays on one line at every 
   Main and Account (their icons), Night / Day, Pricing, EN / FR;
 - one course card at a time, with no other cards on the sides: the next one slides in with a swipe or the arrows;
 - a compact card with the course's name only (a line under the name was removed on 1 November: the user does not want it);
-- Review & Contact right under the dock, clear of the bottom corners where Netlify's badge appears.
+- Review & Contact right under the dock, clear of the bottom corners.
 
 Apart from the swap, tablets, landscape phones and computers look as before.
-
-The user also turns off the "Powered by Netlify" badge: Project configuration → General. It needs no redeploy.
 
 **Legal information.** Built on 31 October, **not online yet**. Under the contact in Review & Contact: the disclaimer,
 "© <year> Zadig Colin. All rights reserved." and a Legal information button. It opens a hub view (`#legal`) with About the
@@ -205,11 +196,9 @@ page ends with the same lines and its own Legal information link to that view (`
 be reached from every page.
 - To confirm: Zadig Colin as publisher and the one responsible for the data (the site already credits him).
 - The host: `LEGAL_HOST` in `build_site.py`, set to `'cloudflare'` on 31 October at the user's request (Cloudflare,
-  Inc., 101 Townsend St., San Francisco, CA 94107, +1 650 319 8930, from its privacy page). The site is still on Netlify:
-  **publish this build together with the move to Cloudflare**, or set it back to `'netlify'` for an upload made before
-  (since 1 November that word also lays the build out for that host).
+  Inc., 101 Townsend St., San Francisco, CA 94107, +1 650 319 8930, from its privacy page).
   The data section only says "the host", so nothing else changes. French law asks for the host's phone: Cloudflare
-  publishes one, Netlify does not.
+  publishes one.
 - Accounts (2 November): Your data names the login service, Supabase (accounts kept in Stockholm), says what Google shares
   with it when someone chooses Continue with Google, and that the same account works on Nexus.
 - The joint project: About the project says Revision Hub and a partner site are gathered on one main page, and the legal
@@ -230,16 +219,15 @@ publishes `website/revision-hub/` from this repo (`ODYXS/revision-hub-source`, r
 build output is now committed with the source. What is left, in section 3: delete the Worker made by mistake, create the D1
 database and give Claude its id, push to `main` (with your OK), create the Pages project, add the two secrets.
 - The three functions are Cloudflare Pages Functions at the same addresses (`/api/ask`, `/api/reviews`, `/api/progress`).
-  Their logic is shared with the Netlify build (`ask/`, `fb/`, `acct/`); each host has its own thin wrapper in `host/`.
+  Their logic lives in `ask/`, `fb/` and `acct/`, wrapped for Cloudflare in `host/cloudflare/`.
 - Reviews and progress are stored in **D1**, not KV: KV can take up to a minute to show a new review everywhere (reviews must
   appear at once), and its free plan allows only 1,000 writes a day.
 - The rate limits (Ask AI 30 a minute per IP; posting reviews and progress 60) are counted in D1: Pages Functions have no
   rate-limiting setting, and Cloudflare's firewall rules need a domain of our own.
-- Accounts: Supabase Auth replaces Netlify Identity (2 November); the user check is one function, `currentUser` in
+- Accounts: Supabase Auth (2 November); the user check is one function, `currentUser` in
   `acct/auth.mjs`, which the build gives the Supabase project.
-- The Netlify layout stays available (`LEGAL_HOST = 'netlify'`) until the move is done; then `host/netlify/` and the Netlify
-  branches of the build and dev server can go.
-- After the move: push the links to revision-hub.fr (ready since 1 November) once the domain shows the site, and, if wanted, the Netlify reviews copied into D1.
+- The build and the dev server are Cloudflare only.
+- revision-hub.fr has been the live address since 2 November. Older reviews that never reached D1 can still be copied in if wanted.
 
 **Stripe.** To do after the shared login.
 - The user needs micro-entrepreneur status (SIRET), a Stripe account, and the legal pages: mentions légales, CGV and a
@@ -250,10 +238,10 @@ database and give Claude its id, push to `main` (with your OK), create the Pages
 
 **Security.** The Groq key and the reviews admin password were pasted into a chat on 25 October. Replace both: make a new
 key on console.groq.com, then add the new `GROQ_API_KEY` and `REVIEWS_ADMIN_KEY` as secrets on Cloudflare (section 3), and
-delete the old Groq key on console.groq.com once Netlify is retired.
+delete the old Groq key on console.groq.com.
 
-**Netlify.** The project was recreated on 25 October 2026 at the same address. The old reviews and the old price-survey
-answers stayed with the old project and are gone. After that upload, nobody has yet checked that the live site's
+The previous host's project was recreated on 25 October 2026. The reviews and the price-survey answers from before that
+stayed with the old project and are gone. After that upload, nobody has yet checked that the live site's
 functions (Ask AI, reviews) work.
 
 **Also open:**
