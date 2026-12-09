@@ -97,7 +97,7 @@ html.rh .fb-hub .fb-avg span{color:var(--muted)}
 html.rh .fb-hub .fb-bars{width:210px;color:var(--muted)}
 html.rh .fb-hub .fb-bar>span{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 html.rh .fb-hub .fb-track{background:color-mix(in oklab, var(--ink) 12%, transparent)}
-html.rh .fb-hub .fb-lane{width:calc(100% + 32px);max-width:1280px;margin:0 -16px;padding:8px 16px;overflow-x:auto;scrollbar-width:thin}
+html.rh .fb-hub .fb-lane{width:calc(100% + 32px);max-width:1280px;margin:0 -16px;padding:8px 16px;overflow-x:auto}
 html.rh .fb-hub .fb-lane.fb-drifting{overflow:hidden;padding:8px 0;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 html.rh .fb-hub .fb-list{display:flex;gap:var(--sp-3);width:max-content;margin:0 auto}

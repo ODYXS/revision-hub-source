@@ -473,7 +473,7 @@ Inventory||Stocks
 Prepaid Expenses||Charges constatées d'avance
 Unearned Revenues||Produits constatés d'avance
 Cost of Goods Sold||Coût d'achat des marchandises vendues
-Learn the rules chapter by chapter, then practise on thirteen full cases and on the exam-format MCQ. Every exercise is scored, and your progress stays in this browser.||Apprends les règles chapitre par chapitre, puis entraîne-toi sur treize cas complets et sur le QCM au format de l'examen. Chaque exercice est noté, et ta progression reste dans ce navigateur.
+Learn the rules chapter by chapter, then practise on a generated full case and on the exam-format MCQ. Every exercise is scored, and your progress stays in this browser.||Apprends les règles chapitre par chapitre, puis entraîne-toi sur treize cas complets et sur le QCM au format de l'examen. Chaque exercice est noté, et ta progression reste dans ce navigateur.
 On the site now||Sur le site maintenant
 Visitors today||Visiteurs aujourd'hui
 Only you see this card. Visitors counted once a day, in Paris time.||Toi seul vois cette carte. Visiteurs comptés une fois par jour, à l'heure de Paris.

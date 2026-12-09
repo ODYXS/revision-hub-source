@@ -2,7 +2,7 @@ import json, time, wave, subprocess, os, sys
 from piper import PiperVoice, SynthesisConfig
 S = os.path.dirname(os.path.abspath(__file__))
 FF = os.environ.get("FFMPEG", "ffmpeg")   # path to ffmpeg (needs libopus)
-speech = json.load(open(os.path.join(S, 'speech.json'), encoding='utf-8'))
+speech = json.load(open(os.environ.get('SPEECH') or os.path.join(S, 'speech.json'), encoding='utf-8'))
 VOICES = {  # language -> gender -> (model, speaker id)
     'en': {'homme': ('en_US-mike-medium.onnx', 0), 'femme': ('en_US-ljspeech-high.onnx', 0)},
     'fr': {'homme': ('fr_FR-upmc-medium.onnx', 1), 'femme': ('fr_FR-upmc-medium.onnx', 0)},
@@ -16,7 +16,7 @@ def voice(name):
     return loaded[name]
 SILENCE = b'\x00\x00' * 11025   # 0.5 s of silence at 22050 Hz, mono, 16-bit (resampled below if the model differs)
 total_audio = 0.0; total_time = 0.0
-for course in ['macro', 'pol']:
+for course in [c for c in ['macro', 'pol', 'fa'] if c in speech]:
     for lang in ['en', 'fr']:
         for gender, (model, sid) in VOICES[lang].items():
             tag = f'{course}/{lang}/{gender}'

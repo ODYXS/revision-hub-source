@@ -369,7 +369,7 @@ body.fx-wide .wrap{max-width:1360px}
 /* run: split */
 .fx-split{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:var(--sp-5);align-items:start}
 .fx-sheet{position:sticky;top:calc(var(--toph,110px) + 14px);max-height:calc(100vh - var(--toph,110px) - 28px);overflow:auto;overscroll-behavior:contain;
-  background:var(--card);border:0;box-shadow:var(--card-shadow);border-radius:var(--r-lg);padding:20px 20px 26px;display:flex;flex-direction:column;gap:var(--sp-2);scrollbar-width:thin}
+  background:var(--card);border:0;box-shadow:var(--card-shadow);border-radius:var(--r-lg);padding:20px 20px 120px;display:flex;flex-direction:column;gap:var(--sp-2)}   /* 120 px at the foot: the last line scrolls clear of the Ask AI button (its top sits ~117 px above the panel's foot) */
 .fx-sname{font-size:1.55rem;font-weight:600;letter-spacing:-.03em}
 .fx-intro{font-size:1rem}
 .fx-rules{border:1px dashed var(--rule-strong);border-radius:var(--r-md);padding:8px 12px;font-size:.9rem;background:var(--sheet);margin-top:4px}
@@ -387,7 +387,7 @@ body.fx-wide .wrap{max-width:1360px}
 .fx-tx.no .fx-txn{background:var(--bad);border-color:var(--bad);color:#fff}
 /* run: answers */
 .fx-ans{container-type:inline-size;display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
-.fx-score{position:sticky;top:var(--toph,110px);z-index:6;background:color-mix(in oklab, var(--room) 78%, transparent);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);display:flex;align-items:center;gap:var(--sp-4);padding:10px 8px 12px;margin:0 -8px;border-bottom:1px solid var(--rule)}
+.fx-score{position:sticky;top:var(--toph,110px);z-index:6;background:var(--room);box-shadow:24px 0 0 var(--room);display:flex;align-items:center;gap:var(--sp-4);padding:10px 8px 12px;margin:0 -8px;border-bottom:1px solid var(--rule)}
 .fx-sbig{display:flex;align-items:baseline;gap:var(--sp-2);flex:none}
 .fx-sbig b{font-family:var(--f-display);font-size:2.1rem;font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
 .fx-sbig span{font-size:.85rem;color:var(--muted);font-weight:600}
@@ -454,6 +454,57 @@ body.fx-wide .wrap{max-width:1360px}
 @media (max-width:480px){.fx-sbig b{font-size:1.7rem}.fx-dots{gap:var(--sp-2)}.fx-clock{font-size:.78rem}.fx-sw{font-size:.84rem;padding:8px 6px}}
 @media (max-width:600px){.cbody{padding:0 14px 18px}.chap>summary{padding:14px;gap:var(--sp-3)}.lt{font-size:.88rem}.lt td,.lt th{padding:7px 6px}.ctitle{font-size:1.05rem}}
 main#app{min-height:62vh}
+/* Learn: a session at a time, its sections as cards; quotes on the sheet */
+/* the sessions slide round without end, the open one in the middle (p3_app.js): three in view, on phones one with its
+   neighbours peeking in; --shift (cards) and --drag (pixels) move the strip, which the view clips, with room for the shadows */
+.chapslide{--gap:var(--sp-3);--cw:calc((100% - 2 * var(--gap)) / 3);display:flex;flex-direction:column;align-items:center;gap:var(--sp-3)}
+@media (max-width:640px){.chapslide{--cw:66%}
+  .chapview{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}}
+.chapview{align-self:stretch;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;padding:6px 8px 18px;margin:-6px -8px -18px}   /* 8 px: under the gap, so the hidden cards' rims stay out */
+.chapnav{display:flex;gap:var(--gap);transform:translateX(calc(50% - var(--cw) / 2 - var(--shift, 3) * (var(--cw) + var(--gap)) + var(--drag, 0px)))}
+.chapnav.sliding{transition:transform var(--dur-2) var(--ease)}
+.chapview.dragging,.chapview.dragging .chapbtn{cursor:grabbing}
+.chapdock{padding:3px}
+.chaparrow{width:40px;height:34px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;position:relative;z-index:3;transition:background-color var(--dur-2) var(--ease)}
+.chaparrow:hover{background:color-mix(in oklab, var(--ink) 7%, transparent)}
+.chaparrow svg{width:var(--ic-md);height:var(--ic-md);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:translate var(--dur-2) var(--spring)}
+.chapprev:hover svg{translate:-2px 0}.chapnext:hover svg{translate:2px 0}
+.chapbtn{flex:0 0 var(--cw);min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-1);text-align:left;border:0;border-radius:var(--r-md);padding:12px 14px;cursor:pointer;color:var(--ink);font:inherit;background:var(--card);box-shadow:var(--card-shadow)}
+.chapbtn b{font:600 1rem/1.25 var(--f-display)}
+.chapbtn[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent), var(--card-shadow);background:var(--accent-soft)}
+.lsec{display:flex;flex-direction:column;gap:var(--sp-3)}
+.lsec h3{font-size:1.15rem}
+.lsec ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:var(--sp-1)}
+.lsec li{line-height:1.5}
+.lsec .lh{font-weight:600}
+.lquote{margin:0;display:flex;flex-direction:column;gap:var(--sp-2);background:var(--sheet);border-radius:var(--r-md);padding:var(--sp-3) var(--sp-4);box-shadow:inset 3px 0 0 var(--accent), inset 0 0 0 1px var(--rule)}
+.lquote p{font-style:italic;line-height:1.55}
+.lquote cite{font-style:normal;color:var(--muted);font-size:.88rem}
+.lsec .tw{min-width:0;max-width:100%;overflow-x:auto}   /* a four-column table (session 3) scrolls inside its card on a phone, never the page */
+.ltable{width:100%;border-collapse:collapse;font-size:.94rem}
+.ltable th{text-align:left;font-weight:600;color:var(--muted);font-size:.85rem;padding:6px 8px;border-bottom:1px solid var(--rule-strong)}
+.ltable td{padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+.ltable td.r{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* full cases starter (9 December 2026): the Political Science MCQ starter, one difficulty row instead of the lessons */
+.mcq-start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,4vw,40px);align-items:center;border-radius:var(--r-xl);padding:clamp(24px,4.5vw,44px);box-shadow:var(--card-shadow);background:var(--card)}
+.mcq-intro{display:flex;flex-direction:column;gap:var(--sp-3)}
+.mcq-intro h1{font-family:var(--f-display);font-weight:600;letter-spacing:-.045em;line-height:.95;font-size:clamp(2.4rem,6vw,3.8rem)}
+.mcq-intro p{color:var(--muted);font-size:1.02rem;max-width:42ch}
+.mcq-set{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.mcq-field{display:flex;flex-direction:column;gap:var(--sp-2)}
+.mcq-label{font-family:var(--f-display);font-weight:600;font-size:.86rem;color:var(--muted)}
+.mcq-len{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-1);padding:4px;border-radius:var(--r-lg);background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule)}
+.mcq-len button{display:flex;flex-direction:column;align-items:center;gap:0;border:0;border-radius:var(--r-md);padding:8px 6px;cursor:pointer;font:inherit;color:var(--ink);background:none;transition:background-color var(--dur-1) var(--ease)}
+.mcq-len b{font:600 1.05rem/1.1 var(--f-display);letter-spacing:-.02em}
+.mcq-len small{color:var(--muted);font-size:.76rem}
+.mcq-len button[aria-checked="true"]{background:var(--accent-fill);color:#fff}.mcq-len button[aria-checked="true"] small{color:rgba(255,255,255,.85)}
+.mcq-go{min-height:52px;font-size:1.02rem}
+@media (max-width:700px){.mcq-start{grid-template-columns:1fr}.mcq-len{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* (9 December 2026) the case sheet's own thumb starts below its rounded corners; questions clear the fixed header when jumped to */
+.fx-sheet::-webkit-scrollbar-track{margin:24px 0}
+.mq{scroll-margin-top:calc(var(--toph,110px) + 16px)}
 </style>
 
 <header class="top">

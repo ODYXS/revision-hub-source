@@ -18,7 +18,7 @@ const card = (c, topics) => [c.must, ...(c.table || []).map(r => r.join(': ')), 
 /* ---------- FA ---------- */
 function fa() {
   const f1 = rd('fa/site/f1_data.js') + '\n' + rd('fa/site/f1_cards.js'), f3 = rd('fa/site/f3_views.js');
-  const chap = f3.slice(f3.indexOf('const CHAPTERS = ['), f3.indexOf('];\nVIEWS.learn') + 2);
+  const chap = f3.slice(f3.indexOf('const CHAPTERS = ['), f3.indexOf('];\nconst ARROW') + 2);
   const frSrc = f3.slice(f3.indexOf('const FR = {'), f3.indexOf('};', f3.indexOf('const FR = {')) + 2);
   const calcSrc = f3.slice(f3.indexOf('const CALC = {'), f3.indexOf('};', f3.indexOf('const CALC = {')) + 2);
   const D = load(f1 + '\nconst TX = n => TXNS.find(t => t.n === n);\n' + frSrc + '\n' + calcSrc + '\n' + chap, ['FLASH', 'LEARN', 'TXNS', 'ACCT', 'TYPE_LABEL', 'FR', 'CHAPTERS']);
@@ -29,20 +29,23 @@ function fa() {
   D.CHAPTERS.forEach(c => {
     let sec = c.title, buf = c.key + '. ';
     const flush = () => { chunk(docs, `Learn · ${sec}`, buf); buf = ''; };
-    c.body.forEach(b => {
+    c.sections.forEach(s => {
+      flush(); sec = `${c.title} · ${s.t}`;
+      s.b.forEach(b => {
       const [k, ...rest] = b;
       if (k === 'tools' || k === 'dc' || k === 'gloss') return;
       if (k === 'h') { flush(); sec = `${c.title} · ${rest[0]}`; return; }
-      if ((k === 'entry' || k === 'reason') && typeof rest[0] === 'number') { const t = TX(rest[0]); if (t) buf += ` IT-4U transaction ${t.n}: ${t.text} Entry: ${entry(t.lines)}.`; return; }
+      if ((k === 'entry' || k === 'reason') && typeof rest[0] === 'number') { const t = TX(rest[0]); if (t) buf += ` Case Co transaction ${t.n}: ${t.text} Entry: ${entry(t.lines)}.`; return; }
       if (k === 'jt') { buf += ' Entry: ' + entry(rest[0]) + '.'; return; }
       if (k === 'mistakes') { buf += ' Common mistakes: ' + flat(rest) + '.'; return; }
       buf += ' ' + flat(rest) + '.';
+      });
     });
     flush();
   });
   D.LEARN.forEach(c => chunk(docs, `Key card · ${c.title}`, card(c)));
   D.FLASH.forEach(([q, a]) => chunk(docs, 'Flashcard', `${q} ${a}`));
-  D.TXNS.forEach(t => chunk(docs, `IT-4U case · transaction ${t.n} (${t.m}) · ${t.title}`, `${t.text} Correct entry: ${entry(t.lines)}. ${t.explain}`));
+  D.TXNS.forEach(t => chunk(docs, `Case Co · transaction ${t.n} (${t.m}) · ${t.title}`, `${t.text} Correct entry: ${entry(t.lines)}. ${t.explain}`));
   chunk(docs, 'Accounts of the course (English → French)', Object.keys(D.ACCT).map(a => `${a} (${D.TYPE_LABEL[D.ACCT[a]]}) = ${D.FR[a] || ''}`).join('; '));
   return { docs, accounts: Object.keys(D.ACCT), fr: Object.entries(D.FR).filter(([a]) => a in D.ACCT) };
 }

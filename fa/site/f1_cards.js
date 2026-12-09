@@ -30,15 +30,15 @@ const FLASH = [
 ['Is land depreciated?','No.'],
 ['At what amount is equipment recorded?','At cost excluding recoverable VAT.'],
 ['Income tax entry when not yet paid?','Dr Income Tax Expense / Cr Other Liabilities.'],
-['Net income?','Revenue − expenses − income tax. IT-4U: €29,000.'],
-['Order of assets on the IT-4U balance sheet?','Least to most liquid: PPE, less accumulated depreciation, accounts receivable, cash.'],
+['Net income?','Revenue − expenses − income tax. Case Co: €29,000.'],
+['Order of assets on the Case Co balance sheet?','Least to most liquid: PPE, less accumulated depreciation, accounts receivable, cash.'],
 ['Order of liabilities and equity?','Longest to shortest term: capital, net income, bank loan, accounts payable, other liabilities, VAT payable.'],
-['IT-4U final cash?','€87,200.'],
-['IT-4U total assets at 31 Dec 2026?','€215,533.33 = 117,000 − 666.67 + 12,000 + 87,200.'],
-['IT-4U profit before tax?','58,000 − 19,333.33 = €38,666.67.'],
-['IT-4U VAT payable?','Output 11,600 − Input 5,533.33 = €6,066.67.'],
-['IT-4U accounts payable at year-end?','€10,800: the three remaining equipment instalments.'],
-['IT-4U accounts receivable at year-end?','€12,000: the unpaid part of the December projects (42,000 − 30,000).'],
+['Case Co final cash?','€87,200.'],
+['Case Co total assets at 31 Dec 2026?','€215,533.33 = 117,000 − 666.67 + 12,000 + 87,200.'],
+['Case Co profit before tax?','58,000 − 19,333.33 = €38,666.67.'],
+['Case Co VAT payable?','Output 11,600 − Input 5,533.33 = €6,066.67.'],
+['Case Co accounts payable at year-end?','€10,800: the three remaining equipment instalments.'],
+['Case Co accounts receivable at year-end?','€12,000: the unpaid part of the December projects (42,000 − 30,000).'],
 ['What does "None of the given answers" usually signal in the MCQ?','The right amount or side is missing from the list — compute it yourself first, then compare.']
 ];
 FLASH.push(
@@ -80,6 +80,6 @@ FLASH.push(
 ['Entry for goods bought for resale (VAT excl. 20,000)?','Dr Inventory 20,000 / Dr Input VAT 4,000 / Cr Cash or Accounts Payable 24,000. An asset, not an expense yet.'],
 ['Year-end entry for the cost of the goods sold?','Dr Cost of Goods Sold / Cr Inventory, for goods available for sale minus closing inventory.'],
 ['Which account records corporate income tax payable in this course?','Other Liabilities, not a separate Income Tax Payable account. It does not change net income or total liabilities.'],
-['Why is the VAT recorded only at year-end in IT-4U?','To simplify the exercise and reduce the number of journal entries. In practice, VAT is generally declared and settled monthly.'],
+['Why is the VAT recorded only at year-end in Case Co?','To simplify the exercise and reduce the number of journal entries. In practice, VAT is generally declared and settled monthly.'],
 ['How is the monthly VAT position determined?','Offset Output VAT against Input VAT: VAT Payable if Output exceeds Input, VAT Receivable if Input exceeds Output.']
 );

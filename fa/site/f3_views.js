@@ -54,7 +54,7 @@ const entryText = lines => lines.map(([a, d, c]) => (d ? 'Dr ' : 'Cr ') + a + ' 
 
 /* ================= OVERVIEW ================= */
 VIEWS.home = function () {
-  const cases = FCASES.filter(C => S.fx && S.fx[C.id] && S.fx[C.id].best != null).length;
+  const cases = Object.values(S.fx || {}).filter(s => s && s.best != null).length;
   let confirmBox = null;
   const resetBtn = h('button', { class: 'btn ghost small', type: 'button', onclick: () => {
     if (confirmBox) return;
@@ -67,11 +67,11 @@ VIEWS.home = function () {
   return h('section', null,
     h('div', { class: 'rh-hero wide stack', id: 'hero' },
       h('h1', null, 'Every ', h('em', { text: 'debit' }), ' has a ', h('b', { text: 'credit' }), '.'),
-      h('p', { text: 'Learn the rules chapter by chapter, then practise on thirteen full cases and on the exam-format MCQ. Every exercise is scored, and your progress stays in this browser.' }),
+      h('p', { text: 'Learn the rules chapter by chapter, then practise on a generated full case and on the exam-format MCQ. Every exercise is scored, and your progress stays in this browser.' }),
       h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => go('full') }, 'Start a full case'),
         h('button', { class: 'btn', type: 'button', onclick: () => go('learn') }, 'Learn the rules'))),
     h('div', { class: 'progress' },
-      stat(`${cases} / ${FCASES.length}`, 'full cases completed'),
+      stat(`${cases}`, 'full cases completed'),
       stat(S.mcqBestPct != null ? `${S.mcqBestPct}%` : '—', 'best MCQ'),
       resetBtn));
 };
@@ -81,138 +81,146 @@ function tile(l, v) { return h('div', { class: 'tile' }, h('span', { class: 'lab
 /* ================= LEARN (chapters you open one at a time) ================= */
 const TX = n => TXNS.find(t => t.n === n);
 const CHAPTERS = [
-{ id: 'eq', title: 'The accounting equation', key: 'Assets = Liabilities + Equity, after every single transaction.', body: [
-  ['p', 'The balance sheet is a photo of the company at one date. On one side, what the company controls: its assets. On the other side, where the money for those assets came from: what it owes to others (liabilities) and what belongs to its owners (equity).'],
-  ['table', ['Part', 'What it is', 'Examples'], [['Assets', 'What the company controls and will use', 'Cash, receivables, land, equipment, recoverable VAT'], ['Liabilities', 'What it owes to others', 'Bank loan, suppliers, VAT due, income tax due'], ['Equity', 'What belongs to the owners', 'Capital contributed + net income of the year']]],
-  ['p', 'Every transaction changes at least two items, so both sides always stay equal. You can check your entries with this table:'],
-  ['table', ['Transaction', 'Assets', 'Liabilities', 'Equity'], [['Partners contribute cash', '↑', '', '↑'], ['The company takes a bank loan', '↑', '↑', ''], ['It buys land for cash', '↑ and ↓', '', ''], ['It pays a supplier it owed', '↓', '↓', ''], ['It earns revenue', '↑', '', '↑'], ['It pays an expense', '↓', '', '↓']]],
-  ['tip', 'Revenue and expenses are parts of equity: revenue increases it, expenses decrease it. At year-end their difference, the net income, is added to equity.'],
-  ['example', 'IT-4U at 31 December 2026', 'Assets 215,533.33 = liabilities 66,533.33 + equity 149,000 (capital 120,000 + net income 29,000).']] },
-{ id: 'dc', title: 'Debit and credit', key: 'DEA–LER: debits increase Expenses and Assets; credits increase Liabilities, Equity and Revenue.', body: [
-  ['p', 'Every account has two columns: debit on the left, credit on the right. The words have no "good" or "bad" meaning: they only say on which side the amount goes. Whether a debit means "up" or "down" depends on the type of account.'],
-  ['dc'],
-  ['p', 'Why is an expense a debit? Because an expense reduces equity, and equity decreases on the debit side. Why is revenue a credit? Because it increases equity, which increases on the credit side.'],
-  ['list', ['In every entry, total debits = total credits.', 'Cash comes in → debit Cash. Cash goes out → credit Cash.', 'Accumulated depreciation is a contra-asset: it is deducted from PPE, so it increases on the credit side.', 'A balance on the "wrong" side is a sign of an error (for example, a credit balance on Cash).']],
-  ['mistakes', ['Thinking that "credit" means money received: receiving money is a debit to Cash.', 'Debiting revenue when a customer pays: revenue is always credited.', 'Forgetting that the two sides of an entry must balance.']]] },
-{ id: 'je', title: 'Writing a journal entry, step by step', key: 'Read → name the accounts → up or down → debit or credit → check VAT → compute → balance.', body: [
-  ['steps', [['Read', 'What happened? What came in, what went out, and with whom: a customer, a supplier, a lender, an owner or the State?'], ['Name the accounts', 'Choose each account and its type: asset, liability, equity, revenue or expense.'], ['Up or down', 'Does each account increase or decrease?'], ['Debit or credit', 'Apply DEA–LER to turn "up/down" into "debit/credit".'], ['Check VAT', 'Is the amount VAT excl. or incl.? Does VAT apply at all?'], ['Compute and balance', 'Work out each amount, then check that total debits = total credits.']]],
-  ['example', 'IT-4U transaction 4', 'IT-4U does €8,000 of IT work (VAT excluded) and the customer pays at once.'],
-  ['reason', 4],
-  ['calc', CALC[4]],
-  ['entry', 4],
-  ['tip', 'Final check: the equation still holds. Assets +9,600 (cash) = liabilities +1,600 (VAT owed to the State) + equity +8,000 (revenue).']] },
-{ id: 'vat', title: 'VAT at 20%', key: 'Excl. → incl.: × 1.2 · Incl. → excl.: ÷ 1.2 · VAT inside an incl. amount: ÷ 6.', body: [
-  ['p', 'The company collects VAT on its sales on behalf of the State (Output VAT, a liability) and recovers the VAT it pays on its purchases (Input VAT, an asset). VAT never belongs to the company: it is never revenue and never an expense.'],
-  ['table', ['You have…', 'You want…', 'Do this'], [['Amount VAT excl.', 'Amount VAT incl.', '× 1.2'], ['Amount VAT incl.', 'Amount VAT excl.', '÷ 1.2'], ['Amount VAT excl.', 'The VAT', '× 20%'], ['Amount VAT incl.', 'The VAT inside it', '÷ 6']]],
-  ['example', 'A sale, VAT excluded (T4)', 'Services €8,000 excl. VAT, paid at once: the customer pays 9,600.'],
-  ['entry', 4],
-  ['example', 'A purchase, VAT included (T5)', 'Online marketing €2,400 incl. VAT, paid at once: 2,400 ÷ 1.2 = 2,000 expense, 2,400 ÷ 6 = 400 recoverable VAT.'],
-  ['entry', 5],
-  ['example', 'Year-end VAT position (T20)', 'Output VAT 11,600 − Input VAT 5,533.33 = 6,066.67 owed to the State. Both VAT accounts are closed; only VAT Payable remains on the balance sheet.'],
-  ['entry', 20],
-  ['list', ['Revenue and expenses are always recorded excluding VAT.', 'Receivables and payables include VAT: they are the full amount owed.', 'No VAT on salaries, loans, interest, loan repayments or capital contributions.', 'If Input VAT is bigger than Output VAT, the difference is a VAT receivable (the State owes the company).']],
-  ['mistakes', ['Reading a VAT-incl. amount as VAT excl. (adding 20% again), or the reverse.', 'Swapping Input VAT and Output VAT.', 'Adding VAT to salaries.', 'Computing VAT on only part of the amount (one month of rent instead of all of them).']]] },
-{ id: 'accr', title: 'Accrual basis: when to record', key: 'Record revenue when the work is done and expenses when they are incurred, not when cash moves.', body: [
-  ['p', 'The date of the payment does not decide when something is recorded. Revenue belongs to the period in which the work is done; an expense belongs to the period in which the service is received or used. The cash can come later: it is then a receivable (the customer owes the company) or a payable (the company owes its supplier).'],
-  ['table', ['Situation', 'What you record'], [['Work done, customer pays later', 'Dr Accounts Receivable (incl. VAT) / Cr Revenue / Cr Output VAT'], ['Later, the customer pays', 'Dr Cash / Cr Accounts Receivable: no new revenue, no new VAT'], ['Bill received, paid later', 'Dr Expense + Dr Input VAT / Cr Accounts Payable (incl. VAT)'], ['Later, the supplier is paid', 'Dr Accounts Payable / Cr Cash: no new expense']]],
-  ['tip', 'The IT-4U case simplifies the rent: it is recorded only when it is paid on 31 December.'],
-  ['mistakes', ['Recording revenue (and VAT) again when the customer pays.', 'Recording the expense again when the supplier is paid.', 'Waiting for the payment to record revenue or an expense.']]] },
-{ id: 'ppe', title: 'Fixed assets and depreciation', key: 'Annual depreciation = (cost − residual value) ÷ useful life. Monthly = annual ÷ 12.', body: [
-  ['p', 'Land, buildings and equipment that the company uses for several years are assets (Property, Plant and Equipment). They are recorded at cost, excluding recoverable VAT. Depreciation spreads that cost over the years of use: each year, part of the cost becomes an expense.'],
-  ['example', 'IT-4U transaction 19', 'Equipment bought for 12,000 (excl. VAT) on 1 November, useful life 3 years, no residual value: 12,000 ÷ 3 = 4,000 per year = 333.33 per month. November and December = 2 months = 666.67.'],
-  ['entry', 19],
-  ['table', ['On the balance sheet', '€'], [['Property, Plant and Equipment (cost)', '117,000.00'], ['Less: accumulated depreciation', '(666.67)'], ['Net book value', '116,333.33']]],
-  ['list', ['Land is not depreciated: it does not wear out.', 'Accumulated depreciation is a contra-asset: it grows on the credit side and is deducted from PPE.', 'Net book value = cost − accumulated depreciation.', 'Count the months from the purchase date to the year-end.']],
-  ['mistakes', ['One month of depreciation instead of the number of months used.', 'Depreciating land.', 'Including the VAT in the cost of the asset.', 'Crediting PPE directly instead of Accumulated Depreciation.']]] },
-{ id: 'loan', title: 'Loans: principal and interest', key: 'Interest = principal × annual rate × months ÷ 12 → an expense. Repaying principal → reduces the debt.', body: [
-  ['p', 'Borrowing brings cash in and creates a liability: a loan is never revenue. Afterwards there are two different flows. Interest is the cost of borrowing: it is an expense. Repaying the principal only gives back what was borrowed: it reduces the Bank Loan and is not an expense.'],
-  ['table', ['Event', 'Entry'], [['Receive the loan', 'Dr Cash / Cr Bank Loan'], ['Pay interest', 'Dr Interest Expense / Cr Cash'], ['Repay an instalment of principal', 'Dr Bank Loan / Cr Cash']]],
-  ['example', 'IT-4U transactions 16 and 17', 'Loan 50,000 at 6% per year since 1 September: 50,000 × 6% × 4/12 = 1,000 of interest. First of 5 equal annual instalments: 50,000 ÷ 5 = 10,000, so 40,000 remains.'],
-  ['entry', 16],
-  ['entry', 17],
-  ['list', ['After a repayment, interest is computed on the remaining principal.', 'A stricter balance sheet splits the loan: the part due within 12 months (10,000) is current, the rest (30,000) non-current.']],
-  ['mistakes', ['Debiting interest to the Bank Loan account.', 'Treating the principal repayment as an expense.', 'Forgetting to prorate the annual rate (× months ÷ 12).']]] },
-{ id: 'tax', title: 'Profit and income tax', key: 'Profit before tax = revenue − expenses · tax = 25% × profit before tax · net income = profit − tax.', body: [
-  ['table', ['IT-4U income statement', '€'], [['Revenue', '58,000.00'], ['Expenses', '(19,333.33)'], ['Profit before tax', '38,666.67'], ['Income tax (25%)', '(9,666.67)'], ['Net income', '29,000.00']]],
-  ['entry', 21],
-  ['p', 'Income tax is computed last, once every other expense of the year is recorded, because it depends on the profit. It is usually paid the following year, so it is a liability. In this course it is recorded in the account Other Liabilities, not in a separate Income Tax Payable account.'],
-  ['list', ['Not expenses: VAT, loan principal repayments, purchases of PPE (only their depreciation is), and payments of amounts already recorded.', 'Net income = 75% of profit before tax when the rate is 25%.']],
-  ['mistakes', ['Booking the tax debt in Accounts Payable (that account is for suppliers): in this course it goes to Other Liabilities.', 'Giving profit before tax as the net income.']]] },
-{ id: 'fs', title: 'The financial statements', key: 'Income statement = performance over the period. Balance sheet = position at one date.', body: [
-  ['p', 'The income statement adds up the revenue and expenses of the period and gives the net income. The balance sheet lists, at the closing date, what the company has and how it is financed. The net income is the link between the two: it appears at the bottom of the income statement and in the equity of the balance sheet.'],
-  ['table', ['IT-4U balance sheet at 31 December 2026 (Session 5 solution)', '€'], [['Assets (from least to most liquid)', ''], ['Property, Plant and Equipment', '117,000.00'], ['Less: Accumulated Depreciation', '(666.67)'], ['Accounts Receivable', '12,000.00'], ['Cash', '87,200.00'], ['Liabilities and Equity (from longest to shortest term)', ''], ['Capital', '120,000.00'], ['Net Income', '29,000.00'], ['Bank Loan', '40,000.00'], ['Accounts Payable', '10,800.00'], ['Other Liabilities', '9,666.67'], ['VAT Payable', '6,066.67'], ['Total Assets = Total Liabilities and Equity', '215,533.33']]],
-  ['list', ['Assets are listed from the least to the most liquid: PPE first, cash last. Inventory, if there is some, and prepaid expenses sit between the fixed assets and the receivables.', 'Liabilities and equity go from the longest to the shortest term: equity, then the bank loan, then short-term debts (unearned revenues, if any, go with them).', 'Input and Output VAT are closed at year-end: only the net VAT Payable (or Receivable) appears.', 'Total assets must equal total liabilities and equity.']],
-  ['tip', 'Note on VAT (Session 5): in this case the VAT position is calculated and recorded only at the end of the financial year, to simplify the exercise and reduce the number of journal entries. In practice, VAT is generally declared and settled monthly: at the end of each month, the company offsets Output VAT against Input VAT. The result is VAT Payable (if Output VAT exceeds Input VAT) or VAT Receivable (if Input VAT exceeds Output VAT).'],
-  ['tip', 'Note on income tax (Session 5): corporate income tax is calculated on the taxable profit and recognised as an expense in the income statement. If it is still unpaid at year-end, the amount is also a liability on the balance sheet. In this course, the account Other Liabilities records the income tax payable, rather than a separate account named Income Tax Payable. This simplified classification does not affect net income or total liabilities.'],
-  ['mistakes', ['Listing the balance sheet in the wrong order (the most liquid asset first).', 'Putting the income tax debt in Accounts Payable or in a separate account: here it is Other Liabilities.']]] },
-{ id: 'prepaid', title: 'Prepaid expenses', key: 'Cash paid before the expense is used is first an asset (Prepaid Expenses), then an expense as the months go by.', body: [
-  ['p', 'Prepaid expenses are advance cash payments that will ultimately become expenses. The cash leaves before the expense is recognised, so the payment is not an expense yet: it is an asset, because the company has paid for something it has not used yet.'],
-  ['table', ['Cash is paid or received…', 'Expense side', 'Revenue side'], [['before the expense or revenue is recognised', 'Prepaid Expenses', 'Unearned Revenues'], ['after the expense or revenue is recognised', 'Accrued Expenses (not covered here)', 'Accrued Revenues (not covered here)']]],
-  ['table', ['When', 'Entry'], [['The payment is made in advance', 'Dr Prepaid Expenses (+ Dr Input VAT if there is VAT) / Cr Cash'], ['At year-end (adjusting entry), for the months used', 'Dr the expense (Rent, Insurance, Advertising) / Cr Prepaid Expenses']]],
-  ['example', 'Rent paid six months in advance', 'On 1 September, a shop pays six months of rent in advance: 6 × 1,000 = 6,000 (VAT excl.), so 7,200 with VAT.'],
-  ['jt', [['Prepaid Expenses', 6000, 0], ['Input VAT', 1200, 0], ['Cash', 0, 7200]]],
-  ['table', ['Month-by-month', 'Rent used', 'Still prepaid'], [['September', '1,000', '5,000'], ['October', '1,000', '4,000'], ['November', '1,000', '3,000'], ['December', '1,000', '2,000']]],
-  ['p', 'On 31 December, four months have been used: 6,000 ÷ 6 × 4 = 4,000.'],
-  ['jt', [['Rent Expense', 4000, 0], ['Prepaid Expenses', 0, 4000]]],
-  ['p', 'No cash moves in the adjusting entry. 2,000 stays on the balance sheet as a current asset, Prepaid Expenses (two months of rent that belong to next year).'],
-  ['tip', 'The slides define prepaid expenses but do not say how VAT is handled. In the exercises of this site, the VAT on a prepayment is recorded when the cash moves (Input VAT), like any invoice, and the adjusting entry has no VAT. Insurance carries no VAT.'],
-  ['mistakes', ['Recording the whole payment as an expense at once.', 'Forgetting the adjusting entry: expenses are too low and assets too high.', 'Crediting Cash again in the adjusting entry: nothing is paid.', 'Adding VAT to the adjusting entry.']]] },
-{ id: 'unearned', title: 'Unearned revenues', key: 'Cash received before the service is provided is first a liability (Unearned Revenues), then revenue as the service is given.', body: [
-  ['p', 'Unearned revenues are cash received from customers before any services or goods are provided. The company has the cash but has not earned it yet: it still owes the service. So it is a liability, not revenue.'],
-  ['table', ['When', 'Entry'], [['Cash is received in advance', 'Dr Cash / Cr Unearned Revenues / Cr Output VAT (if there is VAT)'], ['At year-end (adjusting entry), for the months served', 'Dr Unearned Revenues / Cr Revenue']]],
-  ['example', 'A twelve-month membership paid in advance', 'On 1 December, members pay 2,400 (VAT excl.) for twelve months of service: 2,400 + 480 of VAT = 2,880 received.'],
-  ['jt', [['Cash', 2880, 0], ['Unearned Revenues', 0, 2400], ['Output VAT', 0, 480]]],
-  ['table', ['Month-by-month', 'Revenue earned', 'Still unearned'], [['December', '200', '2,200'], ['January', '200', '2,000'], ['February', '200', '1,800']]],
-  ['p', 'On 31 December, one month has been served: 2,400 ÷ 12 × 1 = 200.'],
-  ['jt', [['Unearned Revenues', 200, 0], ['Revenue', 0, 200]]],
-  ['p', 'No cash moves in the adjusting entry. 2,200 stays on the balance sheet as a liability: the company still owes 11 months of service. If nothing has been delivered by the year-end, nothing is earned: there is no adjusting entry.'],
-  ['tip', 'The slides define unearned revenues but do not say how VAT is handled. In the exercises of this site, the VAT charged is recorded when the cash comes in (Output VAT), and the adjusting entry has no VAT.'],
-  ['mistakes', ['Recording the cash received in advance as revenue.', 'Forgetting the adjusting entry: revenue is too low and liabilities too high.', 'Debiting Cash in the adjusting entry: no cash comes in.', 'Recording the VAT again when the revenue is earned.']]] },
-{ id: 'inv', title: 'Inventory and cost of goods sold', key: 'Inventory is a current asset: goods left at the end = goods at the start + purchases − goods sold (COGS).', body: [
-  ['p', 'Inventory is made of the goods a company holds to be used or sold. It can be of four kinds: raw materials, work-in-progress, merchandises or finished products. It appears on the balance sheet as a current asset. A service company, like IT-4U, has no inventory on its balance sheet.'],
-  ['table', ['Inventory and COGS', 'Where'], [['Beginning balance of inventory (goods left at the start of the period)', 'Balance sheet'], ['+ New purchases', ''], ['= Goods available for sale', ''], ['− Goods sold (COGS)', 'Income statement'], ['= Closing balance of inventory (goods left at the end of the period)', 'Balance sheet']]],
-  ['example', 'A shop, first year', 'No beginning inventory. Purchases: 20,000. A stock count at year-end shows goods costing 7,500 still on the shelves. Goods available for sale = 0 + 20,000 = 20,000, so COGS = 20,000 − 7,500 = 12,500.'],
-  ['jt', [['Cost of Goods Sold', 12500, 0], ['Inventory', 0, 12500]]],
-  ['p', 'Closing inventory = 7,500, a current asset. COGS = 12,500, an expense of the income statement.'],
-  ['tip', 'The slides give this flow, not the journal entries. In the exercises of this site, goods bought for resale are debited to Inventory at cost excluding VAT (with Input VAT), and at year-end the cost of the goods sold is Dr Cost of Goods Sold / Cr Inventory.'],
-  ['mistakes', ['Recording goods bought for resale as an expense at once: they are an asset until sold.', 'Counting the selling price instead of the cost in Inventory and COGS.', 'Putting Inventory on the balance sheet of a service company.', 'Forgetting that COGS reduces Inventory: only the unsold goods stay.']]] },
-{ id: 'close', title: 'Year-end checklist', key: 'Record everything of the year, then interest, repayment, depreciation, VAT position, and income tax last.', body: [
-  ['steps', [['All invoices and bills', 'Every sale and purchase of the year is recorded, paid or not (accrual basis).'], ['Interest', 'Interest for the months elapsed.'], ['Loan instalment', 'Principal repaid during the year reduces the Bank Loan.'], ['Depreciation', 'For each asset, the months used this year. No depreciation on land.'], ['Prepaid expenses', 'The months used become an expense: Dr the expense / Cr Prepaid Expenses.'], ['Unearned revenues', 'The months served become revenue: Dr Unearned Revenues / Cr Revenue.'], ['Cost of goods sold', 'Goods available for sale − closing inventory: Dr Cost of Goods Sold / Cr Inventory.'], ['VAT position', 'Output VAT − Input VAT → VAT Payable (or Receivable).'], ['Income tax', '25% of profit before tax, recorded last.'], ['Statements', 'Build the income statement and the balance sheet, then check Assets = Liabilities + Equity.']]],
-  ['tip', 'If the balance sheet does not balance, look first for an entry whose debits and credits differ, then for VAT recorded twice or a payment recorded as an expense.']] },
-{ id: 'traps', title: 'The traps to avoid', key: 'Most errors come from VAT and from confusing a payment with an expense.', body: [
-  ['p', 'These are the mistakes found in the proposed IT-4U solution. They are also the classic traps of the exam MCQ.'],
-  ['table', ['Trap', 'Where in IT-4U'], [['VAT excl. read as incl., or the reverse', 'T4, T15'], ['Input VAT and Output VAT mixed up', 'T8'], ['VAT on salaries, or on only part of the amount', 'T14, T10, T13'], ['Revenue/VAT or expense recorded again when cash is collected or paid', 'T11, T12'], ['Interest charged to the loan', 'T16'], ['One month of depreciation instead of two', 'T19'], ['Tax debt booked in Accounts Payable', 'T21']]],
-  ['tip', 'Train on these traps in Spot the error and in the full cases.']] },
-{ id: 'tools', title: 'Calculators', key: 'VAT, depreciation and interest, computed for you.', body: [['tools']] },
-{ id: 'gloss', title: 'English → French glossary', key: 'Every account of the course with its French name.', body: [['gloss']] }
+{ id: 'eq', title: 'The accounting equation', key: 'Assets = Liabilities + Equity, after every single transaction.', sections: [
+  { t: 'What the balance sheet shows', b: [
+    ['p', 'The balance sheet is a photo of the company at one date. On one side, what the company controls: its assets. On the other side, where the money for those assets came from: what it owes to others (liabilities) and what belongs to its owners (equity).'],
+    ['table', ['Part', 'What it is', 'Examples'], [['Assets', 'What the company controls and will use', 'Cash, receivables, land, equipment, recoverable VAT'], ['Liabilities', 'What it owes to others', 'Bank loan, suppliers, VAT due, income tax due'], ['Equity', 'What belongs to the owners', 'Capital contributed + net income of the year']]]] },
+  { t: 'Every transaction keeps it balanced', b: [
+    ['p', 'Every transaction changes at least two items, so both sides always stay equal. You can check your entries with this table:'],
+    ['table', ['Transaction', 'Assets', 'Liabilities', 'Equity'], [['Partners contribute cash', '↑', '', '↑'], ['The company takes a bank loan', '↑', '↑', ''], ['It buys land for cash', '↑ and ↓', '', ''], ['It pays a supplier it owed', '↓', '↓', ''], ['It earns revenue', '↑', '', '↑'], ['It pays an expense', '↓', '', '↓']]],
+    ['tip', 'Revenue and expenses are parts of equity: revenue increases it, expenses decrease it. At year-end their difference, the net income, is added to equity.'],
+    ['example', 'Case Co at 31 December 2026', 'Assets 215,533.33 = liabilities 66,533.33 + equity 149,000 (capital 120,000 + net income 29,000).']] }
+] },
+{ id: 'rec', title: 'Debit, credit and journal entries', key: 'DEA–LER: debits increase Expenses and Assets; credits increase Liabilities, Equity and Revenue. Then write each entry step by step.', sections: [
+  { t: 'Two columns, two meanings', b: [
+    ['p', 'Every account has two columns: debit on the left, credit on the right. The words have no "good" or "bad" meaning: they only say on which side the amount goes. Whether a debit means "up" or "down" depends on the type of account.'],
+    ['dc'],
+    ['p', 'Why is an expense a debit? Because an expense reduces equity, and equity decreases on the debit side. Why is revenue a credit? Because it increases equity, which increases on the credit side.']] },
+  { t: 'Rules and mistakes', b: [
+    ['list', ['In every entry, total debits = total credits.', 'Cash comes in → debit Cash. Cash goes out → credit Cash.', 'Accumulated depreciation is a contra-asset: it is deducted from PPE, so it increases on the credit side.', 'A balance on the "wrong" side is a sign of an error (for example, a credit balance on Cash).']],
+    ['mistakes', ['Thinking that "credit" means money received: receiving money is a debit to Cash.', 'Debiting revenue when a customer pays: revenue is always credited.', 'Forgetting that the two sides of an entry must balance.']]] },
+  { t: 'Six steps', b: [
+    ['steps', [['Read', 'What happened? What came in, what went out, and with whom: a customer, a supplier, a lender, an owner or the State?'], ['Name the accounts', 'Choose each account and its type: asset, liability, equity, revenue or expense.'], ['Up or down', 'Does each account increase or decrease?'], ['Debit or credit', 'Apply DEA–LER to turn "up/down" into "debit/credit".'], ['Check VAT', 'Is the amount VAT excl. or incl.? Does VAT apply at all?'], ['Compute and balance', 'Work out each amount, then check that total debits = total credits.']]]] },
+  { t: 'Worked example: transaction 4', b: [
+    ['example', 'Case Co transaction 4', 'Case Co does €8,000 of IT work (VAT excluded) and the customer pays at once.'],
+    ['reason', 4],
+    ['calc', CALC[4]],
+    ['entry', 4],
+    ['tip', 'Final check: the equation still holds. Assets +9,600 (cash) = liabilities +1,600 (VAT owed to the State) + equity +8,000 (revenue).']] }
+] },
+{ id: 'vat', title: 'VAT at 20%', key: 'Excl. → incl.: × 1.2 · Incl. → excl.: ÷ 1.2 · VAT inside an incl. amount: ÷ 6.', sections: [
+  { t: 'What VAT is in the accounts', b: [
+    ['p', 'The company collects VAT on its sales on behalf of the State (Output VAT, a liability) and recovers the VAT it pays on its purchases (Input VAT, an asset). VAT never belongs to the company: it is never revenue and never an expense.'],
+    ['table', ['You have…', 'You want…', 'Do this'], [['Amount VAT excl.', 'Amount VAT incl.', '× 1.2'], ['Amount VAT incl.', 'Amount VAT excl.', '÷ 1.2'], ['Amount VAT excl.', 'The VAT', '× 20%'], ['Amount VAT incl.', 'The VAT inside it', '÷ 6']]]] },
+  { t: 'Recording VAT', b: [
+    ['example', 'A sale, VAT excluded (T4)', 'Services €8,000 excl. VAT, paid at once: the customer pays 9,600.'],
+    ['entry', 4],
+    ['example', 'A purchase, VAT included (T5)', 'Online marketing €2,400 incl. VAT, paid at once: 2,400 ÷ 1.2 = 2,000 expense, 2,400 ÷ 6 = 400 recoverable VAT.'],
+    ['entry', 5],
+    ['example', 'Year-end VAT position (T20)', 'Output VAT 11,600 − Input VAT 5,533.33 = 6,066.67 owed to the State. Both VAT accounts are closed; only VAT Payable remains on the balance sheet.'],
+    ['entry', 20]] },
+  { t: 'Rules and mistakes', b: [
+    ['list', ['Revenue and expenses are always recorded excluding VAT.', 'Receivables and payables include VAT: they are the full amount owed.', 'No VAT on salaries, loans, interest, loan repayments or capital contributions.', 'If Input VAT is bigger than Output VAT, the difference is a VAT receivable (the State owes the company).']],
+    ['mistakes', ['Reading a VAT-incl. amount as VAT excl. (adding 20% again), or the reverse.', 'Swapping Input VAT and Output VAT.', 'Adding VAT to salaries.', 'Computing VAT on only part of the amount (one month of rent instead of all of them).']]] }
+] },
+{ id: 'ltd', title: 'Loans, fixed assets and depreciation', key: 'Interest = principal × annual rate × months ÷ 12 → an expense. Depreciation = (cost − residual value) ÷ useful life, monthly = annual ÷ 12.', sections: [
+  { t: 'Borrowing and repaying', b: [
+    ['p', 'Borrowing brings cash in and creates a liability: a loan is never revenue. Afterwards there are two different flows. Interest is the cost of borrowing: it is an expense. Repaying the principal only gives back what was borrowed: it reduces the Bank Loan and is not an expense.'],
+    ['table', ['Event', 'Entry'], [['Receive the loan', 'Dr Cash / Cr Bank Loan'], ['Pay interest', 'Dr Interest Expense / Cr Cash'], ['Repay an instalment of principal', 'Dr Bank Loan / Cr Cash']]]] },
+  { t: 'Worked example: transactions 16 and 17', b: [
+    ['example', 'Case Co transactions 16 and 17', 'Loan 50,000 at 6% per year since 1 September: 50,000 × 6% × 4/12 = 1,000 of interest. First of 5 equal annual instalments: 50,000 ÷ 5 = 10,000, so 40,000 remains.'],
+    ['entry', 16],
+    ['entry', 17],
+    ['list', ['After a repayment, interest is computed on the remaining principal.', 'A stricter balance sheet splits the loan: the part due within 12 months (10,000) is current, the rest (30,000) non-current.']],
+    ['mistakes', ['Debiting interest to the Bank Loan account.', 'Treating the principal repayment as an expense.', 'Forgetting to prorate the annual rate (× months ÷ 12).']]] },
+  { t: 'Cost and depreciation', b: [
+    ['p', 'Land, buildings and equipment that the company uses for several years are assets (Property, Plant and Equipment). They are recorded at cost, excluding recoverable VAT. Depreciation spreads that cost over the years of use: each year, part of the cost becomes an expense.'],
+    ['example', 'Case Co transaction 19', 'Equipment bought for 12,000 (excl. VAT) on 1 November, useful life 3 years, no residual value: 12,000 ÷ 3 = 4,000 per year = 333.33 per month. November and December = 2 months = 666.67.'],
+    ['entry', 19]] },
+  { t: 'On the balance sheet', b: [
+    ['table', ['On the balance sheet', '€'], [['Property, Plant and Equipment (cost)', '117,000.00'], ['Less: accumulated depreciation', '(666.67)'], ['Net book value', '116,333.33']]],
+    ['list', ['Land is not depreciated: it does not wear out.', 'Accumulated depreciation is a contra-asset: it grows on the credit side and is deducted from PPE.', 'Net book value = cost − accumulated depreciation.', 'Count the months from the purchase date to the year-end.']],
+    ['mistakes', ['One month of depreciation instead of the number of months used.', 'Depreciating land.', 'Including the VAT in the cost of the asset.', 'Crediting PPE directly instead of Accumulated Depreciation.']]] }
+] },
+{ id: 'adj', title: 'Accruals and year-end adjustments', key: 'Record revenue when the work is done and expenses when incurred, not when cash moves. At year-end, prepaid and unearned items move to the income statement, and inventory to cost of goods sold.', sections: [
+  { t: 'Record when the work is done', b: [
+    ['p', 'The date of the payment does not decide when something is recorded. Revenue belongs to the period in which the work is done; an expense belongs to the period in which the service is received or used. The cash can come later: it is then a receivable (the customer owes the company) or a payable (the company owes its supplier).'],
+    ['table', ['Situation', 'What you record'], [['Work done, customer pays later', 'Dr Accounts Receivable (incl. VAT) / Cr Revenue / Cr Output VAT'], ['Later, the customer pays', 'Dr Cash / Cr Accounts Receivable: no new revenue, no new VAT'], ['Bill received, paid later', 'Dr Expense + Dr Input VAT / Cr Accounts Payable (incl. VAT)'], ['Later, the supplier is paid', 'Dr Accounts Payable / Cr Cash: no new expense']]],
+    ['tip', 'The case simplifies the rent: it is recorded only when it is paid on 31 December.'],
+    ['mistakes', ['Recording revenue (and VAT) again when the customer pays.', 'Recording the expense again when the supplier is paid.', 'Waiting for the payment to record revenue or an expense.']]] },
+  { t: 'Paid before it is used', b: [
+    ['p', 'Prepaid expenses are advance cash payments that will ultimately become expenses. The cash leaves before the expense is recognised, so the payment is not an expense yet: it is an asset, because the company has paid for something it has not used yet.'],
+    ['table', ['Cash is paid or received…', 'Expense side', 'Revenue side'], [['before the expense or revenue is recognised', 'Prepaid Expenses', 'Unearned Revenues'], ['after the expense or revenue is recognised', 'Accrued Expenses (not covered here)', 'Accrued Revenues (not covered here)']]],
+    ['table', ['When', 'Entry'], [['The payment is made in advance', 'Dr Prepaid Expenses (+ Dr Input VAT if there is VAT) / Cr Cash'], ['At year-end (adjusting entry), for the months used', 'Dr the expense (Rent, Insurance, Advertising) / Cr Prepaid Expenses']]],
+    ['example', 'Rent paid six months in advance', 'On 1 September, a shop pays six months of rent in advance: 6 × 1,000 = 6,000 (VAT excl.), so 7,200 with VAT.'],
+    ['jt', [['Prepaid Expenses', 6000, 0], ['Input VAT', 1200, 0], ['Cash', 0, 7200]]]] },
+  { t: 'Prepaid: month by month and the year-end entry', b: [
+    ['table', ['Month-by-month', 'Rent used', 'Still prepaid'], [['September', '1,000', '5,000'], ['October', '1,000', '4,000'], ['November', '1,000', '3,000'], ['December', '1,000', '2,000']]],
+    ['p', 'On 31 December, four months have been used: 6,000 ÷ 6 × 4 = 4,000.'],
+    ['jt', [['Rent Expense', 4000, 0], ['Prepaid Expenses', 0, 4000]]],
+    ['p', 'No cash moves in the adjusting entry. 2,000 stays on the balance sheet as a current asset, Prepaid Expenses (two months of rent that belong to next year).'],
+    ['tip', 'The slides define prepaid expenses but do not say how VAT is handled. In the exercises of this site, the VAT on a prepayment is recorded when the cash moves (Input VAT), like any invoice, and the adjusting entry has no VAT. Insurance carries no VAT.'],
+    ['mistakes', ['Recording the whole payment as an expense at once.', 'Forgetting the adjusting entry: expenses are too low and assets too high.', 'Crediting Cash again in the adjusting entry: nothing is paid.', 'Adding VAT to the adjusting entry.']]] },
+  { t: 'Received before it is earned', b: [
+    ['p', 'Unearned revenues are cash received from customers before any services or goods are provided. The company has the cash but has not earned it yet: it still owes the service. So it is a liability, not revenue.'],
+    ['table', ['When', 'Entry'], [['Cash is received in advance', 'Dr Cash / Cr Unearned Revenues / Cr Output VAT (if there is VAT)'], ['At year-end (adjusting entry), for the months served', 'Dr Unearned Revenues / Cr Revenue']]],
+    ['example', 'A twelve-month membership paid in advance', 'On 1 December, members pay 2,400 (VAT excl.) for twelve months of service: 2,400 + 480 of VAT = 2,880 received.'],
+    ['jt', [['Cash', 2880, 0], ['Unearned Revenues', 0, 2400], ['Output VAT', 0, 480]]]] },
+  { t: 'Unearned: month by month and the year-end entry', b: [
+    ['table', ['Month-by-month', 'Revenue earned', 'Still unearned'], [['December', '200', '2,200'], ['January', '200', '2,000'], ['February', '200', '1,800']]],
+    ['p', 'On 31 December, one month has been served: 2,400 ÷ 12 × 1 = 200.'],
+    ['jt', [['Unearned Revenues', 200, 0], ['Revenue', 0, 200]]],
+    ['p', 'No cash moves in the adjusting entry. 2,200 stays on the balance sheet as a liability: the company still owes 11 months of service. If nothing has been delivered by the year-end, nothing is earned: there is no adjusting entry.'],
+    ['tip', 'The slides define unearned revenues but do not say how VAT is handled. In the exercises of this site, the VAT charged is recorded when the cash comes in (Output VAT), and the adjusting entry has no VAT.'],
+    ['mistakes', ['Recording the cash received in advance as revenue.', 'Forgetting the adjusting entry: revenue is too low and liabilities too high.', 'Debiting Cash in the adjusting entry: no cash comes in.', 'Recording the VAT again when the revenue is earned.']]] },
+  { t: 'What counts as inventory', b: [
+    ['p', 'Inventory is made of the goods a company holds to be used or sold. It can be of four kinds: raw materials, work-in-progress, merchandises or finished products. It appears on the balance sheet as a current asset. A service company, like Case Co, has no inventory on its balance sheet.'],
+    ['table', ['Inventory and COGS', 'Where'], [['Beginning balance of inventory (goods left at the start of the period)', 'Balance sheet'], ['+ New purchases', ''], ['= Goods available for sale', ''], ['− Goods sold (COGS)', 'Income statement'], ['= Closing balance of inventory (goods left at the end of the period)', 'Balance sheet']]],
+    ['tip', 'The slides give this flow, not the journal entries. In the exercises of this site, goods bought for resale are debited to Inventory at cost excluding VAT (with Input VAT), and at year-end the cost of the goods sold is Dr Cost of Goods Sold / Cr Inventory.']] },
+  { t: 'Worked example: a shop', b: [
+    ['example', 'A shop, first year', 'No beginning inventory. Purchases: 20,000. A stock count at year-end shows goods costing 7,500 still on the shelves. Goods available for sale = 0 + 20,000 = 20,000, so COGS = 20,000 − 7,500 = 12,500.'],
+    ['jt', [['Cost of Goods Sold', 12500, 0], ['Inventory', 0, 12500]]],
+    ['p', 'Closing inventory = 7,500, a current asset. COGS = 12,500, an expense of the income statement.'],
+    ['mistakes', ['Recording goods bought for resale as an expense at once: they are an asset until sold.', 'Counting the selling price instead of the cost in Inventory and COGS.', 'Putting Inventory on the balance sheet of a service company.', 'Forgetting that COGS reduces Inventory: only the unsold goods stay.']]] }
+] },
+{ id: 'fin', title: 'Year-end and the financial statements', key: 'Record everything of the year, then interest, depreciation, adjustments, VAT position and income tax last. Then build the income statement and the balance sheet.', sections: [
+  { t: 'Work through the year in this order', b: [
+    ['steps', [['All invoices and bills', 'Every sale and purchase of the year is recorded, paid or not (accrual basis).'], ['Interest', 'Interest for the months elapsed.'], ['Loan instalment', 'Principal repaid during the year reduces the Bank Loan.'], ['Depreciation', 'For each asset, the months used this year. No depreciation on land.'], ['Prepaid expenses', 'The months used become an expense: Dr the expense / Cr Prepaid Expenses.'], ['Unearned revenues', 'The months served become revenue: Dr Unearned Revenues / Cr Revenue.'], ['Cost of goods sold', 'Goods available for sale − closing inventory: Dr Cost of Goods Sold / Cr Inventory.'], ['VAT position', 'Output VAT − Input VAT → VAT Payable (or Receivable).'], ['Income tax', '25% of profit before tax, recorded last.'], ['Statements', 'Build the income statement and the balance sheet, then check Assets = Liabilities + Equity.']]],
+    ['tip', 'If the balance sheet does not balance, look first for an entry whose debits and credits differ, then for VAT recorded twice or a payment recorded as an expense.']] },
+  { t: 'Computed last', b: [
+    ['table', ['Case Co income statement', '€'], [['Revenue', '58,000.00'], ['Expenses', '(19,333.33)'], ['Profit before tax', '38,666.67'], ['Income tax (25%)', '(9,666.67)'], ['Net income', '29,000.00']]],
+    ['entry', 21],
+    ['p', 'Income tax is computed last, once every other expense of the year is recorded, because it depends on the profit. It is usually paid the following year, so it is a liability. In this course it is recorded in the account Other Liabilities, not in a separate Income Tax Payable account.'],
+    ['list', ['Not expenses: VAT, loan principal repayments, purchases of PPE (only their depreciation is), and payments of amounts already recorded.', 'Net income = 75% of profit before tax when the rate is 25%.']],
+    ['mistakes', ['Booking the tax debt in Accounts Payable (that account is for suppliers): in this course it goes to Other Liabilities.', 'Giving profit before tax as the net income.']]] },
+  { t: 'Two statements, one link', b: [
+    ['p', 'The income statement adds up the revenue and expenses of the period and gives the net income. The balance sheet lists, at the closing date, what the company has and how it is financed. The net income is the link between the two: it appears at the bottom of the income statement and in the equity of the balance sheet.'],
+    ['list', ['Assets are listed from the least to the most liquid: PPE first, cash last. Inventory, if there is some, and prepaid expenses sit between the fixed assets and the receivables.', 'Liabilities and equity go from the longest to the shortest term: equity, then the bank loan, then short-term debts (unearned revenues, if any, go with them).', 'Input and Output VAT are closed at year-end: only the net VAT Payable (or Receivable) appears.', 'Total assets must equal total liabilities and equity.']]] },
+  { t: 'The Case Co balance sheet', b: [
+    ['table', ['Case Co balance sheet at 31 December 2026 (Session 5 solution)', '€'], [['Assets (from least to most liquid)', ''], ['Property, Plant and Equipment', '117,000.00'], ['Less: Accumulated Depreciation', '(666.67)'], ['Accounts Receivable', '12,000.00'], ['Cash', '87,200.00'], ['Liabilities and Equity (from longest to shortest term)', ''], ['Capital', '120,000.00'], ['Net Income', '29,000.00'], ['Bank Loan', '40,000.00'], ['Accounts Payable', '10,800.00'], ['Other Liabilities', '9,666.67'], ['VAT Payable', '6,066.67'], ['Total Assets = Total Liabilities and Equity', '215,533.33']]]] },
+  { t: 'Notes on the simplified course', b: [
+    ['tip', 'Note on VAT (Session 5): in this case the VAT position is calculated and recorded only at the end of the financial year, to simplify the exercise and reduce the number of journal entries. In practice, VAT is generally declared and settled monthly: at the end of each month, the company offsets Output VAT against Input VAT. The result is VAT Payable (if Output VAT exceeds Input VAT) or VAT Receivable (if Input VAT exceeds Output VAT).'],
+    ['tip', 'Note on income tax (Session 5): corporate income tax is calculated on the taxable profit and recognised as an expense in the income statement. If it is still unpaid at year-end, the amount is also a liability on the balance sheet. In this course, the account Other Liabilities records the income tax payable, rather than a separate account named Income Tax Payable. This simplified classification does not affect net income or total liabilities.'],
+    ['mistakes', ['Listing the balance sheet in the wrong order (the most liquid asset first).', 'Putting the income tax debt in Accounts Payable or in a separate account: here it is Other Liabilities.']]] }
+] },
+{ id: 'traps', title: 'The traps to avoid', key: 'Most errors come from VAT and from confusing a payment with an expense.', sections: [
+  { t: 'Where the errors come from', b: [
+    ['p', 'These are the mistakes found in the proposed Case Co solution. They are also the classic traps of the exam MCQ.'],
+    ['table', ['Trap', 'Where in Case Co'], [['VAT excl. read as incl., or the reverse', 'T4, T15'], ['Input VAT and Output VAT mixed up', 'T8'], ['VAT on salaries, or on only part of the amount', 'T14, T10, T13'], ['Revenue/VAT or expense recorded again when cash is collected or paid', 'T11, T12'], ['Interest charged to the loan', 'T16'], ['One month of depreciation instead of two', 'T19'], ['Tax debt booked in Accounts Payable', 'T21']]],
+    ['tip', 'Train on these traps in Spot the error and in the full cases.']] }
+] }
 ];
+const ARROW = d => {   // the hub's chevrons
+  const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), path = document.createElementNS(ns, 'path');
+  svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); path.setAttribute('d', d); svg.append(path);
+  return svg;
+};
+const RING = 3, STILL = matchMedia('(prefers-reduced-motion: reduce)');
+let chapFrom = null;   // { n, off, focus }: the slide the redrawn strip finishes
 VIEWS.learn = function () {
   const rows = [['Asset', 'Debit', 'Credit'], ['Expense', 'Debit', 'Credit'], ['Contra-asset (accum. depreciation)', 'Credit', 'Debit'], ['Liability', 'Credit', 'Debit'], ['Equity (capital)', 'Credit', 'Debit'], ['Revenue', 'Credit', 'Debit']];
   const dcTable = () => h('div', { class: 'tw' }, h('table', { class: 'dctable' }, h('thead', null, h('tr', null, h('th', { text: 'Account type' }), h('th', { text: 'Increase' }), h('th', { text: 'Decrease' }))),
     h('tbody', null, rows.map(r => h('tr', null, h('td', { style: 'text-align:left', text: r[0] }), ...r.slice(1).map(x => h('td', { class: x === 'Debit' ? 'dr' : 'cr', text: x })))))));
-  function tools() {
-    const vIn = h('input', { type: 'text', id: 'vatAmt', inputmode: 'decimal', value: '2400' });
-    const vMode = h('select', { id: 'vatMode', 'aria-label': 'Amount type' }, h('option', { value: 'incl', text: 'VAT incl.' }), h('option', { value: 'excl', text: 'VAT excl.' }));
-    const vOut = h('div', { class: 'calcout' });
-    const vCalc = () => { const x = parseAmt(vIn.value); if (isNaN(x)) { vOut.textContent = 'Type an amount.'; return; } const ex = vMode.value === 'incl' ? x / 1.2 : x; vOut.textContent = `Excl. ${fmt(ex)} + VAT ${fmt(ex * 0.2)} = Incl. ${fmt(ex * 1.2)}`; };
-    [vIn, vMode].forEach(e => e.addEventListener('input', vCalc)); vCalc();
-    const dC = h('input', { type: 'text', id: 'depCost', inputmode: 'decimal', value: '12000' }), dY = h('input', { type: 'text', id: 'depYears', inputmode: 'decimal', value: '3' }), dM = h('input', { type: 'text', id: 'depMonths', inputmode: 'decimal', value: '2' });
-    const dOut = h('div', { class: 'calcout' });
-    const dCalc = () => { const c = parseAmt(dC.value), y = parseAmt(dY.value), m = parseAmt(dM.value); if ([c, y, m].some(isNaN) || !y) { dOut.textContent = 'Fill in all three.'; return; } dOut.textContent = `${fmt(c / y)} per year · ${fmt(c / y / 12)} per month · ${fmt(c / y / 12 * m)} for ${m} month${m === 1 ? '' : 's'}`; };
-    [dC, dY, dM].forEach(e => e.addEventListener('input', dCalc)); dCalc();
-    const iP = h('input', { type: 'text', id: 'intP', inputmode: 'decimal', value: '50000' }), iR = h('input', { type: 'text', id: 'intR', inputmode: 'decimal', value: '6' }), iM = h('input', { type: 'text', id: 'intM', inputmode: 'decimal', value: '4' });
-    const iOut = h('div', { class: 'calcout' });
-    const iCalc = () => { const p = parseAmt(iP.value), r = parseAmt(iR.value), m = parseAmt(iM.value); if ([p, r, m].some(isNaN)) { iOut.textContent = 'Fill in all three.'; return; } iOut.textContent = `${fmt(p)} × ${r}% × ${m}/12 = ${fmt(p * r / 100 * m / 12)}`; };
-    [iP, iR, iM].forEach(e => e.addEventListener('input', iCalc)); iCalc();
-    const fld = (id, label, el) => h('label', { for: id, class: 'stack', style: 'gap:4px;font-weight:600;font-size:.9rem' }, label, el);
-    return h('div', { class: 'kgrid' },
-      h('div', { class: 'stack' }, h('h4', { text: 'VAT 20%' }), h('div', { class: 'row' }, fld('vatAmt', 'Amount', vIn), fld('vatMode', 'Type', vMode)), vOut),
-      h('div', { class: 'stack' }, h('h4', { text: 'Straight-line depreciation' }), h('div', { class: 'row' }, fld('depCost', 'Cost', dC), fld('depYears', 'Life (years)', dY), fld('depMonths', 'Months', dM)), dOut),
-      h('div', { class: 'stack' }, h('h4', { text: 'Loan interest' }), h('div', { class: 'row' }, fld('intP', 'Principal', iP), fld('intR', 'Rate %', iR), fld('intM', 'Months', iM)), iOut));
-  }
-  const gloss = () => h('div', { class: 'tw' }, h('table', { class: 'jt' }, h('thead', null, h('tr', null, h('th', { text: 'English (course)' }), h('th', { text: 'Français' }))),
-    h('tbody', null, [...Object.entries(FR), ['Debit / Credit', 'Débit / Crédit'], ['VAT excl. / VAT incl.', 'HT / TTC'], ['Journal entry', 'Écriture comptable'], ['Ledger (T-accounts)', 'Grand livre (comptes en T)'],
-      ['Balance sheet', 'Bilan'], ['Income statement', 'Compte de résultat'], ['Net income', 'Résultat net'], ['Profit before tax', 'Résultat avant impôt']].map(([e, f]) => h('tr', null, h('td', { text: e, lang: 'en', 'data-noi18n': '' }), h('td', { text: f }))))));
   const table = (head, body) => h('div', { class: 'tw' }, h('table', { class: 'lt' }, h('thead', null, h('tr', null, head.map((x, i) => h('th', { class: i && head.length === 2 && /€/.test(head[1]) ? 'n' : i && head.length === 4 ? 'c' : null, text: x })))),
     h('tbody', null, body.map(r => h('tr', { class: /^Total|^Net income|^Profit before tax|^Net book value/.test(r[0]) ? 'em' : null }, r.map((x, i) => h('td', { class: i && head.length === 2 && /€/.test(head[1]) ? 'n' : i && head.length === 4 ? 'c' : null, text: x })))))));
   function block(b) {
@@ -230,32 +238,88 @@ VIEWS.learn = function () {
     if (t === 'calc') return h('div', { class: 'calc', text: a });
     if (t === 'dc') return dcTable();
     if (t === 'steps') return h('ol', { class: 'lsteps' }, a.map(([x, y]) => h('li', null, h('b', { text: x }), h('span', { text: y }))));
-    if (t === 'tools') return tools();
-    if (t === 'gloss') return gloss();
     return null;
   }
-  const open = new Set(Array.isArray(S.learnOpen) ? S.learnOpen : ['eq']);
-  const keep = () => { S.learnOpen = [...open]; save(); };
-  const chapters = CHAPTERS.map((c, i) => {
-    const body = h('div', { class: 'cbody' }, h('div', { class: 'ckeybox' }, h('span', { class: 'label', text: 'In one sentence' }), h('p', { text: c.key })), ...c.body.map(block));
-    const d = h('details', { class: 'chap', id: 'ch-' + c.id, open: open.has(c.id) ? true : null },
-      h('summary', null, h('span', { class: 'cnum', text: String(i + 1) }), h('span', { class: 'ctext' }, h('span', { class: 'ctitle', text: c.title }), h('span', { class: 'ckey', text: c.key })), h('span', { class: 'chev', 'aria-hidden': 'true' })),
-      body);
-    d.addEventListener('toggle', () => { if (d.open) open.add(c.id); else open.delete(c.id); keep(); });
-    return d;
+
+  /* the chapters slide round without end, the open one in the middle (as Macroeconomics and Political Science) */
+  const N = CHAPTERS.length, c = CHAPTERS.find(x => x.id === S.chap) || CHAPTERS[0], at = CHAPTERS.indexOf(c);
+  const track = h('div', { class: 'chapnav' }, Array.from({ length: 2 * RING + 1 }, (_, k) => {
+    const x = CHAPTERS[((at + k - RING) % N + N) % N];
+    return h('button', { class: 'chapbtn', type: 'button', 'data-ch': x.id, 'aria-pressed': String(k === RING), inert: Math.abs(k - RING) > 1,
+      onclick: () => slide(k - RING, k === RING ? null : 'mid') }, h('b', { text: x.title }));
+  }));
+  const view = h('div', { class: 'chapview', role: 'group', 'aria-label': 'Chapters' }, track);
+  const mid = () => track.children[RING], step = () => mid().offsetWidth + 10;   // a card and the gap (--gap)
+  function slide(n, focus) {   // n chapters on (back if negative); 0 brings a short drag back
+    n = Math.max(1 - RING, Math.min(RING - 1, n));
+    if (!n) { track.classList.add('sliding'); track.style.setProperty('--drag', '0px'); return; }
+    const r = mid().getBoundingClientRect(), v = view.getBoundingClientRect();   // where the middle card stands now, off its place
+    chapFrom = { n, off: r.left - v.left - (v.width - r.width) / 2, focus };
+    S.chap = CHAPTERS[((at + n) % N + N) % N].id; save(); render();
+  }
+  track.style.setProperty('--shift', RING);
+  if (chapFrom) {
+    const f = chapFrom; chapFrom = null;
+    if (!STILL.matches) {
+      track.style.setProperty('--shift', RING - f.n); track.style.setProperty('--drag', f.off + 'px');
+      queueMicrotask(() => {   // render() has put the view in the page by now: its first style is the old place
+        void track.offsetWidth; track.classList.add('sliding');
+        track.style.setProperty('--shift', RING); track.style.setProperty('--drag', '0px');
+      });
+    }
+    if (f.focus) queueMicrotask(() => (f.focus === 'mid' ? mid() : nav.querySelector(f.focus)).focus({ preventScroll: true }));
+  }
+  track.addEventListener('transitionend', e => { if (e.target === track) track.classList.remove('sliding'); });
+  let drag = null, dragged = false, wheelLast = 0, armed = true;
+  view.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    drag = { x: e.clientX, y: e.clientY, id: e.pointerId, moved: false, v: 0, lx: e.clientX, lt: performance.now() };
   });
-  const all = v => { chapters.forEach(d => { d.open = v; }); };
+  view.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moved) {
+      if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(e.clientY - drag.y)) return;
+      drag.moved = true; view.setPointerCapture(drag.id); view.classList.add('dragging'); track.classList.remove('sliding');
+    }
+    const now = performance.now(); drag.v = (e.clientX - drag.lx) / Math.max(now - drag.lt, 1); drag.lx = e.clientX; drag.lt = now;
+    const lim = (RING - 1) * step();
+    track.style.setProperty('--drag', Math.max(-lim, Math.min(lim, dx)) + 'px');
+  });
+  const endDrag = () => {
+    const d = drag; drag = null;
+    if (!d || !d.moved) return;
+    dragged = true; setTimeout(() => dragged = false, 0); view.classList.remove('dragging');
+    const v = performance.now() - d.lt > 90 ? 0 : d.v;   // a flick carries on one chapter at most (a hand that stopped does not)
+    slide(-Math.round((parseFloat(track.style.getPropertyValue('--drag')) || 0) / step() + Math.max(-1, Math.min(1, v * 0.35))));
+  };
+  view.addEventListener('pointerup', endDrag); view.addEventListener('pointercancel', endDrag);
+  view.addEventListener('click', e => { if (dragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+  view.addEventListener('wheel', e => {   // a sideways scroll (a trackpad swipe) moves one chapter; an up-and-down scroll is the page's
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    const now = performance.now(); if (now - wheelLast > 220) armed = true; wheelLast = now;
+    if (armed && Math.abs(e.deltaX) > 6) { armed = false; slide(Math.sign(e.deltaX)); }
+  }, { passive: false });
+  view.addEventListener('keydown', e => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (d) { e.preventDefault(); slide(d, 'mid'); }
+  });
+  const nav = h('div', { class: 'chapslide' }, view,
+    h('div', { class: 'dock lg chapdock' },
+      h('button', { class: 'chaparrow chapprev', type: 'button', 'aria-label': 'Previous chapter', onclick: () => slide(-1, '.chapprev') }, ARROW('M15 5l-7 7 7 7')),
+      h('button', { class: 'chaparrow chapnext', type: 'button', 'aria-label': 'Next chapter', onclick: () => slide(1, '.chapnext') }, ARROW('M9 5l7 7-7 7'))));
+  const sec = s => h('article', { class: 'sheet lsec' }, h('h3', { text: s.t }), s.b.map(block));
+  const i = CHAPTERS.indexOf(c);
   return h('section', null,
     h('div', { class: 'stack' }, h('h2', { text: 'Learn the framework' }),
-      h('p', { class: 'muted', text: 'Everything the course relies on, in chapters. Open one at a time: each starts with the rule in one sentence, then explains it with the IT-4U numbers, the entries and the common mistakes.' })),
-    h('div', { class: 'ideas3' },
-      [['1', 'Everything balances', 'What the company has (assets) is financed by what it owes (liabilities) or by its owners (equity).'],
-       ['2', 'Two sides to every entry', 'Money comes from somewhere and goes somewhere: one debit, one credit, same total.'],
-       ['3', 'The side depends on the account', 'Assets and expenses go up on the debit side; liabilities, equity and revenue on the credit side.']].map(([n, t, x]) =>
-        h('div', { class: 'idea' }, h('span', { class: 'inum', text: n }), h('b', { text: t }), h('span', { class: 'muted', text: x })))),
-    h('div', { class: 'row' }, h('span', { class: 'label grow', text: `${CHAPTERS.length} chapters` }),
-      h('button', { class: 'btn small', type: 'button', onclick: () => all(true) }, 'Open all'), h('button', { class: 'btn small ghost', type: 'button', onclick: () => all(false) }, 'Close all')),
-    h('div', { class: 'chapters' }, chapters));
+      h('p', { class: 'muted', text: 'Everything the course relies on, in chapters, in the order you need them: the equation and the rules first, then the transactions, then the year-end and the statements. Slide between the chapters with the arrows, a drag or a sideways swipe.' })),
+    nav,
+    h('div', { class: 'stack' }, RH.voice.mount('fa', c.id), h('h2', { text: c.title }), h('p', { class: 'muted', text: c.key })),
+    c.sections.map(sec),
+    h('div', { class: 'row center' },
+      i < N - 1 ? h('button', { class: 'btn primary', type: 'button', onclick: () => { S.chap = CHAPTERS[i + 1].id; save(); render(); } }, 'Next chapter')
+        : h('button', { class: 'btn primary', type: 'button', onclick: () => go('mcq') }, 'Practise with the MCQ')));
 };
 function parseAmt(v) {
   v = String(v).trim().replace(/[\s€]/g, '');
@@ -597,7 +661,7 @@ function examQ(text, lines, opt = {}) {
 function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function withSeed(seed, fn) { const old = Math.random; Math.random = mulberry32(seed); try { return fn(); } finally { Math.random = old; } }
 const CO_NAMES = ['DataNest', 'CloudPeak', 'PixelForge', 'NetWise', 'CodeHarbor', 'ByteLine', 'SmartDesk', 'WebOrbit', 'AppSquare', 'LogicLeaf', 'SoftHarbor', 'BrightStack'];
-function buildCase() {
+function buildCase(level = 2) {
   const name = pick(CO_NAMES), s = pick([7, 8, 9, 10]), M = 13 - s, mon = k => MONTHS[Math.min(11, s - 1 + k)];
   const T = []; const add = (m, text, lines) => { T.push({ n: T.length + 1, m, text, lines }); return T.length; };
   const C1 = rnd(40, 100, 5) * 1000, L1 = rnd(20, 80, 5) * 1000;
@@ -615,12 +679,13 @@ function buildCase() {
   const y = pick([3, 4, 5]), E = rnd(5, 20) * 1200, q = pick([2, 3, 4]);
   const t7 = add(mon(1), `On the 1st, ${name} buys computer equipment for €${n0(E)} (VAT excl.), payable in ${q} equal monthly instalments. It will be depreciated straight-line over ${y} years.`, [['Property, Plant and Equipment', E, 0], ['Input VAT', E * .2, 0], ['Accounts Payable', 0, E * 1.2]]);
   // sessions 6 and 7: a payment made in advance (prepaid) and cash received in advance (unearned), at least one of them
-  let hasPre = Math.random() < .7; const hasUn = !hasPre || Math.random() < .7;
+  // difficulty: Warm-up (1) has no prepayment and no unearned revenue; Advanced and Exam (3, 4) always have both
+  const preR = Math.random() < .7; let hasPre = level === 1 ? false : level >= 3 ? true : preR; const hasUn = level === 1 ? false : level >= 3 ? true : (!hasPre || Math.random() < .7);
   const preIns = Math.random() < .5, PP = hasPre ? (preIns ? rnd(6, 18) * 120 : rnd(6, 18) * 240) : 0, Un = hasUn ? rnd(6, 24) * 600 : 0, kM = M - 1;
   if (hasPre) add(mon(1), preIns ? `On the 1st, ${name} pays €${n0(PP)} for twelve months of insurance (no VAT).` : `On the 1st, ${name} pays €${n0(PP)} (VAT excl.) for a twelve-month online advertising package.`,
     preIns ? [['Prepaid Expenses', PP, 0], ['Cash', 0, PP]] : [['Prepaid Expenses', PP, 0], ['Input VAT', PP * .2, 0], ['Cash', 0, PP * 1.2]]);
   if (hasUn) add(mon(1), `On the 1st, a customer pays €${n0(Un)} (VAT excl.) in advance for twelve months of IT support, starting that day.`, [['Cash', Un * 1.2, 0], ['Unearned Revenues', 0, Un], ['Output VAT', 0, Un * .2]]);
-  const half = Math.random() < .4, got = half ? X2 * .6 : X2 * 1.2;
+  const halfR = Math.random() < .4, half = level === 1 ? false : level >= 3 ? true : halfR, got = half ? X2 * .6 : X2 * 1.2;
   add(mon(2), `The customer from transaction ${t6} pays ${half ? 'half of its invoice' : 'its invoice in full'} (${money(got)}).`, [['Cash', got, 0], ['Accounts Receivable', 0, got]]);
   const Q = E * 1.2 / q;
   add(mon(2), `${name} pays the first instalment for the equipment of transaction ${t7}.`, [['Accounts Payable', Q, 0], ['Cash', 0, Q]]);
@@ -649,9 +714,9 @@ function buildCase() {
   const B = {}; let run = 0, minCash = Infinity;
   T.forEach(t => t.lines.forEach(([a, d, c]) => { B[a] = (B[a] || 0) + d - c; if (a === 'Cash') { run += d - c; minCash = Math.min(minCash, run); } }));
   if (minCash < 0) return null;
-  return { name, s, M, T, n, P, r, E, y, q, kM, D, hasPre, preIns, PP, PU, Un, UE, X1, X2, X3, half, got, Q, U, Sv, R, I, C1, L1, L2, A1, O, Iv, Tx, PBT, NI, rev, exp, B };
+  return { level, name, s, M, T, n, P, r, E, y, q, kM, D, hasPre, preIns, PP, PU, Un, UE, X1, X2, X3, half, got, Q, U, Sv, R, I, C1, L1, L2, A1, O, Iv, Tx, PBT, NI, rev, exp, B };
 }
-function makeCase(seed) { return withSeed(seed, () => { for (let k = 0; k < 200; k++) { const c = buildCase(); if (c) return c; } return null; }); }
+function makeCase(seed, level = 2) { return withSeed(seed, () => { for (let k = 0; k < 200; k++) { const c = buildCase(level); if (c) return c; } return null; }); }
 function caseSheet(C) {
   const b = a => C.B[a] || 0;
   const assets = [['Property, Plant and Equipment', b('Property, Plant and Equipment')], ['Less: Accumulated Depreciation', b('Accumulated Depreciation')]];
@@ -720,29 +785,60 @@ function caseSolution(C) {
 // Submit gives the mark, the corrections and the full solution. The case and its questions come from one seed, so an
 // exam in progress (S.mcqx: seed, answers, time) survives a reload. MCQ_V marks the generator: raise it whenever makeCase,
 // caseQuestions, examQ or numQ change, or a saved exam would come back with other questions under its answers.
-const MCQ_V = 2;
-function mcqExam(seed) { const C = makeCase(seed); return { C, qs: withSeed(seed + 7, () => caseQuestions(C)) }; }
+const MCQ_V = 4;   // 4: at most 25 questions, a countdown clock
+const MCQ_MAX = 25, MCQ_MS = 60 * 60 * 1000;   // one hour, counted down like the Macroeconomics exam (its clock is 2 hours)
+const mcqClock = ms => { const s = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(s / 60); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
+function mcqExam(seed, level) {
+  const C = makeCase(seed, level), all = withSeed(seed + 7, () => caseQuestions(C));
+  if (all.length <= MCQ_MAX) return { C, qs: all };
+  const keep = new Set(withSeed(seed + 9, () => shuffle(all.map((_, i) => i))).slice(0, MCQ_MAX));
+  return { C, qs: all.filter((_, i) => keep.has(i)) };
+}
 VIEWS.mcq = function () {
   const wrap = h('section', null);
   let timer = null;
   const setTop = () => { const t = $('.top'); document.documentElement.style.setProperty('--toph', (t ? t.offsetHeight : 100) + 'px'); };
   window.addEventListener('resize', setTop);
   cleanup.push(() => { clearInterval(timer); window.removeEventListener('resize', setTop); save(); });
-  const fresh = () => { S.mcqx = { v: MCQ_V, seed: Math.floor(Math.random() * 1e9), ans: {}, sec: 0, done: false }; save(); };
-  if (!S.mcqx || S.mcqx.seed == null || S.mcqx.v !== MCQ_V) fresh();
-  // a new case: back to the top, keyboard focus on the exercise's heading
-  const restart = () => { fresh(); draw(); window.scrollTo(0, 0); const t = wrap.querySelector('.fx-bar h2'); if (t) t.focus({ preventScroll: true }); };
+  // the main page: a difficulty slider and Start (like the full cases); the exam begins after Start
+  const MCQ_LV = [1, 2, 3, 4], MCQ_HINT = ['no prepayment, no unearned revenue', 'mixed events', 'prepaid and unearned revenue, half payment', 'everything, with equipment on account'];
+  function starter() {
+    clearInterval(timer);
+    let pick = S.mcqLevel || 2;
+    const radios = h('div', { class: 'mcq-len', role: 'radiogroup', 'aria-label': 'Difficulty' }, MCQ_LV.map((l, k) => h('button', { type: 'button', role: 'radio', 'aria-checked': String(pick === l),
+      onclick: () => { pick = l; S.mcqLevel = l; save(); [...radios.children].forEach((x, j) => x.setAttribute('aria-checked', String(j + 1 === l))); } },
+      h('b', { text: FX_LEVELS[l] }), h('small', { text: MCQ_HINT[k] }))));
+    wrap.replaceChildren(h('div', { class: 'mcq-start', id: 'hero' },
+      h('div', { class: 'mcq-intro' }, h('h1', { text: 'MCQ' }),
+        h('p', { text: 'A new company each time, its transactions on the case sheet and one question beside each. No score while you answer: Submit gives the mark, the corrections and the full solution.' })),
+      h('div', { class: 'mcq-set' },
+        h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Difficulty' }), radios),
+        h('button', { class: 'btn primary mcq-go', type: 'button', onclick: () => begin(pick) }, 'Start the MCQ'))));
+  }
+  // a new exam: a new seed, the chosen difficulty, and the case with its questions
+  function begin(level) {
+    S.mcqx = { v: MCQ_V, seed: Math.floor(Math.random() * 1e9), level, ans: {}, sec: 0, start: Date.now(), done: false }; save(); draw(); window.scrollTo(0, 0);
+  }
+  // back to the main page: a new case is chosen after Start, keyboard focus on the heading
+  const restart = () => { clearInterval(timer); S.mcqx = null; save(); starter(); window.scrollTo(0, 0); const t = wrap.querySelector('h1'); if (t) t.focus({ preventScroll: true }); };
+  if (!S.mcqx || S.mcqx.seed == null || S.mcqx.v !== MCQ_V) S.mcqx = null;
+  if (!S.mcqx) starter(); else draw();
 
   function draw() {
     clearInterval(timer);
-    const st = S.mcqx, { C, qs } = mcqExam(st.seed), N = qs.length, done = !!st.done;
+    const st = S.mcqx, { C, qs } = mcqExam(st.seed, st.level), N = qs.length, done = !!st.done;
     const answered = () => Object.keys(st.ans).filter(k => st.ans[k] != null).length;
-    const clock = h('span', { class: 'fx-clock' });
-    const showClock = () => { clock.textContent = '⏱ ' + fxTime(st.sec); };
+    const clock = h('span', { class: 'exam-clock', id: 'mcqClock' });
+    if (!st.start) st.start = Date.now() - (st.sec || 0) * 1000;   // wall clock: it runs on while the page is hidden, as in the exam
+    const showClock = () => { clock.textContent = mcqClock(st.start + MCQ_MS - Date.now()); };
     showClock();
     if (!done) {
       let tick = 0;
-      timer = setInterval(() => { if (document.visibilityState !== 'visible') return; st.sec++; showClock(); if (++tick % 15 === 0) save(); }, 1000);
+      timer = setInterval(() => {
+        st.sec = Math.min(MCQ_MS / 1000, Math.round((Date.now() - st.start) / 1000)); showClock();
+        if (++tick % 15 === 0) save();
+        if (st.start + MCQ_MS - Date.now() <= 0 && !st.done) submit();   // time is up: the exam is marked
+      }, 1000);
     }
     let ask = null;
     const newCase = h('button', { class: 'btn ghost small', type: 'button', onclick: () => {
@@ -847,7 +943,9 @@ VIEWS.mcq = function () {
     function goTx(n) {
       if (fxPhone()) setPane('ans');
       Object.values(sheetTx).forEach(e => e.classList.toggle('on', e === sheetTx[n]));
-      const c = ans.querySelector(`.mq[data-tn="${n}"]`); if (c) c.scrollIntoView({ block: 'start' });
+      // the question on this transaction, or the next one that has a question
+      const qs = [...ans.querySelectorAll('.mq[data-tn]')], c = qs.find(q => +q.dataset.tn >= n) || qs[qs.length - 1];
+      if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' });
     }
     if (!done) drawFoot(false);
     wrap.replaceChildren(
@@ -858,6 +956,5 @@ VIEWS.mcq = function () {
       split);
     requestAnimationFrame(setTop);
   }
-  draw();
   return wrap;
 };

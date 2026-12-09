@@ -403,8 +403,8 @@ Electricity and internet bill||Facture d'électricité et d'internet
 Transaction||Opération
 Type||Type
 What it is||Ce que c'est
-IT-4U transaction 4||IT-4U, opération 4
-IT-4U transaction 19||IT-4U, opération 19
+Case Co transaction 4||Case Co, opération 4
+Case Co transaction 19||Case Co, opération 19
 At what amount is equipment recorded?||À quel montant enregistre-t-on un équipement ?
 Partner 1 contributes €60,000 in cash. Partner 2 contributes a plot of land valued at €40,000, on which the firm may build later.||L'associé 1 apporte 60,000 € en numéraire. L'associé 2 apporte un terrain évalué à 40,000 €, sur lequel le cabinet pourra construire plus tard.
 

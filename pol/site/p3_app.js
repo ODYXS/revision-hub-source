@@ -70,7 +70,7 @@ VIEWS.home = function () {
 // a ring of 2R + 1 cards around the open one (the cards past its neighbours are inert); --shift and --drag move it (p_head.html).
 // A slide opens the new chapter at once: the view is drawn again and the strip carries on from where the old one stood.
 const RING = 3, STILL = matchMedia('(prefers-reduced-motion: reduce)');
-const VOICED = ['s1', 's2', 's3', 's4'];   // the sessions with a recording (audio/pol); the others have no Listen bar yet
+const VOICED = ['s1', 's2', 's3', 's4', 's5', 's7', 's8', 's9'];   // the sessions with a recording (audio/pol); the others have no Listen bar yet
 let chapFrom = null;   // { n, off, focus }: the slide the redrawn strip finishes
 const ARROW = d => {   // the hub's chevrons
   const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), path = document.createElementNS(ns, 'path');

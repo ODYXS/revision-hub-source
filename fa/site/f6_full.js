@@ -71,32 +71,24 @@ VIEWS.full = function () {
   cleanup.push(stop);
   const lvl = C => h('span', { class: 'fx-lvl l' + C.level, text: FX_LEVELS[C.level] });
 
-  /* ---------- list of the full cases ---------- */
+  /* ---------- starter: choose a difficulty, then start the case (like the MCQ starter) ---------- */
   function list() {
-    fxMode = 'list'; stop(); window.scrollTo(0, 0); if (S.fxLast) { S.fxLast = null; save(); }
-    const tiles = FCASES.map((C, i) => {
-      const st = (S.fx || {})[C.id], sc = st ? fxScore(C, st) : null;
-      const special = C.tags.filter(t => !['capital', 'sale', 'expense', 'vat', 'tax', 'receivable', 'payable'].includes(t)).map(t => FX_TAGS[t]);
-      const going = sc && sc.done > 0 && !sc.finished;
-      const status = sc && sc.finished ? h('span', { class: 'fx-status done', text: `Completed · ${sc.pct}%` + (st.best > sc.pct ? ` · best ${st.best}%` : '') })
-        : going ? h('span', { class: 'fx-status', text: `In progress · ${sc.done}/${sc.parts} parts · ${sc.pct}%` })
-        : h('span', { class: 'fx-status muted', text: st && st.best != null ? `Best score ${st.best}%` : 'Not started' });
-      return h('article', { class: 'fx-tile' },
-        h('div', { class: 'fx-top' }, h('span', { class: 'fx-num', text: String(i + 1) }), lvl(C), h('span', { class: 'grow' }), h('span', { class: 'fx-meta', text: `≈ ${C.minutes} min` })),
-        h('div', null, h('h3', { text: C.name }), h('div', { class: 'fx-meta', text: `${C.what} · ${C.period.replace(' 2026', '')}` })),
-        h('div', { class: 'fx-meta', text: `${C.T.length} transactions, then the income statement and the balance sheet` }),
-        special.length ? h('div', { class: 'fx-tags' }, special.map(t => h('span', { text: t }))) : null,
-        h('div', { class: 'bar' }, h('i', { style: `width:${sc ? sc.pct : 0}%` })),
-        h('div', { class: 'row' }, status, h('span', { class: 'grow' }),
-          h('button', { class: 'btn' + (going ? ' primary' : ''), type: 'button', onclick: () => cover(i) }, going ? 'Continue' : 'Open')));
-    });
-    const doneN = FCASES.filter(C => { const st = (S.fx || {})[C.id]; return st && st.best != null; }).length;
-    wrap.replaceChildren(
-      h('div', { class: 'stack' }, h('h2', { text: 'Full cases' }),
-        h('p', { text: 'Thirteen made-up companies, each written like the IT-4U worksheet: a start-up, its first months of transactions and the year-end work. Each case takes about an hour at most, and the cases get harder as you go.' }),
-        h('p', { class: 'muted', text: 'Open a case and press Start. The case sheet sits on one side and your answer sheet on the other (on a phone, you switch between the two). Write each journal entry and submit it: you see the correction straight away and your score out of 100% builds up as you go. Finish with the income statement and the balance sheet. Your progress is saved on this device.' }),
-        doneN ? h('span', { class: 'label', text: `Completed: ${doneN} of ${FCASES.length}` }) : null),
-      h('div', { class: 'fx-grid' }, tiles));
+    fxMode = 'start'; stop(); window.scrollTo(0, 0); S.fxLast = null; save();
+    const LV = [1, 2, 3, 4], mins = LV.map(l => fxGenerate(1000, l).minutes);
+    let pick = S.fxLevel || 2;
+    const radios = h('div', { class: 'mcq-len', role: 'radiogroup', 'aria-label': 'Difficulty' }, LV.map((l, k) => h('button', { type: 'button', role: 'radio', 'aria-checked': String(pick === l),
+      onclick: () => { pick = l; S.fxLevel = l; save(); [...radios.children].forEach((x, j) => x.setAttribute('aria-checked', String(j + 1 === l))); } },
+      h('b', { text: FX_LEVELS[l] }), h('small', { text: `about ${mins[k]} min` }))));
+    wrap.replaceChildren(h('div', { class: 'mcq-start', id: 'hero' },
+      h('div', { class: 'mcq-intro' }, h('h1', { text: 'Full cases' }),
+        h('p', { text: 'A new made-up company every time: its transactions, then its income statement and balance sheet. Pick a difficulty and start the case. Every entry is scored and corrected at once.' })),
+      h('div', { class: 'mcq-set' },
+        h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Difficulty' }), radios),
+        h('button', { class: 'btn primary mcq-go', type: 'button', onclick: () => newCase(pick) }, 'Start the case'))));
+  }
+  /* a new case: a new case number, the chosen difficulty, straight into the split screen */
+  function newCase(level) {
+    S.fxSeed = 1000 + Math.floor(Math.random() * 9000); S.fxLevel = level; fxSetCase(S.fxSeed, level); S.fxLast = null; save(); run(0);
   }
 
   /* ---------- cover page with Start ---------- */
@@ -114,9 +106,9 @@ VIEWS.full = function () {
       restart.after(box);
     } }, 'Start again from zero') : null;
     wrap.replaceChildren(
-      h('div', { class: 'row' }, h('button', { class: 'btn ghost small', type: 'button', onclick: list }, '← All cases')),
+      h('div', { class: 'row' }, h('button', { class: 'btn ghost small', type: 'button', onclick: list }, 'New case')),
       h('div', { class: 'sheet stack fx-cover' },
-        h('div', { class: 'fx-top' }, h('span', { class: 'fx-num', text: String(i + 1) }), lvl(C)),
+        h('div', { class: 'fx-top' }, h('span', { class: 'fx-num', text: 'Case ' + S.fxSeed }), lvl(C)),
         h('div', null, h('h2', { text: C.name }), h('p', { class: 'fx-meta', text: `${C.what} · ${C.period}` })),
         h('p', { text: C.intro }),
         h('div', { class: 'fx-facts' }, fact('Transactions', C.T.length), fact('Figures to find', nIS + nBS), fact('Points', C.points), fact('Suggested time', `≈ ${C.minutes} min`)),
@@ -148,8 +140,8 @@ VIEWS.full = function () {
     const showClock = () => { clock.textContent = `⏱ ${fxTime(st.sec)} · aim ≈ ${C.minutes} min`; clock.classList.toggle('over', st.sec > C.minutes * 60); };
     showClock();
     const bar = h('div', { class: 'fx-bar' },
-      h('button', { class: 'btn ghost small', type: 'button', onclick: list }, '← All cases'),
-      h('div', { class: 'grow fx-bt' }, h('b', { text: C.name }), h('span', { class: 'fx-meta', text: ` · Case ${i + 1} · ${FX_LEVELS[C.level]}` })),
+      h('button', { class: 'btn ghost small', type: 'button', onclick: list }, 'New case'),
+      h('div', { class: 'grow fx-bt' }, h('b', { text: C.name }), h('span', { class: 'fx-meta', text: ` · Case ${S.fxSeed}` })),
       clock,
       h('button', { class: 'btn ghost small', type: 'button', onclick: () => cover(i) }, 'Case info'));
 
@@ -379,9 +371,9 @@ VIEWS.full = function () {
           h('div', { class: 'fx-fact' }, h('span', { class: 'label', text: 'Best score' }), h('b', { text: `${st.best ?? sc.pct}%` }))),
         lost.length ? h('p', null, h('b', { text: 'Topics to review: ' }), ...lost.flatMap((t, k) => [k ? ', ' : '', h('span', { text: t })]), '.') : null,
         h('div', { class: 'row' },
-          i + 1 < FCASES.length ? h('button', { class: 'btn primary', type: 'button', onclick: () => cover(i + 1) }, `Next case: ${FCASES[i + 1].name} →`) : null,
+          h('button', { class: 'btn primary', type: 'button', onclick: list }, 'New case'),
           h('button', { class: 'btn', type: 'button', onclick: () => { const best = st.best; S.fx[C.id] = { ans: {}, st: {}, sec: 0, best }; save(); run(i); } }, 'Start this case again'),
-          h('button', { class: 'btn ghost', type: 'button', onclick: list }, 'All cases')));
+          null));
     }
 
     wrap.replaceChildren(bar, switcher, split);
@@ -403,24 +395,22 @@ VIEWS.full = function () {
     if (anyDone && first != null && !fxPhone()) requestAnimationFrame(() => goCard(first));
   }
 
-  if (!fxBooted) { fxBooted = true; const l = S.fxLast; if (l && FCASES[l.i] && (l.mode === 'run' || l.mode === 'cover')) { fxMode = l.mode; fxCur = l.i; } }
-  if (fxMode === 'run' && fxCur != null) run(fxCur); else if (fxMode === 'cover' && fxCur != null) cover(fxCur); else list();
+  if (!S.fxSeed) { S.fxSeed = 1000 + Math.floor(Math.random() * 9000); S.fxLevel = S.fxLevel || 2; }
+  fxSetCase(S.fxSeed, S.fxLevel);
+  if (!fxBooted) { fxBooted = true; const l = S.fxLast; if (l && (l.mode === 'run' || l.mode === 'cover')) { fxMode = l.mode; fxCur = 0; } }
+  if (fxMode === 'run' && fxCur != null) run(0); else if (fxMode === 'cover' && fxCur != null) cover(0); else list();
   return wrap;
 };
 
 /* ---- Overview card ---- */
 function fxHomeCard() {
-  const rows = FCASES.map((C, i) => { const st = (S.fx || {})[C.id]; return { C, i, st, sc: st ? fxScore(C, st) : null, best: st && st.best != null ? st.best : null }; });
-  const done = rows.filter(r => r.best != null);
-  const next = rows.find(r => r.sc && r.sc.done && !r.sc.finished) || rows.find(r => r.best == null) || rows[0];
-  const open = i => { fxBooted = true; fxMode = 'cover'; fxCur = i; go('full'); };
+  const C = FCASES[0], st = (S.fx || {})[C.id], sc = st ? fxScore(C, st) : null, best = st && st.best != null ? st.best : null;
+  const open = () => { fxBooted = true; fxMode = 'start'; fxCur = null; go('full'); };
   return h('div', { class: 'sheet stack' },
-    h('span', { class: 'label', text: 'Full cases · your progress' }),
-    h('div', { class: 'fx-dots' }, rows.map(r => h('button', { class: 'fx-dot' + (r.best != null ? (r.best >= 70 ? ' ok' : ' part') : r.sc && r.sc.done ? ' going' : ''), type: 'button',
-      title: `${r.i + 1}. ${r.C.name}` + (r.best != null ? ` · best ${r.best}%` : ''), 'aria-label': `Case ${r.i + 1}, ${r.C.name}` + (r.best != null ? `, best score ${r.best}%` : ''), onclick: () => open(r.i) }, String(r.i + 1)))),
-    h('p', { class: 'muted', text: done.length ? `${done.length} of ${FCASES.length} cases completed · average best score ${Math.round(done.reduce((s, r) => s + r.best, 0) / done.length)}%.`
-      : `${FCASES.length} cases, from warm-up to exam level. Each takes about an hour and is scored out of 100%.` }),
-    h('div', { class: 'row' }, h('button', { class: 'btn small', type: 'button', onclick: () => open(next.i) }, `${next.sc && next.sc.done && !next.sc.finished ? 'Continue' : 'Next up'}: ${next.C.name} →`)));
+    h('span', { class: 'label', text: 'Full case · your progress' }),
+    h('p', { text: `Case ${S.fxSeed}: ${C.name}, ${C.T.length} transactions, then the income statement and the balance sheet.` }),
+    h('p', { class: 'muted', text: best != null ? `Best score ${best}%.` : sc && sc.done ? `In progress: ${sc.pct}% so far.` : 'Not started. Each case is generated: new figures and a new case number every time.' }),
+    h('div', { class: 'row' }, h('button', { class: 'btn small', type: 'button', onclick: open }, 'Open the full case →')));
 }
 
 render();

@@ -1,5 +1,5 @@
 
-/* ================= FULL CASES: 13 made-up cases in the IT-4U format =================
+/* ================= FULL CASES: 13 made-up cases in the Case Co format =================
    Each case is written like the worksheet (company, dated transactions, year-end work).
    The entries are computed by the helpers below, so every amount is consistent. */
 const fxR = v => Math.round((v + Number.EPSILON) * 100) / 100;

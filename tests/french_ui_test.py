@@ -15,7 +15,7 @@ LEFT = """async () => {
   const dict = await (await fetch('i18n/fr.json')).json();
   const exact = new Map(Object.entries(dict).filter(([k]) => !/\\{\\d\\}/.test(k)).map(([k, v]) => [k.replace(/\\s+/g, ' ').trim(), v]));
   const EN = /(^|[^A-Za-zÀ-ÿ'])(the|and|of|is|are|for|with|from|this|that|will|be|paid|(?<!(?:\\b(?:[Ll]es?|[Uu]n|[Dd]es|[Dd]u|[Cc]es?|[Cc]haque|[Qq]uelques|[Cc]ertains|[Aa]utres|[Ee]ntre|[Pp]lusieurs|[Nn]os|[Vv]os|[Ll]eurs|[Dd]eux|[Tt]rois|[Qq]uels?)|,) )pays|owes|owed|to|at|its|not|now|yet|per|month|months|year|years|invoice|customer|supplier|entry|Submit|Start|Next|Back|Show|Open|Close|Cancel|Score|Learn|Overview)(?=$|[^A-Za-zÀ-ÿ'])/;
-  const KEEP = /^(IT-4U|EDHEC|LinkedIn|WhatsApp|Instagram|Revision Hub|CCS|SGC|EN|FR|T\\d+|IS|BS|Score( \\d+ \\/ \\d+)?)$/;
+  const KEEP = /^(Case Co|EDHEC|LinkedIn|WhatsApp|Instagram|Revision Hub|CCS|SGC|EN|FR|T\\d+|IS|BS|Score( \\d+ \\/ \\d+)?)$/;
   const SKIP = 'script,style,textarea,code,pre,[data-noi18n],.fb-rev p,.fb-rev-top b,.ask-msg:not(.err),.kc-hist';
   const out = new Set(), norm = s => s.replace(/\\s+/g, ' ').trim();
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);

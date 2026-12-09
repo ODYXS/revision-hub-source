@@ -183,6 +183,10 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
 :where(.rh) .top{position:sticky;top:0;z-index:20;display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);
   padding:max(10px,calc(env(safe-area-inset-top,0px) + 6px)) 0 6px;pointer-events:none}
 :where(.rh) .top>*{pointer-events:auto}
+/* (9 December 2026) nothing shows under the fixed top chrome on course pages: the band and both pills are solid room colour
+   (the glass rim and shadow stay). The hub has no .top, so it keeps its own glass. */
+html.rh .top{background:var(--room);box-shadow:24px 0 0 var(--room)}   /* the 24 px shadow covers the page scrollbar gutter beside the band */
+html.rh .top .rh-top,html.rh .top .tabs.dock{background:var(--room)}
 /* the top bar is as high as Ask AI and the cookie dot (48.6 px): the three line up on one row */
 html.rh{--bar-h:48.6px}
 :where(.rh) .rh-top{display:flex;align-items:center;gap:var(--sp-3);width:100%;max-width:1060px;height:var(--bar-h);padding:0 5px;border-radius:var(--r-pill)}
@@ -220,10 +224,16 @@ html.rh-unveil::before{opacity:0;transition:opacity var(--dur-2) var(--ease)}
 html.rh::-webkit-scrollbar,html.rh *::-webkit-scrollbar{width:12px;height:12px;background:transparent}
 html.rh::-webkit-scrollbar-track,html.rh *::-webkit-scrollbar-track{background:transparent}
 html.rh::-webkit-scrollbar-corner,html.rh *::-webkit-scrollbar-corner{background:transparent}
+html.rh::-webkit-scrollbar-button,html.rh *::-webkit-scrollbar-button{display:none;width:0;height:0}   /* no arrows: the glass thumb alone (the case sheet showed Windows' arrows) */
 html.rh::-webkit-scrollbar-thumb,html.rh *::-webkit-scrollbar-thumb{background:color-mix(in oklab, var(--ink) 24%, transparent);
   border:2px solid transparent;background-clip:padding-box;border-radius:var(--r-pill);
   box-shadow:inset 0 1px 0 color-mix(in oklab, var(--edge) 70%, transparent), inset 0 -1px 0 color-mix(in oklab, var(--edge) 35%, transparent);transition:background-color var(--dur-3) var(--ease)}
 html.rh::-webkit-scrollbar-thumb:hover,html.rh *::-webkit-scrollbar-thumb:hover,html.rh::-webkit-scrollbar-thumb:active,html.rh *::-webkit-scrollbar-thumb:active{background:color-mix(in oklab, var(--ink) 42%, transparent)}
+/* Firefox ignores ::-webkit-scrollbar: a thin glass-coloured bar there (9 December 2026). Chromium keeps the rules above
+   (scrollbar-width would override them there). */
+@supports (-moz-appearance:none){
+  html.rh,html.rh *{scrollbar-width:thin;scrollbar-color:color-mix(in oklab, var(--ink) 24%, transparent) transparent}
+}
 /* the page's own bar is replaced by the glass thumb below (base.js, html.rh-sb); scrolling panels keep theirs */
 html.rh-sb{scrollbar-width:none}
 html.rh-sb::-webkit-scrollbar{width:0;height:0;display:none}
@@ -1511,7 +1521,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="a7b3c3fa2eee" data-parts="core,bs">
+<script data-i18n data-ver="49cea9e9b984" data-parts="core,bs">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.

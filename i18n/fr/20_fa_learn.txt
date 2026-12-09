@@ -1,7 +1,7 @@
 # French dictionary, part 2: Financial Accounting, Learn (chapters, glossary, calculators).
 
 {0} chapters||{0} chapitres
-Everything the course relies on, in chapters. Open one at a time: each starts with the rule in one sentence, then explains it with the IT-4U numbers, the entries and the common mistakes.||Tout ce sur quoi repose le cours, en chapitres. Ouvre-les un par un : chacun commence par la règle en une phrase, puis l'explique avec les chiffres d'IT-4U, les écritures et les erreurs fréquentes.
+Everything the course relies on, in chapters. Open one at a time: each starts with the rule in one sentence, then explains it with the Case Co numbers, the entries and the common mistakes.||Tout ce sur quoi repose le cours, en chapitres. Ouvre-les un par un : chacun commence par la règle en une phrase, puis l'explique avec les chiffres de Case Co, les écritures et les erreurs fréquentes.
 In one sentence||En une phrase
 Good to know ·||Bon à savoir ·
 Example||Exemple
@@ -90,7 +90,7 @@ Excl. → incl.: × 1.2 · Incl. → excl.: ÷ 1.2 · VAT inside an incl. amount
 No VAT on salaries, loans, interest, loan repayments or capital contributions.||Pas de TVA sur les salaires, les emprunts, les intérêts, les remboursements d'emprunt ni les apports en capital.
 Example · A sale, VAT excluded (T4)||Exemple · Une vente HT (T4)
 Example · A purchase, VAT included (T5)||Exemple · Un achat TTC (T5)
-IT-4U does €8,000 of IT work (VAT excluded) and the customer pays at once.||IT-4U réalise 8,000 € de prestations informatiques (HT) et le client paie tout de suite.
+Case Co does €8,000 of IT work (VAT excluded) and the customer pays at once.||Case Co réalise 8,000 € de prestations informatiques (HT) et le client paie tout de suite.
 Services €8,000 excl. VAT, paid at once: the customer pays 9,600.||Prestations de 8,000 € HT, payées tout de suite : le client paie 9,600.
 VAT = 8,000 × 20% = 1,600 → cash received = 8,000 + 1,600 = 9,600||TVA = 8,000 × 20% = 1,600 → encaissement = 8,000 + 1,600 = 9,600
 Online marketing €2,400 incl. VAT, paid at once: 2,400 ÷ 1.2 = 2,000 expense, 2,400 ÷ 6 = 400 recoverable VAT.||Marketing en ligne 2,400 € TTC, payé tout de suite : 2,400 ÷ 1.2 = 2,000 de charge, 2,400 ÷ 6 = 400 de TVA récupérable.
@@ -139,7 +139,7 @@ Recording revenue (and VAT) again when the customer pays.||Enregistrer à nouvea
 Recording the expense again when the supplier is paid.||Enregistrer à nouveau la charge quand le fournisseur est payé.
 Revenue/VAT or expense recorded again when cash is collected or paid||Produit/TVA ou charge enregistrés une deuxième fois à l'encaissement ou au paiement
 Debiting revenue when a customer pays: revenue is always credited.||Débiter le chiffre d'affaires quand un client paie : un produit se crédite toujours.
-The IT-4U case simplifies the rent: it is recorded only when it is paid on 31 December.||Le cas IT-4U simplifie le loyer : il n'est enregistré qu'au moment de son paiement, le 31 décembre.
+The case simplifies the rent: it is recorded only when it is paid on 31 December.||Le cas simplifie le loyer : il n'est enregistré qu'au moment de son paiement, le 31 décembre.
 
 # --- fixed assets and depreciation ---
 Fixed assets and depreciation||Immobilisations et amortissements
@@ -151,7 +151,7 @@ Accumulated depreciation is a contra-asset: it is deducted from PPE, so it incre
 Net book value = cost − accumulated depreciation.||Valeur nette comptable = coût − amortissements cumulés.
 Net book value||Valeur nette comptable
 Land is not depreciated: it does not wear out.||Un terrain ne s'amortit pas : il ne s'use pas.
-Example · IT-4U transaction 19||Exemple · IT-4U, opération 19
+Example · Case Co transaction 19||Exemple · Case Co, opération 19
 Equipment bought for 12,000 (excl. VAT) on 1 November, useful life 3 years, no residual value: 12,000 ÷ 3 = 4,000 per year = 333.33 per month. November and December = 2 months = 666.67.||Équipement acheté 12,000 (HT) le 1er novembre, durée d'utilisation 3 ans, sans valeur résiduelle : 12,000 ÷ 3 = 4,000 par an = 333.33 par mois. Novembre et décembre = 2 mois = 666.67.
 Count the months from the purchase date to the year-end.||Compte les mois de la date d'achat à la clôture.
 Including the VAT in the cost of the asset.||Inclure la TVA dans le coût de l'actif.
@@ -177,7 +177,7 @@ Repay an instalment of principal||Rembourser une échéance de capital
 Dr Cash / Cr Bank Loan||D Trésorerie / C Emprunt bancaire
 Dr Interest Expense / Cr Cash||D Charges d'intérêts / C Trésorerie
 Dr Bank Loan / Cr Cash||D Emprunt bancaire / C Trésorerie
-Example · IT-4U transactions 16 and 17||Exemple · IT-4U, opérations 16 et 17
+Example · Case Co transactions 16 and 17||Exemple · Case Co, opérations 16 et 17
 Loan 50,000 at 6% per year since 1 September: 50,000 × 6% × 4/12 = 1,000 of interest. First of 5 equal annual instalments: 50,000 ÷ 5 = 10,000, so 40,000 remains.||Emprunt de 50,000 à 6% par an depuis le 1er septembre : 50,000 × 6% × 4/12 = 1,000 d'intérêts. Première de 5 annuités égales : 50,000 ÷ 5 = 10,000, il reste donc 40,000.
 After a repayment, interest is computed on the remaining principal.||Après un remboursement, les intérêts se calculent sur le capital restant.
 A stricter balance sheet splits the loan: the part due within 12 months (10,000) is current, the rest (30,000) non-current.||Un bilan plus strict sépare l'emprunt : la part due à moins de 12 mois (10,000) est à court terme, le reste (30,000) à long terme.
@@ -204,9 +204,9 @@ Tax debt booked in Accounts Payable||Dette d'impôt enregistrée en dettes fourn
 The financial statements||Les états financiers
 Income statement = performance over the period. Balance sheet = position at one date.||Compte de résultat = performance sur la période. Bilan = situation à une date.
 The income statement adds up the revenue and expenses of the period and gives the net income. The balance sheet lists, at the closing date, what the company has and how it is financed. The net income is the link between the two: it appears at the bottom of the income statement and in the equity of the balance sheet.||Le compte de résultat additionne les produits et les charges de la période et donne le résultat net. Le bilan liste, à la date de clôture, ce que l'entreprise possède et comment c'est financé. Le résultat net fait le lien entre les deux : il apparaît en bas du compte de résultat et dans les capitaux propres du bilan.
-IT-4U income statement||Compte de résultat d'IT-4U
-IT-4U balance sheet at 31 December 2026||Bilan d'IT-4U au 31 décembre 2026
-Example · IT-4U at 31 December 2026||Exemple · IT-4U au 31 décembre 2026
+Case Co income statement||Compte de résultat de Case Co
+Case Co balance sheet at 31 December 2026||Bilan de Case Co au 31 décembre 2026
+Example · Case Co at 31 December 2026||Exemple · Case Co au 31 décembre 2026
 Assets 215,533.33 = liabilities 66,533.33 + equity 149,000 (capital 120,000 + net income 29,000).||Actif 215,533.33 = dettes 66,533.33 + capitaux propres 149,000 (capital 120,000 + résultat net 29,000).
 Assets are listed from the least to the most liquid: PPE first, cash last.||L'actif se lit du moins liquide au plus liquide : les immobilisations d'abord, la trésorerie en dernier.
 Liabilities and equity go from the longest to the shortest term: equity, then the bank loan, then short-term debts.||Le passif va du plus long au plus court terme : capitaux propres, puis emprunt bancaire, puis dettes à court terme.
@@ -224,14 +224,14 @@ For each asset, the months used this year. No depreciation on land.||Pour chaque
 Interest for the months elapsed.||Les intérêts des mois écoulés.
 Principal repaid during the year reduces the Bank Loan.||Le capital remboursé dans l'année réduit l'emprunt bancaire.
 Output VAT − Input VAT → VAT Payable (or Receivable).||TVA collectée − TVA déductible → TVA à décaisser (ou crédit de TVA).
-Where in IT-4U||Où dans IT-4U
+Where in Case Co||Où dans Case Co
 T11, T12||T11, T12
 T14, T10, T13||T14, T10, T13
 T4, T15||T4, T15
 
 # --- the traps ---
 The traps to avoid||Les pièges à éviter
-These are the mistakes found in the proposed IT-4U solution. They are also the classic traps of the exam MCQ.||Ce sont les erreurs relevées dans la correction proposée d'IT-4U. Ce sont aussi les pièges classiques du QCM d'examen.
+These are the mistakes found in the proposed Case Co solution. They are also the classic traps of the exam MCQ.||Ce sont les erreurs relevées dans la correction proposée de Case Co. Ce sont aussi les pièges classiques du QCM d'examen.
 Most errors come from VAT and from confusing a payment with an expense.||La plupart des erreurs viennent de la TVA et de la confusion entre un paiement et une charge.
 Train on these traps in Spot the error and in the full cases.||Entraîne-toi sur ces pièges dans Trouve l'erreur et dans les cas complets.
 
@@ -247,7 +247,7 @@ Fill in all three.||Remplis les trois.
 # ---------- sessions 5 to 7: balance sheet notes, prepaid expenses, unearned revenues, inventory ----------
 Income tax is computed last, once every other expense of the year is recorded, because it depends on the profit. It is usually paid the following year, so it is a liability. In this course it is recorded in the account Other Liabilities, not in a separate Income Tax Payable account.||L'impôt sur les sociétés se calcule en dernier, une fois toutes les autres charges de l'année enregistrées, car il dépend du résultat. Il est généralement payé l'année suivante : c'est donc une dette. Dans ce cours, elle est enregistrée dans le compte Autres dettes, et non dans un compte distinct « Impôt à payer ».
 Booking the tax debt in Accounts Payable (that account is for suppliers): in this course it goes to Other Liabilities.||Enregistrer la dette d'impôt dans les dettes fournisseurs (ce compte est réservé aux fournisseurs) : dans ce cours, elle va en Autres dettes.
-IT-4U balance sheet at 31 December 2026 (Session 5 solution)||Bilan d'IT-4U au 31 décembre 2026 (corrigé de la séance 5)
+Case Co balance sheet at 31 December 2026 (Session 5 solution)||Bilan de Case Co au 31 décembre 2026 (corrigé de la séance 5)
 Assets (from least to most liquid)||Actif (du moins liquide au plus liquide)
 Liabilities and Equity (from longest to shortest term)||Passif et capitaux propres (du plus long terme au plus court terme)
 Other Liabilities||Autres dettes
@@ -306,7 +306,7 @@ Debiting Cash in the adjusting entry: no cash comes in.||Débiter la trésorerie
 Recording the VAT again when the revenue is earned.||Enregistrer la TVA une deuxième fois quand le produit est gagné.
 Inventory and cost of goods sold||Stocks et coût des marchandises vendues
 Inventory is a current asset: goods left at the end = goods at the start + purchases − goods sold (COGS).||Les stocks sont un actif courant : stock final = stock initial + achats − marchandises vendues (CMV).
-Inventory is made of the goods a company holds to be used or sold. It can be of four kinds: raw materials, work-in-progress, merchandises or finished products. It appears on the balance sheet as a current asset. A service company, like IT-4U, has no inventory on its balance sheet.||Les stocks sont les biens qu'une entreprise détient pour les utiliser ou les vendre. Ils peuvent être de quatre sortes : matières premières, en-cours de production, marchandises ou produits finis. Ils figurent au bilan comme un actif courant. Une entreprise de services, comme IT-4U, n'a pas de stock à son bilan.
+Inventory is made of the goods a company holds to be used or sold. It can be of four kinds: raw materials, work-in-progress, merchandises or finished products. It appears on the balance sheet as a current asset. A service company, like Case Co, has no inventory on its balance sheet.||Les stocks sont les biens qu'une entreprise détient pour les utiliser ou les vendre. Ils peuvent être de quatre sortes : matières premières, en-cours de production, marchandises ou produits finis. Ils figurent au bilan comme un actif courant. Une entreprise de services, comme Case Co, n'a pas de stock à son bilan.
 Inventory and COGS||Stocks et CMV
 Where||Où
 Beginning balance of inventory (goods left at the start of the period)||Solde initial des stocks (biens restant à l'entreprise au début de la période)
@@ -326,3 +326,65 @@ The months used become an expense: Dr the expense / Cr Prepaid Expenses.||Les mo
 The months served become revenue: Dr Unearned Revenues / Cr Revenue.||Les mois servis deviennent un produit : D Produits constatés d'avance / C Chiffre d'affaires.
 Cost of goods sold||Coût des marchandises vendues
 Goods available for sale − closing inventory: Dr Cost of Goods Sold / Cr Inventory.||Biens disponibles à la vente − stock final : D Coût d'achat des marchandises vendues / C Stocks.
+What the balance sheet shows||Ce que montre le bilan
+Every transaction keeps it balanced||Chaque opération garde l'équilibre
+Two columns, two meanings||Deux colonnes, deux sens
+Rules and mistakes||Règles et erreurs
+Six steps||Six étapes
+Worked example: transaction 4||Exemple corrigé : opération 4
+What VAT is in the accounts||Ce que représente la TVA dans les comptes
+Recording VAT||Comptabiliser la TVA
+Record when the work is done||Comptabiliser quand le travail est fait
+Borrowing and repaying||Emprunter et rembourser
+Worked example: transactions 16 and 17||Exemple corrigé : opérations 16 et 17
+Cost and depreciation||Coût et amortissement
+Paid before it is used||Payé avant d'être utilisé
+Month by month and the year-end entry||Mois par mois et écriture de fin d'exercice
+Received before it is earned||Encaissé avant d'être gagné
+What counts as inventory||Ce qui entre dans les stocks
+Worked example: a shop||Exemple corrigé : un magasin
+Work through the year in this order||Parcours l'exercice dans cet ordre
+Computed last||Calculé en dernier
+Two statements, one link||Deux états, un seul lien
+The Case Co balance sheet||Le bilan de Case Co
+Notes on the simplified course||Remarques sur le cours simplifié
+Where the errors come from||D'où viennent les erreurs
+Compute||Calculer
+Every account and term||Tous les comptes et termes
+Everything the course relies on, in chapters, in the order you need them: the equation and the rules first, then the transactions, then the year-end and the statements. Slide between the chapters with the arrows, a drag or a sideways swipe.||Tout ce sur quoi s'appuie le cours, en chapitres, dans l'ordre où tu en as besoin : d'abord l'équation et les règles, puis les opérations, puis la clôture et les états financiers. Fais défiler les chapitres avec les flèches, un glissement ou un balayage latéral.
+Practise with the MCQ||Entraîne-toi avec le QCM
+Debit, credit and journal entries||Débit, crédit et écritures de journal
+DEA–LER: debits increase Expenses and Assets; credits increase Liabilities, Equity and Revenue. Then write each entry step by step.||DEA–LER : le débit augmente les charges (Expenses) et l'actif (Assets) ; le crédit augmente les dettes (Liabilities), les capitaux propres (Equity) et les produits (Revenue). Ensuite, écris chaque écriture pas à pas.
+Loans, fixed assets and depreciation||Emprunts, immobilisations et amortissements
+Interest = principal × annual rate × months ÷ 12 → an expense. Depreciation = (cost − residual value) ÷ useful life, monthly = annual ÷ 12.||Intérêts = capital × taux annuel × mois ÷ 12 → une charge. Amortissement = (coût − valeur résiduelle) ÷ durée d'utilité, par mois = annuel ÷ 12.
+Accruals and year-end adjustments||Comptabilité d'engagement et régularisations de fin d'exercice
+Record revenue when the work is done and expenses when incurred, not when cash moves. At year-end, prepaid and unearned items move to the income statement, and inventory to cost of goods sold.||Comptabilise le produit quand le travail est fait et la charge quand elle est engagée, pas quand l'argent circule. En fin d'exercice, les charges constatées d'avance et les produits constatés d'avance passent au compte de résultat, et les stocks au coût des marchandises vendues.
+Year-end and the financial statements||Clôture de l'exercice et états financiers
+Record everything of the year, then interest, depreciation, adjustments, VAT position and income tax last. Then build the income statement and the balance sheet.||Enregistre tout l'exercice, puis les intérêts, les amortissements, les régularisations, la position de TVA et l'impôt sur les sociétés en dernier. Ensuite, établis le compte de résultat et le bilan.
+Calculators and glossary||Calculatrices et glossaire
+VAT, depreciation and interest, computed for you; every account of the course with its French name.||TVA, amortissements et intérêts calculés pour toi ; chaque compte du cours avec son nom français.
+Prepaid: month by month and the year-end entry||Charges constatées d'avance : mois par mois et écriture de fin d'exercice
+Unearned: month by month and the year-end entry||Produits constatés d'avance : mois par mois et écriture de fin d'exercice
+Case Co at 31 December 2026||Case Co au 31 décembre 2026
+Case Co transactions 16 and 17||Case Co, opérations 16 et 17
+Partner 1 contributes €60,000 in cash (deposited in the bank). Partner 2 contributes a plot of land valued at €60,000. Each receives 50% of the company.||L'associé 1 apporte €60,000 en numéraire (déposés à la banque). L'associé 2 apporte un terrain évalué à €60,000. Chacun reçoit 50% de la société.
+On 2 September Case Co obtains a €50,000 five-year bank loan at 6% per year (interest calculated monthly on the outstanding principal). Interest for the first four months is payable on 31 December; the principal is repaid in five equal annual instalments, the first on 31 December 2026.||Le 2 septembre, Case Co obtient un emprunt bancaire de €50,000 sur cinq ans à 6% par an (intérêts calculés chaque mois sur le capital restant dû). Les intérêts des quatre premiers mois sont payables le 31 décembre ; le capital est remboursé en cinq annuités égales, la première le 31 décembre 2026.
+Case Co buys an adjoining plot of land for €45,000, paid immediately. (The office rent of €2,500/month VAT excl. is recorded only on 31 December — transaction 13.)||Case Co achète un terrain contigu pour €45,000, payé immédiatement. (Le loyer de bureau de €2,500/mois HT n'est comptabilisé que le 31 décembre — opération 13.)
+Early October, Case Co provides IT services for €8,000 (VAT excl.), all paid immediately by customers.||Début octobre, Case Co fournit des services informatiques pour €8,000 (HT), tous payés immédiatement par les clients.
+Case Co receives an online marketing service costing €2,400 (VAT incl.) and pays the supplier immediately.||Case Co reçoit un service de marketing en ligne coûtant €2,400 (TTC) et paie le fournisseur immédiatement.
+At the beginning of November, Case Co completes an IT project for €6,000 (VAT excl.). The customer pays immediately.||Début novembre, Case Co achève un projet informatique pour €6,000 (HT). Le client paie immédiatement.
+A few days later, Case Co completes another project for €9,000 (VAT excl.). The customer has until 31 December to pay.||Quelques jours plus tard, Case Co achève un autre projet pour €9,000 (HT). Le client a jusqu'au 31 décembre pour payer.
+Case Co receives an online marketing service costing €3,600 (VAT incl.). The supplier allows payment until 31 December.||Case Co reçoit un service de marketing en ligne coûtant €3,600 (TTC). Le fournisseur accorde un délai de paiement jusqu'au 31 décembre.
+Case Co buys two computers and a server for €12,000 (VAT excl.), on account, payable in four equal monthly instalments (first on 31 December). Used immediately, 3-year life, straight-line; one full month of depreciation for November and one for December.||Case Co achète deux ordinateurs et un serveur pour €12,000 (HT), à crédit, payables en quatre mensualités égales (la première le 31 décembre). Mis en service immédiatement, durée de vie de 3 ans, linéaire ; un mois complet d'amortissement pour novembre et un pour décembre.
+During December, Case Co completes projects for €35,000 (VAT excl.). It receives €30,000 immediately; the rest is payable in January 2027.||En décembre, Case Co achève des projets pour €35,000 (HT). Elle reçoit €30,000 immédiatement ; le solde est payable en janvier 2027.
+Case Co collects the customer invoice due from November.||Case Co encaisse la facture client échue depuis novembre.
+Case Co pays the outstanding marketing invoice from November.||Case Co paie la facture de marketing en attente depuis novembre.
+Case Co pays the accumulated office rent for September to December (€2,500 per month VAT excl.). For this case the rent for the whole period is recorded only now.||Case Co paie le loyer de bureau cumulé de septembre à décembre (€2,500 par mois HT). Pour ce cas, le loyer de toute la période n'est comptabilisé qu'à présent.
+Case Co pays the monthly salaries of the two new IT specialists: €2,000 in total.||Case Co paie les salaires mensuels des deux nouveaux spécialistes informatiques : €2,000 au total.
+Case Co pays the heating and electricity bill for September to December: €800 (VAT incl.).||Case Co paie la facture de chauffage et d'électricité de septembre à décembre : €800 (TTC).
+Case Co pays the interest due on the bank loan for the first four months.||Case Co paie les intérêts dus sur l'emprunt bancaire pour les quatre premiers mois.
+Case Co repays the first annual instalment of the loan principal.||Case Co rembourse la première annuité de capital de l'emprunt.
+Case Co pays the first instalment on the computer equipment.||Case Co paie la première mensualité du matériel informatique.
+At year-end, Case Co records the depreciation accumulated on its computer equipment since acquisition (November and December).||En fin d'exercice, Case Co comptabilise l'amortissement cumulé de son matériel informatique depuis son acquisition (novembre et décembre).
+Case Co determines and records its VAT position at year-end.||Case Co détermine et comptabilise sa position de TVA en fin d'exercice.
+Taxable profit = accounting profit before tax; tax rate 25%. The tax is not paid on 31 December.||Bénéfice imposable = résultat comptable avant impôt ; taux d'impôt 25%. L'impôt n'est pas payé le 31 décembre.

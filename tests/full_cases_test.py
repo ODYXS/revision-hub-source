@@ -33,7 +33,7 @@ async def main():
         await p.goto(U + '#case'); await p.wait_for_timeout(400)
         ok(await p.evaluate("location.hash") in ('#case',) and await p.locator('.fx-tile').count() == 13, '#case redirects to the 13 full cases')
         ok(await p.locator('.tab[data-view="full"]').get_attribute('aria-selected') == 'true', 'Full cases tab selected')
-        ok(await p.locator('.tab', has_text='IT-4U solved').count() == 0, 'IT-4U solved tab removed')
+        ok(await p.locator('.tab', has_text='Case Co solved').count() == 0, 'Case Co solved tab removed')
         ok(await overflow(p) <= 0, 'list no overflow 1280')
         await p.screenshot(path=SH + 'list_1280.png', full_page=True)
         await p.locator('.fx-tile').nth(0).locator('button').click(); await p.wait_for_timeout(200)
