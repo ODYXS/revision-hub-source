@@ -8,14 +8,16 @@
 //   200      { results: [{ id, ideas: [0 | 0.5 | 1, ...], comment }], model }
 import { chat, fail, foreign, json } from './groq.mjs';
 import { RUBRIC } from './exam_rubric.mjs';
+import { POL_RUBRIC } from './exam_pol_rubric.mjs';
 
-const MAX_ITEMS = 4, MAX_ANSWER = 2500, MAX_BODY = 60_000, MAX_COMMENT = 280;
+const MAX_ITEMS = 7, MAX_ANSWER = 2500, MAX_BODY = 60_000, MAX_COMMENT = 280;
 const FAMILIES = ['open', 'mult', 'infl', 'clim', 'gdp', 'lab', 'gro'];
+const SUBJECT = { macro: 'a final exam of Macroeconomics (Business Economics, EDHEC BBA)', pol: 'the final exam of Political Science I (EDHEC BBA)' };
 const EMPTY = { en: 'No answer written.', fr: 'Aucune réponse écrite.' };
 
-function systemPrompt(lang) {
+function systemPrompt(lang, course) {
   return ['RH-EXAM v1',
-    'You mark students\' written answers in a final exam of Macroeconomics (Business Economics, EDHEC BBA), on a free revision website.',
+    `You mark students' written answers in ${SUBJECT[course]}, on a free revision website.`,
     'For each answer you get the question, its numbered KEY IDEAS and a model answer. Judge each key idea on its own:',
     '- 1: the idea is clearly present, in any wording and in any language.',
     '- 0.5: the idea is only partly or vaguely there.',
@@ -45,6 +47,10 @@ function readReply(text, asked) {
 // the official question and its key ideas, or null. An essay is topic 0 to 10; the other families are keyed by question id.
 function official(it, lang) {
   if (!it || typeof it.key !== 'string' || typeof it.id !== 'string' || typeof it.answer !== 'string') return null;
+  if (it.key === 'pol') {   // Political Science: the rubric is in English, the answers may be in either language
+    const row = Object.hasOwn(POL_RUBRIC, it.id) ? POL_RUBRIC[it.id] : null;
+    return row ? { id: it.id, question: row.q, ideas: row.ideas } : null;
+  }
   if (it.key === 'essay') {
     const topic = RUBRIC.essay[String(it.topic)];
     if (it.id !== 'essay' || !Number.isInteger(it.topic) || !topic) return null;
@@ -65,6 +71,9 @@ export async function exam(req, env) {
   if (!body || typeof body !== 'object') return fail(400, 'bad', 'Invalid request.');
   const lang = body.lang === 'fr' ? 'fr' : 'en', items = body.items;
   if (!Array.isArray(items) || !items.length || items.length > MAX_ITEMS) return fail(400, 'bad', `Send 1 to ${MAX_ITEMS} answers.`);
+  // one paper per request: Political Science items (key 'pol') or Macroeconomics items, never both
+  const course = items.some(it => it && it.key === 'pol') ? 'pol' : 'macro';
+  if (course === 'pol' && !items.every(it => it && it.key === 'pol')) return fail(400, 'bad', 'Invalid request.');
   const seen = new Set(), list = [];
   for (const it of items) {
     const row = official(it, lang);
@@ -77,7 +86,7 @@ export async function exam(req, env) {
   const asked = list.filter(x => x.answer);
   let got = {}, model = null;
   if (asked.length) {
-    const r = await chat(env, [{ role: 'system', content: systemPrompt(lang) }, { role: 'user', content: asked.map(block).join('\n\n') }],
+    const r = await chat(env, [{ role: 'system', content: systemPrompt(lang, course) },{ role: 'user', content: asked.map(block).join('\n\n') }],
       { temperature: 0.2, tokens: { oss: 2400, other: 1600 }, read: t => readReply(t, asked) });
     if (r.error === 'config') return fail(500, 'config', 'The AI keys were refused. Check the GEMINI_API_KEY and GROQ_API_KEY secrets on the host.');
     if (r.error === 'busy') return fail(503, 'busy', 'The marking has reached its free limit for the moment. Try again in a minute (or tomorrow if it keeps happening).');

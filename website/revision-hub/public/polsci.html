@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" class="rh">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Political Science: young people's relationship with politics, what "politics" and "political science" are, and the concepts of state, government, nation, power, authority and legitimacy, in Learn, Explain and an MCQ."><meta property="og:title" content="Political Science"><meta property="og:description" content="Political Science: young people's relationship with politics, what "politics" and "political science" are, and the concepts of state, government, nation, power, authority and legitimacy, in Learn, Explain and an MCQ."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233d5cff'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EP%3C/text%3E%3C/svg%3E"><style>@media (max-width:400px){#themeBtn{font-size:0!important;padding:5px 9px!important;line-height:1}#themeBtn::before{content:"\25D0";font-size:.95rem}}</style><style data-base>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Political Science I: sessions 1 to 5 and 7 to 9 of the course in Learn (ideology, liberalism, conservatism included), an MCQ, Explain and the final exam, in the format of the mock exam."><meta property="og:title" content="Political Science"><meta property="og:description" content="Political Science I: sessions 1 to 5 and 7 to 9 of the course in Learn (ideology, liberalism, conservatism included), an MCQ, Explain and the final exam, in the format of the mock exam."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233d5cff'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fff'%3EP%3C/text%3E%3C/svg%3E"><style>@media (max-width:400px){#themeBtn{font-size:0!important;padding:5px 9px!important;line-height:1}#themeBtn::before{content:"\25D0";font-size:.95rem}}</style><style data-base>
 /* Revision Hub shared base: tokens, liquid glass, pills, docks, Night/Day control, focus and motion.
    Inlined into every page by build_site.py. Only pages with <html class="rh"> take the new look;
    the others keep their own styles until they are migrated.
@@ -1617,10 +1617,56 @@ main{padding-top:22px}
 /* as wide as the MCQ card; the content stays clear of the Ask AI button (left) and the cookie dot (right) */
 @media (max-width:600px){.mq-foot{padding-left:56px;padding-right:52px}}
 @media (min-width:601px){.mq-foot{padding-left:124px;padding-right:124px}}
+.mq-foot.exam-foot{justify-content:center}
 .mq-bar{height:6px;border-radius:var(--r-pill);background:var(--rule);overflow:hidden}.mq-bar i{display:block;height:100%;background:var(--accent-fill);border-radius:var(--r-pill);transition:width var(--dur-1) var(--ease)}
 .confirm{display:flex;gap:var(--sp-2);align-items:center;flex-wrap:wrap;background:var(--bad-soft);border:1px solid var(--bad);border-radius:var(--r-md);padding:8px 12px}
 @media (max-width:820px){.mcq-start{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.dom{grid-template-columns:minmax(0,1fr) 4em}.dom .bar{grid-column:1 / -1;grid-row:2}}
 @media (max-width:820px){.sheet{padding:16px}}
+.cq{display:flex;flex-direction:column;gap:var(--sp-2);padding:14px 16px;border-radius:var(--r);background:var(--card);box-shadow:var(--card-shadow)}
+.cq.ok{box-shadow:inset 0 0 0 2px var(--good), var(--card-shadow)}.cq.no{box-shadow:inset 0 0 0 2px var(--bad), var(--card-shadow)}
+.cq-q{font-weight:600}
+.cq-res{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);align-items:baseline;font-size:.94rem}
+.cq-res .ans{font-family:var(--f-mono);font-weight:600}
+/* the final exam: a timed paper in the format of the course's exam */
+.exam{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.exam-top{padding:var(--sp-2) 0}
+.exam-clock{font-family:var(--f-mono);font-size:1.05rem;font-weight:600;padding:6px 12px;border-radius:var(--r-md);background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule)}
+.exam-part{font-size:1.1rem;margin-top:var(--sp-2)}
+.exam-q{display:flex;flex-direction:column;gap:var(--sp-2)}
+.exam-q .cq-q{font-weight:600}
+.exam-hint-wrap{display:flex;flex-direction:column;gap:var(--sp-1);align-items:flex-start}
+.exam-hint-btn{width:26px;height:26px;padding:0;border-radius:999px;border:0;font:inherit;font-weight:700;background:var(--sheet);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule);cursor:pointer}
+.exam-hint-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.exam-hint{margin:0;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-md);background:var(--sheet);color:var(--muted);font-size:.95em}
+.exam-hint[hidden]{display:none}
+/* the Ask AI button and panel stay away during the exam paper */
+body:has(section.exam) .ask-fab,body:has(section.exam) .ask-panel{display:none!important}
+.exam-sub{display:flex;flex-direction:column;gap:var(--sp-2);padding-left:var(--sp-3);border-left:2px solid var(--rule)}
+.exam-sub p{margin:0;color:var(--muted);font-size:.95rem}
+.exam-rules{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:var(--sp-1);color:var(--muted);font-size:.95rem;line-height:1.45}
+.exam-intro{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.exam-intro .mcq-start{align-items:start}
+.exam-stats{display:flex;flex-wrap:wrap;gap:var(--sp-5, 24px);margin-top:var(--sp-2)}
+.exam-stat{display:flex;flex-direction:column;gap:2px}
+.exam-stat b{font-family:var(--f-display);font-weight:600;font-size:1.5rem;letter-spacing:-.03em;color:var(--accent)}
+.exam-stat span{font-size:.82rem;color:var(--muted)}
+.exam-rules{gap:var(--sp-2);padding-left:0;list-style:none}
+.exam-rules li{position:relative;padding-left:22px}
+.exam-rules li::before{content:'';position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.exam-past{gap:var(--sp-3)}
+.exam-past h3{font-size:1rem}
+.exam-field{display:inline-flex;align-items:center;gap:var(--sp-2);max-width:100%}
+.exam-in{width:12ch;max-width:100%;font:inherit;padding:8px 10px;border:0;border-radius:var(--r-md);background:var(--sheet);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule);font-variant-numeric:tabular-nums}
+.exam-in:focus-visible,.exam-area:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.exam-area{width:100%;box-sizing:border-box;font:inherit;line-height:1.5;padding:10px 12px;border:0;border-radius:var(--r-md);background:var(--sheet);color:var(--ink);resize:vertical;box-shadow:inset 0 0 0 1px var(--rule)}
+.exam-words{font-size:.85rem;text-align:right}
+.exam-t td,.exam-t th{white-space:nowrap}
+.exam-ideas{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--sp-1)}
+.exam-ideas li{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2)}
+.exam-text{white-space:pre-wrap;margin:var(--sp-2) 0 0}
+.past{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.past li{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap}
+.past li span{margin-right:auto}
 </style>
 <style data-i18n>
 html.i18n-wait body{visibility:hidden}
@@ -1636,7 +1682,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="556b6b67b0c6" data-parts="core,pol">
+<script data-i18n data-ver="a7b3c3fa2eee" data-parts="core,pol">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -1792,15 +1838,17 @@ html.i18n-wait body{visibility:hidden}
     <button class="tab" role="tab" data-view="learn">Learn</button>
     <button class="tab" role="tab" data-view="explain">Explain</button>
     <button class="tab" role="tab" data-view="mcq">MCQ</button>
+    <button class="tab" role="tab" data-view="exam">Exam</button>
   </nav>
 </header>
 <main class="wrap" id="app"></main>
 <script data-site>
 /* ================= Political Science: the course content =================
-   Political Science I (EDHEC BBA 2026/2027), from the course slides of sessions 1 to 4 (course-material/polsci/):
-   1 Young people's relationship with politics, 2 What the word "politics" evokes, 3 What is politics? What is political science?
-   (with the student protests front pages as a political commentary case), 4 The fundamental concepts (state, government, nation,
-   power, authority, legitimacy).
+   Political Science I (EDHEC BBA 2026/2027), from the course slides of sessions 1 to 5 and 7 to 9 (course-material/polsci/;
+   session 6 was not supplied): 1 Young people's relationship with politics, 2 What the word "politics" evokes, 3 What is politics?
+   What is political science? (with the student protests front pages as a political commentary case), 4 The fundamental concepts
+   (state, government, nation, power, authority, legitimacy), 5 What is an "ideology"?, 7 Ideology today and how to classify it,
+   8 Liberalism: core themes and institutions, 9 Conservatism.
    CHAPTERS feeds Learn (each section: paragraphs, a quotation, a list, a table, a key line) and QUIZ the MCQ
    (question, options, the right one first in the data, why). The page shuffles the options.
    EXPLAIN is the bank of open questions: the student answers in their own words and an AI grades the answer against `ideas` (model = a good answer). */
@@ -2121,7 +2169,163 @@ const CHAPTERS = [
       { t: 'Legitimacy: authority as legitimate power',
         p: ['In sum, for Arendt and Weber, authority is legitimate power. Legitimacy refers to the "rightfulness" (actual or perceived) of something: a power, a rule, a government, a political officeholder.', 'Political theorists propose different foundations for it. For Aristotle, a ruler is legitimate when governing in the interest of the broader community. For David Beetham, power is legitimate if it meets three conditions: it follows the established rules (legal or tacit) that underpin and limit it; these rules rest on beliefs shared by rulers and ruled; and there is evidence of the consent of the ruled (such as a voting majority in a democracy).', 'Legitimacy can be strengthened through processes of legitimation, or weakened through processes of delegitimation. Government systems such as democracies can face legitimation crises (Habermas, 1975). The slides close by asking whether legitimacy is the same thing as legality.'],
         key: 'Authority is legitimate power; legitimacy is the actual or perceived rightfulness of a power.' }
-    ] }
+    ] },
+  { id: 's5', n: 5, title: `What is an "ideology"?`, lead: `Why political ideas matter, how they act as glasses on reality, and the different meanings the term "ideology" has had.`,
+    sections: [
+      { t: `Why study political ideas?`, p: [`Political ideas are at work in everyday news, debates and institutions. They matter because they shape how people see the world, what institutions look like and what people do.`],
+        list: [`They provide a perspective through which the world is understood.`, `They shape institutions and political actions, as well as political systems, parties and movements.`, `They can create social bonds, but also divide.`],
+        key: `Political ideas shape how we see the world and act in it, and they can unite or divide people.` },
+      { t: `Political ideas as glasses`, p: [`Political ideas act like glasses through which we experience and interpret the world. Just as people who wear glasses may forget they have them, we are often unaware that our political ideas shape what we perceive as reality.`, `Thought experiment: two people, one who follows a "far-right" ideology and one who follows a "far-left" ideology, walk through northern Paris in 2017 and come across the migrant camp at Porte de la Chapelle. Do they "see" the camp in the same way, and do they realise that their ideologies shape what they see?`],
+        quote: { text: `We fail, or refuse, to recognize that we look at the world through a veil of theories, presuppositions and assumptions that shape what we see and thereby impose meaning on the world.`, by: `Heywood (2021)` },
+        key: `Political ideas shape what we see, and we rarely notice the glasses we wear.` },
+      { t: `Calling the other side "ideological"`, p: [`Some people present themselves as seeing the world without glasses, while they describe those with other political views as "ideological", as looking through glasses that distort reality. Marx already criticised ideology as a distortion of history.`],
+        quote: { text: `Ideology amounts either to a distorted conception of this history or to a complete abstraction from it.`, by: `Karl Marx (1845)` },
+        key: `Accusing others of being ideological is itself a view of the world shaped by ideas.` },
+      { t: `Where our political ideas come from`, p: [`The "glasses" we wear come from several sources.`],
+        list: [`Our education and social environment.`, `Political parties seeking to attract our attention and win our votes.`, `The media we consume and the books we read.`, `Our cultural and religious heritage.`, `Political thinkers whose ideas reach us directly or indirectly.`],
+        key: `Our political ideas come from family, school, parties, media, religion and thinkers.` },
+      { t: `How the media frame events`, p: [`When they report news, the media, traditional and social, choose a particular "frame". Framing an event means highlighting some of its aspects rather than others, narrating it in a particular way, assigning responsibility to some actors rather than others, attributing motives, presenting certain causes or consequences, and drawing certain comparisons. A protest can be framed as a legitimate mobilisation for social justice, as a public order problem, or as an attempt to destroy the nation by "enemies within".`, `Framing is inevitable in journalism: no outlet can show or explain everything. But frames do not all represent reality equally well. The media can control the emotional weight of their messages, avoid exaggerating or distorting facts, take account of the diversity of views, and distinguish reported facts, analysis and opinion. Codes of conduct set these standards, such as the code of the National Union of Journalists in the United Kingdom and Ireland (established in 1936, updated in 2011) and the Munich Declaration in France.`],
+        key: `Framing is unavoidable, but journalistic integrity means separating facts, analysis and opinion.` },
+      { t: `Political ideas behind France's political system`, p: [`Political ideas also shaped France's current political system: the idea of equal representation in voting ("one person, one vote"), the idea that citizens have fundamental, inalienable rights, the separation of powers with "checks and balances", and the idea that power should, to some extent, be exercised by a head of state who embodies the will of the people.`],
+        quote: { text: `[...] the spirit of the new Constitution is to ensure that, while retaining a legislative Parliament, power no longer belongs to partisans but derives directly from the people, which means that the head of state, elected by the nation, is its source and holder.`, by: `Charles de Gaulle (1964)` },
+        key: `The French system rests on ideas about representation, rights, separation of powers and the head of state.` },
+      { t: `Ideas as social cement, and as a source of division`, p: [`Political ideas can bring people together. The yellow vest occupations of roundabouts built bonds of solidarity and mutual aid. But political ideas can also arouse anger, rage and hatred.`],
+        quote: { text: `Political ideas can act as a form of social cement, providing social groups, and indeed whole societies, with a set of unifying beliefs and values.`, by: `Heywood (2021)` },
+        key: `Political ideas can create solidarity and belonging, but they can also divide.` },
+      { t: `Ideology as a "science of ideas"`, p: [`Antoine Destutt de Tracy coined the term "ideology" during the French Revolution. At the time it meant the "science of ideas", a substitute for metaphysics. The term soon came to refer to particular sets of ideas, systems of thought or doctrines existing within societies.`],
+        key: `The word first meant a science of ideas, then came to mean a set of ideas held in society.` },
+      { t: `Marx: ideology as delusion and as domination`, p: [`Karl Marx regarded his own theory as scientific, and ideology as a non-scientific set of ideas dominant in society. For him, ideology is delusional, because it perpetuates a false view of the world, and a means for the ruling class to exercise power, because it helps keep an unequal class system in place. It prevents the ruling class from recognising itself as an oppressor and hides from the subordinate class that it is exploited. The subordinate classes' mistaken perception of their own rank is called "false consciousness".`],
+        quote: { text: `The ideas of the ruling class are in every epoch the ruling ideas, i.e. the class which is the ruling material force of society, is at the same time its ruling intellectual force.`, by: `Marx & Engels (1846)` },
+        key: `For Marx, ideology is a false, dominant set of ideas that serves the ruling class and hides exploitation.` },
+      { t: `Later Marxists: Lenin and Gramsci`, p: [`Vladimir Lenin argued that different social classes have different, competing ideologies: "bourgeois ideology" versus "social ideology", espoused by the proletariat. Antonio Gramsci argued that ideologies do not necessarily follow the boundaries of social classes ("class reductionism") and are not mechanically determined by the material conditions of those classes ("epiphenomenalism").`],
+        key: `Lenin saw competing class ideologies; Gramsci saw ideologies as less tied to class than Marx did.` },
+      { t: `Non-Marxist views: Mannheim and Oakeshott`, p: [`Non-Marxist authors gave the term other meanings. For Karl Mannheim, an ideology is a belief system that distorts reality and serves either to legitimise or to challenge the existing social order. For Michael Oakeshott, it is a form of dogmatism: abstract, fixed beliefs that fail to capture the complexity of the real world and are not questioned by those who hold them, even when evidence contradicts them.`],
+        key: `Mannheim sees ideology as distorting belief systems; Oakeshott sees it as dogmatism.` },
+      { t: `A debate still open`, p: [`There is still disagreement over whether an ideology is a set of ideas we could do without (Marx), shared by society as a whole and promoted by the ruling class (Marx), harmful (Oakeshott), something we cannot entirely do without (Mannheim), something that can vary from one social group to another (Lenin), or something that can be beneficial or harmful (Gramsci).`],
+        key: `Scholars still disagree on whether ideology is harmful, unavoidable, shared or class-bound.` }
+    ] },
+  { id: 's7', n: 7, title: `Ideology today and how to classify it`, lead: `How social scientists use the word "ideology" today, the building blocks and contested concepts of ideologies, and why the left-right line is a limited way to classify them.`,
+    sections: [
+      { t: `Ideology in the social sciences today`, p: [`Since the 1960s, social scientists, political scientists included, have used "ideology" to analyse the political perspectives within societies and how they change over time. They use the term neutrally: several ideologies can coexist in one society, and each one inevitably shapes our relationship with reality. This course uses the term in this social-scientific sense.`],
+        quote: { text: `Ideology is as inseparable from politics as politics from ideology.`, by: `Seliger (1976)` },
+        key: `In the social sciences, ideology is a neutral term for the sets of propositions that justify political action.` },
+      { t: `The building blocks of an ideology`, p: [`An ideology provides, at the same time, three things: an interpretation of the existing social order, a vision of a desired future, and a theory of how political change should be achieved, that is, how to move from the first to the second.`],
+        list: [`a. An interpretation of the existing social order.`, `b. A vision of the desired future.`, `c. A theory of political change.`],
+        key: `An ideology explains the present, pictures a future and says how to get there.` },
+      { t: `Essentially contested concepts`, p: [`Rival ideologies often invoke the same values, such as justice, but give them different meanings. Walter Bryce Gallie called such concepts "essentially contested": their proper use inevitably involves endless disputes about their use. Such concepts have three features: an evaluative dimension (they refer to something valued positively), a diversity of interpretations (they can be described in different ways) and an evolving nature (their meaning can change over time). Equality, freedom, fairness, the rule of law and democracy are examples.`, `Michael Freeden adds that ideologies "decontest" these concepts: they settle on one meaning and try to make it appear the only correct one.`],
+        quote: { text: `One of the key roles that ideologies perform is to decide which conception to endorse within each of the [essentially contested] concepts they contain.`, by: `Freeden (2015)` },
+        key: `Ideologies decontest essentially contested concepts such as justice or freedom by fixing one meaning.` },
+      { t: `The same word, different freedoms`, p: [`Each ideology gives "freedom" a different meaning.`],
+        table: { head: ['Ideology', 'Its understanding of freedom'], rows: [
+          ['Liberalism', 'Freedom is the supreme value. Its strands favour either negative or positive freedom.'],
+          ['Socialism', 'Prioritises positive freedom and sees social cooperation as central to achieving it.'],
+          ['Conservatism', 'Freedom is the willing recognition of duties and responsibilities. Overemphasising negative liberty threatens social cohesion.']] },
+        key: `Liberals, socialists and conservatives all invoke freedom, but understand it differently.` },
+      { t: `Ideologies are heterogeneous, malleable and full of tensions`, p: [`Ideologies are rarely uniform.`],
+        list: [`Heterogeneous: they encompass different strands, sometimes competing, each claiming to embody the "true" expression of the ideology.`, `Malleable and fluid: they evolve over time and take different forms in different contexts. Their mutual influences produce hybrids, such as "liberal conservatism" or "social liberalism".`, `Marked by tensions: their coherence varies, and their ideas can be in tension or even contradict one another.`],
+        key: `An ideology is a family of strands, not one fixed doctrine.` },
+      { t: `The left-right spectrum`, p: [`The terms "left" and "right" in politics date back to the French Revolution and the seating arrangements of the National Assembly. Over time, the left-right division has become a primary way of classifying political thought. Today the two are the poles of a spectrum on which ideologies and views are placed: far left, left, centre left, centre, centre right, right, far right, and so on. In the usual ordering, from left to right, come communism, socialism, liberalism, conservatism and fascism.`],
+        key: `Left and right are the two poles of a spectrum, a common but imperfect way to classify ideologies.` },
+      { t: `The limits of a linear spectrum`, p: [`A single left-right line has important limits.`],
+        list: [`It obscures similarities. Ideologies at opposite ends may have more in common with each other than with the more centrist ones.`, `What "left" and "right" mean depends on the criterion: belief in progress versus defence of the status quo or of an idealised past; belief in individual liberty versus belief in authority; scepticism about the market versus enthusiasm for it; belief in equality versus belief in its impossibility or undesirability.`, `The same ideology, or a variant of it, can therefore be classed as left or right depending on how the divide is understood.`],
+        key: `A left-right line hides as much as it shows, because "left" and "right" depend on the criterion used.` },
+      { t: `Other ways of mapping politics`, p: [`The "horseshoe spectrum" bends the line into a U, so that the two extremes, such as communism and fascism, sit closer to each other than to the centre. A two-dimensional chart, inspired by the Nolan chart, places political positions on two axes: state intervention in personal matters and state intervention in economic matters. On such a chart, libertarianism, authoritarianism, American-style conservatism and liberalism, and centrism each take a different place.`],
+        key: `A horseshoe or a two-axis chart shows relations that a single line cannot.` },
+      { t: `Classical and new ideologies`, p: [`Classical ideologies remain highly influential: liberalism, conservatism, socialism, nationalism, anarchism and fascism. More recent ones include feminism, ecologism (the green ideology), multiculturalism and Islamism. The next sessions focus on the classical ones.`],
+        key: `Liberalism, conservatism, socialism, nationalism, anarchism and fascism are the classical ideologies.` },
+      { t: `Introduction to liberalism`, p: [`Liberalism is the most influential ideology in the Western world, though its influence extends well beyond the parties and newspapers that call themselves "liberal", and those have limited reach in France and many other European countries. Several misunderstandings should be avoided. Something labelled "liberal" is not necessarily liberal: some parties with "liberal" in their name are anti-liberal. Liberalism comes in many forms: not every liberal is enthusiastic about deregulated markets. And liberalism is not synonymous with "pro-democracy": liberalism and democracy have come to form an inseparable relationship over time, but the two must be distinguished conceptually.`],
+        key: `Liberalism is the most influential ideology in the West, and "liberal" labels do not always mean liberal.` },
+      { t: `The origins of liberalism`, p: [`Liberalism is generally regarded as the ideology that emerged from the Enlightenment. The term only appeared in the early 19th century, but its origins go back at least to John Locke, the "founding father of liberalism". It grew out of the rise of capitalism, the emergence of a new bourgeois class seeking to increase its power, the rejection of the fixed social hierarchies of feudalism and absolutism, and the experience of new freedoms offered by emerging markets. It was carried by revolutions made in a "liberal" spirit, although the word was not used politically at the time: the Glorious Revolution of 1688, the American Revolution of 1776 and the French Revolution of 1789.`],
+        quote: { text: `Have courage to use your own understanding!--that is the motto of enlightenment.`, by: `Kant (1784)` },
+        key: `Liberalism grew out of the Enlightenment, capitalism and the rejection of fixed hierarchies.` },
+      { t: `What comes next`, p: [`Liberalism has five core themes that recur throughout its history: individualism, rationalism, freedom, justice and tolerance. The next session develops them, traces the evolution of liberalism, and clarifies what a "liberal democracy" is.`],
+        key: `Five core themes: individualism, rationalism, freedom, justice and tolerance.` }
+    ] },
+  { id: 's8', n: 8, title: `Liberalism: core themes and institutions`, lead: `The five core themes of liberalism, the institutions it demands to protect individuals, and how it has evolved from classical to modern liberalism.`,
+    sections: [
+      { t: `Core theme 1: individualism`, p: [`Liberalism centres on the individual, both in how it describes society and in what it recommends. Descriptively, liberals explain social phenomena through the thoughts and actions of individuals (methodological individualism rather than holism). Some radical liberals see society as merely a collection of individuals (atomism). Individuals are driven by self-interest, more or less tempered by a sense of responsibility, and have a high capacity for self-reliance. Normatively, liberals consider individuals to have equal dignity and rights, as well as unique personalities, and they believe society should protect those rights and let people pursue their goals.`],
+        key: `For liberals, individuals come first: they are self-reliant, have equal dignity and rights, and society serves them.` },
+      { t: `Dignity and rights`, p: [`Dignity is a universal human worth, an inherent value that all people possess. It is often linked to Kant's assertion that individuals should always be treated "as an end" and "never merely as a means". Dignity underpins the idea that humans have fundamental rights. A right is an entitlement to perform (or not perform) certain actions, or to be (or not be) in certain states. Liberals generally assume natural rights, God-given rights later called human rights, that are fundamental and therefore inalienable.`],
+        table: { head: ['Type of right', 'Meaning', 'Example'], rows: [
+          ['Active right', 'A has the right to (not) do X', '—'],
+          ['Passive right', 'A has the right that B does (not) do X', '—'],
+          ['Negative right', 'A right to non-interference', 'For example, not to be arbitrarily arrested'],
+          ['Positive right', 'A right to something from others', 'For example, a right to social aid']] },
+        key: `Negative rights protect against interference; positive rights claim something from others.` },
+      { t: `Core theme 2: rationalism`, p: [`In social science, "rational" behaviour means choosing the appropriate means to achieve the ends one pursues. In line with the Enlightenment project, liberalism places strong faith in reason. Liberals believe the world has a rational structure that reason can reveal, so they reject superstition and call for an "age of reason". They hope individuals can define their own goals rather than follow custom, act on those goals rationally, and settle disputes peacefully in reasoned debate, since resolving disputes peacefully is usually in everyone's self-interest.`, `Liberals tend to see history as progress: reason can free humankind from obscurantism such as superstition, tradition and prejudice, and from external control and destructive conflict.`],
+        key: `Liberals trust reason to reveal the world's order, free people from tradition and make history progress.` },
+      { t: `Core theme 3: freedom`, p: [`For liberals, individual freedom, or liberty, is the most important political value. It is often conceived as a natural right, as John Locke argued. Given their confidence in individuals' ability to set and pursue their own goals, liberals advocate freedom that extends to how individuals set their life goals. They generally refuse to define or dictate what a "good" life is, as long as it does not infringe on other people's rights.`, `Freedom must still be limited, and there is a consensus among liberals on that, though not on where the limits lie. John Stuart Mill argued that freedom should be limited so that it is not used to harm others: liberty is not licence. The popular saying puts it this way: your liberty to swing your fist ends where my nose begins.`],
+        key: `Liberty is the supreme political value for liberals, but it must stop where it harms others.` },
+      { t: `Negative and positive freedom`, p: [`Liberals agree on the value of liberty but can disagree about what it means to be free. Isaiah Berlin, in "Two Concepts of Liberty", made an important distinction. Negative freedom is "freedom from": the absence of external interference or coercion. Positive freedom is "freedom to": the ability to be autonomous and to develop one's skills.`],
+        key: `Negative freedom is freedom from interference; positive freedom is the ability to be autonomous.` },
+      { t: `Core theme 4: justice and equality`, p: [`Liberals are committed to foundational equality: all individuals are of equal moral worth, with dignity and inalienable natural rights. However, they generally consider social equality undesirable. Individuals should have equality of opportunity, the same chance to succeed or fail, but not equality of outcome: they should be rewarded according to their merit, that is their talent and their effort.`],
+        key: `Liberals want equal rights and equal opportunity, with rewards according to merit, not equal outcomes.` },
+      { t: `Core theme 5: toleration`, p: [`Believing in the uniqueness of individuals and in their ability to define the goals that suit them, liberals demand tolerance of everyone's aspirations. They argue that tolerance of differing ideas is necessary for "truth" to emerge through rational debate. Since the beginnings of liberalism, its advocates have defended religious freedom as a private matter, as John Locke did. Later variants have debated how far overt religious expression should be tolerated, for example over headscarves, satire of religious figures and same-sex marriage.`],
+        key: `Tolerance lets ideas compete freely, and liberals still debate how far it should go.` },
+      { t: `The state and the social contract`, p: [`Liberals do not believe that a desirable society will develop naturally. To protect individuals' natural rights, a state is necessary, with an appropriate government and suitable legislation. Individuals who accept sacrificing part of their liberty must rationally consent to the state, because they see that it is in everyone's interest. They thus voluntarily enter a fictitious "social contract" that removes them from a hypothetical "state of nature".`],
+        key: `A state protects natural rights; it rests on a social contract that rational individuals consent to.` },
+      { t: `Constitutionalism: taming power`, p: [`Liberals are convinced that government is needed, but they are acutely aware of the dangers that any government embodies. Since they see individuals as primarily self-interested, rulers may misuse power for their own benefit and at others' expense. The logical conclusion is that governmental power must be limited or "tamed". This willingness to limit power is constitutionalism: in the narrow sense, a written constitution; in the wider sense, other means too. Governmental power can be constrained in several ways.`],
+        list: [`Committing to the rule of law (État de droit): the exercise of governmental power is subordinate to established laws.`, `A written constitution that defines the extent and the limits of governmental power.`, `Bills of rights that codify individual rights, such as the 1789 Declaration of the Rights of Man and of the Citizen.`, `A fragmentation of political power, with the separation of powers and checks and balances, such as bicameralism and a dual executive.`, `A vigorous civil society that expresses a wide range of views and checks the government from outside, such as trade unions and a free, pluralistic press.`],
+        key: `Liberals tame power through the rule of law, a constitution, rights, checks and balances and a free civil society.` },
+      { t: `Separation of powers`, p: [`The principle of separation of powers distinguishes three types of state power, the trias politica, and asks that different state bodies exercise them: legislative power makes the laws, executive power enforces them and runs government and administration, and judicial power interprets the law. The most influential exposition of this principle is Montesquieu's The Spirit of the Laws (1748).`],
+        key: `Legislative, executive and judicial powers should be held by different bodies.` },
+      { t: `Markets as realms of freedom`, p: [`Many liberals see markets as realms of freedom: people can sell and buy goods as they wish, employ or be employed by whomever they choose, and finance whatever they want. Liberals attribute further virtues to markets. An "invisible hand", in Adam Smith's phrase, can lead individuals pursuing their own interest to contribute to the general interest. Commerce softens manners and reduces the risk of war, the "doux commerce thesis" that Albert Hirschman named in 1982. Competition fosters innovation, and prices, supply and demand adjust in ways that benefit society, as long as the state does not interfere.`],
+        key: `Liberals see markets as places of freedom that serve the general interest when the state stays out.` },
+      { t: `Economic liberalism and market fundamentalism`, p: [`Proponents of economic liberalism claim that, as with individuals, markets should be largely free from state intervention. When this belief becomes extreme it is called market fundamentalism: an absolute faith that market mechanisms solve every economic or social problem. It promotes the laissez-faire doctrine, which literally means "let it do", and asserts that economic activity should be free from state interference. Market fundamentalism prevailed in the United Kingdom and the United States in the 19th century and until the Great Depression, and it was revived in the 1980s as neoliberalism.`],
+        key: `Market fundamentalism holds that markets solve every problem; laissez-faire forbids state interference.` },
+      { t: `Liberals and democracy`, p: [`The idea of democracy predates liberalism, and early liberals were constitutionalists, not democrats. John Locke advocated equal civil rights, not equal political rights. It was only in the second half of the 19th century, and increasingly in the 20th, that liberals largely came to support democracy: as a means for citizens to defend their rights, as a means of personal development, as a means of ensuring that the broadest range of interests is taken into account, and because democratic regimes were becoming established in more and more countries. Liberals today do not believe that every form of democracy is desirable: a democracy must be liberal.`],
+        key: `Liberals came to accept democracy later, and only as a liberal democracy.` },
+      { t: `What a liberal democracy is`, p: [`A liberal democracy is a political regime in which a democratic belief in popular rule is blended with a liberal commitment to constitutionalism, that is, to limited government power. Its key features are these.`],
+        list: [`The right to rule is gained through success in regular, competitive elections based on universal adult suffrage.`, `The government is constrained by a constitution, checks and balances, protections for individual rights, and a vibrant civil society, with autonomous trade unions and a diverse media, able to express dissent and keep the government in check.`],
+        key: `A liberal democracy combines elected government with constitutional limits on power; elections alone do not make a democracy liberal.` },
+      { t: `Classical and modern liberalism`, p: [`Broadly, and somewhat simplistically, liberalism has shifted from "classical" to "modern" liberalism, although many contemporary liberals still describe themselves as classical.`],
+        table: { head: ['', 'Classical liberalism', 'Modern liberalism'], rows: [
+          ['View of people', 'Primarily egoistic.', 'Driven by egoism but also by altruism.'],
+          ['Freedom and rights', 'Negative freedom: the state protects negative rights.', 'Positive freedom: the state also guarantees positive, social or welfare rights.'],
+          ['The state', 'A necessary evil, the "nightwatchman state".', 'An enabling state with a welfare state, called social liberalism.'],
+          ['The economy', 'Self-regulating markets and laissez-faire ("economic liberalism").', 'Rejects laissez-faire and favours economic intervention, for example Keynesianism.']] },
+        key: `Classical liberalism trusts markets and minimal states; modern liberalism adds welfare and state intervention.` },
+      { t: `Freeden's layers`, p: [`Michael Freeden describes the development of liberalism differently: as the successive superimposition of layers, each present to varying degrees in today's liberalisms. Liberals rearrange the sheets, but the bottom one stays in place.`],
+        quote: { text: `That early, bottom sheet extols the importance of liberty and rights, and that message can be seen through all the sheets stacked above it.`, by: `Freeden (2015)` },
+        list: [`A theory of a plural and tolerant society, which recognises the diversity of lifestyles and beliefs.`, `A theory of mutual interdependence and state-regulated welfare, needed for individuals to achieve both liberty and flourishing.`, `A theory of how individuals can develop their potential and capacities, as long as they do not harm others.`, `A theory of free markets, which let individuals benefit from the exchange of goods.`, `A theory of restrained governmental power, aimed at protecting individual rights.`],
+        key: `Liberalism is a set of layers: liberty and rights at the bottom, with later messages added above.` },
+      { t: `Key thinkers of liberalism`, p: [`Four thinkers recur in the course.`],
+        list: [`John Locke (1632-1704): the two Treatises of Government (1690) extol the natural rights to life, liberty and property, which a government should protect with the consent of the people.`, `Adam Smith (1723-90): the "invisible hand" of free markets, in The Wealth of Nations (1776), often used to justify laissez-faire.`, `John Stuart Mill (1806-73): On Liberty (1859) extols individuality and the difference between liberty and licence, and calls for limited government intervention. He straddles classical and modern liberalism.`, `John Rawls (1921-2002): A Theory of Justice (1970) reconciles liberal individualism with social justice. Social inequality is justified only if it works to the benefit of the poorest in society.`],
+        key: `Locke, Smith, Mill and Rawls each shaped a different layer of liberalism.` }
+    ] },
+  { id: 's9', n: 9, title: `Conservatism`, lead: `Conservatism as a fully fledged ideology, its origins in the French Revolution, its five core themes and its main currents.`,
+    sections: [
+      { t: `Conservatism is an ideology, not just a reluctance to change`, p: [`Conservatism is more than a sceptical attitude to social change. Conservatives justify resisting certain changes by invoking a distinctive set of ideas. It is useful to distinguish conservatism from reactionism: conservatives seek to preserve certain aspects of the status quo, while reactionaries want to return to an earlier era they believe had qualities lacking today, and they tend to advocate drastic measures, where most conservatives favour prudence. Not all conservatives oppose social reform: paternalistic socialism and Christian democracy have a clear social focus.`],
+        key: `Conservatism is an ideology that favours preserving the status quo through prudence, not a return to the past.` },
+      { t: `Origins: a reaction to the French Revolution`, p: [`Like "liberalism", "conservatism" was first used in the early 19th century to describe a distinct ideology, but its roots are generally not considered to go as far back. The earliest expression of conservative principles is widely regarded as Edmund Burke's Reflections on the Revolution in France (1790). Conservatism emerged in reaction to the French Revolution, which conservative thinkers considered highly damaging to society. In the 19th century, conservatives defended the pre-revolutionary social order, while liberals and socialists advocated social change.`],
+        quote: { text: `But the age of chivalry is gone; that of sophisters, economists, and calculators has succeeded, and the glory of Europe is extinguished forever.`, by: `Burke (1793)` },
+        key: `Conservatism emerged against the French Revolution, with Burke as its founding voice.` },
+      { t: `Core theme 1: human imperfection`, p: [`Conservatism has a much lower opinion of people and their abilities than the other classical ideologies. People are both imperfect and imperfectible: changing social circumstances cannot improve them. Human beings are limited in three ways.`],
+        list: [`Psychologically: they fear isolation and instability and strive for belonging and security.`, `Morally: they are innately selfish and often have violent impulses. Some Christian conservatives express this by speaking of "original sin".`, `Intellectually: their reason cannot fully grasp the world in all its complexity, and they are often driven by destructive passions rather than by reason.`],
+        key: `Humans are imperfect and imperfectible, so change must be cautious, and order matters most.` },
+      { t: `What human imperfection implies`, p: [`This view leads conservatives to see strongly enforced law as the only way to preserve order, "law and order". They favour continuity and cautious pragmatism over abstract and lofty sets of ideas: reforms based on abstract principles that are too radical may bring unforeseen problems beyond human control and understanding. Goethe's "The Sorcerer's Apprentice" (1797), in which the spirits summoned cannot be dismissed again, is often read as an allusion to the turmoil of the French Revolution.`],
+        key: `Caution and order follow from human imperfection: radical abstract reform can backfire.` },
+      { t: `Core theme 2: tradition`, p: [`A tradition is a way of thinking or acting, such as beliefs, customs and institutions, passed from one generation to the next. Liberals are sceptical of inherited traditions and encourage people to use reason instead. Conservatives defend tradition. Most conservatives see it as an accumulation of wisdom from the past: traditions that have survived have "stood the test of time", so they have proven to be valuable. Traditions are familiar and reassuring, give a feeling of rootedness and belonging, and create a collective sense of identity, of who "we" are. Even when we do not fully understand a tradition, the fact that "it has worked" is evidence that it has value.`],
+        quote: { text: `[Society is] a partnership not only between those who are living, but between those who are living, those who are dead, and those who are to be born.`, by: `Burke (1790)` },
+        key: `Tradition is accumulated wisdom that has stood the test of time, and it gives identity.` },
+      { t: `Core theme 3: duty and organic society`, p: [`The view of human beings is radically different from that of liberalism. Instead of independent individuals, conservatism sees people as dependent on the groups they belong to: family, friends, workmates, local communities and the nation. The ties that bind people to these groups are fragile, and the constant demand for negative freedom endangers them. Freedom is better understood as the voluntary consent to one's duties: to act as a dutiful son or daughter and conform to one's parents' wishes is to act freely, out of recognition of one's obligations. Without duties, a society in which people only know their rights falls into "anomie", a weakening of normative rules that goes with loneliness and meaninglessness.`],
+        key: `Conservatives put duties before rights, because freedom is willing consent to one's obligations.` },
+      { t: `Society as an organism`, p: [`Liberals tend to see society as a collection of individuals who contract with one another. Conservatives lean towards organicism: they see society as an organism whose parts work together, as the brain, heart, lungs and liver do in a human body. Organisms differ from artefacts: they are shaped by natural forces rather than human ingenuity, and the whole is greater than the sum of its parts, sustained by a fragile set of relationships. So institutions and the social fabric must be preserved. Conservatives reject the "contract" metaphor: children do not contract to join their family, and parents do not contract with their children; they are guided by a sense of duty and by love and care.`],
+        key: `Society is an organism whose fragile relationships must be preserved, not a contract between individuals.` },
+      { t: `Core theme 4: hierarchy and authority`, p: [`Social hierarchies are inevitable, because there are innate differences in talent and leadership, and wisdom and experience are unequally distributed. They are desirable, because each institution and social group performs an essential function, and a society needs leaders and followers. It is in everyone's interest for those who know best to be higher up. Authority does not arise from below but comes from above: children cannot agree to be governed, and parents naturally assume authority because children need to be cared for. Adults too need guidance and the security of knowing where they stand. Their obedience is a healthy and willing, and thus free, respect for authority. Equality of wealth and social position is both undesirable and unachievable.`],
+        key: `Hierarchy and authority are natural, inevitable and desirable, and equality of position is neither desirable nor possible.` },
+      { t: `Core theme 5: property`, p: [`Liberals regard the right to own property as essential, with ownership reflecting one's merit. Conservatives also value the ability to accumulate wealth as an incentive, but they see property as having deeper significance: having something to fall back on gives security; thrift is a virtue; property gives people a stake in society and an interest in law and order, and in respecting others' property; it is an extension of personality; and much of it is passed down through generations, so it must be preserved by the present one. The idea that property should be owned in common, as traditional socialists propose, strikes conservatives as particularly repugnant.`],
+        key: `Property gives security, a stake in society and a link between generations, so it must be preserved.` },
+      { t: `Currents: authoritarian and paternalistic conservatism`, p: [`Authoritarian conservatism strongly rejects social change and defends authority and unquestioning obedience. It favours autocracy over democracy, especially the liberal democracy that most other conservative currents now support. Paternalistic conservatism believes that social change is inevitable to some extent, but that it should be gradual and moderate, "change in order to conserve". With privilege come duties, the feudal principle of noblesse oblige: authority should be exercised in a fatherly way, generously, for the good of the less well-off, and in an industrial society this takes the form of social reform and welfare.`],
+        key: `Authoritarian conservatism rejects change and democracy; paternalistic conservatism reforms gradually out of duty.` },
+      { t: `Currents: libertarian conservatism and Christian democracy`, p: [`Libertarian conservatism advocates a free market, but also traditional conservative values such as authority and duty, and a strong state to maintain public order. Libertarian conservatives value the market either as a natural and necessary institution that should be preserved, as Burke saw it, or as an effective instrument of social discipline that supports stability alongside the law. Christian democracy is a moderate and rather progressive strain of conservatism, highly influential in continental Europe since the Second World War, influenced by Catholic social teaching, from Rerum novarum by Pope Leo XIII. It advocates federalism and subsidiarity and a "social market economy".`],
+        key: `Libertarian conservatism joins free markets to order; Christian democracy joins social teaching to a social market economy.` },
+      { t: `Currents: the New Right`, p: [`A more radical current emerged after the 1970s, combining two traditions that seem contradictory. Its liberal side is neoliberalism, an updated classical liberalism with absolute faith in the market: "Market: good; state, bad". Its conservative side is neoconservatism, which emerged in the United States as a backlash against the "permissive 1960s", out of fear of social fragmentation and collapse. Unlike neoliberalism, neoconservatism sees society as an organic entity and stresses authority, but its rejection of paternalism keeps it consistent with neoliberalism.`],
+        key: `The New Right joins neoliberal free markets with neoconservative authority.` },
+      { t: `Key thinkers of conservatism`, p: [`Two thinkers recur in the course.`],
+        list: [`Edmund Burke (1729-97): widely regarded as the father of conservatism. In Reflections on the Revolution in France (1790) he opposed recasting politics on abstract principles such as "the universal rights of man", arguing that wisdom largely resides in experience and tradition.`, `Roger Scruton (1944-2020): wrote The Meaning of Conservatism (1980) and How to Be a Conservative (2014), setting out its ideas and values, and dispelling the idea that conservatism is the same as the US "New Right".`],
+        key: `Burke founded conservatism on experience and tradition; Scruton defended it against the New Right.` }
+    ] },
 ];
 
 const QUIZ = [
@@ -2245,7 +2449,51 @@ const QUIZ = [
   ['s4', 'Which are Weber\'s three kinds of authority?', 'Traditional, charismatic and rational-legal.', 'Decision-making, agenda-setting and ideological.', 'Legislative, executive and judicial.', 'Coercive, persuasive and disciplinary.', 'The slide gives village elders, prophets or fascist leaders, and a state minister as examples.'],
   ['s4', 'Which kind of Weberian authority is the authority of a state minister?', 'Rational-legal authority, based on the formal powers the law grants to offices.', 'Traditional authority, based on customs.', 'Charismatic authority, based on personality.', 'Coercive authority, based on the threat of violence.', 'The slide gives the state minister as the example of rational-legal (bureaucratic) authority.'],
   ['s4', 'For Weber (1921), what does every genuine form of authority imply?', 'A minimum of voluntary compliance in obedience.', 'The use of physical force.', 'Equality between ruler and ruled.', 'A written legal code.', 'Authority is power regarded as legitimate by those subject to it.'],
-  ['s4', 'According to David Beetham, which is one of the three conditions of legitimate power?', 'There is evidence of the consent of the ruled, such as a voting majority in a democracy.', 'The ruler holds the monopoly on physical force.', 'The ruler governs in the interest of the broader community.', 'The ruler\'s power rests on tradition alone.', 'Beetham asks for established rules, shared beliefs and consent; the interest of the community is Aristotle\'s test.']
+  ['s4', 'According to David Beetham, which is one of the three conditions of legitimate power?', 'There is evidence of the consent of the ruled, such as a voting majority in a democracy.', 'The ruler holds the monopoly on physical force.', 'The ruler governs in the interest of the broader community.', 'The ruler\'s power rests on tradition alone.', 'Beetham asks for established rules, shared beliefs and consent; the interest of the community is Aristotle\'s test.'],
+  ['s5', `Who coined the term "ideology" during the French Revolution, meaning a "science of ideas"?`, `Antoine Destutt de Tracy`, `Karl Marx`, `Karl Mannheim`, `John Locke`, `Destutt de Tracy coined the term and founded the "Society of Ideologists". Marx later used it for a dominant, non-scientific set of ideas.`],
+  ['s5', `According to Marx, what is "false consciousness"?`, `The subordinate classes' mistaken perception of their own rank.`, `The ruling class's belief that it deserves its power.`, `A scientific theory of history.`, `The rejection of all political ideas.`, `Marx held that ideology hides exploitation from the subordinate class, which then misperceives its own rank. That mistaken perception is false consciousness.`],
+  ['s5', `Which thinker described ideology as a form of dogmatism, made of abstract, fixed beliefs that are not questioned even when evidence contradicts them?`, `Michael Oakeshott`, `Karl Mannheim`, `Vladimir Lenin`, `Antonio Gramsci`, `Oakeshott defined ideology as dogmatism. Mannheim saw belief systems that distort reality, and Lenin spoke of competing class ideologies.`],
+  ['s5', `Which thinker argued that ideologies do not necessarily follow the boundaries of social classes, a position called a rejection of "class reductionism"?`, `Antonio Gramsci`, `Vladimir Lenin`, `Karl Marx`, `Karl Mannheim`, `Gramsci argued that ideologies are not mechanically determined by class ("epiphenomenalism") and do not necessarily follow class boundaries.`],
+  ['s5', `According to the course, how do political ideas act?`, `Like glasses through which we see and interpret the world.`, `Like maps that show a single, fixed truth.`, `Like laws that bind every citizen equally.`, `Like mirrors that reflect reality as it is.`, `Political ideas act like glasses. Like people who wear glasses, we often forget that we wear them.`],
+  ['s5', `Which of these is NOT among the sources of our political ideas listed in the course?`, `Our genetic inheritance.`, `The media we consume and the books we read.`, `Political parties seeking to win our votes.`, `Our cultural and religious heritage.`, `The course lists education and social environment, parties, the media and books, cultural and religious heritage, and political thinkers.`],
+  ['s5', `What does it mean to "frame" an event, in the course's sense?`, `To highlight some aspects of the event, narrate it in a particular way and assign responsibility to certain actors.`, `To publish only photographs of the event.`, `To report only the statements of the government.`, `To refuse to cover controversial events.`, `Framing is inevitable in journalism, but frames differ in how faithfully they represent reality.`],
+  ['s5', `Which journalistic code of conduct was established in 1936 in the United Kingdom and Ireland?`, `The code of the National Union of Journalists (NUJ).`, `The Munich Declaration.`, `The editorial code of The Guardian.`, `The editorial code of Le Monde.`, `The NUJ code was established in 1936 and updated in 2011. The Munich Declaration is the French equivalent.`],
+  ['s5', `In a speech of 1964, de Gaulle wrote that power "derives directly from the people" and that the head of state is "its source and holder". Which idea does this express?`, `The idea that the head of state, elected by the nation, embodies the will of the people.`, `The idea of equal representation in voting.`, `The idea of separation of powers.`, `The idea that citizens have inalienable rights.`, `The quotation expresses the idea that power should be exercised by a head of state who embodies the will of the people.`],
+  ['s5', `According to Heywood, how can political ideas act as "social cement"?`, `They provide unifying beliefs and values that foster belonging and solidarity.`, `They force people to vote for the same party.`, `They eliminate all conflict in society.`, `They replace the need for institutions.`, `Political ideas bind social groups through shared beliefs, but they can also divide.`],
+  ['s7', `According to Walter Bryce Gallie, what are "essentially contested concepts"?`, `Concepts whose proper use inevitably involves endless disputes about how they should be used.`, `Concepts that science has proven and that no one disputes.`, `Concepts used only by Marxists.`, `Concepts that have a single agreed definition.`, `Gallie's essentially contested concepts, such as justice or freedom, are valued, can be described in different ways and evolve.`],
+  ['s7', `What does Michael Freeden mean when he says that ideologies "decontest" concepts?`, `They settle on one meaning of a contested concept and present it as the only correct one.`, `They remove all values from the concept.`, `They forbid the use of contested words in politics.`, `They agree on one meaning shared by all parties.`, `Freeden says ideologies confer certainty on one meaning of a concept, however questionable it may be.`],
+  ['s7', `Which three things does an ideology provide at the same time?`, `An interpretation of the existing social order, a vision of a desired future, and a theory of political change.`, `A party programme, a budget and an electoral strategy.`, `A constitution, a currency and a national anthem.`, `A list of leaders, a membership card and a newspaper.`, `The three building blocks of an ideology are the interpretation of the present, the vision of the future and the theory of how to move from one to the other.`],
+  ['s7', `Where do the terms "left" and "right" in politics come from?`, `The seating arrangements in the French National Assembly, from the Revolution.`, `The two parties of the British Parliament in the 19th century.`, `The division between Catholics and Protestants in Europe.`, `The two houses of the American Congress.`, `The terms date back to the French Revolution and the seating arrangements of the National Assembly.`],
+  ['s7', `Which ideology lies furthest to the right in the usual left-right ordering shown in the course?`, `Fascism.`, `Communism.`, `Socialism.`, `Liberalism.`, `From left to right the course places communism, socialism, liberalism, conservatism and fascism.`],
+  ['s7', `Why does the course say the linear left-right spectrum has limits?`, `It can hide similarities between the extremes, and the meaning of left and right changes with the criterion used.`, `Because it has only three points.`, `Because only centrist parties appear on it.`, `Because it applies only to economics.`, `The same ideology can be classed as left or right depending on whether the divide concerns progress, liberty, the market or equality.`],
+  ['s7', `Which of these is one of the classical ideologies in the course?`, `Nationalism.`, `Feminism.`, `Ecologism.`, `Multiculturalism.`, `Classical ideologies: liberalism, conservatism, socialism, nationalism, anarchism and fascism. Feminism, ecologism, multiculturalism and Islamism are newer ones.`],
+  ['s7', `How do conservatives see freedom?`, `As the willing recognition of duties and responsibilities.`, `As the absence of any interference by the state.`, `As the right to own unlimited property.`, `As the supreme value, above all others.`, `Conservatives hold that overemphasising negative liberty threatens social cohesion.`],
+  ['s7', `What does the "horseshoe spectrum" change compared with a straight line?`, `It bends the line so that the two extremes, such as communism and fascism, sit closer to each other.`, `It adds a third dimension for religion.`, `It places all centrist parties at the far left.`, `It removes the centre altogether.`, `In the horseshoe, the extremes are closer together than the centre.`],
+  ['s7', `Which thinker is called the "founding father of liberalism" in the course?`, `John Locke.`, `Adam Smith.`, `Karl Marx.`, `Edmund Burke.`, `Liberalism's origins can be traced back at least to John Locke.`],
+  ['s8', `What does methodological individualism explain?`, `Social phenomena through the thoughts and actions of individuals.`, `Society only through its collective structures.`, `Individuals only through their social class.`, `History through the will of God.`, `Liberals explain social phenomena through individuals rather than through collective wholes.`],
+  ['s8', `Who linked human dignity to the principle that people should be treated "as an end" and "never merely as a means"?`, `Kant.`, `Locke.`, `Mill.`, `Smith.`, `This principle is linked to Kant's assertion that people should always be treated as an end.`],
+  ['s8', `What is a negative right in the course?`, `A right to non-interference, for example not to be arbitrarily arrested.`, `A right to social aid from the state.`, `A right to free education.`, `A right to property from birth.`, `Negative rights are rights to non-interference; positive rights, such as the right to social aid, claim something from others.`],
+  ['s8', `How does Isaiah Berlin define negative freedom?`, `"Freedom from": the absence of external interference or coercion.`, `"Freedom to": the ability to be autonomous and develop one's skills.`, `The equal moral worth of all individuals.`, `The obligation to obey the laws.`, `Berlin distinguished negative freedom, freedom from interference, from positive freedom, freedom to be autonomous.`],
+  ['s8', `What do liberals usually mean by equality?`, `Equality of opportunity, with rewards according to merit, rather than equality of outcome.`, `Equality of outcome for all citizens.`, `Equal wealth for everyone.`, `Social equality achieved through state redistribution.`, `Liberals accept foundational equality of moral worth, but consider social equality undesirable.`],
+  ['s8', `Which thinker argued that freedom should be limited so that it does not harm others?`, `John Stuart Mill.`, `Isaiah Berlin.`, `Adam Smith.`, `Karl Mannheim.`, `Mill argued that liberty must be distinguished from licence and limited so that it does not harm others.`],
+  ['s8', `Why are liberals described as constitutionalists?`, `They accept limits on government power, for example through a written constitution, because they distrust rulers who may misuse power.`, `They want the state to run the economy.`, `They reject any written law.`, `They support a monarchy.`, `Constitutionalism is the willingness to limit governmental power, through a written constitution and other means.`],
+  ['s8', `Which principle distinguishes legislative, executive and judicial power?`, `The separation of powers, or trias politica.`, `The social contract.`, `Laissez-faire.`, `Universal suffrage.`, `Montesquieu's The Spirit of the Laws (1748) gives the most influential exposition of this principle.`],
+  ['s8', `What is the "doux commerce thesis"?`, `The idea that trade softens manners and reduces the risk of war.`, `The idea that markets must be fully controlled by the state.`, `The idea that workers should own the means of production.`, `The idea that money should be abolished.`, `Albert Hirschman coined the term in 1982.`],
+  ['s8', `What is "market fundamentalism"?`, `An absolute faith that market mechanisms solve all economic or social problems.`, `Support for state ownership of key industries.`, `Opposition to all trade.`, `A belief that trade unions should regulate markets.`, `Market fundamentalism is an extreme form of economic liberalism, promoting laissez-faire.`],
+  ['s8', `Which statement about early liberals and democracy is correct?`, `Early liberals were constitutionalists, not democrats: Locke advocated equal civil rights, not equal political rights.`, `Early liberals were democrats who rejected constitutions.`, `Early liberals demanded universal suffrage.`, `Early liberals opposed all civil rights.`, `Liberals came to support democracy only in the second half of the 19th century and increasingly in the 20th.`],
+  ['s8', `What does modern liberalism add compared with classical liberalism?`, `A positive understanding of freedom, and a state that guarantees positive, welfare rights.`, `A belief that people are only egoistic.`, `A nightwatchman state with minimal functions.`, `Unlimited support for laissez-faire.`, `Modern liberalism sees individuals as altruistic too, favours positive freedom and accepts a welfare state.`],
+  ['s9', `Which work is widely regarded as the earliest expression of conservative principles?`, `Edmund Burke's Reflections on the Revolution in France (1790).`, `John Locke's Two Treatises of Government (1690).`, `Adam Smith's The Wealth of Nations (1776).`, `Montesquieu's The Spirit of the Laws (1748).`, `Burke's work of 1790 reacted against the French Revolution.`],
+  ['s9', `How do conservatives differ from reactionaries?`, `Conservatives preserve aspects of the present, while reactionaries want to return to an earlier era and favour drastic measures.`, `Conservatives want drastic change, while reactionaries favour caution.`, `Both reject all tradition.`, `Conservatives oppose all social reform, while reactionaries support it.`, `Conservatives favour prudence; reactionaries advocate drastic measures to restore an earlier society.`],
+  ['s9', `What is the conservative view of human beings?`, `Imperfect and imperfectible: changing social circumstances cannot improve them.`, `Perfectible through education and reason.`, `Fully rational and self-sufficient.`, `Naturally good, corrupted only by institutions.`, `Conservatives have a much lower opinion of people than the other classical ideologies.`],
+  ['s9', `What does the reference to "original sin" express in conservatism?`, `That human beings are morally limited and innately selfish.`, `That human beings are born equal in talent.`, `That tradition is divine.`, `That property is a sin.`, `Some Christian conservatives express the moral limits of human beings this way.`],
+  ['s9', `Why do conservatives defend tradition?`, `Traditions that have survived have stood the test of time and offer familiarity, rootedness and identity.`, `Traditions are always rational and scientific.`, `Traditions were invented by the state.`, `Traditions should be questioned before anything else.`, `For most conservatives, tradition is an accumulated wisdom from the past.`],
+  ['s9', `What does "anomie" mean in the course?`, `A weakening of normative rules, with feelings of loneliness and meaninglessness.`, `Total freedom from all social rules.`, `A period of economic growth.`, `The rule of the majority.`, `Anomie follows when people know only their rights and do not acknowledge their duties.`],
+  ['s9', `How do conservatives summarise their difference with liberals on rights and duties?`, `Liberals prioritise rights over duties; conservatives prioritise duties over rights.`, `Liberals prioritise duties; conservatives prioritise rights.`, `Both prioritise property.`, `Both reject society.`, `This difference is often summarised in the course as rights against duties.`],
+  ['s9', `Why do conservatives reject the social contract?`, `Children do not "contract" into a family, and social relationships are not contracts.`, `They believe individuals are equal and self-sufficient.`, `They want the state to replace the family.`, `They think contracts are immoral.`, `Conservatives see society as an organism, not as a set of contracts between individuals.`],
+  ['s9', `What is the conservative view of social hierarchy?`, `It is inevitable and desirable, because talents and wisdom are unequally distributed and each group performs a function.`, `It is a product of injustice that should be abolished.`, `It is desirable only for the economy.`, `It is unnecessary, because people are equal.`, `Conservatives hold that equality of wealth and social position is undesirable and unachievable.`],
+  ['s9', `Which current of conservatism favours "change in order to conserve" and noblesse oblige?`, `Paternalistic conservatism.`, `Authoritarian conservatism.`, `Libertarian conservatism.`, `The New Right.`, `Paternalistic conservatism accepts gradual, moderate change and demands that authority be exercised for the good of the less well-off.`],
+  ['s9', `What did neoconservatism emerge against in the United States?`, `The "permissive 1960s" and a fear of social fragmentation.`, `The Great Depression.`, `Liberal democracy.`, `Christian social teaching.`, `Neoconservatism reacted against the permissive 1960s, and it sees society as organic.`],
+  ['s9', `Which current is influenced by Catholic social teaching and advocates subsidiarity and a "social market economy"?`, `Christian democracy.`, `Libertarian conservatism.`, `Authoritarian conservatism.`, `Neoliberalism.`, `Christian democracy is a moderate, progressive current, influential in continental Europe since the Second World War.`],
 ];
 
 const EXPLAIN = [
@@ -2393,8 +2641,108 @@ const EXPLAIN = [
     ideas: ['Power is power-over: the probability that an actor can carry out his own will despite resistance.', 'Authority is one of the three main sources of power with coercion and discipline, and implies a minimum of voluntary compliance: it is power regarded as legitimate.', 'Traditional authority rests on customs (village elders) and charismatic authority on personality (prophets, fascist leaders).', 'Rational-legal authority rests on the formal powers the law grants to offices (a state minister).'] },
   { id: 's4-12', ch: 's4', q: 'What is legitimacy, and what foundations do Aristotle and Beetham propose for it?',
     model: 'Legitimacy is the actual or perceived rightfulness of a power, a rule, a government or a political officeholder; for Arendt and Weber authority is legitimate power. For Aristotle, a ruler is legitimate when governing in the interest of the broader community. For David Beetham, power is legitimate if it follows the established rules that underpin and limit it, if these rules rest on beliefs shared by rulers and ruled, and if there is evidence of the ruled\'s consent, such as a voting majority in a democracy. Legitimacy can be strengthened by legitimation or weakened by delegitimation, and democracies can face legitimation crises (Habermas, 1975).',
-    ideas: ['Legitimacy is the actual or perceived rightfulness of a power, a rule, a government or an officeholder; authority is legitimate power.', 'Aristotle: a ruler is legitimate when governing in the interest of the broader community.', 'Beetham: power is legitimate if it follows established rules, these rules rest on beliefs shared by rulers and ruled, and there is evidence of the ruled\'s consent.', 'Legitimacy can be strengthened (legitimation) or weakened (delegitimation), and democracies can face legitimation crises (Habermas, 1975).'] }
+    ideas: ['Legitimacy is the actual or perceived rightfulness of a power, a rule, a government or an officeholder; authority is legitimate power.', 'Aristotle: a ruler is legitimate when governing in the interest of the broader community.', 'Beetham: power is legitimate if it follows established rules, these rules rest on beliefs shared by rulers and ruled, and there is evidence of the ruled\'s consent.', 'Legitimacy can be strengthened (legitimation) or weakened (delegitimation), and democracies can face legitimation crises (Habermas, 1975).'] },
+  { id: 's5-01', ch: 's5', q: `What is an ideology according to the course, and why do political ideas act like "glasses"?`,
+    model: `Political ideas act like glasses through which we experience and interpret the world. Like people who wear glasses and forget them, we are often unaware that our ideas shape what we perceive as reality. Everyone holds political ideas, so no one perceives reality directly, and accusing others of being ideological is itself a view shaped by ideas. Ideas also shape institutions, actions and parties, and they can unite people or divide them.`,
+    ideas: [`Political ideas shape how we see and interpret the world, like glasses we often forget we wear.`, `No one perceives reality directly; calling others "ideological" while presenting one's own view as neutral is itself ideological.`, `Ideas shape institutions, actions and parties, and can create solidarity or division.`] },
+  { id: 's5-02', ch: 's5', q: `Explain Marx's view of ideology: why is it delusional, and what is "false consciousness"?`,
+    model: `For Marx, his own theory is scientific and ideology is a non-scientific set of ideas dominant in society. It is delusional because it perpetuates a false view of the world. It is a means for the ruling class to exercise power, because it helps keep an unequal class system in place and hides exploitation from the subordinate class. False consciousness is the subordinate classes' mistaken perception of their own rank.`,
+    ideas: [`Marx sees ideology as a non-scientific set of dominant ideas that perpetuates a false view of the world.`, `Ideology serves the ruling class by legitimising an unequal class system and concealing exploitation.`, `False consciousness is the subordinate classes' mistaken perception of their own rank.`] },
+  { id: 's5-03', ch: 's5', q: `How do the media "frame" an event, and why does framing matter for political ideas?`,
+    model: `Framing means highlighting some aspects of an event rather than others, narrating it in a particular way, assigning responsibility and motives to certain actors, and drawing certain causes or comparisons. A protest can be framed as social justice, as a public order problem, or as an attack on the nation. Framing is inevitable in journalism, but frames differ in how well they represent reality, and repeated exposure to a frame can reinforce or shift political ideas.`,
+    ideas: [`Framing highlights certain aspects of an event, assigns responsibility and motives, and draws certain comparisons or causes.`, `Framing is inevitable in journalism, but frames differ in how faithfully they represent reality.`, `Repeated exposure to particular frames can reinforce or shift the political ideas of their audience.`] },
+  { id: 's5-04', ch: 's5', q: `Compare the views on ideology of Mannheim, Oakeshott and Gramsci.`,
+    model: `Mannheim sees ideology as belief systems that distort reality and serve either to legitimise or to challenge the social order, and holds that we cannot entirely do without them. Oakeshott sees ideology as dogmatism: abstract, fixed beliefs not questioned even when evidence contradicts them, which he considers harmful. Gramsci argues that ideologies do not necessarily follow class boundaries and that they can be beneficial or harmful.`,
+    ideas: [`Mannheim: belief systems that distort reality and legitimise or challenge the social order, which we cannot entirely do without.`, `Oakeshott: ideology as dogmatism, abstract fixed beliefs that resist contrary evidence, and harmful.`, `Gramsci: ideologies do not strictly follow class boundaries, and can be beneficial or harmful.`] },
+  { id: 's7-01', ch: 's7', q: `What does social science mean by "ideology", and what are its three building blocks?`,
+    model: `Social scientists use "ideology" neutrally, to analyse the political perspectives within societies and how they change. Several ideologies can coexist, and each shapes our relationship with reality. An ideology provides an interpretation of the existing social order, a vision of a desired future, and a theory of how political change should be achieved, that is, how to move from the present to that future.`,
+    ideas: [`Social scientists use "ideology" neutrally: several ideologies coexist and shape our relationship with reality.`, `An ideology gives an interpretation of the existing social order, a vision of the desired future and a theory of political change.`] },
+  { id: 's7-02', ch: 's7', q: `What are essentially contested concepts, and how do ideologies "decontest" them? Give an example.`,
+    model: `Essentially contested concepts, as Gallie described them, are valued positively, can be described in different ways, and evolve, so that their proper use always involves dispute. Freeden argues that ideologies decontest them by conferring certainty on one meaning and presenting it as the only correct one. For example, a socialist and a liberal both invoke justice: the socialist finds unequal incomes unjust, while the liberal finds it unjust to require those who deserve more, by their talent and effort, to give up a larger share.`,
+    ideas: [`Gallie: essentially contested concepts are valued, can be described in different ways and evolve, so their use is always disputed.`, `Freeden: ideologies decontest such concepts by fixing one meaning and presenting it as the only correct one.`, `An example, such as justice, freedom or equality, used with different meanings by a socialist and a liberal.`] },
+  { id: 's7-03', ch: 's7', q: `Why is the left-right spectrum a limited way to classify ideologies?`,
+    model: `A linear left-right line can hide ideological similarities: the two extremes may have more in common with each other than with the centre. The meaning of left and right depends on the criterion used, whether progress, individual liberty, the market or equality, so the same ideology can be classed differently. Other maps, such as the horseshoe or a two-axis chart, show relations that a single line cannot.`,
+    ideas: [`The extremes of the left-right line may resemble each other more than they resemble the centre.`, `What "left" and "right" mean depends on the criterion: progress, liberty, the market or equality.`, `Other representations, such as the horseshoe or a two-axis chart, show relations a single line cannot.`] },
+  { id: 's8-01', ch: 's8', q: `What are the five core themes of liberalism?`,
+    model: `Liberalism is characterised by individualism, rationalism, freedom, justice and toleration. Individualism places the individual at the centre, with equal dignity and rights. Rationalism places faith in reason and progress. Freedom, or liberty, is the most important political value. Justice means equal opportunity and rewards according to merit, not equal outcomes. Toleration allows differing aspirations and ideas to compete, so that truth can emerge through rational debate.`,
+    ideas: [`Individualism: individuals are central and have equal dignity and rights.`, `Rationalism: faith in reason, which can reveal the world's order and free people from tradition.`, `Freedom: individual liberty is the most important political value.`, `Justice: equality of opportunity, with rewards according to merit rather than equal outcomes.`, `Toleration: tolerance of differing aspirations and ideas, through which truth can emerge.`] },
+  { id: 's8-02', ch: 's8', q: `Which institutions do liberals demand to protect individual rights, and how is governmental power constrained?`,
+    model: `Liberals hold that a state, with a government and laws, is needed to protect natural rights, and individuals consent to it in a social contract. Because individuals are self-interested, power must be tamed through constitutionalism: the rule of law, a written constitution, bills of rights, the separation of powers with checks and balances, and a vigorous civil society. Markets are also seen as realms of freedom, though market fundamentalism goes too far when it refuses any state role.`,
+    ideas: [`A state, with a government and laws, protects natural rights, and individuals rationally consent to it through a social contract.`, `Constitutionalism: the rule of law, a written constitution, bills of rights, separation of powers with checks and balances, and a free civil society.`, `Markets are realms of freedom that serve the general interest, though market fundamentalism is an extreme view.`] },
+  { id: 's8-03', ch: 's8', q: `What distinguishes a liberal democracy from a democracy without liberal limits, and how do classical and modern liberalism differ?`,
+    model: `A liberal democracy blends popular rule, through regular competitive elections based on universal suffrage, with constitutional limits on government power. Classical liberalism sees individuals as egoistic, favours negative freedom and a nightwatchman state, and trusts self-regulating markets. Modern liberalism sees individuals as altruistic too, favours positive freedom and positive welfare rights, and accepts a welfare state and economic intervention such as Keynesianism.`,
+    ideas: [`A liberal democracy combines popular rule through competitive elections with constitutional limits on government power.`, `Classical liberalism: egoistic individuals, negative freedom, a nightwatchman state and self-regulating markets.`, `Modern liberalism: positive freedom and welfare rights, a welfare state and economic intervention.`] },
+  { id: 's8-04', ch: 's8', q: `Explain Berlin's distinction between negative and positive freedom, and why liberals still limit freedom.`,
+    model: `Berlin distinguishes negative freedom, freedom from external interference or coercion, from positive freedom, the ability to be autonomous and develop one's skills. Liberals agree that liberty is the supreme value, but it must be limited so that it is not used to harm others: John Stuart Mill argued that liberty must be distinguished from licence.`,
+    ideas: [`Negative freedom: freedom from external interference or coercion.`, `Positive freedom: the ability to be autonomous and to develop one's skills.`, `Freedom must be limited so that it does not harm others: liberty is not licence.`] },
+  { id: 's9-01', ch: 's9', q: `Why is conservatism an ideology and not just a resistance to change? Distinguish it from reactionism.`,
+    model: `Conservatism is an ideology because conservatives justify resisting certain changes with a distinctive set of ideas, not only with a sceptical attitude. Reactionaries want to return to an earlier era and favour drastic measures, while conservatives preserve aspects of the present and favour prudence. Some conservative currents, such as paternalistic socialism and Christian democracy, even have a strong social focus.`,
+    ideas: [`Conservatives justify resisting change through a distinctive set of ideas, not just scepticism.`, `Reactionaries want to return to an earlier era and favour drastic measures; conservatives favour prudence.`, `Some conservative currents, such as paternalistic socialism and Christian democracy, support social reform.`] },
+  { id: 's9-02', ch: 's9', q: `What are the five core themes of conservatism?`,
+    model: `Conservatism is characterised by human imperfection, tradition, duty and organic society, hierarchy and authority, and property. Human beings are imperfect and imperfectible, and reason is limited. Traditions that survived have proven their value. People depend on the groups they belong to, and duties come before rights, since society is an organism. Hierarchy is inevitable and desirable, and authority comes from above. Property gives security and a stake in society, and it must be preserved for future generations.`,
+    ideas: [`Human imperfection: people are imperfect and imperfectible, with limited reason and strong passions.`, `Tradition: traditions that have survived embody accumulated wisdom and give identity.`, `Duty and organic society: people depend on their groups, duties come before rights, and society is an organism.`, `Hierarchy and authority: hierarchy is inevitable and desirable, and authority comes from above.`, `Property: property gives security, a stake in society, and a link between generations.`] },
+  { id: 's9-03', ch: 's9', q: `Explain the conservative critique of the social contract and of negative freedom.`,
+    model: `Conservatives reject the social contract and the idea that social relationships are contracts. Children grow up in a family and do not contract into it, and parents are guided by duty and love rather than by a contract. For conservatives, freedom is the voluntary consent to one's duties. A society that knows only negative freedom and rights, without duties, falls into anomie, a weakening of normative rules that leads to loneliness and meaninglessness.`,
+    ideas: [`Social relationships are not contracts: children do not contract into their family, and parents are guided by duty.`, `Freedom is the voluntary consent to one's duties; negative freedom alone leads to anomie.`, `Society is an organism whose fragile relationships must be preserved.`] },
+  { id: 's9-04', ch: 's9', q: `Compare authoritarian, paternalistic and libertarian conservatism, and the New Right.`,
+    model: `Authoritarian conservatism rejects social change, defends authority and unquestioning obedience, and favours autocracy. Paternalistic conservatism accepts gradual, moderate change to conserve, and sees privilege as bringing noblesse oblige and duties towards the less well-off. Libertarian conservatism advocates a free market with authority, duty and a strong state for order. The New Right combines neoliberalism, which has absolute faith in the market, with neoconservatism, which stresses authority and emerged as a reaction against the permissive 1960s.`,
+    ideas: [`Authoritarian conservatism: rejects social change and favours authority and autocracy over democracy.`, `Paternalistic conservatism: gradual change to conserve, and authority exercised for the good of the less well-off.`, `Libertarian conservatism: a free market combined with authority, duty and a strong state for order.`, `The New Right: neoliberalism's faith in the market, combined with neoconservatism's stress on authority.`] },
 ];
+/* ================= Political Science: the final exam paper (p3_app.js draws it) =================
+   The paper of the course's individual exam, in the format of the mock exam (English track, 2025): Part 1 (8 points)
+   has two knowledge questions; Part 2 (12 points) is one topic, an essay or a fictional case study with five questions.
+   The mock exam gives no mark per question: the marks below are ours (Part 1: 4 + 4; the case: 3 + 2 + 2 + 2 + 3; the essay 12).
+   The paper is the same every time, so a past exam can be compared with a new one. The key ideas of each question are
+   kept on the server (ask/exam_pol_rubric.mjs); the page sends only the answers. Text is bilingual: en / fr. */
+const POL_EXAM = {
+  minutes: 120,   // the mock exam gives no time: two hours, as the Macroeconomics exam
+  part1: [
+    { id: 'q1', pts: 4, text: {
+      en: `Q.1. Imagine you are in a discussion with someone who makes the sweeping claim that "Gen Z does not care about politics". What could two empirically substantiated arguments be to contradict, or at least nuance, this claim?`,
+      fr: `Q.1. Imaginez que vous discutez avec quelqu'un qui affirme que « la génération Z se moque de la politique ». Quels pourraient être deux arguments étayés empiriquement pour contredire, ou du moins nuancer, cette affirmation ?` } },
+    { id: 'q2', pts: 4, text: {
+      en: `Q.2. What are the differences between a "state," a "government," and a "nation"? How would you define these terms in relation to one another?`,
+      fr: `Q.2. Quelles sont les différences entre un « État », un « gouvernement » et une « nation » ? Comment définiriez-vous ces termes les uns par rapport aux autres ?` } },
+  ],
+  essay: { id: 'essay', pts: 12, text: {
+    en: `Topic 1 (essay): Discuss the following statement: "A central problem in our society is ideology."`,
+    fr: `Sujet 1 (dissertation) : Discutez l'affirmation suivante : « Un problème central de notre société est l'idéologie. »` } },
+  caseIntro: { en: [
+      `The Republic of Meliora, a prosperous European democracy of 12 million inhabitants, has long prided itself on its reputation for social cohesion, efficient public administration, and a robust welfare state established after the post-authoritarian transition of the early 1990s. Over the past decade, however, Meliora has experienced rapid demographic and economic shifts: a decline in industrial employment, growing economic inequality between the capital and rural regions, and a significant increase in migrant labor from neighboring states to support Meliora's expanding construction, agriculture, and care sectors.`,
+      `In this context, a major journalistic investigation published by the country's largest newspaper, The Meliora Chronicle, revealed shocking images of overcrowded and unsanitary living conditions in a privately-run migrant housing complex located in Porta Norte, a deprived suburban district of the capital, Altamira. Photos showed leaking roofs, mold-infested walls, and up to eight workers sharing a single small room. The report claimed that the private company responsible for the housing had received generous government contracts but had allegedly diverted funds meant for renovation.`,
+      `The scandal triggered nationwide outrage. Some saw it as the symptom of deep economic injustice; others viewed it as a sign that Meliora's cultural cohesion was under threat. Social media debates quickly became polarized, with citizens accusing one another of being blinded by ideology.`,
+      `Political actors rushed to respond. Three major voices emerged at the center of the controversy:`,
+      `1. The United Workers Front (UWF): a left-wing movement inspired by Marxist ideas. In a press statement, they declare: "This scandal exposes the exploitation at the heart of Meliora's economic system. The ruling class owns the means of housing and uses ideology to hide the reality of oppression. Migrant workers live in misery so that business owners can maximize profit. Society accepts these conditions because the dominant ideology keeps citizens, including many underprivileged ones, blind to exploitation."`,
+      `2. The Meliora People's Party (MPP): a right-wing conservative party. They respond: "The real crisis is not economic exploitation but social disorder caused by an unmanageable influx of immigrants. Meliora is losing its cultural cohesion. We must reinforce traditional values, authority and national identity. Radical activists misrepresent reality with their ideological lens. Only returning to order and duty can restore harmony."`,
+      `3. The Civic Pluralism Forum (CPF): a centrist academic group adopting the social-scientific understanding of ideology. They publish the following analysis: "All political actors interpret this event through ideological lenses. No one perceives reality directly. Different ideologies offer competing explanations of contemporary social problems and promote different interpretations of widely held values, such as equality, security, freedom, and justice. The question is not who is 'objective', but how these ideological frameworks shape political solutions."`,
+      `The government announces it will hold a national consultation. Public debate becomes polarized as citizens accuse each other of being "ideological."` ],
+    fr: [
+      `La République de Meliora, une démocratie européenne prospère de 12 millions d'habitants, s'enorgueillit depuis longtemps de sa cohésion sociale, de son administration publique efficace et d'un solide État-providence, établi après la transition post-autoritaire du début des années 1990. Au cours de la dernière décennie, toutefois, Meliora a connu des mutations démographiques et économiques rapides : un recul de l'emploi industriel, une inégalité économique croissante entre la capitale et les régions rurales, et une forte hausse de la main-d'œuvre migrante venue des États voisins, pour soutenir les secteurs de la construction, de l'agriculture et des soins en expansion.`,
+      `Dans ce contexte, une grande enquête journalistique publiée par le plus grand quotidien du pays, The Meliora Chronicle, a révélé des images choquantes de conditions de logement surpeuplées et insalubres dans un complexe d'hébergement privé pour migrants, situé à Porta Norte, un quartier périurbain défavorisé de la capitale, Altamira. Les photos montraient des toits qui fuient, des murs envahis de moisissures et jusqu'à huit ouvriers partageant une petite pièce. Le reportage affirmait que l'entreprise privée responsable du logement avait reçu d'importants contrats publics, mais aurait détourné les fonds destinés à la rénovation.`,
+      `Le scandale a provoqué une indignation nationale. Certains y ont vu le symptôme d'une profonde injustice économique ; d'autres y ont vu le signe que la cohésion culturelle de Meliora était menacée. Les débats sur les réseaux sociaux se sont vite polarisés, les citoyens s'accusant mutuellement d'être aveuglés par l'idéologie.`,
+      `Les acteurs politiques se sont empressés de réagir. Trois voix majeures se sont imposées au centre de la controverse :`,
+      `1. Le Front des travailleurs unis (UWF) : un mouvement de gauche inspiré par les idées marxistes. Dans un communiqué de presse, il déclare : « Ce scandale révèle l'exploitation au cœur du système économique de Meliora. La classe dirigeante possède les moyens de se loger et se sert de l'idéologie pour masquer la réalité de l'oppression. Les travailleurs migrants vivent dans la misère pour que les patrons maximisent leurs profits. La société accepte ces conditions parce que l'idéologie dominante rend les citoyens, y compris beaucoup de personnes défavorisées, aveugles à l'exploitation. »`,
+      `2. Le Parti populaire de Meliora (MPP) : un parti conservateur de droite. Il répond : « La vraie crise n'est pas l'exploitation économique mais le désordre social causé par un afflux d'immigrants ingérable. Meliora perd sa cohésion culturelle. Nous devons renforcer les valeurs traditionnelles, l'autorité et l'identité nationale. Les militants radicaux déforment la réalité avec leur grille idéologique. Seul un retour à l'ordre et au devoir peut rétablir l'harmonie. »`,
+      `3. Le Forum du pluralisme civique (CPF) : un groupe universitaire centriste qui adopte la conception scientifique-sociale de l'idéologie. Il publie l'analyse suivante : « Tous les acteurs politiques interprètent cet événement à travers des grilles idéologiques. Personne ne perçoit la réalité directement. Des idéologies différentes proposent des explications concurrentes des problèmes sociaux contemporains et promeuvent des interprétations différentes de valeurs largement partagées, comme l'égalité, la sécurité, la liberté et la justice. La question n'est pas de savoir qui est "objectif", mais comment ces cadres idéologiques façonnent les solutions politiques. »`,
+      `Le gouvernement annonce une consultation nationale. Le débat public se polarise : les citoyens s'accusent mutuellement d'être « idéologiques ». ` ] },
+  case: [
+    { id: 'c1', pts: 3, text: {
+      en: `A - Understanding ideologies. Q.1. Explain how political ideas act as "glasses" that shape the way actors interpret the migrant housing crisis. Compare how the UWF and the MPP each "see" the same event differently.`,
+      fr: `A - Comprendre les idéologies. Q.1. Expliquez comment les idées politiques agissent comme des « lunettes » qui façonnent la façon dont les acteurs interprètent la crise du logement des migrants. Comparez la manière dont l'UWF et le MPP « voient » différemment le même événement.` } },
+    { id: 'c2', pts: 2, text: {
+      en: `Q.2. Analyze the UWF's statement bearing in mind Marx's understanding of ideology. Which Marxist ideas does the statement reflect?`,
+      fr: `Q.2. Analysez le communiqué de l'UWF en gardant à l'esprit la conception marxiste de l'idéologie. Quelles idées marxistes ce communiqué reflète-t-il ?` } },
+    { id: 'c3', pts: 2, text: {
+      en: `Q.3. Similarly, which conservative ideas does the MPP's statement reflect?`,
+      fr: `Q.3. De la même manière, quelles idées conservatrices le communiqué du MPP reflète-t-il ?` } },
+    { id: 'c4', pts: 2, text: {
+      en: `Q.4. Write a short statement on this topic that could come from a liberal party in the country of Meliora. The statement should be of similar length to those by the UWF and the MPP.`,
+      fr: `Q.4. Rédigez une courte déclaration sur ce sujet qui pourrait émaner d'un parti libéral du pays de Meliora. Elle doit avoir une longueur comparable à celles de l'UWF et du MPP.` } },
+    { id: 'c5', pts: 3, text: {
+      en: `B - The social-scientific understanding of ideology. Q.5. Identify one essentially contested concept that is present, either explicitly or implicitly, in the public debate on migration in Meliora. Explain why this concept is contested, and how different actors may "decontest" it differently.`,
+      fr: `B - La conception scientifique-sociale de l'idéologie. Q.5. Identifiez un concept essentiellement contesté, présent explicitement ou implicitement dans le débat public sur l'immigration à Meliora. Expliquez pourquoi ce concept est contesté et comment différents acteurs peuvent le « décontester » différemment.` } },
+  ],
+};
 /* ================= helpers ================= */
 const $ = (s, r = document) => r.querySelector(s);
 function h(tag, props, ...kids) {
@@ -2417,7 +2765,7 @@ const chapTitle = id => CH[id].title;   // chapters are named by their title, as
 
 /* ================= storage (per-viewer convenience) ================= */
 const KEY = 'pol-lab-v1';
-const fresh = () => ({ chap: 's1', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, exBest: null, exLast: null, exDone: 0, ex: null, exPick: null, exLen: 5, exDay: { d: '', n: 0 } });
+const fresh = () => ({ chap: 's1', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, exBest: null, exLast: null, exDone: 0, ex: null, exPick: null, exLen: 5, exDay: { d: '', n: 0 }, exam: null, exams: [] });
 let S = fresh();
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -2451,12 +2799,13 @@ VIEWS.home = function () {
   return h('section', null,
     h('div', { class: 'rh-hero wide stack', id: 'hero' },
       h('h1', { text: 'Political Science' }),
-      h('p', { text: 'Young people\'s relationship with politics, what "politics" and "political science" mean, and the fundamental concepts of the field (state, government, nation, power, authority, legitimacy), session by session. Learn each session, then practise with open questions graded by AI and an MCQ.' }),
+      h('p', { text: 'Young people\'s relationship with politics, what "politics" and "political science" mean, the fundamental concepts of the field (state, government, nation, power, authority, legitimacy), and ideology, liberalism and conservatism, session by session. Learn each session, practise with open questions graded by AI and an MCQ, then sit the final exam in the format of the mock exam.' }),
       h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => go('learn') }, 'Start learning'),
         h('button', { class: 'btn', type: 'button', onclick: () => go('mcq') }, 'Test yourself'))),
     h('div', { class: 'progress' },
       stat(S.mcqBest != null ? `${S.mcqBest}%` : '—', 'best MCQ'),
       stat(S.exBest != null ? `${S.exBest}%` : '—', 'best Explain'),
+      stat(S.exams && S.exams.length ? `${sfmt(Math.max(...S.exams.map(e => e.total)))} / 20` : '—', 'best exam'),
       resetBtn));
 };
 
@@ -2466,6 +2815,7 @@ VIEWS.home = function () {
 // a ring of 2R + 1 cards around the open one (the cards past its neighbours are inert); --shift and --drag move it (p_head.html).
 // A slide opens the new chapter at once: the view is drawn again and the strip carries on from where the old one stood.
 const RING = 3, STILL = matchMedia('(prefers-reduced-motion: reduce)');
+const VOICED = ['s1', 's2', 's3', 's4'];   // the sessions with a recording (audio/pol); the others have no Listen bar yet
 let chapFrom = null;   // { n, off, focus }: the slide the redrawn strip finishes
 const ARROW = d => {   // the hub's chevrons
   const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), path = document.createElementNS(ns, 'path');
@@ -2482,7 +2832,9 @@ const KEY_TERMS = ['political science', 'politics', 'policy', 'polity', 'state',
   'vote', 'voting', 'elections', 'turnout', 'ideology', 'political parties', 'party', 'institutions', 'citizenship',
   'domination', 'territory', 'legitimate use of physical force', 'nationality', 'national consciousness', 'mobilization',
   'social movements', 'public opinion', 'Aristotle', 'Weber', 'Arendt', 'Dahl', 'Lukes', 'Gauchet',
-  'legitimate power', 'traditional authority', 'charismatic authority', 'legal-rational authority'];
+  'legitimate power', 'traditional authority', 'charismatic authority', 'legal-rational authority',
+  'liberalism', 'conservatism', 'essentially contested concept', 'decontest', 'false consciousness', 'social contract', 'constitutionalism',
+  'ideology', 'Marx', 'Gramsci', 'Mannheim', 'Oakeshott', 'Burke', 'Locke', 'Mill', 'Berlin', 'Gallie', 'Freeden', 'anomie'];
 const emph = t => {
   const fr = (window.UI_LANG || 'en') !== 'en';
   const shown = fr ? window.uiT(t) : t, low = shown.toLowerCase(), taken = [];
@@ -2581,7 +2933,7 @@ VIEWS.learn = function () {
     s.key ? h('p', { class: 'key' }, ...emph(s.key)) : null);
   const i = CHAPTERS.indexOf(c);
   return h('section', null, nav,
-    h('div', { class: 'stack' }, RH.voice.mount('pol', c.id), h('h2', { text: c.title }), h('p', { class: 'muted', text: c.lead })),
+    h('div', { class: 'stack' }, VOICED.includes(c.id) ? RH.voice.mount('pol', c.id) : null, h('h2', { text: c.title }), h('p', { class: 'muted', text: c.lead })),
     c.sections.map(sec),
     h('div', { class: 'row center' },
       i < CHAPTERS.length - 1 ? h('button', { class: 'btn primary', type: 'button', onclick: () => { S.chap = CHAPTERS[i + 1].id; save(); render(); } }, 'Next session') : h('button', { class: 'btn primary', type: 'button', onclick: () => go('explain') }, 'Practise with Explain')));
@@ -2817,6 +3169,178 @@ VIEWS.mcq = function () {
   }
   draw(); return wrap;
 };
+
+/* ================= EXAM: the individual exam in the format of the mock exam (p2_exam.js). Part 1 (8 points): two questions.
+   Part 2 (12 points): one topic, an essay or a case study. A written paper: the AI marks each answer against its key ideas
+   on the server (ask/exam_pol_rubric.mjs), and the page turns the marks into points. Past exams are kept on this device. ================= */
+const EXAM_MS = POL_EXAM.minutes * 60000;
+let examClock = null;
+const xl = () => ((window.UI_LANG || document.documentElement.lang || 'en').slice(0, 2) === 'fr' ? 'fr' : 'en');
+const tx = (en, fr) => (xl() === 'fr' ? fr : en);
+const ptsOf = x => Math.round(x * 100) / 100;
+const sfmt = x => ptsOf(x).toLocaleString(xl() === 'fr' ? 'fr-FR' : 'en-GB', { maximumFractionDigits: 2 });
+const clockText = ms => {
+  const s = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(s / 60);
+  return [Math.floor(m / 60), m % 60, s % 60].map(n => String(n).padStart(2, '0')).join(':');
+};
+const wordsOf = s => (s || '').trim().split(/\s+/).filter(Boolean).length;
+const wordsText = s => tx(`${wordsOf(s)} words`, `${wordsOf(s)} mots`);
+const examDate = t => new Date(t).toLocaleDateString(xl() === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+// the questions of a paper: Part 1 always; Part 2 is the essay or the five questions of the case study
+function itemsOf(topic) {
+  const L = xl();
+  const p1 = POL_EXAM.part1.map(q => ({ id: q.id, pts: q.pts, part: 1, text: q.text[L] }));
+  const p2 = topic === 'case'
+    ? POL_EXAM.case.map(q => ({ id: q.id, pts: q.pts, part: 2, text: q.text[L] }))
+    : [{ id: POL_EXAM.essay.id, pts: POL_EXAM.essay.pts, part: 2, text: POL_EXAM.essay.text[L] }];
+  return [...p1, ...p2];
+}
+// each question's points: its share of the key ideas the AI found (1 each, 0.5 partly, 0 missing), out of its points
+function scoreOf(run, items) {
+  const pts = {};
+  for (const it of items) {
+    const g = (run.ai || []).find(x => x.id === it.id);
+    pts[it.id] = g && g.ideas.length ? ptsOf(it.pts * g.ideas.reduce((s, v) => s + v, 0) / g.ideas.length) : 0;
+  }
+  const p1 = ptsOf(items.filter(it => it.part === 1).reduce((s, it) => s + pts[it.id], 0));
+  const p2 = ptsOf(items.filter(it => it.part === 2).reduce((s, it) => s + pts[it.id], 0));
+  return { pts, p1, p2, total: ptsOf(p1 + p2) };
+}
+
+VIEWS.exam = function () {
+  clearInterval(examClock); examClock = null;
+  const run = S.exam;
+  if (!run) return examIntro();
+  if (run.phase === 'paper') return examPaper(run);
+  if (run.phase === 'done') return examResults(run);
+  return examMarking(run);
+};
+
+function examIntro() {
+  const past = S.exams || [];
+  const start = () => { S.exam = { start: Date.now(), ans: {}, phase: 'paper', topic: 'essay' }; save(); render(); };
+  const stat = (v, l) => h('div', { class: 'exam-stat' }, h('b', { text: v }), h('span', { text: l }));
+  const rules = [
+    tx(`${POL_EXAM.minutes / 60} hours, on your own, without documents.`, `${POL_EXAM.minutes / 60} heures, seul, sans documents.`),
+    tx('Part 1: two knowledge questions, 8 points.', 'Partie 1 : deux questions de connaissance, 8 points.'),
+    tx('Part 2: choose one topic, the essay or the case study, 12 points.', 'Partie 2 : choisissez un sujet, la dissertation ou l\'étude de cas, 12 points.'),
+    tx('The written answers are marked by the AI against key ideas. The exam is out of 20.', 'Les réponses sont corrigées par l\'IA selon des idées clés. L\'examen est noté sur 20.')];
+  return h('section', { class: 'exam-intro' },
+    h('div', { class: 'mcq-start' },
+      h('div', { class: 'mcq-intro' },
+        h('h1', { text: tx('Final exam', 'Examen final') }),
+        h('p', { text: tx('The individual exam of the course, in the format of its mock exam: the same paper every time, so your exams can be compared.',
+          'L\'examen individuel du cours, dans le format de son examen blanc : le même sujet à chaque fois, pour comparer vos examens.') }),
+        h('div', { class: 'exam-stats' }, stat(`${POL_EXAM.minutes / 60} h`, tx('no documents', 'sans documents')), stat('20', tx('points', 'points')), stat(String(past.length), tx('exams finished', 'examens terminés')))),
+      h('div', { class: 'mcq-set' },
+        h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: tx('Rules', 'Règles') }), h('ul', { class: 'exam-rules' }, rules.map(t => h('li', { text: t })))),
+        h('button', { class: 'btn primary mcq-go', type: 'button', onclick: start }, tx('Start the exam', 'Commencer l\'examen')))),
+    past.length ? h('div', { class: 'sheet stack exam-past' }, h('h3', { text: tx('Past exams', 'Examens passés') }),
+      h('ul', { class: 'past' }, past.map(e => h('li', null,
+        h('span', { text: examDate(e.date) }), h('b', { class: 'num', text: `${sfmt(e.total)} / 20` }),
+        h('button', { class: 'btn small ghost', type: 'button', onclick: () => { S.exam = Object.assign({}, e, { phase: 'done', review: true }); save(); render(); } }, tx('Open', 'Ouvrir')))))) : null);
+}
+
+function examPaper(run) {
+  const A = run.ans, L = xl();
+  const clock = h('span', { class: 'exam-clock', id: 'examClock', text: clockText(run.start + EXAM_MS - Date.now()) });
+  const tick = () => {
+    const left = run.start + EXAM_MS - Date.now(), el = $('#examClock');
+    if (el) el.textContent = clockText(left);
+    if (left <= 0) submitExam('time');
+  };
+  examClock = setInterval(tick, 1000);
+  tick();
+  // an answer box with its word count
+  const area = (id, rows, label) => {
+    const count = h('span', { class: 'exam-words muted', text: wordsText(A[id]) });
+    const ta = h('textarea', { class: 'exam-area', rows, maxlength: 2500, 'aria-label': label, oninput: e => { A[id] = e.target.value; save(); count.textContent = wordsText(A[id]); } }, A[id] ?? '');
+    return h('div', { class: 'exam-q' }, ta, count);
+  };
+  const q = (it, n) => h('div', { class: 'sheet stack' }, h('p', { class: 'cq-q', text: it.text }), area(it.id, n, it.text));
+  const topicBtn = (t, label) => h('button', { class: 'btn' + (run.topic === t ? ' primary' : ''), type: 'button', role: 'radio', 'aria-checked': String(run.topic === t),
+    onclick: () => { const y = window.scrollY; run.topic = t; save(); render(); window.scrollTo(0, y); } }, label);
+  const part2 = run.topic === 'case'
+    ? h('div', { class: 'sheet stack' }, h('h4', { text: tx('Topic 2: case study', 'Sujet 2 : étude de cas') }),
+      POL_EXAM.caseIntro[L].map(t => h('p', { text: t })),
+      POL_EXAM.case.map(it => q(it, 6)))
+    : h('div', { class: 'sheet stack' }, h('h4', { text: tx('Topic 1: essay', 'Sujet 1 : dissertation') }),
+      h('p', { text: POL_EXAM.essay.text[L] }), area('essay', 14, tx('Essay', 'Dissertation')));
+  return h('section', { class: 'exam' },
+    h('div', { class: 'row exam-top' }, h('h2', { text: tx('Final exam', 'Examen final') }), h('span', { class: 'grow' }), clock,
+      h('button', { class: 'btn primary', type: 'button', onclick: () => submitExam('hand-in') }, tx('Hand in the exam', 'Rendre l\'examen'))),
+    h('h3', { class: 'exam-part', text: tx('Part 1: knowledge (8 points)', 'Partie 1 : connaissances (8 points)') }),
+    POL_EXAM.part1.map(it => q({ id: it.id, text: it.text[L] }, 4)),
+    h('h3', { class: 'exam-part', text: tx('Part 2: topic (12 points)', 'Partie 2 : sujet (12 points)') }),
+    h('div', { class: 'row', role: 'radiogroup', 'aria-label': tx('Topic', 'Sujet') },
+      topicBtn('essay', tx('Topic 1: essay', 'Sujet 1 : dissertation')), topicBtn('case', tx('Topic 2: case study', 'Sujet 2 : étude de cas'))),
+    part2,
+    h('div', { class: 'mq-foot exam-foot' }, h('button', { class: 'btn primary', type: 'button', onclick: () => submitExam('hand-in') }, tx('Hand in the exam', 'Rendre l\'examen'))));
+}
+
+// the paper is handed in: the written answers go to the AI marker, which checks each one against its key ideas
+function submitExam(why) {
+  const run = S.exam;
+  if (!run || run.phase !== 'paper') return;
+  clearInterval(examClock); examClock = null;
+  run.phase = 'marking'; run.why = why; run.aiErr = false; save(); render();
+  markPaper();
+}
+async function markPaper() {
+  const run = S.exam, items = itemsOf(run.topic), L = xl();
+  const headers = { 'content-type': 'application/json' };
+  try { const tok = window.RH && RH.auth && await RH.auth.token(); if (tok) headers.authorization = 'Bearer ' + tok; } catch (e) {}
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 60000);
+  try {
+    const r = await fetch('/api/exam', { method: 'POST', headers, signal: ctl.signal,
+      body: JSON.stringify({ lang: L, items: items.map(it => ({ key: 'pol', id: it.id, answer: (run.ans[it.id] || '').slice(0, 2500) })) }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !Array.isArray(j.results)) throw new Error('marking');
+    run.ai = j.results; run.phase = 'done'; run.date = Date.now();
+    const sc = scoreOf(run, items);
+    S.exams = [{ date: run.date, topic: run.topic, total: sc.total, p1: sc.p1, p2: sc.p2, ans: run.ans, ai: run.ai }].concat(S.exams || []).slice(0, 30);
+    save();
+    window.RH && RH.progress && RH.progress.record({ course: 'pol', mode: 'exam', score: sc.total, max: 20 });   // for the account dashboard
+  } catch (e) {
+    run.aiErr = true; save();
+  } finally { clearTimeout(timer); }
+  if (location.hash.slice(1) === 'exam') render();
+}
+
+function examMarking(run) {
+  return h('section', { class: 'sheet stack', style: 'align-items:center;text-align:center' },
+    h('h2', { text: tx('Marking your exam', 'Correction de votre examen') }),
+    run.aiErr
+      ? h('p', { class: 'muted', text: tx('The AI marker did not answer. Your answers are saved: try again.', 'Le correcteur IA n\'a pas répondu. Vos réponses sont enregistrées : réessayez.') })
+      : h('p', { class: 'muted', text: tx('The written answers are being marked by the AI.', 'Les réponses sont en cours de correction par l\'IA.') }),
+    run.aiErr ? h('div', { class: 'row center' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { run.aiErr = false; save(); render(); markPaper(); } }, tx('Mark my answers', 'Corriger mes réponses'))) : null);
+}
+
+function examResults(run) {
+  const items = itemsOf(run.topic), sc = scoreOf(run, items), L = xl();
+  const mark = { 1: tx('present', 'présente'), 0.5: tx('partly', 'en partie'), 0: tx('missing', 'absente') };
+  const row = it => {
+    const pts = sc.pts[it.id], g = (run.ai || []).find(x => x.id === it.id) || { ideas: [], comment: '' };
+    const full = pts >= it.pts - 1e-9;
+    return h('div', { class: 'cq ' + (full ? 'ok' : 'no') }, h('p', { class: 'cq-q', text: it.text }),
+      h('div', { class: 'cq-res' }, h('span', { class: 'pill ' + (full ? 'ok' : pts > 0 ? 'mid' : 'err'), text: full ? tx('Right', 'Juste') : pts > 0 ? tx('Partly', 'En partie') : tx('Not quite', 'Pas tout à fait') }),
+        h('span', { class: 'muted', text: `${sfmt(pts)} / ${sfmt(it.pts)}` })),
+      g.ideas.length ? h('ul', { class: 'exam-ideas' }, g.ideas.map((v, k) => h('li', null,
+        h('span', { class: 'pill ' + (v === 1 ? 'ok' : v === 0.5 ? 'mid' : 'err'), text: `${tx('Key idea', 'Idée clé')} ${k + 1}: ${mark[v] ?? mark[0]}` })))) : null,
+      g.comment ? h('p', { class: 'why', 'data-noi18n': '', text: g.comment }) : null,
+      h('details', null, h('summary', { text: tx('Your answer', 'Votre réponse') }), h('p', { class: 'exam-text', text: run.ans[it.id] || '—' })));
+  };
+  const close = () => { S.exam = null; save(); render(); };
+  return h('section', { class: 'stack' },
+    h('div', { class: 'sheet stack', style: 'align-items:center;text-align:center' },
+      h('h2', { class: 'num', text: `${sfmt(sc.total)} / 20` }),
+      h('p', { class: 'muted', text: `${tx('Part 1', 'Partie 1')} : ${sfmt(sc.p1)} / 8 · ${tx('Part 2', 'Partie 2')} : ${sfmt(sc.p2)} / 12` }),
+      h('div', { class: 'row center' }, h('button', { class: 'btn primary', type: 'button', onclick: close }, run.review ? tx('Close', 'Fermer') : tx('Back to the exam page', 'Retour à l\'examen')))),
+    h('h3', { class: 'exam-part', text: tx('Part 1: knowledge', 'Partie 1 : connaissances') }),
+    items.filter(it => it.part === 1).map(row),
+    h('h3', { class: 'exam-part', text: tx('Part 2: topic', 'Partie 2 : sujet') }),
+    items.filter(it => it.part === 2).map(row));
+}
 
 render();
 </script>

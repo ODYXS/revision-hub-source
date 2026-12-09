@@ -94,8 +94,8 @@ SITES = [
    {'APP': 'excel', 'NAME': 'Excel', 'COLOR': '#107c41', 'EMU_CSS': (ROOT / 'bs' / 'site' / 'xl.css').read_text(encoding='utf-8')}),
   ('macro.html', 'macro/site/m_head.html', ['macro/site/' + x for x in ['m1_data.js', 'm2_hints.js', 'm2_exam.js', 'm3_app.js']],
    'Macroeconomics: chapters 2 to 8 of Business Economics in Learn, an MCQ and the final exam, in its format, with new numbers every time.', '%23b07a10', 'M'),
-  ('polsci.html', 'pol/site/p_head.html', ['pol/site/' + x for x in ['p1_data.js', 'p3_app.js']],
-   'Political Science: young people\'s relationship with politics, what "politics" and "political science" are, and the concepts of state, government, nation, power, authority and legitimacy, in Learn, Explain and an MCQ.', '%233d5cff', 'P'),
+  ('polsci.html', 'pol/site/p_head.html', ['pol/site/' + x for x in ['p1_data.js', 'p2_exam.js', 'p3_app.js']],
+   'Political Science I: sessions 1 to 5 and 7 to 9 of the course in Learn (ideology, liberalism, conservatism included), an MCQ, Explain and the final exam, in the format of the mock exam.', '%233d5cff', 'P'),
 ]
 ASK = {  # course id, display name, example questions for the Ask AI panel
   'accounting.html': ('fa', 'Financial Accounting', ['How do I record a sale on credit with VAT?', 'Quelle est la différence entre Input VAT et Output VAT ?', 'How do I calculate monthly depreciation?']),
@@ -161,7 +161,7 @@ def BUILT(f):  # files produced by this build (skips .git, node_modules and .wra
     return f.relative_to(OUT).parts[0] in OWNED
 # The server side: one host-neutral module per function (ask/ask.mjs, ask/grade.mjs with their AI call ask/groq.mjs,
 # fb/reviews.mjs, acct/progress.mjs with its user check acct/auth.mjs), wrapped by the Cloudflare functions and D1 (host/cloudflare/).
-SHARED = ['ask/groq.mjs', 'ask/ask.mjs', 'ask/grade.mjs', 'ask/exam.mjs', 'ask/exam_rubric.mjs', 'fb/reviews.mjs', 'acct/progress.mjs', 'acct/auth.mjs', 'acct/stats.mjs']
+SHARED = ['ask/groq.mjs', 'ask/ask.mjs', 'ask/grade.mjs', 'ask/exam.mjs', 'ask/exam_rubric.mjs', 'ask/exam_pol_rubric.mjs','fb/reviews.mjs', 'acct/progress.mjs', 'acct/auth.mjs', 'acct/stats.mjs']
 def copy_shared(f, lib):   # the user check gets the Supabase project baked in; the others are copied as they are
     if f == 'acct/auth.mjs': (lib / 'auth.mjs').write_text(supabase_slot((ROOT / f).read_text(encoding='utf-8'), f), encoding='utf-8', newline='\n')
     else: shutil.copy(ROOT / f, lib)

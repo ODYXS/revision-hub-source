@@ -20,7 +20,7 @@ const chapTitle = id => CH[id].title;   // chapters are named by their title, as
 
 /* ================= storage (per-viewer convenience) ================= */
 const KEY = 'pol-lab-v1';
-const fresh = () => ({ chap: 's1', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, exBest: null, exLast: null, exDone: 0, ex: null, exPick: null, exLen: 5, exDay: { d: '', n: 0 } });
+const fresh = () => ({ chap: 's1', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, exBest: null, exLast: null, exDone: 0, ex: null, exPick: null, exLen: 5, exDay: { d: '', n: 0 }, exam: null, exams: [] });
 let S = fresh();
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -54,12 +54,13 @@ VIEWS.home = function () {
   return h('section', null,
     h('div', { class: 'rh-hero wide stack', id: 'hero' },
       h('h1', { text: 'Political Science' }),
-      h('p', { text: 'Young people\'s relationship with politics, what "politics" and "political science" mean, and the fundamental concepts of the field (state, government, nation, power, authority, legitimacy), session by session. Learn each session, then practise with open questions graded by AI and an MCQ.' }),
+      h('p', { text: 'Young people\'s relationship with politics, what "politics" and "political science" mean, the fundamental concepts of the field (state, government, nation, power, authority, legitimacy), and ideology, liberalism and conservatism, session by session. Learn each session, practise with open questions graded by AI and an MCQ, then sit the final exam in the format of the mock exam.' }),
       h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => go('learn') }, 'Start learning'),
         h('button', { class: 'btn', type: 'button', onclick: () => go('mcq') }, 'Test yourself'))),
     h('div', { class: 'progress' },
       stat(S.mcqBest != null ? `${S.mcqBest}%` : '—', 'best MCQ'),
       stat(S.exBest != null ? `${S.exBest}%` : '—', 'best Explain'),
+      stat(S.exams && S.exams.length ? `${sfmt(Math.max(...S.exams.map(e => e.total)))} / 20` : '—', 'best exam'),
       resetBtn));
 };
 
@@ -69,6 +70,7 @@ VIEWS.home = function () {
 // a ring of 2R + 1 cards around the open one (the cards past its neighbours are inert); --shift and --drag move it (p_head.html).
 // A slide opens the new chapter at once: the view is drawn again and the strip carries on from where the old one stood.
 const RING = 3, STILL = matchMedia('(prefers-reduced-motion: reduce)');
+const VOICED = ['s1', 's2', 's3', 's4'];   // the sessions with a recording (audio/pol); the others have no Listen bar yet
 let chapFrom = null;   // { n, off, focus }: the slide the redrawn strip finishes
 const ARROW = d => {   // the hub's chevrons
   const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), path = document.createElementNS(ns, 'path');
@@ -85,7 +87,9 @@ const KEY_TERMS = ['political science', 'politics', 'policy', 'polity', 'state',
   'vote', 'voting', 'elections', 'turnout', 'ideology', 'political parties', 'party', 'institutions', 'citizenship',
   'domination', 'territory', 'legitimate use of physical force', 'nationality', 'national consciousness', 'mobilization',
   'social movements', 'public opinion', 'Aristotle', 'Weber', 'Arendt', 'Dahl', 'Lukes', 'Gauchet',
-  'legitimate power', 'traditional authority', 'charismatic authority', 'legal-rational authority'];
+  'legitimate power', 'traditional authority', 'charismatic authority', 'legal-rational authority',
+  'liberalism', 'conservatism', 'essentially contested concept', 'decontest', 'false consciousness', 'social contract', 'constitutionalism',
+  'ideology', 'Marx', 'Gramsci', 'Mannheim', 'Oakeshott', 'Burke', 'Locke', 'Mill', 'Berlin', 'Gallie', 'Freeden', 'anomie'];
 const emph = t => {
   const fr = (window.UI_LANG || 'en') !== 'en';
   const shown = fr ? window.uiT(t) : t, low = shown.toLowerCase(), taken = [];
@@ -184,7 +188,7 @@ VIEWS.learn = function () {
     s.key ? h('p', { class: 'key' }, ...emph(s.key)) : null);
   const i = CHAPTERS.indexOf(c);
   return h('section', null, nav,
-    h('div', { class: 'stack' }, RH.voice.mount('pol', c.id), h('h2', { text: c.title }), h('p', { class: 'muted', text: c.lead })),
+    h('div', { class: 'stack' }, VOICED.includes(c.id) ? RH.voice.mount('pol', c.id) : null, h('h2', { text: c.title }), h('p', { class: 'muted', text: c.lead })),
     c.sections.map(sec),
     h('div', { class: 'row center' },
       i < CHAPTERS.length - 1 ? h('button', { class: 'btn primary', type: 'button', onclick: () => { S.chap = CHAPTERS[i + 1].id; save(); render(); } }, 'Next session') : h('button', { class: 'btn primary', type: 'button', onclick: () => go('explain') }, 'Practise with Explain')));
@@ -420,5 +424,177 @@ VIEWS.mcq = function () {
   }
   draw(); return wrap;
 };
+
+/* ================= EXAM: the individual exam in the format of the mock exam (p2_exam.js). Part 1 (8 points): two questions.
+   Part 2 (12 points): one topic, an essay or a case study. A written paper: the AI marks each answer against its key ideas
+   on the server (ask/exam_pol_rubric.mjs), and the page turns the marks into points. Past exams are kept on this device. ================= */
+const EXAM_MS = POL_EXAM.minutes * 60000;
+let examClock = null;
+const xl = () => ((window.UI_LANG || document.documentElement.lang || 'en').slice(0, 2) === 'fr' ? 'fr' : 'en');
+const tx = (en, fr) => (xl() === 'fr' ? fr : en);
+const ptsOf = x => Math.round(x * 100) / 100;
+const sfmt = x => ptsOf(x).toLocaleString(xl() === 'fr' ? 'fr-FR' : 'en-GB', { maximumFractionDigits: 2 });
+const clockText = ms => {
+  const s = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(s / 60);
+  return [Math.floor(m / 60), m % 60, s % 60].map(n => String(n).padStart(2, '0')).join(':');
+};
+const wordsOf = s => (s || '').trim().split(/\s+/).filter(Boolean).length;
+const wordsText = s => tx(`${wordsOf(s)} words`, `${wordsOf(s)} mots`);
+const examDate = t => new Date(t).toLocaleDateString(xl() === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+// the questions of a paper: Part 1 always; Part 2 is the essay or the five questions of the case study
+function itemsOf(topic) {
+  const L = xl();
+  const p1 = POL_EXAM.part1.map(q => ({ id: q.id, pts: q.pts, part: 1, text: q.text[L] }));
+  const p2 = topic === 'case'
+    ? POL_EXAM.case.map(q => ({ id: q.id, pts: q.pts, part: 2, text: q.text[L] }))
+    : [{ id: POL_EXAM.essay.id, pts: POL_EXAM.essay.pts, part: 2, text: POL_EXAM.essay.text[L] }];
+  return [...p1, ...p2];
+}
+// each question's points: its share of the key ideas the AI found (1 each, 0.5 partly, 0 missing), out of its points
+function scoreOf(run, items) {
+  const pts = {};
+  for (const it of items) {
+    const g = (run.ai || []).find(x => x.id === it.id);
+    pts[it.id] = g && g.ideas.length ? ptsOf(it.pts * g.ideas.reduce((s, v) => s + v, 0) / g.ideas.length) : 0;
+  }
+  const p1 = ptsOf(items.filter(it => it.part === 1).reduce((s, it) => s + pts[it.id], 0));
+  const p2 = ptsOf(items.filter(it => it.part === 2).reduce((s, it) => s + pts[it.id], 0));
+  return { pts, p1, p2, total: ptsOf(p1 + p2) };
+}
+
+VIEWS.exam = function () {
+  clearInterval(examClock); examClock = null;
+  const run = S.exam;
+  if (!run) return examIntro();
+  if (run.phase === 'paper') return examPaper(run);
+  if (run.phase === 'done') return examResults(run);
+  return examMarking(run);
+};
+
+function examIntro() {
+  const past = S.exams || [];
+  const start = () => { S.exam = { start: Date.now(), ans: {}, phase: 'paper', topic: 'essay' }; save(); render(); };
+  const stat = (v, l) => h('div', { class: 'exam-stat' }, h('b', { text: v }), h('span', { text: l }));
+  const rules = [
+    tx(`${POL_EXAM.minutes / 60} hours, on your own, without documents.`, `${POL_EXAM.minutes / 60} heures, seul, sans documents.`),
+    tx('Part 1: two knowledge questions, 8 points.', 'Partie 1 : deux questions de connaissance, 8 points.'),
+    tx('Part 2: choose one topic, the essay or the case study, 12 points.', 'Partie 2 : choisissez un sujet, la dissertation ou l\'étude de cas, 12 points.'),
+    tx('The written answers are marked by the AI against key ideas. The exam is out of 20.', 'Les réponses sont corrigées par l\'IA selon des idées clés. L\'examen est noté sur 20.')];
+  return h('section', { class: 'exam-intro' },
+    h('div', { class: 'mcq-start' },
+      h('div', { class: 'mcq-intro' },
+        h('h1', { text: tx('Final exam', 'Examen final') }),
+        h('p', { text: tx('The individual exam of the course, in the format of its mock exam: the same paper every time, so your exams can be compared.',
+          'L\'examen individuel du cours, dans le format de son examen blanc : le même sujet à chaque fois, pour comparer vos examens.') }),
+        h('div', { class: 'exam-stats' }, stat(`${POL_EXAM.minutes / 60} h`, tx('no documents', 'sans documents')), stat('20', tx('points', 'points')), stat(String(past.length), tx('exams finished', 'examens terminés')))),
+      h('div', { class: 'mcq-set' },
+        h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: tx('Rules', 'Règles') }), h('ul', { class: 'exam-rules' }, rules.map(t => h('li', { text: t })))),
+        h('button', { class: 'btn primary mcq-go', type: 'button', onclick: start }, tx('Start the exam', 'Commencer l\'examen')))),
+    past.length ? h('div', { class: 'sheet stack exam-past' }, h('h3', { text: tx('Past exams', 'Examens passés') }),
+      h('ul', { class: 'past' }, past.map(e => h('li', null,
+        h('span', { text: examDate(e.date) }), h('b', { class: 'num', text: `${sfmt(e.total)} / 20` }),
+        h('button', { class: 'btn small ghost', type: 'button', onclick: () => { S.exam = Object.assign({}, e, { phase: 'done', review: true }); save(); render(); } }, tx('Open', 'Ouvrir')))))) : null);
+}
+
+function examPaper(run) {
+  const A = run.ans, L = xl();
+  const clock = h('span', { class: 'exam-clock', id: 'examClock', text: clockText(run.start + EXAM_MS - Date.now()) });
+  const tick = () => {
+    const left = run.start + EXAM_MS - Date.now(), el = $('#examClock');
+    if (el) el.textContent = clockText(left);
+    if (left <= 0) submitExam('time');
+  };
+  examClock = setInterval(tick, 1000);
+  tick();
+  // an answer box with its word count
+  const area = (id, rows, label) => {
+    const count = h('span', { class: 'exam-words muted', text: wordsText(A[id]) });
+    const ta = h('textarea', { class: 'exam-area', rows, maxlength: 2500, 'aria-label': label, oninput: e => { A[id] = e.target.value; save(); count.textContent = wordsText(A[id]); } }, A[id] ?? '');
+    return h('div', { class: 'exam-q' }, ta, count);
+  };
+  const q = (it, n) => h('div', { class: 'sheet stack' }, h('p', { class: 'cq-q', text: it.text }), area(it.id, n, it.text));
+  const topicBtn = (t, label) => h('button', { class: 'btn' + (run.topic === t ? ' primary' : ''), type: 'button', role: 'radio', 'aria-checked': String(run.topic === t),
+    onclick: () => { const y = window.scrollY; run.topic = t; save(); render(); window.scrollTo(0, y); } }, label);
+  const part2 = run.topic === 'case'
+    ? h('div', { class: 'sheet stack' }, h('h4', { text: tx('Topic 2: case study', 'Sujet 2 : étude de cas') }),
+      POL_EXAM.caseIntro[L].map(t => h('p', { text: t })),
+      POL_EXAM.case.map(it => q(it, 6)))
+    : h('div', { class: 'sheet stack' }, h('h4', { text: tx('Topic 1: essay', 'Sujet 1 : dissertation') }),
+      h('p', { text: POL_EXAM.essay.text[L] }), area('essay', 14, tx('Essay', 'Dissertation')));
+  return h('section', { class: 'exam' },
+    h('div', { class: 'row exam-top' }, h('h2', { text: tx('Final exam', 'Examen final') }), h('span', { class: 'grow' }), clock,
+      h('button', { class: 'btn primary', type: 'button', onclick: () => submitExam('hand-in') }, tx('Hand in the exam', 'Rendre l\'examen'))),
+    h('h3', { class: 'exam-part', text: tx('Part 1: knowledge (8 points)', 'Partie 1 : connaissances (8 points)') }),
+    POL_EXAM.part1.map(it => q({ id: it.id, text: it.text[L] }, 4)),
+    h('h3', { class: 'exam-part', text: tx('Part 2: topic (12 points)', 'Partie 2 : sujet (12 points)') }),
+    h('div', { class: 'row', role: 'radiogroup', 'aria-label': tx('Topic', 'Sujet') },
+      topicBtn('essay', tx('Topic 1: essay', 'Sujet 1 : dissertation')), topicBtn('case', tx('Topic 2: case study', 'Sujet 2 : étude de cas'))),
+    part2,
+    h('div', { class: 'mq-foot exam-foot' }, h('button', { class: 'btn primary', type: 'button', onclick: () => submitExam('hand-in') }, tx('Hand in the exam', 'Rendre l\'examen'))));
+}
+
+// the paper is handed in: the written answers go to the AI marker, which checks each one against its key ideas
+function submitExam(why) {
+  const run = S.exam;
+  if (!run || run.phase !== 'paper') return;
+  clearInterval(examClock); examClock = null;
+  run.phase = 'marking'; run.why = why; run.aiErr = false; save(); render();
+  markPaper();
+}
+async function markPaper() {
+  const run = S.exam, items = itemsOf(run.topic), L = xl();
+  const headers = { 'content-type': 'application/json' };
+  try { const tok = window.RH && RH.auth && await RH.auth.token(); if (tok) headers.authorization = 'Bearer ' + tok; } catch (e) {}
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 60000);
+  try {
+    const r = await fetch('/api/exam', { method: 'POST', headers, signal: ctl.signal,
+      body: JSON.stringify({ lang: L, items: items.map(it => ({ key: 'pol', id: it.id, answer: (run.ans[it.id] || '').slice(0, 2500) })) }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !Array.isArray(j.results)) throw new Error('marking');
+    run.ai = j.results; run.phase = 'done'; run.date = Date.now();
+    const sc = scoreOf(run, items);
+    S.exams = [{ date: run.date, topic: run.topic, total: sc.total, p1: sc.p1, p2: sc.p2, ans: run.ans, ai: run.ai }].concat(S.exams || []).slice(0, 30);
+    save();
+    window.RH && RH.progress && RH.progress.record({ course: 'pol', mode: 'exam', score: sc.total, max: 20 });   // for the account dashboard
+  } catch (e) {
+    run.aiErr = true; save();
+  } finally { clearTimeout(timer); }
+  if (location.hash.slice(1) === 'exam') render();
+}
+
+function examMarking(run) {
+  return h('section', { class: 'sheet stack', style: 'align-items:center;text-align:center' },
+    h('h2', { text: tx('Marking your exam', 'Correction de votre examen') }),
+    run.aiErr
+      ? h('p', { class: 'muted', text: tx('The AI marker did not answer. Your answers are saved: try again.', 'Le correcteur IA n\'a pas répondu. Vos réponses sont enregistrées : réessayez.') })
+      : h('p', { class: 'muted', text: tx('The written answers are being marked by the AI.', 'Les réponses sont en cours de correction par l\'IA.') }),
+    run.aiErr ? h('div', { class: 'row center' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { run.aiErr = false; save(); render(); markPaper(); } }, tx('Mark my answers', 'Corriger mes réponses'))) : null);
+}
+
+function examResults(run) {
+  const items = itemsOf(run.topic), sc = scoreOf(run, items), L = xl();
+  const mark = { 1: tx('present', 'présente'), 0.5: tx('partly', 'en partie'), 0: tx('missing', 'absente') };
+  const row = it => {
+    const pts = sc.pts[it.id], g = (run.ai || []).find(x => x.id === it.id) || { ideas: [], comment: '' };
+    const full = pts >= it.pts - 1e-9;
+    return h('div', { class: 'cq ' + (full ? 'ok' : 'no') }, h('p', { class: 'cq-q', text: it.text }),
+      h('div', { class: 'cq-res' }, h('span', { class: 'pill ' + (full ? 'ok' : pts > 0 ? 'mid' : 'err'), text: full ? tx('Right', 'Juste') : pts > 0 ? tx('Partly', 'En partie') : tx('Not quite', 'Pas tout à fait') }),
+        h('span', { class: 'muted', text: `${sfmt(pts)} / ${sfmt(it.pts)}` })),
+      g.ideas.length ? h('ul', { class: 'exam-ideas' }, g.ideas.map((v, k) => h('li', null,
+        h('span', { class: 'pill ' + (v === 1 ? 'ok' : v === 0.5 ? 'mid' : 'err'), text: `${tx('Key idea', 'Idée clé')} ${k + 1}: ${mark[v] ?? mark[0]}` })))) : null,
+      g.comment ? h('p', { class: 'why', 'data-noi18n': '', text: g.comment }) : null,
+      h('details', null, h('summary', { text: tx('Your answer', 'Votre réponse') }), h('p', { class: 'exam-text', text: run.ans[it.id] || '—' })));
+  };
+  const close = () => { S.exam = null; save(); render(); };
+  return h('section', { class: 'stack' },
+    h('div', { class: 'sheet stack', style: 'align-items:center;text-align:center' },
+      h('h2', { class: 'num', text: `${sfmt(sc.total)} / 20` }),
+      h('p', { class: 'muted', text: `${tx('Part 1', 'Partie 1')} : ${sfmt(sc.p1)} / 8 · ${tx('Part 2', 'Partie 2')} : ${sfmt(sc.p2)} / 12` }),
+      h('div', { class: 'row center' }, h('button', { class: 'btn primary', type: 'button', onclick: close }, run.review ? tx('Close', 'Fermer') : tx('Back to the exam page', 'Retour à l\'examen')))),
+    h('h3', { class: 'exam-part', text: tx('Part 1: knowledge', 'Partie 1 : connaissances') }),
+    items.filter(it => it.part === 1).map(row),
+    h('h3', { class: 'exam-part', text: tx('Part 2: topic', 'Partie 2 : sujet') }),
+    items.filter(it => it.part === 2).map(row));
+}
 
 render();
