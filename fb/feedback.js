@@ -58,7 +58,7 @@
       send.disabled = true; send.textContent = 'Posting…'; err.textContent = '';
       const c = sel ? sel.value : course;
       try {
-        const r = await fetch('/api/reviews', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ stars, text: ta.value, name: nm.value, course: c, website: hp.value }) });
+        const tk = await tok(), r = await fetch('/api/reviews', { method: 'POST', headers: Object.assign({ 'content-type': 'application/json' }, tk ? { authorization: 'Bearer ' + tk } : {}), body: JSON.stringify({ stars, text: ta.value, name: nm.value, course: c, website: hp.value }) });
         const d = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(d.error === 'daily' ? (d.message || 'Too many reviews today. Try again tomorrow.') : r.status === 429 ? 'Too many requests. Wait a minute and try again.' : d.message || 'Could not post your review. Try again.');
         const s = load(); s.reviewed = s.reviewed || {}; s.reviewed[c] = true; save(s);
@@ -117,17 +117,69 @@
       return el('div', { class: 'fb-adm' }, hide, del);
     };
     const card = (r, cls) => el('article', { class: cls + (r.hidden ? ' is-hidden' : ''), 'aria-hidden': cls === 'fb-rev-copy' ? 'true' : null },
-      el('div', { class: 'fb-rev-top' }, starsView(r.stars), el('b', { text: r.name || (r.named ? 'Student' : 'Anonymous') }), el('span', { class: 'fb-tag', text: SHORT[r.course] || 'Hub' }), r.hidden ? el('span', { class: 'fb-tag fb-hid', text: 'Hidden' }) : null, el('span', { text: when(r.t) })),
+      el('div', { class: 'fb-rev-top' }, starsView(r.stars), el('b', { text: r.name || 'Anonymous' }), el('span', { class: 'fb-tag', text: SHORT[r.course] || 'Hub' }), r.hidden ? el('span', { class: 'fb-tag fb-hid', text: 'Hidden' }) : null, el('span', { text: when(r.t) })),
       r.text ? el('p', { text: r.text, dir: 'auto' }) : null,
       null);
-    // the admin's section on the dashboard (#dashRevs): every review, with Hide / Show and Delete
+    // the admin's section on the dashboard (#dashRevs): every review in an endless carousel, the open one always in the middle
+    // (the same movement as the Macroeconomics chapters: arrows, drag or swipe, a sideways scroll, the arrow keys). Three in
+    // view, one on phones with its neighbours peeking in. A ring of 2R + 1 cards is drawn around the open one and drawn again
+    // after each slide; fewer than three reviews sit in a plain list.
+    const RING = 3; let revAt = 0;
+    const revCard = r => el('article', { class: 'dash-rev' + (r.hidden ? ' is-hidden' : '') },
+      el('div', { class: 'fb-rev-top' }, starsView(r.stars), el('b', { text: r.name || 'Anonymous' }), el('span', { class: 'fb-tag', text: SHORT[r.course] || 'Hub' }), r.hidden ? el('span', { class: 'fb-tag fb-hid', text: 'Hidden' }) : null, el('span', { text: when(r.t) })),
+      r.text ? el('p', { text: r.text, dir: 'auto' }) : null, adminBar(r));
+    function carousel(list) {
+      const n = list.length; revAt = ((revAt % n) + n) % n;
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const track = el('div', { class: 'rv-track' }, Array.from({ length: 2 * RING + 1 }, (_, k) => {
+        const c = revCard(list[((revAt + k - RING) % n + n) % n]);
+        if (Math.abs(k - RING) > 1) c.setAttribute('inert', '');
+        c.classList.toggle('rv-mid', k === RING);
+        c.addEventListener('click', e => { if (k !== RING && !e.target.closest('button')) slide(k - RING); });
+        return c;
+      }));
+      const view = el('div', { class: 'rv-view', role: 'group', 'aria-label': 'Reviews', tabindex: '0' }, track);
+      const step = () => track.children[RING].offsetWidth + 12;
+      function slide(d) {
+        d = Math.max(1 - RING, Math.min(RING - 1, d));
+        if (!d) { track.classList.add('rv-slide'); track.style.setProperty('--drag', '0px'); return; }
+        const done = () => { revAt = ((revAt + d) % n + n) % n; adminList(); };
+        if (calm) { done(); return; }
+        track.classList.add('rv-slide'); track.style.setProperty('--drag', (-d * step()) + 'px');
+        let fin = false; const once = () => { if (fin) return; fin = true; done(); };
+        track.addEventListener('transitionend', e => { if (e.target === track) once(); }); setTimeout(once, 600);
+      }
+      let drag = null, dragged = false, wheelLast = 0, armed = true;
+      view.addEventListener('pointerdown', e => { if (e.button === 0 && !e.target.closest('button')) drag = { x: e.clientX, y: e.clientY, id: e.pointerId, moved: false, v: 0, lx: e.clientX, lt: performance.now() }; });
+      view.addEventListener('pointermove', e => {
+        if (!drag) return; const dx = e.clientX - drag.x;
+        if (!drag.moved) { if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(e.clientY - drag.y)) return; drag.moved = true; view.setPointerCapture(drag.id); view.classList.add('rv-dragging'); track.classList.remove('rv-slide'); }
+        const now = performance.now(); drag.v = (e.clientX - drag.lx) / Math.max(now - drag.lt, 1); drag.lx = e.clientX; drag.lt = now;
+        const lim = (RING - 1) * step(); track.style.setProperty('--drag', Math.max(-lim, Math.min(lim, dx)) + 'px');
+      });
+      const end = () => {
+        const d = drag; drag = null; if (!d || !d.moved) return;
+        dragged = true; setTimeout(() => { dragged = false; }, 0); view.classList.remove('rv-dragging');
+        const v = performance.now() - d.lt > 90 ? 0 : d.v;
+        slide(-Math.round((parseFloat(track.style.getPropertyValue('--drag')) || 0) / step() + Math.max(-1, Math.min(1, v * 0.35))));
+      };
+      view.addEventListener('pointerup', end); view.addEventListener('pointercancel', end);
+      view.addEventListener('click', e => { if (dragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+      view.addEventListener('wheel', e => {
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault();
+        const now = performance.now(); if (now - wheelLast > 220) armed = true; wheelLast = now;
+        if (armed && Math.abs(e.deltaX) > 6) { armed = false; slide(Math.sign(e.deltaX)); }
+      }, { passive: false });
+      view.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d && !e.target.closest('button')) { e.preventDefault(); slide(d); } });
+      const arrow = (d, label, path) => el('button', { class: 'rv-arrow', type: 'button', 'aria-label': label, onclick: () => slide(d) },
+        (() => { const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); p.setAttribute('d', path); svg.append(p); return svg; })());
+      return el('div', { class: 'rv-wrap' }, view, el('div', { class: 'rv-dock' }, arrow(-1, 'Previous review', 'M15 5l-7 7 7 7'), el('span', { class: 'rv-count', text: (revAt + 1) + ' / ' + n }), arrow(1, 'Next review', 'M9 5l7 7-7 7')));
+    }
     const adminList = () => {
       const box = document.getElementById('dashRevs'); if (!box) return;
       const on = !!(DATA && DATA.admin); box.hidden = !on; if (!on) return;
-      const list = DATA.reviews, hid = list.filter(r => r.hidden).length;
-      put(box.querySelector('.dash-revs-list'), list.length ? list.map(r => el('article', { class: 'dash-rev' + (r.hidden ? ' is-hidden' : '') },
-        el('div', { class: 'fb-rev-top' }, starsView(r.stars), el('b', { text: r.name || 'Anonymous' }), el('span', { class: 'fb-tag', text: SHORT[r.course] || 'Hub' }), r.hidden ? el('span', { class: 'fb-tag fb-hid', text: 'Hidden' }) : null, el('span', { text: when(r.t) })),
-        r.text ? el('p', { text: r.text, dir: 'auto' }) : null, adminBar(r))) : el('p', { class: 'dash-sub', text: 'No reviews yet.' }));
+      const list = DATA.reviews, hid = list.filter(r => r.hidden).length, host = box.querySelector('.dash-revs-list');
+      put(host, !list.length ? el('p', { class: 'dash-sub', text: 'No reviews yet.' }) : list.length < 3 ? el('div', { class: 'rv-plain' }, list.map(revCard)) : carousel(list));
       box.querySelector('.dash-revs-n').textContent = list.length + ' ' + (list.length === 1 ? 'review' : 'reviews') + (hid ? ' · ' + hid + ' hidden' : '');
     };
     const draw = () => {

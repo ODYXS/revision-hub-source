@@ -1931,6 +1931,13 @@ html:has(.stage.phone) .nb svg{width:16px;height:16px}
 .push-ask p{font-size:.88rem}
 .push-ic{width:38px;height:38px}
 
+/* entering a course: the Updates bubble is restyled as the Ask AI bubble of the course pages (same corner, size and look) */
+html.rh .nb.lg.nb-ask{left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));min-height:48px;height:auto;width:auto;padding:12px 20px 12px 16px;border-radius:25px;pointer-events:none}
+html.rh:has(.stage.phone) .nb.lg.nb-ask{left:max(16px,env(safe-area-inset-left,0px));width:auto;height:auto;min-height:48px;padding:12px 20px 12px 16px;border-radius:25px;justify-content:flex-start}
+html.rh:has(.stage.phone) .nb.nb-ask svg{width:var(--ic-lg);height:var(--ic-lg)}
+@media (max-width:600px){html.rh .nb.lg.nb-ask,html.rh:has(.stage.phone) .nb.lg.nb-ask{padding:13px}}
+@media (min-width:701px){html.rh:has(#down):not(:has(.stage.phone)) .nb.lg.nb-ask{border-radius:25px;min-height:48px;height:auto;padding:12px 20px 12px 16px}}
+
 </style>
 <style data-i18n>
 html.i18n-wait body{visibility:hidden}
@@ -2831,7 +2838,7 @@ void main(){
           if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { remember(k.id); return; }
           e.preventDefault();
           if (k.href[0] === '#') { openView(k.href.slice(1)); return; }
-          root.classList.add('rh-leaving'); RH.go(k.href, { course: k.id, delay: reduce ? 0 : 500 });
+          root.classList.add('rh-leaving'); nbToAsk(); RH.go(k.href, { course: k.id, delay: reduce ? 0 : 700 });
         };
       }
       else { b = document.createElement('button'); b.type = 'button'; b.className = 'pill lg'; b.disabled = true; b.textContent = k.soon; b.setAttribute('aria-label', k.course + ', ' + k.soon.toLowerCase()); }
@@ -3017,7 +3024,7 @@ void main(){
   // Enter course: as for Review & Contact, the controls lift away and the room melts; then the course opens
   let leaving = false;
   function leave(k) {
-    leaving = true; stage.inert = true; root.classList.add('rh-leaving');
+    leaving = true; stage.inert = true; root.classList.add('rh-leaving'); nbToAsk();
     melt = { t0: performance.now(), dur: 900, from: dis, to: 1 }; wake();
     RH.go(k.href, { course: k.id, delay: reduce ? 0 : 700 });
   }
@@ -3055,6 +3062,18 @@ void main(){
   $('down').onclick = () => { pushed = true; location.hash = 'reviews'; };
   for (const [id, v] of [['aboutLink', 'about'], ['accountLink', 'account'], ['legalLink', 'legal'], ['patchLink', 'patches']])
     $(id).addEventListener('click', e => { e.preventDefault(); if (e.currentTarget.getAttribute('aria-disabled') !== 'true') openView(v); });
+  // entering a course: the Updates bubble turns into the Ask AI bubble that waits at the same corner on the course page
+  let toAsk = false;
+  function nbToAsk() {
+    const nb = $('notifyBubble'); if (!nb || toAsk || reduce) return; toAsk = true;
+    const box = q => ({ left: q.left + 'px', top: q.top + 'px', width: q.width + 'px', height: q.height + 'px', borderRadius: getComputedStyle(nb).borderRadius });
+    const a = nb.getBoundingClientRect(), r0 = box(a);
+    nb.classList.add('nb-ask'); nb.setAttribute('aria-hidden', 'true'); nb.tabIndex = -1;
+    nb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a8.5 8.5 0 1 1-3.9 16.06L3.6 20.4l1.3-4.2A8.5 8.5 0 0 1 12 3z"/><path d="M9.9 9.4a2.2 2.2 0 1 1 3 2.05c-.55.27-.9.7-.9 1.3v.35M12 15.6h.01"/></svg><span class="nb-lbl">' + shown('Ask AI') + '</span>';
+    const b = nb.getBoundingClientRect(), r1 = box(b);
+    nb.animate([r0, r1], { duration: 620, easing: 'cubic-bezier(.32,.72,0,1)' });
+    for (const c of nb.children) c.animate([{ opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 360, delay: 160, easing: 'ease-out', fill: 'backwards' });
+  }
   $('notifyBubble').addEventListener('click', () => { if (root.dataset.view !== 'patches') openView('patches'); });   // the round bubble at the bottom left: the update screen
   // Legal information: each pill scrolls its section into view (a #hash would close the view)
   const toSection = id => {
@@ -3769,11 +3788,32 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
 .fb-rev.is-hidden{opacity:.55}
 .fb-hid{color:var(--bad,#b3261e)}
 
-.dash-revs-list{display:flex;flex-direction:column;gap:var(--sp-3);max-height:420px;overflow:auto;padding-right:var(--sp-1)}
+.dash-revs-list{min-width:0}
 .dash-rev{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-md);background:var(--sheet,rgba(127,127,127,.08));border:var(--bw) solid var(--rule,rgba(127,127,127,.2))}
 .dash-rev p{margin:0;font-size:.93rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 .dash-rev.is-hidden{opacity:.55}
 #dashRevs[hidden]{display:none}
+
+/* the admin's reviews: an endless carousel (the Macroeconomics chapters' movement) */
+.rv-plain{display:flex;flex-direction:column;gap:var(--sp-3)}
+.rv-wrap{display:flex;flex-direction:column;gap:var(--sp-3)}
+.rv-view{container-type:inline-size;overflow:hidden;touch-action:pan-y;border-radius:var(--r-md);outline:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.rv-view:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
+.rv-track{--g:12px;--cw:calc((100cqw - 2 * var(--g)) / 3);--drag:0px;display:flex;align-items:stretch;gap:var(--g);width:max-content;transform:translateX(calc(50cqw - var(--cw) * 3.5 - var(--g) * 3 + var(--drag)))}
+.rv-track.rv-slide{transition:transform .4s cubic-bezier(.32,.72,0,1)}
+.rv-dragging{cursor:grabbing}
+.rv-track .dash-rev{flex:0 0 var(--cw);min-width:0;box-sizing:border-box;opacity:.55;transform:scale(.94);transition:opacity .4s ease,transform .4s ease;user-select:none}
+.rv-track .dash-rev.rv-mid{opacity:1;transform:none}
+.rv-track .dash-rev.is-hidden{opacity:.35}
+.rv-track .dash-rev.is-hidden.rv-mid{opacity:.6}
+@media (max-width:700px){.rv-track{--cw:78cqw}}
+.rv-dock{display:flex;align-items:center;justify-content:center;gap:var(--sp-4)}
+.rv-count{font-size:.85rem;color:var(--muted);min-width:4.5em;text-align:center;font-variant-numeric:tabular-nums}
+.rv-arrow{width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;cursor:pointer;color:var(--ink);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair)}
+.rv-arrow:hover{background:var(--glass-hi)}
+.rv-arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rv-arrow:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.rv-track.rv-slide,.rv-track .dash-rev{transition:none}}
 </style>
 <script data-fb data-mode="hub" data-course="all">
 (() => {
@@ -3836,7 +3876,7 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
       send.disabled = true; send.textContent = 'Posting…'; err.textContent = '';
       const c = sel ? sel.value : course;
       try {
-        const r = await fetch('/api/reviews', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ stars, text: ta.value, name: nm.value, course: c, website: hp.value }) });
+        const tk = await tok(), r = await fetch('/api/reviews', { method: 'POST', headers: Object.assign({ 'content-type': 'application/json' }, tk ? { authorization: 'Bearer ' + tk } : {}), body: JSON.stringify({ stars, text: ta.value, name: nm.value, course: c, website: hp.value }) });
         const d = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(d.error === 'daily' ? (d.message || 'Too many reviews today. Try again tomorrow.') : r.status === 429 ? 'Too many requests. Wait a minute and try again.' : d.message || 'Could not post your review. Try again.');
         const s = load(); s.reviewed = s.reviewed || {}; s.reviewed[c] = true; save(s);
@@ -3895,17 +3935,69 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
       return el('div', { class: 'fb-adm' }, hide, del);
     };
     const card = (r, cls) => el('article', { class: cls + (r.hidden ? ' is-hidden' : ''), 'aria-hidden': cls === 'fb-rev-copy' ? 'true' : null },
-      el('div', { class: 'fb-rev-top' }, starsView(r.stars), el('b', { text: r.name || (r.named ? 'Student' : 'Anonymous') }), el('span', { class: 'fb-tag', text: SHORT[r.course] || 'Hub' }), r.hidden ? el('span', { class: 'fb-tag fb-hid', text: 'Hidden' }) : null, el('span', { text: when(r.t) })),
+      el('div', { class: 'fb-rev-top' }, starsView(r.stars), el('b', { text: r.name || 'Anonymous' }), el('span', { class: 'fb-tag', text: SHORT[r.course] || 'Hub' }), r.hidden ? el('span', { class: 'fb-tag fb-hid', text: 'Hidden' }) : null, el('span', { text: when(r.t) })),
       r.text ? el('p', { text: r.text, dir: 'auto' }) : null,
       null);
-    // the admin's section on the dashboard (#dashRevs): every review, with Hide / Show and Delete
+    // the admin's section on the dashboard (#dashRevs): every review in an endless carousel, the open one always in the middle
+    // (the same movement as the Macroeconomics chapters: arrows, drag or swipe, a sideways scroll, the arrow keys). Three in
+    // view, one on phones with its neighbours peeking in. A ring of 2R + 1 cards is drawn around the open one and drawn again
+    // after each slide; fewer than three reviews sit in a plain list.
+    const RING = 3; let revAt = 0;
+    const revCard = r => el('article', { class: 'dash-rev' + (r.hidden ? ' is-hidden' : '') },
+      el('div', { class: 'fb-rev-top' }, starsView(r.stars), el('b', { text: r.name || 'Anonymous' }), el('span', { class: 'fb-tag', text: SHORT[r.course] || 'Hub' }), r.hidden ? el('span', { class: 'fb-tag fb-hid', text: 'Hidden' }) : null, el('span', { text: when(r.t) })),
+      r.text ? el('p', { text: r.text, dir: 'auto' }) : null, adminBar(r));
+    function carousel(list) {
+      const n = list.length; revAt = ((revAt % n) + n) % n;
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const track = el('div', { class: 'rv-track' }, Array.from({ length: 2 * RING + 1 }, (_, k) => {
+        const c = revCard(list[((revAt + k - RING) % n + n) % n]);
+        if (Math.abs(k - RING) > 1) c.setAttribute('inert', '');
+        c.classList.toggle('rv-mid', k === RING);
+        c.addEventListener('click', e => { if (k !== RING && !e.target.closest('button')) slide(k - RING); });
+        return c;
+      }));
+      const view = el('div', { class: 'rv-view', role: 'group', 'aria-label': 'Reviews', tabindex: '0' }, track);
+      const step = () => track.children[RING].offsetWidth + 12;
+      function slide(d) {
+        d = Math.max(1 - RING, Math.min(RING - 1, d));
+        if (!d) { track.classList.add('rv-slide'); track.style.setProperty('--drag', '0px'); return; }
+        const done = () => { revAt = ((revAt + d) % n + n) % n; adminList(); };
+        if (calm) { done(); return; }
+        track.classList.add('rv-slide'); track.style.setProperty('--drag', (-d * step()) + 'px');
+        let fin = false; const once = () => { if (fin) return; fin = true; done(); };
+        track.addEventListener('transitionend', e => { if (e.target === track) once(); }); setTimeout(once, 600);
+      }
+      let drag = null, dragged = false, wheelLast = 0, armed = true;
+      view.addEventListener('pointerdown', e => { if (e.button === 0 && !e.target.closest('button')) drag = { x: e.clientX, y: e.clientY, id: e.pointerId, moved: false, v: 0, lx: e.clientX, lt: performance.now() }; });
+      view.addEventListener('pointermove', e => {
+        if (!drag) return; const dx = e.clientX - drag.x;
+        if (!drag.moved) { if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(e.clientY - drag.y)) return; drag.moved = true; view.setPointerCapture(drag.id); view.classList.add('rv-dragging'); track.classList.remove('rv-slide'); }
+        const now = performance.now(); drag.v = (e.clientX - drag.lx) / Math.max(now - drag.lt, 1); drag.lx = e.clientX; drag.lt = now;
+        const lim = (RING - 1) * step(); track.style.setProperty('--drag', Math.max(-lim, Math.min(lim, dx)) + 'px');
+      });
+      const end = () => {
+        const d = drag; drag = null; if (!d || !d.moved) return;
+        dragged = true; setTimeout(() => { dragged = false; }, 0); view.classList.remove('rv-dragging');
+        const v = performance.now() - d.lt > 90 ? 0 : d.v;
+        slide(-Math.round((parseFloat(track.style.getPropertyValue('--drag')) || 0) / step() + Math.max(-1, Math.min(1, v * 0.35))));
+      };
+      view.addEventListener('pointerup', end); view.addEventListener('pointercancel', end);
+      view.addEventListener('click', e => { if (dragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+      view.addEventListener('wheel', e => {
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault();
+        const now = performance.now(); if (now - wheelLast > 220) armed = true; wheelLast = now;
+        if (armed && Math.abs(e.deltaX) > 6) { armed = false; slide(Math.sign(e.deltaX)); }
+      }, { passive: false });
+      view.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d && !e.target.closest('button')) { e.preventDefault(); slide(d); } });
+      const arrow = (d, label, path) => el('button', { class: 'rv-arrow', type: 'button', 'aria-label': label, onclick: () => slide(d) },
+        (() => { const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); p.setAttribute('d', path); svg.append(p); return svg; })());
+      return el('div', { class: 'rv-wrap' }, view, el('div', { class: 'rv-dock' }, arrow(-1, 'Previous review', 'M15 5l-7 7 7 7'), el('span', { class: 'rv-count', text: (revAt + 1) + ' / ' + n }), arrow(1, 'Next review', 'M9 5l7 7-7 7')));
+    }
     const adminList = () => {
       const box = document.getElementById('dashRevs'); if (!box) return;
       const on = !!(DATA && DATA.admin); box.hidden = !on; if (!on) return;
-      const list = DATA.reviews, hid = list.filter(r => r.hidden).length;
-      put(box.querySelector('.dash-revs-list'), list.length ? list.map(r => el('article', { class: 'dash-rev' + (r.hidden ? ' is-hidden' : '') },
-        el('div', { class: 'fb-rev-top' }, starsView(r.stars), el('b', { text: r.name || 'Anonymous' }), el('span', { class: 'fb-tag', text: SHORT[r.course] || 'Hub' }), r.hidden ? el('span', { class: 'fb-tag fb-hid', text: 'Hidden' }) : null, el('span', { text: when(r.t) })),
-        r.text ? el('p', { text: r.text, dir: 'auto' }) : null, adminBar(r))) : el('p', { class: 'dash-sub', text: 'No reviews yet.' }));
+      const list = DATA.reviews, hid = list.filter(r => r.hidden).length, host = box.querySelector('.dash-revs-list');
+      put(host, !list.length ? el('p', { class: 'dash-sub', text: 'No reviews yet.' }) : list.length < 3 ? el('div', { class: 'rv-plain' }, list.map(revCard)) : carousel(list));
       box.querySelector('.dash-revs-n').textContent = list.length + ' ' + (list.length === 1 ? 'review' : 'reviews') + (hid ? ' · ' + hid + ' hidden' : '');
     };
     const draw = () => {

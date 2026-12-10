@@ -600,3 +600,10 @@ html:has(.stage.phone) .nb svg{width:16px;height:16px}
 .push-b{padding:6px var(--sp-2);font-size:.86rem;min-height:40px}
 .push-ask p{font-size:.88rem}
 .push-ic{width:38px;height:38px}
+
+/* entering a course: the Updates bubble is restyled as the Ask AI bubble of the course pages (same corner, size and look) */
+html.rh .nb.lg.nb-ask{left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));min-height:48px;height:auto;width:auto;padding:12px 20px 12px 16px;border-radius:25px;pointer-events:none}
+html.rh:has(.stage.phone) .nb.lg.nb-ask{left:max(16px,env(safe-area-inset-left,0px));width:auto;height:auto;min-height:48px;padding:12px 20px 12px 16px;border-radius:25px;justify-content:flex-start}
+html.rh:has(.stage.phone) .nb.nb-ask svg{width:var(--ic-lg);height:var(--ic-lg)}
+@media (max-width:600px){html.rh .nb.lg.nb-ask,html.rh:has(.stage.phone) .nb.lg.nb-ask{padding:13px}}
+@media (min-width:701px){html.rh:has(#down):not(:has(.stage.phone)) .nb.lg.nb-ask{border-radius:25px;min-height:48px;height:auto;padding:12px 20px 12px 16px}}

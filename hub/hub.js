@@ -369,7 +369,7 @@ void main(){
           if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { remember(k.id); return; }
           e.preventDefault();
           if (k.href[0] === '#') { openView(k.href.slice(1)); return; }
-          root.classList.add('rh-leaving'); RH.go(k.href, { course: k.id, delay: reduce ? 0 : 500 });
+          root.classList.add('rh-leaving'); nbToAsk(); RH.go(k.href, { course: k.id, delay: reduce ? 0 : 700 });
         };
       }
       else { b = document.createElement('button'); b.type = 'button'; b.className = 'pill lg'; b.disabled = true; b.textContent = k.soon; b.setAttribute('aria-label', k.course + ', ' + k.soon.toLowerCase()); }
@@ -555,7 +555,7 @@ void main(){
   // Enter course: as for Review & Contact, the controls lift away and the room melts; then the course opens
   let leaving = false;
   function leave(k) {
-    leaving = true; stage.inert = true; root.classList.add('rh-leaving');
+    leaving = true; stage.inert = true; root.classList.add('rh-leaving'); nbToAsk();
     melt = { t0: performance.now(), dur: 900, from: dis, to: 1 }; wake();
     RH.go(k.href, { course: k.id, delay: reduce ? 0 : 700 });
   }
@@ -593,6 +593,18 @@ void main(){
   $('down').onclick = () => { pushed = true; location.hash = 'reviews'; };
   for (const [id, v] of [['aboutLink', 'about'], ['accountLink', 'account'], ['legalLink', 'legal'], ['patchLink', 'patches']])
     $(id).addEventListener('click', e => { e.preventDefault(); if (e.currentTarget.getAttribute('aria-disabled') !== 'true') openView(v); });
+  // entering a course: the Updates bubble turns into the Ask AI bubble that waits at the same corner on the course page
+  let toAsk = false;
+  function nbToAsk() {
+    const nb = $('notifyBubble'); if (!nb || toAsk || reduce) return; toAsk = true;
+    const box = q => ({ left: q.left + 'px', top: q.top + 'px', width: q.width + 'px', height: q.height + 'px', borderRadius: getComputedStyle(nb).borderRadius });
+    const a = nb.getBoundingClientRect(), r0 = box(a);
+    nb.classList.add('nb-ask'); nb.setAttribute('aria-hidden', 'true'); nb.tabIndex = -1;
+    nb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a8.5 8.5 0 1 1-3.9 16.06L3.6 20.4l1.3-4.2A8.5 8.5 0 0 1 12 3z"/><path d="M9.9 9.4a2.2 2.2 0 1 1 3 2.05c-.55.27-.9.7-.9 1.3v.35M12 15.6h.01"/></svg><span class="nb-lbl">' + shown('Ask AI') + '</span>';
+    const b = nb.getBoundingClientRect(), r1 = box(b);
+    nb.animate([r0, r1], { duration: 620, easing: 'cubic-bezier(.32,.72,0,1)' });
+    for (const c of nb.children) c.animate([{ opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 360, delay: 160, easing: 'ease-out', fill: 'backwards' });
+  }
   $('notifyBubble').addEventListener('click', () => { if (root.dataset.view !== 'patches') openView('patches'); });   // the round bubble at the bottom left: the update screen
   // Legal information: each pill scrolls its section into view (a #hash would close the view)
   const toSection = id => {

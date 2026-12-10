@@ -396,6 +396,8 @@ Patch notes are their own view, `#patches` (a `section.more` in `hub_template.ht
 
 A new big update can be pushed to visitors who said yes. `hub/sw.js` (the service worker, copied to `/sw.js`) shows the notification; the push itself is empty and the words come from `GET /api/push?latest`. `acct/push.mjs` (`/api/push`, wrapped in `host/cloudflare/api/push.mjs`, D1 tables `push` and `pushmsg`) stores subscriptions and sends them with VAPID (the public key is `VAPID_PUBLIC` in `build_site.py`, the private JWK is the Cloudflare secret `VAPID_PRIVATE`; sending needs both and `STATS_ADMIN_EMAIL`). Visitors opt in through a pop-up on the hub's main screen (6 s in, once; the answer is kept in `rh-push-v1`, in localStorage only when the cookie choice allows it, else for the visit) or the button in Patch notes. The admin sends from the dashboard's Notify users card (batches of 40, because of the free plan's 50 outgoing requests). Subscriptions to hosts other than the browsers' push services are refused. Keep Legal's Notifications line true.
 
+The hub's round **Updates** bubble (`#notifyBubble`, bottom left, opens Patch notes) turns into the Ask AI bubble when a course is entered (`nbToAsk` in `hub/hub.js`, class `nb-ask` in `hub/hub.css`): it is restyled to the course pages' `.ask-fab` (same corner, size and look) and animated from its old box to the new one, so the Ask AI bubble that appears on the course page sits exactly where it ended. Keep the two bubbles' size and corner in step.
+
 ## Legal information: a notice for AI copiers
 
 Legal information holds a block that people never see (`.ai-note` in `hub_template.html`, styled in `hub/hub.css`): `aria-hidden`, `data-nosnippet`,

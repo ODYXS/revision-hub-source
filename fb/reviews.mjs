@@ -78,7 +78,9 @@ export async function reviews(req, env, store) {
     if (!/^[\p{L}\p{M} .'’-]*$/u.test(name)) name = '';
     const rec = { id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8), t: Date.now(), stars, text, name, course };
     try { await store.add(rec); } catch (e) { return fail(500, 'storage', 'Your review could not be saved. Try again in a moment.'); }
-    return json(201, { review: pub(rec) });
+    const out = pub(rec);
+    if (!(await viewer(req, env)).user) { if (out.name) out.named = true; out.name = ''; }   // the name is stored, but only a logged-in visitor gets it back
+    return json(201, { review: out });
   }
 
   if (req.method === 'DELETE' || req.method === 'PATCH') {
