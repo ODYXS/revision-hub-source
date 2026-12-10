@@ -1855,10 +1855,11 @@ body.fx-wide .wrap{max-width:1360px}
 .fx-rows{display:flex;flex-direction:column;gap:var(--sp-2)}
 .fx-row,.fx-tot{display:grid;grid-template-columns:minmax(0,1fr) 8em 8em 36px;gap:var(--sp-2);align-items:center}
 .fx-row select{width:100%;min-width:0}
+.fx-row .fxcb{position:relative;min-width:0}
 .fx-row input{width:100%;min-width:0;font-family:var(--f-mono);text-align:right}
 .fx-row.hdr{font-size:.8rem;font-weight:700;color:var(--muted)}
 .fx-row.hdr span:nth-child(2),.fx-row.hdr span:nth-child(3){text-align:right}
-.fx-row.err select,.fx-row.err input{border-color:var(--bad);background:var(--bad-soft)}
+.fx-row.err select,.fx-row.err input,.fx-row.err .fxcb-in{border-color:var(--bad);background:var(--bad-soft)}
 .fx-tot{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:.9rem;text-align:right;border-top:var(--bw-strong) double var(--ink);padding-top:6px;color:var(--muted)}
 .fx-tot span:first-child{text-align:left;font-family:var(--f-body);font-weight:700}
 .fx-tot .ok{color:var(--good);font-weight:600} .fx-tot .no{color:var(--bad);font-weight:600}
@@ -1880,7 +1881,7 @@ body.fx-wide .wrap{max-width:1360px}
 .fx-final{box-shadow:inset 0 0 0 2px var(--accent),var(--card-shadow)}
 @container (max-width:560px){
   .fx-row,.fx-tot{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px}
-  .fx-row select{grid-column:1 / -1}
+  .fx-row select,.fx-row .fxcb{grid-column:1 / -1}
   .fx-row.hdr{display:none} .fx-tot span:first-child{display:none}
   .fx-row{padding-bottom:8px;border-bottom:1px dashed var(--rule)}
   .fx-frow{grid-template-columns:minmax(0,1fr) 8.5em}
@@ -1987,6 +1988,23 @@ main#app{min-height:62vh}
 .exam-intro .mcq-start{align-items:center}
 .exam-rules{list-style:none;padding:0;margin:0;text-align:center;display:flex;flex-direction:column;gap:var(--sp-2)}
 .exam-past{width:min(760px,100%)}
+/* (11 December 2026) the account picker: a field you can type in and a drop-down in one, the list like the Listen speed menu */
+.fx-row .fxcb-in{font-family:inherit;text-align:left;padding-right:44px;text-overflow:ellipsis}
+.fxcb-btn{position:absolute;top:50%;right:6px;transform:translateY(-50%);width:28px;height:28px;border:0;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);background:color-mix(in oklab, var(--accent) 16%, transparent);transition:background-color var(--dur-2) var(--ease)}
+.fxcb-btn:hover{background:color-mix(in oklab, var(--accent) 26%, transparent)}
+.fxcb-btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--dur-2) var(--ease)}
+.fxcb.open .fxcb-btn svg{transform:rotate(180deg)}
+.fxcb-list{position:absolute;top:calc(100% + var(--sp-2));left:0;right:0;z-index:30;margin:0;padding:var(--sp-1);list-style:none;max-height:min(320px,46vh);overflow:auto;overscroll-behavior:contain;border-radius:var(--r-lg);background:var(--solid);color:var(--ink);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair), var(--shadow-2)}
+.fxcb-list[hidden]{display:none}
+.fxcb-grp{padding:8px 12px 4px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fxcb-opt{min-height:36px;display:flex;align-items:center;padding:6px 12px;border-radius:var(--r-pill);cursor:pointer;font:600 .88rem var(--f-display)}
+.fxcb-opt:hover,.fxcb-opt.on{background:var(--glass-hi)}
+.fxcb-opt[aria-selected="true"]{background:var(--accent-fill);color:#fff}
+.fxcb-none{padding:10px 12px;font-size:.88rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.fxcb-btn,.fxcb-btn svg{transition:none}}
+/* the picker list scrolls inside rounded corners: the scrollbar track stops short of them, like the case sheet */
+.fxcb-list::-webkit-scrollbar-track{margin:14px 0}
+.fxcb-list{scrollbar-gutter:stable}
 </style>
 
 <style data-i18n>
@@ -2003,7 +2021,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="2224b5a58da9" data-parts="core,fa">
+<script data-i18n data-ver="b47c7aabed5c" data-parts="core,fa">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -3807,10 +3825,74 @@ const FX_GROUPS = [
 const fxClose = (a, b) => Math.abs(a - b) <= 0.02;
 const fxTime = s => { s = Math.floor(s || 0); const m = Math.floor(s / 60); return `${m}:${String(s % 60).padStart(2, '0')}`; };
 const fxPhone = () => window.matchMedia('(max-width: 979px)').matches;
+/* The account picker (11 December 2026): one box that is both a drop-down (the chevron, grouped like the old list) and a
+   search field (type "Inpu" and Input VAT is offered). Same contract as the select it replaced: .value is the English
+   account name or '', a 'change' event fires when it changes, .focus() goes to the field. Matches the shown (French) name too. */
 function fxSelect(v) {
-  const sel = h('select', { 'aria-label': 'Account' }, h('option', { value: '', text: 'Account…' }),
-    FX_GROUPS.map(([g, list]) => h('optgroup', { label: g }, list.map(a => h('option', { value: a, text: a })))));
-  sel.value = v || ''; return sel;
+  const T = s => (window.uiT ? window.uiT(s) : s), norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+  const all = FX_GROUPS.flatMap(([g, list]) => list.map(a => ({ g, a })));
+  let value = '', open = false, act = -1, shown = [];
+  const input = h('input', { type: 'text', class: 'fxcb-in', role: 'combobox', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Account', 'aria-autocomplete': 'list', 'aria-expanded': 'false', placeholder: T('Account…') });
+  const chev = h('button', { type: 'button', class: 'fxcb-btn', tabindex: '-1', 'aria-label': 'Show the accounts' });
+  chev.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  const list = h('ul', { class: 'fxcb-list', role: 'listbox', 'aria-label': 'Account' });
+  const box = h('div', { class: 'fxcb' }, input, chev, list);
+  list.hidden = true;
+  const find = t => { const n = norm(t); return n ? all.find(x => norm(x.a) === n || norm(T(x.a)) === n) : null; };
+  const setValue = a => { if (a === value) return; value = a; box.dispatchEvent(new Event('change')); };
+  function matches() {
+    const n = norm(input.value), full = !n || (value && norm(T(value)) === n);   // untouched, or still showing the chosen one: offer them all
+    if (full) return all;
+    const hit = x => { const e = norm(x.a), f = norm(T(x.a)); return e.includes(n) || f.includes(n); };
+    const first = x => norm(x.a).startsWith(n) || norm(T(x.a)).startsWith(n);
+    const m = all.filter(hit); return [...m.filter(first), ...m.filter(x => !first(x))];
+  }
+  function paint() {
+    shown = matches(); list.replaceChildren();
+    if (!shown.length) { list.append(h('li', { class: 'fxcb-none', role: 'presentation', text: 'No account found' })); act = -1; return; }
+    const grouped = shown.length === all.length; let g = '';
+    shown.forEach((x, i) => {
+      if (grouped && x.g !== g) { g = x.g; list.append(h('li', { class: 'fxcb-grp', role: 'presentation', text: g })); }
+      const li = h('li', { class: 'fxcb-opt', role: 'option', 'aria-selected': String(x.a === value), text: x.a });
+      li.dataset.i = String(i);
+      li.addEventListener('mousedown', e => e.preventDefault());   // keep the focus in the field
+      li.addEventListener('click', () => pick(x.a));
+      list.append(li);
+    });
+    if (act < 0 || act >= shown.length) act = Math.max(0, shown.findIndex(x => x.a === value));
+    mark();
+  }
+  function mark() {
+    list.querySelectorAll('.fxcb-opt').forEach(li => { const on = Number(li.dataset.i) === act; li.classList.toggle('on', on); if (on) li.scrollIntoView({ block: 'nearest' }); });
+  }
+  function show(on) {
+    if (on === open) { if (on) paint(); return; }
+    open = on; list.hidden = !on; input.setAttribute('aria-expanded', String(on)); box.classList.toggle('open', on);
+    if (on) { act = -1; paint(); }
+  }
+  function pick(a) { setValue(a); input.value = T(a); show(false); }
+  function settle() {   // leaving the field: an exact name sticks, anything else goes back to the chosen account
+    const f = find(input.value);
+    if (f) { setValue(f.a); input.value = T(f.a); } else { input.value = value ? T(value) : ''; if (!input.value) setValue(''); }
+  }
+  input.addEventListener('focus', () => { input.select(); });
+  input.addEventListener('click', () => show(true));
+  input.addEventListener('input', () => { const f = find(input.value); setValue(f ? f.a : ''); act = -1; show(true); paint(); });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault(); if (!open) { show(true); return; }
+      act = Math.min(shown.length - 1, Math.max(0, act + (e.key === 'ArrowDown' ? 1 : -1))); mark();
+    } else if (e.key === 'Enter') {
+      if (open && shown[act]) { e.preventDefault(); pick(shown[act].a); }
+    } else if (e.key === 'Escape') { if (open) { e.preventDefault(); input.value = value ? T(value) : ''; show(false); } }
+  });
+  input.addEventListener('blur', () => { settle(); show(false); });
+  chev.addEventListener('mousedown', e => e.preventDefault());
+  chev.addEventListener('click', () => { if (open) show(false); else { input.focus(); show(true); } });
+  Object.defineProperty(box, 'value', { get: () => value, set: a => { value = all.some(x => x.a === a) ? a : ''; input.value = value ? T(value) : ''; } });
+  box.focus = o => input.focus(o);
+  box.value = v || '';
+  return box;
 }
 function fxState(id) { S.fx = S.fx || {}; return S.fx[id] = S.fx[id] || { ans: {}, st: {}, sec: 0 }; }
 function fxParse(rows) {
@@ -4099,7 +4181,7 @@ VIEWS.full = function () {
       el.append(head, txt, rowsBox, tot,
         h('p', { class: 'fx-nonenote', text: 'Your answer: this event needs no journal entry.' }),
         h('div', { class: 'row fx-acts' },
-          h('button', { class: 'btn small fx-add', type: 'button', onclick: () => { a.rows.push(['', '', '']); addRow(a.rows[a.rows.length - 1]); changed(); rowEls[rowEls.length - 1].row.querySelector('select').focus(); } }, '+ Add a line'),
+          h('button', { class: 'btn small fx-add', type: 'button', onclick: () => { a.rows.push(['', '', '']); addRow(a.rows[a.rows.length - 1]); changed(); rowEls[rowEls.length - 1].row.querySelector('.fxcb-in').focus(); } }, '+ Add a line'),
           noneBtn, h('span', { class: 'grow' }),
           h('button', { class: 'btn ghost small', type: 'button', onclick: () => submit(true) }, 'Skip · show answer'),
           h('button', { class: 'btn primary', type: 'button', onclick: () => submit(false) }, 'Submit')),

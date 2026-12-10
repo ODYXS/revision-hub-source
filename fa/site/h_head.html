@@ -407,10 +407,11 @@ body.fx-wide .wrap{max-width:1360px}
 .fx-rows{display:flex;flex-direction:column;gap:var(--sp-2)}
 .fx-row,.fx-tot{display:grid;grid-template-columns:minmax(0,1fr) 8em 8em 36px;gap:var(--sp-2);align-items:center}
 .fx-row select{width:100%;min-width:0}
+.fx-row .fxcb{position:relative;min-width:0}
 .fx-row input{width:100%;min-width:0;font-family:var(--f-mono);text-align:right}
 .fx-row.hdr{font-size:.8rem;font-weight:700;color:var(--muted)}
 .fx-row.hdr span:nth-child(2),.fx-row.hdr span:nth-child(3){text-align:right}
-.fx-row.err select,.fx-row.err input{border-color:var(--bad);background:var(--bad-soft)}
+.fx-row.err select,.fx-row.err input,.fx-row.err .fxcb-in{border-color:var(--bad);background:var(--bad-soft)}
 .fx-tot{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:.9rem;text-align:right;border-top:var(--bw-strong) double var(--ink);padding-top:6px;color:var(--muted)}
 .fx-tot span:first-child{text-align:left;font-family:var(--f-body);font-weight:700}
 .fx-tot .ok{color:var(--good);font-weight:600} .fx-tot .no{color:var(--bad);font-weight:600}
@@ -432,7 +433,7 @@ body.fx-wide .wrap{max-width:1360px}
 .fx-final{box-shadow:inset 0 0 0 2px var(--accent),var(--card-shadow)}
 @container (max-width:560px){
   .fx-row,.fx-tot{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px}
-  .fx-row select{grid-column:1 / -1}
+  .fx-row select,.fx-row .fxcb{grid-column:1 / -1}
   .fx-row.hdr{display:none} .fx-tot span:first-child{display:none}
   .fx-row{padding-bottom:8px;border-bottom:1px dashed var(--rule)}
   .fx-frow{grid-template-columns:minmax(0,1fr) 8.5em}
@@ -539,6 +540,23 @@ main#app{min-height:62vh}
 .exam-intro .mcq-start{align-items:center}
 .exam-rules{list-style:none;padding:0;margin:0;text-align:center;display:flex;flex-direction:column;gap:var(--sp-2)}
 .exam-past{width:min(760px,100%)}
+/* (11 December 2026) the account picker: a field you can type in and a drop-down in one, the list like the Listen speed menu */
+.fx-row .fxcb-in{font-family:inherit;text-align:left;padding-right:44px;text-overflow:ellipsis}
+.fxcb-btn{position:absolute;top:50%;right:6px;transform:translateY(-50%);width:28px;height:28px;border:0;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);background:color-mix(in oklab, var(--accent) 16%, transparent);transition:background-color var(--dur-2) var(--ease)}
+.fxcb-btn:hover{background:color-mix(in oklab, var(--accent) 26%, transparent)}
+.fxcb-btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--dur-2) var(--ease)}
+.fxcb.open .fxcb-btn svg{transform:rotate(180deg)}
+.fxcb-list{position:absolute;top:calc(100% + var(--sp-2));left:0;right:0;z-index:30;margin:0;padding:var(--sp-1);list-style:none;max-height:min(320px,46vh);overflow:auto;overscroll-behavior:contain;border-radius:var(--r-lg);background:var(--solid);color:var(--ink);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair), var(--shadow-2)}
+.fxcb-list[hidden]{display:none}
+.fxcb-grp{padding:8px 12px 4px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fxcb-opt{min-height:36px;display:flex;align-items:center;padding:6px 12px;border-radius:var(--r-pill);cursor:pointer;font:600 .88rem var(--f-display)}
+.fxcb-opt:hover,.fxcb-opt.on{background:var(--glass-hi)}
+.fxcb-opt[aria-selected="true"]{background:var(--accent-fill);color:#fff}
+.fxcb-none{padding:10px 12px;font-size:.88rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.fxcb-btn,.fxcb-btn svg{transition:none}}
+/* the picker list scrolls inside rounded corners: the scrollbar track stops short of them, like the case sheet */
+.fxcb-list::-webkit-scrollbar-track{margin:14px 0}
+.fxcb-list{scrollbar-gutter:stable}
 </style>
 
 <header class="top">

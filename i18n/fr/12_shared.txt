@@ -114,3 +114,5 @@ The course in chapters, in the order you need them. Slide with the arrows or a s
 Answer in your own words. An AI grades the key ideas, out of 10.||Réponds avec tes mots. Une IA note les idées clés, sur 10.
 Mixed questions from the course, on one page.||Des questions du cours mélangées, sur une seule page.
 Learn each chapter, practise with MCQs, then sit the final exam.||Étudie chaque chapitre, entraîne-toi avec les QCM, puis passe l'examen final.
+No account found||Aucun compte trouvé
+Show the accounts||Afficher les comptes

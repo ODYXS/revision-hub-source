@@ -10,10 +10,74 @@ const FX_GROUPS = [
 const fxClose = (a, b) => Math.abs(a - b) <= 0.02;
 const fxTime = s => { s = Math.floor(s || 0); const m = Math.floor(s / 60); return `${m}:${String(s % 60).padStart(2, '0')}`; };
 const fxPhone = () => window.matchMedia('(max-width: 979px)').matches;
+/* The account picker (11 December 2026): one box that is both a drop-down (the chevron, grouped like the old list) and a
+   search field (type "Inpu" and Input VAT is offered). Same contract as the select it replaced: .value is the English
+   account name or '', a 'change' event fires when it changes, .focus() goes to the field. Matches the shown (French) name too. */
 function fxSelect(v) {
-  const sel = h('select', { 'aria-label': 'Account' }, h('option', { value: '', text: 'Account…' }),
-    FX_GROUPS.map(([g, list]) => h('optgroup', { label: g }, list.map(a => h('option', { value: a, text: a })))));
-  sel.value = v || ''; return sel;
+  const T = s => (window.uiT ? window.uiT(s) : s), norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+  const all = FX_GROUPS.flatMap(([g, list]) => list.map(a => ({ g, a })));
+  let value = '', open = false, act = -1, shown = [];
+  const input = h('input', { type: 'text', class: 'fxcb-in', role: 'combobox', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Account', 'aria-autocomplete': 'list', 'aria-expanded': 'false', placeholder: T('Account…') });
+  const chev = h('button', { type: 'button', class: 'fxcb-btn', tabindex: '-1', 'aria-label': 'Show the accounts' });
+  chev.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  const list = h('ul', { class: 'fxcb-list', role: 'listbox', 'aria-label': 'Account' });
+  const box = h('div', { class: 'fxcb' }, input, chev, list);
+  list.hidden = true;
+  const find = t => { const n = norm(t); return n ? all.find(x => norm(x.a) === n || norm(T(x.a)) === n) : null; };
+  const setValue = a => { if (a === value) return; value = a; box.dispatchEvent(new Event('change')); };
+  function matches() {
+    const n = norm(input.value), full = !n || (value && norm(T(value)) === n);   // untouched, or still showing the chosen one: offer them all
+    if (full) return all;
+    const hit = x => { const e = norm(x.a), f = norm(T(x.a)); return e.includes(n) || f.includes(n); };
+    const first = x => norm(x.a).startsWith(n) || norm(T(x.a)).startsWith(n);
+    const m = all.filter(hit); return [...m.filter(first), ...m.filter(x => !first(x))];
+  }
+  function paint() {
+    shown = matches(); list.replaceChildren();
+    if (!shown.length) { list.append(h('li', { class: 'fxcb-none', role: 'presentation', text: 'No account found' })); act = -1; return; }
+    const grouped = shown.length === all.length; let g = '';
+    shown.forEach((x, i) => {
+      if (grouped && x.g !== g) { g = x.g; list.append(h('li', { class: 'fxcb-grp', role: 'presentation', text: g })); }
+      const li = h('li', { class: 'fxcb-opt', role: 'option', 'aria-selected': String(x.a === value), text: x.a });
+      li.dataset.i = String(i);
+      li.addEventListener('mousedown', e => e.preventDefault());   // keep the focus in the field
+      li.addEventListener('click', () => pick(x.a));
+      list.append(li);
+    });
+    if (act < 0 || act >= shown.length) act = Math.max(0, shown.findIndex(x => x.a === value));
+    mark();
+  }
+  function mark() {
+    list.querySelectorAll('.fxcb-opt').forEach(li => { const on = Number(li.dataset.i) === act; li.classList.toggle('on', on); if (on) li.scrollIntoView({ block: 'nearest' }); });
+  }
+  function show(on) {
+    if (on === open) { if (on) paint(); return; }
+    open = on; list.hidden = !on; input.setAttribute('aria-expanded', String(on)); box.classList.toggle('open', on);
+    if (on) { act = -1; paint(); }
+  }
+  function pick(a) { setValue(a); input.value = T(a); show(false); }
+  function settle() {   // leaving the field: an exact name sticks, anything else goes back to the chosen account
+    const f = find(input.value);
+    if (f) { setValue(f.a); input.value = T(f.a); } else { input.value = value ? T(value) : ''; if (!input.value) setValue(''); }
+  }
+  input.addEventListener('focus', () => { input.select(); });
+  input.addEventListener('click', () => show(true));
+  input.addEventListener('input', () => { const f = find(input.value); setValue(f ? f.a : ''); act = -1; show(true); paint(); });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault(); if (!open) { show(true); return; }
+      act = Math.min(shown.length - 1, Math.max(0, act + (e.key === 'ArrowDown' ? 1 : -1))); mark();
+    } else if (e.key === 'Enter') {
+      if (open && shown[act]) { e.preventDefault(); pick(shown[act].a); }
+    } else if (e.key === 'Escape') { if (open) { e.preventDefault(); input.value = value ? T(value) : ''; show(false); } }
+  });
+  input.addEventListener('blur', () => { settle(); show(false); });
+  chev.addEventListener('mousedown', e => e.preventDefault());
+  chev.addEventListener('click', () => { if (open) show(false); else { input.focus(); show(true); } });
+  Object.defineProperty(box, 'value', { get: () => value, set: a => { value = all.some(x => x.a === a) ? a : ''; input.value = value ? T(value) : ''; } });
+  box.focus = o => input.focus(o);
+  box.value = v || '';
+  return box;
 }
 function fxState(id) { S.fx = S.fx || {}; return S.fx[id] = S.fx[id] || { ans: {}, st: {}, sec: 0 }; }
 function fxParse(rows) {
@@ -302,7 +366,7 @@ VIEWS.full = function () {
       el.append(head, txt, rowsBox, tot,
         h('p', { class: 'fx-nonenote', text: 'Your answer: this event needs no journal entry.' }),
         h('div', { class: 'row fx-acts' },
-          h('button', { class: 'btn small fx-add', type: 'button', onclick: () => { a.rows.push(['', '', '']); addRow(a.rows[a.rows.length - 1]); changed(); rowEls[rowEls.length - 1].row.querySelector('select').focus(); } }, '+ Add a line'),
+          h('button', { class: 'btn small fx-add', type: 'button', onclick: () => { a.rows.push(['', '', '']); addRow(a.rows[a.rows.length - 1]); changed(); rowEls[rowEls.length - 1].row.querySelector('.fxcb-in').focus(); } }, '+ Add a line'),
           noneBtn, h('span', { class: 'grow' }),
           h('button', { class: 'btn ghost small', type: 'button', onclick: () => submit(true) }, 'Skip · show answer'),
           h('button', { class: 'btn primary', type: 'button', onclick: () => submit(false) }, 'Submit')),
