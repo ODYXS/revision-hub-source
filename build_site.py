@@ -224,6 +224,8 @@ def build():
         # it starts no Cloudflare deploy; a changed dictionary gets a new version, which browsers fetch again
         global I18N_VER; I18N_VER = hashlib.sha1(''.join(dicts).encode('utf-8')).hexdigest()[:12]
     shutil.copy(ROOT / 'fb' / 'reviews-admin.html', PUB / 'reviews-admin.html')
+    shutil.copy(ROOT / 'hub' / 'manifest.webmanifest', PUB / 'manifest.webmanifest')   # the web app manifest: Chrome offers Install app
+    shutil.copytree(ROOT / 'hub' / 'icons', PUB / 'icons')
     shutil.copy(ROOT / 'hub' / 'sw.js', PUB / 'sw.js')   # the service worker that shows a push notification (hub/hub.js registers it on opt-in)
     (PUB / 'intro').mkdir(); shutil.copy(ROOT / 'hub' / 'intro' / 'revision-hub-intro.mp4', PUB / 'intro' / 'revision-hub-intro.mp4')   # the hub's opening video (hub/intro.js)
     if (ROOT / 'course-audio').is_dir(): shutil.copytree(ROOT / 'course-audio', PUB / 'audio')   # the spoken Learn chapters (Listen bar; made with tools/voice/)
@@ -246,6 +248,7 @@ def build():
         meta = ('<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
                 f'<meta name="description" content="{desc}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">'
                 f'<link rel="icon" href="{icon(color, letter)}">'
+                '<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">'
                 '<style>@media (max-width:400px){#themeBtn{font-size:0!important;padding:5px 9px!important;line-height:1}#themeBtn::before{content:"\\25D0";font-size:.95rem}}</style>')
         page = '<!doctype html>\n' + html_tag(out) + '\n<head>\n' + meta + base_block(out) + analytics() + '\n' + headpart + i18n_block(out) + '</head>\n<body>\n' + body + '<script data-site>\n' + code + '</script>\n' + (ask_block(out) + fb_block('site', ASK[out][0]) if out in ASK else '') + END + '</body>\n</html>\n'
         (PUB / out).write_text(page, encoding='utf-8', newline='\n')

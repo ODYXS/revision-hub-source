@@ -398,6 +398,10 @@ A new big update can be pushed to visitors who said yes. `hub/sw.js` (the servic
 
 The hub's round **Updates** bubble (`#notifyBubble`, bottom left, opens Patch notes) turns into the Ask AI bubble when a course is entered (`nbToAsk` in `hub/hub.js`, class `nb-ask` in `hub/hub.css`): it is restyled to the course pages' `.ask-fab` (same corner, size and look) and animated from its old box to the new one, so the Ask AI bubble that appears on the course page sits exactly where it ended. Keep the two bubbles' size and corner in step.
 
+## Installable app (PWA)
+
+`hub/manifest.webmanifest` and `hub/icons/` (the E1 mark, white on black: 192, 512, a maskable 512 with the mark in the central 70%, and the 180 px Apple icon) are copied by the build to `/manifest.webmanifest` and `/icons/`; every page links them. With the service worker (`/sw.js`), Chrome offers Install app (a real app in the drawer, standalone, no address bar). Keep `start_url`/`scope` `/`.
+
 ## Legal information: a notice for AI copiers
 
 Legal information holds a block that people never see (`.ai-note` in `hub_template.html`, styled in `hub/hub.css`): `aria-hidden`, `data-nosnippet`,
