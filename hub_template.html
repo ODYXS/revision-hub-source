@@ -80,8 +80,10 @@
       <div class="about-head">
         <p class="eyebrow"><i aria-hidden="true"></i><span>Patch notes</span></p>
         <h3 class="pn-h">What’s new</h3>
-        <button class="pill pn-notify" id="pushBtn" type="button" data-vapid="{{VAPID_PUBLIC}}" hidden><span>Notify me of big updates</span></button>
-        <p class="pn-notify-msg" id="pushMsg" role="status" hidden></p>
+        <div class="pn-notify" id="pushRow" data-vapid="{{VAPID_PUBLIC}}" hidden>
+          <div class="pn-notify-t"><b>Big update notifications</b><span id="pushMsg" role="status"></span></div>
+          <div class="seg push lg" id="pushSeg" role="radiogroup" aria-label="Big update notifications"><span class="thumb" aria-hidden="true"></span><button type="button" role="radio" data-on="0" aria-checked="true">Off</button><button type="button" role="radio" data-on="1" aria-checked="false">On</button></div>
+        </div>
       </div>
       <ol class="pn-list">
         <li class="pn-g"><div class="pn big"><div class="pn-top"><span class="pn-v">v1.7</span><span class="pn-tag">Big update</span><time datetime="2026-12-10" data-noi18n>10 Dec 2026</time></div><h4>Notifications</h4><ul><li>Get notified of each big update</li><li>Reviewer names for members only</li></ul>

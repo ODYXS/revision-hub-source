@@ -546,3 +546,11 @@ Never miss an update||Ne rate aucune mise à jour
 Get a notification when a big update comes out.||Reçois une notification à chaque grosse mise à jour.
 Updates||Mises à jour
 Updates and notifications||Mises à jour et notifications
+Big update notifications||Notifications des grosses mises à jour
+On: you get a notification for each big update.||Activées : tu reçois une notification à chaque grosse mise à jour.
+Off: you will not be notified.||Désactivées : tu ne seras pas notifié.
+Could not change it. Try again.||Impossible de changer. Réessaie.
+All set||C’est fait
+Notifications are on.||Les notifications sont activées.
+Off||Non
+On||Oui

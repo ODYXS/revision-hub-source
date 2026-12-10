@@ -1889,10 +1889,6 @@ html.rh-view-out #software [data-anim]{opacity:0;filter:blur(6px);translate:0 -1
 @media (min-width:900px){#about .about-card .pill{margin-top:auto}}
 
 /* Patch notes: the notification opt-in; the admin's send card */
-.pn-notify{margin-top:var(--sp-3);white-space:nowrap}
-.pn-notify[hidden],.pn-notify-msg[hidden]{display:none}
-.pn-notify.on{background-color:color-mix(in oklab, var(--accent) 22%, transparent)}
-.pn-notify-msg{margin:var(--sp-2) 0 0;font-size:.88rem;color:var(--muted);text-align:center}
 #dashPush[hidden]{display:none}
 .dash-push-form{display:flex;flex-direction:column;gap:var(--sp-3)}
 .dash-push-form input{font:inherit;color:var(--ink);background:var(--sheet,rgba(127,127,127,.08));border:var(--bw) solid var(--rule,rgba(127,127,127,.25));border-radius:var(--r-md);padding:10px 14px;min-width:0}
@@ -1938,6 +1934,18 @@ html.rh:has(.stage.phone) .nb.nb-ask svg{width:var(--ic-lg);height:var(--ic-lg)}
 @media (max-width:600px){html.rh .nb.lg.nb-ask,html.rh:has(.stage.phone) .nb.lg.nb-ask{padding:13px}}
 @media (min-width:701px){html.rh:has(#down):not(:has(.stage.phone)) .nb.lg.nb-ask{border-radius:25px;min-height:48px;height:auto;padding:12px 20px 12px 16px}}
 
+/* Patch notes: the notification switch (the kit's segmented switch, Off | On) */
+.pn-notify{width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);margin-top:var(--sp-4);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-lg);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);text-align:left}
+.pn-notify[hidden]{display:none}
+.pn-notify-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pn-notify-t b{font-family:var(--f-display);font-weight:600;font-size:.95rem;letter-spacing:-.01em;color:var(--ink)}
+.pn-notify-t span{font-size:.82rem;line-height:1.4;color:var(--muted)}
+.seg.push{flex:none;width:112px;background:var(--hair);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.seg.push[role="radiogroup"]{background:var(--hair);border-radius:var(--r-pill)}
+.seg.push.busy{opacity:.6;pointer-events:none}
+.seg.push button[aria-checked="true"]{color:var(--room)}
+@media (max-width:420px){.pn-notify{flex-direction:column;align-items:stretch;text-align:center}.seg.push{align-self:center}}
+
 </style>
 <style data-i18n>
 html.i18n-wait body{visibility:hidden}
@@ -1953,7 +1961,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="199a9ec23980" data-parts="core">
+<script data-i18n data-ver="ccea1e8cc636" data-parts="core">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -2159,8 +2167,10 @@ html.i18n-wait body{visibility:hidden}
       <div class="about-head">
         <p class="eyebrow"><i aria-hidden="true"></i><span>Patch notes</span></p>
         <h3 class="pn-h">What’s new</h3>
-        <button class="pill pn-notify" id="pushBtn" type="button" data-vapid="BMaSnd3l76YXHOmgbVZ8oAUajYNQ1HlsG2CHgwZH64Maclbdrva0fRd_UFdgpTpT7Ispobn943jzWosHC_VT45Q" hidden><span>Notify me of big updates</span></button>
-        <p class="pn-notify-msg" id="pushMsg" role="status" hidden></p>
+        <div class="pn-notify" id="pushRow" data-vapid="BMaSnd3l76YXHOmgbVZ8oAUajYNQ1HlsG2CHgwZH64Maclbdrva0fRd_UFdgpTpT7Ispobn943jzWosHC_VT45Q" hidden>
+          <div class="pn-notify-t"><b>Big update notifications</b><span id="pushMsg" role="status"></span></div>
+          <div class="seg push lg" id="pushSeg" role="radiogroup" aria-label="Big update notifications"><span class="thumb" aria-hidden="true"></span><button type="button" role="radio" data-on="0" aria-checked="true">Off</button><button type="button" role="radio" data-on="1" aria-checked="false">On</button></div>
+        </div>
       </div>
       <ol class="pn-list">
         <li class="pn-g"><div class="pn big"><div class="pn-top"><span class="pn-v">v1.7</span><span class="pn-tag">Big update</span><time datetime="2026-12-10" data-noi18n>10 Dec 2026</time></div><h4>Notifications</h4><ul><li>Get notified of each big update</li><li>Reviewer names for members only</li></ul>
@@ -3322,36 +3332,51 @@ void main(){
   setInterval(() => { if (!$('dashAdmin').hidden) adminCard(); }, 60000);
   /* ---- browser notifications for new big updates (hub/sw.js, /api/push) ---- */
   (() => {
-    const btn = $('pushBtn'), msg = $('pushMsg'), key = btn && btn.dataset.vapid;
+    const row = $('pushRow'), seg = $('pushSeg'), msg = $('pushMsg'), key = row && row.dataset.vapid;
     const ok = !!key && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && /^https?:$/.test(location.protocol) && (location.protocol === 'https:' || location.hostname === 'localhost');
     if (!ok) return;
-    btn.hidden = false;
+    row.hidden = false;
+    const btns = [...seg.querySelectorAll('button')];
     const u8 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
-    const say = t => { msg.textContent = t ? shown(t) : ''; msg.hidden = !t; };
-    const label = on => { btn.firstElementChild.textContent = shown(on ? 'Notifications on. Turn off' : 'Notify me of big updates'); btn.classList.toggle('on', on); };
+    let say = '', on = false;
+    const draw = () => { msg.textContent = say ? shown(say) : ''; };
+    const talk = t => { say = t; draw(); };
+    // the switch shows the state: the thumb sits on On or Off, and the line under the title says it in words
+    const set = v => { on = v; seg.classList.toggle('is-2', v); btns.forEach(b => b.setAttribute('aria-checked', String(!!+b.dataset.on === v))); talk(v ? 'On: you get a notification for each big update.' : 'Off: you will not be notified.'); };
+    addEventListener('i18n:ready', draw);
     const reg = () => navigator.serviceWorker.register('/sw.js').then(() => navigator.serviceWorker.ready);
     const post = body => fetch('/api/push', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
-    navigator.serviceWorker.getRegistration('/sw.js').then(r => r && r.pushManager.getSubscription()).then(s => label(!!s && Notification.permission === 'granted')).catch(() => {});
-    addEventListener('i18n:ready', () => label(btn.classList.contains('on')));
-    // turn them on: permission, subscription, then the server. Returns a short message key for the result.
+    set(false);
+    navigator.serviceWorker.getRegistration('/sw.js').then(r => r && r.pushManager.getSubscription()).then(s => { if (s && Notification.permission === 'granted') set(true); }).catch(() => {});
+    setTimeout(() => reg().catch(() => {}), 1500);   // the worker is ready by the time someone says yes
+    // turn them on: the permission is asked first, straight from the click (some browsers show nothing otherwise), then the
+    // subscription and the server. Returns a message when something is wrong, '' when it worked.
     async function turnOn() {
-      const r = await reg();
       if (Notification.permission === 'denied') return 'Notifications are blocked in your browser settings.';
-      if ((await Notification.requestPermission()) !== 'granted') return 'No notification was turned on.';
+      const asked = Notification.permission === 'granted' ? Promise.resolve('granted') : Notification.requestPermission();
+      const r = await reg();
+      if ((await asked) !== 'granted') return 'No notification was turned on.';
       const sub = await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(key) });
       const res = await post({ action: 'subscribe', sub: sub.toJSON() });
       if (!res.ok) { await sub.unsubscribe(); throw 0; }
-      label(true); return 'Done. You will get a notification for each big update.';
+      set(true); return '';
     }
-    btn.addEventListener('click', async () => {
-      btn.disabled = true; say('');
+    async function turnOff() {
+      const r = await reg(), cur = await r.pushManager.getSubscription();
+      if (cur) { await post({ action: 'unsubscribe', endpoint: cur.endpoint }); await cur.unsubscribe(); }
+      set(false);
+    }
+    seg.addEventListener('click', async e => {
+      const b = e.target.closest('button'); if (!b || seg.classList.contains('busy')) return;
+      const want = !!+b.dataset.on; if (want === on) return;
+      seg.classList.add('busy');
       try {
-        const r = await reg(), cur = await r.pushManager.getSubscription();
-        if (cur) { await post({ action: 'unsubscribe', endpoint: cur.endpoint }); await cur.unsubscribe(); label(false); say('Notifications are off.'); return; }
-        say(await turnOn());
-      } catch (e) { say('Could not turn notifications on. Try again.'); }
-      finally { btn.disabled = false; }
+        if (want) { const m = await turnOn(); if (m) { set(false); talk(m); } }
+        else await turnOff();
+      } catch (x) { set(on); talk('Could not change it. Try again.'); }
+      seg.classList.remove('busy');
     });
+    seg.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? 0 : null; if (d !== null) { e.preventDefault(); btns[d].focus(); btns[d].click(); } });
     // the pop-up on the main screen: the Review & Contact button opens into it, once, a few seconds in, for someone who has not
     // decided. The answer is a reminder on this device (rh-push-v1), so it does not come back; the button closes it again.
     const KEY = 'rh-push-v1';
@@ -3400,7 +3425,13 @@ void main(){
       const esc = e => { if (e.key === 'Escape') close(); };
       document.addEventListener('keydown', esc);
       no.addEventListener('click', close);
-      yes.addEventListener('click', async () => { yes.disabled = true; try { say(await turnOn()); } catch (e) { say('Could not turn notifications on. Try again.'); } close(); });
+      yes.addEventListener('click', async () => {
+        yes.disabled = true; no.disabled = true;
+        const m = await turnOn().catch(() => 'Could not turn notifications on. Try again.');   // the permission is asked inside this click
+        h.textContent = shown(m ? 'Notifications' : 'All set'); p.textContent = shown(m || 'Notifications are on.');
+        row.style.visibility = 'hidden';
+        setTimeout(close, m ? 2400 : 1500);
+      });
       setTimeout(() => yes.focus({ preventScroll: true }), still ? 0 : 520);
     }
     setTimeout(() => offer().catch(() => {}), 6000);

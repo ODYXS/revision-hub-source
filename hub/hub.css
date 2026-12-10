@@ -559,10 +559,6 @@ html.rh-view-out #software [data-anim]{opacity:0;filter:blur(6px);translate:0 -1
 @media (min-width:900px){#about .about-card .pill{margin-top:auto}}
 
 /* Patch notes: the notification opt-in; the admin's send card */
-.pn-notify{margin-top:var(--sp-3);white-space:nowrap}
-.pn-notify[hidden],.pn-notify-msg[hidden]{display:none}
-.pn-notify.on{background-color:color-mix(in oklab, var(--accent) 22%, transparent)}
-.pn-notify-msg{margin:var(--sp-2) 0 0;font-size:.88rem;color:var(--muted);text-align:center}
 #dashPush[hidden]{display:none}
 .dash-push-form{display:flex;flex-direction:column;gap:var(--sp-3)}
 .dash-push-form input{font:inherit;color:var(--ink);background:var(--sheet,rgba(127,127,127,.08));border:var(--bw) solid var(--rule,rgba(127,127,127,.25));border-radius:var(--r-md);padding:10px 14px;min-width:0}
@@ -607,3 +603,15 @@ html.rh:has(.stage.phone) .nb.lg.nb-ask{left:max(16px,env(safe-area-inset-left,0
 html.rh:has(.stage.phone) .nb.nb-ask svg{width:var(--ic-lg);height:var(--ic-lg)}
 @media (max-width:600px){html.rh .nb.lg.nb-ask,html.rh:has(.stage.phone) .nb.lg.nb-ask{padding:13px}}
 @media (min-width:701px){html.rh:has(#down):not(:has(.stage.phone)) .nb.lg.nb-ask{border-radius:25px;min-height:48px;height:auto;padding:12px 20px 12px 16px}}
+
+/* Patch notes: the notification switch (the kit's segmented switch, Off | On) */
+.pn-notify{width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);margin-top:var(--sp-4);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-lg);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);text-align:left}
+.pn-notify[hidden]{display:none}
+.pn-notify-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pn-notify-t b{font-family:var(--f-display);font-weight:600;font-size:.95rem;letter-spacing:-.01em;color:var(--ink)}
+.pn-notify-t span{font-size:.82rem;line-height:1.4;color:var(--muted)}
+.seg.push{flex:none;width:112px;background:var(--hair);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.seg.push[role="radiogroup"]{background:var(--hair);border-radius:var(--r-pill)}
+.seg.push.busy{opacity:.6;pointer-events:none}
+.seg.push button[aria-checked="true"]{color:var(--room)}
+@media (max-width:420px){.pn-notify{flex-direction:column;align-items:stretch;text-align:center}.seg.push{align-self:center}}

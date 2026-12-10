@@ -853,36 +853,51 @@ void main(){
   setInterval(() => { if (!$('dashAdmin').hidden) adminCard(); }, 60000);
   /* ---- browser notifications for new big updates (hub/sw.js, /api/push) ---- */
   (() => {
-    const btn = $('pushBtn'), msg = $('pushMsg'), key = btn && btn.dataset.vapid;
+    const row = $('pushRow'), seg = $('pushSeg'), msg = $('pushMsg'), key = row && row.dataset.vapid;
     const ok = !!key && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && /^https?:$/.test(location.protocol) && (location.protocol === 'https:' || location.hostname === 'localhost');
     if (!ok) return;
-    btn.hidden = false;
+    row.hidden = false;
+    const btns = [...seg.querySelectorAll('button')];
     const u8 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
-    const say = t => { msg.textContent = t ? shown(t) : ''; msg.hidden = !t; };
-    const label = on => { btn.firstElementChild.textContent = shown(on ? 'Notifications on. Turn off' : 'Notify me of big updates'); btn.classList.toggle('on', on); };
+    let say = '', on = false;
+    const draw = () => { msg.textContent = say ? shown(say) : ''; };
+    const talk = t => { say = t; draw(); };
+    // the switch shows the state: the thumb sits on On or Off, and the line under the title says it in words
+    const set = v => { on = v; seg.classList.toggle('is-2', v); btns.forEach(b => b.setAttribute('aria-checked', String(!!+b.dataset.on === v))); talk(v ? 'On: you get a notification for each big update.' : 'Off: you will not be notified.'); };
+    addEventListener('i18n:ready', draw);
     const reg = () => navigator.serviceWorker.register('/sw.js').then(() => navigator.serviceWorker.ready);
     const post = body => fetch('/api/push', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
-    navigator.serviceWorker.getRegistration('/sw.js').then(r => r && r.pushManager.getSubscription()).then(s => label(!!s && Notification.permission === 'granted')).catch(() => {});
-    addEventListener('i18n:ready', () => label(btn.classList.contains('on')));
-    // turn them on: permission, subscription, then the server. Returns a short message key for the result.
+    set(false);
+    navigator.serviceWorker.getRegistration('/sw.js').then(r => r && r.pushManager.getSubscription()).then(s => { if (s && Notification.permission === 'granted') set(true); }).catch(() => {});
+    setTimeout(() => reg().catch(() => {}), 1500);   // the worker is ready by the time someone says yes
+    // turn them on: the permission is asked first, straight from the click (some browsers show nothing otherwise), then the
+    // subscription and the server. Returns a message when something is wrong, '' when it worked.
     async function turnOn() {
-      const r = await reg();
       if (Notification.permission === 'denied') return 'Notifications are blocked in your browser settings.';
-      if ((await Notification.requestPermission()) !== 'granted') return 'No notification was turned on.';
+      const asked = Notification.permission === 'granted' ? Promise.resolve('granted') : Notification.requestPermission();
+      const r = await reg();
+      if ((await asked) !== 'granted') return 'No notification was turned on.';
       const sub = await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(key) });
       const res = await post({ action: 'subscribe', sub: sub.toJSON() });
       if (!res.ok) { await sub.unsubscribe(); throw 0; }
-      label(true); return 'Done. You will get a notification for each big update.';
+      set(true); return '';
     }
-    btn.addEventListener('click', async () => {
-      btn.disabled = true; say('');
+    async function turnOff() {
+      const r = await reg(), cur = await r.pushManager.getSubscription();
+      if (cur) { await post({ action: 'unsubscribe', endpoint: cur.endpoint }); await cur.unsubscribe(); }
+      set(false);
+    }
+    seg.addEventListener('click', async e => {
+      const b = e.target.closest('button'); if (!b || seg.classList.contains('busy')) return;
+      const want = !!+b.dataset.on; if (want === on) return;
+      seg.classList.add('busy');
       try {
-        const r = await reg(), cur = await r.pushManager.getSubscription();
-        if (cur) { await post({ action: 'unsubscribe', endpoint: cur.endpoint }); await cur.unsubscribe(); label(false); say('Notifications are off.'); return; }
-        say(await turnOn());
-      } catch (e) { say('Could not turn notifications on. Try again.'); }
-      finally { btn.disabled = false; }
+        if (want) { const m = await turnOn(); if (m) { set(false); talk(m); } }
+        else await turnOff();
+      } catch (x) { set(on); talk('Could not change it. Try again.'); }
+      seg.classList.remove('busy');
     });
+    seg.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? 0 : null; if (d !== null) { e.preventDefault(); btns[d].focus(); btns[d].click(); } });
     // the pop-up on the main screen: the Review & Contact button opens into it, once, a few seconds in, for someone who has not
     // decided. The answer is a reminder on this device (rh-push-v1), so it does not come back; the button closes it again.
     const KEY = 'rh-push-v1';
@@ -931,7 +946,13 @@ void main(){
       const esc = e => { if (e.key === 'Escape') close(); };
       document.addEventListener('keydown', esc);
       no.addEventListener('click', close);
-      yes.addEventListener('click', async () => { yes.disabled = true; try { say(await turnOn()); } catch (e) { say('Could not turn notifications on. Try again.'); } close(); });
+      yes.addEventListener('click', async () => {
+        yes.disabled = true; no.disabled = true;
+        const m = await turnOn().catch(() => 'Could not turn notifications on. Try again.');   // the permission is asked inside this click
+        h.textContent = shown(m ? 'Notifications' : 'All set'); p.textContent = shown(m || 'Notifications are on.');
+        row.style.visibility = 'hidden';
+        setTimeout(close, m ? 2400 : 1500);
+      });
       setTimeout(() => yes.focus({ preventScroll: true }), still ? 0 : 520);
     }
     setTimeout(() => offer().catch(() => {}), 6000);
