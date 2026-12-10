@@ -9,7 +9,8 @@ self.addEventListener('push', e => e.waitUntil((async () => {
 })()));
 self.addEventListener('notificationclick', e => {
   e.notification.close();
-  const url = new URL((e.notification.data && e.notification.data.url) || '/#patches', self.location.origin).href;
+  const raw = String((e.notification.data && e.notification.data.url) || '');
+  const url = new URL(raw.startsWith('/') && !raw.startsWith('//') ? raw : '/#patches', self.location.origin).href;
   e.waitUntil((async () => {
     const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     for (const c of all) if (new URL(c.url).origin === self.location.origin) { await c.focus(); if ('navigate' in c) return c.navigate(url); return; }

@@ -39,15 +39,23 @@ async function authFor(key, aud, pub) {
   return 'vapid t=' + head + '.' + claims + '.' + b64(sig) + ', k=' + pub;
 }
 
+// a path on this site only: a stored message cannot send the notification click to another site
+const sitePath = u => (typeof u === 'string' && u.startsWith('/') && !u.startsWith('//') && !u.startsWith('/\\')) ? u : '/#patches';
+
 export async function push(req, env, store) {
   const url = new URL(req.url), pub = env.VAPID_PUBLIC || VAPID_PUBLIC;
-  const origin = req.headers.get('origin');
-  if (origin && req.method !== 'GET') {
+  if (req.method !== 'GET') {
+    // the browser sends Origin; a missing one is refused, same as Ask AI, so a script cannot subscribe or send
+    const origin = req.headers.get('origin');
+    if (!origin) return fail(403, 'origin', 'Not allowed.');
     let oh = ''; try { oh = new URL(origin).host; } catch (e) {}
     if (oh !== url.host && !/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(oh)) return fail(403, 'origin', 'Not allowed.');
   }
   if (req.method === 'GET') {
-    try { const m = await store.message(); return json(200, m || { id: 0, title: '', body: '', url: '/#patches' }); } catch (e) { return fail(500, 'storage', 'Not available.'); }
+    try {
+      const m = await store.message();
+      return json(200, m ? { id: m.id, title: m.title, body: m.body, url: sitePath(m.url) } : { id: 0, title: '', body: '', url: '/#patches' });
+    } catch (e) { return fail(500, 'storage', 'Not available.'); }
   }
   if (req.method !== 'POST') return fail(405, 'method', 'Method not allowed.');
   let b; try { b = await req.json(); } catch (e) { return fail(400, 'bad', 'Invalid request.'); }
