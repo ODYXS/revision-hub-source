@@ -11,6 +11,8 @@
   const el = (tag, attrs, ...kids) => { const e = document.createElement(tag); for (const k in attrs || {}) { const v = attrs[k]; if (v == null || v === false) continue; if (k === 'text') e.textContent = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v); } kids.flat().forEach(c => c != null && c !== false && e.append(c)); return e; };
   const put = (n, ...k) => n.replaceChildren(...k.flat().filter(x => x != null && x !== false));
   const starsView = v => el('span', { class: 'fb-stars', role: 'img', 'aria-label': v == null ? 'No rating yet' : `${v} out of 5 stars` }, '★★★★★', el('i', { style: `width:${v == null ? 0 : v / 5 * 100}%`, 'aria-hidden': 'true' }, '★★★★★'));
+  // the checkmark of a review posted from an account
+  const tick = r => r.verified ? (() => { const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('class', 'fb-tick'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Posted on a verified account'); p.setAttribute('d', 'M5 12.5l4.5 4.5L19 7.5'); svg.append(p); const t = document.createElementNS(ns, 'title'); t.textContent = 'Posted on a verified account'; svg.prepend(t); return svg; })() : null;
   const when = t => { const d = (Date.now() - t) / 864e5; return d < 1 ? 'today' : d < 2 ? 'yesterday' : d < 30 ? `${Math.floor(d)} days ago` : new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
 
   /* ---------- data ---------- */
@@ -41,7 +43,8 @@
     group.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); setStars(Math.min(5, stars + 1)); btns[stars - 1].focus(); } if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); setStars(Math.max(1, stars - 1)); btns[stars - 1].focus(); } });
     const ta = el('textarea', { maxlength: '400', placeholder: 'What do you like? What could be better?', dir: 'auto' });
     const count = el('span', { class: 'fb-count', text: '0 / 400' }); ta.addEventListener('input', () => { count.textContent = `${ta.value.length} / 400`; });
-    const nm = el('input', { type: 'text', maxlength: '30', placeholder: 'e.g. Léa (or leave empty)', autocomplete: 'given-name' });
+    const who = el('p', { class: 'fb-small', text: 'Posting without an account: your review shows without a name. Log in to post with your name and a checkmark.' });
+    tok().then(t => { if (t) who.textContent = 'Posted with your account name and a checkmark.'; });
     const sel = course === 'all' && MODE === 'hub' ? el('select', null, ['all', 'fa'].map(k => el('option', { value: k, text: k === 'all' ? 'The whole hub' : NAMES[k] }))) : null;
     const hp = el('input', { type: 'text', name: 'website', class: 'fb-hp', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true' });
     const err = el('p', { class: 'fb-err', role: 'alert' });
@@ -50,15 +53,15 @@
       el('div', { class: 'fb-lab' }, el('span', { text: 'Your rating' }), el('div', { class: 'fb-row' }, group, txt)),
       sel ? el('label', { class: 'fb-lab' }, el('span', { text: 'Which site?' }), sel) : null,
       el('label', { class: 'fb-lab' }, el('span', { text: 'Comment (optional)' }), ta), count,
-      el('label', { class: 'fb-lab' }, el('span', { text: 'First name (optional, shown to logged-in visitors)' }), nm), hp,
-      el('p', { class: 'fb-small', text: 'Your review is shown on the site straight away; your first name only to logged-in visitors. Don\'t include personal information. Reviews are only hidden or removed if they are spam or insults.' }),
+      who, hp,
+      el('p', { class: 'fb-small', text: 'Your review is shown on the site straight away; an account name only to logged-in visitors. Don\'t include personal information. Reviews are only hidden or removed if they are spam or insults.' }),
       err, el('div', { class: 'fb-row' }, compact ? compact : null, el('span', { class: 'grow' }), send));
     form.addEventListener('submit', async e => {
       e.preventDefault(); if (!stars) return;
       send.disabled = true; send.textContent = 'Posting…'; err.textContent = '';
       const c = sel ? sel.value : course;
       try {
-        const tk = await tok(), r = await fetch('/api/reviews', { method: 'POST', headers: Object.assign({ 'content-type': 'application/json' }, tk ? { authorization: 'Bearer ' + tk } : {}), body: JSON.stringify({ stars, text: ta.value, name: nm.value, course: c, website: hp.value }) });
+        const tk = await tok(), r = await fetch('/api/reviews', { method: 'POST', headers: Object.assign({ 'content-type': 'application/json' }, tk ? { authorization: 'Bearer ' + tk } : {}), body: JSON.stringify({ stars, text: ta.value, course: c, website: hp.value }) });
         const d = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(d.error === 'daily' ? (d.message || 'Too many reviews today. Try again tomorrow.') : r.status === 429 ? 'Too many requests. Wait a minute and try again.' : d.message || 'Could not post your review. Try again.');
         const s = load(); s.reviewed = s.reviewed || {}; s.reviewed[c] = true; save(s);
@@ -117,7 +120,7 @@
       return el('div', { class: 'fb-adm' }, hide, del);
     };
     const card = (r, cls) => el('article', { class: cls + (r.hidden ? ' is-hidden' : ''), 'aria-hidden': cls === 'fb-rev-copy' ? 'true' : null },
-      el('div', { class: 'fb-rev-top' }, starsView(r.stars), el('b', { text: r.name || 'Anonymous' }), el('span', { class: 'fb-tag', text: SHORT[r.course] || 'Hub' }), r.hidden ? el('span', { class: 'fb-tag fb-hid', text: 'Hidden' }) : null, el('span', { text: when(r.t) })),
+      el('div', { class: 'fb-rev-top' }, starsView(r.stars), el('b', { text: r.name || 'Anonymous' }), tick(r), el('span', { class: 'fb-tag', text: SHORT[r.course] || 'Hub' }), r.hidden ? el('span', { class: 'fb-tag fb-hid', text: 'Hidden' }) : null, el('span', { text: when(r.t) })),
       r.text ? el('p', { text: r.text, dir: 'auto' }) : null,
       null);
     // the admin's section on the dashboard (#dashRevs): every review in an endless carousel, the open one always in the middle
@@ -126,7 +129,7 @@
     // after each slide; fewer than three reviews sit in a plain list.
     const RING = 3; let revAt = 0;
     const revCard = r => el('article', { class: 'dash-rev' + (r.hidden ? ' is-hidden' : '') },
-      el('div', { class: 'fb-rev-top' }, starsView(r.stars), el('b', { text: r.name || 'Anonymous' }), el('span', { class: 'fb-tag', text: SHORT[r.course] || 'Hub' }), r.hidden ? el('span', { class: 'fb-tag fb-hid', text: 'Hidden' }) : null, el('span', { text: when(r.t) })),
+      el('div', { class: 'fb-rev-top' }, starsView(r.stars), el('b', { text: r.name || 'Anonymous' }), tick(r), el('span', { class: 'fb-tag', text: SHORT[r.course] || 'Hub' }), r.hidden ? el('span', { class: 'fb-tag fb-hid', text: 'Hidden' }) : null, el('span', { text: when(r.t) })),
       r.text ? el('p', { text: r.text, dir: 'auto' }) : null, adminBar(r));
     function carousel(list) {
       const n = list.length; revAt = ((revAt % n) + n) % n;

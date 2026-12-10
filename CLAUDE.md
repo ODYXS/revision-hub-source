@@ -344,7 +344,7 @@ notation (C₀, c, s, Yd, APC, APS, Y_R, k = 1 / (1 − c)); chapter 1 of the co
 - **Endpoint:** `/api/reviews` (`fb/reviews.mjs`), stored in the D1 table `reviews`.
 - **GET:** returns the list and stats. Not rate-limited (each count is a D1 write, and the hub reads the list on every visit).
 - **POST:** adds a review.
-  - Stars 1–5, text ≤ 400 characters, first name ≤ 30 characters.
+  - Stars 1–5, text ≤ 400 characters, no name field: a logged-in poster's review carries the account's name (≤ 30 characters) and `verified` (a checkmark); a logged-out one has neither.
   - Links are rejected. The honeypot field `website` drops bots.
 - **Names are for logged-in visitors** (asked 10 December 2026): GET blanks `name` (and sets `named: true`) unless the request carries a valid login token (`Authorization: Bearer`, checked with `currentUser`); the client shows "Student" and a "Log in to see the names" note, and refetches on `rh:auth`.
 - **PATCH `?id=` `{hidden}` and DELETE** are admin only: the admin account (`STATS_ADMIN_EMAIL`, logged in) or the header `x-admin-key` equal to the secret `REVIEWS_ADMIN_KEY` (12+ characters). A hidden review (D1 column `hidden`) leaves the public list and the stats; the admin account sees every review in a Reviews card on its dashboard (`#dashRevs`, filled by `fb/feedback.js`), hidden ones dimmed with a Hidden tag, with Hide/Show and Delete (second press confirms) buttons. The public reviews row has no controls. The admin account is the `STATS_ADMIN_EMAIL` secret (zadigcolin76@gmail.com).

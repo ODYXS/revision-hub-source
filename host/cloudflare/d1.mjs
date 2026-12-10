@@ -4,7 +4,7 @@
 // its own writes, allows 100,000 written rows a day, and counts a request in one statement.
 // The tables are made on first use: a new database needs nothing but the binding.
 const SCHEMA = [
-  'CREATE TABLE IF NOT EXISTS reviews (id TEXT PRIMARY KEY, t INTEGER NOT NULL, stars INTEGER NOT NULL, text TEXT NOT NULL, name TEXT NOT NULL, course TEXT NOT NULL, hidden INTEGER NOT NULL DEFAULT 0)',
+  'CREATE TABLE IF NOT EXISTS reviews (id TEXT PRIMARY KEY, t INTEGER NOT NULL, stars INTEGER NOT NULL, text TEXT NOT NULL, name TEXT NOT NULL, course TEXT NOT NULL, hidden INTEGER NOT NULL DEFAULT 0, verified INTEGER NOT NULL DEFAULT 0)',
   'CREATE TABLE IF NOT EXISTS progress (uid TEXT PRIMARY KEY, doc TEXT NOT NULL, t INTEGER NOT NULL)',
   'CREATE TABLE IF NOT EXISTS hits (k TEXT PRIMARY KEY, n INTEGER NOT NULL, until INTEGER NOT NULL)',
   'CREATE TABLE IF NOT EXISTS push (endpoint TEXT PRIMARY KEY, p256dh TEXT NOT NULL, auth TEXT NOT NULL, t INTEGER NOT NULL, sent INTEGER NOT NULL DEFAULT 0)',
@@ -17,6 +17,7 @@ async function open(env) {
   if (!made) {
     await db.batch(SCHEMA.map(q => db.prepare(q)));
     try { await db.prepare('ALTER TABLE reviews ADD COLUMN hidden INTEGER NOT NULL DEFAULT 0').run(); } catch (e) {}   // a table made before reviews could be hidden (a new one already has the column)
+    try { await db.prepare('ALTER TABLE reviews ADD COLUMN verified INTEGER NOT NULL DEFAULT 0').run(); } catch (e) {}   // same for the account checkmark
     made = true;
   }
   return db;
@@ -24,8 +25,8 @@ async function open(env) {
 
 // one row per review (reviews.mjs)
 export const reviewStore = env => ({
-  list: async () => (await (await open(env)).prepare('SELECT id, t, stars, text, name, course, hidden FROM reviews').all()).results,
-  add: async r => { await (await open(env)).prepare('INSERT INTO reviews (id, t, stars, text, name, course) VALUES (?, ?, ?, ?, ?, ?)').bind(r.id, r.t, r.stars, r.text, r.name, r.course).run(); },
+  list: async () => (await (await open(env)).prepare('SELECT id, t, stars, text, name, course, hidden, verified FROM reviews').all()).results,
+  add: async r => { await (await open(env)).prepare('INSERT INTO reviews (id, t, stars, text, name, course, verified) VALUES (?, ?, ?, ?, ?, ?, ?)').bind(r.id, r.t, r.stars, r.text, r.name, r.course, r.verified ? 1 : 0).run(); },
   remove: async id => { await (await open(env)).prepare('DELETE FROM reviews WHERE id = ?').bind(id).run(); },
   setHidden: async (id, hidden) => { await (await open(env)).prepare('UPDATE reviews SET hidden = ? WHERE id = ?').bind(hidden ? 1 : 0, id).run(); },
 });

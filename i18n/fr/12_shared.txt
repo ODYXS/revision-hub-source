@@ -117,7 +117,7 @@ Learn each chapter, practise with MCQs, then sit the final exam.||Étudie chaque
 No account found||Aucun compte trouvé
 Show the accounts||Afficher les comptes
 Student||Étudiant
-Log in to see the names of the reviewers.||Connecte-toi pour voir les prénoms des auteurs.
+Log in to see the names of the reviewers.||Connecte-toi pour voir les noms des auteurs.
 Hidden||Masqué
 Hide||Masquer
 Show||Afficher

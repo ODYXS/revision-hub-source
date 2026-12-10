@@ -1,7 +1,7 @@
 // Reviews: /api/reviews
 //   GET    → published reviews + star statistics. Names go only to a logged-in visitor (Authorization: Bearer <login token>);
 //            the admin account (STATS_ADMIN_EMAIL) also gets the hidden reviews, flagged
-//   POST   → add a review (shown straight away)
+//   POST   → add a review (shown straight away). Logged in: it carries the account's name and a checkmark (verified); logged out: neither
 //   PATCH  → ?id=… with {hidden: true|false}: hide a review from the site, or show it again (admin only)
 //   DELETE → remove a review (admin only: the admin account, or the REVIEWS_ADMIN_KEY secret set on the host)
 // The host's own function calls reviews(request, env, store) (host/cloudflare/api/reviews.mjs);
@@ -12,16 +12,16 @@ const COURSES = ['fa', 'all'];   // courses a new review may name; stored review
 const MAX_TEXT = 400, MAX_NAME = 30, MAX_LIST = 300;
 const json = (status, body, extra = {}) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...extra } });
 const fail = (status, error, message) => json(status, { error, message });
-const pub = r => ({ id: r.id, t: r.t, stars: r.stars, text: r.text, name: r.name, course: r.course });
+const pub = r => ({ id: r.id, t: r.t, stars: r.stars, text: r.text, name: r.name, course: r.course, verified: !!r.verified });
 const clean = s => String(s || '').replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
 
 // who is asking: a logged-in visitor sees the names; the admin account also manages the reviews
 async function viewer(req, env) {
-  const v = { user: false, admin: false };
+  const v = { user: false, admin: false, name: '' };
   if (!/^Bearer /i.test(req.headers.get('authorization') || '') || !accountsOpen(env)) return v;
   let u = null; try { u = await currentUser(req, env); } catch (e) {}
   if (!u) return v;
-  v.user = true;
+  v.user = true; v.name = u.name || '';
   v.admin = !!(env.STATS_ADMIN_EMAIL && (u.email || '').toLowerCase() === env.STATS_ADMIN_EMAIL.trim().toLowerCase());
   return v;
 }
@@ -59,7 +59,8 @@ export async function reviews(req, env, store) {
       const shown = all.filter(r => !r.hidden);   // the public list and the stats leave the hidden reviews out
       const out = (v.admin ? all : shown).slice(0, MAX_LIST).map(r => {
         const o = pub(r); if (v.admin && r.hidden) o.hidden = true;
-        if (!v.user) { if (o.name) o.named = true; o.name = ''; }   // names are for logged-in visitors
+        if (!r.verified) o.name = '';                                  // retroactive: a name typed before accounts were required is no longer shown
+        else if (!v.user) { if (o.name) o.named = true; o.name = ''; }   // names are for logged-in visitors
         return o;
       });
       return json(200, { reviews: out, stats: stats(shown), user: v.user, admin: v.admin }, { 'cache-control': 'private, max-age=0, must-revalidate', vary: 'authorization' });
@@ -74,12 +75,13 @@ export async function reviews(req, env, store) {
     if (!COURSES.includes(course)) return fail(400, 'bad', 'Unknown course.');
     const text = clean(b.text).slice(0, MAX_TEXT);
     if (/https?:\/\/|www\.|\.(com|net|org|io|xyz)\b/i.test(text)) return fail(400, 'link', 'Links are not allowed in reviews.');
-    let name = clean(b.name).replace(/\n/g, ' ').slice(0, MAX_NAME);
+    // a name (and the checkmark) only comes with an account: it is the account's own name, never typed in the form
+    const v = await viewer(req, env);
+    let name = v.user ? clean(v.name).replace(/\n/g, ' ').slice(0, MAX_NAME) : '';
     if (!/^[\p{L}\p{M} .'’-]*$/u.test(name)) name = '';
-    const rec = { id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8), t: Date.now(), stars, text, name, course };
+    const rec = { id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8), t: Date.now(), stars, text, name, course, verified: v.user };
     try { await store.add(rec); } catch (e) { return fail(500, 'storage', 'Your review could not be saved. Try again in a moment.'); }
     const out = pub(rec);
-    if (!(await viewer(req, env)).user) { if (out.name) out.named = true; out.name = ''; }   // the name is stored, but only a logged-in visitor gets it back
     return json(201, { review: out });
   }
 
