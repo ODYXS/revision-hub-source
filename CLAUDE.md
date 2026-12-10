@@ -218,7 +218,7 @@ In that folder the build owns `public, functions, wrangler.toml` and clears only
 - **Full cases:**
   - 13 made-up companies (BrightPixel Studio … SkyLens Drones, plus PageTurn Books, PeakLearn Online and GreenCrate Meals, which use inventory, prepaid expenses and unearned revenues), at levels 1–4, listed by level, each taking about an hour at most and written like the IT-4U worksheet.
   - Build them with the `fxCase` helpers in `f4_cases.js`; the data lives in `f5_casedata.js`.
-  - Scoring: +1 per correct journal line, −1 per extra line (an entry can't go below 0), +1 per correct statement figure. The result is a % out of 100.
+  - Scoring: +1 per correct journal line, −1 per line beyond the entry's size, a wrong line replacing an expected one costs nothing (an entry can't go below 0), +1 per correct statement figure. The result is a % out of 100.
   - After editing cases, run `node tests/fullcase_data_test.js`. It checks balance, allowed accounts and statements, and must print `ALL OK`.
 
 ### Macroeconomics and Political Science
@@ -346,7 +346,8 @@ notation (C₀, c, s, Yd, APC, APS, Y_R, k = 1 / (1 − c)); chapter 1 of the co
 - **POST:** adds a review.
   - Stars 1–5, text ≤ 400 characters, first name ≤ 30 characters.
   - Links are rejected. The honeypot field `website` drops bots.
-- **DELETE:** needs the header `x-admin-key` equal to the secret `REVIEWS_ADMIN_KEY` (12+ characters).
+- **Names are for logged-in visitors** (asked 10 December 2026): GET blanks `name` (and sets `named: true`) unless the request carries a valid login token (`Authorization: Bearer`, checked with `currentUser`); the client shows "Student" and a "Log in to see the names" note, and refetches on `rh:auth`.
+- **PATCH `?id=` `{hidden}` and DELETE** are admin only: the admin account (`STATS_ADMIN_EMAIL`, logged in) or the header `x-admin-key` equal to the secret `REVIEWS_ADMIN_KEY` (12+ characters). A hidden review (D1 column `hidden`) leaves the public list and the stats; the admin account sees every review in a Reviews card on its dashboard (`#dashRevs`, filled by `fb/feedback.js`), hidden ones dimmed with a Hidden tag, with Hide/Show and Delete (second press confirms) buttons. The public reviews row has no controls. The admin account is the `STATS_ADMIN_EMAIL` secret (zadigcolin76@gmail.com).
 - POST and DELETE: 60 requests/min per IP.
 - **Policy:** reviews are public and appear instantly. They are removed only if they're spam or insults; this was the user's choice "so it stays truthful".
 - **Admin page:** `/reviews-admin.html` (noindex, not linked).
@@ -386,6 +387,10 @@ Settings at the top of `build_site.py`:
 - `SITES` (meta descriptions)
 - `ASK` (example questions per course)
 - `I18N_ON` / `I18N_LANGS`
+
+## Patch notes
+
+Patch notes are their own view, `#patches` (a `section.more` in `hub_template.html`, opened by the **Patch notes** pill beside Legal information at the foot of Review & Contact, `#patchLink`; Back returns there). The card (`#patchNotes`, styled in `hub/hub.css`) is a tree: each **big update** (x.y, `.pn.big`: version pill, "Big update" tag, title, bullets) is a box, and its **small patches** (x.y.z, `.pn.small`: one short line) hang under it on elbow connectors inside `ol.pn-kids`, all in one `li.pn-g`. The newest three entries show (their group whole); the other groups unfold smoothly from the "Earlier patches" button at the end of the card (`.pn-fold`, a grid-rows height animation while the view follows the end). Keep the wording short and plain: no build or provider details. At each release add the patch to its group (or a new `li.pn-g` for a big update) with its French lines in `i18n/fr/10_core.txt`; dates are written by `hub.js` from `datetime`. Versions so far: 1.0 (24 Oct 2026) to 1.6.2 (10 Dec 2026).
 
 ## Legal information: a notice for AI copiers
 

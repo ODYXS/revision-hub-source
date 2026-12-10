@@ -98,7 +98,10 @@ function fxGrade(t, lines, none) {
   const key = (a, d) => a + (d ? '|D' : '|C');
   const want = {}; t.lines.forEach(([a, d, c]) => want[key(a, d)] = d || c);
   const got = {}; lines.forEach(l => { const k = key(l.a, l.d); got[k] = (got[k] || 0) + (l.d || l.c); });
-  let ok = 0, extra = 0; Object.keys(got).forEach(k => { if (!(k in want)) extra++; else if (fxClose(got[k], want[k])) ok++; });
+  // (11 December 2026) +1 per correct line (account, side and amount). A wrong line only replaces the one it should have been,
+  // so it costs nothing; the only penalty is for lines beyond the entry's size (-1 each), so listing every account does not pay.
+  let ok = 0; Object.keys(got).forEach(k => { if (k in want && fxClose(got[k], want[k])) ok++; });
+  const extra = Math.max(0, Object.keys(got).length - Object.keys(want).length);
   const marks = {}; lines.forEach(l => { const k = key(l.a, l.d); marks[l.i] = k in want && fxClose(got[k], want[k]); });
   return { pts: Math.max(0, ok - extra), max, marks };
 }
@@ -182,7 +185,7 @@ VIEWS.full = function () {
           h('li', null, `Write the journal entry for each of the ${C.T.length} transactions and submit it. You get the correction at once. Careful: an event can need no entry at all.`),
           h('li', null, `Fill in the income statement: ${nIS} figures.`),
           h('li', null, `Fill in the balance sheet at 31 December 2026: ${nBS} figures.`)),
-        h('p', { class: 'muted', text: 'Scoring: 1 point for each correct journal line, minus 1 for each line that should not be there (an entry never goes below 0), and 1 point for each correct figure. Your score is out of 100%. Amounts can be typed as 1600, 1,600 or 666.67.' }),
+        h('p', { class: 'muted', text: 'Scoring: 1 point for each correct journal line, minus 1 for each line beyond the size of the entry (an entry never goes below 0), and 1 point for each correct figure. Your score is out of 100%. Amounts can be typed as 1600, 1,600 or 666.67.' }),
         started && !sc.finished ? h('p', { class: 'fx-status', text: `In progress: ${sc.done} of ${sc.parts} parts submitted, ${sc.pct}% so far, ${fxTime(st.sec)} spent.` }) : null,
         sc && sc.finished ? h('p', { class: 'fx-status done', text: `Completed: ${sc.pct}%` + (st.best > sc.pct ? ` (best ${st.best}%)` : '') + ` in ${fxTime(st.time || st.sec)}.` }) : null,
         h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => run(i) }, sc && sc.finished ? 'Review my answers' : started ? 'Continue' : 'Start'), restart)));

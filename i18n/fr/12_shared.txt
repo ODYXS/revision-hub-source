@@ -116,3 +116,11 @@ Mixed questions from the course, on one page.||Des questions du cours mélangée
 Learn each chapter, practise with MCQs, then sit the final exam.||Étudie chaque chapitre, entraîne-toi avec les QCM, puis passe l'examen final.
 No account found||Aucun compte trouvé
 Show the accounts||Afficher les comptes
+Student||Étudiant
+Log in to see the names of the reviewers.||Connecte-toi pour voir les prénoms des auteurs.
+Hidden||Masqué
+Hide||Masquer
+Show||Afficher
+Sure? Delete||Sûr ? Supprimer
+Failed||Échec
+No reviews yet.||Aucun avis pour le moment.

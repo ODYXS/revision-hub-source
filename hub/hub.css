@@ -101,7 +101,7 @@ html:not(.rh-placed) :is(.hubbar,.stage){visibility:hidden;animation:rh-unhide 0
 .stage.dragging{cursor:grabbing}
 .stage:focus-visible{outline:none}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;transform-origin:50% var(--cy,50%);transition:transform var(--dur-4) var(--glide) .15s}
-:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"]) #gl{transform:scale(1.13);transition:transform var(--dur-4) var(--glide)}
+:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"]) #gl{transform:scale(1.13);transition:transform var(--dur-4) var(--glide)}
 .title{position:absolute;left:50%;top:var(--title-y,150px);transform:translate(-50%,-50%);z-index:5;margin:0;pointer-events:none;white-space:nowrap;
   font-family:var(--f-display);font-weight:600;letter-spacing:-.045em;font-size:var(--title-fs,96px);line-height:1}
 
@@ -181,12 +181,12 @@ html:not(.rh-placed) :is(.hubbar,.stage){visibility:hidden;animation:rh-unhide 0
   transition:opacity var(--dur-3) var(--ease) var(--back,0s), translate var(--dur-4) var(--ease) var(--back,0s), filter var(--dur-3) var(--ease) var(--back,0s)}
 .stage>.title{--back:.7s} .stage>.hit,.stage>.hub-flat{--back:.78s} .stage>.dock{--back:.86s} .stage>.down{--back:.92s}
 /* Pricing, Account, Word / Excel, Enter course (.rh-leaving) and the arrival from a course (.rh-returning, then settling back) use the same movement */
-:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],.rh-leaving,.rh-returning) .stage>:is(.title,.dock,.down,.hit,.hub-flat){
+:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"],.rh-leaving,.rh-returning) .stage>:is(.title,.dock,.down,.hit,.hub-flat){
   opacity:0;filter:blur(6px);pointer-events:none;transition-duration:var(--dur-2),var(--dur-2),var(--dur-2)}
-:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],.rh-leaving,.rh-returning) .stage>.title{translate:0 -42px;transition-delay:0s}
-:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],.rh-leaving,.rh-returning) .stage>:is(.hit,.hub-flat){translate:0 -18px;transition-delay:.04s}
-:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],.rh-leaving,.rh-returning) .stage>.dock{translate:0 26px;transition-delay:.08s}
-:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],.rh-leaving,.rh-returning) .stage>.down{translate:0 40px;transition-delay:.12s}
+:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"],.rh-leaving,.rh-returning) .stage>.title{translate:0 -42px;transition-delay:0s}
+:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"],.rh-leaving,.rh-returning) .stage>:is(.hit,.hub-flat){translate:0 -18px;transition-delay:.04s}
+:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"],.rh-leaving,.rh-returning) .stage>.dock{translate:0 26px;transition-delay:.08s}
+:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"],.rh-leaving,.rh-returning) .stage>.down{translate:0 40px;transition-delay:.12s}
 /* arriving already melted, and restoring from the history: no transition */
 :is(.rh-returning,.rh-instant) .stage>*{transition:none!important}
 .rh-instant :is(#gl,.more,.more [data-anim]){transition:none!important}
@@ -195,11 +195,11 @@ html:not(.rh-placed) :is(.hubbar,.stage){visibility:hidden;animation:rh-unhide 0
 .more{position:fixed;inset:0;z-index:20;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;visibility:hidden;
   padding:max(76px,calc(env(safe-area-inset-top) + 66px)) 0 40px;transition:visibility 0s linear .85s;
   scrollbar-gutter:stable both-edges}   /* a view that starts to scroll (Register's longer card) keeps its place: no sideways jump */
-:is([data-view="more"] #more,[data-view="pricing"] #pricing,[data-view="about"] #about,[data-view="account"] #account,[data-view="software"] #software,[data-view="legal"] #legal){visibility:visible;transition:visibility 0s}
+:is([data-view="more"] #more,[data-view="pricing"] #pricing,[data-view="about"] #about,[data-view="account"] #account,[data-view="software"] #software,[data-view="legal"] #legal,[data-view="patches"] #patches){visibility:visible;transition:visibility 0s}
 .more-in{display:flex;flex-direction:column;align-items:center;gap:var(--sp-5);min-height:100%;padding:0 16px}
 .more [data-anim]{opacity:0;translate:0 26px;scale:.97;
   transition:opacity var(--dur-2) var(--ease) calc(var(--k,0) * 35ms), translate var(--dur-3) var(--ease) calc(var(--k,0) * 35ms), scale var(--dur-3) var(--ease) calc(var(--k,0) * 35ms)}
-:is([data-view="more"] #more,[data-view="pricing"] #pricing,[data-view="about"] #about,[data-view="account"] #account,[data-view="software"] #software,[data-view="legal"] #legal) [data-anim]{opacity:1;translate:0 0;scale:1;
+:is([data-view="more"] #more,[data-view="pricing"] #pricing,[data-view="about"] #about,[data-view="account"] #account,[data-view="software"] #software,[data-view="legal"] #legal,[data-view="patches"] #patches) [data-anim]{opacity:1;translate:0 0;scale:1;
   transition:opacity var(--dur-3) var(--ease) calc(.5s + var(--i,0) * 70ms), translate var(--dur-4) var(--spring) calc(.5s + var(--i,0) * 70ms), scale var(--dur-4) var(--spring) calc(.5s + var(--i,0) * 70ms)}
 /* rims nothing shows (see restRims in hub.js): a view's own once hidden, the room's once a view covers it */
 .more.rest .irid::before,.more.rest .irid::after,.rh-away .stage .irid::before,.rh-away .stage .irid::after{animation-play-state:paused}
@@ -223,6 +223,8 @@ html:not(.rh-placed) :is(.hubbar,.stage){visibility:hidden;animation:rh-unhide 0
 /* under the contact: the disclaimer, the copyright and the way to the legal information */
 .legal-foot{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2)}
 .legal-foot .pill{margin-top:6px;min-height:30px;padding:5px 12px 5px 10px;gap:var(--sp-2);font-size:.78rem}   /* a quiet link, not a call to action */
+.legal-pills{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-2)}   /* two equal pills */
+.legal-pills .pill{justify-content:center;margin-top:6px;white-space:nowrap;width:9.8rem}   /* the same width, wide enough for the longer name */
 .legal-foot .pill svg{width:var(--ic-sm);height:var(--ic-sm)}
 
 /* Legal information: the sections as frosted sheets (long text reads on an even surface), pills to jump to each. The pills
@@ -262,6 +264,43 @@ html:not(.rh-placed) :is(.hubbar,.stage){visibility:hidden;animation:rh-unhide 0
 .about-head h2 .lite{font-weight:300}
 .about-head h2 em{font-style:normal;color:var(--accent)}
 .about-text{margin:0;color:var(--muted);max-width:60ch;line-height:1.6}
+/* Patch notes (11 December 2026): the history under About. Big updates are tinted cards with a solid version pill and a bulleted list;
+   small patches are one quiet line with a thin rule. The last three show; the rest open from a drop-down. */
+.pn-card{display:flex;flex-direction:column;gap:var(--sp-4);width:min(720px,100%);box-sizing:border-box;padding:var(--sp-5) var(--sp-4);border-radius:var(--r-xl);box-shadow:var(--shadow-2);margin-bottom:var(--sp-6)}
+@media (min-width:700px){.pn-card{padding:var(--sp-6)}}
+.pn-h{margin:0;font-family:var(--f-display);font-weight:600;letter-spacing:-.04em;font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.05}
+.pn-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-3)}
+.pn{display:flex;flex-direction:column;gap:6px;text-align:left}
+.pn-top{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.pn-top time{margin-left:auto;font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.pn-v{font:600 .8rem/1 var(--f-display);padding:5px 10px;border-radius:var(--r-pill);color:var(--accent);background:color-mix(in oklab, var(--accent) 14%, transparent)}
+.pn-tag{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.pn.big{padding:var(--sp-4);border-radius:var(--r-lg);background:color-mix(in oklab, var(--accent) 8%, transparent);box-shadow:inset 0 0 0 1px color-mix(in oklab, var(--accent) 26%, transparent)}
+.pn.big .pn-v{background:var(--accent-fill);color:#fff;font-size:.9rem;padding:6px 12px}
+.pn.big h4{margin:2px 0 0;font:600 1.25rem/1.2 var(--f-display);letter-spacing:-.02em}
+.pn.big ul{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:3px;color:var(--muted);font-size:.92rem;line-height:1.5}
+/* the tree: a big update is the box, its small patches hang under it on an elbow line */
+.pn-g{display:flex;flex-direction:column}
+.pn-list>.pn-g+.pn-g{margin-top:var(--sp-2)}
+.pn-kids{list-style:none;margin:0 0 0 26px;padding:0}
+.pn.small{--ln:color-mix(in oklab, var(--ink) 24%, transparent);position:relative;padding:14px 0 6px 40px}
+.pn.small::before{content:"";position:absolute;left:0;top:0;width:28px;height:28px;border-left:2px solid var(--ln);border-bottom:2px solid var(--ln);border-bottom-left-radius:16px}
+.pn-kids>.pn.small:not(:last-child)::after{content:"";position:absolute;left:0;top:0;bottom:0;border-left:2px solid var(--ln)}   /* the trunk runs straight past each elbow to the next patch */
+.pn.small .pn-top{min-height:28px;margin-top:-1px}
+.pn.small p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.5}
+.pn.small .pn-v{font-size:.74rem;padding:4px 9px}
+.pn-more{display:flex;flex-direction:column;gap:var(--sp-4)}
+.pn-fold{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows var(--dur-3) var(--glide), opacity var(--dur-3) var(--ease)}
+.pn-fold.open{grid-template-rows:1fr;opacity:1}
+.pn-fold-in{overflow:hidden;min-height:0}
+@media (prefers-reduced-motion:reduce){.pn-fold{transition:none}}
+.pn-toggle{width:100%;border:0;display:flex;align-items:center;justify-content:center;gap:var(--sp-2);cursor:pointer;min-height:40px;padding:6px 8px 6px 18px;border-radius:var(--r-pill);font:600 .9rem var(--f-display);color:var(--ink);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);transition:background-color var(--dur-2) var(--ease)}
+.pn-toggle:hover{background:var(--glass-hi)}
+.pn-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pn-chev{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:color-mix(in oklab, var(--accent) 16%, transparent)}
+.pn-chev svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--dur-2) var(--ease)}
+.pn-toggle[aria-expanded="true"] .pn-chev svg{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.pn-chev svg,.pn-toggle{transition:none}}
 
 /* Pricing: two plans drawn like the course cards; the Premium one has the iridescent rim */
 .price-head{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);text-align:center}
@@ -512,5 +551,9 @@ html.rh-view-out #software [data-anim]{opacity:0;filter:blur(6px);translate:0 -1
 @media (prefers-reduced-motion:reduce){
   #gl,.more,.more [data-anim],.stage>*,.enter-btn,.swap>*,.acct-grow,.acct .seg.acct-mode :is(.thumb,button){transition:none!important}
   .dash.intro *{animation:none!important}
-  :is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"]) #gl{transform:none}
+  :is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"]) #gl{transform:none}
 }
+
+/* About: the two cards side by side, stacked on phones */
+@media (min-width:900px){#about .more-in{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:stretch;min-height:0}#about .about-card{flex:1 1 0;width:auto;max-width:480px;min-width:0}}
+@media (min-width:900px){#about .about-card .pill{margin-top:auto}}

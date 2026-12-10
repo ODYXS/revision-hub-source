@@ -19,7 +19,7 @@
   };
   const LAST = 'rh-hub-v1';
   const N = COURSES.length, PAD = 48, BTN_H = 48;
-  const root = document.documentElement, stage = $('stage'), more = $('more'), pricing = $('pricing'), about = $('about'), account = $('account'), software = $('software'), legal = $('legal'), cv = $('gl'), enterBtn = $('enterBtn'), live = $('live'), flatRow = $('flat');
+  const root = document.documentElement, stage = $('stage'), more = $('more'), pricing = $('pricing'), about = $('about'), account = $('account'), software = $('software'), legal = $('legal'), patches = $('patches'), cv = $('gl'), enterBtn = $('enterBtn'), live = $('live'), flatRow = $('flat');
   const reduce = RH.reduced;
   // fluted glass behind the cards on both sides of the room, rings round the card on phones (asked on 13 November 2026):
   // its reeds' width in px (half that on phones) and how strongly each bends the light behind it
@@ -482,9 +482,9 @@ void main(){
   }, true);
 
   // ---------- views: the room melts, Review & Contact, About, Pricing or Account surfaces on top (no page scroll in between) ----------
-  const PANES = { more, pricing, about, account, software, legal };
+  const PANES = { more, pricing, about, account, software, legal, patches };
   const backMain = $('backMain');   // the top-left pill: Back to Main in the room, Back inside a view (html[data-view], hub.css)
-  const OPENER = { more: 'down', pricing: 'down', about: 'aboutLink', account: 'accountLink', software: 'enterBtn', legal: 'down' };   // where focus goes back to
+  const OPENER = { more: 'down', pricing: 'down', about: 'aboutLink', account: 'accountLink', software: 'enterBtn', legal: 'down', patches: 'down' };   // where focus goes back to
   // the rims' hue spin (main-thread style work) is paused for what nothing shows: a view's once it has gone hidden (.85 s) and the
   // room's once a view covers it; any change of view resumes them at once, from where they stopped
   let restT = 0;
@@ -507,7 +507,7 @@ void main(){
     if (away) PANES[v].scrollTop = 0;
     wake();
     // back from Legal information: focus returns to the link that opened it (in Review & Contact, or on the account card)
-    const back = was === 'legal' ? (v === 'more' ? 'legalLink' : v === 'account' && legalFrom) : null;
+    const back = was === 'legal' ? (v === 'more' ? 'legalLink' : v === 'account' && legalFrom) : was === 'patches' && v === 'more' ? 'patchLink' : null;
     if (was === 'legal') legalFrom = null;
     for (const [c, off] of [['bm-l', away], ['bm-b', !away]]) backMain.querySelector('.' + c).setAttribute('aria-hidden', off);   // its name: Back to Main, or Back
     const to = back || (away ? 'backMain' : OPENER[was]);
@@ -584,14 +584,14 @@ void main(){
   // #reviews is the Review & Contact view, #pricing the Pricing view, #account the Account view, #software Business
   // Software's Word / Excel, #legal the legal information: a link or a reload opens them, and the browser Back button closes them
   let pushed = false, legalFrom = null;   // legalFrom: the account card's link that opened Legal information
-  const viewOf = h => ({ '#reviews': 'more', '#pricing': pricingOn ? 'pricing' : 'hub', '#about': 'about', '#account': 'account', '#software': 'software', '#legal': 'legal' })[h] || 'hub';
+  const viewOf = h => ({ '#reviews': 'more', '#pricing': pricingOn ? 'pricing' : 'hub', '#about': 'about', '#account': 'account', '#software': 'software', '#legal': 'legal', '#patches': 'patches' })[h] || 'hub';
   function openView(v) { if (root.dataset.view !== v) { pushed = true; location.hash = v; } }
   addEventListener('hashchange', () => {
     if (!pricingOn && location.hash === '#pricing') history.replaceState(history.state, '', location.pathname + location.search);   // closed
     showView(viewOf(location.hash));
   });
   $('down').onclick = () => { pushed = true; location.hash = 'reviews'; };
-  for (const [id, v] of [['aboutLink', 'about'], ['accountLink', 'account'], ['legalLink', 'legal']])
+  for (const [id, v] of [['aboutLink', 'about'], ['accountLink', 'account'], ['legalLink', 'legal'], ['patchLink', 'patches']])
     $(id).addEventListener('click', e => { e.preventDefault(); if (e.currentTarget.getAttribute('aria-disabled') !== 'true') openView(v); });
   // Legal information: each pill scrolls its section into view (a #hash would close the view)
   const toSection = id => {
@@ -1052,6 +1052,13 @@ void main(){
   fontsIn.then(() => { if (ready) { buildAtlases(); wake(); } });
   // the French dictionary can arrive after the first paint
   addEventListener('i18n:ready', () => { if (ready) { buildAtlases(); wake(); } });
+  // Patch notes: each date is written in the page's language
+  { const f = new Intl.DateTimeFormat(document.documentElement.lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); document.querySelectorAll('.pn time[datetime]').forEach(t => { t.textContent = f.format(new Date(t.dateTime + 'T12:00:00Z')); }); }
+  // Earlier patches: the button sits at the end of the card; the older patches unfold above it while the view follows the growing end
+  { const b = document.getElementById('pnToggle'), f = document.getElementById('pnOlder'); if (b && f) b.addEventListener('click', () => {
+    const on = !f.classList.contains('open'); f.classList.toggle('open', on); f.inert = !on; b.setAttribute('aria-expanded', String(on));
+    if (on && !reduce) { const t0 = performance.now(), follow = () => { patches.scrollTop = patches.scrollHeight; if (performance.now() - t0 < 750) requestAnimationFrame(follow); }; follow(); }
+    else if (on) patches.scrollTop = patches.scrollHeight; }); }
   root.classList.add('rh-placed');   // geometry and controls are in: the bar and the stage show (hub.css)
   // the veil (head script, hub.css) lifts once the fonts and the translation are in, the top bar is fitted again and
   // the room has drawn its first frame with the cards; the head script's own timer lifts it after 1.2 s at most

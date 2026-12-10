@@ -1431,7 +1431,7 @@ html:not(.rh-placed) :is(.hubbar,.stage){visibility:hidden;animation:rh-unhide 0
 .stage.dragging{cursor:grabbing}
 .stage:focus-visible{outline:none}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;transform-origin:50% var(--cy,50%);transition:transform var(--dur-4) var(--glide) .15s}
-:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"]) #gl{transform:scale(1.13);transition:transform var(--dur-4) var(--glide)}
+:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"]) #gl{transform:scale(1.13);transition:transform var(--dur-4) var(--glide)}
 .title{position:absolute;left:50%;top:var(--title-y,150px);transform:translate(-50%,-50%);z-index:5;margin:0;pointer-events:none;white-space:nowrap;
   font-family:var(--f-display);font-weight:600;letter-spacing:-.045em;font-size:var(--title-fs,96px);line-height:1}
 
@@ -1511,12 +1511,12 @@ html:not(.rh-placed) :is(.hubbar,.stage){visibility:hidden;animation:rh-unhide 0
   transition:opacity var(--dur-3) var(--ease) var(--back,0s), translate var(--dur-4) var(--ease) var(--back,0s), filter var(--dur-3) var(--ease) var(--back,0s)}
 .stage>.title{--back:.7s} .stage>.hit,.stage>.hub-flat{--back:.78s} .stage>.dock{--back:.86s} .stage>.down{--back:.92s}
 /* Pricing, Account, Word / Excel, Enter course (.rh-leaving) and the arrival from a course (.rh-returning, then settling back) use the same movement */
-:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],.rh-leaving,.rh-returning) .stage>:is(.title,.dock,.down,.hit,.hub-flat){
+:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"],.rh-leaving,.rh-returning) .stage>:is(.title,.dock,.down,.hit,.hub-flat){
   opacity:0;filter:blur(6px);pointer-events:none;transition-duration:var(--dur-2),var(--dur-2),var(--dur-2)}
-:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],.rh-leaving,.rh-returning) .stage>.title{translate:0 -42px;transition-delay:0s}
-:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],.rh-leaving,.rh-returning) .stage>:is(.hit,.hub-flat){translate:0 -18px;transition-delay:.04s}
-:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],.rh-leaving,.rh-returning) .stage>.dock{translate:0 26px;transition-delay:.08s}
-:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],.rh-leaving,.rh-returning) .stage>.down{translate:0 40px;transition-delay:.12s}
+:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"],.rh-leaving,.rh-returning) .stage>.title{translate:0 -42px;transition-delay:0s}
+:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"],.rh-leaving,.rh-returning) .stage>:is(.hit,.hub-flat){translate:0 -18px;transition-delay:.04s}
+:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"],.rh-leaving,.rh-returning) .stage>.dock{translate:0 26px;transition-delay:.08s}
+:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"],.rh-leaving,.rh-returning) .stage>.down{translate:0 40px;transition-delay:.12s}
 /* arriving already melted, and restoring from the history: no transition */
 :is(.rh-returning,.rh-instant) .stage>*{transition:none!important}
 .rh-instant :is(#gl,.more,.more [data-anim]){transition:none!important}
@@ -1525,11 +1525,11 @@ html:not(.rh-placed) :is(.hubbar,.stage){visibility:hidden;animation:rh-unhide 0
 .more{position:fixed;inset:0;z-index:20;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;visibility:hidden;
   padding:max(76px,calc(env(safe-area-inset-top) + 66px)) 0 40px;transition:visibility 0s linear .85s;
   scrollbar-gutter:stable both-edges}   /* a view that starts to scroll (Register's longer card) keeps its place: no sideways jump */
-:is([data-view="more"] #more,[data-view="pricing"] #pricing,[data-view="about"] #about,[data-view="account"] #account,[data-view="software"] #software,[data-view="legal"] #legal){visibility:visible;transition:visibility 0s}
+:is([data-view="more"] #more,[data-view="pricing"] #pricing,[data-view="about"] #about,[data-view="account"] #account,[data-view="software"] #software,[data-view="legal"] #legal,[data-view="patches"] #patches){visibility:visible;transition:visibility 0s}
 .more-in{display:flex;flex-direction:column;align-items:center;gap:var(--sp-5);min-height:100%;padding:0 16px}
 .more [data-anim]{opacity:0;translate:0 26px;scale:.97;
   transition:opacity var(--dur-2) var(--ease) calc(var(--k,0) * 35ms), translate var(--dur-3) var(--ease) calc(var(--k,0) * 35ms), scale var(--dur-3) var(--ease) calc(var(--k,0) * 35ms)}
-:is([data-view="more"] #more,[data-view="pricing"] #pricing,[data-view="about"] #about,[data-view="account"] #account,[data-view="software"] #software,[data-view="legal"] #legal) [data-anim]{opacity:1;translate:0 0;scale:1;
+:is([data-view="more"] #more,[data-view="pricing"] #pricing,[data-view="about"] #about,[data-view="account"] #account,[data-view="software"] #software,[data-view="legal"] #legal,[data-view="patches"] #patches) [data-anim]{opacity:1;translate:0 0;scale:1;
   transition:opacity var(--dur-3) var(--ease) calc(.5s + var(--i,0) * 70ms), translate var(--dur-4) var(--spring) calc(.5s + var(--i,0) * 70ms), scale var(--dur-4) var(--spring) calc(.5s + var(--i,0) * 70ms)}
 /* rims nothing shows (see restRims in hub.js): a view's own once hidden, the room's once a view covers it */
 .more.rest .irid::before,.more.rest .irid::after,.rh-away .stage .irid::before,.rh-away .stage .irid::after{animation-play-state:paused}
@@ -1553,6 +1553,8 @@ html:not(.rh-placed) :is(.hubbar,.stage){visibility:hidden;animation:rh-unhide 0
 /* under the contact: the disclaimer, the copyright and the way to the legal information */
 .legal-foot{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2)}
 .legal-foot .pill{margin-top:6px;min-height:30px;padding:5px 12px 5px 10px;gap:var(--sp-2);font-size:.78rem}   /* a quiet link, not a call to action */
+.legal-pills{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-2)}   /* two equal pills */
+.legal-pills .pill{justify-content:center;margin-top:6px;white-space:nowrap;width:9.8rem}   /* the same width, wide enough for the longer name */
 .legal-foot .pill svg{width:var(--ic-sm);height:var(--ic-sm)}
 
 /* Legal information: the sections as frosted sheets (long text reads on an even surface), pills to jump to each. The pills
@@ -1592,6 +1594,43 @@ html:not(.rh-placed) :is(.hubbar,.stage){visibility:hidden;animation:rh-unhide 0
 .about-head h2 .lite{font-weight:300}
 .about-head h2 em{font-style:normal;color:var(--accent)}
 .about-text{margin:0;color:var(--muted);max-width:60ch;line-height:1.6}
+/* Patch notes (11 December 2026): the history under About. Big updates are tinted cards with a solid version pill and a bulleted list;
+   small patches are one quiet line with a thin rule. The last three show; the rest open from a drop-down. */
+.pn-card{display:flex;flex-direction:column;gap:var(--sp-4);width:min(720px,100%);box-sizing:border-box;padding:var(--sp-5) var(--sp-4);border-radius:var(--r-xl);box-shadow:var(--shadow-2);margin-bottom:var(--sp-6)}
+@media (min-width:700px){.pn-card{padding:var(--sp-6)}}
+.pn-h{margin:0;font-family:var(--f-display);font-weight:600;letter-spacing:-.04em;font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.05}
+.pn-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-3)}
+.pn{display:flex;flex-direction:column;gap:6px;text-align:left}
+.pn-top{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.pn-top time{margin-left:auto;font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.pn-v{font:600 .8rem/1 var(--f-display);padding:5px 10px;border-radius:var(--r-pill);color:var(--accent);background:color-mix(in oklab, var(--accent) 14%, transparent)}
+.pn-tag{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.pn.big{padding:var(--sp-4);border-radius:var(--r-lg);background:color-mix(in oklab, var(--accent) 8%, transparent);box-shadow:inset 0 0 0 1px color-mix(in oklab, var(--accent) 26%, transparent)}
+.pn.big .pn-v{background:var(--accent-fill);color:#fff;font-size:.9rem;padding:6px 12px}
+.pn.big h4{margin:2px 0 0;font:600 1.25rem/1.2 var(--f-display);letter-spacing:-.02em}
+.pn.big ul{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:3px;color:var(--muted);font-size:.92rem;line-height:1.5}
+/* the tree: a big update is the box, its small patches hang under it on an elbow line */
+.pn-g{display:flex;flex-direction:column}
+.pn-list>.pn-g+.pn-g{margin-top:var(--sp-2)}
+.pn-kids{list-style:none;margin:0 0 0 26px;padding:0}
+.pn.small{--ln:color-mix(in oklab, var(--ink) 24%, transparent);position:relative;padding:14px 0 6px 40px}
+.pn.small::before{content:"";position:absolute;left:0;top:0;width:28px;height:28px;border-left:2px solid var(--ln);border-bottom:2px solid var(--ln);border-bottom-left-radius:16px}
+.pn-kids>.pn.small:not(:last-child)::after{content:"";position:absolute;left:0;top:0;bottom:0;border-left:2px solid var(--ln)}   /* the trunk runs straight past each elbow to the next patch */
+.pn.small .pn-top{min-height:28px;margin-top:-1px}
+.pn.small p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.5}
+.pn.small .pn-v{font-size:.74rem;padding:4px 9px}
+.pn-more{display:flex;flex-direction:column;gap:var(--sp-4)}
+.pn-fold{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows var(--dur-3) var(--glide), opacity var(--dur-3) var(--ease)}
+.pn-fold.open{grid-template-rows:1fr;opacity:1}
+.pn-fold-in{overflow:hidden;min-height:0}
+@media (prefers-reduced-motion:reduce){.pn-fold{transition:none}}
+.pn-toggle{width:100%;border:0;display:flex;align-items:center;justify-content:center;gap:var(--sp-2);cursor:pointer;min-height:40px;padding:6px 8px 6px 18px;border-radius:var(--r-pill);font:600 .9rem var(--f-display);color:var(--ink);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);transition:background-color var(--dur-2) var(--ease)}
+.pn-toggle:hover{background:var(--glass-hi)}
+.pn-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pn-chev{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:color-mix(in oklab, var(--accent) 16%, transparent)}
+.pn-chev svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--dur-2) var(--ease)}
+.pn-toggle[aria-expanded="true"] .pn-chev svg{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.pn-chev svg,.pn-toggle{transition:none}}
 
 /* Pricing: two plans drawn like the course cards; the Premium one has the iridescent rim */
 .price-head{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);text-align:center}
@@ -1842,8 +1881,12 @@ html.rh-view-out #software [data-anim]{opacity:0;filter:blur(6px);translate:0 -1
 @media (prefers-reduced-motion:reduce){
   #gl,.more,.more [data-anim],.stage>*,.enter-btn,.swap>*,.acct-grow,.acct .seg.acct-mode :is(.thumb,button){transition:none!important}
   .dash.intro *{animation:none!important}
-  :is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"]) #gl{transform:none}
+  :is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"]) #gl{transform:none}
 }
+
+/* About: the two cards side by side, stacked on phones */
+@media (min-width:900px){#about .more-in{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:stretch;min-height:0}#about .about-card{flex:1 1 0;width:auto;max-width:480px;min-width:0}}
+@media (min-width:900px){#about .about-card .pill{margin-top:auto}}
 
 </style>
 <style data-i18n>
@@ -1860,7 +1903,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="b47c7aabed5c" data-parts="core">
+<script data-i18n data-ver="342d969773df" data-parts="core">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -2054,7 +2097,55 @@ html.i18n-wait body{visibility:hidden}
     <div class="legal-foot" data-anim>
       <p class="official">A student project to help with revision. Not an official EDHEC website.</p>
       <p class="official">© 2026 Zadig Colin. All rights reserved.</p>
-      <a class="pill lg" id="legalLink" href="#legal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6C5.46957 2 4.96086 2.21072 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8M14 2C14.3166 1.99949 14.6301 2.06161 14.9225 2.18277C15.215 2.30394 15.4806 2.48176 15.704 2.706L19.292 6.294C19.5168 6.51751 19.6952 6.78335 19.8167 7.07616C19.9382 7.36898 20.0005 7.68297 20 8M14 2V7C14 7.26522 14.1054 7.51957 14.2929 7.70711C14.4804 7.89464 14.7348 8 15 8L20 8M10 9H8M16 13H8M16 17H8"/></svg><span>Legal information</span></a>
+      <div class="legal-pills"><a class="pill lg" id="patchLink" href="#patches"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 1.9 1.9.8-1.9.8L19 20.4l-.8-1.9-1.9-.8 1.9-.8z"/></svg><span>Patch notes</span></a><a class="pill lg" id="legalLink" href="#legal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6C5.46957 2 4.96086 2.21072 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8M14 2C14.3166 1.99949 14.6301 2.06161 14.9225 2.18277C15.215 2.30394 15.4806 2.48176 15.704 2.706L19.292 6.294C19.5168 6.51751 19.6952 6.78335 19.8167 7.07616C19.9382 7.36898 20.0005 7.68297 20 8M14 2V7C14 7.26522 14.1054 7.51957 14.2929 7.70711C14.4804 7.89464 14.7348 8 15 8L20 8M10 9H8M16 13H8M16 17H8"/></svg><span>Legal information</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="more" id="patches" aria-label="Patch notes" inert>
+  <div class="more-in">
+    <div class="pn-card lg" id="patchNotes" data-anim>
+      <div class="about-head">
+        <p class="eyebrow"><i aria-hidden="true"></i><span>Patch notes</span></p>
+        <h3 class="pn-h">What’s new</h3>
+      </div>
+      <ol class="pn-list">
+        <li class="pn-g"><div class="pn big"><div class="pn-top"><span class="pn-v">v1.6</span><span class="pn-tag">Big update</span><time datetime="2026-12-09" data-noi18n>9 Dec 2026</time></div><h4>Exams and spoken chapters</h4><ul><li>Political Science exam</li><li>A new Financial Accounting case each time</li><li>Listen to the chapters</li></ul></div>
+          <ol class="pn-kids">
+            <li class="pn small"><div class="pn-top"><span class="pn-v">v1.6.1</span><time datetime="2026-12-09" data-noi18n>9 Dec 2026</time></div><p>New start pages and a bug fix.</p></li>
+            <li class="pn small"><div class="pn-top"><span class="pn-v">v1.6.2</span><time datetime="2026-12-10" data-noi18n>10 Dec 2026</time></div><p>A type-and-pick account field, and fairer marking.</p></li>
+          </ol>
+        </li>
+      </ol>
+      <div class="pn-more">
+        <div class="pn-fold" id="pnOlder" inert><div class="pn-fold-in"><ol class="pn-list">
+        <li class="pn-g"><div class="pn big"><div class="pn-top"><span class="pn-v">v1.5</span><span class="pn-tag">Big update</span><time datetime="2026-12-03" data-noi18n>3 Dec 2026</time></div><h4>A lighter site</h4><ul><li>Flashcards removed</li><li>Faster loading</li></ul></div>
+          <ol class="pn-kids">
+            <li class="pn small"><div class="pn-top"><span class="pn-v">v1.5.1</span><time datetime="2026-12-05" data-noi18n>5 Dec 2026</time></div><p>Listen bar on the chapters.</p></li>
+            <li class="pn small"><div class="pn-top"><span class="pn-v">v1.5.2</span><time datetime="2026-12-07" data-noi18n>7 Dec 2026</time></div><p>Macroeconomics final exam.</p></li>
+          </ol>
+        </li>
+        <li class="pn-g"><div class="pn big"><div class="pn-top"><span class="pn-v">v1.4</span><span class="pn-tag">Big update</span><time datetime="2026-11-12" data-noi18n>12 Nov 2026</time></div><h4>Political Science</h4><ul><li>Sessions 1 and 2</li><li>Open questions marked by AI</li></ul></div>
+          <ol class="pn-kids">
+            <li class="pn small"><div class="pn-top"><span class="pn-v">v1.4.1</span><time datetime="2026-11-13" data-noi18n>13 Nov 2026</time></div><p>New logo and intro. About page.</p></li>
+            <li class="pn small"><div class="pn-top"><span class="pn-v">v1.4.2</span><time datetime="2026-11-17" data-noi18n>17 Nov 2026</time></div><p>Macroeconomics Formulas tab.</p></li>
+          </ol>
+        </li>
+        <li class="pn-g"><div class="pn big"><div class="pn-top"><span class="pn-v">v1.3</span><span class="pn-tag">Big update</span><time datetime="2026-11-07" data-noi18n>7 Nov 2026</time></div><h4>A new look</h4><ul><li>A new typeface</li><li>Liquid glass design</li></ul></div>
+          <ol class="pn-kids">
+            <li class="pn small"><div class="pn-top"><span class="pn-v">v1.3.1</span><time datetime="2026-11-10" data-noi18n>10 Nov 2026</time></div><p>Macroeconomics chapters 6 and 7.</p></li>
+          </ol>
+        </li>
+        <li class="pn-g"><div class="pn big"><div class="pn-top"><span class="pn-v">v1.2</span><span class="pn-tag">Big update</span><time datetime="2026-11-02" data-noi18n>2 Nov 2026</time></div><h4>Accounts and a new address</h4><ul><li>revision-hub.fr</li><li>Continue with Google</li></ul></div>
+          <ol class="pn-kids">
+            <li class="pn small"><div class="pn-top"><span class="pn-v">v1.2.1</span><time datetime="2026-11-03" data-noi18n>3 Nov 2026</time></div><p>Terms of use at sign-up.</p></li>
+          </ol>
+        </li>
+        <li class="pn-g"><div class="pn big"><div class="pn-top"><span class="pn-v">v1.1</span><span class="pn-tag">Big update</span><time datetime="2026-10-25" data-noi18n>25 Oct 2026</time></div><h4>Accounts and Macroeconomics</h4><ul><li>Log in and a progress dashboard</li><li>The Macroeconomics course</li></ul></div></li>
+        <li class="pn-g"><div class="pn big"><div class="pn-top"><span class="pn-v">v1.0</span><span class="pn-tag">Big update</span><time datetime="2026-10-24" data-noi18n>24 Oct 2026</time></div><h4>Launch</h4><ul><li>Financial Accounting and Business Software</li><li>English and French</li></ul></div></li>
+        </ol></div></div>
+        <button class="pn-toggle" id="pnToggle" type="button" aria-expanded="false" aria-controls="pnOlder"><span>Earlier patches</span><span class="pn-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+      </div>
     </div>
   </div>
 </section>
@@ -2099,7 +2190,7 @@ html.i18n-wait body{visibility:hidden}
           <li>The hub helps you revise. It does not promise any grade or exam result.</li>
           <li>The hub is free and offered as it is: its lessons and answers can contain mistakes, and it can change, pause or stop at any time.</li>
           <li>Ask AI answers come from an AI model and can be wrong. Do not type personal information into it.</li>
-          <li>Reviews are not checked before they appear: they are public as soon as they are posted, with their date. Spam, insults and links are removed. Write only what you are happy to see published; your first name is optional.</li>
+          <li>Reviews are not checked before they appear: they are public as soon as they are posted, with their date. Spam, insults and links are removed. Write only what you are happy to see published; your first name is optional and only logged-in visitors see it.</li>
           <li>An account is personal: use your own e-mail address, keep your password to yourself, and make only one. You can delete your saved progress, or your whole account, at any time from your dashboard.</li>
           <li>The same account works on Nexus, the partner site, which has its own terms.</li>
           <li>An account or a review that breaks these terms can be removed.</li>
@@ -2115,7 +2206,7 @@ html.i18n-wait body{visibility:hidden}
           <dt>On your device</dt><dd>Your scores and progress, Night / Day, language and voice choices, your login and your number of Ask AI questions today are kept in your browser's storage. They stay on this device, unless you log in to an account. This storage only serves the hub's own features and is never used to track you, so it needs no consent. The cookie button at the bottom right asks whether the hub may remember the last course you opened: that is the only optional item, it stays off until you accept, and your choice is kept in the same storage.</dd>
           <dt>Ask AI</dt><dd>Your question and the conversation so far are sent to Google (the Gemini API, Google LLC, United States), whose AI writes the answer, or to Groq, Inc. (United States) when Google's service does not answer. Google may use what it receives to improve its products, so do not write personal information in your questions. The hub does not keep them.</dd>
           <dt>Explain (Political Science)</dt><dd>Your written answers are sent to Google (the Gemini API, Google LLC, United States), whose AI grades them against the course's key ideas, or to Groq, Inc. (United States) when Google's service does not answer. Google may use what it receives to improve its products, so do not write personal information in your answers. The hub does not keep them; your grades stay on your device and, logged in, in your progress.</dd>
-          <dt>Reviews</dt><dd>Your stars, your text, your first name if you give one and the course are stored with the host and shown to everyone, until the review is removed.</dd>
+          <dt>Reviews</dt><dd>Your stars, your text, your first name if you give one and the course are stored with the host until the review is removed. Everyone sees the stars, the text and the course; only logged-in visitors see the first name. A review can be hidden or removed if it is spam or an insult.</dd>
           <dt>Accounts</dt><dd>Your name, e-mail and password are kept by the login service, Supabase, on its servers in Stockholm (Sweden), with the date you accepted the terms of use. Your password goes straight to it: the hub never sees it. Its e-mails to you (to confirm your address or choose a new password) are sent through Gmail (Google). Your results and your time on the site are kept with the host under an account number, without your name or e-mail. All of it is kept until you delete it: Delete my account, on your dashboard, deletes your account and your saved progress. The same account also works on Nexus, the partner site, which keeps its own results.</dd>
           <dt>Google sign-in</dt><dd>If you choose Continue with Google, Google gives the login service your name, your e-mail address and your profile picture, and Google knows you signed in to the hub. The hub uses only your name and e-mail.</dd>
           <dt>Hosting and fonts</dt><dd>The host named in the legal notice receives your IP address to send you the pages. To block abuse, such as too many requests in a minute, the hub counts requests under a scrambled form of your address and forgets it after that minute. The fonts come from Google Fonts, which also receives your IP address.</dd>
@@ -2161,6 +2252,14 @@ html.i18n-wait body{visibility:hidden}
       <p class="about-text">We are Christo and Zadig, two EDHEC BBA1 students on the English track in Lille. We split the courses between us and each built a free revision lab, in our own style. Nexus Hub is the front door: pick a subject, it opens the lab that covers it.</p>
     </div>
     <a class="pill lg irid" id="aboutNexus" href="https://nexusandhub.com/"><span>Visit Nexus Hub</span></a>
+    </div>
+    <div class="about-card lg" data-anim>
+    <div class="about-head">
+      <p class="eyebrow"><i aria-hidden="true"></i><span>ODYXS · Zadig’s project</span></p>
+      <h2><b>Finance,</b> <span class="lite">made <em>clear.</em></span></h2>
+      <p class="about-text">Zadig built ODYXS on his own: personal finance, portfolio tracking, an ETF savings calculator and a market news digest in one plain place. Free, for information only.</p>
+    </div>
+    <a class="pill lg irid" id="aboutFinancial" href="https://financial-hub.zadigcolin76.workers.dev/" target="_blank" rel="noopener"><span>Visit ODYXS</span></a>
     </div>
   </div>
 </section>
@@ -2274,6 +2373,10 @@ html.i18n-wait body{visibility:hidden}
         <div class="dash-tile lg"><span class="dash-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-2.6-1.6-4.8-4-5.6"/></svg></span><b class="dash-tv" id="adminWeek">0</b><span class="dash-tl">Weekly users</span></div>
         <p class="dash-tile lg dash-admin-note">Only you see this card. Visitors counted once a day, in Paris time.</p>
       </div>
+      <section class="dash-card" id="dashRevs" aria-labelledby="dashRevsT" hidden>
+        <div class="dash-top"><div><h3 id="dashRevsT">Reviews</h3><p class="dash-sub dash-revs-n"></p></div></div>
+        <div class="dash-revs-list"></div>
+      </section>
       <section class="dash-card" aria-labelledby="dashTimeT">
         <div class="dash-top">
           <div><h3 id="dashTimeT">Time on the site</h3><p class="dash-sub">Minutes a day, the last 14 days</p></div>
@@ -2317,7 +2420,7 @@ html.i18n-wait body{visibility:hidden}
   };
   const LAST = 'rh-hub-v1';
   const N = COURSES.length, PAD = 48, BTN_H = 48;
-  const root = document.documentElement, stage = $('stage'), more = $('more'), pricing = $('pricing'), about = $('about'), account = $('account'), software = $('software'), legal = $('legal'), cv = $('gl'), enterBtn = $('enterBtn'), live = $('live'), flatRow = $('flat');
+  const root = document.documentElement, stage = $('stage'), more = $('more'), pricing = $('pricing'), about = $('about'), account = $('account'), software = $('software'), legal = $('legal'), patches = $('patches'), cv = $('gl'), enterBtn = $('enterBtn'), live = $('live'), flatRow = $('flat');
   const reduce = RH.reduced;
   // fluted glass behind the cards on both sides of the room, rings round the card on phones (asked on 13 November 2026):
   // its reeds' width in px (half that on phones) and how strongly each bends the light behind it
@@ -2780,9 +2883,9 @@ void main(){
   }, true);
 
   // ---------- views: the room melts, Review & Contact, About, Pricing or Account surfaces on top (no page scroll in between) ----------
-  const PANES = { more, pricing, about, account, software, legal };
+  const PANES = { more, pricing, about, account, software, legal, patches };
   const backMain = $('backMain');   // the top-left pill: Back to Main in the room, Back inside a view (html[data-view], hub.css)
-  const OPENER = { more: 'down', pricing: 'down', about: 'aboutLink', account: 'accountLink', software: 'enterBtn', legal: 'down' };   // where focus goes back to
+  const OPENER = { more: 'down', pricing: 'down', about: 'aboutLink', account: 'accountLink', software: 'enterBtn', legal: 'down', patches: 'down' };   // where focus goes back to
   // the rims' hue spin (main-thread style work) is paused for what nothing shows: a view's once it has gone hidden (.85 s) and the
   // room's once a view covers it; any change of view resumes them at once, from where they stopped
   let restT = 0;
@@ -2805,7 +2908,7 @@ void main(){
     if (away) PANES[v].scrollTop = 0;
     wake();
     // back from Legal information: focus returns to the link that opened it (in Review & Contact, or on the account card)
-    const back = was === 'legal' ? (v === 'more' ? 'legalLink' : v === 'account' && legalFrom) : null;
+    const back = was === 'legal' ? (v === 'more' ? 'legalLink' : v === 'account' && legalFrom) : was === 'patches' && v === 'more' ? 'patchLink' : null;
     if (was === 'legal') legalFrom = null;
     for (const [c, off] of [['bm-l', away], ['bm-b', !away]]) backMain.querySelector('.' + c).setAttribute('aria-hidden', off);   // its name: Back to Main, or Back
     const to = back || (away ? 'backMain' : OPENER[was]);
@@ -2882,14 +2985,14 @@ void main(){
   // #reviews is the Review & Contact view, #pricing the Pricing view, #account the Account view, #software Business
   // Software's Word / Excel, #legal the legal information: a link or a reload opens them, and the browser Back button closes them
   let pushed = false, legalFrom = null;   // legalFrom: the account card's link that opened Legal information
-  const viewOf = h => ({ '#reviews': 'more', '#pricing': pricingOn ? 'pricing' : 'hub', '#about': 'about', '#account': 'account', '#software': 'software', '#legal': 'legal' })[h] || 'hub';
+  const viewOf = h => ({ '#reviews': 'more', '#pricing': pricingOn ? 'pricing' : 'hub', '#about': 'about', '#account': 'account', '#software': 'software', '#legal': 'legal', '#patches': 'patches' })[h] || 'hub';
   function openView(v) { if (root.dataset.view !== v) { pushed = true; location.hash = v; } }
   addEventListener('hashchange', () => {
     if (!pricingOn && location.hash === '#pricing') history.replaceState(history.state, '', location.pathname + location.search);   // closed
     showView(viewOf(location.hash));
   });
   $('down').onclick = () => { pushed = true; location.hash = 'reviews'; };
-  for (const [id, v] of [['aboutLink', 'about'], ['accountLink', 'account'], ['legalLink', 'legal']])
+  for (const [id, v] of [['aboutLink', 'about'], ['accountLink', 'account'], ['legalLink', 'legal'], ['patchLink', 'patches']])
     $(id).addEventListener('click', e => { e.preventDefault(); if (e.currentTarget.getAttribute('aria-disabled') !== 'true') openView(v); });
   // Legal information: each pill scrolls its section into view (a #hash would close the view)
   const toSection = id => {
@@ -3350,6 +3453,13 @@ void main(){
   fontsIn.then(() => { if (ready) { buildAtlases(); wake(); } });
   // the French dictionary can arrive after the first paint
   addEventListener('i18n:ready', () => { if (ready) { buildAtlases(); wake(); } });
+  // Patch notes: each date is written in the page's language
+  { const f = new Intl.DateTimeFormat(document.documentElement.lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); document.querySelectorAll('.pn time[datetime]').forEach(t => { t.textContent = f.format(new Date(t.dateTime + 'T12:00:00Z')); }); }
+  // Earlier patches: the button sits at the end of the card; the older patches unfold above it while the view follows the growing end
+  { const b = document.getElementById('pnToggle'), f = document.getElementById('pnOlder'); if (b && f) b.addEventListener('click', () => {
+    const on = !f.classList.contains('open'); f.classList.toggle('open', on); f.inert = !on; b.setAttribute('aria-expanded', String(on));
+    if (on && !reduce) { const t0 = performance.now(), follow = () => { patches.scrollTop = patches.scrollHeight; if (performance.now() - t0 < 750) requestAnimationFrame(follow); }; follow(); }
+    else if (on) patches.scrollTop = patches.scrollHeight; }); }
   root.classList.add('rh-placed');   // geometry and controls are in: the bar and the stage show (hub.css)
   // the veil (head script, hub.css) lifts once the fonts and the translation are in, the top bar is fitted again and
   // the room has drawn its first frame with the cards; the head script's own timer lifts it after 1.2 s at most
@@ -3486,6 +3596,19 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
 .fb-ask .fb-row{display:flex;align-items:center;gap:var(--sp-3)}
 @media (prefers-reduced-motion:no-preference){.fb-ask{animation:fb-ask-in var(--dur-2) var(--ease) both}}
 @keyframes fb-ask-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* admin only: hide or delete a review; a hidden one is dimmed for the admin and absent for everyone else */
+.fb-adm{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-top:2px}
+.fb-adm .fb-btn{min-height:30px;padding:4px 12px;font-size:.8rem}
+.fb-adm-del{color:var(--bad,#b3261e)}
+.fb-rev.is-hidden{opacity:.55}
+.fb-hid{color:var(--bad,#b3261e)}
+
+.dash-revs-list{display:flex;flex-direction:column;gap:var(--sp-3);max-height:420px;overflow:auto;padding-right:var(--sp-1)}
+.dash-rev{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-md);background:var(--sheet,rgba(127,127,127,.08));border:var(--bw) solid var(--rule,rgba(127,127,127,.2))}
+.dash-rev p{margin:0;font-size:.93rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.dash-rev.is-hidden{opacity:.55}
+#dashRevs[hidden]{display:none}
 </style>
 <script data-fb data-mode="hub" data-course="all">
 (() => {
@@ -3505,8 +3628,9 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
 
   /* ---------- data ---------- */
   let DATA = null; const subs = [];
+  const tok = async () => { try { return window.RH && RH.auth ? await RH.auth.token() : null; } catch (e) { return null; } };   // the login token, when there is one
   async function fetchReviews() {
-    try { const r = await fetch('/api/reviews'); if (!r.ok) throw 0; DATA = await r.json(); } catch (e) { DATA = { error: true, reviews: [], stats: null }; }
+    try { const t = await tok(), r = await fetch('/api/reviews', t ? { headers: { authorization: 'Bearer ' + t } } : undefined); if (!r.ok) throw 0; DATA = await r.json(); } catch (e) { DATA = { error: true, reviews: [], stats: null }; }
     subs.forEach(f => f());
   }
   function addLocal(rev) {
@@ -3539,8 +3663,8 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
       el('div', { class: 'fb-lab' }, el('span', { text: 'Your rating' }), el('div', { class: 'fb-row' }, group, txt)),
       sel ? el('label', { class: 'fb-lab' }, el('span', { text: 'Which site?' }), sel) : null,
       el('label', { class: 'fb-lab' }, el('span', { text: 'Comment (optional)' }), ta), count,
-      el('label', { class: 'fb-lab' }, el('span', { text: 'First name (optional, shown publicly)' }), nm), hp,
-      el('p', { class: 'fb-small', text: 'Your review is shown publicly on the site straight away. Don\'t include personal information. Reviews are only removed if they are spam or insults.' }),
+      el('label', { class: 'fb-lab' }, el('span', { text: 'First name (optional, shown to logged-in visitors)' }), nm), hp,
+      el('p', { class: 'fb-small', text: 'Your review is shown on the site straight away; your first name only to logged-in visitors. Don\'t include personal information. Reviews are only hidden or removed if they are spam or insults.' }),
       err, el('div', { class: 'fb-row' }, compact ? compact : null, el('span', { class: 'grow' }), send));
     form.addEventListener('submit', async e => {
       e.preventDefault(); if (!stars) return;
@@ -3597,10 +3721,30 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
     let shown = 12, all = false;   // all: every review in a still list instead of the drifting row
     const sec = el('section', { class: 'fb-hub', id: 'reviews', 'aria-labelledby': 'fbTitle' });
     if (slot) slot.append(sec); else if (anchor.classList.contains('notes')) anchor.parentNode.insertBefore(sec, anchor); else anchor.append(sec);
-    const card = (r, cls) => el('article', { class: cls, 'aria-hidden': cls === 'fb-rev-copy' ? 'true' : null },
-      el('div', { class: 'fb-rev-top' }, starsView(r.stars), el('b', { text: r.name || 'Anonymous' }), el('span', { class: 'fb-tag', text: SHORT[r.course] || 'Hub' }), el('span', { text: when(r.t) })),
-      r.text ? el('p', { text: r.text, dir: 'auto' }) : null);
+    const adminCall = async (r, method, body) => { const t = await tok(); const res = await fetch('/api/reviews?id=' + encodeURIComponent(r.id), { method, headers: Object.assign({ authorization: 'Bearer ' + t }, body ? { 'content-type': 'application/json' } : {}), body: body ? JSON.stringify(body) : undefined }); if (!res.ok) throw new Error('admin'); await fetchReviews(); };
+    // the admin account only: hide a review from the site (or show it again), or delete it (a second press confirms)
+    const adminBar = r => {
+      let ask = 0; const fail = b => { b.textContent = 'Failed'; };
+      const hide = el('button', { class: 'fb-btn', type: 'button', text: r.hidden ? 'Show' : 'Hide', onclick: () => adminCall(r, 'PATCH', { hidden: !r.hidden }).catch(() => fail(hide)) });
+      const del = el('button', { class: 'fb-btn fb-adm-del', type: 'button', text: 'Delete', onclick: () => { if (!ask) { ask = setTimeout(() => { ask = 0; del.textContent = 'Delete'; }, 3500); del.textContent = 'Sure? Delete'; return; } clearTimeout(ask); adminCall(r, 'DELETE').catch(() => fail(del)); } });
+      return el('div', { class: 'fb-adm' }, hide, del);
+    };
+    const card = (r, cls) => el('article', { class: cls + (r.hidden ? ' is-hidden' : ''), 'aria-hidden': cls === 'fb-rev-copy' ? 'true' : null },
+      el('div', { class: 'fb-rev-top' }, starsView(r.stars), el('b', { text: r.name || (r.named ? 'Student' : 'Anonymous') }), el('span', { class: 'fb-tag', text: SHORT[r.course] || 'Hub' }), r.hidden ? el('span', { class: 'fb-tag fb-hid', text: 'Hidden' }) : null, el('span', { text: when(r.t) })),
+      r.text ? el('p', { text: r.text, dir: 'auto' }) : null,
+      null);
+    // the admin's section on the dashboard (#dashRevs): every review, with Hide / Show and Delete
+    const adminList = () => {
+      const box = document.getElementById('dashRevs'); if (!box) return;
+      const on = !!(DATA && DATA.admin); box.hidden = !on; if (!on) return;
+      const list = DATA.reviews, hid = list.filter(r => r.hidden).length;
+      put(box.querySelector('.dash-revs-list'), list.length ? list.map(r => el('article', { class: 'dash-rev' + (r.hidden ? ' is-hidden' : '') },
+        el('div', { class: 'fb-rev-top' }, starsView(r.stars), el('b', { text: r.name || 'Anonymous' }), el('span', { class: 'fb-tag', text: SHORT[r.course] || 'Hub' }), r.hidden ? el('span', { class: 'fb-tag fb-hid', text: 'Hidden' }) : null, el('span', { text: when(r.t) })),
+        r.text ? el('p', { text: r.text, dir: 'auto' }) : null, adminBar(r))) : el('p', { class: 'dash-sub', text: 'No reviews yet.' }));
+      box.querySelector('.dash-revs-n').textContent = list.length + ' ' + (list.length === 1 ? 'review' : 'reviews') + (hid ? ' · ' + hid + ' hidden' : '');
+    };
     const draw = () => {
+      adminList();
       const s = DATA && DATA.stats && DATA.stats.all;
       const list = DATA ? DATA.reviews : [];
       const max = s ? Math.max(1, ...s.dist) : 1;
@@ -3622,7 +3766,8 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
         slot ? el('div', { class: 'fb-lane' + (drift ? ' fb-drifting' : '') }, rows) : rows,
         drift && list.length > moving.length ? el('div', null, el('button', { class: 'fb-btn pill lg', type: 'button', text: `Show all ${list.length} reviews`, onclick: () => { all = true; draw(); keepFocus(); } })) : null,
         !drift && list.length > shown ? el('div', null, el('button', { class: 'fb-btn fb-more' + (slot ? ' pill lg' : ''), type: 'button', text: 'Show more reviews', onclick: () => { shown += 12; draw(); keepFocus(); } })) : null,
-        el('p', { class: 'fb-small', text: 'Reviews are posted by visitors and shown as they were written. They are only removed if they are spam or insults.' }));
+        DATA && list.some(r => r.named) ? el('p', { class: 'fb-small', text: 'Log in to see the names of the reviewers.' }) : null,
+        el('p', { class: 'fb-small', text: 'Reviews are posted by visitors and shown as they were written. They are only hidden or removed if they are spam or insults.' }));
     };
     // the section is redrawn: keyboard focus goes on to "Show more" (or the list itself) instead of falling back to the page
     const keepFocus = () => { const more = sec.querySelector('.fb-more'); (more || sec.querySelector('.fb-list')).focus({ preventScroll: true }); };
@@ -3655,6 +3800,7 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
 
   if (MODE === 'hub') hub(); else strip();
   if (MODE !== 'hub') askOnce();
+  addEventListener('rh:auth', () => { fetchReviews(); });   // logging in or out changes what the list shows
   fetchReviews();
 })();
 </script>

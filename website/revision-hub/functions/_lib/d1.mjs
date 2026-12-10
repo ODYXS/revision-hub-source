@@ -4,7 +4,7 @@
 // its own writes, allows 100,000 written rows a day, and counts a request in one statement.
 // The tables are made on first use: a new database needs nothing but the binding.
 const SCHEMA = [
-  'CREATE TABLE IF NOT EXISTS reviews (id TEXT PRIMARY KEY, t INTEGER NOT NULL, stars INTEGER NOT NULL, text TEXT NOT NULL, name TEXT NOT NULL, course TEXT NOT NULL)',
+  'CREATE TABLE IF NOT EXISTS reviews (id TEXT PRIMARY KEY, t INTEGER NOT NULL, stars INTEGER NOT NULL, text TEXT NOT NULL, name TEXT NOT NULL, course TEXT NOT NULL, hidden INTEGER NOT NULL DEFAULT 0)',
   'CREATE TABLE IF NOT EXISTS progress (uid TEXT PRIMARY KEY, doc TEXT NOT NULL, t INTEGER NOT NULL)',
   'CREATE TABLE IF NOT EXISTS hits (k TEXT PRIMARY KEY, n INTEGER NOT NULL, until INTEGER NOT NULL)',
   'CREATE TABLE IF NOT EXISTS visits (day TEXT NOT NULL, vid TEXT NOT NULL, last INTEGER NOT NULL, PRIMARY KEY (day, vid))',
@@ -12,15 +12,20 @@ const SCHEMA = [
 let made = false;   // once per isolate
 async function open(env) {
   const db = env.DB; if (!db) throw new Error('no D1 binding named DB');
-  if (!made) { await db.batch(SCHEMA.map(q => db.prepare(q))); made = true; }
+  if (!made) {
+    await db.batch(SCHEMA.map(q => db.prepare(q)));
+    try { await db.prepare('ALTER TABLE reviews ADD COLUMN hidden INTEGER NOT NULL DEFAULT 0').run(); } catch (e) {}   // a table made before reviews could be hidden (a new one already has the column)
+    made = true;
+  }
   return db;
 }
 
 // one row per review (reviews.mjs)
 export const reviewStore = env => ({
-  list: async () => (await (await open(env)).prepare('SELECT id, t, stars, text, name, course FROM reviews').all()).results,
+  list: async () => (await (await open(env)).prepare('SELECT id, t, stars, text, name, course, hidden FROM reviews').all()).results,
   add: async r => { await (await open(env)).prepare('INSERT INTO reviews (id, t, stars, text, name, course) VALUES (?, ?, ?, ?, ?, ?)').bind(r.id, r.t, r.stars, r.text, r.name, r.course).run(); },
   remove: async id => { await (await open(env)).prepare('DELETE FROM reviews WHERE id = ?').bind(id).run(); },
+  setHidden: async (id, hidden) => { await (await open(env)).prepare('UPDATE reviews SET hidden = ? WHERE id = ?').bind(hidden ? 1 : 0, id).run(); },
 });
 
 // one row per account: its results and time as JSON (progress.mjs)

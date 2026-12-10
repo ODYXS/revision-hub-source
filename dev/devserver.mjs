@@ -251,7 +251,7 @@ http.createServer(async (req, res) => {
   if (api) {   // the request as the host hands it over (Cloudflare's cf-connecting-ip: the caller's address)
     const chunks = []; for await (const c of req) chunks.push(c);
     const r = await API[api](new Request('http://localhost:' + PORT + req.url, { method: req.method, headers: { ...req.headers, 'cf-connecting-ip': req.socket.remoteAddress },
-      body: ['POST', 'DELETE'].includes(req.method) ? Buffer.concat(chunks) : undefined }));
+      body: ['POST', 'PATCH', 'DELETE'].includes(req.method) ? Buffer.concat(chunks) : undefined }));
     res.writeHead(r.status, Object.fromEntries(r.headers)); res.end(await r.text()); return;
   }
   if (req.url.startsWith('/auth/v1/') || req.url.startsWith('/rest/v1/')) {

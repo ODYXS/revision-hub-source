@@ -1,9 +1,12 @@
 // Reviews: /api/reviews
-//   GET    → published reviews + star statistics
+//   GET    → published reviews + star statistics. Names go only to a logged-in visitor (Authorization: Bearer <login token>);
+//            the admin account (STATS_ADMIN_EMAIL) also gets the hidden reviews, flagged
 //   POST   → add a review (shown straight away)
-//   DELETE → remove a review (only with the REVIEWS_ADMIN_KEY secret set on the host; for spam or insults)
+//   PATCH  → ?id=… with {hidden: true|false}: hide a review from the site, or show it again (admin only)
+//   DELETE → remove a review (admin only: the admin account, or the REVIEWS_ADMIN_KEY secret set on the host)
 // The host's own function calls reviews(request, env, store) (host/cloudflare/api/reviews.mjs);
-// store keeps one record per review: list() → every record, add(record), remove(id). Storage is D1.
+// store keeps one record per review: list() → every record, add(record), remove(id), setHidden(id, hidden). Storage is D1.
+import { accountsOpen, currentUser } from './auth.mjs';
 
 const COURSES = ['fa', 'all'];   // courses a new review may name; stored reviews of the removed CCS and SGC stay listed
 const MAX_TEXT = 400, MAX_NAME = 30, MAX_LIST = 300;
@@ -11,6 +14,27 @@ const json = (status, body, extra = {}) => new Response(JSON.stringify(body), { 
 const fail = (status, error, message) => json(status, { error, message });
 const pub = r => ({ id: r.id, t: r.t, stars: r.stars, text: r.text, name: r.name, course: r.course });
 const clean = s => String(s || '').replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+
+// who is asking: a logged-in visitor sees the names; the admin account also manages the reviews
+async function viewer(req, env) {
+  const v = { user: false, admin: false };
+  if (!/^Bearer /i.test(req.headers.get('authorization') || '') || !accountsOpen(env)) return v;
+  let u = null; try { u = await currentUser(req, env); } catch (e) {}
+  if (!u) return v;
+  v.user = true;
+  v.admin = !!(env.STATS_ADMIN_EMAIL && (u.email || '').toLowerCase() === env.STATS_ADMIN_EMAIL.trim().toLowerCase());
+  return v;
+}
+async function keyOk(req, env) {
+  const key = env.REVIEWS_ADMIN_KEY || '', given = req.headers.get('x-admin-key') || '';
+  if (!given) return false;
+  // hash both, then compare every byte, so the time does not track how much of the secret matched
+  const enc = new TextEncoder(), dig = s => crypto.subtle.digest('SHA-256', enc.encode(s));
+  const a = new Uint8Array(await dig(given)), b = new Uint8Array(await dig(key));
+  let diff = given.length ^ key.length; for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+  return key.length >= 12 && diff === 0;
+}
+const adminOk = async (req, env) => (await keyOk(req, env)) || (await viewer(req, env)).admin;
 
 function stats(list) {
   const mk = () => ({ n: 0, sum: 0, dist: [0, 0, 0, 0, 0] });
@@ -30,8 +54,15 @@ export async function reviews(req, env, store) {
 
   if (req.method === 'GET') {
     try {
+      const v = await viewer(req, env);
       const all = (await store.list()).filter(r => r && r.stars >= 1 && r.stars <= 5).sort((a, b) => b.t - a.t);
-      return json(200, { reviews: all.slice(0, MAX_LIST).map(pub), stats: stats(all) }, { 'cache-control': 'public, max-age=0, must-revalidate' });
+      const shown = all.filter(r => !r.hidden);   // the public list and the stats leave the hidden reviews out
+      const out = (v.admin ? all : shown).slice(0, MAX_LIST).map(r => {
+        const o = pub(r); if (v.admin && r.hidden) o.hidden = true;
+        if (!v.user) { if (o.name) o.named = true; o.name = ''; }   // names are for logged-in visitors
+        return o;
+      });
+      return json(200, { reviews: out, stats: stats(shown), user: v.user, admin: v.admin }, { 'cache-control': 'private, max-age=0, must-revalidate', vary: 'authorization' });
     } catch (e) { return fail(500, 'storage', 'Reviews are not available right now.'); }
   }
 
@@ -50,17 +81,16 @@ export async function reviews(req, env, store) {
     return json(201, { review: pub(rec) });
   }
 
-  if (req.method === 'DELETE') {
-    const key = env.REVIEWS_ADMIN_KEY || '';
-    const given = req.headers.get('x-admin-key') || '';
-    // hash both, then compare every byte, so the time does not track how much of the secret matched
-    const enc = new TextEncoder();
-    const dig = s => crypto.subtle.digest('SHA-256', enc.encode(s));
-    const a = new Uint8Array(await dig(given)), b = new Uint8Array(await dig(key));
-    let diff = given.length ^ key.length; for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
-    if (key.length < 12 || diff !== 0) return fail(403, 'admin', 'Could not delete.');
+  if (req.method === 'DELETE' || req.method === 'PATCH') {
+    if (!(await adminOk(req, env))) return fail(403, 'admin', 'Not allowed.');
     const id = url.searchParams.get('id') || '';
     if (!/^[a-z0-9-]{6,40}$/.test(id)) return fail(400, 'bad', 'Invalid id.');
+    if (req.method === 'PATCH') {
+      let b; try { b = await req.json(); } catch (e) { return fail(400, 'bad', 'Invalid request.'); }
+      if (!b || typeof b.hidden !== 'boolean') return fail(400, 'bad', 'Say whether the review is hidden.');
+      try { await store.setHidden(id, b.hidden); } catch (e) { return fail(500, 'storage', 'Could not change the review.'); }
+      return json(200, { ok: true, hidden: b.hidden });
+    }
     try { await store.remove(id); } catch (e) { return fail(500, 'storage', 'Could not delete.'); }
     return json(200, { ok: true });
   }

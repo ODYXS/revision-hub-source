@@ -15,8 +15,9 @@
 
   /* ---------- data ---------- */
   let DATA = null; const subs = [];
+  const tok = async () => { try { return window.RH && RH.auth ? await RH.auth.token() : null; } catch (e) { return null; } };   // the login token, when there is one
   async function fetchReviews() {
-    try { const r = await fetch('/api/reviews'); if (!r.ok) throw 0; DATA = await r.json(); } catch (e) { DATA = { error: true, reviews: [], stats: null }; }
+    try { const t = await tok(), r = await fetch('/api/reviews', t ? { headers: { authorization: 'Bearer ' + t } } : undefined); if (!r.ok) throw 0; DATA = await r.json(); } catch (e) { DATA = { error: true, reviews: [], stats: null }; }
     subs.forEach(f => f());
   }
   function addLocal(rev) {
@@ -49,8 +50,8 @@
       el('div', { class: 'fb-lab' }, el('span', { text: 'Your rating' }), el('div', { class: 'fb-row' }, group, txt)),
       sel ? el('label', { class: 'fb-lab' }, el('span', { text: 'Which site?' }), sel) : null,
       el('label', { class: 'fb-lab' }, el('span', { text: 'Comment (optional)' }), ta), count,
-      el('label', { class: 'fb-lab' }, el('span', { text: 'First name (optional, shown publicly)' }), nm), hp,
-      el('p', { class: 'fb-small', text: 'Your review is shown publicly on the site straight away. Don\'t include personal information. Reviews are only removed if they are spam or insults.' }),
+      el('label', { class: 'fb-lab' }, el('span', { text: 'First name (optional, shown to logged-in visitors)' }), nm), hp,
+      el('p', { class: 'fb-small', text: 'Your review is shown on the site straight away; your first name only to logged-in visitors. Don\'t include personal information. Reviews are only hidden or removed if they are spam or insults.' }),
       err, el('div', { class: 'fb-row' }, compact ? compact : null, el('span', { class: 'grow' }), send));
     form.addEventListener('submit', async e => {
       e.preventDefault(); if (!stars) return;
@@ -107,10 +108,30 @@
     let shown = 12, all = false;   // all: every review in a still list instead of the drifting row
     const sec = el('section', { class: 'fb-hub', id: 'reviews', 'aria-labelledby': 'fbTitle' });
     if (slot) slot.append(sec); else if (anchor.classList.contains('notes')) anchor.parentNode.insertBefore(sec, anchor); else anchor.append(sec);
-    const card = (r, cls) => el('article', { class: cls, 'aria-hidden': cls === 'fb-rev-copy' ? 'true' : null },
-      el('div', { class: 'fb-rev-top' }, starsView(r.stars), el('b', { text: r.name || 'Anonymous' }), el('span', { class: 'fb-tag', text: SHORT[r.course] || 'Hub' }), el('span', { text: when(r.t) })),
-      r.text ? el('p', { text: r.text, dir: 'auto' }) : null);
+    const adminCall = async (r, method, body) => { const t = await tok(); const res = await fetch('/api/reviews?id=' + encodeURIComponent(r.id), { method, headers: Object.assign({ authorization: 'Bearer ' + t }, body ? { 'content-type': 'application/json' } : {}), body: body ? JSON.stringify(body) : undefined }); if (!res.ok) throw new Error('admin'); await fetchReviews(); };
+    // the admin account only: hide a review from the site (or show it again), or delete it (a second press confirms)
+    const adminBar = r => {
+      let ask = 0; const fail = b => { b.textContent = 'Failed'; };
+      const hide = el('button', { class: 'fb-btn', type: 'button', text: r.hidden ? 'Show' : 'Hide', onclick: () => adminCall(r, 'PATCH', { hidden: !r.hidden }).catch(() => fail(hide)) });
+      const del = el('button', { class: 'fb-btn fb-adm-del', type: 'button', text: 'Delete', onclick: () => { if (!ask) { ask = setTimeout(() => { ask = 0; del.textContent = 'Delete'; }, 3500); del.textContent = 'Sure? Delete'; return; } clearTimeout(ask); adminCall(r, 'DELETE').catch(() => fail(del)); } });
+      return el('div', { class: 'fb-adm' }, hide, del);
+    };
+    const card = (r, cls) => el('article', { class: cls + (r.hidden ? ' is-hidden' : ''), 'aria-hidden': cls === 'fb-rev-copy' ? 'true' : null },
+      el('div', { class: 'fb-rev-top' }, starsView(r.stars), el('b', { text: r.name || (r.named ? 'Student' : 'Anonymous') }), el('span', { class: 'fb-tag', text: SHORT[r.course] || 'Hub' }), r.hidden ? el('span', { class: 'fb-tag fb-hid', text: 'Hidden' }) : null, el('span', { text: when(r.t) })),
+      r.text ? el('p', { text: r.text, dir: 'auto' }) : null,
+      null);
+    // the admin's section on the dashboard (#dashRevs): every review, with Hide / Show and Delete
+    const adminList = () => {
+      const box = document.getElementById('dashRevs'); if (!box) return;
+      const on = !!(DATA && DATA.admin); box.hidden = !on; if (!on) return;
+      const list = DATA.reviews, hid = list.filter(r => r.hidden).length;
+      put(box.querySelector('.dash-revs-list'), list.length ? list.map(r => el('article', { class: 'dash-rev' + (r.hidden ? ' is-hidden' : '') },
+        el('div', { class: 'fb-rev-top' }, starsView(r.stars), el('b', { text: r.name || 'Anonymous' }), el('span', { class: 'fb-tag', text: SHORT[r.course] || 'Hub' }), r.hidden ? el('span', { class: 'fb-tag fb-hid', text: 'Hidden' }) : null, el('span', { text: when(r.t) })),
+        r.text ? el('p', { text: r.text, dir: 'auto' }) : null, adminBar(r))) : el('p', { class: 'dash-sub', text: 'No reviews yet.' }));
+      box.querySelector('.dash-revs-n').textContent = list.length + ' ' + (list.length === 1 ? 'review' : 'reviews') + (hid ? ' · ' + hid + ' hidden' : '');
+    };
     const draw = () => {
+      adminList();
       const s = DATA && DATA.stats && DATA.stats.all;
       const list = DATA ? DATA.reviews : [];
       const max = s ? Math.max(1, ...s.dist) : 1;
@@ -132,7 +153,8 @@
         slot ? el('div', { class: 'fb-lane' + (drift ? ' fb-drifting' : '') }, rows) : rows,
         drift && list.length > moving.length ? el('div', null, el('button', { class: 'fb-btn pill lg', type: 'button', text: `Show all ${list.length} reviews`, onclick: () => { all = true; draw(); keepFocus(); } })) : null,
         !drift && list.length > shown ? el('div', null, el('button', { class: 'fb-btn fb-more' + (slot ? ' pill lg' : ''), type: 'button', text: 'Show more reviews', onclick: () => { shown += 12; draw(); keepFocus(); } })) : null,
-        el('p', { class: 'fb-small', text: 'Reviews are posted by visitors and shown as they were written. They are only removed if they are spam or insults.' }));
+        DATA && list.some(r => r.named) ? el('p', { class: 'fb-small', text: 'Log in to see the names of the reviewers.' }) : null,
+        el('p', { class: 'fb-small', text: 'Reviews are posted by visitors and shown as they were written. They are only hidden or removed if they are spam or insults.' }));
     };
     // the section is redrawn: keyboard focus goes on to "Show more" (or the list itself) instead of falling back to the page
     const keepFocus = () => { const more = sec.querySelector('.fb-more'); (more || sec.querySelector('.fb-list')).focus({ preventScroll: true }); };
@@ -165,5 +187,6 @@
 
   if (MODE === 'hub') hub(); else strip();
   if (MODE !== 'hub') askOnce();
+  addEventListener('rh:auth', () => { fetchReviews(); });   // logging in or out changes what the list shows
   fetchReviews();
 })();
