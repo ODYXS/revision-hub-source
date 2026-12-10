@@ -615,3 +615,7 @@ html.rh:has(.stage.phone) .nb.nb-ask svg{width:var(--ic-lg);height:var(--ic-lg)}
 .seg.push.busy{opacity:.6;pointer-events:none}
 .seg.push button[aria-checked="true"]{color:var(--room)}
 @media (max-width:420px){.pn-notify{flex-direction:column;align-items:stretch;text-align:center}.seg.push{align-self:center}}
+/* Word and Excel can't run on a phone: Enter Training gives way to a locked pill, same size (asked 10 December 2026) */
+.plan .sw-lock{display:none}
+.plan .sw-lock svg{width:var(--ic-md);height:var(--ic-md);flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:700px), (pointer:coarse) and (max-height:500px){.plan .sw-go{display:none}.plan .sw-lock{display:inline-flex;align-items:center;gap:var(--sp-2)}}

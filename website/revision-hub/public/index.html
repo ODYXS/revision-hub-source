@@ -1970,6 +1970,10 @@ html.rh:has(.stage.phone) .nb.nb-ask svg{width:var(--ic-lg);height:var(--ic-lg)}
 .seg.push.busy{opacity:.6;pointer-events:none}
 .seg.push button[aria-checked="true"]{color:var(--room)}
 @media (max-width:420px){.pn-notify{flex-direction:column;align-items:stretch;text-align:center}.seg.push{align-self:center}}
+/* Word and Excel can't run on a phone: Enter Training gives way to a locked pill, same size (asked 10 December 2026) */
+.plan .sw-lock{display:none}
+.plan .sw-lock svg{width:var(--ic-md);height:var(--ic-md);flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:700px), (pointer:coarse) and (max-height:500px){.plan .sw-go{display:none}.plan .sw-lock{display:inline-flex;align-items:center;gap:var(--sp-2)}}
 
 </style>
 <style data-i18n>
@@ -1986,7 +1990,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="59db0382d860" data-parts="core">
+<script data-i18n data-ver="db31ff0f8544" data-parts="core">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -2407,6 +2411,7 @@ html.i18n-wait body{visibility:hidden}
           <li>Tables, pictures and shapes</li>
         </ul>
         <a class="pill lg irid plan-cta sw-go" href="word.html">Enter Training</a>
+        <button class="pill lg irid plan-cta sw-lock" type="button" disabled aria-label="Computer only. Open this on a laptop or desktop."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Computer only</button>
       </article>
       <article class="plan sw-excel lg" data-anim>
         <h3>Excel</h3>
@@ -2418,6 +2423,7 @@ html.i18n-wait body{visibility:hidden}
           <li>Charts and pivot tables</li>
         </ul>
         <a class="pill lg irid plan-cta sw-go" href="excel.html">Enter Training</a>
+        <button class="pill lg irid plan-cta sw-lock" type="button" disabled aria-label="Computer only. Open this on a laptop or desktop."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Computer only</button>
       </article>
     </div>
     <p class="official" data-anim>TOSA is a certification by Isograd. This is independent practice, not an official TOSA test.</p>

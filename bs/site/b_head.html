@@ -142,6 +142,14 @@ main{padding-top:22px}
 @media (max-width:820px){.sheet{padding:16px}.kgrid.three{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.dom{grid-template-columns:minmax(0,1fr) 4em}.dom .bar{grid-column:1 / -1;grid-row:2}}
 @media (max-width:600px){.scale .seg span{font-size:.68rem}.scale .seg small{display:none}.tq-head .quit{margin-left:0}}
 @media (max-width:600px){.levels{grid-template-columns:minmax(0,1fr)}.levels li{flex-direction:row;justify-content:space-between;align-items:baseline;padding:10px 14px}}
+/* phones can't run this training (a full software window and a keyboard): the page shows a note instead (asked 10 December 2026) */
+.phone-block{display:none}
+@media (max-width:700px), (pointer:coarse) and (max-height:500px){
+  .phone-block{display:grid;justify-items:center;gap:var(--sp-4);text-align:center;margin:var(--sp-6) auto;padding:var(--sp-6) var(--sp-5);max-width:440px;border-radius:var(--r-xl);background:var(--card);box-shadow:var(--card-shadow)}
+  .phone-block h1{margin:0;font-size:1.5rem;line-height:1.2;letter-spacing:-.02em}
+  .phone-block p{margin:0;color:var(--muted);line-height:1.55}
+  #app,#tabs{display:none!important}
+}
 </style>
 <header class="top">
   <div class="rh-top lg">
@@ -156,4 +164,9 @@ main{padding-top:22px}
     <button class="tab" role="tab" data-view="exam">Exam</button>
   </nav>
 </header>
+<section class="wrap phone-block" aria-labelledby="pbTitle">
+  <h1 id="pbTitle">This training needs a computer</h1>
+  <p>It uses a full software window with a ribbon and a keyboard, so it can't run on a phone. Open Revision Hub on a laptop or desktop computer.</p>
+  <a class="pill lg irid" href="./#software" data-hub>Back to all courses</a>
+</section>
 <main class="wrap" id="app"></main>

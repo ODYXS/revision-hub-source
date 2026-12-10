@@ -49,3 +49,8 @@ The main functions, display modes, themes and the working environment.||Les fonc
 Characters, paragraphs, styles, margins, orientation, columns and breaks.||Les caractères, les paragraphes, les styles, les marges, l'orientation, les colonnes et les sauts.
 Track changes, find and replace, lists, headers and footers, notes and tables of contents.||Le suivi des modifications, rechercher et remplacer, les listes, les en-têtes et pieds de page, les notes et les tables des matières.
 Pictures, shapes and SmartArt, and tables: creating, laying out and formatting them.||Les images, les formes et les SmartArt, et les tableaux : les créer, les placer et les mettre en forme.
+This training needs a computer||Cet entraînement demande un ordinateur
+It uses a full software window with a ribbon and a keyboard, so it can't run on a phone. Open Revision Hub on a laptop or desktop computer.||Il utilise une vraie fenêtre de logiciel avec un ruban et un clavier, donc il ne fonctionne pas sur un téléphone. Ouvre Revision Hub sur un ordinateur portable ou fixe.
+Back to all courses||Retour aux cours
+Computer only. Open this on a laptop or desktop.||Ordinateur uniquement. Ouvre-le sur un portable ou un fixe.
+Computer only||Ordinateur uniquement
