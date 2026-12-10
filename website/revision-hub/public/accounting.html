@@ -4759,7 +4759,7 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
     if (!DATA || DATA.error) DATA = { reviews: [], stats: null };
     DATA.reviews.unshift(rev);
     const mk = () => ({ n: 0, avg: null, dist: [0, 0, 0, 0, 0] }), s = DATA.stats || { all: mk(), fa: mk() };
-    for (const k of ['all', rev.course]) { const x = s[k]; if (!x) continue; const sum = (x.avg || 0) * x.n + rev.stars; x.n++; x.dist[rev.stars - 1]++; x.avg = Math.round(10 * sum / x.n) / 10; }
+    for (const k of new Set(['all', rev.course])) { const x = s[k]; if (!x) continue; const sum = (x.avg || 0) * x.n + rev.stars; x.n++; x.dist[rev.stars - 1]++; x.avg = Math.round(10 * sum / x.n) / 10; }
     DATA.stats = s; subs.forEach(f => f());
   }
 

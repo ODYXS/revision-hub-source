@@ -39,7 +39,7 @@ const adminOk = async (req, env) => (await keyOk(req, env)) || (await viewer(req
 function stats(list) {
   const mk = () => ({ n: 0, sum: 0, dist: [0, 0, 0, 0, 0] });
   const s = { all: mk(), fa: mk() };
-  for (const r of list) for (const k of ['all', r.course]) { const x = s[k]; if (!x) continue; x.n++; x.sum += r.stars; x.dist[r.stars - 1]++; }
+  for (const r of list) for (const k of new Set(['all', r.course])) { const x = s[k]; if (!x) continue; x.n++; x.sum += r.stars; x.dist[r.stars - 1]++; }   // a hub-wide review (course 'all') counts once
   for (const k in s) { s[k].avg = s[k].n ? Math.round(10 * s[k].sum / s[k].n) / 10 : null; delete s[k].sum; }
   return s;
 }
