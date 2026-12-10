@@ -1717,7 +1717,7 @@ html[data-mood="night"] .dash{--dash-bg:#1a1a19;--dash-ink:#f0efec;--dash-muted:
 .dash-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3)}
 .dash-tile{display:flex;flex-direction:column;gap:var(--sp-1);padding:16px 16px 15px;border-radius:var(--r-xl);min-width:0}
 .dash-admin[hidden]{display:none}   /* .dash-tiles sets display:grid, which would otherwise win over the hidden attribute */
-.dash-admin-note{grid-column:span 2;justify-content:center;margin:0;font-size:.92rem;line-height:1.45;color:var(--muted)}   /* the admin card's note fills the rest of its row, in the same glass as the tiles */
+.dash-admin-note{justify-content:center;margin:0;font-size:.92rem;line-height:1.45;color:var(--muted)}   /* the admin's note: one tile of the row, the same glass as the others */
 .dash-tile>*{position:relative;z-index:3}
 .dash-ic{width:34px;height:34px;margin-bottom:8px;border-radius:var(--r-sm);display:grid;place-items:center;color:color-mix(in oklab, var(--c) 62%, var(--ink));
   background:color-mix(in oklab, var(--c) 16%, transparent);box-shadow:inset 0 0 0 1px color-mix(in oklab, var(--c) 28%, transparent)}
@@ -1860,7 +1860,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="909c208af6a7" data-parts="core">
+<script data-i18n data-ver="2224b5a58da9" data-parts="core">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -2049,7 +2049,7 @@ html.i18n-wait body{visibility:hidden}
         <a class="pill lg" href="mailto:support@revision-hub.fr" title="support@revision-hub.fr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7L13.009 12.727C12.7039 12.9042 12.3573 12.9976 12.0045 12.9976C11.6517 12.9976 11.3051 12.9042 11 12.727L2 7M4 4H20C21.1046 4 22 4.89543 22 6V18C22 19.1046 21.1046 20 20 20H4C2.89543 20 2 19.1046 2 18V6C2 4.89543 2.89543 4 4 4Z"/></svg><span>Email</span></a>
         <a class="pill lg" href="https://www.instagram.com/zadig.cln/" target="_blank" rel="noopener noreferrer" title="@zadig.cln"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Instagram</span></a>
       </nav>
-      <p class="updated">Last updated 9 December 2026</p>
+      <p class="updated">Last updated 10 December 2026</p>
     </footer>
     <div class="legal-foot" data-anim>
       <p class="official">A student project to help with revision. Not an official EDHEC website.</p>
@@ -2271,6 +2271,7 @@ html.i18n-wait body{visibility:hidden}
       <div class="dash-tiles dash-admin" id="dashAdmin" role="group" aria-label="Visitors now and today (admin only)" hidden>
         <div class="dash-tile lg"><span class="dash-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9"/></svg></span><b class="dash-tv" id="adminNow">0</b><span class="dash-tl">On the site now</span></div>
         <div class="dash-tile lg"><span class="dash-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><b class="dash-tv" id="adminToday">0</b><span class="dash-tl">Visitors today</span></div>
+        <div class="dash-tile lg"><span class="dash-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-2.6-1.6-4.8-4-5.6"/></svg></span><b class="dash-tv" id="adminWeek">0</b><span class="dash-tl">Weekly users</span></div>
         <p class="dash-tile lg dash-admin-note">Only you see this card. Visitors counted once a day, in Paris time.</p>
       </div>
       <section class="dash-card" aria-labelledby="dashTimeT">
@@ -3131,7 +3132,7 @@ void main(){
     const r = t ? await fetch('/api/stats', { headers: { authorization: 'Bearer ' + t }, cache: 'no-store' }).catch(() => null) : null;
     if (!r || !r.ok) { box.hidden = true; return; }
     const d = await r.json();
-    $('adminNow').textContent = String(d.now); $('adminToday').textContent = String(d.today); box.hidden = false;
+    $('adminNow').textContent = String(d.now); $('adminToday').textContent = String(d.today); $('adminWeek').textContent = String(d.week); box.hidden = false;
   }
   setInterval(() => { if (!$('dashAdmin').hidden) adminCard(); }, 60000);
   function drawDash() {

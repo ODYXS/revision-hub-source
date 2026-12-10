@@ -328,6 +328,16 @@ body:has(section.exam) .ask-fab,body:has(section.exam) .ask-panel{display:none!i
 .mcq-ch{flex:1 1 170px}
 .exam-rules li{list-style:none}
 .exam-rules li::before{content:none}
+/* (11 December 2026) past exams: as wide as the starter and centred; each row a pill whose Open button sits at an equal 4 px inset, so the two curves are concentric */
+.exam-past{width:min(880px,100%);margin:0 auto}
+.exam-past .past{flex-direction:column;flex-wrap:nowrap}
+.exam-past .past li{flex-wrap:nowrap;padding:4px 4px 4px 18px;border-radius:var(--r-pill)}
+.exam-past .past li .btn{border-radius:var(--r-pill);align-self:stretch;padding-inline:18px}
+/* (11 December 2026) starter stats: the number over its caption, like the exam stats */
+.mcq-intro .facts{gap:var(--sp-2) var(--sp-6)}
+.mcq-intro .fact{flex-direction:column;align-items:center;gap:2px}
+.mcq-intro .fact b{font:600 1.5rem/1.1 var(--f-display);letter-spacing:-.03em;color:var(--accent)}
+.mcq-intro .fact span{font-size:.82rem}
 </style>
 <header class="top">
   <div class="rh-top lg">

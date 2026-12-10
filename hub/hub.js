@@ -834,7 +834,7 @@ void main(){
     const r = t ? await fetch('/api/stats', { headers: { authorization: 'Bearer ' + t }, cache: 'no-store' }).catch(() => null) : null;
     if (!r || !r.ok) { box.hidden = true; return; }
     const d = await r.json();
-    $('adminNow').textContent = String(d.now); $('adminToday').textContent = String(d.today); box.hidden = false;
+    $('adminNow').textContent = String(d.now); $('adminToday').textContent = String(d.today); $('adminWeek').textContent = String(d.week); box.hidden = false;
   }
   setInterval(() => { if (!$('dashAdmin').hidden) adminCard(); }, 60000);
   function drawDash() {

@@ -1776,6 +1776,16 @@ body:has(section.exam) .ask-fab,body:has(section.exam) .ask-panel{display:none!i
 .mcq-ch{flex:1 1 170px}
 .exam-rules li{list-style:none}
 .exam-rules li::before{content:none}
+/* (11 December 2026) past exams: as wide as the starter and centred; each row a pill whose Open button sits at an equal 4 px inset, so the two curves are concentric */
+.exam-past{width:min(880px,100%);margin:0 auto}
+.exam-past .past{flex-direction:column;flex-wrap:nowrap}
+.exam-past .past li{flex-wrap:nowrap;padding:4px 4px 4px 18px;border-radius:var(--r-pill)}
+.exam-past .past li .btn{border-radius:var(--r-pill);align-self:stretch;padding-inline:18px}
+/* (11 December 2026) starter stats: the number over its caption, like the exam stats */
+.mcq-intro .facts{gap:var(--sp-2) var(--sp-6)}
+.mcq-intro .fact{flex-direction:column;align-items:center;gap:2px}
+.mcq-intro .fact b{font:600 1.5rem/1.1 var(--f-display);letter-spacing:-.03em;color:var(--accent)}
+.mcq-intro .fact span{font-size:.82rem}
 </style>
 <style data-i18n>
 html.i18n-wait body{visibility:hidden}
@@ -1791,7 +1801,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="909c208af6a7" data-parts="core,macro">
+<script data-i18n data-ver="2224b5a58da9" data-parts="core,macro">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.

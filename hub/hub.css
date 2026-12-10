@@ -387,7 +387,7 @@ html[data-mood="night"] .dash{--dash-bg:#1a1a19;--dash-ink:#f0efec;--dash-muted:
 .dash-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3)}
 .dash-tile{display:flex;flex-direction:column;gap:var(--sp-1);padding:16px 16px 15px;border-radius:var(--r-xl);min-width:0}
 .dash-admin[hidden]{display:none}   /* .dash-tiles sets display:grid, which would otherwise win over the hidden attribute */
-.dash-admin-note{grid-column:span 2;justify-content:center;margin:0;font-size:.92rem;line-height:1.45;color:var(--muted)}   /* the admin card's note fills the rest of its row, in the same glass as the tiles */
+.dash-admin-note{justify-content:center;margin:0;font-size:.92rem;line-height:1.45;color:var(--muted)}   /* the admin's note: one tile of the row, the same glass as the others */
 .dash-tile>*{position:relative;z-index:3}
 .dash-ic{width:34px;height:34px;margin-bottom:8px;border-radius:var(--r-sm);display:grid;place-items:center;color:color-mix(in oklab, var(--c) 62%, var(--ink));
   background:color-mix(in oklab, var(--c) 16%, transparent);box-shadow:inset 0 0 0 1px color-mix(in oklab, var(--c) 28%, transparent)}

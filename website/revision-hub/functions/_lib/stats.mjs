@@ -1,7 +1,7 @@
 // Visitors: how many are on the site now and how many came today. Two routes, host-neutral:
 //   POST /api/presence → a page says it is open (every minute, base/base.js). Nothing about the visitor is kept: the
 //                        server stores, per Paris day, a hash of (STATS_SALT, day, IP, browser), so one visitor counts once a day.
-//   GET  /api/stats    → the counts, for the admin only: the login's e-mail must be STATS_ADMIN_EMAIL, else 403 (the
+//   GET  /api/stats    → the counts (now, today, week = distinct visitors over the last 7 Paris days), for the admin only: the login's e-mail must be STATS_ADMIN_EMAIL, else 403 (the
 //                        hub's dashboard shows the card only when this answers 200).
 // env: STATS_SALT (a long random secret; without it presence is off), STATS_ADMIN_EMAIL. The login is checked by currentUser (auth.mjs).
 import { accountsOpen, currentUser } from './auth.mjs';
@@ -41,8 +41,8 @@ export async function stats(req, env, store) {
   if (!u || !env.STATS_ADMIN_EMAIL || (u.email || '').toLowerCase() !== env.STATS_ADMIN_EMAIL.trim().toLowerCase()) return fail(403, 'forbidden', 'Not available.');
   const now = Date.now(), day = parisDay(now);
   try {
-    const counts = await store.count(day, now - NOW_WINDOW);
+    const counts = await store.count(day, now - NOW_WINDOW, parisDay(now - (KEEP_DAYS - 1) * 864e5));
     await store.prune(parisDay(now - KEEP_DAYS * 864e5));
-    return json(200, { now: counts.now, today: counts.today });
+    return json(200, { now: counts.now, today: counts.today, week: counts.week });
   } catch (e) { return fail(500, 'storage', 'Not available right now.'); }
 }

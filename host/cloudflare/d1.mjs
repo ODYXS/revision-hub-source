@@ -33,11 +33,12 @@ export const progressStore = env => ({
 // one row per visitor per Paris day (stats.mjs): the key is a salted hash, the last time seen
 export const statsStore = env => ({
   beat: async (day, vid, t) => { await (await open(env)).prepare('INSERT INTO visits (day, vid, last) VALUES (?, ?, ?) ON CONFLICT (day, vid) DO UPDATE SET last = excluded.last').bind(day, vid, t).run(); },
-  count: async (day, since) => {
+  count: async (day, since, weekStart) => {
     const db = await open(env);
     const now = (await db.prepare('SELECT COUNT(*) AS n FROM visits WHERE day = ? AND last >= ?').bind(day, since).first()).n;
     const today = (await db.prepare('SELECT COUNT(*) AS n FROM visits WHERE day = ?').bind(day).first()).n;
-    return { now, today };
+    const week = (await db.prepare('SELECT COUNT(DISTINCT vid) AS n FROM visits WHERE day >= ?').bind(weekStart).first()).n;
+    return { now, today, week };
   },
   prune: async day => { await (await open(env)).prepare('DELETE FROM visits WHERE day < ?').bind(day).run(); },
 });
