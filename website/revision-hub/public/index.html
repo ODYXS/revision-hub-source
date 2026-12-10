@@ -1888,6 +1888,49 @@ html.rh-view-out #software [data-anim]{opacity:0;filter:blur(6px);translate:0 -1
 @media (min-width:900px){#about .more-in{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:stretch;min-height:0}#about .about-card{flex:1 1 0;width:auto;max-width:480px;min-width:0}}
 @media (min-width:900px){#about .about-card .pill{margin-top:auto}}
 
+/* Patch notes: the notification opt-in; the admin's send card */
+.pn-notify{margin-top:var(--sp-3);white-space:nowrap}
+.pn-notify[hidden],.pn-notify-msg[hidden]{display:none}
+.pn-notify.on{background-color:color-mix(in oklab, var(--accent) 22%, transparent)}
+.pn-notify-msg{margin:var(--sp-2) 0 0;font-size:.88rem;color:var(--muted);text-align:center}
+#dashPush[hidden]{display:none}
+.dash-push-form{display:flex;flex-direction:column;gap:var(--sp-3)}
+.dash-push-form input{font:inherit;color:var(--ink);background:var(--sheet,rgba(127,127,127,.08));border:var(--bw) solid var(--rule,rgba(127,127,127,.25));border-radius:var(--r-md);padding:10px 14px;min-width:0}
+.dash-push-form .pill{align-self:flex-start}
+
+/* the notification bubble (bottom left, the cookie bubble's twin) and the pop-up above it */
+html.rh .nb.lg{position:fixed;z-index:60;left:max(16px,env(safe-area-inset-left,0px));bottom:var(--ck-b,16px);display:flex;align-items:center;gap:var(--sp-2);min-height:48px;padding:12px 20px 12px 16px;border:0;border-radius:25px;cursor:pointer;color:var(--ink);font-family:var(--f-display);font-weight:600;font-size:.95rem;letter-spacing:-.01em;background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);box-shadow:inset 0 1px 0 var(--edge), 0 10px 30px -12px rgba(0,0,0,.5), 0 8px 24px -12px color-mix(in oklab, var(--accent) 60%, transparent);transition:transform var(--dur-3) var(--soft-spring), background-color var(--dur-3) var(--ease), opacity var(--dur-2) ease}
+html.rh .nb.lg::before{background:conic-gradient(from var(--hue), var(--iris));opacity:1}
+html.rh .nb.lg:hover{transform:translateY(-2px) scale(1.03);background:var(--glass-hi)}
+html.rh .nb.lg:hover::before{animation:rh-spin 9s linear infinite}
+html.rh .nb.lg:active{transform:scale(.97);transition-duration:var(--dur-1)}
+.nb:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
+.nb svg{width:var(--ic-lg);height:var(--ic-lg);flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html[data-view="patches"] .nb{opacity:0;pointer-events:none}
+@media (max-width:600px){html.rh .nb.lg{padding:13px}.nb .nb-lbl{display:none}}
+@media (min-width:701px){html.rh:has(#down):not(:has(.stage.phone)) .nb.lg{border-radius:23px;min-height:46px;height:46px;padding-block:0}}
+html.rh:has(.stage.phone) .nb.lg{left:4px;width:var(--ck-s,36px);height:var(--ck-s,36px);min-height:0;padding:0;justify-content:center;border-radius:calc(var(--ck-s,36px) / 2)}
+html:has(.stage.phone) .nb svg{width:16px;height:16px}
+@media (prefers-reduced-motion:reduce){html.rh .nb.lg{transition:none}html.rh .nb.lg:hover::before{animation:none}}
+.push-ask{position:fixed;z-index:61;left:50%;bottom:calc(max(20px,calc(env(safe-area-inset-bottom,0px) + 12px)) + 58px);transform:translateX(-50%);width:min(340px,calc(100vw - 32px));box-sizing:border-box;border-radius:28px;box-shadow:var(--shadow-2);overflow:hidden}
+.push-face{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);text-align:center;padding:var(--sp-5) var(--sp-4) var(--sp-4)}
+.push-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:color-mix(in oklab, var(--accent) 18%, transparent);color:var(--accent);margin-bottom:var(--sp-1)}
+.push-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.push-ask b{font-family:var(--f-display);font-size:1.1rem;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.push-ask p{margin:0;font-size:.92rem;line-height:1.5;color:var(--muted)}
+.push-ask-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2);width:100%;margin-top:var(--sp-3)}
+.push-b{min-height:42px;padding:6px var(--sp-3);border:0;border-radius:var(--r-pill);cursor:pointer;font:600 .92rem var(--f-display);color:var(--ink);white-space:nowrap;background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair)}
+.push-b:hover{background:var(--glass-hi)}
+.push-b.primary{background:var(--accent-fill);color:#fff;box-shadow:none}
+.push-b:disabled{opacity:.6}
+.push-ask :is(button):focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
+
+.push-face{padding:var(--sp-4) var(--sp-3) var(--sp-3);gap:var(--sp-1)}
+.push-ask-row{gap:var(--sp-2);margin-top:var(--sp-2)}
+.push-b{padding:6px var(--sp-2);font-size:.86rem;min-height:40px}
+.push-ask p{font-size:.88rem}
+.push-ic{width:38px;height:38px}
+
 </style>
 <style data-i18n>
 html.i18n-wait body{visibility:hidden}
@@ -1903,7 +1946,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="342d969773df" data-parts="core">
+<script data-i18n data-ver="199a9ec23980" data-parts="core">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -2048,6 +2091,7 @@ html.i18n-wait body{visibility:hidden}
 </script>
 </head>
 <body>
+<button class="nb lg" id="notifyBubble" type="button" aria-label="Updates and notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9Z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span class="nb-lbl">Updates</span></button>
 
 <div class="hubbar lg">
 <div class="maindock lg"><a class="back-main" id="backMain" href="https://nexusandhub.com/"><i class="bm-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21V13C15 12.7348 14.8946 12.4804 14.7071 12.2929C14.5196 12.1054 14.2652 12 14 12H10C9.73478 12 9.48043 12.1054 9.29289 12.2929C9.10536 12.4804 9 12.7348 9 13V21M3 9.99999C2.99993 9.70906 3.06333 9.42161 3.18579 9.15771C3.30824 8.8938 3.4868 8.65979 3.709 8.47199L10.709 2.47199C11.07 2.1669 11.5274 1.99951 12 1.99951C12.4726 1.99951 12.93 2.1669 13.291 2.47199L20.291 8.47199C20.5132 8.65979 20.6918 8.8938 20.8142 9.15771C20.9367 9.42161 21.0001 9.70906 21 9.99999V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V9.99999Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18L9 12L15 6"/></svg></i><span class="bm-w"><span class="bm-l">Back to Main</span><span class="bm-s" aria-hidden="true">Main</span><span class="bm-b" aria-hidden="true">Back</span></span></a></div>
@@ -2108,17 +2152,25 @@ html.i18n-wait body{visibility:hidden}
       <div class="about-head">
         <p class="eyebrow"><i aria-hidden="true"></i><span>Patch notes</span></p>
         <h3 class="pn-h">What’s new</h3>
+        <button class="pill pn-notify" id="pushBtn" type="button" data-vapid="BMaSnd3l76YXHOmgbVZ8oAUajYNQ1HlsG2CHgwZH64Maclbdrva0fRd_UFdgpTpT7Ispobn943jzWosHC_VT45Q" hidden><span>Notify me of big updates</span></button>
+        <p class="pn-notify-msg" id="pushMsg" role="status" hidden></p>
       </div>
       <ol class="pn-list">
+        <li class="pn-g"><div class="pn big"><div class="pn-top"><span class="pn-v">v1.7</span><span class="pn-tag">Big update</span><time datetime="2026-12-10" data-noi18n>10 Dec 2026</time></div><h4>Notifications</h4><ul><li>Get notified of each big update</li><li>Reviewer names for members only</li></ul>
+          <ol class="pn-kids">
+            <li class="pn small"><div class="pn-top"><span class="pn-v">v1.7.1</span><time datetime="2026-12-10" data-noi18n>10 Dec 2026</time></div><p>Reviews can be hidden or removed if needed.</p></li>
+            <li class="pn small"><div class="pn-top"><span class="pn-v">v1.7.2</span><time datetime="2026-12-10" data-noi18n>10 Dec 2026</time></div><p>ODYXS joins the About page.</p></li>
+          </ol>
+        </li>
+      </ol>
+      <div class="pn-more">
+        <div class="pn-fold" id="pnOlder" inert><div class="pn-fold-in"><ol class="pn-list">
         <li class="pn-g"><div class="pn big"><div class="pn-top"><span class="pn-v">v1.6</span><span class="pn-tag">Big update</span><time datetime="2026-12-09" data-noi18n>9 Dec 2026</time></div><h4>Exams and spoken chapters</h4><ul><li>Political Science exam</li><li>A new Financial Accounting case each time</li><li>Listen to the chapters</li></ul></div>
           <ol class="pn-kids">
             <li class="pn small"><div class="pn-top"><span class="pn-v">v1.6.1</span><time datetime="2026-12-09" data-noi18n>9 Dec 2026</time></div><p>New start pages and a bug fix.</p></li>
             <li class="pn small"><div class="pn-top"><span class="pn-v">v1.6.2</span><time datetime="2026-12-10" data-noi18n>10 Dec 2026</time></div><p>A type-and-pick account field, and fairer marking.</p></li>
           </ol>
         </li>
-      </ol>
-      <div class="pn-more">
-        <div class="pn-fold" id="pnOlder" inert><div class="pn-fold-in"><ol class="pn-list">
         <li class="pn-g"><div class="pn big"><div class="pn-top"><span class="pn-v">v1.5</span><span class="pn-tag">Big update</span><time datetime="2026-12-03" data-noi18n>3 Dec 2026</time></div><h4>A lighter site</h4><ul><li>Flashcards removed</li><li>Faster loading</li></ul></div>
           <ol class="pn-kids">
             <li class="pn small"><div class="pn-top"><span class="pn-v">v1.5.1</span><time datetime="2026-12-05" data-noi18n>5 Dec 2026</time></div><p>Listen bar on the chapters.</p></li>
@@ -2203,9 +2255,10 @@ html.i18n-wait body{visibility:hidden}
         <h3>Your data</h3>
         <p>The hub collects as little as it can. There is no advertising and no tracking cookie. The hub counts the visitors on it, for its owner only: each visit adds a salted daily hash of the IP address and browser, never the address itself, kept for about a week. Zadig Colin is responsible for the data described here (the data controller): write to support@revision-hub.fr.</p>
         <dl class="legal-dl">
-          <dt>On your device</dt><dd>Your scores and progress, Night / Day, language and voice choices, your login and your number of Ask AI questions today are kept in your browser's storage. They stay on this device, unless you log in to an account. This storage only serves the hub's own features and is never used to track you, so it needs no consent. The cookie button at the bottom right asks whether the hub may remember the last course you opened: that is the only optional item, it stays off until you accept, and your choice is kept in the same storage.</dd>
+          <dt>On your device</dt><dd>Your scores and progress, Night / Day, language and voice choices, your login and your number of Ask AI questions today and your answer to the notification pop-up are kept in your browser's storage. They stay on this device, unless you log in to an account. This storage only serves the hub's own features and is never used to track you, so it needs no consent. The cookie button at the bottom right asks whether the hub may remember the last course you opened: that is the only optional item, it stays off until you accept, and your choice is kept in the same storage.</dd>
           <dt>Ask AI</dt><dd>Your question and the conversation so far are sent to Google (the Gemini API, Google LLC, United States), whose AI writes the answer, or to Groq, Inc. (United States) when Google's service does not answer. Google may use what it receives to improve its products, so do not write personal information in your questions. The hub does not keep them.</dd>
           <dt>Explain (Political Science)</dt><dd>Your written answers are sent to Google (the Gemini API, Google LLC, United States), whose AI grades them against the course's key ideas, or to Groq, Inc. (United States) when Google's service does not answer. Google may use what it receives to improve its products, so do not write personal information in your answers. The hub does not keep them; your grades stay on your device and, logged in, in your progress.</dd>
+          <dt>Notifications</dt><dd>If you turn them on in Patch notes, your browser gives us an address to send you a notification, kept with the host until you turn them off. Nothing else is stored: no name and no e-mail.</dd>
           <dt>Reviews</dt><dd>Your stars, your text, your first name if you give one and the course are stored with the host until the review is removed. Everyone sees the stars, the text and the course; only logged-in visitors see the first name. A review can be hidden or removed if it is spam or an insult.</dd>
           <dt>Accounts</dt><dd>Your name, e-mail and password are kept by the login service, Supabase, on its servers in Stockholm (Sweden), with the date you accepted the terms of use. Your password goes straight to it: the hub never sees it. Its e-mails to you (to confirm your address or choose a new password) are sent through Gmail (Google). Your results and your time on the site are kept with the host under an account number, without your name or e-mail. All of it is kept until you delete it: Delete my account, on your dashboard, deletes your account and your saved progress. The same account also works on Nexus, the partner site, which keeps its own results.</dd>
           <dt>Google sign-in</dt><dd>If you choose Continue with Google, Google gives the login service your name, your e-mail address and your profile picture, and Google knows you signed in to the hub. The hub uses only your name and e-mail.</dd>
@@ -2376,6 +2429,14 @@ html.i18n-wait body{visibility:hidden}
       <section class="dash-card" id="dashRevs" aria-labelledby="dashRevsT" hidden>
         <div class="dash-top"><div><h3 id="dashRevsT">Reviews</h3><p class="dash-sub dash-revs-n"></p></div></div>
         <div class="dash-revs-list"></div>
+      </section>
+      <section class="dash-card" id="dashPush" aria-labelledby="dashPushT" hidden>
+        <div class="dash-top"><div><h3 id="dashPushT">Notify users</h3><p class="dash-sub" id="dashPushN">Sends a notification to everyone who turned them on.</p></div></div>
+        <div class="dash-push-form">
+          <input id="dashPushTitle" type="text" maxlength="80" placeholder="Title, e.g. New big update: v1.7" autocomplete="off">
+          <input id="dashPushBody" type="text" maxlength="160" placeholder="One short line" autocomplete="off">
+          <button class="pill" id="dashPushGo" type="button">Send notification</button>
+        </div>
       </section>
       <section class="dash-card" aria-labelledby="dashTimeT">
         <div class="dash-top">
@@ -2994,6 +3055,7 @@ void main(){
   $('down').onclick = () => { pushed = true; location.hash = 'reviews'; };
   for (const [id, v] of [['aboutLink', 'about'], ['accountLink', 'account'], ['legalLink', 'legal'], ['patchLink', 'patches']])
     $(id).addEventListener('click', e => { e.preventDefault(); if (e.currentTarget.getAttribute('aria-disabled') !== 'true') openView(v); });
+  $('notifyBubble').addEventListener('click', () => { if (root.dataset.view !== 'patches') openView('patches'); });   // the round bubble at the bottom left: the update screen
   // Legal information: each pill scrolls its section into view (a #hash would close the view)
   const toSection = id => {
     const sec = $(id); sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
@@ -3233,11 +3295,114 @@ void main(){
   async function adminCard() {
     const box = $('dashAdmin'), t = await RH.auth.token();
     const r = t ? await fetch('/api/stats', { headers: { authorization: 'Bearer ' + t }, cache: 'no-store' }).catch(() => null) : null;
-    if (!r || !r.ok) { box.hidden = true; return; }
+    if (!r || !r.ok) { box.hidden = true; $('dashPush').hidden = true; return; }
+    $('dashPush').hidden = false;
     const d = await r.json();
     $('adminNow').textContent = String(d.now); $('adminToday').textContent = String(d.today); $('adminWeek').textContent = String(d.week); box.hidden = false;
   }
   setInterval(() => { if (!$('dashAdmin').hidden) adminCard(); }, 60000);
+  /* ---- browser notifications for new big updates (hub/sw.js, /api/push) ---- */
+  (() => {
+    const btn = $('pushBtn'), msg = $('pushMsg'), key = btn && btn.dataset.vapid;
+    const ok = !!key && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && /^https?:$/.test(location.protocol) && (location.protocol === 'https:' || location.hostname === 'localhost');
+    if (!ok) return;
+    btn.hidden = false;
+    const u8 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+    const say = t => { msg.textContent = t ? shown(t) : ''; msg.hidden = !t; };
+    const label = on => { btn.firstElementChild.textContent = shown(on ? 'Notifications on. Turn off' : 'Notify me of big updates'); btn.classList.toggle('on', on); };
+    const reg = () => navigator.serviceWorker.register('/sw.js').then(() => navigator.serviceWorker.ready);
+    const post = body => fetch('/api/push', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    navigator.serviceWorker.getRegistration('/sw.js').then(r => r && r.pushManager.getSubscription()).then(s => label(!!s && Notification.permission === 'granted')).catch(() => {});
+    addEventListener('i18n:ready', () => label(btn.classList.contains('on')));
+    // turn them on: permission, subscription, then the server. Returns a short message key for the result.
+    async function turnOn() {
+      const r = await reg();
+      if (Notification.permission === 'denied') return 'Notifications are blocked in your browser settings.';
+      if ((await Notification.requestPermission()) !== 'granted') return 'No notification was turned on.';
+      const sub = await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(key) });
+      const res = await post({ action: 'subscribe', sub: sub.toJSON() });
+      if (!res.ok) { await sub.unsubscribe(); throw 0; }
+      label(true); return 'Done. You will get a notification for each big update.';
+    }
+    btn.addEventListener('click', async () => {
+      btn.disabled = true; say('');
+      try {
+        const r = await reg(), cur = await r.pushManager.getSubscription();
+        if (cur) { await post({ action: 'unsubscribe', endpoint: cur.endpoint }); await cur.unsubscribe(); label(false); say('Notifications are off.'); return; }
+        say(await turnOn());
+      } catch (e) { say('Could not turn notifications on. Try again.'); }
+      finally { btn.disabled = false; }
+    });
+    // the pop-up on the main screen: the Review & Contact button opens into it, once, a few seconds in, for someone who has not
+    // decided. The answer is a reminder on this device (rh-push-v1), so it does not come back; the button closes it again.
+    const KEY = 'rh-push-v1';
+    const asked = () => { try { return !!localStorage.getItem(KEY) || !!sessionStorage.getItem(KEY); } catch (e) { return true; } };
+    const mark = () => { try { localStorage.setItem(KEY, '1'); } catch (e) { try { sessionStorage.setItem(KEY, '1'); } catch (x) {} } };
+    async function offer() {
+      const down = $('down');
+      if (asked() || Notification.permission !== 'default' || document.documentElement.dataset.view !== 'hub' || !down || down.getClientRects().length === 0) return;
+      const r = await navigator.serviceWorker.getRegistration('/sw.js').catch(() => null);
+      if (r && await r.pushManager.getSubscription()) return;
+      const box = document.createElement('div'); box.className = 'push-ask lg'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', shown('Notifications'));
+      const ic = document.createElement('span'); ic.className = 'push-ic'; ic.setAttribute('aria-hidden', 'true'); ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9Z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>';
+      const h = document.createElement('b'); h.textContent = shown('Never miss an update');
+      const p = document.createElement('p'); p.textContent = shown('Get a notification when a big update comes out.');
+      const row = document.createElement('div'); row.className = 'push-ask-row';
+      const yes = document.createElement('button'); yes.type = 'button'; yes.className = 'push-b primary'; yes.textContent = shown('Yes, notify me');
+      const no = document.createElement('button'); no.type = 'button'; no.className = 'push-b'; no.textContent = shown('Not now');
+      row.append(no, yes); const face = document.createElement('div'); face.className = 'push-face'; face.append(ic, h, p, row); box.append(face);
+      const from = down.getBoundingClientRect();
+      box.style.visibility = 'hidden'; box.style.width = from.width + 'px'; box.style.left = from.left + 'px'; box.style.transform = 'none'; document.body.append(box);   // as wide as the button it grows from
+      const open = box.getBoundingClientRect();   // the open size, and the button it grows out of
+      const to = { left: from.left, width: from.width, height: open.height, top: Math.max(8, from.bottom - open.height) };   // open upward from the button: both share the bottom edge
+      const place = q => Object.assign(box.style, { left: q.left + 'px', top: q.top + 'px', width: q.width + 'px', height: q.height + 'px', bottom: 'auto', transform: 'none' });
+      const rad = q => (q === from ? from.height / 2 : 28) + 'px';
+      place(to); box.style.visibility = ''; down.style.visibility = 'hidden';
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const morph = (a, b, then) => {
+        if (still) { place(b); box.style.borderRadius = rad(b); if (then) then(); return; }
+        const kf = q => ({ left: q.left + 'px', top: q.top + 'px', width: q.width + 'px', height: q.height + 'px', borderRadius: rad(q) });
+        const an = box.animate([kf(a), kf(b)], { duration: 520, easing: 'cubic-bezier(.32,.72,0,1)', fill: 'forwards' });
+        an.onfinish = () => { place(b); box.style.borderRadius = rad(b); an.cancel(); if (then) then(); };
+      };
+      box.style.borderRadius = rad(from);
+      morph(from, to, () => { box.style.borderRadius = ''; });
+      face.animate([{ opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 320, delay: still ? 0 : 240, easing: 'ease-out', fill: 'backwards' });
+      let closing = false;
+      const close = () => {
+        if (closing) return; closing = true; mark();
+        const cur = box.getBoundingClientRect(); box.style.borderRadius = rad(to);
+        face.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' });
+        const back = () => { box.remove(); down.style.visibility = ''; };
+        morph(cur, down.getBoundingClientRect(), back);
+        setTimeout(back, still ? 0 : 700);   // whatever the animation does, the button is back
+        document.removeEventListener('keydown', esc);
+      };
+      const esc = e => { if (e.key === 'Escape') close(); };
+      document.addEventListener('keydown', esc);
+      no.addEventListener('click', close);
+      yes.addEventListener('click', async () => { yes.disabled = true; try { say(await turnOn()); } catch (e) { say('Could not turn notifications on. Try again.'); } close(); });
+      setTimeout(() => yes.focus({ preventScroll: true }), still ? 0 : 520);
+    }
+    setTimeout(() => offer().catch(() => {}), 6000);
+  })();
+  // the admin's "Notify users" card: sends in batches until every subscriber has been pushed
+  $('dashPushGo').addEventListener('click', async () => {
+    const go = $('dashPushGo'), note = $('dashPushN'), title = $('dashPushTitle').value.trim(), body = $('dashPushBody').value.trim();
+    if (!title) { note.textContent = shown('Write a title first.'); return; }
+    if (!confirm(shown('Send this notification to everyone who turned them on?'))) return;
+    go.disabled = true; let sent = 0, left = 1, first = true;
+    try {
+      while (left > 0) {
+        const t = await RH.auth.token();
+        const r = await fetch('/api/push', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + t }, body: JSON.stringify(first ? { action: 'send', title, body } : { action: 'send' }) });
+        const d = await r.json(); if (!r.ok) throw new Error(d.message || 'Failed');
+        first = false; sent += d.sent; left = d.remaining; note.textContent = shown('Sent to') + ' ' + sent + ' ' + shown('browsers') + (left ? ' · ' + left + ' ' + shown('to go') : '');
+        if (!d.sent && !d.gone && !d.failed) break;
+      }
+    } catch (e) { note.textContent = e.message || shown('Failed'); }
+    go.disabled = false;
+  });
   function drawDash() {
     const u = RH.auth.user(); if (!u || !dashData) return;
     adminCard();

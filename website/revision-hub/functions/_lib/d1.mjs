@@ -7,6 +7,8 @@ const SCHEMA = [
   'CREATE TABLE IF NOT EXISTS reviews (id TEXT PRIMARY KEY, t INTEGER NOT NULL, stars INTEGER NOT NULL, text TEXT NOT NULL, name TEXT NOT NULL, course TEXT NOT NULL, hidden INTEGER NOT NULL DEFAULT 0)',
   'CREATE TABLE IF NOT EXISTS progress (uid TEXT PRIMARY KEY, doc TEXT NOT NULL, t INTEGER NOT NULL)',
   'CREATE TABLE IF NOT EXISTS hits (k TEXT PRIMARY KEY, n INTEGER NOT NULL, until INTEGER NOT NULL)',
+  'CREATE TABLE IF NOT EXISTS push (endpoint TEXT PRIMARY KEY, p256dh TEXT NOT NULL, auth TEXT NOT NULL, t INTEGER NOT NULL, sent INTEGER NOT NULL DEFAULT 0)',
+  'CREATE TABLE IF NOT EXISTS pushmsg (id INTEGER NOT NULL, title TEXT NOT NULL, body TEXT NOT NULL, url TEXT NOT NULL)',
   'CREATE TABLE IF NOT EXISTS visits (day TEXT NOT NULL, vid TEXT NOT NULL, last INTEGER NOT NULL, PRIMARY KEY (day, vid))',
 ];
 let made = false;   // once per isolate
@@ -26,6 +28,19 @@ export const reviewStore = env => ({
   add: async r => { await (await open(env)).prepare('INSERT INTO reviews (id, t, stars, text, name, course) VALUES (?, ?, ?, ?, ?, ?)').bind(r.id, r.t, r.stars, r.text, r.name, r.course).run(); },
   remove: async id => { await (await open(env)).prepare('DELETE FROM reviews WHERE id = ?').bind(id).run(); },
   setHidden: async (id, hidden) => { await (await open(env)).prepare('UPDATE reviews SET hidden = ? WHERE id = ?').bind(hidden ? 1 : 0, id).run(); },
+});
+
+// push subscriptions (one row per browser that said yes) and the latest message (push.mjs)
+export const pushStore = env => ({
+  subscribe: async s => { await (await open(env)).prepare('INSERT INTO push (endpoint, p256dh, auth, t) VALUES (?, ?, ?, ?) ON CONFLICT (endpoint) DO UPDATE SET p256dh = excluded.p256dh, auth = excluded.auth').bind(s.endpoint, s.p256dh, s.auth, s.t).run(); },
+  unsubscribe: async e => { await (await open(env)).prepare('DELETE FROM push WHERE endpoint = ?').bind(e).run(); },
+  drop: async e => { await (await open(env)).prepare('DELETE FROM push WHERE endpoint = ?').bind(e).run(); },
+  pending: async (id, n) => (await (await open(env)).prepare('SELECT endpoint FROM push WHERE sent <> ? LIMIT ?').bind(id, n).all()).results,
+  remaining: async id => (await (await open(env)).prepare('SELECT COUNT(*) AS n FROM push WHERE sent <> ?').bind(id).first()).n,
+  done: async (e, id) => { await (await open(env)).prepare('UPDATE push SET sent = ? WHERE endpoint = ?').bind(id, e).run(); },
+  count: async () => (await (await open(env)).prepare('SELECT COUNT(*) AS n FROM push').first()).n,
+  message: async () => (await (await open(env)).prepare('SELECT id, title, body, url FROM pushmsg LIMIT 1').first()) || null,
+  setMessage: async m => { const db = await open(env); await db.batch([db.prepare('DELETE FROM pushmsg'), db.prepare('INSERT INTO pushmsg (id, title, body, url) VALUES (?, ?, ?, ?)').bind(m.id, m.title, m.body, m.url)]); },
 });
 
 // one row per account: its results and time as JSON (progress.mjs)

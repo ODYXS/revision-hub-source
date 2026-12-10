@@ -557,3 +557,46 @@ html.rh-view-out #software [data-anim]{opacity:0;filter:blur(6px);translate:0 -1
 /* About: the two cards side by side, stacked on phones */
 @media (min-width:900px){#about .more-in{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:stretch;min-height:0}#about .about-card{flex:1 1 0;width:auto;max-width:480px;min-width:0}}
 @media (min-width:900px){#about .about-card .pill{margin-top:auto}}
+
+/* Patch notes: the notification opt-in; the admin's send card */
+.pn-notify{margin-top:var(--sp-3);white-space:nowrap}
+.pn-notify[hidden],.pn-notify-msg[hidden]{display:none}
+.pn-notify.on{background-color:color-mix(in oklab, var(--accent) 22%, transparent)}
+.pn-notify-msg{margin:var(--sp-2) 0 0;font-size:.88rem;color:var(--muted);text-align:center}
+#dashPush[hidden]{display:none}
+.dash-push-form{display:flex;flex-direction:column;gap:var(--sp-3)}
+.dash-push-form input{font:inherit;color:var(--ink);background:var(--sheet,rgba(127,127,127,.08));border:var(--bw) solid var(--rule,rgba(127,127,127,.25));border-radius:var(--r-md);padding:10px 14px;min-width:0}
+.dash-push-form .pill{align-self:flex-start}
+
+/* the notification bubble (bottom left, the cookie bubble's twin) and the pop-up above it */
+html.rh .nb.lg{position:fixed;z-index:60;left:max(16px,env(safe-area-inset-left,0px));bottom:var(--ck-b,16px);display:flex;align-items:center;gap:var(--sp-2);min-height:48px;padding:12px 20px 12px 16px;border:0;border-radius:25px;cursor:pointer;color:var(--ink);font-family:var(--f-display);font-weight:600;font-size:.95rem;letter-spacing:-.01em;background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);box-shadow:inset 0 1px 0 var(--edge), 0 10px 30px -12px rgba(0,0,0,.5), 0 8px 24px -12px color-mix(in oklab, var(--accent) 60%, transparent);transition:transform var(--dur-3) var(--soft-spring), background-color var(--dur-3) var(--ease), opacity var(--dur-2) ease}
+html.rh .nb.lg::before{background:conic-gradient(from var(--hue), var(--iris));opacity:1}
+html.rh .nb.lg:hover{transform:translateY(-2px) scale(1.03);background:var(--glass-hi)}
+html.rh .nb.lg:hover::before{animation:rh-spin 9s linear infinite}
+html.rh .nb.lg:active{transform:scale(.97);transition-duration:var(--dur-1)}
+.nb:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
+.nb svg{width:var(--ic-lg);height:var(--ic-lg);flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html[data-view="patches"] .nb{opacity:0;pointer-events:none}
+@media (max-width:600px){html.rh .nb.lg{padding:13px}.nb .nb-lbl{display:none}}
+@media (min-width:701px){html.rh:has(#down):not(:has(.stage.phone)) .nb.lg{border-radius:23px;min-height:46px;height:46px;padding-block:0}}
+html.rh:has(.stage.phone) .nb.lg{left:4px;width:var(--ck-s,36px);height:var(--ck-s,36px);min-height:0;padding:0;justify-content:center;border-radius:calc(var(--ck-s,36px) / 2)}
+html:has(.stage.phone) .nb svg{width:16px;height:16px}
+@media (prefers-reduced-motion:reduce){html.rh .nb.lg{transition:none}html.rh .nb.lg:hover::before{animation:none}}
+.push-ask{position:fixed;z-index:61;left:50%;bottom:calc(max(20px,calc(env(safe-area-inset-bottom,0px) + 12px)) + 58px);transform:translateX(-50%);width:min(340px,calc(100vw - 32px));box-sizing:border-box;border-radius:28px;box-shadow:var(--shadow-2);overflow:hidden}
+.push-face{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);text-align:center;padding:var(--sp-5) var(--sp-4) var(--sp-4)}
+.push-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:color-mix(in oklab, var(--accent) 18%, transparent);color:var(--accent);margin-bottom:var(--sp-1)}
+.push-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.push-ask b{font-family:var(--f-display);font-size:1.1rem;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.push-ask p{margin:0;font-size:.92rem;line-height:1.5;color:var(--muted)}
+.push-ask-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2);width:100%;margin-top:var(--sp-3)}
+.push-b{min-height:42px;padding:6px var(--sp-3);border:0;border-radius:var(--r-pill);cursor:pointer;font:600 .92rem var(--f-display);color:var(--ink);white-space:nowrap;background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair)}
+.push-b:hover{background:var(--glass-hi)}
+.push-b.primary{background:var(--accent-fill);color:#fff;box-shadow:none}
+.push-b:disabled{opacity:.6}
+.push-ask :is(button):focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
+
+.push-face{padding:var(--sp-4) var(--sp-3) var(--sp-3);gap:var(--sp-1)}
+.push-ask-row{gap:var(--sp-2);margin-top:var(--sp-2)}
+.push-b{padding:6px var(--sp-2);font-size:.86rem;min-height:40px}
+.push-ask p{font-size:.88rem}
+.push-ic{width:38px;height:38px}

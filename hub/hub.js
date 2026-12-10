@@ -593,6 +593,7 @@ void main(){
   $('down').onclick = () => { pushed = true; location.hash = 'reviews'; };
   for (const [id, v] of [['aboutLink', 'about'], ['accountLink', 'account'], ['legalLink', 'legal'], ['patchLink', 'patches']])
     $(id).addEventListener('click', e => { e.preventDefault(); if (e.currentTarget.getAttribute('aria-disabled') !== 'true') openView(v); });
+  $('notifyBubble').addEventListener('click', () => { if (root.dataset.view !== 'patches') openView('patches'); });   // the round bubble at the bottom left: the update screen
   // Legal information: each pill scrolls its section into view (a #hash would close the view)
   const toSection = id => {
     const sec = $(id); sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
@@ -832,11 +833,114 @@ void main(){
   async function adminCard() {
     const box = $('dashAdmin'), t = await RH.auth.token();
     const r = t ? await fetch('/api/stats', { headers: { authorization: 'Bearer ' + t }, cache: 'no-store' }).catch(() => null) : null;
-    if (!r || !r.ok) { box.hidden = true; return; }
+    if (!r || !r.ok) { box.hidden = true; $('dashPush').hidden = true; return; }
+    $('dashPush').hidden = false;
     const d = await r.json();
     $('adminNow').textContent = String(d.now); $('adminToday').textContent = String(d.today); $('adminWeek').textContent = String(d.week); box.hidden = false;
   }
   setInterval(() => { if (!$('dashAdmin').hidden) adminCard(); }, 60000);
+  /* ---- browser notifications for new big updates (hub/sw.js, /api/push) ---- */
+  (() => {
+    const btn = $('pushBtn'), msg = $('pushMsg'), key = btn && btn.dataset.vapid;
+    const ok = !!key && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && /^https?:$/.test(location.protocol) && (location.protocol === 'https:' || location.hostname === 'localhost');
+    if (!ok) return;
+    btn.hidden = false;
+    const u8 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+    const say = t => { msg.textContent = t ? shown(t) : ''; msg.hidden = !t; };
+    const label = on => { btn.firstElementChild.textContent = shown(on ? 'Notifications on. Turn off' : 'Notify me of big updates'); btn.classList.toggle('on', on); };
+    const reg = () => navigator.serviceWorker.register('/sw.js').then(() => navigator.serviceWorker.ready);
+    const post = body => fetch('/api/push', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    navigator.serviceWorker.getRegistration('/sw.js').then(r => r && r.pushManager.getSubscription()).then(s => label(!!s && Notification.permission === 'granted')).catch(() => {});
+    addEventListener('i18n:ready', () => label(btn.classList.contains('on')));
+    // turn them on: permission, subscription, then the server. Returns a short message key for the result.
+    async function turnOn() {
+      const r = await reg();
+      if (Notification.permission === 'denied') return 'Notifications are blocked in your browser settings.';
+      if ((await Notification.requestPermission()) !== 'granted') return 'No notification was turned on.';
+      const sub = await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(key) });
+      const res = await post({ action: 'subscribe', sub: sub.toJSON() });
+      if (!res.ok) { await sub.unsubscribe(); throw 0; }
+      label(true); return 'Done. You will get a notification for each big update.';
+    }
+    btn.addEventListener('click', async () => {
+      btn.disabled = true; say('');
+      try {
+        const r = await reg(), cur = await r.pushManager.getSubscription();
+        if (cur) { await post({ action: 'unsubscribe', endpoint: cur.endpoint }); await cur.unsubscribe(); label(false); say('Notifications are off.'); return; }
+        say(await turnOn());
+      } catch (e) { say('Could not turn notifications on. Try again.'); }
+      finally { btn.disabled = false; }
+    });
+    // the pop-up on the main screen: the Review & Contact button opens into it, once, a few seconds in, for someone who has not
+    // decided. The answer is a reminder on this device (rh-push-v1), so it does not come back; the button closes it again.
+    const KEY = 'rh-push-v1';
+    const asked = () => { try { return !!localStorage.getItem(KEY) || !!sessionStorage.getItem(KEY); } catch (e) { return true; } };
+    const mark = () => { try { localStorage.setItem(KEY, '1'); } catch (e) { try { sessionStorage.setItem(KEY, '1'); } catch (x) {} } };
+    async function offer() {
+      const down = $('down');
+      if (asked() || Notification.permission !== 'default' || document.documentElement.dataset.view !== 'hub' || !down || down.getClientRects().length === 0) return;
+      const r = await navigator.serviceWorker.getRegistration('/sw.js').catch(() => null);
+      if (r && await r.pushManager.getSubscription()) return;
+      const box = document.createElement('div'); box.className = 'push-ask lg'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', shown('Notifications'));
+      const ic = document.createElement('span'); ic.className = 'push-ic'; ic.setAttribute('aria-hidden', 'true'); ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9Z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>';
+      const h = document.createElement('b'); h.textContent = shown('Never miss an update');
+      const p = document.createElement('p'); p.textContent = shown('Get a notification when a big update comes out.');
+      const row = document.createElement('div'); row.className = 'push-ask-row';
+      const yes = document.createElement('button'); yes.type = 'button'; yes.className = 'push-b primary'; yes.textContent = shown('Yes, notify me');
+      const no = document.createElement('button'); no.type = 'button'; no.className = 'push-b'; no.textContent = shown('Not now');
+      row.append(no, yes); const face = document.createElement('div'); face.className = 'push-face'; face.append(ic, h, p, row); box.append(face);
+      const from = down.getBoundingClientRect();
+      box.style.visibility = 'hidden'; box.style.width = from.width + 'px'; box.style.left = from.left + 'px'; box.style.transform = 'none'; document.body.append(box);   // as wide as the button it grows from
+      const open = box.getBoundingClientRect();   // the open size, and the button it grows out of
+      const to = { left: from.left, width: from.width, height: open.height, top: Math.max(8, from.bottom - open.height) };   // open upward from the button: both share the bottom edge
+      const place = q => Object.assign(box.style, { left: q.left + 'px', top: q.top + 'px', width: q.width + 'px', height: q.height + 'px', bottom: 'auto', transform: 'none' });
+      const rad = q => (q === from ? from.height / 2 : 28) + 'px';
+      place(to); box.style.visibility = ''; down.style.visibility = 'hidden';
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const morph = (a, b, then) => {
+        if (still) { place(b); box.style.borderRadius = rad(b); if (then) then(); return; }
+        const kf = q => ({ left: q.left + 'px', top: q.top + 'px', width: q.width + 'px', height: q.height + 'px', borderRadius: rad(q) });
+        const an = box.animate([kf(a), kf(b)], { duration: 520, easing: 'cubic-bezier(.32,.72,0,1)', fill: 'forwards' });
+        an.onfinish = () => { place(b); box.style.borderRadius = rad(b); an.cancel(); if (then) then(); };
+      };
+      box.style.borderRadius = rad(from);
+      morph(from, to, () => { box.style.borderRadius = ''; });
+      face.animate([{ opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 320, delay: still ? 0 : 240, easing: 'ease-out', fill: 'backwards' });
+      let closing = false;
+      const close = () => {
+        if (closing) return; closing = true; mark();
+        const cur = box.getBoundingClientRect(); box.style.borderRadius = rad(to);
+        face.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' });
+        const back = () => { box.remove(); down.style.visibility = ''; };
+        morph(cur, down.getBoundingClientRect(), back);
+        setTimeout(back, still ? 0 : 700);   // whatever the animation does, the button is back
+        document.removeEventListener('keydown', esc);
+      };
+      const esc = e => { if (e.key === 'Escape') close(); };
+      document.addEventListener('keydown', esc);
+      no.addEventListener('click', close);
+      yes.addEventListener('click', async () => { yes.disabled = true; try { say(await turnOn()); } catch (e) { say('Could not turn notifications on. Try again.'); } close(); });
+      setTimeout(() => yes.focus({ preventScroll: true }), still ? 0 : 520);
+    }
+    setTimeout(() => offer().catch(() => {}), 6000);
+  })();
+  // the admin's "Notify users" card: sends in batches until every subscriber has been pushed
+  $('dashPushGo').addEventListener('click', async () => {
+    const go = $('dashPushGo'), note = $('dashPushN'), title = $('dashPushTitle').value.trim(), body = $('dashPushBody').value.trim();
+    if (!title) { note.textContent = shown('Write a title first.'); return; }
+    if (!confirm(shown('Send this notification to everyone who turned them on?'))) return;
+    go.disabled = true; let sent = 0, left = 1, first = true;
+    try {
+      while (left > 0) {
+        const t = await RH.auth.token();
+        const r = await fetch('/api/push', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + t }, body: JSON.stringify(first ? { action: 'send', title, body } : { action: 'send' }) });
+        const d = await r.json(); if (!r.ok) throw new Error(d.message || 'Failed');
+        first = false; sent += d.sent; left = d.remaining; note.textContent = shown('Sent to') + ' ' + sent + ' ' + shown('browsers') + (left ? ' · ' + left + ' ' + shown('to go') : '');
+        if (!d.sent && !d.gone && !d.failed) break;
+      }
+    } catch (e) { note.textContent = e.message || shown('Failed'); }
+    go.disabled = false;
+  });
   function drawDash() {
     const u = RH.auth.user(); if (!u || !dashData) return;
     adminCard();

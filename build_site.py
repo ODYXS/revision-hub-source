@@ -24,6 +24,9 @@ CF_D1_ID = 'a85cb3f3-0e10-4ee6-8bec-7f0583432058'   # created 1 November 2026
 # Cloudflare variable to keep in step. The key is the publishable one, public by design; the secret key never goes here.
 # Empty SUPABASE_URL: the site still works, and every account action says accounts are not available.
 SUPABASE_URL = 'https://dpmnavzzpdkyjstwenib.supabase.co'
+# Web push for new big updates (acct/push.mjs): the PUBLIC half of the VAPID key pair, safe to publish. The private half is the
+# Cloudflare secret VAPID_PRIVATE (a JWK) and never goes in a file. Empty: the Notify button stays hidden.
+VAPID_PUBLIC = 'BMaSnd3l76YXHOmgbVZ8oAUajYNQ1HlsG2CHgwZH64Maclbdrva0fRd_UFdgpTpT7Ispobn943jzWosHC_VT45Q'
 SUPABASE_KEY = 'sb_publishable_e1Jn1HhB2Kbntyzp4UwJbg_4rHqlZt1'
 SHARED_LOGIN = True   # the partner site below uses the same accounts (the user's yes, 2 November 2026): Register says so
 def legal_host():
@@ -161,9 +164,10 @@ def BUILT(f):  # files produced by this build (skips .git, node_modules and .wra
     return f.relative_to(OUT).parts[0] in OWNED
 # The server side: one host-neutral module per function (ask/ask.mjs, ask/grade.mjs with their AI call ask/groq.mjs,
 # fb/reviews.mjs, acct/progress.mjs with its user check acct/auth.mjs), wrapped by the Cloudflare functions and D1 (host/cloudflare/).
-SHARED = ['ask/groq.mjs', 'ask/ask.mjs', 'ask/grade.mjs', 'ask/exam.mjs', 'ask/exam_rubric.mjs', 'ask/exam_pol_rubric.mjs','fb/reviews.mjs', 'acct/progress.mjs', 'acct/auth.mjs', 'acct/stats.mjs']
+SHARED = ['ask/groq.mjs', 'ask/ask.mjs', 'ask/grade.mjs', 'ask/exam.mjs', 'ask/exam_rubric.mjs', 'ask/exam_pol_rubric.mjs','fb/reviews.mjs', 'acct/progress.mjs', 'acct/auth.mjs', 'acct/stats.mjs', 'acct/push.mjs']
 def copy_shared(f, lib):   # the user check gets the Supabase project baked in; the others are copied as they are
-    if f == 'acct/auth.mjs': (lib / 'auth.mjs').write_text(supabase_slot((ROOT / f).read_text(encoding='utf-8'), f), encoding='utf-8', newline='\n')
+    if f == 'acct/push.mjs': (lib / 'push.mjs').write_text((ROOT / f).read_text(encoding='utf-8').replace("const VAPID_PUBLIC = '';", "const VAPID_PUBLIC = " + json.dumps(VAPID_PUBLIC) + ";", 1), encoding='utf-8', newline='\n')
+    elif f == 'acct/auth.mjs': (lib / 'auth.mjs').write_text(supabase_slot((ROOT / f).read_text(encoding='utf-8'), f), encoding='utf-8', newline='\n')
     else: shutil.copy(ROOT / f, lib)
 def functions():
     # Pages Functions: functions/api/<name>.mjs answers /api/<name>; _lib/ holds no routes
@@ -220,6 +224,7 @@ def build():
         # it starts no Cloudflare deploy; a changed dictionary gets a new version, which browsers fetch again
         global I18N_VER; I18N_VER = hashlib.sha1(''.join(dicts).encode('utf-8')).hexdigest()[:12]
     shutil.copy(ROOT / 'fb' / 'reviews-admin.html', PUB / 'reviews-admin.html')
+    shutil.copy(ROOT / 'hub' / 'sw.js', PUB / 'sw.js')   # the service worker that shows a push notification (hub/hub.js registers it on opt-in)
     (PUB / 'intro').mkdir(); shutil.copy(ROOT / 'hub' / 'intro' / 'revision-hub-intro.mp4', PUB / 'intro' / 'revision-hub-intro.mp4')   # the hub's opening video (hub/intro.js)
     if (ROOT / 'course-audio').is_dir(): shutil.copytree(ROOT / 'course-audio', PUB / 'audio')   # the spoken Learn chapters (Listen bar; made with tools/voice/)
     # Univer (Apache-2.0), the spreadsheet of the Excel tasks: bundled from node_modules (npm install), served from the site
@@ -259,6 +264,7 @@ def build():
     assert hub.count('{{INTRO}}') == 1; hub = hub.replace('{{INTRO}}', intro)
     for key, v in zip(('{{ACCT_SHARED}}', '{{DATA_SHARED}}', '{{PARTNER_ATTR}}', '{{TERMS_SHARED}}', '{{BACK_MAIN}}'), shared_login() + (back_main(),)):
         assert hub.count(key) == 1, key; hub = hub.replace(key, v)
+    assert hub.count('{{VAPID_PUBLIC}}') == 1; hub = hub.replace('{{VAPID_PUBLIC}}', VAPID_PUBLIC)
     assert hub.count('{{MAIN_URL}}') == 1; hub = hub.replace('{{MAIN_URL}}', html.escape(MAIN_PAGE_URL, quote=True))   # About's Visit Nexus Hub pill
     hub = hub.replace('{{UPDATED}}', f'{today.day} {today.strftime("%B %Y")}').replace('{{ICON}}', hub_icon()).replace('{{YEAR}}', str(today.year)).replace('{{HOST}}', legal_host()).replace('{{JOINT}}', joint()).replace('</head>', analytics() + i18n_block() + '</head>').replace('</body>', fb_block('hub', 'all') + END + '</body>')
     (PUB / 'index.html').write_text(hub, encoding='utf-8', newline='\n')

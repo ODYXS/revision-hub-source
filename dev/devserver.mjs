@@ -76,12 +76,13 @@ async function cloudflare() {
   for (const f of [file, file + '-wal', file + '-shm', file + '-journal']) fs.rmSync(f, { force: true });
   const warn = process.emitWarning; process.emitWarning = (w, ...a) => String(w).includes('SQLite') ? undefined : warn.call(process, w, ...a);
   const { DatabaseSync } = await import('node:sqlite');
-  const env = { GEMINI_API_KEY: process.env.GEMINI_API_KEY, GROQ_API_KEY: process.env.GROQ_API_KEY, REVIEWS_ADMIN_KEY: process.env.REVIEWS_ADMIN_KEY, STATS_SALT: process.env.STATS_SALT || 'dev-salt', STATS_ADMIN_EMAIL: process.env.STATS_ADMIN_EMAIL || 'admin@revision-hub.test', RH_AUTH_URL: process.env.RH_AUTH_URL, RH_AUTH_KEY: process.env.RH_AUTH_KEY, DB: d1(new DatabaseSync(file)) };
+  const DEV_VAPID = crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' }).privateKey.export({ format: 'jwk' });   // a throwaway key: pushes here go to a fake local push service
+  const env = { GEMINI_API_KEY: process.env.GEMINI_API_KEY, GROQ_API_KEY: process.env.GROQ_API_KEY, REVIEWS_ADMIN_KEY: process.env.REVIEWS_ADMIN_KEY, STATS_SALT: process.env.STATS_SALT || 'dev-salt', PUSH_ALLOW_LOCAL: '1', VAPID_PRIVATE: process.env.VAPID_PRIVATE || JSON.stringify(DEV_VAPID), STATS_ADMIN_EMAIL: process.env.STATS_ADMIN_EMAIL || 'admin@revision-hub.test', RH_AUTH_URL: process.env.RH_AUTH_URL, RH_AUTH_KEY: process.env.RH_AUTH_KEY, DB: d1(new DatabaseSync(file)) };
   const fn = async name => {
     const m = await imp(path.join(ROOT, 'functions', 'api', name + '.mjs'));
     return request => (m['onRequest' + request.method[0] + request.method.slice(1).toLowerCase()] || m.onRequest)({ request, env, params: {}, data: {}, waitUntil() {}, next: () => new Response('nf', { status: 404 }) });
   };
-  return { ask: await fn('ask'), grade: await fn('grade'), exam: await fn('exam'), reviews: await fn('reviews'), progress: await fn('progress'), presence: await fn('presence'), stats: await fn('stats') };
+  return { ask: await fn('ask'), grade: await fn('grade'), exam: await fn('exam'), reviews: await fn('reviews'), progress: await fn('progress'), presence: await fn('presence'), push: await fn('push'), stats: await fn('stats') };
 }
 const API = await cloudflare();
 // Supabase Auth (GoTrue) at /auth/v1, as the site uses it: signup (a confirmation e-mail), token (password, refresh_token
@@ -247,7 +248,7 @@ globalThis.FORMS = [];
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
 http.createServer(async (req, res) => {
   if (req.url.startsWith('/api/ask') && req.url.includes('calls')) { res.end(JSON.stringify(CALLS)); return; }
-  const api = ['ask', 'grade', 'exam', 'reviews', 'progress', 'presence', 'stats'].find(n => req.url.startsWith('/api/' + n));
+  const api = ['ask', 'grade', 'exam', 'reviews', 'progress', 'presence', 'stats', 'push'].find(n => req.url.startsWith('/api/' + n));
   if (api) {   // the request as the host hands it over (Cloudflare's cf-connecting-ip: the caller's address)
     const chunks = []; for await (const c of req) chunks.push(c);
     const r = await API[api](new Request('http://localhost:' + PORT + req.url, { method: req.method, headers: { ...req.headers, 'cf-connecting-ip': req.socket.remoteAddress },
@@ -258,6 +259,8 @@ http.createServer(async (req, res) => {
     const chunks = []; for await (const c of req) chunks.push(c); const body = Buffer.concat(chunks);
     return REAL ? relay(req, res, body) : req.url.startsWith('/rest/') ? restStandIn(req, res) : standIn(req, res, body.toString());
   }
+  if (req.url.startsWith('/__push/')) { globalThis.PUSHES = (globalThis.PUSHES || 0) + 1; res.writeHead(req.url.includes('gone') ? 410 : 201); res.end(); return; }   // a stand-in push service
+  if (req.url === '/__pushes') { res.end(String(globalThis.PUSHES || 0)); return; }
   if (req.url === '/__forms') { res.end(JSON.stringify(FORMS)); return; }
   if (req.method === 'POST' && req.url === '/') { const chunks = []; for await (const c of req) chunks.push(c); FORMS.push(Object.fromEntries(new URLSearchParams(Buffer.concat(chunks).toString()))); res.writeHead(200, { 'content-type': 'text/html' }); res.end('ok'); return; }
   let p = decodeURIComponent(req.url.split('?')[0].split('#')[0]); if (p === '/') p = '/index.html';
