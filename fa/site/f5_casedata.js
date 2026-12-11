@@ -20,8 +20,14 @@ function fxRng(seed) {
   const r = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   return { pick: l => l[Math.floor(r() * l.length)], step: (lo, hi, s) => lo + s * Math.floor(r() * ((hi - lo) / s + 1)) };
 }
+/* some figure sets give a loss (a tax on a negative profit, a question with no sense): those take the next variant, so a case number still always gives the same case */
 function fxGenerate(seed, level = 2) {
-  const g = fxRng(seed), N = fxN, L = level;
+  let C = null;
+  for (let salt = 0; salt < 60; salt++) { C = fxGen1(seed, level, salt); if (C.st.pbt > 0 && C.st.minCash >= 0) break; }
+  return C;
+}
+function fxGen1(seed, level, salt) {
+  const g = fxRng(salt ? seed + salt * 7919 : seed), N = fxN, L = level;
   const [name, what] = g.pick(FX_CO), asset = g.pick(FX_ASSETS), life = g.pick([3, 5]), job = () => g.pick(FX_JOBS);
   const cash = g.step(20000, 60000, 1000), P = g.step(20000, 90000, 1000), rate = g.pick([4, 5, 6, 7]), yrs = g.pick([3, 5]);
   const X = g.step(3000, 15000, 500), assetPay = g.pick(['cash', 'credit']);
@@ -43,7 +49,7 @@ function fxGenerate(seed, level = 2) {
     x.m('October');
     const inv = x.t('Job on credit', `${name} completes ${job()} for €${N(s2)} (VAT excl.). The customer will pay in November.`, x.sale(s2, 'credit'));
     x.t('Advertising campaign', `${name} pays for an advertising campaign: €${N(A)} (VAT incl.).`, x.buy('Advertising Expense', A, 'cash', { incl: true }));
-    if (L >= 3) x.t('Contract paid in advance', `A client pays €${N(Y * 1.2)} (VAT incl.) before any work, for a 12-month contract that starts on 1 October. The service is delivered over the next months.`, x.advance(Y));
+    if (L >= 3) x.t('Contract paid in advance', `A client pays €${N(Y * 1.2)} (VAT incl.) before any work, for a 12-month contract that starts on 1 October. The service is delivered over the next months.`, x.advance(Y), { need: [Y * 1.2] });
     x.m('November');
     x.t('The customer pays', `The customer pays the invoice from transaction ${inv}.`, x.collect(tot2, inv));
     if (partial) x.t('Job, partly paid', `${name} completes ${job()} for €${N(s3)} (VAT excl.). The customer pays €${N(half3)} now; the rest is due in January 2027.`, x.sale(s3, { cash: half3 }), { need: [s3, half3] });
@@ -53,13 +59,14 @@ function fxGenerate(seed, level = 2) {
     x.m('December');
     x.t('Paying the bill', `${name} pays the bill from transaction ${bill}.`, x.settle(U, bill));
     x.t('Salary', `${name} pays the December salary of its employee: €${N(S)}.`, x.buy('Salary Expense', S, 'cash', { vat: false }));
-    if (L >= 4) x.t('Second job on credit', `$1`, x.sale(s4, 'credit'));
+    const inv4 = L >= 4 ? x.t('Second job on credit', `${name} completes ${job()} for €${N(s4)} (VAT excl.). The customer will pay on 31 December.`, x.sale(s4, 'credit')) : null;
     x.t('No entry yet', `${name} signs a contract for next year's work. No money changes hands and no service is delivered yet.`, x.none('Signing a contract is not an event to record yet: no cash moves and no revenue or cost exists.'));
     x.m('31 December');
+    if (L >= 4) x.t('The second customer pays', `The customer pays the invoice from transaction ${inv4}.`, x.collect(s4 * 1.2, inv4));
     x.t('Office rent', `${name} pays the office rent for September to December: €${N(R)} per month (VAT excl.).`, x.buy('Rent Expense', R * 4, 'cash', { pre: `4 months × ${N(R)} = ${N(R * 4)} → ` }), { need: [R] });
     if (L >= 2) x.t('Insurance used up', 'The first 4 months of the insurance policy (September to December) are now used up.', x.use('Insurance Expense', I, 12, 4));
     if (L >= 3) x.t('Contract revenue earned', 'The contract of the first 3 months (October to December) has been served, so that part is now earned.', x.earn(Y, 12, 3));
-    if (L >= 3) x.t('Closing inventory', `${name} counts ${N(G * 0.3)} of goods still in stock on 31 December. The rest has been sold.`, x.cogs(G * 0.3));
+    if (L >= 3) x.t('Closing inventory', `${name} counts €${N(G * 0.3)} of goods (at cost) still in stock on 31 December. The rest has been sold.`, x.cogs(G * 0.3), { need: [G * 0.3] });
     x.t('Loan interest', `${name} pays the interest on the bank loan for September to December.`, x.interest(P, rate, 4));
     x.t('First loan instalment', `${name} repays the first of its ${yrs} equal instalments of the loan principal.`, x.repay(P, yrs));
     x.t('Depreciation', `Record the depreciation of ${asset} for September to December.`, x.depr([[X, life, 4, asset]]));

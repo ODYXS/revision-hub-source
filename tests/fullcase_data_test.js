@@ -1,13 +1,15 @@
 const fs = require('fs'), vm = require('vm');
-const src = fs.readFileSync('fa/site/f1_data.js', 'utf8') + '\nconst FR = {};\n' + fs.readFileSync('fa/site/f4_cases.js', 'utf8') + fs.readFileSync('fa/site/f5_casedata.js', 'utf8') + '\nthis.FCASES = FCASES; this.fxN = fxN; this.ACCT = ACCT;';
+const src = fs.readFileSync('fa/site/f1_data.js', 'utf8') + '\nconst FR = {};\n' + fs.readFileSync('fa/site/f4_cases.js', 'utf8') + fs.readFileSync('fa/site/f5_casedata.js', 'utf8') + '\nthis.FCASES = FCASES; this.fxN = fxN; this.ACCT = ACCT; this.fxGenerate = fxGenerate;';
 const ctx = {}; vm.createContext(ctx); vm.runInContext(src, ctx);
-const { FCASES, fxN, ACCT } = ctx;
+const { FCASES, fxN, ACCT, fxGenerate } = ctx;
+// generated cases: every level, 150 seeds each (a case number always gives the same case)
+for (let L = 1; L <= 4; L++) for (let seed = 1; seed <= 150; seed++) FCASES.push(fxGenerate(seed, L));
 let bad = 0; const fail = m => { bad++; console.log('  FAIL', m); };
 const ids = new Set();
 FCASES.forEach((C, i) => {
   if (ids.has(C.id)) fail('dup id ' + C.id); ids.add(C.id);
   const st = C.st;
-  console.log(`${i + 1}. ${C.name} [${C.level}] T=${C.T.length} lines=${C.lineCount} items=${st.items.length} pts=${C.points} ~${C.minutes}min | rev ${fxN(st.rev)} exp ${fxN(st.totExp)} PBT ${fxN(st.pbt)} NI ${fxN(st.ni)} | cash ${fxN(st.B.Cash)} minCash ${fxN(st.minCash)} | TA ${fxN(st.TA)} TL ${fxN(st.TL)} | VAT ${st.B['VAT Payable'] ? 'pay ' + fxN(-st.B['VAT Payable']) : 'rec ' + fxN(st.B['VAT Receivable'] || 0)}`);
+  if (i < 8 || i % 150 === 0) console.log(`${i + 1}. ${C.name} [${C.level}] T=${C.T.length} lines=${C.lineCount} items=${st.items.length} pts=${C.points} ~${C.minutes}min | rev ${fxN(st.rev)} exp ${fxN(st.totExp)} PBT ${fxN(st.pbt)} NI ${fxN(st.ni)} | cash ${fxN(st.B.Cash)} minCash ${fxN(st.minCash)} | TA ${fxN(st.TA)} TL ${fxN(st.TL)} | VAT ${st.B['VAT Payable'] ? 'pay ' + fxN(-st.B['VAT Payable']) : 'rec ' + fxN(st.B['VAT Receivable'] || 0)}`);
   console.log('   tags:', C.tags.join(', '));
   C.T.forEach(t => {
     const d = t.lines.reduce((s, l) => s + l[1], 0), c = t.lines.reduce((s, l) => s + l[2], 0);
@@ -15,6 +17,7 @@ FCASES.forEach((C, i) => {
     t.lines.forEach(l => { if (!(l[0] in ACCT)) fail(`${C.id} T${t.n} unknown account ${l[0]}`); if (l[1] < 0 || l[2] < 0) fail(`${C.id} T${t.n} negative`); if (l[1] && l[2]) fail(`${C.id} T${t.n} both sides`); });
     const keys = t.lines.map(l => l[0] + (l[1] ? 'D' : 'C')); if (new Set(keys).size !== keys.length) fail(`${C.id} T${t.n} duplicate account/side`);
     (t.need || []).forEach(v => { if (!t.text.includes('€' + fxN(v))) fail(`${C.id} T${t.n} text lacks €${fxN(v)}: ${t.text}`); });
+    if (/\$\d|\$\{|undefined|NaN/.test(t.text + t.title + t.why)) fail(`${C.id} T${t.n} broken text: ${t.text}`);
     if (!t.why || !t.title) fail(`${C.id} T${t.n} missing why/title`);
     const BANNED = ['Salaries Payable', 'Interest Payable', 'Fees Expense', 'Supplies Expense', 'Income Tax Payable'];
     t.lines.forEach(l => { if (BANNED.includes(l[0])) fail(`${C.id} T${t.n} uses removed account ${l[0]}`); });
