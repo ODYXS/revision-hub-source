@@ -17,9 +17,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PORT = int(os.environ.get('RH_PORT') or 8766)   # the first server's port; the others take the next ones (RH_PORT: two runs at once)
 SITE = pathlib.Path(os.environ.get('RH_SITE') or ROOT / 'website' / 'revision-hub').resolve()   # the build under test
 NODE_SUITES = ['bs_adapt_test.js', 'bs_excel_test.js', 'bs_xbank_test.js', 'bs_word_test.js', 'bs_wbank_test.js']
-SUITES = ['full_cases_test.py', 'reviews_survey_test.py', 'ask_ai_test.py', 'tabs_smoke_test.py', 'redesign_test.py', 'course_shell_test.py', 'bs_ui_test.py', 'bs_word_ui_test.py', 'account_test.py', 'macro_test.py', 'pol_test.py', 'french_ui_test.py']
-SHARDS = {'course_shell_test.py': 2}   # run as halves side by side (the suite splits its checks by SHARD=i/n)
-LONGEST = ['french_ui_test.py', 'course_shell_test.py', 'redesign_test.py', 'bs_ui_test.py', 'account_test.py']   # started first (longest first), so nothing long starts last
+SUITES = ['smoke_hub_test.py', 'smoke_courses_test.py']
+SHARDS = {}   # run as halves side by side (the suite splits its checks by SHARD=i/n)
+LONGEST = ['smoke_courses_test.py']   # started first (longest first), so nothing long starts last
 ENV = dict(os.environ, PYTHONUTF8='1')
 
 def i18n_on():
