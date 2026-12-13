@@ -84,6 +84,26 @@
   // Fullscreen API) and is not shown where that API is missing (iPhone Safari).
   const FULL_IN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
   const FULL_OUT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+  // A new page ends full screen (the browser leaves it on every navigation: a language change, entering or leaving a course). The page
+  // you leave notes it (keepFull), and the next one asks for it back: at once where the browser allows it, else on the first click or key.
+  const FULL = 'rh-full-v1';
+  const keepFull = () => { try { if (document.fullscreenElement) sessionStorage.setItem(FULL, '1'); } catch (e) {} };
+  try {
+    if (sessionStorage.getItem(FULL)) {
+      sessionStorage.removeItem(FULL);
+      if (document.fullscreenEnabled) {
+        const evs = ['pointerdown', 'pointerup', 'keydown'];
+        const again = () => document.documentElement.requestFullscreen();
+        const disarm = () => evs.forEach(t => document.removeEventListener(t, ask, true));
+        const ask = e => {
+          if (e.target.closest && e.target.closest('.rh-full')) { disarm(); return; }   // the button toggles on its own
+          if (e.type === 'keydown' && (e.key === 'Escape' || e.key === 'Tab' || e.key.length > 1 && !/^(Enter|Arrow|Space)/.test(e.key))) return;
+          again().then(disarm, () => {});
+        };
+        again().catch(() => evs.forEach(t => document.addEventListener(t, ask, true)));
+      }
+    }
+  } catch (e) {}
   function mountFullscreenControl(host) {
     if (!document.fullscreenEnabled) return null;
     const b = document.createElement('button');
@@ -118,6 +138,23 @@
   // the browser pairs them: a box with a background (a pill) stretches to its new shape, plain text keeps its letters
   // and only its box glides (left or centred, as it sits).
   let vtNamed = [];
+  // a box that an ancestor clips (the chapter carousel's cards out of view, a folded panel) is left out: named, it would be drawn whole
+  // by the transition, outside its clip, showing what the page hides
+  function vtClipped(box, r) {
+    for (let e = box.parentElement; e && e !== document.body && e !== root; e = e.parentElement) {
+      const o = getComputedStyle(e);
+      if (o.overflowX === 'visible' && o.overflowY === 'visible') continue;
+      const c = e.getBoundingClientRect();
+      if (r.left < c.left - 1 || r.right > c.right + 1 || r.top < c.top - 1 || r.bottom > c.bottom + 1) return true;
+    }
+    return false;
+  }
+  // a named box that is glass (a backdrop-filter) gets classes for its group: the frost comes back there (base.css) and its corners
+  const vtGlass = (el, s) => {
+    if (!s.backdropFilter || s.backdropFilter === 'none') return '';
+    const r = parseFloat(s.borderTopLeftRadius) || 0, h = el.getBoundingClientRect().height;
+    return ' rh-vt-glass rh-vt-r' + (r >= h / 2 - 1 ? 'p' : r >= 24 ? '28' : r >= 17 ? '20' : r >= 12 ? '14' : '10');
+  };
   function vtName() {
     const seen = new Set(), it = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), area = innerWidth * innerHeight;
     for (let n; (n = it.nextNode()) && vtNamed.length < 140;) {
@@ -130,11 +167,13 @@
       const r = box.getBoundingClientRect();
       if (!r.width || !r.height || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth || r.width * r.height > area / 2) continue;
       if (box.checkVisibility && !box.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+      if (vtClipped(box, r)) continue;
       const s = getComputedStyle(box), path = [];
       for (let e = box; e !== document.body; e = e.parentElement) path.push([].indexOf.call(e.parentElement.children, e));
       box.style.viewTransitionName = 'rh-t-' + path.reverse().join('-') + '-' + box.tagName.toLowerCase();
-      box.style.viewTransitionClass = s.backgroundColor !== 'rgba(0, 0, 0, 0)' || s.backgroundImage !== 'none' ? 'rh-vt-box' : s.textAlign === 'center' ? 'rh-vt-mid' : 'rh-vt-txt';
-      box.dataset.vt = ''; vtNamed.push(box);
+      const solid = s.backgroundColor !== 'rgba(0, 0, 0, 0)' || s.backgroundImage !== 'none', glass = solid ? vtGlass(box, s) : '';
+      box.style.viewTransitionClass = (solid ? 'rh-vt-box' : s.textAlign === 'center' ? 'rh-vt-mid' : 'rh-vt-txt') + glass;
+      box.dataset.vt = ''; box.dataset.vtg = glass; vtNamed.push(box);
     }
     // the glass around them (the top bar, the language pill, the tabs dock) changes width with its words: it morphs too,
     // instead of melting into the blurred page
@@ -143,20 +182,22 @@
       const r = g.getBoundingClientRect();
       if (!r.width || !r.height || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth || r.width * r.height > area / 2) continue;
       if (g.checkVisibility && !g.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+      if (vtClipped(g, r)) continue;
       const path = [];
       for (let e = g; e !== document.body; e = e.parentElement) path.push([].indexOf.call(e.parentElement.children, e));
       g.style.viewTransitionName = 'rh-t-' + path.reverse().join('-') + '-' + g.tagName.toLowerCase();
-      g.style.viewTransitionClass = 'rh-vt-box'; g.dataset.vt = ''; vtNamed.push(g);
+      const glass = vtGlass(g, getComputedStyle(g));
+      g.style.viewTransitionClass = 'rh-vt-box' + glass; g.dataset.vt = ''; g.dataset.vtg = glass; vtNamed.push(g);
     }
   }
-  const vtUnname = () => { vtNamed.forEach(b => { b.style.viewTransitionName = b.style.viewTransitionClass = ''; delete b.dataset.vt; }); vtNamed = []; };
+  const vtUnname = () => { vtNamed.forEach(b => { b.style.viewTransitionName = b.style.viewTransitionClass = ''; delete b.dataset.vt; delete b.dataset.vtg; }); vtNamed = []; };
   // a box whose words are the same in both languages (the hub's title, the arrows) only softens and sharpens, without a
   // second copy fading through it: the old page leaves its words behind, the new one compares
   const VT_TEXT = 'rh-vt-text';
   const vtWords = () => Object.fromEntries(vtNamed.map(b => [b.style.viewTransitionName, b.textContent.trim()]));
   const vtSame = () => {
     let old = {}; try { old = JSON.parse(sessionStorage.getItem(VT_TEXT)) || {}; sessionStorage.removeItem(VT_TEXT); } catch (e) {}
-    vtNamed.forEach(b => { if (old[b.style.viewTransitionName] === b.textContent.trim()) b.style.viewTransitionClass = 'rh-vt-same'; });
+    vtNamed.forEach(b => { if (old[b.style.viewTransitionName] === b.textContent.trim()) b.style.viewTransitionClass = 'rh-vt-same' + (b.dataset.vtg || ''); });
   };
   // the old page names its boxes as the browser takes its picture; any other way out of the page plays no transition
   addEventListener('pageswap', e => {
@@ -185,7 +226,7 @@
     let switching = false;
     const choose = c => {
       if (c === cur || switching) return;
-      switching = true;
+      switching = true; keepFull();
       try { localStorage.setItem(LANG_KEY, c); } catch (e) {}
       seg.classList.toggle('is-2', c === 'fr');
       btns.forEach(b => b.setAttribute('aria-checked', String(b.dataset.lang === c)));
@@ -275,6 +316,7 @@
   let leavingT = 0;
   function go(href, o = {}) {   // (o is reassigned below to carry the soft cross-fade to the next page)
     if (o.course && RH.cookies.canRemember()) try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: o.course })); } catch (e) {}   // the last course is optional storage: only after the cookie choice allows it
+    keepFull();
     if (reduced) { location.href = href; return; }
     if (VT && !o.lang) { softSwitch = true; root.classList.add('rh-vt-soft'); vtOptIn(); o = Object.assign({}, o, { soft: true }); }
     handoff(o);
@@ -359,6 +401,10 @@
     if (host) { mountFullscreenControl(host); mountLangControl(host); mountThemeControl(host); }
     const jelly = tabs && bubble(tabs);
     if (tabs) scrollFades(tabs);
+    // an exercise or exam under way (the start page has #hero, a run has not): the picture goes softer and duller, as in Learn (base.css, html.rh-run)
+    const RUNS = ['exercises', 'exam', 'mcq'];
+    const run = () => root.classList.toggle('rh-run', RUNS.includes(root.dataset.rhv) && !!app && !app.querySelector('#hero'));
+    if (app) new MutationObserver(run).observe(app, { childList: true, subtree: true });
     if (window.rhUnveil && document.fonts) Promise.all(['400 16px "Geist"', '600 16px "Geist"', '700 16px "Geist"'].map(f => document.fonts.load(f))).catch(() => {})
       .then(() => document.fonts.ready).then(() => requestAnimationFrame(() => requestAnimationFrame(window.rhUnveil)));
     if (RH.cookies.canRemember()) try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: hub || course })); } catch (e) {}
@@ -407,7 +453,7 @@
         document.querySelectorAll('.tab[data-view]').forEach(t => { const on = t.dataset.view === view; t.setAttribute('aria-selected', String(on)); if (on) cur = t; });
         if (cur) { reveal(); jelly.to(cur); }
         if (node && shown !== null && view !== shown) node.classList.add('rh-view-in');
-        shown = view;
+        shown = view; root.dataset.rhv = view; run();
       },
     };
   }
