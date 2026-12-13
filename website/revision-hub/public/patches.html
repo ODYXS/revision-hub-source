@@ -21,7 +21,8 @@
 /* page transitions (base.js go / arrival), the movement of the hub's Review & Contact.
    Leaving a course page: its content lifts away and fades. Arriving on one: the header, then the blocks of the first
    view, then the footer rise in a cascade. */
-@keyframes rh-rise{from{opacity:0;translate:0 26px;scale:.97}}
+/* no opacity here: a parent with opacity under 1 is a backdrop root, so the glass bars and buttons inside it show no blur until the animation ends (the blur "took a second to appear"). The soft page cross-fade (rh-vt-soft) does the fading. */
+@keyframes rh-rise{from{translate:0 26px;scale:.97}}
 html.rh-arrive .top{animation:rh-rise .9s var(--spring) both}
 html.rh-arrive #app>.view>*{animation:rh-rise 1s var(--spring) both}
 html.rh-arrive #app>.view>:nth-child(1){animation-delay:.12s} html.rh-arrive #app>.view>:nth-child(2){animation-delay:.19s}
