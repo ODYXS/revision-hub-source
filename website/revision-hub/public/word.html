@@ -596,7 +596,7 @@ html:has(.stage.phone) .cc-dot svg{width:16px;height:16px}
 @media (max-width:600px){html.rh:has(.ask-fab){--ck-w:calc(100% - 88px);--ck-pw:calc(100% - 88px)}}
 
 /* the page foot (RH.shell) keeps room under its last row for the surface, so it never sits on the text */
-html:has(.cc:not([data-view="dot"])) .rh-foot{--cc-pad:var(--cc-room,0px)}
+html:has(.cc[data-view="bar"]) .rh-foot{--cc-pad:var(--cc-room,0px)}   /* only the first-visit bar keeps the foot clear; opening the panel must not grow or move the page (13 December 2026) */
 :where(.rh) .rh-foot{--cc-pad:0px}
 .rh-foot{padding-bottom:calc(env(safe-area-inset-bottom,0px) + max(16px,var(--cc-pad)))}
 @media print{.cc{display:none!important}}

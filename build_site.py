@@ -243,7 +243,7 @@ def build():
     # report-only for the script policy: the pages are one inline script, and Excel's spreadsheet is checked before this is enforced
     (PUB / '_headers').write_text('\n'.join([
         '/*',
-        '  X-Frame-Options: DENY',
+        '  X-Frame-Options: SAMEORIGIN',   # the course pages frame patches.html and legal-embed.html (the Updates and Legal dialogs); no other site may frame these pages
         '  Strict-Transport-Security: max-age=31536000; includeSubDomains',
         '  X-Content-Type-Options: nosniff',
         '  Referrer-Policy: strict-origin-when-cross-origin',
@@ -251,11 +251,7 @@ def build():
         "  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline'; "
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; "
         "img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://" + supa + "; "
-        "worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'",
-        '',
-        '/patches.html', '/legal-embed.html',
-        '  ! X-Frame-Options', '  X-Frame-Options: SAMEORIGIN',
-        '  ! Content-Security-Policy-Report-Only',
+        "worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'",
         '',
     ]), encoding='utf-8', newline='\n')
     functions()
