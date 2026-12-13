@@ -2716,3 +2716,5 @@ exports||exportations
 Final exam||Examen final
 exams done||examens faits
 Start the exam||Commencer l'examen
+Exercise this chapter||S'exercer sur ce chapitre
+Exercises||Exercices

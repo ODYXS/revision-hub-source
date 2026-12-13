@@ -23,10 +23,8 @@ See the last corrections||Voir les dernières corrections
 # ---------- emulated software ----------
 This Word is emulated in your browser: it is not Microsoft Word, so not every command works. Everything this task needs is there.||Ce Word est émulé dans ton navigateur : ce n'est pas Microsoft Word, donc toutes les commandes ne fonctionnent pas. Tout ce dont cette tâche a besoin est là.
 A copy of Word's ribbon: click the command you would use. Nothing changes here, and some commands of the real Word are left out.||Une copie du ruban de Word : clique sur la commande que tu utiliserais. Rien ne change ici, et certaines commandes du vrai Word n'y sont pas.
-Word is emulated in your browser: not every command of the real Word is available, but everything the questions ask for is.||Word est émulé dans ton navigateur : toutes les commandes du vrai Word ne sont pas disponibles, mais tout ce que demandent les questions l'est.
 This Excel is emulated in your browser (Univer, an open-source spreadsheet): it is not Microsoft Excel, so some functions and commands are missing or look different. Everything this task needs is there.||Cet Excel est émulé dans ton navigateur (Univer, un tableur libre) : ce n'est pas Microsoft Excel, donc certaines fonctions et commandes manquent ou se présentent autrement. Tout ce dont cette tâche a besoin est là.
 A copy of Excel's ribbon: click the command you would use. Nothing changes here, and some commands of the real Excel are left out.||Une copie du ruban d'Excel : clique sur la commande que tu utiliserais. Rien ne change ici, et certaines commandes du vrai Excel n'y sont pas.
-Excel is emulated in your browser: not every function of the real Excel is available, but everything the questions ask for is.||Excel est émulé dans ton navigateur : toutes les fonctions du vrai Excel ne sont pas disponibles, mais tout ce que demandent les questions l'est.
 
 # ---------- a question ----------
 Question {0} / {1}||Question {0} / {1}
@@ -68,3 +66,34 @@ The answer:||La réponse :
 Skipped||Passée
 Done right||Faite correctement
 Not done as asked||Pas faite comme demandé
+best exercises||meilleur score aux exercices
+Erase your progress on this page?||Effacer votre progression sur cette page ?
+Erase it||Effacer
+The four domains of the exam, one chapter each, in plain words.||Les quatre domaines de l'examen, un chapitre chacun, en mots simples.
+Open practice: pick a kind of question and a topic, the right answer shows after each one, and you finish whenever you want.||Entraînement libre : choisissez un type de question et un thème, la bonne réponse s'affiche après chacune, et vous terminez quand vous voulez.
+Pick a kind of question and a topic, then start. The right answer shows after each one.||Choisissez un type de question et un thème, puis commencez. La bonne réponse s'affiche après chacune.
+no timer||sans minuteur
+Topic||Thème
+Questions||Questions
+in the ribbon||dans le ruban
+in the software||dans le logiciel
+Tasks||Tâches
+Environment||Environnement
+Editing||Édition
+Graphics and tables||Graphiques et tableaux
+Data||Données
+Start the exercises||Commencer les exercices
+The full mock exam, in the real format, with tasks done in Word.||L'examen blanc complet, au format réel, avec des tâches à faire dans Word.
+The full mock exam, in the real format, with tasks done in Excel.||L'examen blanc complet, au format réel, avec des tâches à faire dans Excel.
+chosen as you go||choisies au fur et à mesure
+final once validated||définitives une fois validées
+Answers||Réponses
+out of 1000||sur 1000
+Time left||Temps restant
+The exercises and the exam need a computer||Les exercices et l'examen demandent un ordinateur
+They use a full software window with a ribbon and a keyboard, so they can't run on a phone. Learn works here; open Revision Hub on a laptop or desktop computer for the rest.||Ils utilisent une vraie fenêtre de logiciel avec un ruban et un clavier, donc ils ne fonctionnent pas sur un téléphone. Learn fonctionne ici ; ouvre Revision Hub sur un ordinateur pour le reste.
+Go to Learn||Aller à Learn
+Emulated in your browser: not the real Word, but it has everything the questions need.||Émulé dans ton navigateur : ce n'est pas le vrai Word, mais tout ce qu'il faut pour les questions y est.
+Emulated in your browser: not the real Excel, but it has everything the questions need.||Émulé dans ton navigateur : ce n'est pas le vrai Excel, mais tout ce qu'il faut pour les questions y est.
+Independent practice, not an official TOSA test.||Entraînement indépendant, pas un test TOSA officiel.
+Best on a computer.||Mieux sur ordinateur.

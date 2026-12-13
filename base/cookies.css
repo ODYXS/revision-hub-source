@@ -101,5 +101,5 @@ html:has(.stage.phone) .cc-dot svg{width:16px;height:16px}
 /* the page foot (RH.shell) keeps room under its last row for the surface, so it never sits on the text */
 html:has(.cc:not([data-view="dot"])) .rh-foot{--cc-pad:var(--cc-room,0px)}
 :where(.rh) .rh-foot{--cc-pad:0px}
-.rh-foot{padding-bottom:calc(env(safe-area-inset-bottom,0px) + max(92px,var(--cc-pad)))}
+.rh-foot{padding-bottom:calc(env(safe-area-inset-bottom,0px) + max(16px,var(--cc-pad)))}
 @media print{.cc{display:none!important}}

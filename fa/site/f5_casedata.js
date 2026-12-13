@@ -27,7 +27,8 @@ function fxGenerate(seed, level = 2) {
   return C;
 }
 function fxGen1(seed, level, salt) {
-  const g = fxRng(salt ? seed + salt * 7919 : seed), N = fxN, L = level;
+  // level 5 is the Exam: the events of level 3 without the easy ones (a plain cash sale, advertising, the utilities bill, the salary, the rent, the contract with no entry), so about 17 entries that all need thought
+  const EX = level === 5, g = fxRng(salt ? seed + salt * 7919 : seed), N = fxN, L = EX ? 3 : level;
   const [name, what] = g.pick(FX_CO), asset = g.pick(FX_ASSETS), life = g.pick([3, 5]), job = () => g.pick(FX_JOBS);
   const cash = g.step(20000, 60000, 1000), P = g.step(20000, 90000, 1000), rate = g.pick([4, 5, 6, 7]), yrs = g.pick([3, 5]);
   const X = g.step(3000, 15000, 500), assetPay = g.pick(['cash', 'credit']);
@@ -37,7 +38,7 @@ function fxGen1(seed, level, salt) {
   const tot2 = s2 * 1.2, half3 = s3 * 1.2 / 2;
   const payAsset = L >= 3 ? assetPay : 'cash', partial = L >= 2;
   const aTxt = payAsset === 'cash' ? 'It is paid immediately.' : 'The supplier is paid later.';
-  return fxCase({ id: `gen-${seed}-${L}`, seed, name, what, level: L, period: '1 September – 31 December 2026',
+  return fxCase({ id: `gen-${seed}-${level}`, seed, name, what, level, period: '1 September – 31 December 2026',
     intro: `On 1 September 2026, two partners create ${name}, ${/^[aeiou]/i.test(what) ? 'an' : 'a'} ${what.toLowerCase()}.` }, x => {
     x.m('September');
     x.t("Partners' contributions", `The two partners pay in €${N(cash * 2)} in cash, deposited in the company bank account. Each receives 50% of ${name}.`,
@@ -45,25 +46,25 @@ function fxGen1(seed, level, salt) {
     x.t('Bank loan', `On 1 September, ${name} obtains a €${N(P)} bank loan at ${rate}% per year. Interest for September to December is paid on 31 December. The principal is repaid in ${yrs} equal annual instalments, the first on 31 December 2026.`, x.loan(P));
     x.t(`${asset[0].toUpperCase()}${asset.slice(1)}`, `${name} buys ${asset} for €${N(X)} (VAT excl.) and uses it from 1 September. It is depreciated straight-line over ${life} years. ${aTxt}`, x.asset(X, payAsset));
     if (L >= 2) x.t('Insurance paid in advance', `${name} pays a 12-month insurance policy for September 2026 to August 2027 in advance: €${N(I)}. Insurance carries no VAT.`, x.prepay(null, I, 'cash', { vat: false }));
-    x.t(`First job, paid at once`, `${name} completes ${job()} for €${N(s1)} (VAT excl.). The customer pays immediately.`, x.sale(s1, 'cash'));
+    if (!EX) x.t(`First job, paid at once`, `${name} completes ${job()} for €${N(s1)} (VAT excl.). The customer pays immediately.`, x.sale(s1, 'cash'));
     x.m('October');
     const inv = x.t('Job on credit', `${name} completes ${job()} for €${N(s2)} (VAT excl.). The customer will pay in November.`, x.sale(s2, 'credit'));
-    x.t('Advertising campaign', `${name} pays for an advertising campaign: €${N(A)} (VAT incl.).`, x.buy('Advertising Expense', A, 'cash', { incl: true }));
+    if (!EX) x.t('Advertising campaign', `${name} pays for an advertising campaign: €${N(A)} (VAT incl.).`, x.buy('Advertising Expense', A, 'cash', { incl: true }));
     if (L >= 3) x.t('Contract paid in advance', `A client pays €${N(Y * 1.2)} (VAT incl.) before any work, for a 12-month contract that starts on 1 October. The service is delivered over the next months.`, x.advance(Y), { need: [Y * 1.2] });
     x.m('November');
     x.t('The customer pays', `The customer pays the invoice from transaction ${inv}.`, x.collect(tot2, inv));
     if (partial) x.t('Job, partly paid', `${name} completes ${job()} for €${N(s3)} (VAT excl.). The customer pays €${N(half3)} now; the rest is due in January 2027.`, x.sale(s3, { cash: half3 }), { need: [s3, half3] });
     else x.t('Job, paid at once', `${name} completes ${job()} for €${N(s3)} (VAT excl.). The customer pays immediately.`, x.sale(s3, 'cash'));
-    const bill = x.t('Utilities bill', `The electricity and internet bill for September to November arrives: €${N(U)} (VAT incl.), to be paid on 15 December.`, x.buy('Utilities Expense', U, 'credit', { incl: true }));
+    const bill = EX ? null : x.t('Utilities bill', `The electricity and internet bill for September to November arrives: €${N(U)} (VAT incl.), to be paid on 15 December.`, x.buy('Utilities Expense', U, 'credit', { incl: true }));
     if (L >= 3) x.t('Goods for resale', `${name} buys goods to resell for €${N(G)} (VAT excl.), paid immediately.`, x.stock(G, 'cash'));
     x.m('December');
-    x.t('Paying the bill', `${name} pays the bill from transaction ${bill}.`, x.settle(U, bill));
-    x.t('Salary', `${name} pays the December salary of its employee: €${N(S)}.`, x.buy('Salary Expense', S, 'cash', { vat: false }));
+    if (!EX) x.t('Paying the bill', `${name} pays the bill from transaction ${bill}.`, x.settle(U, bill));
+    if (!EX) x.t('Salary', `${name} pays the December salary of its employee: €${N(S)}.`, x.buy('Salary Expense', S, 'cash', { vat: false }));
     const inv4 = L >= 4 ? x.t('Second job on credit', `${name} completes ${job()} for €${N(s4)} (VAT excl.). The customer will pay on 31 December.`, x.sale(s4, 'credit')) : null;
-    x.t('No entry yet', `${name} signs a contract for next year's work. No money changes hands and no service is delivered yet.`, x.none('Signing a contract is not an event to record yet: no cash moves and no revenue or cost exists.'));
+    if (!EX) x.t('No entry yet', `${name} signs a contract for next year's work. No money changes hands and no service is delivered yet.`, x.none('Signing a contract is not an event to record yet: no cash moves and no revenue or cost exists.'));
     x.m('31 December');
     if (L >= 4) x.t('The second customer pays', `The customer pays the invoice from transaction ${inv4}.`, x.collect(s4 * 1.2, inv4));
-    x.t('Office rent', `${name} pays the office rent for September to December: €${N(R)} per month (VAT excl.).`, x.buy('Rent Expense', R * 4, 'cash', { pre: `4 months × ${N(R)} = ${N(R * 4)} → ` }), { need: [R] });
+    if (!EX) x.t('Office rent', `${name} pays the office rent for September to December: €${N(R)} per month (VAT excl.).`, x.buy('Rent Expense', R * 4, 'cash', { pre: `4 months × ${N(R)} = ${N(R * 4)} → ` }), { need: [R] });
     if (L >= 2) x.t('Insurance used up', 'The first 4 months of the insurance policy (September to December) are now used up.', x.use('Insurance Expense', I, 12, 4));
     if (L >= 3) x.t('Contract revenue earned', 'The contract of the first 3 months (October to December) has been served, so that part is now earned.', x.earn(Y, 12, 3));
     if (L >= 3) x.t('Closing inventory', `${name} counts €${N(G * 0.3)} of goods (at cost) still in stock on 31 December. The rest has been sold.`, x.cogs(G * 0.3), { need: [G * 0.3] });

@@ -141,17 +141,22 @@ VIEWS.full = function () {
   /* ---------- starter: choose a difficulty, then start the case (like the MCQ starter) ---------- */
   function list() {
     fxMode = 'start'; stop(); window.scrollTo(0, 0); S.fxLast = null; save();
-    const LV = [1, 2, 3, 4], mins = LV.map(l => fxGenerate(1000, l).minutes);
-    let pick = S.fxLevel || 2;
-    const radios = h('div', { class: 'mcq-len', role: 'radiogroup', 'aria-label': 'Difficulty' }, LV.map((l, k) => h('button', { type: 'button', role: 'radio', 'aria-checked': String(pick === l),
-      onclick: () => { pick = l; S.fxLevel = l; save(); [...radios.children].forEach((x, j) => x.setAttribute('aria-checked', String(j + 1 === l))); } },
-      h('b', { text: FX_LEVELS[l] }), h('small', { text: `about ${mins[k]} min` }))));
+    const nTx = fxGenerate(1000, 5).T.length;   // about 17 entries, all of them hard
+    const hist = S.fxHist || [];
+    const fact = (v, l) => h('div', { class: 'fact' }, h('b', { text: v }), h('span', { text: l }));
+    const dateOf = t => new Date(t).toLocaleDateString(document.documentElement.lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    // as the exam page of the other courses: the facts under the title, the choice, Start, and the History drop-down
     wrap.replaceChildren(h('div', { class: 'mcq-start', id: 'hero' },
-      h('div', { class: 'mcq-intro' }, h('h1', { text: 'Full cases' }),
-        h('p', { text: 'A new made-up company each time. Pick a difficulty.' })),
+      h('div', { class: 'mcq-intro' }, h('h1', { text: 'Exam' }),
+        h('p', { text: 'A new made-up company each time. Only the harder entries.' }),
+        h('div', { class: 'facts' }, fact('1 h 30', 'time limit'), fact(String(nTx), 'transactions'), fact(String(hist.length), 'exams finished'))),
       h('div', { class: 'mcq-set' },
-        h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Difficulty' }), radios),
-        h('button', { class: 'btn primary mcq-go', type: 'button', onclick: () => newCase(pick) }, 'Start the case'))));
+        h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Rules' }),
+          h('div', { class: 'mcq-len mcq-rules' }, [['Journal', 'entries'], ['Statements', '2 reports'], ['Score', 'out of 100']].map(([v, l]) => h('div', null, h('b', { text: v }), h('small', { text: l }))))),
+        h('button', { class: 'btn primary mcq-go', type: 'button', onclick: () => newCase(5) }, 'Start the exam'),
+        hist.length ? h('details', { class: 'exam-history' }, h('summary', { text: 'History' }),
+          h('ul', { class: 'past' }, hist.map(e => h('li', null,
+            h('span', { text: `${dateOf(e.date)} · ${e.name}` }), h('b', { class: 'num', text: `${e.pct}%` })))) ) : null)));
   }
   /* a new case: a new case number, the chosen difficulty, straight into the split screen */
   function newCase(level) {
@@ -203,13 +208,12 @@ VIEWS.full = function () {
     const isDone = () => fxScore(C, st).finished;
 
     /* top bar */
-    const clock = h('span', { class: 'fx-clock' });
-    const showClock = () => { clock.textContent = `⏱ ${fxTime(st.sec)} · aim ≈ ${C.minutes} min`; clock.classList.toggle('over', st.sec > C.minutes * 60); };
+    const clock = rhTimer(C.minutes * 60000);   // the time left of the aim, as the timer pill of the other courses (red under five minutes, at 0 once over)
+    const showClock = () => clock.set(C.minutes * 60000 - (st.sec || 0) * 1000);
     showClock();
     const bar = h('div', { class: 'fx-bar' },
       h('button', { class: 'btn ghost small', type: 'button', onclick: list }, 'New case'),
       h('div', { class: 'grow fx-bt' }, h('b', { text: C.name }), h('span', { class: 'fx-meta', text: ` · Case ${S.fxSeed}` })),
-      clock,
       h('button', { class: 'btn ghost small', type: 'button', onclick: () => cover(i) }, 'Case info'));
 
     /* phone switch */
@@ -291,7 +295,7 @@ VIEWS.full = function () {
       C.T.forEach(t => { const a = st.ans[t.n], el = sheetTx[t.n]; el.classList.remove('ok', 'part', 'no'); if (a && a.done) el.classList.add(a.pts >= Math.max(1, t.lines.length) ? 'ok' : a.pts ? 'part' : 'no'); });
       ['is', 'bs'].forEach(g => { const b = st.st[g], el = sheetTx[g], n = C.st.items.filter(x => x.grp === g).length; el.classList.remove('ok', 'part', 'no'); if (b && b.done) el.classList.add(b.pts >= n ? 'ok' : b.pts ? 'part' : 'no'); });
       if (sc.finished) {
-        if (!st.finished) { st.finished = true; st.time = st.sec; st.best = Math.max(st.best ?? 0, sc.pct); save(); window.trackEvent && window.trackEvent('fa-full-case', 'Finished: full case'); window.RH && RH.progress && RH.progress.record({ course: 'fa', mode: 'case', score: sc.pct, max: 100, dur: st.sec * 1000 }); }
+        if (!st.finished) { st.finished = true; st.time = st.sec; st.best = Math.max(st.best ?? 0, sc.pct); S.fxHist = [{ date: Date.now(), name: C.name, level: C.level, pct: sc.pct }].concat(S.fxHist || []).slice(0, 30); save(); window.trackEvent && window.trackEvent('fa-full-case', 'Finished: full case'); window.RH && RH.progress && RH.progress.record({ course: 'fa', mode: 'case', score: sc.pct, max: 100, dur: st.sec * 1000 }); }
         finalSlot.replaceChildren(finalCard(sc));
       } else finalSlot.replaceChildren();
     }
@@ -443,7 +447,7 @@ VIEWS.full = function () {
           null));
     }
 
-    wrap.replaceChildren(bar, switcher, split);
+    wrap.replaceChildren(bar, switcher, split, clock.el);
     upd();
     /* timer: counts only while the page is visible and the case is not finished */
     let tick = 0;
@@ -468,6 +472,8 @@ VIEWS.full = function () {
   if (fxMode === 'run' && fxCur != null) run(0); else if (fxMode === 'cover' && fxCur != null) cover(0); else list();
   return wrap;
 };
+
+VIEWS.exam = VIEWS.full;   // the Exam tab is the full cases
 
 /* ---- Overview card ---- */
 function fxHomeCard() {

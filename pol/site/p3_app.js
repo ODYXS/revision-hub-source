@@ -32,7 +32,7 @@ const shell = RH.shell({ course: 'pol', color: '#3d5cff', hero: '#hero' });
 const VIEWS = {};
 function go(v) { if (location.hash.slice(1) === v) render(); else location.hash = v; }
 function render() {
-  let v = location.hash.slice(1); if (!VIEWS[v]) v = 'home'; window.scrollTo(0, 0);
+  let v = location.hash.slice(1); if (v === 'mcq' || v === 'explain') v = 'exercises'; if (!VIEWS[v]) v = 'home'; window.scrollTo(0, 0);   // MCQ and Explain are one screen now
   const app = $('#app'); app.replaceChildren();
   const node = VIEWS[v](); node.classList.add('view'); app.append(node);
   shell.show(v, node);
@@ -50,17 +50,12 @@ VIEWS.home = function () {
       h('button', { class: 'btn small ghost', type: 'button', onclick: () => { confirmBox.remove(); confirmBox = null; } }, 'Cancel'));
     resetBtn.after(confirmBox);
   } }, 'Reset progress');
-  const stat = (v, l) => h('span', null, h('b', { text: v }), ' ' + l);
   return h('section', null,
     h('div', { class: 'rh-hero wide stack', id: 'hero' },
       h('h1', { text: 'Political Science' }),
-      h('p', { text: 'Young people\'s relationship with politics, what "politics" and "political science" mean, the fundamental concepts of the field (state, government, nation, power, authority, legitimacy), and ideology, liberalism and conservatism, session by session. Learn each session, practise with open questions graded by AI and an MCQ, then sit the final exam in the format of the mock exam.' }),
       h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => go('learn') }, 'Start learning'),
-        h('button', { class: 'btn', type: 'button', onclick: () => go('mcq') }, 'Test yourself'))),
+        h('button', { class: 'btn', type: 'button', onclick: () => go('exercises') }, 'Exercises'))),
     h('div', { class: 'progress' },
-      stat(S.mcqBest != null ? `${S.mcqBest}%` : '—', 'best MCQ'),
-      stat(S.exBest != null ? `${S.exBest}%` : '—', 'best Explain'),
-      stat(S.exams && S.exams.length ? `${sfmt(Math.max(...S.exams.map(e => e.total)))} / 20` : '—', 'best exam'),
       resetBtn));
 };
 
@@ -188,10 +183,16 @@ VIEWS.learn = function () {
     s.key ? h('p', { class: 'key' }, ...emph(s.key)) : null);
   const i = CHAPTERS.indexOf(c);
   return h('section', null, nav,
-    h('div', { class: 'stack' }, VOICED.includes(c.id) ? RH.voice.mount('pol', c.id) : null, h('h2', { text: c.title }), h('p', { class: 'muted', text: c.lead })),
+    VOICED.includes(c.id) ? RH.voice.mount('pol', c.id) : null,   // outside the card: a glass bar inside a blurred card made the card's text vanish
+    h('div', { class: 'sheet stack lhead' }, h('h2', { text: c.title }), h('p', { class: 'muted', text: c.lead })),
     c.sections.map(sec),
-    h('div', { class: 'row center' },
-      i < CHAPTERS.length - 1 ? h('button', { class: 'btn primary', type: 'button', onclick: () => { S.chap = CHAPTERS[i + 1].id; save(); render(); } }, 'Next session') : h('button', { class: 'btn primary', type: 'button', onclick: () => go('explain') }, 'Practise with Explain')));
+    h('div', { class: 'row center lnav' },
+      h('button', { class: 'btn' + (i < CHAPTERS.length - 1 ? '' : ' primary'), type: 'button', onclick: () => {   // Exercises, with only this session ticked (a finished run is cleared so the start screen shows; one in progress stays)
+        S.pick = [c.id]; S.exPick = [c.id];
+        if (S.mcq && S.mcq.done) S.mcq = null;
+        if (S.ex && S.ex.done) S.ex = null;
+        save(); go('exercises'); } }, 'Exercise this session'),
+      i < CHAPTERS.length - 1 ? h('button', { class: 'btn primary', type: 'button', onclick: () => { S.chap = CHAPTERS[i + 1].id; save(); render(); } }, 'Next session') : null));
 };
 
 /* ================= EXPLAIN: open questions answered in your own words, graded by AI on the key ideas (self-graded if the AI is away) ================= */
@@ -312,7 +313,7 @@ VIEWS.explain = function () {
         qs, h('div', { class: 'row center' }, h('button', { class: 'btn primary', type: 'button', onclick: again }, 'New test')));
       return;
     }
-    const quit = h('button', { class: 'btn ghost small', type: 'button', onclick: again }, 'Leave this test');
+    const quit = h('button', { class: 'btn ghost small lg leave', type: 'button', onclick: again }, 'Leave this test');
     if (run.self) {   // grade yourself: tick the ideas your answer covers
       const t = id => run.self.ticks[id] || (run.self.ticks[id] = []);
       put(wrap, h('div', { class: 'row' }, h('h2', { text: 'Explain' }), h('span', { class: 'grow' }), quit),
@@ -430,12 +431,75 @@ VIEWS.mcq = function () {
       if (ask) return;
       ask = h('span', { class: 'confirm' }, 'Some questions have no answer. Submit anyway?', h('button', { class: 'btn small', type: 'button', onclick: submit }, 'Submit'), h('button', { class: 'btn small ghost', type: 'button', onclick: () => { ask.remove(); ask = null; } }, 'Keep answering'));
       foot.before(ask); } }, 'Submit');
-    const quit = h('button', { class: 'btn ghost small', type: 'button', onclick: again }, 'Leave this MCQ');
+    const quit = h('button', { class: 'btn ghost small lg leave', type: 'button', onclick: again }, 'Leave this MCQ');
     const foot = h('div', { class: 'mq-foot' }, h('div', { class: 'count' }, h('span', { text: `${answered()} / ${N} answered` }), bar), sub);
     put(wrap, h('div', { class: 'row' }, h('h2', { text: 'Test yourself' }), h('span', { class: 'grow' }), quit), qs, foot);
     if (barPct != null && barPct !== pctNow) { void fill.offsetWidth; fill.style.width = pctNow + '%'; }   // glide
     barPct = pctNow;
   }
+  draw(); return wrap;
+};
+
+/* ================= EXERCISES: one start screen for the MCQ and Explain (open questions answered in your own words): the sessions, the number
+   of questions, Start, and a way to the exam. A run in progress keeps its own view (the MCQ page, or the Explain page). ================= */
+VIEWS.exercises = function () {
+  if (S.ex && !S.ex.ids.every(id => EX[id])) S.ex = null;   // a test saved before the bank changed
+  if (S.mcq) return VIEWS.mcq();
+  if (S.ex) return VIEWS.explain();
+  const wrap = h('section', null);
+  const kind = () => (S.exType === 'explain' ? 'explain' : 'mcq');
+  const cfg = () => kind() === 'mcq'
+    ? { pickKey: 'pick', lenKey: 'len', lens: [10, 20, 30], bank: id => QUIZ.filter(q => q[0] === id).length, sub: x => `about ${Math.round(x * 0.6)} min`, best: S.mcqBest, last: S.mcqLast, done: S.mcqDone || 0, doneText: 'MCQs finished' }
+    : { pickKey: 'exPick', lenKey: 'exLen', lens: [3, 5, 10], bank: id => BANK.filter(q => q.ch === id).length, sub: () => 'questions', best: S.exBest, last: S.exLast, done: S.exDone || 0, doneText: 'tests graded' };
+  const picked = c => new Set(S[c.pickKey] && S[c.pickKey].length ? S[c.pickKey] : CHAPTERS.map(x => x.id));
+  const count = c => { const p = picked(c); return Math.min(S[c.lenKey], CHAPTERS.filter(x => p.has(x.id)).reduce((t, x) => t + c.bank(x.id), 0)); };
+  const paint = () => {   // the selected state changes in place: no redraw, so it glides
+    const c = cfg(), p = picked(c), n = count(c);
+    wrap.querySelectorAll('.mcq-ch').forEach((b, k) => b.setAttribute('aria-pressed', String(p.has(CHAPTERS[k].id))));
+    wrap.querySelectorAll('.mcq-lens button').forEach((b, k) => { b.setAttribute('aria-checked', String(c.lens[k] === S[c.lenKey])); b.firstChild.textContent = String(c.lens[k]); b.lastChild.textContent = c.sub(c.lens[k]); });
+    wrap.querySelectorAll('.mcq-type button').forEach((b, k) => b.setAttribute('aria-checked', String(kind() === ['mcq', 'explain'][k])));
+    const fs = wrap.querySelectorAll('.facts .fact');
+    [[c.best != null ? `${c.best}%` : '—', 'your best score'], [c.last != null ? `${c.last}%` : '—', 'your last score'], [String(c.done), c.doneText]].forEach(([v, l], k) => { if (fs[k]) { fs[k].firstChild.textContent = v; fs[k].lastChild.textContent = l; } });
+    const go = wrap.querySelector('.mcq-go'); if (go) { go.disabled = !n; go.textContent = `Start: ${n} questions`; }
+  };
+  const start = () => {
+    const c = cfg(), p = picked(c);
+    if (kind() === 'mcq') {
+      const ids = QUIZ.map((_, i) => i).filter(i => p.has(QUIZ[i][0]));
+      S.mcq = { ids: shuffle(ids).slice(0, Math.min(S.len, ids.length)).map(i => ({ i, order: shuffle([0, 1, 2, 3]) })), ans: {}, done: false };
+    } else {
+      const ids = BANK.filter(q => p.has(q.ch)).map(q => q.id);
+      S.ex = { ids: shuffle(ids).slice(0, Math.min(S.exLen, ids.length)), ans: {}, done: false, res: null, self: null };
+    }
+    save(); render();
+  };
+  const draw = () => {
+    const c = cfg(), p = picked(c), n = count(c);
+    const toggle = ch => { const b = h('button', { class: 'mcq-ch', type: 'button', 'aria-pressed': String(p.has(ch.id)),
+      onclick: () => { const q = picked(cfg()); if (q.has(ch.id) && q.size > 1) q.delete(ch.id); else q.add(ch.id); S[cfg().pickKey] = [...q]; save(); paint(); } },
+      h('span', { class: 'tick', 'aria-hidden': 'true' }), h('b', { text: ch.title }));
+      b.querySelector('.tick').innerHTML = CHECK; return b; };
+    const kinds = [['mcq', 'MCQ', 'multiple choice'], ['explain', 'Explain', 'in your own words']];
+    put(wrap,
+      h('div', { class: 'mcq-start', id: 'hero' },
+        h('div', { class: 'mcq-intro' }, h('h1', { text: 'Exercises' }),
+          h('p', { text: 'Practise by session: multiple choice, or questions answered in your own words.' })),
+        h('div', { class: 'mcq-set' },
+          h('div', { class: 'mcq-row' },
+            h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Type' }),
+              h('div', { class: 'mcq-len two mcq-type', role: 'radiogroup', 'aria-label': 'Type' }, kinds.map(([k, l, sm]) => h('button', { type: 'button', role: 'radio', 'aria-checked': String(kind() === k),
+                onclick: () => { S.exType = k; save(); paint(); } }, h('b', { text: l }), h('small', { text: sm }))))),
+            h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Length' }),
+              h('div', { class: 'mcq-len mcq-lens', role: 'radiogroup', 'aria-label': 'Length' }, c.lens.map((x, k) => h('button', { type: 'button', role: 'radio', 'aria-checked': String(S[c.lenKey] === x),
+                onclick: () => { const cc = cfg(); S[cc.lenKey] = cc.lens[k]; save(); paint(); } }, h('b', { text: String(x) }), h('small', { text: c.sub(x) })))))),
+          h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Sessions' }), h('div', { class: 'mcq-chs', role: 'group', 'aria-label': 'Sessions' }, CHAPTERS.map(toggle))),
+          h('button', { class: 'btn primary mcq-go', type: 'button', disabled: n ? null : true, onclick: start }, `Start: ${n} questions`))),
+      h('div', { class: 'facts' },
+        h('div', { class: 'fact' }, h('b', { text: c.best != null ? `${c.best}%` : '—' }), h('span', { text: 'your best score' })),
+        h('div', { class: 'fact' }, h('b', { text: c.last != null ? `${c.last}%` : '—' }), h('span', { text: 'your last score' })),
+        h('div', { class: 'fact' }, h('b', { text: String(c.done) }), h('span', { text: c.doneText }))));
+    wrap.querySelector('#hero .mcq-intro').append(wrap.querySelector('.facts'));   // the stats sit under the title, so the starter fits the screen
+  };
   draw(); return wrap;
 };
 
@@ -486,35 +550,46 @@ VIEWS.exam = function () {
 };
 
 function examIntro() {
-  const past = S.exams || [];
+  let past = S.exams || [];
   const start = () => { S.exam = { start: Date.now(), ans: {}, phase: 'paper', topic: 'essay' }; save(); render(); };
-  const stat = (v, l) => h('div', { class: 'exam-stat' }, h('b', { text: v }), h('span', { text: l }));
-  const rules = [
-    tx('Part 1 · 8 points', 'Partie 1 · 8 points'),
-    tx('Part 2 · 12 points', 'Partie 2 · 12 points'),
-    tx('Marked by AI', 'Corrigé par l\'IA')];
+  const fact = (v, l) => h('div', { class: 'fact' }, h('b', { text: v }), h('span', { text: l }));
+  const rule = (v, l) => h('div', null, h('b', { text: v }), h('small', { text: l }));
   return h('section', { class: 'exam-intro' },
-    h('div', { class: 'mcq-start' },
+    h('div', { class: 'mcq-start', id: 'hero' },
       h('div', { class: 'mcq-intro' },
         h('h1', { text: tx('Final exam', 'Examen final') }),
-        h('p', { text: tx('The course exam, the same paper every time.',
-          'L\'examen du cours, le même sujet à chaque fois.') }),
-        h('div', { class: 'exam-stats' }, stat(`${POL_EXAM.minutes / 60} h`, tx('no documents', 'sans documents')), stat('20', tx('points', 'points')), stat(String(past.length), tx('exams finished', 'examens terminés')))),
+        h('p', { text: tx('The course exam, the same paper every time.', 'L\'examen du cours, le même sujet à chaque fois.') }),
+        h('div', { class: 'facts' }, fact(`${POL_EXAM.minutes / 60} h`, tx('no documents', 'sans documents')), fact('20', tx('points', 'points')), fact(String(past.length), tx('exams finished', 'examens terminés')))),
       h('div', { class: 'mcq-set' },
-        h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: tx('Rules', 'Règles') }), h('ul', { class: 'exam-rules' }, rules.map(t => h('li', { text: t })))),
-        h('button', { class: 'btn primary mcq-go', type: 'button', onclick: start }, tx('Start the exam', 'Commencer l\'examen')))),
-    past.length ? h('div', { class: 'sheet stack exam-past' }, h('h3', { text: tx('Past exams', 'Examens passés') }),
-      h('ul', { class: 'past' }, past.map(e => h('li', null,
-        h('span', { text: examDate(e.date) }), h('b', { class: 'num', text: `${sfmt(e.total)} / 20` }),
-        h('button', { class: 'btn small ghost', type: 'button', onclick: () => { S.exam = Object.assign({}, e, { phase: 'done', review: true }); save(); render(); } }, tx('Open', 'Ouvrir')))))) : null);
+        h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: tx('Rules', 'Règles') }),
+          h('div', { class: 'mcq-len mcq-rules' }, rule(tx('8 pts', '8 pts'), tx('Part 1', 'Partie 1')), rule(tx('12 pts', '12 pts'), tx('Part 2', 'Partie 2')), rule(tx('AI', 'IA'), tx('marked', 'corrigé')))),
+        h('button', { class: 'btn primary mcq-go', type: 'button', onclick: start }, tx('Start the exam', 'Commencer l\'examen')),
+        past.length ? h('details', { class: 'exam-history' }, h('summary', { text: tx('History', 'Historique') }),
+          h('ul', { class: 'past' }, past.map(e => h('li', null,
+            h('span', { text: examDate(e.date) }), h('b', { class: 'num', text: `${sfmt(e.total)} / 20` }),
+            h('button', { class: 'btn small ghost', type: 'button', onclick: () => { S.exam = Object.assign({}, e, { phase: 'done', review: true }); save(); render(); } }, tx('Open', 'Ouvrir')))))) : null)));
 }
 
 function examPaper(run) {
   const A = run.ans, L = xl();
-  const clock = h('span', { class: 'exam-clock', id: 'examClock', text: clockText(run.start + EXAM_MS - Date.now()) });
+  // the timer sits where Ask AI sits on the other pages (Ask AI is hidden during the exam): bottom left, same glass pill
+  const clockTxt = h('b', { id: 'examClock' }, h('span', { class: 'hm' }), h('span', { class: 'sec' }), h('span', { class: 'mn' }));   // H:MM:SS on a PC; on a phone only the minutes left
+  const setClock = (el, ms) => { const t = clockText(ms), [hm, sec, mn] = el.children; hm.textContent = t.slice(0, 5); sec.textContent = t.slice(5); mn.textContent = String(Math.ceil(Math.max(0, ms) / 60000)); ring.style.strokeDashoffset = String(RING_LEN * (1 - Math.max(0, Math.min(1, ms / EXAM_MS)))); };
+  const clock = h('div', { class: 'exam-timer lg', role: 'timer', 'aria-label': tx('Time left', 'Temps restant') },
+    ARROW('M12 9v4l2.5 2M9.5 2.5h5'), clockTxt);
+  const face = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); face.setAttribute('cx', '12'); face.setAttribute('cy', '13'); face.setAttribute('r', '8');
+  clock.firstChild.prepend(face);
+  const NS = 'http://www.w3.org/2000/svg', RING_LEN = 2 * Math.PI * 21;
+  const rsvg = document.createElementNS(NS, 'svg'); rsvg.setAttribute('viewBox', '0 0 48 48'); rsvg.setAttribute('class', 'xt-ring'); rsvg.setAttribute('aria-hidden', 'true');
+  const rtrack = document.createElementNS(NS, 'circle'), ring = document.createElementNS(NS, 'circle');
+  for (const [c, k] of [[rtrack, 'xt-track'], [ring, 'xt-fill']]) { c.setAttribute('cx', '24'); c.setAttribute('cy', '24'); c.setAttribute('r', '21'); c.setAttribute('class', k); rsvg.append(c); }
+  ring.style.strokeDasharray = String(RING_LEN);   // a phone shows the time left as a ring that empties, with the minutes inside
+  clock.append(rsvg);
+  setClock(clockTxt, run.start + EXAM_MS - Date.now());   // the clock face; the hands and the crown are the path
   const tick = () => {
     const left = run.start + EXAM_MS - Date.now(), el = $('#examClock');
-    if (el) el.textContent = clockText(left);
+    if (el) setClock(el, left);
+    clock.classList.toggle('low', left < 300000);
     if (left <= 0) submitExam('time');
   };
   examClock = setInterval(tick, 1000);
@@ -534,8 +609,8 @@ function examPaper(run) {
       POL_EXAM.case.map(it => q(it, 6)))
     : h('div', { class: 'sheet stack' }, h('h4', { text: tx('Topic 1: essay', 'Sujet 1 : dissertation') }),
       h('p', { text: POL_EXAM.essay.text[L] }), area('essay', 14, tx('Essay', 'Dissertation')));
-  return h('section', { class: 'exam' },
-    h('div', { class: 'row exam-top' }, h('h2', { text: tx('Final exam', 'Examen final') }), h('span', { class: 'grow' }), clock,
+  return h('section', { class: 'exam' }, clock,
+    h('div', { class: 'row exam-top' }, h('h2', { text: tx('Final exam', 'Examen final') }), h('span', { class: 'grow' }),
       h('button', { class: 'btn primary', type: 'button', onclick: () => submitExam('hand-in') }, tx('Hand in the exam', 'Rendre l\'examen'))),
     h('h3', { class: 'exam-part', text: tx('Part 1: knowledge (8 points)', 'Partie 1 : connaissances (8 points)') }),
     POL_EXAM.part1.map(it => q({ id: it.id, text: it.text[L] }, 4)),

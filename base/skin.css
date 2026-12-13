@@ -1,0 +1,31 @@
+/* Course skin (13 December 2026): the look worked out on Political Science, shared by the other course pages.
+   Type, the Overview hero, glass cards that blur what is behind them, and the Learn page's pieces. Inlined after base.css
+   by build_site.py for the pages in SKIN_PAGES; a page's own head CSS comes later and may override anything here.
+   The recipe and the reasons are in docs/design/course-redesign.md. */
+/* type: Archivo Black (expanded, capitals) for the titles, Familjen Grotesk for the text, JetBrains Mono for figures */
+html.rh{--f-head:'Archivo',system-ui,sans-serif;--f-display:'Familjen Grotesk',system-ui,sans-serif;--f-body:var(--f-display);--f-mono:'JetBrains Mono',ui-monospace,monospace}
+html.rh h1,html.rh h2{font-family:var(--f-head);font-weight:900;font-stretch:115%;text-transform:uppercase;letter-spacing:.01em}
+/* the Overview hero: one title on one line, the buttons all the same size, no lead under it */
+html.rh .rh-hero.wide{min-width:0;max-width:100%}
+html.rh .rh-hero.wide h1{font-size:clamp(1.4rem,6.1vw,4.6rem);overflow-wrap:break-word}
+html.rh .rh-hero.wide .row{flex-wrap:wrap;justify-content:center}
+html.rh .rh-hero.wide .row .btn{flex:1 1 0;min-width:11.5rem;height:3.1rem;justify-content:center;white-space:nowrap}
+/* the Overview card sits in the middle of the screen */
+#app:has(>section>.rh-hero){display:flex;flex-direction:column;padding-top:0}
+#app>section:has(>.rh-hero){margin:auto 0}
+#app>section:has(>.rh-hero):has(>.progress){margin:0;flex:1 0 auto;display:grid;grid-template-rows:1fr auto 1fr}
+#app>section:has(>.rh-hero):has(>.progress)>.rh-hero{grid-row:2}
+#app>section:has(>.rh-hero):has(>.progress)>.progress{grid-row:3;align-self:center;justify-self:center;position:relative;top:6px}   /* the card stays centred, and Reset progress sits halfway between it and the foot's pills */
+/* every card frosts what is behind it */
+html.rh :is(.rh-hero,.mcq-start,.sheet,.kcard,.mq,.cq,.fx-tile,.chapbtn){-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6)}
+.progress .btn,.progress .confirm{background:var(--glass);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6)}
+/* Learn: the open session's tile is solid, its title and lead sit in a card, the strip does not widen the page on a phone */
+.chapbtn[aria-pressed="true"]{background:linear-gradient(var(--accent-soft),var(--accent-soft)),var(--card)}
+.lhead h2{font-size:clamp(1.4rem,3vw,2rem)}
+.lhead p{margin:0}
+.chapview{contain:inline-size}
+/* the two buttons that close a Learn session: the same size */
+.row.lnav{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,240px));justify-content:center;gap:var(--sp-3)}
+.lnav .btn{width:100%;min-height:52px;height:100%;white-space:normal;text-align:center;line-height:1.2;justify-content:center}
+.lnav .btn:not(.primary){background:var(--card);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6)}
+@media (max-width:420px){.row.lnav{grid-template-columns:repeat(2,minmax(0,1fr))}.lnav .btn{padding-inline:12px;font-size:.92rem}}

@@ -38,7 +38,7 @@ const shell = RH.shell({ course: 'macro', color: '#d99a1e', hero: '#hero' });
 const VIEWS = {};
 function go(v) { if (location.hash.slice(1) === v) render(); else location.hash = v; }
 function render() {
-  let v = location.hash.slice(1); if (!VIEWS[v]) v = 'home'; window.scrollTo(0, 0);
+  let v = location.hash.slice(1); if (v === 'formulas') v = 'learn'; if (!VIEWS[v]) v = 'home';   // Formulas went into Learn (13 December 2026) window.scrollTo(0, 0);
   const app = $('#app'); app.replaceChildren();
   const node = VIEWS[v](); node.classList.add('view'); app.append(node);
   shell.show(v, node);
@@ -56,17 +56,12 @@ VIEWS.home = function () {
       h('button', { class: 'btn small ghost', type: 'button', onclick: () => { confirmBox.remove(); confirmBox = null; } }, 'Cancel'));
     resetBtn.after(confirmBox);
   } }, 'Reset progress');
-  const stat = (v, l) => h('span', null, h('b', { text: v }), ' ' + l);
   return h('section', null,
     h('div', { class: 'rh-hero wide stack', id: 'hero' },
       h('h1', { text: 'Macroeconomics' }),
-      h('p', { text: 'Learn each chapter, practise with MCQs, then sit the final exam.' }),
       h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => go('learn') }, 'Start learning'),
-        h('button', { class: 'btn', type: 'button', onclick: () => go('exam') }, 'Final exam'))),
-    h('div', { class: 'progress' },
-      stat(`${(S.exams || []).length}`, 'exams done'),
-      stat(S.mcqBest != null ? `${S.mcqBest}%` : '—', 'best MCQ'),
-      resetBtn));
+        h('button', { class: 'btn', type: 'button', onclick: () => go('mcq') }, 'Exercises'))),
+    h('div', { class: 'progress' }, resetBtn));
 };
 
 /* ================= LEARN ================= */
@@ -187,10 +182,10 @@ VIEWS.learn = function () {
     h('div', { class: 'dock lg chapdock' },
       h('button', { class: 'chaparrow chapprev', type: 'button', 'aria-label': 'Previous chapter', onclick: () => slide(-1, '.chapprev') }, ARROW('M15 5l-7 7 7 7')),
       h('button', { class: 'chaparrow chapnext', type: 'button', 'aria-label': 'Next chapter', onclick: () => slide(1, '.chapnext') }, ARROW('M9 5l7 7-7 7'))));
-  const sec = s => h('article', { class: 'sheet lsec' },
+  const sec = (s, k) => h('article', { class: 'sheet lsec' },
     h('h3', { text: s.t }),
     (s.p || []).map(t => h('p', null, ...emph(t))),
-    s.f ? h('div', { class: 'formulas' }, s.f.map(([l, f]) => h('div', { class: 'formula' }, h('span', { text: l }), h('b', null, eqNode(f))))) : null,
+    formulaBox(c.id, k, s),
     s.lh ? h('p', { class: 'lh', text: s.lh }) : null,
     s.list ? h('ul', null, s.list.map(t => h('li', null, ...emph(t)))) : null,
     s.table ? h('div', { class: 'tw' }, h('table', { class: 'ltable' }, h('thead', null, h('tr', null, s.table.head.map(t => h('th', { text: t })))),
@@ -200,9 +195,12 @@ VIEWS.learn = function () {
     s.key ? h('p', { class: 'key' }, ...emph(s.key)) : null);
   const i = CHAPTERS.indexOf(c);
   return h('section', null, nav,
-    h('div', { class: 'stack' }, RH.voice.mount('macro', c.id), h('h2', { text: c.title }), h('p', { class: 'muted', text: c.lead })),
-    c.sections.map(sec),
-    h('div', { class: 'row center' },
+    RH.voice.mount('macro', c.id),   // outside the card: a glass bar inside a blurred card makes the card's text vanish
+    h('div', { class: 'sheet stack lhead' }, h('h2', { text: c.title }), h('p', { class: 'muted', text: c.lead })),
+    c.sections.map((s, k) => sec(s, k)),
+    h('div', { class: 'row center lnav' },
+      h('button', { class: 'btn' + (i < CHAPTERS.length - 1 ? '' : ' primary'), type: 'button', onclick: () => {   // the MCQ with only this chapter ticked (a finished MCQ is cleared so its start screen shows)
+        S.pick = [c.id]; if (S.mcq && S.mcq.done) S.mcq = null; save(); go('mcq'); } }, 'Exercise this chapter'),
       i < CHAPTERS.length - 1 ? h('button', { class: 'btn primary', type: 'button', onclick: () => { S.chap = CHAPTERS[i + 1].id; save(); render(); } }, 'Next chapter') : null));
 };
 
@@ -226,20 +224,21 @@ const eqNode = text => {
   return h('span', { class: 'eq', role: 'math', 'aria-label': text }, kids, g(s));
 };
 
-/* ================= FORMULAS: every equation of the course, by chapter ================= */
-VIEWS.formulas = function () {
-  const pick = CH[S.fchap] ? S.fchap : 'all';
-  const card = f => h('article', { class: 'sheet fcell' },
-    h('h4', { text: f.name }), h('div', { class: 'feq' }, eqNode(f.eq)), h('p', { class: 'why', text: f.why }),
-    f.ex ? h('p', { class: 'fex' }, h('small', { text: 'Example' }), h('span', { text: f.ex })) : null);
-  return h('section', null,
-    h('div', { class: 'stack' }, h('h2', { text: 'Formulas' }),
-      h('p', { class: 'muted', text: 'Every equation of the course in one place, with a line on what it means. Read the line under the equation, then check it on the example.' })),
-    h('div', { class: 'fchips', role: 'group', 'aria-label': 'Chapters' }, [['all', 'All chapters', null], ...CHAPTERS.filter(c => FORMULAS.some(g => g.ch === c.id)).map(c => [c.id, c.title, c.n])].map(([id, t, num]) =>   // a chapter with no equation (8) has no card
-      h('button', { class: id === 'all' ? 'fchip all' : 'fchip', type: 'button', 'aria-pressed': String(pick === id), onclick: () => { S.fchap = id; save(); render(); } },
-        num ? h('span', { class: 'fnum', text: String(num), 'aria-hidden': 'true' }) : null, h('b', { text: t })))),
-    FORMULAS.filter(g => pick === 'all' || g.ch === pick).map(g => h('div', { class: 'stack fgroup', 'data-ch': g.ch },
-      h('h3', { text: chapTitle(g.ch) }), h('div', { class: 'fgrid' }, g.items.map(card)))));
+/* ================= FORMULAS: the course's equations sit inside the lesson section that teaches them (they were their own tab until 13 December 2026) =================
+   A section's own equations (s.f) are matched by their text to FORMULAS (m1_data.js), which adds what the equation means and a worked line.
+   Six equations that no section shows are placed by hand in FEXTRA (chapter:section index -> names in FORMULAS). */
+const normEq = t => t.replace(/\s+/g, ' ').trim();
+const FBY = new Map(FORMULAS.flatMap(g => g.items.map(it => [g.ch + '|' + normEq(it.eq), it])));
+const FEXTRA = { 'c2:6': ['Net foreign demand'], 'c2:10': ['Leakages and injections rarely match'], 'c7:3': ['Government debt'],
+  'c7:7': ['Tax wedge with a tax on consumption'], 'c7:11': ['Cyclical balance'], 'c7:14': ['First round of a tax cut'] };
+const formulaRow = (label, eq, it) => it
+  ? h('div', { class: 'formula rich' }, h('span', { class: 'fname', text: it.name }), h('b', { class: 'feq' }, eqNode(eq)), h('p', { class: 'why', text: it.why }),
+    it.ex ? h('p', { class: 'fex' }, h('small', { text: 'Example' }), h('span', { text: it.ex })) : null)
+  : h('div', { class: 'formula' }, h('span', { text: label }), h('b', null, eqNode(eq)));
+const formulaBox = (ch, k, s) => {
+  const rows = (s.f || []).map(([l, f]) => formulaRow(l, f, FBY.get(ch + '|' + normEq(f))));
+  for (const name of FEXTRA[ch + ':' + k] || []) { const it = FORMULAS.find(g => g.ch === ch).items.find(x => x.name === name); rows.push(formulaRow(name, it.eq, it)); }
+  return rows.length ? h('div', { class: 'formulas' }, rows) : null;
 };
 
 /* ================= MCQ: pick the chapters and the length, then every question on one page ================= */
@@ -326,7 +325,7 @@ VIEWS.mcq = function () {
       if (ask) return;
       ask = h('span', { class: 'confirm' }, 'Some questions have no answer. Submit anyway?', h('button', { class: 'btn small', type: 'button', onclick: submit }, 'Submit'), h('button', { class: 'btn small ghost', type: 'button', onclick: () => { ask.remove(); ask = null; } }, 'Keep answering'));
       foot.before(ask); } }, 'Submit');
-    const quit = h('button', { class: 'btn ghost small', type: 'button', onclick: again }, 'Leave this MCQ');
+    const quit = h('button', { class: 'btn ghost small lg leave', type: 'button', onclick: again }, 'Leave this MCQ');
     const foot = h('div', { class: 'mq-foot' }, h('div', { class: 'count' }, h('span', { text: `${answered()} / ${N} answered` }), bar), sub);
     put(wrap, h('div', { class: 'row' }, h('h2', { text: 'Test yourself' }), h('span', { class: 'grow' }), quit), qs, foot);
     if (barPct != null && barPct !== pctNow) { void fill.offsetWidth; fill.style.width = pctNow + '%'; }   // glide
@@ -341,11 +340,6 @@ let examClock = null;
 const examLang = () => (window.UI_LANG === 'fr' ? 'fr' : 'en');
 const examDate = t => new Date(t).toLocaleDateString(tx('en-GB', 'fr-FR'), { day: 'numeric', month: 'short', year: 'numeric' });
 const clockText = ms => { const s = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(s / 60); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
-const examRules = () => [
-  tx('Part 1 · 12 points', 'Partie 1 · 12 points'),
-  tx('Part 2 · 8 points', 'Partie 2 · 8 points'),
-  tx('Non-programmable calculator', 'Calculatrice non programmable')];
-
 // the marks of a paper: each item's points, and the totals out of 12 (Part 1) and 8 (Part 2)
 function scoreOf(run, items) {
   const num = gradeNumeric(items, run.ans), pts = {};
@@ -365,24 +359,24 @@ VIEWS.exam = function () {
 };
 
 function examIntro() {
-  const past = S.exams || [];
+  let past = S.exams || [];
   const start = () => { S.exam = { seed: Math.floor(Math.random() * 4294967296), start: Date.now(), ans: {}, phase: 'paper' }; save(); render(); };
-  const stat = (v, l) => h('div', { class: 'exam-stat' }, h('b', { text: v }), h('span', { text: l }));
+  const fact = (v, l) => h('div', { class: 'fact' }, h('b', { text: v }), h('span', { text: l }));
+  const rule = t => { const [v, l] = t.split(' · '); return h('div', null, h('b', { text: v }), h('small', { text: l || '' })); };
   return h('section', { class: 'exam-intro' },
-    h('div', { class: 'mcq-start' },
+    h('div', { class: 'mcq-start', id: 'hero' },
       h('div', { class: 'mcq-intro' },
         h('h1', { text: tx('Final exam', 'Examen final') }),
-        h('p', { text: tx('New numbers and a new essay topic each time.',
-          'L\'examen final : de nouveaux chiffres et un nouveau sujet à chaque fois.') }),
-        h('div', { class: 'exam-stats' }, stat('2 h', tx('no documents', 'sans documents')), stat('20', tx('points', 'points')), stat(String(past.length), tx('exams finished', 'examens terminés')))),
+        h('p', { text: tx('New numbers and a new essay topic each time.', 'De nouveaux chiffres et un nouveau sujet à chaque fois.') }),
+        h('div', { class: 'facts' }, fact('2 h', tx('no documents', 'sans documents')), fact('20', tx('points', 'points')), fact(String(past.length), tx('exams finished', 'examens terminés')))),
       h('div', { class: 'mcq-set' },
         h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: tx('Rules', 'Règles') }),
-          h('ul', { class: 'exam-rules' }, examRules().map(t => h('li', { text: t })))),
-        h('button', { class: 'btn primary mcq-go', type: 'button', onclick: start }, tx('Start the exam', 'Commencer l\'examen')))),
-    past.length ? h('div', { class: 'sheet stack exam-past' }, h('h3', { text: tx('Past exams', 'Examens passés') }),
-      h('ul', { class: 'past' }, past.map(e => h('li', null,
-        h('span', { text: examDate(e.date) }), h('b', { class: 'num', text: `${sf(e.total)} / 20` }),
-        h('button', { class: 'btn small ghost', type: 'button', onclick: () => { S.exam = Object.assign({}, e, { phase: 'done', review: true }); save(); render(); } }, tx('Open', 'Ouvrir')))))) : null);
+          h('div', { class: 'mcq-len mcq-rules' }, [tx('12 pts', '12 pts') + ' · ' + tx('Part 1', 'Partie 1'), tx('8 pts', '8 pts') + ' · ' + tx('Part 2', 'Partie 2'), tx('Basic', 'Simple') + ' · ' + tx('calculator', 'calculatrice')].map(rule))),
+        h('button', { class: 'btn primary mcq-go', type: 'button', onclick: start }, tx('Start the exam', 'Commencer l\'examen')),
+        past.length ? h('details', { class: 'exam-history' }, h('summary', { text: tx('History', 'Historique') }),
+          h('ul', { class: 'past' }, past.map(e => h('li', null,
+            h('span', { text: examDate(e.date) }), h('b', { class: 'num', text: `${sf(e.total)} / 20` }),
+            h('button', { class: 'btn small ghost', type: 'button', onclick: () => { S.exam = Object.assign({}, e, { phase: 'done', review: true }); save(); render(); } }, tx('Open', 'Ouvrir')))))) : null)));
 }
 
 function examPaper(run, P, items) {
@@ -391,10 +385,26 @@ function examPaper(run, P, items) {
   const area = (id, rows, label) => h('textarea', { class: 'exam-area', rows, maxlength: 2500, 'aria-label': label, oninput: e => { A[id] = e.target.value; save(); words(); } }, A[id] ?? '');
   const wc = h('span', { class: 'exam-words muted', text: '' });
   const words = () => { const n = (A.essay || '').trim().split(/\s+/).filter(Boolean).length; wc.textContent = tx(`${n} words`, `${n} mots`); };
-  const clock = h('span', { class: 'exam-clock', id: 'examClock', text: clockText(run.start + EXAM_MS - Date.now()) });
+  // the timer sits where Ask AI sits on the other pages (Ask AI is hidden during the exam): bottom left, the same glass pill
+  const NS = 'http://www.w3.org/2000/svg', RING_LEN = 2 * Math.PI * 21;
+  const clockTxt = h('b', { id: 'examClock' }, h('span', { class: 'hm' }), h('span', { class: 'sec' }), h('span', { class: 'mn' }));   // H:MM:SS on a PC; on a phone only the minutes left
+  const clock = h('div', { class: 'exam-timer lg', role: 'timer', 'aria-label': tx('Time left', 'Temps restant') }, ARROW('M12 9v4l2.5 2M9.5 2.5h5'), clockTxt);
+  const face = document.createElementNS(NS, 'circle'); face.setAttribute('cx', '12'); face.setAttribute('cy', '13'); face.setAttribute('r', '8');
+  clock.firstChild.prepend(face);
+  const rsvg = document.createElementNS(NS, 'svg'); rsvg.setAttribute('viewBox', '0 0 48 48'); rsvg.setAttribute('class', 'xt-ring'); rsvg.setAttribute('aria-hidden', 'true');
+  const rtrack = document.createElementNS(NS, 'circle'), ring = document.createElementNS(NS, 'circle');
+  for (const [c, k] of [[rtrack, 'xt-track'], [ring, 'xt-fill']]) { c.setAttribute('cx', '24'); c.setAttribute('cy', '24'); c.setAttribute('r', '21'); c.setAttribute('class', k); rsvg.append(c); }
+  ring.style.strokeDasharray = String(RING_LEN);   // a phone shows the time left as a ring that empties, with the minutes inside
+  clock.append(rsvg);
+  const setClock = (el, ms) => {
+    const t = clockText(ms), [hm, sec, mn] = el.children; hm.textContent = t.slice(0, 5); sec.textContent = t.slice(5); mn.textContent = String(Math.ceil(Math.max(0, ms) / 60000));
+    ring.style.strokeDashoffset = String(RING_LEN * (1 - Math.max(0, Math.min(1, ms / EXAM_MS))));
+  };
+  setClock(clockTxt, run.start + EXAM_MS - Date.now());
   const tick = () => {
     const left = run.start + EXAM_MS - Date.now(), el = $('#examClock');
-    if (el) el.textContent = clockText(left);
+    if (el) setClock(el, left);
+    clock.classList.toggle('low', left < 300000);
     if (left <= 0) submitExam('time');
   };
   examClock = setInterval(tick, 1000);
@@ -431,8 +441,8 @@ function examPaper(run, P, items) {
       fam.qs.filter(x => !inGrid.has(x.id)).map(x => q(x, fam.key)));
   };
   const essay = items.find(it => it.id === 'essay');
-  return h('section', { class: 'exam' },
-    h('div', { class: 'row exam-top' }, h('h2', { text: tx('Final exam', 'Examen final') }), h('span', { class: 'grow' }), clock,
+  return h('section', { class: 'exam' }, clock,
+    h('div', { class: 'row exam-top' }, h('h2', { text: tx('Final exam', 'Examen final') }), h('span', { class: 'grow' }),
       h('button', { class: 'btn primary', type: 'button', onclick: () => submitExam('hand-in') }, tx('Hand in the exam', 'Rendre l\'examen'))),
     h('h3', { class: 'exam-part', text: tx('Part 1: exercises (12 points)', 'Partie 1 : exercices (12 points)') }),
     family(P.ex1),
@@ -442,7 +452,7 @@ function examPaper(run, P, items) {
       h('p', { text: essay.text }), hint('', 'essay'),
       h('p', { class: 'muted', text: tx('Your answer should be no longer than about 20 lines.', 'Votre réponse ne doit pas dépasser environ 20 lignes.') }),
       area('essay', 12, 'essay'), wc),
-    h('div', { class: 'mq-foot' }, h('button', { class: 'btn primary', type: 'button', onclick: () => submitExam('hand-in') }, tx('Hand in the exam', 'Rendre l\'examen'))));
+    h('div', { class: 'mq-foot exam-foot' }, h('button', { class: 'btn primary', type: 'button', onclick: () => submitExam('hand-in') }, tx('Hand in the exam', 'Rendre l\'examen'))));
 }
 
 // the paper is handed in: the numbers are checked at once, the written answers go to the AI marker
@@ -511,3 +521,106 @@ function examResults(run, items) {
 }
 
 render();
+
+/* the background of Macroeconomics: the hall with the orrery and the harbour as a dither (ordered Bayer 4x4) in white and the
+   course's yellow, drawn once, with no motion. By day the dark parts (arches, stone, water) take dense amber dots on the pale room;
+   at Night the lit parts take dense white dots and the dark ones a bright yellow. The edges of shapes take dots too, so the picture
+   reads at a glance. It fades out in an irregular shape, under the header too. The data is in m4_bg.js. Behind the content (z-index -1). */
+(function macroDither() {
+  const cv = document.createElement('canvas');
+  cv.setAttribute('aria-hidden', 'true');
+  cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.95';
+  document.body.prepend(cv);
+  document.body.style.position = 'relative';
+  document.body.style.zIndex = '0';
+  const g = cv.getContext('2d');
+  const off = document.createElement('canvas');
+  const og = off.getContext('2d');
+  const CELL = 2;
+  const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const WHITE = [255, 255, 255], INK = [222, 146, 14], INK_NIGHT = [255, 204, 80];   // the yellow of Macroeconomics: a deeper amber on the pale Day room, a bright one at Night
+  const NAVY = [30, 52, 140], NAVY_NIGHT = [120, 160, 255];   // the contrast colour: the darkest parts (arches, stone, water) are navy, as Political Science's solid blue
+  let cols = 0, rows = 0, img = null, mask = null, tone = null, rt = 0, night = false;
+  const smooth = t => t * t * (3 - 2 * t);
+  const clamp01 = t => Math.min(1, Math.max(0, t));
+  function bytesOf(p) {
+    const bin = atob(p.b64), u = new Uint8Array(bin.length);
+    for (let k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k);
+    return u;
+  }
+  // the picture covers the screen (centred, as object-fit: cover); each cell takes its nearest picture pixel
+  function picture() {
+    const E = window.MACRO_BG;
+    if (!E) return;
+    const P = bytesOf(E), n = E.w * E.h;
+    const L = new Float32Array(n), G = new Float32Array(n);
+    for (let k = 0; k < n; k++) L[k] = (P[3 * k] + P[3 * k + 1] + P[3 * k + 2]) / 765;
+    for (let y = 0; y < E.h; y++) {
+      for (let x = 0; x < E.w; x++) {
+        const xl = Math.max(0, x - 1), xr = Math.min(E.w - 1, x + 1), yu = Math.max(0, y - 1), yd = Math.min(E.h - 1, y + 1);
+        G[y * E.w + x] = Math.abs(L[y * E.w + xr] - L[y * E.w + xl]) + Math.abs(L[yd * E.w + x] - L[yu * E.w + x]);
+      }
+    }
+    const W = cols * CELL, H = rows * CELL;
+    const s = Math.max(W / E.w, H / E.h), ox = (W - E.w * s) / 2, oy = (H - E.h * s) / 2;
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        const X = (x + 0.5) * CELL, Y = (y + 0.5) * CELL;
+        const ix = Math.min(E.w - 1, Math.max(0, Math.floor((X - ox) / s)));
+        const iy = Math.min(E.h - 1, Math.max(0, Math.floor((Y - oy) / s)));
+        const k = iy * E.w + ix;
+        const lum = L[k], grad = G[k];
+        const l = clamp01((lum - 0.08) / 0.7);
+        const base = (night ? Math.pow(l, 2) : Math.pow(1 - l, 2.2)) * 0.95;
+        const edge = clamp01((grad - 0.04) * 4) * 0.95;
+        // the sides and the corners fade in an irregular oval
+        const u = (X - W / 2) / (W * 0.56), v = (Y - H / 2) / (H * 0.6);
+        const r = Math.hypot(u, v) * (1 + 0.05 * Math.sin(3 * Math.atan2(v, u) + 1.3));
+        const fe = 1 - smooth(clamp01((r - 0.98) / 0.5));
+        // the top: it comes in below the header over a long, wavy ramp (no straight line)
+        const ramp = 200 + 60 * Math.sin(X * 0.011 + 1.1) + 35 * Math.sin(X * 0.029 + 0.4) + 20 * Math.sin(X * 0.067);
+        const ft = smooth(clamp01((Y - 60) / ramp));
+        const c = y * cols + x;
+        mask[c] = Math.max(base, edge) * fe * ft;
+        tone[c] = l;
+      }
+    }
+  }
+  function draw() {
+    const d = img.data, amber = night ? INK_NIGHT : INK, navy = night ? NAVY_NIGHT : NAVY;
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        const c = y * cols + x;
+        const v = Math.min(1, mask[c]);
+        const thr = (BAYER[(y & 3) * 4 + (x & 3)] + 0.5) / 16;
+        const i = c * 4;
+        if (v > thr) {
+          const t = tone[c], col = t < 0.2 ? navy : t < 0.5 ? amber : WHITE;   // by day the darkest parts are navy, the middle amber; at Night the order of the light is the other way round
+          d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = 255;
+        } else d[i + 3] = 0;
+      }
+    }
+    og.putImageData(img, 0, 0);
+    g.imageSmoothingEnabled = false;
+    g.clearRect(0, 0, cv.width, cv.height);
+    g.drawImage(off, 0, 0, cols * CELL, rows * CELL);
+  }
+  function size() {
+    night = document.documentElement.getAttribute('data-mood') === 'night';
+    cv.width = innerWidth;
+    cv.height = innerHeight;
+    cols = Math.ceil(innerWidth / CELL);
+    rows = Math.ceil(innerHeight / CELL);
+    off.width = cols;
+    off.height = rows;
+    img = og.createImageData(cols, rows);
+    mask = new Float32Array(cols * rows);
+    tone = new Float32Array(cols * rows).fill(0.5);
+    picture();
+    draw();
+  }
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(size, 150); });
+  // Night / Day: draw the picture again the right way round
+  new MutationObserver(() => { clearTimeout(rt); rt = setTimeout(size, 30); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mood'] });
+  size();
+})();

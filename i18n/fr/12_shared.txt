@@ -124,3 +124,35 @@ Show||Afficher
 Sure? Delete||Sûr ? Supprimer
 Failed||Échec
 No reviews yet.||Aucun avis pour le moment.
+Exercises||Exercices
+13 companies||13 entreprises
+short rounds||manches courtes
+exam format||format d'examen
+Type of exercise||Type d'exercice
+suggested time||temps conseillé
+cases finished||cas terminés
+History||Historique
+points||points
+Type||Type
+short cases||cas courts
+Pick a type, then start.||Choisis un type, puis commence.
+best MCQ||meilleur QCM
+best Spot the error||meilleur Trouve l'erreur
+Start the round||Commencer la manche
+Leave this test||Quitter ce test
+Rules||Règles
+Journal||Journal
+entries||écritures
+2 reports||2 états
+out of 100||sur 100
+A new made-up company each time. Only the harder entries.||Une nouvelle entreprise fictive à chaque fois. Seulement les écritures difficiles.
+time limit||durée
+transactions||opérations
+exams finished||examens terminés
+questions||questions
+cases||cas
+about||environ
+best score||meilleur score
+best round||meilleure manche
+multiple choice||choix multiples
+Chapters||Chapitres

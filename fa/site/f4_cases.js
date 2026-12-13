@@ -148,7 +148,7 @@ function fxCase(meta, build) {
   C.tags = [...new Set(T.flatMap(t => t.tags).filter(Boolean))];
   C.lineCount = T.reduce((s, t) => s + Math.max(1, t.lines.length), 0);
   C.points = C.lineCount + C.st.items.length;
-  C.minutes = Math.min(60, Math.max(30, Math.round((C.lineCount * .7 + C.st.items.length * .6 + 4) / 5) * 5));
+  C.minutes = C.level === 5 ? 90 : Math.min(60, Math.max(30, Math.round((C.lineCount * .7 + C.st.items.length * .6 + 4) / 5) * 5));
   return C;
 }
 function fxStatements(C) {
@@ -176,5 +176,5 @@ function fxStatements(C) {
   let run = 0, minCash = Infinity; C.T.forEach(t => t.lines.forEach(([a, d, c]) => { if (a === 'Cash') { run += d - c; minCash = Math.min(minCash, run); } }));
   return { B, rev, exps, totExp, pbt, tax, ni, A, L, TA, TL, items, minCash };
 }
-const FX_LEVELS = ['', 'Warm-up', 'Standard', 'Advanced', 'Exam level'];
+const FX_LEVELS = ['', 'Warm-up', 'Standard', 'Advanced', 'Exam level', 'Exam'];
 const FCASES = [];

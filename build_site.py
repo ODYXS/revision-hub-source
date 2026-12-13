@@ -85,24 +85,26 @@ def analytics():   # counts only after "Accept all" in the cookie pill (RH.cooki
 OUT = ROOT / 'website' / 'revision-hub'
 HUB_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>'
 SITES = [
-  ('accounting.html', 'fa/site/h_head.html', ['fa/site/' + x for x in ['f1_data.js','f2_engine.js','f3_views.js','f4_cases.js','f5_casedata.js','f6_full.js']],
+  ('accounting.html', 'fa/site/h_head.html', ['fa/site/' + x for x in ['f1_data.js','f2_engine.js','f3_views.js','f4_cases.js','f5_casedata.js','f6_full.js','f7_bg.js']],
    'Financial Accounting: the rules chapter by chapter, thirteen full exam-style cases scored out of 100%, spot the error and an exam-format MCQ.', '%231f6b45', 'A'),
   # Business Software: Word and Excel are one page built twice; {{APP}} {{NAME}} {{COLOR}} {{EMU_CSS}} are filled in for
   # each, and each page carries only its own software (the test engine, then its emulator and its question bank)
-  ('word.html', 'bs/site/b_head.html', ['bs/site/' + x for x in ['b1_data.js', 'b3_adapt.js', 'w1_model.js', 'w0_icons.js', 'w2_ui.js', 'w3_bank.js', 'b4_test.js', 'b2_app.js']],
+  ('word.html', 'bs/site/b_head.html', ['bs/site/' + x for x in ['b1_data.js', 'b3_adapt.js', 'w1_model.js', 'w0_icons.js', 'w2_ui.js', 'w3_bank.js', 'b4_test.js', 'b6_learn.js', 'b2_app.js', 'b0_word_img.js', 'b0_bg.js']],
    'Word for the TOSA: questions and tasks in a Word that runs in the browser, in the format of the exam (35 questions, 1 hour).', '%232b5fc4', 'W',
    {'APP': 'word', 'NAME': 'Word', 'COLOR': '#2b5fc4', 'EMU_CSS': (ROOT / 'bs' / 'site' / 'wd.css').read_text(encoding='utf-8')}),
-  ('excel.html', 'bs/site/b_head.html', ['bs/site/' + x for x in ['b1_data.js', 'b3_adapt.js', 'x1_engine.js', 'x2_ui.js', 'x3_bank.js', 'x4_univer.js', 'b4_test.js', 'b2_app.js']],
+  ('excel.html', 'bs/site/b_head.html', ['bs/site/' + x for x in ['b1_data.js', 'b3_adapt.js', 'x1_engine.js', 'x2_ui.js', 'x3_bank.js', 'x4_univer.js', 'b4_test.js', 'b6_learn.js', 'b2_app.js', 'b0_excel_img.js', 'b0_bg.js']],
    'Excel for the TOSA: questions and tasks in an Excel that runs in the browser, in the format of the exam (35 questions, 1 hour).', '%23107c41', 'X',
    {'APP': 'excel', 'NAME': 'Excel', 'COLOR': '#107c41', 'EMU_CSS': (ROOT / 'bs' / 'site' / 'xl.css').read_text(encoding='utf-8')}),
-  ('macro.html', 'macro/site/m_head.html', ['macro/site/' + x for x in ['m1_data.js', 'm2_hints.js', 'm2_exam.js', 'm3_app.js']],
+  ('macro.html', 'macro/site/m_head.html', ['macro/site/' + x for x in ['m1_data.js', 'm2_hints.js', 'm2_exam.js', 'm4_bg.js', 'm3_app.js']],
    'Macroeconomics: chapters 2 to 8 of Business Economics in Learn, an MCQ and the final exam, in its format, with new numbers every time.', '%23b07a10', 'M'),
-  ('polsci.html', 'pol/site/p_head.html', ['pol/site/' + x for x in ['p1_data.js', 'p2_exam.js', 'p3_app.js']],
+  ('polsci.html', 'pol/site/p_head.html', ['pol/site/' + x for x in ['p1_data.js', 'p2_exam.js', 'p4_hemicycle.js', 'p5_bg.js', 'p3_app.js']],
    'Political Science I: sessions 1 to 5 and 7 to 9 of the course in Learn (ideology, liberalism, conservatism included), an MCQ, Explain and the final exam, in the format of the mock exam.', '%233d5cff', 'P'),
 ]
 ASK = {  # course id, display name, example questions for the Ask AI panel
   'accounting.html': ('fa', 'Financial Accounting', ['How do I record a sale on credit with VAT?', 'Quelle est la différence entre Input VAT et Output VAT ?', 'How do I calculate monthly depreciation?']),
   'macro.html': ('macro', 'Macroeconomics', ['How does the Keynesian multiplier work?', 'Quelle est la différence entre PIB nominal et PIB réel ?', 'Why is the APC falling when income rises?']),
+  'word.html': ('word', 'Word', ['How do I make one page landscape in a portrait document?', 'Quelle est la différence entre un saut de page et un saut de section ?', 'How do I build a table of contents?']),
+  'excel.html': ('excel', 'Excel', ['What is the difference between VLOOKUP and INDEX MATCH?', 'Comment fixer une cellule dans une formule avec le signe dollar ?', 'How do I build a PivotTable?']),
   'polsci.html': ('pol', 'Political Science', ['What is the substitution thesis?', 'Quelle est la différence entre un État et une nation ?', 'What is the difference between power and authority?']),
 }
 def wrangler_toml():
@@ -141,13 +143,17 @@ def ask_block(out):
 RH_PAGES = {'index.html', 'accounting.html', 'word.html', 'excel.html', 'macro.html', 'polsci.html'}   # pages already on the liquid-glass base (<html class="rh">); the others keep their old look until migrated
 RH_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">\n')
+SKIN_PAGES = ('accounting.html', 'word.html', 'excel.html', 'macro.html')   # take base/skin.css (the Political Science look, shared); polsci.html carries its own copy in p_head.html
+MACRO_FONTS = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,900'
+               '&family=Familjen+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap">\n')   # the Macroeconomics page only: headings, text, small labels
 def base_block(out):
     css = (ROOT / 'base' / 'base.css').read_text(encoding='utf-8')
     js = (ROOT / 'base' / 'base.js').read_text(encoding='utf-8') + supabase_slot((ROOT / 'base' / 'progress.js').read_text(encoding='utf-8'), 'base/progress.js')
+    if out in SKIN_PAGES: css += (ROOT / 'base' / 'skin.css').read_text(encoding='utf-8')
     ck_css = (ROOT / 'base' / 'cookies.css').read_text(encoding='utf-8'); ck_js = (ROOT / 'base' / 'cookies.js').read_text(encoding='utf-8')   # the cookie pill, on every page
     vo = ''   # the Listen bar (base/voice.js), on the Learn views of Macroeconomics, Political Science and Financial Accounting only
     if out in ('macro.html', 'polsci.html', 'accounting.html'): vo = '<style data-voice>\n' + (ROOT / 'base' / 'voice.css').read_text(encoding='utf-8') + '</style>\n<script data-voice>\n' + (ROOT / 'base' / 'voice.js').read_text(encoding='utf-8') + '</script>\n'
-    return f'<style data-base>\n{css}{ck_css}</style>\n<script data-base>\n{js}</script>\n<script data-cookies>\n{ck_js}</script>\n' + vo + (RH_FONTS if out in RH_PAGES else '')
+    return f'<style data-base>\n{css}{ck_css}</style>\n<script data-base>\n{js}</script>\n<script data-cookies>\n{ck_js}</script>\n' + vo + (RH_FONTS if out in RH_PAGES else '') + (MACRO_FONTS if out in SKIN_PAGES + ('polsci.html', 'index.html') else '')
 # the last element of every page's body, after all its scripts: after a change of language the browser holds the first
 # paint until it is read (base.js), so the English / French morph starts from the whole page, translated
 END = '<i id="rh-end" hidden></i>\n'
@@ -178,6 +184,54 @@ def functions():
     (OUT / 'wrangler.toml').write_text(wrangler_toml(), encoding='utf-8', newline='\n')
     if not CF_D1_ID: print('note: CF_D1_ID is empty, so wrangler.toml has no D1 binding: reviews and progress will not work on Cloudflare yet')
     subprocess.run(['node', str(ROOT / 'ask' / 'kb_build.js'), str(LIB / 'kb.mjs')], check=True)   # Ask AI's course notes, Explain's rubric
+# the patch notes as a page of their own (13 December 2026): a course page opens it in a dialog (base.js, the Updates button), so
+# a visitor reads them without leaving the course. The same card as the hub's, from the same template and the same CSS.
+def doc_embed(PUB, kind):   # kind: 'pn' (patch notes -> patches.html) or 'lg' (Legal information -> legal-embed.html)
+    tpl = (ROOT / 'hub_template.html').read_text(encoding='utf-8')
+    css = (ROOT / 'hub' / 'hub.css').read_text(encoding='utf-8').replace('\r\n', '\n')
+    if kind == 'pn':
+        card = tpl[tpl.index('<!--PN-START-->') + len('<!--PN-START-->'):tpl.index('<!--PN-END-->')].replace(' data-anim', '')
+        card = re.sub(r'<div class="pn-notify".*?</div>\s*</div>', '', card, count=1, flags=re.S)   # the notification switch lives on the hub
+        a = css.index('.pn-card{'); b = css.index('\n', css.index('.pn-toggle[aria-expanded="true"]'))
+        h0 = css.index('.about-head{'); h1 = css.index('\n', css.index('.eyebrow i{'))
+        pn_css = css[h0:h1] + '\n' + css[a:b]   # the card's heading block, then the notes
+        title, fname, xcss = 'Patch notes', 'patches.html', ''
+        xjs = ("{ const f = new Intl.DateTimeFormat(document.documentElement.lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); document.querySelectorAll('.pn time[datetime]').forEach(t => { t.textContent = f.format(new Date(t.dateTime + 'T12:00:00Z')); }); }\n"
+               "{ const b = document.getElementById('pnToggle'), f = document.getElementById('pnOlder'); if (b && f) b.addEventListener('click', () => { const on = !f.classList.contains('open'); f.classList.toggle('open', on); f.inert = !on; b.setAttribute('aria-expanded', String(on)); if (on) setTimeout(() => scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }), 60); }); }\n")
+    else:
+        card = tpl[tpl.index('<!--LG-START-->') + len('<!--LG-START-->'):tpl.index('<!--LG-END-->')].replace(' data-anim', '')
+        card = re.sub(r'<div class="ai-note".*?</div>\s*', '', card, count=1, flags=re.S)   # the notice for automated agents stays on the hub
+        for k, v in list(zip(('{{ACCT_SHARED}}', '{{DATA_SHARED}}', '{{PARTNER_ATTR}}', '{{TERMS_SHARED}}'), shared_login())) + [('{{JOINT}}', joint()), ('{{HOST}}', legal_host()), ('{{YEAR}}', str(datetime.date.today().year))]: card = card.replace(k, v)
+        assert '{{' not in card and 'ai-note' not in card
+        card = '<main class="doc">' + card + '</main>'
+        l0 = css.index('.legal-toc{'); l1 = css.index('/* About:')
+        p0 = css.index('.price-head{'); p1 = css.index('\n', css.index('.price-head p{'))
+        o0 = css.index('.updated,.official{'); o1 = css.index('\n', o0)
+        pn_css = css[p0:p1] + '\n' + css[o0:o1] + '\n' + css[l0:l1]
+        title, fname = 'Legal information', 'legal-embed.html'
+        xcss = '.doc{box-sizing:border-box;width:100%;padding:22px 24px 30px;display:flex;flex-direction:column;align-items:center;gap:var(--sp-5)}.legal-toc{display:flex}.legal-toc .pill{flex:1 1 auto}.legal-card{scroll-margin-top:12px}.price-head h2{font-size:clamp(2rem,6vw,2.8rem)}\n'
+        xjs = ("{ const nav = document.querySelector('.legal-toc'); if (nav) nav.addEventListener('click', e => { const b = e.target.closest('[data-to]'); if (!b) return; const sec = document.getElementById(b.dataset.to); sec.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); sec.setAttribute('tabindex', '-1'); sec.focus({ preventScroll: true }); }); "
+               "const to = new URLSearchParams(location.search).get('to'); if (to && document.getElementById(to)) setTimeout(() => document.getElementById(to).scrollIntoView({ block: 'start' }), 80); }\n")
+    page = ('<!doctype html>\n<html lang="en" class="rh">\n<head>\n<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            '<meta name="robots" content="noindex"><title>' + title + '</title>\n'
+            '<style data-base>\n' + (ROOT / 'base' / 'base.css').read_text(encoding='utf-8') + '</style>\n' + RH_FONTS + MACRO_FONTS +
+            '<style>\nhtml.rh{--f-head:\'Archivo\',system-ui,sans-serif;--f-display:\'Familjen Grotesk\',system-ui,sans-serif;--f-body:var(--f-display)}\n'
+            'html.rh,html.rh body{background:transparent;margin:0}body{padding:0;font-family:var(--f-body)}\n' + pn_css + '\n'
+            'html{scrollbar-width:none}::-webkit-scrollbar{display:none;width:0;height:0}\n'
+            '.sb{position:fixed;right:5px;top:46px;bottom:18px;width:6px;z-index:5;opacity:0;transition:opacity .2s}.sb.on{opacity:1}.sb i{position:absolute;left:0;right:0;top:0;height:40px;border-radius:999px;background:color-mix(in oklab, var(--ink) 26%, transparent);cursor:grab;transition:background-color .2s}.sb:hover i,.sb.drag i{background:color-mix(in oklab, var(--ink) 42%, transparent)}.sb.drag i{cursor:grabbing}\n'
+            '.pn-card{width:100%;margin:0;box-shadow:none;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}.pn-card::before{display:none}.pn-card{padding-top:16px}\n' + xcss + '</style>\n'
+            + i18n_block() +
+            '<script>(function(){var m;try{m=localStorage.getItem("rh-theme-v1")}catch(e){}if(m!=="night"&&m!=="day")m=matchMedia("(prefers-color-scheme:dark)").matches?"night":"day";document.documentElement.dataset.mood=m})()</script>\n'
+            # inside a course page's dialog the notes wear that course's colours: every custom property its stylesheets define is copied from the page that holds the frame
+            "<script>try{var P=parent.document.documentElement,D=document.documentElement;if(parent!==window){var N={},S=parent.document.styleSheets,i,j,k,R,c;for(i=0;i<S.length;i++){try{R=S[i].cssRules}catch(e){continue}for(j=0;j<R.length;j++){if(R[j].style)for(k=0;k<R[j].style.length;k++){c=R[j].style[k];if(c.indexOf('--')===0)N[c]=1}}}var CS=parent.getComputedStyle(P);for(c in N)D.style.setProperty(c,CS.getPropertyValue(c));if(P.dataset.mood)D.dataset.mood=P.dataset.mood}}catch(e){}</script>\n"
+            '</head>\n<body>\n' + card + '\n<script>\n'
+            + xjs +
+            "{ const de = document.documentElement, sb = document.createElement('div'), th = document.createElement('i'); sb.className = 'sb'; sb.append(th); document.body.append(sb);\n"
+            "const upd = () => { const H = innerHeight, T = de.scrollHeight, tr = sb.clientHeight; sb.classList.toggle('on', T > H + 1); if (T <= H + 1) return; const h = Math.max(36, tr * H / T); th.style.height = h + 'px'; th.style.transform = 'translateY(' + (scrollY / (T - H)) * (tr - h) + 'px)'; };\n"
+            "addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); new ResizeObserver(upd).observe(document.body); upd();\n"
+            "th.addEventListener('pointerdown', e => { e.preventDefault(); th.setPointerCapture(e.pointerId); sb.classList.add('drag'); const y0 = e.clientY, s0 = scrollY; const mv = m => { const T = de.scrollHeight, H = innerHeight, tr = sb.clientHeight, h = th.offsetHeight; scrollTo(0, s0 + (m.clientY - y0) * (T - H) / (tr - h)); }; const up = () => { sb.classList.remove('drag'); th.removeEventListener('pointermove', mv); th.removeEventListener('pointerup', up); }; th.addEventListener('pointermove', mv); th.addEventListener('pointerup', up); }); }\n"
+            '</script>\n' + END + '</body>\n</html>\n')
+    (PUB / fname).write_text(page, encoding='utf-8', newline='\n')
 def build():
     # clear only what the build owns (both hosts' layouts), so a git clone in OUT (its .git folder) survives
     OUT.mkdir(parents=True, exist_ok=True)
@@ -198,6 +252,10 @@ def build():
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; "
         "img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://" + supa + "; "
         "worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'",
+        '',
+        '/patches.html', '/legal-embed.html',
+        '  ! X-Frame-Options', '  X-Frame-Options: SAMEORIGIN',
+        '  ! Content-Security-Policy-Report-Only',
         '',
     ]), encoding='utf-8', newline='\n')
     functions()
@@ -271,6 +329,7 @@ def build():
     assert hub.count('{{MAIN_URL}}') == 1; hub = hub.replace('{{MAIN_URL}}', html.escape(MAIN_PAGE_URL, quote=True))   # About's Visit Nexus Hub pill
     hub = hub.replace('{{UPDATED}}', f'{today.day} {today.strftime("%B %Y")}').replace('{{ICON}}', hub_icon()).replace('{{YEAR}}', str(today.year)).replace('{{HOST}}', legal_host()).replace('{{JOINT}}', joint()).replace('</head>', analytics() + i18n_block() + '</head>').replace('</body>', fb_block('hub', 'all') + END + '</body>')
     (PUB / 'index.html').write_text(hub, encoding='utf-8', newline='\n')
+    doc_embed(PUB, 'pn'); doc_embed(PUB, 'lg')
     z = OUT.with_name(OUT.name + '.zip')
     with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
         for f in sorted(OUT.rglob('*')):

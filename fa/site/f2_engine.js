@@ -39,11 +39,34 @@ const shell = RH.shell({ course: 'fa', color: '#0f9d6b', legacyTheme: S.theme, h
 
 /* ================= router ================= */
 const VIEWS = {};
+/* the timer pill of the other courses' exams: bottom left where Ask AI sits (it is hidden meanwhile); H:MM:SS on a PC, the minutes
+   left inside a ring that empties on a phone. set(msLeft) draws it; it turns red under five minutes. */
+function rhTimer(totalMs) {
+  const NS = 'http://www.w3.org/2000/svg', LEN = 2 * Math.PI * 21;
+  const mk = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+  const icon = mk('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' });
+  icon.append(mk('circle', { cx: 12, cy: 13, r: 8 }), mk('path', { d: 'M12 9v4l2.5 2M9.5 2.5h5' }));
+  const hm = h('span', { class: 'hm' }), sec = h('span', { class: 'sec' }), mn = h('span', { class: 'mn' });
+  const ring = mk('circle', { cx: 24, cy: 24, r: 21, class: 'xt-fill' }); ring.style.strokeDasharray = String(LEN);
+  const rsvg = mk('svg', { viewBox: '0 0 48 48', class: 'xt-ring', 'aria-hidden': 'true' });
+  rsvg.append(mk('circle', { cx: 24, cy: 24, r: 21, class: 'xt-track' }), ring);
+  const el = h('div', { class: 'exam-timer lg rh-timer', role: 'timer', 'aria-label': 'Time left' }, icon, h('b', null, hm, sec, mn), rsvg);
+  const set = ms => {
+    const s = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(s / 60), t = `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    hm.textContent = t.slice(0, 5); sec.textContent = t.slice(5); mn.textContent = String(Math.ceil(Math.max(0, ms) / 60000));
+    ring.style.strokeDashoffset = String(LEN * (1 - Math.max(0, Math.min(1, ms / totalMs))));
+    el.classList.toggle('low', ms < 300000);
+  };
+  return { el, set };
+}
+const EX_TYPES = ['spot', 'mcq'];   // the exercises; the full cases are the Exam tab
 let cleanup = [];
 function go(v) { if (location.hash.slice(1) === v) render(); else location.hash = v; }
 function render() {
   cleanup.forEach(f => f()); cleanup = []; keyHandler = null;
-  let v = location.hash.slice(1); if (v === 'case') v = 'full'; if (!VIEWS[v]) v = 'home'; window.scrollTo(0, 0);
+  let v = location.hash.slice(1); if (v === 'case' || v === 'full') v = 'exam';   // the full cases are the Exam tab
+  if (EX_TYPES.includes(v)) { S.exType = v; v = 'exercises'; }   // Spot the error and the MCQ are the two kinds of exercise: one tab, the kind is in the address
+  if (!VIEWS[v]) v = 'home'; window.scrollTo(0, 0);
   const app = $('#app'); app.replaceChildren();
   const node = VIEWS[v](); node.classList.add('view'); app.append(node);
   shell.show(v, node);

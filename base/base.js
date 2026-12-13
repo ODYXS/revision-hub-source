@@ -111,7 +111,7 @@
   // comes back sharp, already in the new language (html.rh-lang-out / .rh-lang-in, base.css).
   const LANG_KEY = 'ui-lang';
   const VT = 'CSSViewTransitionRule' in window && 'onpagereveal' in window;
-  let langSwitch = false;
+  let langSwitch = false, softSwitch = false;   // softSwitch: a hub / course change, one soft cross-fade between the two pages (html.rh-vt-soft, base.css)
   // only the language change opts in (the course transitions have their own movement)
   const vtOptIn = () => { const s = document.createElement('style'); s.textContent = '@view-transition{navigation:auto}'; document.head.append(s); return s; };
   // Both pages name each visible text box after its place in the page (the markup is the same in both languages), so
@@ -161,6 +161,7 @@
   // the old page names its boxes as the browser takes its picture; any other way out of the page plays no transition
   addEventListener('pageswap', e => {
     if (!e.viewTransition) return;
+    if (softSwitch) return;
     if (!langSwitch) { e.viewTransition.skipTransition(); return; }
     root.classList.add('rh-lang-swap');   // no backdrop-filter in the picture (base.css)
     vtName(); try { sessionStorage.setItem(VT_TEXT, JSON.stringify(vtWords())); } catch (err) {}
@@ -270,11 +271,12 @@
   // sessionStorage handoff (rh-enter-v1: course, where to, time) tells the next page what to play; one older than 5 s is a
   // leftover and plays nothing. Reduced motion: plain navigation.
   const ENTER = 'rh-enter-v1';
-  const handoff = o => { try { sessionStorage.setItem(ENTER, JSON.stringify({ course: o.course, to: o.to || 'course', lang: o.lang, vt: o.vt, scroll: o.scroll, t: Date.now() })); } catch (e) {} };
+  const handoff = o => { try { sessionStorage.setItem(ENTER, JSON.stringify({ course: o.course, to: o.to || 'course', lang: o.lang, vt: o.vt, soft: o.soft, scroll: o.scroll, t: Date.now() })); } catch (e) {} };
   let leavingT = 0;
-  function go(href, o = {}) {
+  function go(href, o = {}) {   // (o is reassigned below to carry the soft cross-fade to the next page)
     if (o.course && RH.cookies.canRemember()) try { localStorage.setItem('rh-hub-v1', JSON.stringify({ last: o.course })); } catch (e) {}   // the last course is optional storage: only after the cookie choice allows it
     if (reduced) { location.href = href; return; }
+    if (VT && !o.lang) { softSwitch = true; root.classList.add('rh-vt-soft'); vtOptIn(); o = Object.assign({}, o, { soft: true }); }
     handoff(o);
     if (o.delay == null) root.classList.add('rh-leave');   // a course page: its content lifts away (the hub plays its own melt)
     clearTimeout(leavingT); leavingT = setTimeout(() => { location.href = href; }, o.delay != null ? o.delay : 420);
@@ -314,6 +316,12 @@
     } else if (arrival.lang) frostIn();
     else {
       root.classList.add(arrival.to === 'hub' ? 'rh-returning' : 'rh-arrive');
+      if (arrival.soft && VT) {
+        // the old page's picture cross-fades into this one (base.css); both pages opt in, and the opt-in goes when it is over
+        root.classList.add('rh-vt-soft');
+        const optIn = vtOptIn(), end = () => { optIn.remove(); root.classList.remove('rh-vt-soft'); };
+        addEventListener('pagereveal', e => { if (e.viewTransition) e.viewTransition.finished.finally(end); else end(); }, { once: true });
+      }
       if (arrival.to !== 'hub') setTimeout(() => root.classList.remove('rh-arrive'), 1700);   // the hub settles from .rh-returning itself
     }
   }
@@ -357,16 +365,34 @@
     if (app && !document.querySelector('.rh-foot')) {
       const foot = document.createElement('footer');
       foot.className = 'rh-foot';
-      foot.innerHTML = '<p>A student project to help with revision. Not an official EDHEC website.</p>'
-        + '<p>© ' + new Date().getFullYear() + ' Zadig Colin. All rights reserved.</p>'
-        + '<a class="pill lg rh-legal" href="./#legal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6C5.46957 2 4.96086 2.21072 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8M14 2C14.3166 1.99949 14.6301 2.06161 14.9225 2.18277C15.215 2.30394 15.4806 2.48176 15.704 2.706L19.292 6.294C19.5168 6.51751 19.6952 6.78335 19.8167 7.07616C19.9382 7.36898 20.0005 7.68297 20 8M14 2V7C14 7.26522 14.1054 7.51957 14.2929 7.70711C14.4804 7.89464 14.7348 8 15 8L20 8M10 9H8M16 13H8M16 17H8"/></svg><span>Legal information</span></a>';
+      foot.innerHTML = '<div class="rh-foot-txt rh-copy lg"><p>© ' + new Date().getFullYear() + ' Zadig Colin. All rights reserved.</p></div>'
+        + '<div class="rh-foot-links"><a class="pill lg rh-updates" href="./#patches"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9Z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span>Updates</span></a>'
+        + '<a class="pill lg rh-legal" href="./#legal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6C5.46957 2 4.96086 2.21072 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8M14 2C14.3166 1.99949 14.6301 2.06161 14.9225 2.18277C15.215 2.30394 15.4806 2.48176 15.704 2.706L19.292 6.294C19.5168 6.51751 19.6952 6.78335 19.8167 7.07616C19.9382 7.36898 20.0005 7.68297 20 8M14 2V7C14 7.26522 14.1054 7.51957 14.2929 7.70711C14.4804 7.89464 14.7348 8 15 8L20 8M10 9H8M16 13H8M16 17H8"/></svg><span>Legal information</span></a></div>';
       app.after(foot);
     }
     // All courses and Legal information leave with the page transition
-    document.querySelectorAll('.rh-back, .rh-legal').forEach(a => a.addEventListener('click', e => {
+    document.querySelectorAll('.rh-back').forEach(a => a.addEventListener('click', e => {
       if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // new tab or window: a plain link
       e.preventDefault(); go(a.getAttribute('href') || './', { course: hub || course, to: 'hub' });
     }));
+    // Updates and Legal information open in a dialog over the course (patches.html, legal-embed.html: the same cards as the hub's): the visitor stays where they are
+    const docDialog = (opener, src, label) => opener && opener.addEventListener('click', e => {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // new tab or window: the plain link, to the hub
+      e.preventDefault();
+      if (document.querySelector('.rh-pn-ov')) return;
+      const ov = document.createElement('div'); ov.className = 'rh-pn-ov';
+      ov.innerHTML = '<div class="rh-pn-box lg" tabindex="-1" role="dialog" aria-modal="true" aria-label="' + label + '"><button class="rh-pn-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><iframe title="' + label + '" src="' + src + '"></iframe></div>';
+      document.body.append(ov);
+      const x = ov.querySelector('.rh-pn-x');
+      const close = () => { document.removeEventListener('keydown', key, true); ov.classList.remove('on'); setTimeout(() => ov.remove(), reduced ? 0 : 260); opener.focus(); };
+      const key = k => { if (k.key === 'Escape') { k.preventDefault(); close(); } };
+      document.addEventListener('keydown', key, true);
+      ov.addEventListener('pointerdown', k => { if (k.target === ov) close(); });
+      x.addEventListener('click', close);
+      requestAnimationFrame(() => { ov.classList.add('on'); ov.firstChild.focus({ preventScroll: true }); });
+    });
+    docDialog(document.querySelector('.rh-updates'), 'patches.html', 'Patch notes');
+    docDialog(document.querySelector('.rh-legal'), 'legal-embed.html', 'Legal information');
     let shown = null, cur = null;
     const reveal = () => {   // the active tab in full, past the 36 px fade on a dock that scrolls
       if (!cur || !tabs) return;

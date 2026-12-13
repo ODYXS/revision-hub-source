@@ -77,6 +77,15 @@ function pol() {
   D.QUIZ.forEach(q => chunk(docs, 'MCQ', `${q[1]} ${q[2]}. ${q[6]}`));
   return docs;
 }
+/* ---------- Word and Excel (Business Software): the Learn chapters, in English ---------- */
+function bs(app) {
+  const D = load(rd('bs/site/b6_learn.js'), ['LEARN']), docs = [];
+  for (const c of D.LEARN[app]) for (const s of c.sections) {
+    const parts = s.b.map(([k, a]) => k === 'p' || k === 'tip' ? a[0] : k === 'list' ? a.map(x => x[0]).join('. ') : k === 'keys' ? 'Shortcuts: ' + a.map(([key, en]) => `${key} = ${en}`).join('; ') : '');
+    chunk(docs, `Learn · ${c.title[0]} · ${s.t[0]}`, parts.filter(Boolean).join(' '));
+  }
+  return docs;
+}
 /* ---------- the search index, built here so the function does no tokenising when it starts ---------- */
 // the tokeniser is ask/ask.mjs's own lines (STOP to its end marker), so the index and the questions read words alike
 const A = rd('ask/ask.mjs'), S = load(A.slice(A.indexOf('const STOP'), A.indexOf('// end of the tokeniser')), ['norm', 'toks']);
@@ -93,7 +102,7 @@ function pack(docs) {
   return { notes: docs.map((d, i) => (i && d.t === docs[i - 1].t ? '' : d.t) + '\t' + d.x).join('\n'), index: '\n' + lines.join('\n') + '\n' };
 }
 const F = fa(), EXPLAIN = {};
-const KB = { fa: F.docs, macro: macro(), pol: pol() };
+const KB = { fa: F.docs, macro: macro(), pol: pol(), word: bs('word'), excel: bs('excel') };
 // the French account names as ask.mjs reads a question (normalised, without their brackets), to add the English name
 const FR_KEYS = F.fr.map(([en, fr]) => [en, S.norm(fr).replace(/\(.*?\)/g, '').trim()]).filter(([, f]) => f);
 const out = process.argv[2];

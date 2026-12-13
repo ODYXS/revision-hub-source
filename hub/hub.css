@@ -48,7 +48,7 @@ html[data-view]:not([data-view="hub"]) .back-main .bm-i svg+svg,html[data-view]:
 html[data-view]:not([data-view="hub"]) .back-main :is(.bm-l,.bm-s){opacity:0;transform:translateY(-6px);filter:blur(3px)}
 @media (prefers-reduced-motion:reduce){.bm-i svg,.bm-w>span{transition:none}}
 :is(.acct-link,.back-main,.about-link) svg{width:var(--ic-md);height:var(--ic-md);flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-:is([data-view="about"] .about-link,[data-view="account"] .acct-link){background-color:color-mix(in oklab, var(--accent) 22%, transparent)}   /* the view that is open */
+:is([data-view="services"] .about-link,[data-view="account"] .acct-link){background-color:color-mix(in oklab, var(--accent) 22%, transparent)}   /* the view that is open */
 .langdock .seg{z-index:3}
 /* on a computer the dock is a grid: Account and Pricing take equal cells either side of Night / Day, so the switch sits at the exact
    middle of a dock that is itself centred on the page, and the two sides weigh the same (the icon on one, the words on both) */
@@ -101,7 +101,7 @@ html:not(.rh-placed) :is(.hubbar,.stage){visibility:hidden;animation:rh-unhide 0
 .stage.dragging{cursor:grabbing}
 .stage:focus-visible{outline:none}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;transform-origin:50% var(--cy,50%);transition:transform var(--dur-4) var(--glide) .15s}
-:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"]) #gl{transform:scale(1.13);transition:transform var(--dur-4) var(--glide)}
+:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="services"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"]) #gl{transform:scale(1.13);transition:transform var(--dur-4) var(--glide)}
 .title{position:absolute;left:50%;top:var(--title-y,150px);transform:translate(-50%,-50%);z-index:5;margin:0;pointer-events:none;white-space:nowrap;
   font-family:var(--f-display);font-weight:600;letter-spacing:-.045em;font-size:var(--title-fs,96px);line-height:1}
 
@@ -181,12 +181,12 @@ html:not(.rh-placed) :is(.hubbar,.stage){visibility:hidden;animation:rh-unhide 0
   transition:opacity var(--dur-3) var(--ease) var(--back,0s), translate var(--dur-4) var(--ease) var(--back,0s), filter var(--dur-3) var(--ease) var(--back,0s)}
 .stage>.title{--back:.7s} .stage>.hit,.stage>.hub-flat{--back:.78s} .stage>.dock{--back:.86s} .stage>.down{--back:.92s}
 /* Pricing, Account, Word / Excel, Enter course (.rh-leaving) and the arrival from a course (.rh-returning, then settling back) use the same movement */
-:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"],.rh-leaving,.rh-returning) .stage>:is(.title,.dock,.down,.hit,.hub-flat){
+:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="services"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"],.rh-leaving,.rh-returning) .stage>:is(.title,.dock,.down,.hit,.hub-flat){
   opacity:0;filter:blur(6px);pointer-events:none;transition-duration:var(--dur-2),var(--dur-2),var(--dur-2)}
-:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"],.rh-leaving,.rh-returning) .stage>.title{translate:0 -42px;transition-delay:0s}
-:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"],.rh-leaving,.rh-returning) .stage>:is(.hit,.hub-flat){translate:0 -18px;transition-delay:.04s}
-:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"],.rh-leaving,.rh-returning) .stage>.dock{translate:0 26px;transition-delay:.08s}
-:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"],.rh-leaving,.rh-returning) .stage>.down{translate:0 40px;transition-delay:.12s}
+:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="services"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"],.rh-leaving,.rh-returning) .stage>.title{translate:0 -42px;transition-delay:0s}
+:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="services"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"],.rh-leaving,.rh-returning) .stage>:is(.hit,.hub-flat){translate:0 -18px;transition-delay:.04s}
+:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="services"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"],.rh-leaving,.rh-returning) .stage>.dock{translate:0 26px;transition-delay:.08s}
+:is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="services"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"],.rh-leaving,.rh-returning) .stage>.down{translate:0 40px;transition-delay:.12s}
 /* arriving already melted, and restoring from the history: no transition */
 :is(.rh-returning,.rh-instant) .stage>*{transition:none!important}
 .rh-instant :is(#gl,.more,.more [data-anim]){transition:none!important}
@@ -195,11 +195,11 @@ html:not(.rh-placed) :is(.hubbar,.stage){visibility:hidden;animation:rh-unhide 0
 .more{position:fixed;inset:0;z-index:20;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;visibility:hidden;
   padding:max(76px,calc(env(safe-area-inset-top) + 66px)) 0 40px;transition:visibility 0s linear .85s;
   scrollbar-gutter:stable both-edges}   /* a view that starts to scroll (Register's longer card) keeps its place: no sideways jump */
-:is([data-view="more"] #more,[data-view="pricing"] #pricing,[data-view="about"] #about,[data-view="account"] #account,[data-view="software"] #software,[data-view="legal"] #legal,[data-view="patches"] #patches){visibility:visible;transition:visibility 0s}
+:is([data-view="more"] #more,[data-view="pricing"] #pricing,[data-view="about"] #about,[data-view="services"] #services,[data-view="account"] #account,[data-view="software"] #software,[data-view="legal"] #legal,[data-view="patches"] #patches){visibility:visible;transition:visibility 0s}
 .more-in{display:flex;flex-direction:column;align-items:center;gap:var(--sp-5);min-height:100%;padding:0 16px}
 .more [data-anim]{opacity:0;translate:0 26px;scale:.97;
   transition:opacity var(--dur-2) var(--ease) calc(var(--k,0) * 35ms), translate var(--dur-3) var(--ease) calc(var(--k,0) * 35ms), scale var(--dur-3) var(--ease) calc(var(--k,0) * 35ms)}
-:is([data-view="more"] #more,[data-view="pricing"] #pricing,[data-view="about"] #about,[data-view="account"] #account,[data-view="software"] #software,[data-view="legal"] #legal,[data-view="patches"] #patches) [data-anim]{opacity:1;translate:0 0;scale:1;
+:is([data-view="more"] #more,[data-view="pricing"] #pricing,[data-view="about"] #about,[data-view="services"] #services,[data-view="account"] #account,[data-view="software"] #software,[data-view="legal"] #legal,[data-view="patches"] #patches) [data-anim]{opacity:1;translate:0 0;scale:1;
   transition:opacity var(--dur-3) var(--ease) calc(.5s + var(--i,0) * 70ms), translate var(--dur-4) var(--spring) calc(.5s + var(--i,0) * 70ms), scale var(--dur-4) var(--spring) calc(.5s + var(--i,0) * 70ms)}
 /* rims nothing shows (see restRims in hub.js): a view's own once hidden, the room's once a view covers it */
 .more.rest .irid::before,.more.rest .irid::after,.rh-away .stage .irid::before,.rh-away .stage .irid::after{animation-play-state:paused}
@@ -211,6 +211,8 @@ html:not(.rh-placed) :is(.hubbar,.stage){visibility:hidden;animation:rh-unhide 0
 .hub-notes span{color:var(--muted);font-size:.9rem;line-height:1.45}
 .contact{width:min(760px,100%);border-radius:var(--r-xl);padding:26px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--sp-4)}
 .contact>*{position:relative;z-index:3}
+.about-row{display:flex;justify-content:center;width:100%}
+.about-row .pill{width:min(760px,100%);box-sizing:border-box;justify-content:center}
 .who-made{display:flex;flex-direction:column;align-items:center;gap:var(--sp-1)}
 .who-made b{font-family:var(--f-display);font-weight:600;letter-spacing:-.035em;font-size:1.6rem;line-height:1.1}
 .who-made span{color:var(--muted);font-size:.93rem}
@@ -218,7 +220,7 @@ html:not(.rh-placed) :is(.hubbar,.stage){visibility:hidden;animation:rh-unhide 0
 .updated,.official{margin:0;color:var(--muted);font-size:.84rem;text-align:center}
 /* a notice for automated copiers: read from the page text, never seen, never focused, no space (Legal information, Copyright) */
 .ai-note{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media (max-width:700px){.hub-notes{grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}}
+@media (max-width:700px){.hub-notes{display:none}}
 @media (max-width:600px){.links{grid-auto-flow:row;width:100%}.links .pill{width:100%}}
 /* under the contact: the disclaimer, the copyright and the way to the legal information */
 .legal-foot{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2)}
@@ -259,9 +261,8 @@ html:not(.rh-placed) :is(.hubbar,.stage){visibility:hidden;animation:rh-unhide 0
 .about-head{display:flex;flex-direction:column;align-items:center;gap:var(--sp-4);text-align:center}
 .eyebrow{margin:0;display:flex;align-items:center;gap:var(--sp-3);color:var(--muted);font-weight:500;font-size:.78rem;letter-spacing:.3em;text-transform:uppercase}
 .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
-.about-head h2{margin:0;font-family:var(--f-display);font-size:clamp(2.1rem,8vw,4rem);line-height:1.04;letter-spacing:-.04em;max-width:11em;text-wrap:balance}
-.about-head h2 b{font-weight:700;letter-spacing:-.05em}
-.about-head h2 .lite{font-weight:300}
+.about-head h2{margin:0;font-size:clamp(1.55rem,5.2vw,2.35rem);line-height:1.08;letter-spacing:.01em;max-width:12em;text-wrap:balance}
+.about-head h2 b,.about-head h2 .lite{font-weight:900}
 .about-head h2 em{font-style:normal;color:var(--accent)}
 .about-text{margin:0;color:var(--muted);max-width:60ch;line-height:1.6}
 /* Patch notes (11 December 2026): the history under About. Big updates are tinted cards with a solid version pill and a bulleted list;
@@ -551,12 +552,14 @@ html.rh-view-out #software [data-anim]{opacity:0;filter:blur(6px);translate:0 -1
 @media (prefers-reduced-motion:reduce){
   #gl,.more,.more [data-anim],.stage>*,.enter-btn,.swap>*,.acct-grow,.acct .seg.acct-mode :is(.thumb,button){transition:none!important}
   .dash.intro *{animation:none!important}
-  :is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"]) #gl{transform:none}
+  :is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="services"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"]) #gl{transform:none}
 }
 
 /* About: the two cards side by side, stacked on phones */
 @media (min-width:900px){#about .more-in{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:stretch;min-height:0}#about .about-card{flex:1 1 0;width:auto;max-width:480px;min-width:0}}
 @media (min-width:900px){#about .about-card .pill{margin-top:auto}}
+@media (min-width:900px){#about .more-in{min-height:100%;align-content:center;gap:var(--sp-5)}#about .about-card{max-width:500px;padding:var(--sp-6) var(--sp-5);gap:var(--sp-6)}#about .about-head{gap:var(--sp-4)}#about .about-head h2{font-size:clamp(1.9rem,2.9vw,2.6rem)}#about .about-text{font-size:1.02rem}}
+.about-card .eyebrow{padding:6px 14px;border-radius:var(--r-pill);background:color-mix(in oklab, var(--ink) 6%, transparent);letter-spacing:.22em}
 
 /* Patch notes: the notification opt-in; the admin's send card */
 #dashPush[hidden]{display:none}
@@ -616,6 +619,87 @@ html.rh:has(.stage.phone) .nb.nb-ask svg{width:var(--ic-lg);height:var(--ic-lg)}
 .seg.push button[aria-checked="true"]{color:var(--room)}
 @media (max-width:420px){.pn-notify{flex-direction:column;align-items:stretch;text-align:center}.seg.push{align-self:center}}
 /* Word and Excel can't run on a phone: Enter Training gives way to a locked pill, same size (asked 10 December 2026) */
-.plan .sw-lock{display:none}
-.plan .sw-lock svg{width:var(--ic-md);height:var(--ic-md);flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:700px), (pointer:coarse) and (max-height:500px){.plan .sw-go{display:none}.plan .sw-lock{display:inline-flex;align-items:center;gap:var(--sp-2)}}
+
+/* the course look's type on the hub too (13 December 2026), as base/skin.css gives the course pages: Archivo Black for the titles, Familjen Grotesk for the text */
+html.rh{--f-head:'Archivo',system-ui,sans-serif;--f-display:'Familjen Grotesk',system-ui,sans-serif;--f-body:var(--f-display);--f-mono:'JetBrains Mono',ui-monospace,monospace}
+html.rh body :is(h1,h2){font-family:var(--f-head);font-weight:900;font-stretch:115%;text-transform:uppercase;letter-spacing:.01em}
+
+/* Services (13 December 2026): Break, the click and collect, and Room, the school's booking form */
+.svc-pane{display:flex;flex-direction:column;align-items:center;gap:var(--sp-4);width:100%}
+.svc-pane[hidden]{display:none}
+.svc-card{width:min(760px,100%);box-sizing:border-box;padding:var(--sp-5) var(--sp-4);border-radius:var(--r-xl);box-shadow:var(--shadow-2);background:color-mix(in oklab, var(--room) 84%, transparent);display:flex;flex-direction:column;gap:var(--sp-3)}
+@media (min-width:700px){.svc-card{padding:var(--sp-5)}}
+.svc-card h3{margin:0;font:600 1.3rem/1.2 var(--f-display);letter-spacing:-.02em}
+.svc-card p{margin:0;line-height:1.6;color:color-mix(in oklab, var(--ink) 88%, transparent)}
+.svc-hero{align-items:center;text-align:center;gap:var(--sp-3)}
+.svc-hero h3{font:900 clamp(1.5rem,4.2vw,2.1rem)/1.05 var(--f-head,var(--f-display));font-stretch:115%;text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+.svc-hero>p:not(.svc-hint):not(.eyebrow){max-width:56ch}
+.svc-go{min-width:min(100%,18rem);justify-content:center;min-height:50px;font-size:1.05rem}
+.svc-hint{font-size:.9rem;color:var(--muted)!important;max-width:44ch}
+.svc-now{display:inline-flex;align-items:center;gap:var(--sp-2);padding:6px 14px;border-radius:var(--r-pill);background:color-mix(in oklab, var(--ink) 6%, transparent);font-weight:600;font-size:.9rem}
+.svc-now i{width:9px;height:9px;border-radius:50%;background:var(--bad,#d4543a);flex:none}
+.svc-now.open i{background:var(--good,#0f9d6b);box-shadow:0 0 0 4px color-mix(in oklab, var(--good,#0f9d6b) 25%, transparent)}
+.svc-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);width:min(760px,100%)}
+.svc-facts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.svc-fact{container-type:inline-size;box-sizing:border-box;padding:var(--sp-4) var(--sp-3);border-radius:var(--r-xl);box-shadow:var(--shadow-1);background:color-mix(in oklab, var(--room) 84%, transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:var(--sp-1)}
+.svc-fact b{font-family:var(--f-head,var(--f-display));font-weight:900;font-stretch:115%;white-space:nowrap;font-size:clamp(18px,11cqi,34px);line-height:1;color:var(--accent);text-transform:uppercase}
+.svc-fact span{font-size:.85rem;line-height:1.4;color:var(--muted);text-wrap:balance}
+.svc-ready b{font-size:clamp(15px,8cqi,19px);color:var(--ink);white-space:normal}
+.svc-ready ul{margin:var(--sp-1) 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px;font-size:.88rem;color:var(--muted)}
+.svc-steps{list-style:none;counter-reset:s;margin:0;padding:0;display:flex;flex-direction:column}
+.svc-steps li{counter-increment:s;position:relative;display:flex;flex-direction:column;gap:2px;padding:0 0 var(--sp-4) 52px;min-height:32px}
+.svc-steps li:last-child{padding-bottom:0}
+.svc-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--accent-fill,var(--accent));color:#fff;font:700 .95rem var(--f-display);z-index:1}
+.svc-steps li:not(:last-child)::after{content:"";position:absolute;left:16px;top:34px;bottom:0;width:2px;background:color-mix(in oklab, var(--ink) 14%, transparent)}
+.svc-steps b{font:600 1rem/1.3 var(--f-display);padding-top:5px}
+.svc-steps span{font-size:.9rem;line-height:1.5;color:var(--muted)}
+.svc-faq{display:flex;flex-direction:column;gap:var(--sp-2)}
+.svc-faq details{border-radius:var(--r-lg);background:color-mix(in oklab, var(--ink) 5%, transparent);padding:0 var(--sp-3)}
+.svc-faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);min-height:46px;font:600 .96rem var(--f-display)}
+.svc-faq summary::-webkit-details-marker{display:none}
+.svc-faq summary::after{content:"";width:7px;height:7px;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform var(--dur-1) var(--ease)}
+.svc-faq details[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
+.svc-faq details p{padding:0 0 var(--sp-3);font-size:.92rem;color:var(--muted)}
+.svc-when{display:flex;flex-wrap:wrap;gap:var(--sp-3)}
+.svc-when label{flex:1 1 150px;display:flex;flex-direction:column;gap:6px;font:600 .85rem var(--f-display);color:var(--muted)}
+.svc-when input{height:46px;border:0;border-radius:var(--r-pill);padding:0 18px;font:16px var(--f-body);color:var(--ink);background:color-mix(in oklab, var(--ink) 7%, transparent);box-shadow:inset 0 0 0 1px color-mix(in oklab, var(--ink) 12%, transparent)}
+.svc-res{display:none;flex-direction:column;align-items:center;gap:var(--sp-3);text-align:center;padding:var(--sp-3);border-radius:var(--r-lg);background:color-mix(in oklab, var(--accent) 12%, transparent)}
+.svc-res.on{display:flex}
+.svc-res p{font-weight:600}
+@media (max-width:700px){.svc-facts,.svc-facts.two{grid-template-columns:minmax(0,1fr)}.svc-fact{flex-direction:row;justify-content:flex-start;text-align:left;gap:var(--sp-3);padding:var(--sp-3)}.svc-fact b{flex:none;min-width:5.2rem;font-size:1.5rem}.svc-ready{flex-direction:column;align-items:flex-start}.svc-ready b{font-size:1.05rem}}
+
+/* Services menu: Room and Break side by side under the top bar's Services button */
+#servicesLink.open{background-color:color-mix(in oklab, var(--accent) 22%, transparent)}
+.svc-menu{position:fixed;z-index:35;box-sizing:border-box;padding:4px;border-radius:var(--r-pill);display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.svc-menu[hidden]{display:none}
+.svc-item{position:relative;min-width:0;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:var(--sp-2);height:40px;padding:0 var(--sp-2);border:0;border-radius:var(--r-pill);cursor:pointer;color:var(--ink);background:transparent;font:600 .9rem var(--f-display);white-space:nowrap;transition:background-color var(--dur-1) var(--ease),transform var(--dur-1) var(--spring)}
+.svc-item:first-child::after{content:"";position:absolute;right:-1px;top:50%;width:1px;height:18px;margin-top:-9px;background:color-mix(in oklab, var(--ink) 18%, transparent);pointer-events:none}
+@media (max-width:700px){.svc-item{height:32px}}
+.svc-item:last-child svg{order:2}   /* Room: icon then word; Break: word then icon, mirrored around the hairline */
+.svc-item svg{width:var(--ic-md);height:var(--ic-md);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.svc-item:hover,.svc-item:focus-visible{background:color-mix(in oklab, var(--accent) 22%, transparent)}
+.svc-item:active{transform:scale(.97)}
+/* Room: the rule and the things to have ready sit on one card */
+.svc-rule{flex-direction:row;align-items:center;gap:var(--sp-5)}
+.svc-rule-big{flex:1 1 0;display:flex;flex-direction:column;gap:var(--sp-1)}
+.svc-rule-big b{font-family:var(--f-head,var(--f-display));font-weight:900;font-stretch:115%;font-size:clamp(2.4rem,7vw,3.4rem);line-height:1;color:var(--accent);text-transform:uppercase}
+.svc-rule-big span{font-size:.92rem;line-height:1.45;color:var(--muted)}
+.svc-rule .svc-ready{flex:1 1 0;padding-left:var(--sp-5);border-left:1px solid color-mix(in oklab, var(--ink) 14%, transparent)}
+.svc-rule .svc-ready h4{margin:0 0 var(--sp-2);font:600 1rem var(--f-display)}
+.svc-rule .svc-ready ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:.92rem;color:var(--muted)}
+.svc-rule .svc-ready li::before{content:"✓";color:var(--accent);font-weight:700;margin-right:8px}
+@media (max-width:700px){.svc-rule{flex-direction:column;align-items:stretch;gap:var(--sp-4)}.svc-rule .svc-ready{padding-left:0;border-left:0;padding-top:var(--sp-4);border-top:1px solid color-mix(in oklab, var(--ink) 14%, transparent)}}
+
+/* Word and Excel choice cards, in the course look (13 December 2026): calm glass with a thin tint, a letter tile, Archivo Black capitals, rows split by hairlines */
+.plan:is(.sw-word,.sw-excel){min-height:0;padding:26px 22px 20px;gap:var(--sp-3);
+  background:linear-gradient(180deg, color-mix(in oklab, var(--c) 20%, transparent), transparent 46%), color-mix(in oklab, var(--room) 84%, transparent)}
+.plan:is(.sw-word,.sw-excel) h3{display:flex;flex-direction:column;align-items:center;gap:var(--sp-3);font-family:var(--f-head);font-weight:900;font-stretch:115%;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(1.5rem,3.4vw,1.9rem)}
+.plan:is(.sw-word,.sw-excel) h3::before{content:"";width:52px;height:52px;border-radius:var(--r-lg);background:var(--c);box-shadow:inset 0 var(--bw) 0 rgb(255 255 255 / .35), 0 6px 16px -6px color-mix(in oklab, var(--c) 70%, transparent);
+  font:900 1.5rem/52px var(--f-head);font-stretch:115%;color:#fff;text-align:center}
+.plan.sw-word h3::before{content:"W"}
+.plan.sw-excel h3::before{content:"X"}
+.plan:is(.sw-word,.sw-excel) .sw-sub{margin:0 0 var(--sp-1);font-size:.9rem}
+.plan:is(.sw-word,.sw-excel) ul{gap:0;border-top:var(--bw) solid color-mix(in oklab, var(--ink) 12%, transparent)}
+.plan:is(.sw-word,.sw-excel) li{padding:var(--sp-3) 0;border-bottom:var(--bw) solid color-mix(in oklab, var(--ink) 12%, transparent);align-items:center}
+.plan:is(.sw-word,.sw-excel) li::before{width:8px;height:8px;translate:none;background:var(--c)}
+.plan:is(.sw-word,.sw-excel) .plan-cta{margin-top:var(--sp-3)}

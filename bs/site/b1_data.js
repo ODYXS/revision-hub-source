@@ -9,7 +9,7 @@ const APPS = {
     emulated: {
       task: 'This Word is emulated in your browser: it is not Microsoft Word, so not every command works. Everything this task needs is there.',
       zone: 'A copy of Word\'s ribbon: click the command you would use. Nothing changes here, and some commands of the real Word are left out.',
-      intro: 'Word is emulated in your browser: not every command of the real Word is available, but everything the questions ask for is.',
+      intro: 'Emulated in your browser: not the real Word, but it has everything the questions need.',
     },
     lead: 'Questions and tasks in a Word that runs in your browser, in the format of the real exam: 35 questions, 1 hour, a score out of 1000.',
     domains: [
@@ -25,7 +25,7 @@ const APPS = {
     emulated: {
       task: 'This Excel is emulated in your browser (Univer, an open-source spreadsheet): it is not Microsoft Excel, so some functions and commands are missing or look different. Everything this task needs is there.',
       zone: 'A copy of Excel\'s ribbon: click the command you would use. Nothing changes here, and some commands of the real Excel are left out.',
-      intro: 'Excel is emulated in your browser: not every function of the real Excel is available, but everything the questions ask for is.',
+      intro: 'Emulated in your browser: not the real Excel, but it has everything the questions need.',
     },
     lead: 'Questions and tasks in an Excel that runs in your browser, in the format of the real exam: 35 questions, 1 hour, a score out of 1000.',
     domains: [

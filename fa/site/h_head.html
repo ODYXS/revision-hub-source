@@ -5,11 +5,12 @@
    study surfaces, debits in blue ink, credits in sepia ink, totals under a double rule. */
 html.rh{--r:var(--r-lg)}
 html.rh[data-mood="night"]{
-  --paper:var(--room); --sheet:#181b28; --rule:rgba(255,255,255,.1); --rule-strong:rgba(255,255,255,.22); --line:var(--rule);
+  --paper:var(--room); --sheet:#181b28; --card:rgba(12,15,26,.82); --rule:rgba(255,255,255,.1);   /* Night: the cards sit on the bright dither, so they are dark and nearly opaque */
+  --rule-strong:rgba(255,255,255,.22); --line:var(--rule);
   --accent:#3fcf96; --accent-ink:#06140d; --accent-soft:rgba(63,207,150,.14); --accent-fill:#0b7d55;
   --dr:#8ab8f5; --dr-soft:rgba(138,184,245,.13); --cr:#eab06a; --cr-soft:rgba(234,176,106,.13);
   --good:#5ad394; --good-soft:rgba(90,211,148,.14); --bad:#ff8a80; --bad-soft:rgba(255,138,128,.14);
-  --glow:rgba(15,157,107,.3); --tint:40%;
+  --glow:rgba(15,157,107,.3); --tint:20%;
   --shadow:var(--card-shadow)}
 html.rh[data-mood="day"]{
   --paper:var(--room); --sheet:#f6f7fa; --rule:rgba(16,21,42,.1); --rule-strong:rgba(16,21,42,.24); --line:var(--rule);
@@ -557,6 +558,57 @@ main#app{min-height:62vh}
 /* the picker list scrolls inside rounded corners: the scrollbar track stops short of them, like the case sheet */
 .fxcb-list::-webkit-scrollbar-track{margin:14px 0}
 .fxcb-list{scrollbar-gutter:stable}
+
+/* Night: readable text on the cards (the dither behind is bright) */
+html.rh[data-mood="night"] :is(.mcq-intro p,.mcq-label,.lsec p,.lsec li,.lhead p){color:color-mix(in oklab, var(--ink) 82%, transparent)}
+html.rh .mcq-intro .fact{-webkit-backdrop-filter:none;backdrop-filter:none;background:none;box-shadow:none}
+html.rh[data-mood="night"] .mcq-intro .fact b{color:#7be3b8}
+html.rh[data-mood="night"] .mcq-intro .fact span{color:color-mix(in oklab, var(--ink) 72%, transparent)}
+html.rh[data-mood="night"] .mcq-len{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--rule)}
+html.rh[data-mood="night"] .chapbtn{background-color:var(--card)}
+html.rh[data-mood="night"] .lquote,html.rh[data-mood="night"] .example{background:rgba(255,255,255,.06)}
+html.rh[data-mood="night"] .progress .btn{background:rgba(12,15,26,.7);color:var(--ink)}
+html.rh[data-mood="night"] .rh-hero .btn:not(.primary){background:rgba(255,255,255,.1);color:var(--ink)}
+.mcq-len.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mcq-len>div{display:flex;flex-direction:column;align-items:center;gap:0;padding:5px 6px;border-radius:var(--r-md);color:var(--ink)}
+.mcq-rules{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mcq-len.mcq-lens{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:700px){.mcq-len.mcq-lens{grid-template-columns:repeat(2,minmax(0,1fr))}}
+main.wrap{width:100%;box-sizing:border-box}   /* a narrow page (the Exercises starter) must not shrink the whole column */
+/* (13 December 2026) the timer pill of the exams (as Macroeconomics), where Ask AI sits; Ask AI is hidden while it shows */
+.exam-timer{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:45;display:inline-flex;align-items:center;gap:var(--sp-2);box-sizing:border-box;height:48.6px;min-height:0;padding:0 18px 0 14px;margin:0;line-height:1;border-radius:var(--r-pill);color:var(--ink);font-family:var(--f-display);font-weight:600;font-variant-numeric:tabular-nums}
+.exam-timer b{font-weight:600;font-size:.92rem;line-height:1;letter-spacing:0}
+.exam-timer svg{width:var(--ic-md);height:var(--ic-md);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.exam-timer.low{color:var(--bad)}
+.exam-timer .mn{display:none}
+.exam-timer .xt-ring{display:none}
+@media (max-width:600px){.exam-timer{width:48.6px;padding:0;justify-content:center}.exam-timer .hm,.exam-timer .sec,.exam-timer>svg:not(.xt-ring){display:none}.exam-timer .mn{display:inline}.exam-timer b{font-size:.8rem}
+  .exam-timer .xt-ring{display:block;position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}
+  .exam-timer .xt-track{fill:none;stroke:var(--hair);stroke-width:3}.exam-timer .xt-fill{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+  .exam-timer.low .xt-fill{stroke:var(--bad)}}
+body:has(.rh-timer) .ask-fab,body:has(.rh-timer) .ask-panel{display:none!important}
+/* the case sheet, the questions and the answer cards sit on frosted glass: the picture behind never runs through the text */
+.sheet,.mq,.fx-sheet,.fx-card{-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6)}
+/* on a phone the tab bar is as wide as the bar above it, its four tabs sharing the width (a wider screen keeps it compact, as the other courses) */
+@media (max-width:700px) and (min-height:501px){html.rh .top .tabs.dock{align-self:stretch;max-width:none}html.rh .top .tabs .tab{flex:1 1 auto;text-align:center}}
+/* the Listen bar and the chapter arrows: a firmer glass over the picture, and the unchosen Man / Woman readable */
+html.rh .vbar,html.rh .chapslide .dock{background:color-mix(in oklab, var(--room) 72%, transparent)}
+html.rh .vbar .seg button:not([aria-checked="true"]),html.rh .vbar .voice-seg button:not([aria-checked="true"]){color:color-mix(in oklab, var(--ink) 80%, transparent)}
+/* the foot's pills (Updates, Legal information, copyright) over the picture */
+html.rh .rh-foot .pill.lg,html.rh .rh-foot .rh-copy{background:color-mix(in oklab, var(--room) 72%, transparent)}
+/* Spot the error: its header and its round sit on glass, nothing bare over the picture */
+.spothead,.spothost .runner{background:var(--card);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);border-radius:var(--r-lg);box-shadow:var(--card-shadow);padding:16px 18px}
+.spothead p{margin:0}
+.spothost .runner>.sheet{background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule)}
+html.rh .mq-count{font-family:var(--f-display);font-weight:500;white-space:nowrap;font-size:.84rem}   /* the count stays on one line in the foot */
+/* the sticky score strip and the Case sheet / Answer sheet switch: glass pills over the picture, not solid bands */
+html.rh .fx-score{background:var(--card);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);box-shadow:var(--card-shadow);border:0;border-radius:var(--r-lg);margin:0;padding:10px 16px}
+html.rh .fx-switch{border:0;border-radius:var(--r-pill);padding:5px;box-shadow:var(--card-shadow);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6)}
+html.rh .fx-sw[aria-pressed="false"]{color:color-mix(in oklab, var(--ink) 82%, transparent)}
+/* the case's top bar sits on glass (the dither is behind it); the facts of the starter stay on one line where they fit */
+.fx-bar{padding:5px;border-radius:var(--r-pill);background:var(--card);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);box-shadow:var(--card-shadow)}
+.fx-switch{background:var(--card)!important}
+@media (max-width:480px){.mcq-intro .facts{gap:var(--sp-1) var(--sp-3)}.mcq-intro .fact b{font-size:.92rem}.mcq-intro .fact span{font-size:.74rem}}
 </style>
 
 <header class="top">
@@ -568,9 +620,8 @@ main#app{min-height:62vh}
   <nav class="tabs dock lg" role="tablist" id="tabs" aria-label="Sections">
     <button class="tab" role="tab" data-view="home">Overview</button>
     <button class="tab" role="tab" data-view="learn">Learn</button>
-    <button class="tab" role="tab" data-view="full">Full cases</button>
-    <button class="tab" role="tab" data-view="spot">Spot the error</button>
-    <button class="tab" role="tab" data-view="mcq">MCQ</button>
+    <button class="tab" role="tab" data-view="exercises">Exercises</button>
+    <button class="tab" role="tab" data-view="exam">Exam</button>
   </nav>
 </header>
 <main class="wrap" id="app"></main>

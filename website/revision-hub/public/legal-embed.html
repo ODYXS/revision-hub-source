@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en" class="rh">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Legal information</title>
+<style data-base>
+/* Revision Hub shared base: tokens, liquid glass, pills, docks, Night/Day control, focus and motion.
+   Inlined into every page by build_site.py. Only pages with <html class="rh"> take the new look;
+   the others keep their own styles until they are migrated.
+   The colours that glide between Night and Day are registered under private names (--rh-*), so a page that is not
+   migrated yet never picks up their values; html.rh maps them onto the public tokens (--room, --ink, ...). */
+@property --rh-room{syntax:'<color>';inherits:true;initial-value:#0a0d1a}
+@property --rh-ink{syntax:'<color>';inherits:true;initial-value:#f1f3fb}
+@property --rh-muted{syntax:'<color>';inherits:true;initial-value:#a3abc6}
+@property --rh-glass{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.08)}
+@property --rh-glass-hi{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.15)}
+@property --rh-edge{syntax:'<color>';inherits:true;initial-value:rgba(255,255,255,.34)}
+@property --hue{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --rh-accent{syntax:'<color>';inherits:true;initial-value:#0f9d6b}
+
+/* page transitions (base.js go / arrival), the movement of the hub's Review & Contact.
+   Leaving a course page: its content lifts away and fades. Arriving on one: the header, then the blocks of the first
+   view, then the footer rise in a cascade. */
+@keyframes rh-rise{from{opacity:0;translate:0 26px;scale:.97}}
+html.rh-arrive .top{animation:rh-rise .9s var(--spring) both}
+html.rh-arrive #app>.view>*{animation:rh-rise 1s var(--spring) both}
+html.rh-arrive #app>.view>:nth-child(1){animation-delay:.12s} html.rh-arrive #app>.view>:nth-child(2){animation-delay:.19s}
+html.rh-arrive #app>.view>:nth-child(3){animation-delay:.26s} html.rh-arrive #app>.view>:nth-child(n+4){animation-delay:.33s}
+html.rh-arrive .rh-foot{animation:rh-rise 1s var(--spring) .4s both}
+html.rh-leave :is(.top,#app,.rh-foot,.ask-fab){opacity:0;pointer-events:none;transition:opacity .38s var(--ease),translate .5s var(--ease)}
+/* the page's picture (the dither canvas, a direct child of the body) leaves and arrives with the content, so it never cuts or pops */
+@keyframes rh-bg-in{from{opacity:0}}
+html.rh-leave body>canvas[aria-hidden]{opacity:0!important;transition:opacity .42s var(--ease)}
+html.rh-arrive body>canvas[aria-hidden]{animation:rh-bg-in 1.1s var(--ease) both}
+/* the hub <-> course change (base.js, softSwitch): one soft cross-fade of the two pages, so the first picture of the new page does not cut in */
+@keyframes rh-soft-out{to{opacity:0}}
+@keyframes rh-soft-in{from{opacity:0}}
+html.rh-vt-soft::view-transition-group(root){animation-duration:.6s}
+html.rh-vt-soft::view-transition-image-pair(root){animation:none}
+html.rh-vt-soft::view-transition-old(root){animation:rh-soft-out .6s cubic-bezier(.4,0,.2,1) both}
+html.rh-vt-soft::view-transition-new(root){animation:rh-soft-in .6s cubic-bezier(.4,0,.2,1) both}
+html.rh-leave .top{translate:0 -36px} html.rh-leave :is(#app,.rh-foot){translate:0 -18px;transition-delay:.04s}
+/* English / French where the browser has no morph (Firefox; the morph is below): no movement. One layer over everything
+   slowly blurs the page into a frost of the room colour;
+   the page reloads in the new language under it, the blur holds until the new page is drawn (.rh-lang-go), then clears.
+   The frost is deep (70%): under a light veil the blurred titles still showed as dark shapes, which jumped when the
+   language changed (one line in English, two in French); at 70% they fade into the frost */
+@keyframes rh-blur-out{
+  from{-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);background-color:transparent}
+  to{-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);background-color:var(--rh-veil)}}
+@keyframes rh-blur-in{
+  from{-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);background-color:var(--rh-veil)}
+  to{-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);background-color:transparent}}
+html:is(.rh-lang-out,.rh-lang-in)::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;
+  --rh-veil:color-mix(in oklab, var(--room, #888) 70%, transparent)}
+html.rh-lang-out::after{animation:rh-blur-out .65s cubic-bezier(.45,0,.3,1) both}
+html.rh-lang-in::after{animation:rh-blur-in 1.1s cubic-bezier(.25,.1,.25,1) both;animation-play-state:paused}
+html.rh-lang-in.rh-lang-go::after{animation-play-state:running}
+/* English / French as a morph, where the browser carries a view transition across the reload (base.js names each text
+   box and each glass bar on both pages). The page blurs as it changes, as the frost did before, and its pictures (the
+   WebGL cards) swap at the blurriest moment, so no ghost shows. Each box glides from its old shape to its new one while
+   its words soften, melt into the new ones at their blurriest, and the new ones sharpen as the box settles. A glass bar
+   or pill (rh-vt-box) stretches to its new shape; plain text (rh-vt-txt, rh-vt-mid) keeps its letters, left or centred;
+   words that are the same in both languages (rh-vt-same, the hub's title) stay whole: they soften and sharpen with the
+   rest of the page, without fading. */
+::view-transition-group(*){animation-duration:1s;animation-timing-function:cubic-bezier(.78,0,.22,1)}   /* the box changes size mostly while its words cross-fade (30% to 70%), so it does not stretch to the new words' width before they show */
+::view-transition-image-pair(root){animation:rh-vt-frost 1s cubic-bezier(.45,0,.2,1) both}
+::view-transition-old(root){animation:rh-vt-swap-out 1s linear both}
+::view-transition-new(root){animation:rh-vt-swap-in 1s linear both}
+::view-transition-old(*){animation:rh-vt-melt-out 1s linear both, rh-vt-frost 1s cubic-bezier(.45,0,.2,1) both}   /* the words fade on their own clock; the blur runs the page's own curve, so every part clears together */
+::view-transition-new(*){animation:rh-vt-melt-in 1s linear both, rh-vt-frost 1s cubic-bezier(.45,0,.2,1) both}
+::view-transition-old(.rh-vt-same){animation:none;opacity:0}
+::view-transition-new(.rh-vt-same){animation:rh-vt-frost 1s cubic-bezier(.45,0,.2,1) both}
+::view-transition-old(.rh-vt-box){animation-name:rh-vt-box-out, rh-vt-frost}
+::view-transition-new(.rh-vt-box){animation-name:rh-vt-box-in, rh-vt-frost}
+::view-transition-old(.rh-vt-box),::view-transition-new(.rh-vt-box){block-size:100%}
+::view-transition-old(.rh-vt-txt),::view-transition-new(.rh-vt-txt){block-size:100%;object-fit:none;object-position:left center}
+::view-transition-old(.rh-vt-mid),::view-transition-new(.rh-vt-mid){block-size:100%;object-fit:none;object-position:center}
+/* Chrome does not blur the picture of an element that has a backdrop-filter in it: the glass bars and pills, their icons and thumbs stayed sharp while
+   their words blurred. So for the morph, on the page that leaves (rh-lang-swap, set in pageswap) and the page that arrives (rh-lang-vt), every
+   backdrop-filter is off: the pictures are plain, the blur takes them all, and the frost of the room behind is what the page's own blur shows. */
+html:is(.rh-lang-swap,.rh-lang-vt) *,html:is(.rh-lang-swap,.rh-lang-vt) *::before,html:is(.rh-lang-swap,.rh-lang-vt) *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@keyframes rh-vt-frost{50%{filter:blur(20px)}}   /* every picture reaches the same 20px at the half: the page, each text box and each glass bar, none stays sharper than the rest */
+@keyframes rh-vt-swap-out{0%,35%{opacity:1}65%,100%{opacity:0}}
+@keyframes rh-vt-swap-in{0%,35%{opacity:0}65%,100%{opacity:1}}
+@keyframes rh-vt-melt-out{25%{opacity:1}75%,100%{opacity:0}}
+@keyframes rh-vt-melt-in{0%,25%{opacity:0}75%,100%{opacity:1}}
+@keyframes rh-vt-box-out{0%,30%{opacity:1}70%,100%{opacity:0}}
+@keyframes rh-vt-box-in{0%,30%{opacity:0}70%,100%{opacity:1}}
+
+html.rh{
+  --f-display:'Geist','Segoe UI',system-ui,sans-serif;
+  --f-body:var(--f-display);   /* one typeface for the whole site: the hierarchy comes from weight, size, tracking and line height */
+  --f-mono:var(--f-display);   /* figures line up with tabular numerals, not a second face */
+  --w-light:300;--w-regular:400;--w-medium:500;--w-semibold:600;--w-bold:700;
+  /* the design system: every page takes its corner radii, borders, spacing, motion and icon sizes from this one scale */
+  --r-xs:6px;--r-sm:10px;--r-md:14px;--r-lg:20px;--r-xl:28px;--r-pill:999px;   /* corner radii: small chips, controls, inner panels, cards, large cards, pills */
+  --bw:1px;--bw-strong:2px;--bw-rim:1.2px;                                      /* hairline, strong line, the glass rim */
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;        /* spacing: the gaps between things */
+  --dur-1:.2s;--dur-2:.4s;--dur-3:.7s;--dur-4:1.1s;                              /* motion: a hover, a state change, a view moving, a scene */
+  --ic-sm:14px;--ic-md:18px;--ic-lg:20px;                                         /* icons */
+  --shadow-1:0 1px 2px rgb(var(--sh) / .14), 0 4px 12px -6px rgb(var(--sh) / .2);   /* soft shadows: a control, a floating bar, a panel */
+  --shadow-2:0 2px 4px rgb(var(--sh) / .1), 0 10px 26px -14px rgb(var(--sh) / .38);
+  --shadow-3:0 4px 8px rgb(var(--sh) / .1), 0 18px 40px -18px rgb(var(--sh) / .5);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --spring:cubic-bezier(.34,1.32,.64,1);
+  --soft-spring:cubic-bezier(.3,1.2,.55,1);
+  --glide:cubic-bezier(.65,0,.35,1);
+  --iris:#ffb3e1, #9fe8ff, #c4ffb0, #ffe9a3, #cdb4ff, #ffb3e1;
+  --rh-accent:#0f9d6b;
+  --room:var(--rh-room);--ink:var(--rh-ink);--muted:var(--rh-muted);--glass:var(--rh-glass);--glass-hi:var(--rh-glass-hi);--edge:var(--rh-edge);--accent:var(--rh-accent);
+  --accent-fill:color-mix(in oklab, var(--accent) 72%, #000);   /* filled buttons: white text keeps 4.5:1 */
+  background:var(--room);
+  transition:--rh-room .7s var(--ease),--rh-ink .7s var(--ease),--rh-muted .7s var(--ease),--rh-glass .7s var(--ease),--rh-glass-hi .7s var(--ease),--rh-edge .7s var(--ease),--rh-accent .8s var(--ease);
+}
+html.rh[data-mood="night"]{--sh:0 0 0;--rh-room:#0a0d1a;--rh-ink:#f1f3fb;--rh-muted:#a3abc6;--rh-glass:rgba(255,255,255,.08);--rh-glass-hi:rgba(255,255,255,.15);--rh-edge:rgba(255,255,255,.34);
+  --solid:#161a28;--hair:rgba(255,255,255,.12);--card:rgba(255,255,255,.055);
+  --card-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 0 0 1px rgba(255,255,255,.07), 0 14px 32px -20px rgba(0,0,0,.8);color-scheme:dark}
+html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-muted:#4f5873;--rh-glass:rgba(255,255,255,.5);--rh-glass-hi:rgba(255,255,255,.75);--rh-edge:rgba(255,255,255,.95);
+  --solid:#f7f8fb;--hair:rgba(16,21,42,.12);--card:rgba(255,255,255,.62);
+  --card-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 1px rgba(16,21,42,.07), 0 14px 32px -20px rgba(16,21,42,.3);color-scheme:light}
+:where(.rh) *,:where(.rh) *::before,:where(.rh) *::after{box-sizing:border-box}
+:where(.rh) body{margin:0;background:var(--room);color:var(--ink);font-family:var(--f-body);font-weight:var(--w-regular);font-size:16px;line-height:1.55;font-variant-numeric:tabular-nums}
+:where(.rh) :focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
+:where(.rh) .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* floating liquid glass, about 70% frost and 30% refraction: a deep blur keeps what is written on it easy to read, a faint lens
+   bends the light behind it (where the browser lets a page do that, .refract), and the edge catches the light three ways: a
+   bright line along the top, a softer reflection along the bottom and a glow just inside the rim */
+:where(.rh) .lg{position:relative;isolation:isolate;background:var(--glass);
+  background-image:linear-gradient(155deg, rgb(255 255 255 / .14), rgb(255 255 255 / 0) 42%);
+  box-shadow:inset 0 var(--bw) 0 var(--edge), inset 0 -1px 1px color-mix(in oklab, var(--edge) 35%, transparent),
+    inset 0 0 14px -5px color-mix(in oklab, var(--edge) 50%, transparent), var(--shadow-2);
+  -webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6)}
+:where(.rh.refract) .lg{backdrop-filter:url(#lgf) blur(12px) saturate(1.6)}
+:where(.rh) .lg::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:var(--bw-rim);pointer-events:none;z-index:2;
+  background:conic-gradient(from var(--hue), rgba(255,255,255,.85), rgba(255,255,255,.12) 25%, rgba(255,255,255,.55) 50%, rgba(255,255,255,.1) 75%, rgba(255,255,255,.85));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.75;
+  transition:opacity var(--dur-2) var(--ease), filter var(--dur-2) var(--ease)}
+/* iridescent rim: primary navigation actions only */
+:where(.rh) .irid::before{background:conic-gradient(from var(--hue), var(--iris));opacity:.95;animation:rh-spin 9s linear infinite}
+:where(.rh) .irid::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;opacity:.3;mix-blend-mode:overlay;
+  background:conic-gradient(from var(--hue) at 35% 30%, #ff9fd8, #8fe3ff, #b9ffa8, #ffe39a, #c6a8ff, #ff9fd8);animation:rh-spin 9s linear infinite reverse;
+  transition:opacity var(--dur-2) var(--ease)}
+@keyframes rh-spin{to{--hue:360deg}}
+
+/* pills: on hover the glass lifts and brightens, a sheen sweeps across once, the rim turns iridescent
+   and a soft glow in the course colour gathers underneath */
+:where(.rh) :is(a,button).pill{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:46px;padding:10px 22px;border:0;border-radius:var(--r-pill);cursor:pointer;color:var(--ink);
+  text-decoration:none;font-family:var(--f-display);font-weight:600;font-size:.96rem;letter-spacing:-.01em;
+  background-color:var(--glass);background-image:linear-gradient(105deg, transparent 38%, rgba(255,255,255,.3) 50%, transparent 62%);
+  background-size:280% 100%;background-position:115% 0;background-repeat:no-repeat;
+  transition:transform var(--dur-3) var(--soft-spring), background-color var(--dur-3) var(--ease), background-position var(--dur-4) var(--ease), box-shadow var(--dur-3) var(--ease)}
+:where(.rh) :is(a,button).pill>*{position:relative;z-index:3}
+:where(.rh) :is(a,button).pill:hover{transform:translateY(-2px) scale(1.03);background-color:var(--glass-hi);background-position:-15% 0;
+  box-shadow:inset 0 1px 0 var(--edge), 0 14px 34px -16px rgba(0,0,0,.5), 0 8px 26px -10px color-mix(in oklab, var(--accent) 60%, transparent)}
+:where(.rh) :is(a,button).pill:hover::before{opacity:1;filter:saturate(1.7) brightness(1.15)}
+:where(.rh) .irid:hover::after{opacity:.45}
+:where(.rh) :is(a,button).pill:not(.irid)::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:var(--bw-rim);pointer-events:none;z-index:2;opacity:0;
+  background:conic-gradient(from var(--hue), var(--iris));transition:opacity var(--dur-3) var(--ease);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+/* the rim only turns while it shows: a page at rest runs no animation */
+:where(.rh) :is(a,button).pill:not(.irid):hover::after{opacity:1;animation:rh-spin 6s linear infinite}
+:where(.rh) :is(a,button).pill:active{transform:translateY(0) scale(.97);transition-duration:var(--dur-1)}
+:where(.rh) :is(a,button).pill svg{width:var(--ic-md);height:var(--ic-md);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* dock: a glass capsule of arrows, dots or tabs, with the course bubble under the active item */
+:where(.rh) .dock{display:flex;align-items:center;gap:var(--sp-1);padding:5px;border-radius:var(--r-pill)}
+/* a dock that scrolls sideways fades at the edge that has more to show */
+:where(.rh) [data-fade~="l"]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px);mask-image:linear-gradient(90deg,transparent,#000 36px)}
+:where(.rh) [data-fade~="r"]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+:where(.rh) [data-fade="l r"]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
+:where(.rh) .dock-bubble{position:absolute;left:0;bottom:4px;width:26px;height:6px;margin-left:-13px;border-radius:var(--r-pill);pointer-events:none;z-index:1;will-change:transform;
+  background:linear-gradient(90deg, var(--c1,var(--accent)), var(--c2,color-mix(in oklab, var(--accent) 55%, #fff)));
+  box-shadow:0 0 14px -1px var(--c1,var(--accent)), 0 0 4px var(--c2,#fff), inset 0 1px 1px rgba(255,255,255,.7), inset 0 -1px 2px rgba(0,0,0,.15)}
+
+/* Night/Day segmented control: the ink thumb slides under the chosen mood */
+:where(.rh) .seg[role="radiogroup"]{position:relative;box-shadow:none;display:grid;grid-template-columns:1fr 1fr;flex-wrap:nowrap;gap:0;padding:0;border:0;border-radius:var(--r-pill);background:none}
+:where(.rh) .seg[role="radiogroup"] .thumb{position:absolute;inset:0 auto 0 0;width:50%;border-radius:var(--r-pill);background:var(--ink);transition:transform var(--dur-3) var(--ease)}
+:where(.rh) .seg[role="radiogroup"]:is(.is-day,.is-2) .thumb{transform:translateX(100%)}
+:where(.rh) .seg.mode{touch-action:pan-y}   /* Night / Day: its thumb can be slid sideways (base.js) */
+:where(.rh) .seg.mode.sliding{cursor:grabbing}
+:where(.rh) .seg.mode.sliding .thumb{transition:none}
+:where(.rh) .seg.mode .thumb{transform-origin:0 50%;transition:transform var(--dur-3) var(--soft-spring), scale var(--dur-2) var(--ease)}   /* it settles with a small overshoot */
+:where(.rh) .seg.mode.is-day .thumb{transform-origin:200% 50%}   /* the squeeze keeps the thumb's own side: 200% is where the day thumb ends */
+:where(.rh) .seg.mode.press .thumb{scale:1.08 1}
+/* English / French: the full names, or EN / FR where room is short */
+:where(.rh) .seg.lang .ln-s{display:none}
+@media (max-width:600px){:where(.rh) .seg.lang .ln-l{display:none}:where(.rh) .seg.lang .ln-s{display:inline}}
+:where(.rh) .seg[role="radiogroup"] button{position:relative;z-index:3;border:0;background:transparent;border-radius:var(--r-pill);padding:7px 14px;font-family:var(--f-display);font-weight:600;font-size:.88rem;cursor:pointer;
+  color:var(--muted);display:flex;align-items:center;justify-content:center;gap:var(--sp-2);transition:color var(--dur-3) var(--ease)}
+:where(.rh) .seg[role="radiogroup"] button[aria-checked="true"]{color:var(--room)}
+:where(.rh) .seg[role="radiogroup"] svg{width:var(--ic-sm);height:var(--ic-sm);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* course shell: one sticky header (the sites measure .top) holding the glass top bar and the tabs dock */
+:where(.rh) .top{position:sticky;top:0;z-index:20;display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);
+  padding:max(10px,calc(env(safe-area-inset-top,0px) + 6px)) 0 6px;pointer-events:none}
+:where(.rh) .top>*{pointer-events:auto}
+/* (9 December 2026) nothing shows under the fixed top chrome on course pages: the band and both pills are solid room colour
+   (the glass rim and shadow stay). The hub has no .top, so it keeps its own glass. */
+html.rh .top{background:none}
+html.rh .top::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(100vw,calc(100% + 64px));background:var(--room);pointer-events:none}   /* the band runs edge to edge, in one piece (no seam where a shadow would meet the box) */
+html.rh .top .rh-top,html.rh .top .tabs.dock{background:var(--room)}
+/* (10 December 2026) no hard cut where the page slides under the header: a soft blur and fade of the room colour below the band */
+html.rh .top::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:min(100vw,calc(100% + 64px));top:100%;height:26px;pointer-events:none;z-index:-1;
+  background:linear-gradient(to bottom, var(--room), color-mix(in oklab, var(--room) 0%, transparent));
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+  -webkit-mask-image:linear-gradient(to bottom,#000 15%,transparent);mask-image:linear-gradient(to bottom,#000 15%,transparent)}   /* z-index -1: the dock's shadow draws over it, so the veil does not cut the shadow with a straight edge */
+/* the top bar is as high as Ask AI and the cookie dot (48.6 px): the three line up on one row */
+html.rh{--bar-h:48.6px}
+:where(.rh) .rh-top{display:flex;align-items:center;gap:var(--sp-3);width:100%;max-width:1060px;height:var(--bar-h);padding:0 5px;border-radius:var(--r-pill)}
+:where(.rh) .rh-top>*{position:relative;z-index:3}
+:where(.rh) .rh-top .pill{min-height:40px;padding:8px 15px;font-size:.9rem}
+:where(.rh) .rh-brand{flex:1;min-width:0;display:flex;align-items:baseline;gap:var(--sp-3);white-space:nowrap;overflow:hidden}
+:where(.rh) .rh-brand b{font-family:var(--f-display);font-weight:600;letter-spacing:-.025em;font-size:1.06rem;overflow:hidden;text-overflow:ellipsis}
+:where(.rh) .rh-brand span{color:var(--muted);font-size:.88rem}
+:where(.rh) .rh-acts{display:flex;align-items:center;gap:var(--sp-2);flex:none}
+/* full screen (base.js mountFullscreenControl): a glass round button, as tall as the top bar's pills */
+:where(.rh) .rh-full{position:relative;flex:none;display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:var(--r-pill);cursor:pointer;color:var(--muted);
+  background:transparent;margin-right:var(--sp-2);transition:background-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease),transform var(--dur-1) var(--spring)}
+/* a hairline then divides it from the switches, as the hub's top bar divides its controls */
+:where(.rh) .rh-full::after{content:"";position:absolute;right:calc(var(--sp-2) / -2 - 1px);top:50%;width:1px;height:18px;margin-top:-9px;background:color-mix(in oklab, var(--ink) 18%, transparent);pointer-events:none}
+:where(.rh) .rh-full:hover{color:var(--ink);background:color-mix(in oklab, var(--ink) 8%, transparent)}
+:where(.rh) .rh-full:active{transform:scale(.92)}
+:where(.rh) .rh-full:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
+:where(.rh) .rh-full svg{width:var(--ic-lg);height:var(--ic-lg);fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+:where(.rh) .theme-host{display:contents}
+:where(.rh) .tabs.dock{max-width:100%;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+:where(.rh) .tabs.dock::-webkit-scrollbar{display:none}
+:where(.rh) .tabs .tab{position:relative;z-index:3;flex:0 0 auto;border:0;background:transparent;border-radius:var(--r-pill);padding:8px 14px 12px;cursor:pointer;color:var(--muted);
+  font-family:var(--f-display);font-weight:600;font-size:.92rem;letter-spacing:-.01em;transition:color var(--dur-2) var(--ease), background-color var(--dur-2) var(--ease)}
+:where(.rh) .tabs .tab:hover{color:var(--ink);background:color-mix(in oklab, var(--ink) 6%, transparent)}
+:where(.rh) .tabs .tab[aria-selected="true"]{color:var(--ink)}
+/* a tab moved into view (keyboard focus, RH.shell) stops clear of the 36 px edge fade */
+:where(.rh) .tabs.dock{scroll-padding-inline:40px}
+/* the tabs dock scrolls sideways on phones: its rim is a shadow ring, which stays put (a ::before ring would scroll away with the tabs) */
+:where(.rh) .tabs.dock::before{content:none}
+:where(.rh) .tabs.dock{box-shadow:inset 0 1px 0 var(--edge), inset 0 0 0 1.2px color-mix(in oklab, var(--edge) 42%, transparent), 0 10px 30px -14px rgba(0,0,0,.45)}
+@media (max-width:820px){:where(.rh) .rh-brand span{display:none}}
+/* first load: a veil of the room's colour until the fonts and the layout are in (base.js), then one fade */
+html.rh-veil::before,html.rh-unveil::before{content:"";position:fixed;inset:0;z-index:2147482000;background:var(--room);pointer-events:none}
+html.rh-unveil::before{opacity:0;transition:opacity var(--dur-2) var(--ease)}
+/* custom scrollbar (9 December 2026): a glass pill on every page and panel, in Chromium, Edge and Safari (::-webkit-scrollbar).
+   The thumb is 6 px wide at rest, 10 px under the pointer (the border shrinks). Firefox keeps its own thin bar.
+   Rules that set scrollbar-width (the tabs, hub's cards) still win: they are more specific. */
+html.rh::-webkit-scrollbar,html.rh *::-webkit-scrollbar{width:12px;height:12px;background:transparent}
+html.rh::-webkit-scrollbar-track,html.rh *::-webkit-scrollbar-track{background:transparent}
+html.rh::-webkit-scrollbar-corner,html.rh *::-webkit-scrollbar-corner{background:transparent}
+html.rh::-webkit-scrollbar-button,html.rh *::-webkit-scrollbar-button{display:none;width:0;height:0}   /* no arrows: the glass thumb alone (the case sheet showed Windows' arrows) */
+html.rh::-webkit-scrollbar-thumb,html.rh *::-webkit-scrollbar-thumb{background:color-mix(in oklab, var(--ink) 13%, transparent);
+  border:2px solid transparent;background-clip:padding-box;border-radius:var(--r-pill);
+  box-shadow:inset 0 1px 0 color-mix(in oklab, var(--edge) 70%, transparent), inset 0 -1px 0 color-mix(in oklab, var(--edge) 35%, transparent);transition:background-color var(--dur-3) var(--ease)}
+html.rh::-webkit-scrollbar-thumb:hover,html.rh *::-webkit-scrollbar-thumb:hover,html.rh::-webkit-scrollbar-thumb:active,html.rh *::-webkit-scrollbar-thumb:active{background:color-mix(in oklab, var(--ink) 27%, transparent)}
+/* Firefox ignores ::-webkit-scrollbar: a thin glass-coloured bar there (9 December 2026). Chromium keeps the rules above
+   (scrollbar-width would override them there). */
+@supports (-moz-appearance:none){
+  html.rh,html.rh *{scrollbar-width:thin;scrollbar-color:color-mix(in oklab, var(--ink) 13%, transparent) transparent}
+}
+/* the page's own bar is replaced by the glass thumb below (base.js, html.rh-sb); scrolling panels keep theirs */
+html.rh-sb{scrollbar-width:none}
+html.rh-sb::-webkit-scrollbar{width:0;height:0;display:none}
+.rh-sb-track{position:fixed;top:0;right:0;bottom:0;width:16px;z-index:50;touch-action:none}
+.rh-sb-track[hidden]{display:none}
+.rh-sb-thumb{position:absolute;top:0;right:3px;width:6px;min-height:44px;border-radius:var(--r-pill);cursor:pointer;
+  background:color-mix(in oklab, var(--ink) 14%, transparent);box-shadow:inset 0 1px 0 var(--edge), inset 0 0 0 1px var(--hair);
+  transition:width var(--dur-3) var(--ease), background-color var(--dur-3) var(--ease)}
+.rh-sb-track:hover .rh-sb-thumb,.rh-sb-thumb.rh-sb-drag{width:10px;background:color-mix(in oklab, var(--ink) 28%, transparent)}
+/* a change of page (base.js glide): the thumb's size and place glide over the new page length */
+.rh-sb-track.rh-sb-glide .rh-sb-thumb{transition:transform var(--dur-3) var(--ease), height var(--dur-3) var(--ease), width var(--dur-3) var(--ease), background-color var(--dur-3) var(--ease)}
+@media (prefers-reduced-motion:reduce){.rh-sb-thumb,.rh-sb-track.rh-sb-glide .rh-sb-thumb{transition:none}}
+/* short screens (a phone turned sideways): the top bar and the tabs share one row, so the page keeps its height */
+@media (max-height:500px){
+  :where(.rh) .top{flex-direction:row;justify-content:center;gap:var(--sp-2);max-width:1060px;margin-inline:auto;padding:max(6px,env(safe-area-inset-top,0px)) 0 4px}
+  :where(.rh) .rh-top{width:auto;max-width:56%;flex:0 1 auto;padding:4px}
+  :where(.rh) .rh-top .pill{min-height:36px;padding:6px 11px}
+  :where(.rh) .rh-top .rh-t,:where(.rh) .rh-top .sb-t,:where(.rh) .rh-top .seg-t,:where(.rh) .rh-brand span{display:none}
+  :where(.rh) .rh-top .seg[role="radiogroup"] button{padding:6px 10px}
+  :where(.rh) .tabs.dock{flex:0 1 auto;min-width:0;padding:4px}
+  :where(.rh) .tabs .tab{padding:7px 12px 11px;line-height:1.3}
+}
+/* phones (asked 10 December 2026): the top bar, the tabs dock and the quiz foot are all --bar-h high, like the two round buttons
+   (Ask AI left, cookies right); the dock is as wide as the top bar, and the foot sits between the round buttons, never under them */
+/* (the same on the desktop, asked 10 December 2026: every width) */
+@media (min-height:501px){
+  html.rh .top .tabs.dock{box-sizing:border-box;height:var(--bar-h);padding:0 4px}
+  html.rh .top .tabs .tab{padding:8px 14px 14px}
+}
+/* phones (13 December 2026): on every course the tabs dock is exactly the top bar's width and shape, and its tabs share it, so it never scrolls sideways when the page changes */
+@media (max-width:700px) and (min-height:501px){
+  html.rh .top .tabs.dock{align-self:stretch;width:100%;max-width:none;overflow-x:hidden;scroll-padding-inline:0}
+  html.rh .top .tabs .tab{flex:1 1 auto;text-align:center;padding-inline:6px;white-space:nowrap}
+}
+@media (max-width:380px){html.rh .top .tabs .tab{font-size:.82rem;padding-inline:3px}}
+html.rh .mq-foot{box-sizing:border-box;height:var(--bar-h);margin:0 calc(126px + var(--sp-2));padding:0 5px 0 16px;flex-wrap:nowrap;border-radius:var(--r-pill);
+  bottom:max(16px,env(safe-area-inset-bottom,0px))}   /* 126 = Ask AI's 16 + 110: the foot starts past both labelled buttons */
+html.rh .mq-foot .btn,html.rh .mq-foot button{min-height:0;height:calc(var(--bar-h) - 10px);padding-block:0;padding-inline:16px}
+html.rh .mq-foot .count{gap:var(--sp-2);overflow:hidden}
+html.rh .mq-foot .count .mq-bar{min-width:0}   /* at 360 px the progress line gives way before the text does */
+html.rh:not(:has(#down)) :is(.ask-fab,.cc-dot){height:var(--bar-h);min-height:0;padding-block:0}
+@media (max-width:600px){
+  html.rh .mq-foot{margin:0 calc(var(--bar-h) + var(--sp-2))}
+  html.rh .mq-foot .btn,html.rh .mq-foot button{padding-inline:14px}
+  html.rh:not(:has(#down)) :is(.ask-fab,.cc-dot){width:var(--bar-h);padding:0;justify-content:center}
+}
+/* phones: the top bar keeps icons for All courses and Night/Day */
+@media (max-width:560px){
+  :where(.rh) .rh-top .pill{padding:8px 11px}
+  :where(.rh) .rh-top .rh-t,:where(.rh) .rh-top .sb-t,:where(.rh) .rh-top .seg-t{display:none}
+  :where(.rh) .rh-top .seg[role="radiogroup"] button{padding:7px 10px}
+  /* the course name takes two short lines rather than being cut off */
+  :where(.rh) .rh-brand{white-space:normal;align-self:center}
+  :where(.rh) .rh-brand b{font-size:.84rem;line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
+}
+/* small phones: English / French joins the bar, so the controls tighten to leave the course name its room */
+@media (max-width:400px){
+  :where(.rh) .rh-top{gap:var(--sp-1);padding:4px}
+  :where(.rh) .rh-top .pill{padding:8px 9px}
+  :where(.rh) .rh-top .seg[role="radiogroup"] button{padding:7px 7px}
+  :where(.rh) .rh-brand b{font-size:.8rem}
+}
+
+/* foot of the course pages (RH.shell): between the floating Ask AI (left) and Cookies (right), at their bottom edge.
+   The small text sits above the two pills (Legal information, Updates), centred; the pills keep their normal size.
+   The bottom padding puts the block 16 px above the screen's bottom edge, level with the floating buttons. */
+:where(.rh) .rh-foot{display:flex;flex-direction:column;align-items:center;gap:1px;box-sizing:border-box;
+  margin:auto 134px 0 134px;padding:36px 0 calc(env(safe-area-inset-bottom,0px) + 16px);color:var(--muted);text-align:center;font-size:.72rem;line-height:1.2}
+/* the page is at least one screen tall and the foot sits at its bottom edge, so the block lines up with the floating buttons */
+html.rh body:has(.rh-foot){min-height:100dvh;display:flex;flex-direction:column;padding-bottom:0}
+html.rh body:has(.rh-foot)>#app{flex:1 0 auto}
+/* on a computer the course page's column is exactly the top bar's width (1060 px), whatever its content (13 December 2026) */
+html.rh main.wrap#app{width:100%;box-sizing:border-box}
+:where(.rh) .rh-foot .rh-foot-txt{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.7em;row-gap:0;min-width:0;font-size:.5rem;line-height:1;order:1;position:relative;top:1px}   /* under the pills: its bottom is level with Ask AI's and Cookies' bottom; the pills stay centred on their middle */
+:where(.rh) .rh-foot .rh-foot-txt.rh-copy{position:relative;top:0;order:1;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:calc(20rem + var(--sp-2));max-width:100%;min-height:17px;padding:2px 12px;border:0;border-radius:var(--r-pill);color:var(--ink);font-family:var(--f-display);font-weight:600;font-size:.62rem;letter-spacing:-.01em;line-height:1.1;white-space:nowrap;background-color:var(--glass)}   /* the copyright: a glass pill like Legal information and Updates, as wide as the two together (its own class, so a course page's .pill tag style does not catch it) */
+:where(.rh) .rh-foot p{margin:0}
+:where(.rh) .rh-foot .rh-foot-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:var(--sp-2)}
+:where(.rh) .rh-foot .pill{margin-top:0;min-height:30px;padding:5px 12px 5px 10px;gap:var(--sp-2);font-size:.78rem}
+:where(.rh) .rh-foot .pill svg{width:var(--ic-sm);height:var(--ic-sm)}
+:where(.rh) .rh-foot .rh-foot-links .pill{width:10rem;justify-content:center;white-space:nowrap}   /* Legal information and Updates: the same size */
+/* phones: the buttons are round (48.6 px), so the row is narrower; Legal information and Updates sit side by side,
+   the same size, the label wrapping onto two lines inside a 30 px pill */
+@media (max-width:600px){
+  :where(.rh) .rh-foot{margin:auto calc(var(--bar-h) + var(--sp-2)) 0}
+  :where(.rh) .rh-foot .rh-foot-links{flex-wrap:nowrap;width:100%;gap:6px}
+  :where(.rh) .rh-foot .rh-foot-links .pill{width:auto;flex:1 1 0;min-width:0;padding:0 8px;gap:4px;font-size:.6rem;line-height:1.15;white-space:normal;text-align:center}
+  :where(.rh) .rh-foot .pill svg{width:12px;height:12px}
+  :where(.rh) .rh-foot .rh-foot-txt.rh-copy{width:100%;padding:0 8px;font-size:.56rem;line-height:1.1;white-space:nowrap;text-align:center}
+}
+
+/* tiles and chips of the course sites (answer options, drill tiles, filter chips, case dots): the pills' iridescent
+   rim, shown on hover only */
+:where(.rh) :is(.opt,.dbtn,.chip,.fx-dot,.fx-sw,.rh-pick){position:relative;isolation:isolate}
+:where(.rh) :is(.opt,.dbtn,.chip,.fx-dot,.fx-sw,.rh-pick):not(:disabled)::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:var(--bw-rim);pointer-events:none;opacity:0;
+  background:conic-gradient(from var(--hue), var(--iris));transition:opacity var(--dur-3) var(--ease);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+:where(.rh) :is(.opt,.dbtn,.chip,.fx-dot,.fx-sw,.rh-pick):not(:disabled):hover::after{opacity:1;animation:rh-spin 6s linear infinite}
+
+/* a picker (RH.pick): the select as a glass pill, the same iridescent rim on hover, the chevron in a bubble of the course colour */
+:where(.rh) .rh-pick{display:inline-flex;align-items:center;max-width:100%;border-radius:var(--r-pill);background:var(--glass);
+  box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair), 0 10px 24px -18px rgba(0,0,0,.6)}
+:where(.rh) .rh-pick select{appearance:none;-webkit-appearance:none;min-width:0;max-width:100%;min-height:44px;margin:0;border:0;border-radius:inherit;
+  background:transparent;color:var(--ink);font:inherit;font-weight:600;padding:10px 50px 10px 18px;cursor:pointer;text-overflow:ellipsis}
+:where(.rh) .rh-pick select:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
+:where(.rh) .rh-pick option{background:var(--solid);color:var(--ink)}
+:where(.rh) .rh-chev{position:absolute;right:8px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:var(--r-pill);pointer-events:none;
+  background:color-mix(in oklab, var(--accent) 16%, transparent);transition:background var(--dur-1) var(--ease)}
+:where(.rh) .rh-chev svg{position:absolute;inset:0;margin:auto;width:var(--ic-sm);height:var(--ic-sm);fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:where(.rh) .rh-pick:hover .rh-chev{background:color-mix(in oklab, var(--accent) 26%, transparent)}
+
+/* switching tab: the new view rises into place. Inside a view (a running quiz, a case) nothing replays. */
+:where(.rh) .rh-view-in>*{animation:rh-view-in var(--dur-2) var(--ease)}   /* the children rise, not the view itself: a view that is not opaque has no backdrop for its glass cards, so their blur would pop in at the end */
+@keyframes rh-view-in{from{transform:translateY(10px)}}   /* a slide only, no fade: any opacity (or filter) on a view or its wrappers would take the glass cards' blur away until it ends */
+
+/* right / wrong feedback, shared by the three course sites: quiz card, options once answered, verdict, the score
+   split, the answer grid and the review cards. Written on the tokens each site defines per mood:
+   --good / --bad with their -soft tints, --sheet (opaque reading surface), --rule. */
+:where(.rh) .pill-ok,:where(.rh) .pill-no,:where(.rh) .pill-skip{display:inline-flex;align-items:center;gap:var(--sp-1);font-family:var(--f-mono);font-weight:600;font-variant-numeric:tabular-nums;
+  font-size:.85rem;border-radius:var(--r-pill);padding:3px 10px;white-space:nowrap;border:1px solid}
+:where(.rh) .pill-ok{background:var(--good-soft);color:var(--good);border-color:var(--good)}
+:where(.rh) .pill-no{background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}
+:where(.rh) .pill-skip{background:var(--sheet);color:var(--muted);border-color:var(--rule)}
+:where(.rh) :is(.pill-ok,.pill-no,.pill-skip).big{font-size:.95rem;padding:5px 12px}
+:where(.rh) .qcard{border:var(--bw-strong) solid transparent;border-radius:var(--r-lg);padding:18px;background:var(--card);box-shadow:var(--card-shadow);display:flex;flex-direction:column;gap:var(--sp-3);
+  transition:background-color var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease);min-width:0}
+:where(.rh) .qcard.ok{background:var(--good-soft);border-color:var(--good)}
+:where(.rh) .qcard.no{background:var(--bad-soft);border-color:var(--bad)}
+:where(.rh) .opt.right,:where(.rh) .opt.wrong{flex-wrap:wrap;border-width:var(--bw-strong);padding:10px 13px}
+:where(.rh) .opt.right{border-color:var(--good);background:var(--good-soft)}
+:where(.rh) .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+:where(.rh) .opt.dim{opacity:.5}
+:where(.rh) .opt.right>.grow,:where(.rh) .opt.wrong>.grow{flex:1 1 0;min-width:0}
+:where(.rh) .qcard .opt.right{background:var(--good);border-color:var(--good);color:var(--sheet)}
+:where(.rh) .qcard .opt.wrong{background:var(--bad);border-color:var(--bad);color:var(--sheet)}
+:where(.rh) .qcard :is(.opt.right,.opt.wrong) .k{color:inherit}
+:where(.rh) .tag-ok,:where(.rh) .tag-no{margin-left:auto;align-self:center;flex:none;font-size:.8rem;font-weight:700;border-radius:var(--r-pill);padding:3px 10px;white-space:nowrap;color:var(--sheet)}
+:where(.rh) .tag-ok{background:var(--good)} :where(.rh) .tag-no{background:var(--bad)}
+:where(.rh) .qcard .opt.right .tag-ok{background:var(--sheet);color:var(--good)}
+:where(.rh) .qcard .opt.wrong .tag-no{background:var(--sheet);color:var(--bad)}
+:where(.rh) .verdict{display:flex;gap:var(--sp-3);align-items:flex-start;border-radius:var(--r-md);padding:14px 16px;border:var(--bw-strong) solid}
+:where(.rh) .verdict.ok{background:var(--good-soft);border-color:var(--good)}
+:where(.rh) .verdict.no{background:var(--bad-soft);border-color:var(--bad)}
+:where(.rh) .qcard .verdict{background:var(--sheet)}
+:where(.rh) .vicon{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:1.4rem;font-weight:700;line-height:1;color:var(--sheet)}
+:where(.rh) .verdict.ok .vicon{background:var(--good)} :where(.rh) .verdict.no .vicon{background:var(--bad)}
+:where(.rh) .vbody{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+:where(.rh) .vhead{font-family:var(--f-display);font-weight:600;letter-spacing:-.02em;font-size:1.35rem;line-height:1.15}
+:where(.rh) .verdict.ok .vhead{color:var(--good)} :where(.rh) .verdict.no .vhead{color:var(--bad)}
+:where(.rh) .vex{font-weight:700;color:var(--ink)}
+:where(.rh) .anim-pop{animation:rh-pop var(--dur-2) var(--ease)}
+:where(.rh) .anim-shake{animation:rh-shake var(--dur-2) ease-in-out}
+@keyframes rh-pop{0%{transform:scale(.97);opacity:.5}60%{transform:scale(1.015)}100%{transform:none;opacity:1}}
+@keyframes rh-shake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+:where(.rh) .split{display:flex;height:12px;border-radius:var(--r-pill);overflow:hidden;background:var(--rule)}
+:where(.rh) .split i{display:block;height:100%} :where(.rh) .split i.ok{background:var(--good)} :where(.rh) .split i.no{background:var(--bad)}
+:where(.rh) .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:var(--sp-2)}
+:where(.rh) .acell{height:38px;border-radius:var(--r-sm);border:0;font-family:var(--f-mono);font-weight:600;font-size:.85rem;cursor:pointer;color:var(--sheet);padding:0;transition:filter var(--dur-1) var(--ease)}
+:where(.rh) .acell.ok{background:var(--good)} :where(.rh) .acell.no{background:var(--bad)} :where(.rh) .acell.skip{background:var(--rule);color:var(--muted)}
+:where(.rh) .acell:hover{filter:brightness(1.12)}
+:where(.rh) .rv2{background:var(--sheet);border:var(--bw-strong) solid var(--rule-strong);border-radius:var(--r-md);padding:12px 14px;display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+:where(.rh) .rv2.ok{background:var(--good-soft);border-color:var(--good)} :where(.rh) .rv2.no{background:var(--bad-soft);border-color:var(--bad)}
+:where(.rh) .rv2.skip{border-style:dashed}   /* right and wrong: tint and border colour; not answered: a dashed border */
+:where(.rh) .rv2.flash{animation:rh-flash var(--dur-4) var(--ease)}
+@keyframes rh-flash{0%{box-shadow:0 0 0 4px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
+:where(.rh) .rvhead{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+:where(.rh) .rvnum{font-family:var(--f-mono);font-weight:600;color:var(--muted);font-size:.85rem}
+:where(.rh) .rvq{font-weight:700}
+:where(.rh) .rvex{font-size:.92rem;font-weight:700;color:var(--ink)}
+:where(.rh) .st{font-size:.8rem;font-weight:700;border-radius:var(--r-pill);padding:2px 10px;color:var(--sheet)}
+:where(.rh) .st-ok{background:var(--good)} :where(.rh) .st-no{background:var(--bad)} :where(.rh) .st-skip{background:var(--muted)}
+:where(.rh) .ansbox{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);align-items:baseline;border-radius:var(--r-sm);padding:8px 10px;min-width:0}
+:where(.rh) .ansbox.ok{background:var(--good-soft);border:1px solid var(--good)}
+:where(.rh) .ansbox.no{background:var(--bad-soft);border:1px solid var(--bad)}
+:where(.rh) .rv2 .ansbox{background:var(--sheet)}
+:where(.rh) .ansk{font-weight:700;font-size:.85rem;white-space:nowrap}
+:where(.rh) .ansbox.ok .ansk{color:var(--good)} :where(.rh) .ansbox.no .ansk{color:var(--bad)}
+@media (max-width:600px){:where(.rh) .opt.right>.grow,:where(.rh) .opt.wrong>.grow{flex:1 1 calc(100% - 44px)}}
+@media (max-width:480px){:where(.rh) .vhead{font-size:1.2rem}:where(.rh) .vicon{width:36px;height:36px;font-size:1.2rem}:where(.rh) .verdict{padding:12px}:where(.rh) .qcard{padding:12px}}
+
+@media (prefers-reduced-motion:reduce){
+  html.rh{transition:none}
+  :where(.rh) .rh-view-in>*,:where(.rh) .anim-pop,:where(.rh) .anim-shake,:where(.rh) .rv2.flash,:where(.rh) :is(.opt,.dbtn,.chip,.fx-dot,.fx-sw,.rh-pick)::after{animation:none}
+  :where(.rh) .irid::before,:where(.rh) .irid::after,:where(.rh) :is(a,button).pill::after{animation:none}
+  :where(.rh) :is(a,button).pill,:where(.rh) .seg[role="radiogroup"] .thumb,:where(.rh) .seg[role="radiogroup"] button{transition:none}
+  :where(.rh) :is(a,button).pill:hover{transform:none}
+}
+
+/* "Leave this test / MCQ" over the page's picture (13 December 2026): the same blurred glass as the bars */
+html.rh .btn.leave{background:var(--glass);background-image:linear-gradient(155deg, rgb(255 255 255 / .14), rgb(255 255 255 / 0) 42%);border-color:transparent;
+  box-shadow:inset 0 var(--bw) 0 var(--edge), inset 0 -1px 1px color-mix(in oklab, var(--edge) 35%, transparent), inset 0 0 14px -5px color-mix(in oklab, var(--edge) 50%, transparent), var(--shadow-1);
+  -webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6)}
+html.rh.refract .btn.leave{backdrop-filter:url(#lgf) blur(12px) saturate(1.6)}
+
+/* Updates on a course page: the patch notes in a dialog, patches.html in a frame (13 December 2026) */
+html.rh .rh-pn-ov{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));
+  background:color-mix(in oklab, var(--room) 55%, transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .26s var(--ease)}
+html.rh .rh-pn-ov.on{opacity:1}
+html.rh .rh-pn-box{position:relative;width:min(760px,100%);height:min(86vh,820px);box-sizing:border-box;padding:10px 8px;border-radius:var(--r-xl);overflow:hidden;background:color-mix(in oklab, var(--room) 92%, transparent);
+  transform:translateY(12px) scale(.985);transition:transform .34s var(--spring)}
+html.rh .rh-pn-ov.on .rh-pn-box{transform:none}
+html.rh .rh-pn-box:focus{outline:0}
+html.rh .rh-pn-box iframe{display:block;width:100%;height:100%;border:0;background:transparent;border-radius:calc(var(--r-xl) - 10px)}
+html.rh .rh-pn-x{position:absolute;top:12px;right:12px;z-index:3;width:36px;height:36px;padding:0;border:0;border-radius:calc(var(--r-xl) - 12px);cursor:pointer;display:grid;place-items:center;color:var(--ink);
+  background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);box-shadow:var(--shadow-1),inset 0 0 0 var(--bw) var(--edge);
+  transition:background-color var(--dur-1) var(--ease),transform var(--dur-1) var(--spring)}
+html.rh .rh-pn-x:hover{background:var(--glass-hi);transform:scale(1.05)}
+html.rh .rh-pn-x:active{transform:scale(.94)}
+html.rh .rh-pn-x:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
+html.rh .rh-pn-x svg{width:var(--ic-md);height:var(--ic-md);fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round}
+@media (prefers-reduced-motion:reduce){html.rh .rh-pn-ov,html.rh .rh-pn-box{transition:none}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,900&family=Familjen+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap">
+<style>
+html.rh{--f-head:'Archivo',system-ui,sans-serif;--f-display:'Familjen Grotesk',system-ui,sans-serif;--f-body:var(--f-display)}
+html.rh,html.rh body{background:transparent;margin:0}body{padding:0;font-family:var(--f-body)}
+.price-head{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);text-align:center}
+.price-head h2{margin:0;font-family:var(--f-display);font-weight:600;letter-spacing:-.045em;font-size:clamp(2.4rem,6vw,3.6rem);line-height:1}
+.price-head p{margin:0;color:var(--muted);max-width:46ch}
+.updated,.official{margin:0;color:var(--muted);font-size:.84rem;text-align:center}
+.legal-toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2);width:min(760px,100%)}
+.legal-toc .pill{min-height:38px;padding:7px 10px;font-size:.86rem;white-space:nowrap}
+@media (min-width:460px){.legal-toc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:800px){.legal-toc{display:flex}.legal-toc .pill{flex:1 1 auto}}
+.legal{width:min(760px,100%);display:flex;flex-direction:column;gap:var(--sp-3)}
+.legal-card{scroll-margin-top:84px;padding:24px 26px;border-radius:var(--r-xl);color:var(--ink);background:color-mix(in oklab, var(--room) 84%, transparent);
+  -webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);box-shadow:inset 0 1px 0 color-mix(in oklab, var(--edge) 70%, transparent), 0 0 0 1px var(--hair), 0 24px 48px -32px rgba(0,0,0,.6)}
+.legal-card h3{margin:0 0 12px;font:600 1.3rem/1.2 var(--f-display);letter-spacing:-.02em}
+.legal-card p,.legal-card li{margin:0;font-size:.95rem;line-height:1.6;color:color-mix(in oklab, var(--ink) 88%, transparent)}
+.legal-card p+p{margin-top:10px}
+.legal-card p+.legal-dl,.legal-card .legal-dl+p{margin-top:16px}
+.legal-card ul{margin:12px 0 0;padding-left:1.15em;display:flex;flex-direction:column;gap:var(--sp-2)}
+.legal-card li::marker{color:var(--muted)}
+.legal-card a{color:inherit;text-underline-offset:3px}
+.legal-dl{margin:0;display:grid;grid-template-columns:minmax(150px,200px) minmax(0,1fr);gap:var(--sp-3) var(--sp-4)}
+.legal-dl dt{font:600 .9rem/1.6 var(--f-display);color:var(--ink)}
+.legal-dl dd{margin:0;font-size:.95rem;line-height:1.6;color:color-mix(in oklab, var(--ink) 88%, transparent);overflow-wrap:anywhere}
+@media (max-width:600px){
+  .legal-card{padding:18px 18px 20px;border-radius:var(--r-lg)}
+  .legal-dl{grid-template-columns:minmax(0,1fr);gap:var(--sp-1)}
+  .legal-dl dd+dt{margin-top:10px}
+}
+
+
+html{scrollbar-width:none}::-webkit-scrollbar{display:none;width:0;height:0}
+.sb{position:fixed;right:5px;top:46px;bottom:18px;width:6px;z-index:5;opacity:0;transition:opacity .2s}.sb.on{opacity:1}.sb i{position:absolute;left:0;right:0;top:0;height:40px;border-radius:999px;background:color-mix(in oklab, var(--ink) 26%, transparent);cursor:grab;transition:background-color .2s}.sb:hover i,.sb.drag i{background:color-mix(in oklab, var(--ink) 42%, transparent)}.sb.drag i{cursor:grabbing}
+.pn-card{width:100%;margin:0;box-shadow:none;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}.pn-card::before{display:none}.pn-card{padding-top:16px}
+.doc{box-sizing:border-box;width:100%;padding:22px 24px 30px;display:flex;flex-direction:column;align-items:center;gap:var(--sp-5)}.legal-toc{display:flex}.legal-toc .pill{flex:1 1 auto}.legal-card{scroll-margin-top:12px}.price-head h2{font-size:clamp(2rem,6vw,2.8rem)}
+</style>
+<style data-i18n>
+html.i18n-wait body{visibility:hidden}
+.lang-wrap{position:relative;display:inline-flex}
+.lang-btn{display:inline-flex;align-items:center;gap:5px}
+.lang-btn svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lang-menu{position:absolute;top:calc(100% + 6px);right:0;z-index:70;min-width:170px;max-height:min(70vh,440px);overflow:auto;display:flex;flex-direction:column;padding:6px;
+  background:var(--sheet,#fff);color:var(--ink,#111);border:1px solid var(--rule-strong,var(--line,#ccc));border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.lang-menu[hidden]{display:none}
+.lang-menu button{border:none;background:none;color:inherit;font:inherit;font-size:.92rem;text-align:start;padding:8px 10px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.lang-menu button:hover,.lang-menu button:focus-visible{background:var(--accent-soft,var(--pencil-soft,#eef));outline:none}
+.lang-menu button[aria-checked="true"]{font-weight:700}
+.lang-menu button[aria-checked="true"]::after{content:"✓"}
+@media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
+</style>
+<script data-i18n data-ver="b0f1d1e00e5d" data-parts="core">
+(() => {
+  /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
+     the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
+     Text written by visitors or by the AI (reviews, Ask AI answers, typed answers) is never touched; Ask AI's own messages are. */
+  const LANGS = [['en', 'English'], ['fr', 'Français']];
+  const VER = document.currentScript && document.currentScript.dataset.ver || '1';
+  const KEY = 'ui-lang', root = document.documentElement;
+  const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const codes = LANGS.map(l => l[0]).concat(location.search.includes('i18ntest') ? ['xx'] : []);
+  function pick() {
+    const q = (location.search.match(/[?&]lang=([a-z]{2})/) || [])[1]; if (q && codes.includes(q)) { set(KEY, q); return q; }
+    const s = get(KEY); if (s && codes.includes(s)) return s;
+    return 'en';   // English unless the visitor chose French
+  }
+  const LANG = pick();
+  window.UI_LANG = LANG;
+  root.lang = LANG === 'xx' ? 'en' : LANG;
+  /* for text the page draws itself (the hub's cards are painted in WebGL): uiT(english) gives the shown text */
+  window.uiT = s => s;
+
+  /* the dictionary, in parts (core + this page's course, i18n/<lang>-<part>.json), each kept in localStorage for this build */
+  const PARTS = (document.currentScript && document.currentScript.dataset.parts || 'core').split(',');
+  const dictKey = (l, p) => `ui-dict-${l}-${p}-${VER}`;
+  const cachedPart = (l, p) => { try { return JSON.parse(localStorage.getItem(dictKey(l, p))); } catch (e) { return null; } };
+  const cachedDict = l => { const ds = PARTS.map(p => cachedPart(l, p)); return ds.every(Boolean) ? Object.assign({}, ...ds) : null; };
+  const fetchPart = (l, p) => fetch(`i18n/${l}-${p}.json?v=${VER}`).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+    try { Object.keys(localStorage).filter(k => k.startsWith('ui-dict-') && !k.endsWith('-' + VER)).forEach(k => localStorage.removeItem(k)); localStorage.setItem(dictKey(l, p), JSON.stringify(d)); } catch (e) {}
+    return d;
+  });
+  const fetchDict = l => Promise.all(PARTS.map(p => cachedPart(l, p) || fetchPart(l, p))).then(ds => Object.assign({}, ...ds));
+  /* the English / French switch (RH.mountLangControl, base/base.js) fetches the dictionary while the page lifts away,
+     so the page comes back already translated */
+  window.i18nLoad = l => l === 'en' || cachedDict(l) ? Promise.resolve() : fetchDict(l).catch(() => {});
+  if (LANG === 'en') return;
+
+  /* ---------- dictionary ---------- */
+  const reveal = () => root.classList.remove('i18n-wait');
+  let EXACT = null, TPL = [];
+  const norm = s => s.replace(/\s+/g, ' ').trim();
+  const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  function compile(dict) {
+    EXACT = new Map(); TPL = [];
+    for (const [en, tr] of Object.entries(dict)) {
+      if (!tr) continue;
+      if (!/\{\d\}/.test(en)) { EXACT.set(norm(en), tr); continue; }
+      const parts = en.split(/(\{\d\})/); let re = '', plural = new Set(), order = [];
+      parts.forEach((p, i) => { const m = p.match(/^\{(\d)\}$/); if (m) { const glued = i > 0 && /[A-Za-z]$/.test(parts[i - 1]); if (glued) plural.add(+m[1]); re += glued ? '([a-z ]*)' : '(.+?)'; order.push(+m[1]); } else re += escRe(norm(p) === '' && p ? ' ' : p.replace(/\s+/g, ' ')); });
+      TPL.push({ re: new RegExp('^' + re.trim() + '$'), order, plural, tr, len: en.replace(/\{\d\}/g, '').length });
+    }
+    /* runner counters such as "Mock MCQ · 3 / 50": only the activity name is looked up */
+    TPL.push({ re: /^(.+?) · (\d+ \/ \d+)$/, order: [0, 1], plural: new Set(), tr: '{0} · {1}', len: 0 });
+    TPL.sort((a, b) => b.len - a.len);
+  }
+  // pieces joined by sep, one by one: all = every piece with words must be known; otherwise at least one
+  function pieces(n, sep, depth, all) {
+    if (!n.includes(sep)) return null;
+    const ps = n.split(sep), out = ps.map(p => tr(p, depth + 1));
+    const ok = all ? ps.every((p, i) => out[i] != null || !/[A-Za-z]/.test(p)) : out.some(x => x != null);
+    return ok ? ps.map((p, i) => out[i] ?? p).join(sep) : null;
+  }
+  // a value caught by a pattern is itself translated (an account name, a month, a nested sentence)
+  function tr(text, depth = 0) {
+    const n = norm(text); if (!n || n.length > 1200) return null;
+    const hit = EXACT.get(n); if (hit != null) return hit;
+    if (!/[A-Za-z]/.test(n) || depth > 6) return null;
+    // the lines of an entry ("Dr Cash €100 / Cr Revenue €100") one by one, before a pattern swallows them whole;
+    // labels joined with " · " (a case's kind and period, a score line) piece by piece when every piece is known
+    if (/^(Dr|Cr) /.test(n)) { const l = pieces(n, ' / ', depth, false); if (l != null) return l; }
+    const lab = pieces(n, ' · ', depth, true); if (lab != null) return lab;
+    for (const t of TPL) {
+      const m = n.match(t.re); if (!m) continue;
+      const vals = {}; t.order.forEach((k, i) => { vals[k] = m[i + 1]; });
+      return t.tr.replace(/\{(\d)\}/g, (_, k) => vals[k] != null ? (t.plural.has(+k) ? '' : (tr(vals[k], depth + 1) ?? vals[k])) : '');
+    }
+    return pieces(n, ' · ', depth, false);
+  }
+  /* ---------- applying it to the page ---------- */
+  const SKIP = 'script,style,textarea,code,pre,[contenteditable],[data-noi18n],.fb-rev p,.fb-rev-top b';
+  const done = new WeakMap();
+  const skipEl = el => !el || (el.closest && (el.closest(SKIP) || (el.closest('.ask-msg') && !el.closest('.ask-intro,.ask-msg.err'))));
+  /* French amounts: 1,234.50 → 1 234,50 · €80 and 80€ → 80 € · 25% → 25 % (thin no-break spaces). The answer boxes accept both forms. */
+  const NB = ' ';
+  const num = s => s.replace(/,/g, NB).replace(/\.(\d)/, ',$1');
+  const frNum = s => s.replace(/€\s?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)/g, (_, n) => num(n) + NB + '€')
+    .replace(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+/g, num).replace(/(\d)([%€])/g, '$1' + NB + '$2');
+  function textNode(node) {
+    const v = node.nodeValue; if (!v || !/[A-Za-z\d]/.test(v)) return;
+    const prev = done.get(node); if (prev && prev === v) return;
+    if (skipEl(node.parentElement)) return;
+    let out = v;
+    if (/[A-Za-z]/.test(v)) { const t = tr(v); if (t != null) out = v.match(/^\s*/)[0] + t + v.match(/\s*$/)[0]; }
+    if (LANG === 'fr') out = frNum(out);
+    if (out === v) return;
+    done.set(node, out); node.nodeValue = out;
+    if (LANG === 'ar' && node.parentElement && !node.parentElement.hasAttribute('dir')) node.parentElement.setAttribute('dir', 'auto');
+  }
+  const ATTRS = ['placeholder', 'aria-label', 'title', 'label'];
+  const doneAttr = new WeakMap();
+  /* attributes: textareas and inputs keep their typed text, but their placeholder / label are interface */
+  const ASKIP = 'script,style,[data-noi18n],.fb-rev';
+  function attrs(el) {
+    if (!el.closest || el.closest(ASKIP) || (el.closest('.ask-msg') && !el.closest('.ask-intro,.ask-msg.err'))) return;
+    for (const a of ATTRS) {
+      const v = el.getAttribute(a); if (!v) continue;
+      const rec = doneAttr.get(el) || {}; if (rec[a] === v) continue;
+      const t = tr(v); if (t == null) continue;
+      rec[a] = t; doneAttr.set(el, rec); el.setAttribute(a, t);
+    }
+  }
+  function walk(rootNode) {
+    if (rootNode.nodeType === 3) return textNode(rootNode);
+    if (rootNode.nodeType !== 1 || (rootNode.matches && rootNode.matches('script,style'))) return;
+    attrs(rootNode);
+    const it = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    let n; while ((n = it.nextNode())) { if (n.nodeType === 3) textNode(n); else attrs(n); }
+  }
+  function start(dict) {
+    compile(dict);
+    window.uiT = s => tr(s) ?? s;
+    // every node is translated as it arrives: the page's own markup as the parser reads it (with the dictionary at hand,
+    // a French page is French from its first paint, which the English / French morph needs) and whatever scripts draw later
+    new MutationObserver(ms => { for (const m of ms) {
+      if (m.type === 'childList') m.addedNodes.forEach(walk);
+      else if (m.type === 'characterData') textNode(m.target);
+      else if (m.type === 'attributes') attrs(m.target);
+    } }).observe(root, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+    const go = () => {
+      if (document.title) document.title = tr(document.title) ?? document.title;
+      walk(document.body); reveal();
+      dispatchEvent(new Event('i18n:ready'));
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  }
+  const cached = cachedDict(LANG);
+  if (cached) start(cached);
+  else {   // the dictionary must come over the network first: the page stays hidden until then (1.5 s at most)
+    root.classList.add('i18n-wait'); setTimeout(reveal, 1500);
+    fetchDict(LANG).then(start).catch(reveal);
+  }
+})();
+</script>
+<script>(function(){var m;try{m=localStorage.getItem("rh-theme-v1")}catch(e){}if(m!=="night"&&m!=="day")m=matchMedia("(prefers-color-scheme:dark)").matches?"night":"day";document.documentElement.dataset.mood=m})()</script>
+<script>try{var P=parent.document.documentElement,D=document.documentElement;if(parent!==window){var N={},S=parent.document.styleSheets,i,j,k,R,c;for(i=0;i<S.length;i++){try{R=S[i].cssRules}catch(e){continue}for(j=0;j<R.length;j++){if(R[j].style)for(k=0;k<R[j].style.length;k++){c=R[j].style[k];if(c.indexOf('--')===0)N[c]=1}}}var CS=parent.getComputedStyle(P);for(c in N)D.style.setProperty(c,CS.getPropertyValue(c));if(P.dataset.mood)D.dataset.mood=P.dataset.mood}}catch(e){}</script>
+</head>
+<body>
+<main class="doc">
+    <div class="price-head">
+      <h2>Legal information</h2>
+      <p>Who runs the hub, the rules for using it, what happens to your data and who owns what.</p>
+    </div>
+    <nav class="legal-toc" aria-label="On this page">
+      <button class="pill lg" type="button" data-to="lgAbout">About</button>
+      <button class="pill lg" type="button" data-to="lgNotice">Legal notice</button>
+      <button class="pill lg" type="button" data-to="lgTerms">Terms</button>
+      <button class="pill lg" type="button" data-to="lgData">Your data</button>
+      <button class="pill lg" type="button" data-to="lgRights">Copyright</button>
+      <button class="pill lg" type="button" data-to="lgSales">Prices and sales</button>
+    </nav>
+    <div class="legal">
+      <article class="legal-card" id="lgAbout">
+        <h3>About the project</h3>
+        <p>Revision Hub is a set of free revision sites for EDHEC BBA1 courses, made by a student for classmates.</p>
+        <p>It is an independent project. EDHEC Business School does not run, check or endorse it.</p>
+        <p>Revision Hub is a joint project with a partner site: the two sites are gathered on one main page.</p>
+        <dl class="legal-dl"><dt>Main page</dt><dd><a href="https://nexusandhub.com/" target="_blank" rel="noopener noreferrer">nexusandhub.com</a></dd><dt>Partner site</dt><dd><a href="https://nexus-revision.com/" target="_blank" rel="noopener noreferrer">Nexus (nexus-revision.com)</a></dd><dt>Its publisher</dt><dd>Christo Czysz</dd><dt>Its contact</dt><dd><a href="mailto:christo.czysz@edhec.com" target="_blank" rel="noopener noreferrer">christo.czysz@edhec.com</a></dd></dl>
+        <p>The lessons follow the courses. The cases, companies, questions, generators and tools are written for the hub. Mistakes can happen: your course material and your teachers come first. If you spot one, write to the contact below.</p>
+      </article>
+      <article class="legal-card" id="lgNotice">
+        <h3>Legal notice</h3>
+        <dl class="legal-dl">
+          <dt>Publisher</dt><dd>Zadig Colin, a student publishing the hub as a private individual</dd>
+          <dt>Director of publication</dt><dd>Zadig Colin</dd>
+          <dt>Contact</dt><dd><a href="mailto:support@revision-hub.fr">support@revision-hub.fr</a></dd>
+          <dt>Host</dt><dd>Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, United States</dd><dt>Host's phone</dt><dd>+1 650 319 8930</dd><dt>Host's website</dt><dd><a href="https://www.cloudflare.com" target="_blank" rel="noopener noreferrer">www.cloudflare.com</a></dd>
+        </dl>
+        <p>This notice covers Revision Hub only. The partner site and the main page have their own publishers and legal notices.</p>
+      </article>
+      <article class="legal-card" id="lgTerms">
+        <h3>Terms of use</h3>
+        <p>Using the hub means you accept these terms. The hub is free, and you need no account to use it. To create an account, you tick a box to accept them.</p>
+        <ul>
+          <li>The hub helps you revise. It does not promise any grade or exam result.</li>
+          <li>The hub is free and offered as it is: its lessons and answers can contain mistakes, and it can change, pause or stop at any time.</li>
+          <li>Ask AI answers come from an AI model and can be wrong. Do not type personal information into it.</li>
+          <li>Reviews are not checked before they appear: they are public as soon as they are posted, with their date. Spam, insults and links are removed. Write only what you are happy to see published; a review posted from an account carries the account name and a checkmark, and only logged-in visitors see the name.</li>
+          <li>An account is personal: use your own e-mail address, keep your password to yourself, and make only one. You can delete your saved progress, or your whole account, at any time from your dashboard.</li>
+          <li>The same account works on Nexus, the partner site, which has its own terms.</li>
+          <li>An account or a review that breaks these terms can be removed.</li>
+          <li>Do not try to break, overload or copy the hub, its questions or its data.</li>
+          <li>These terms can change. The date at the bottom of this page shows the version in force, and your account keeps the date of the version you accepted.</li>
+          <li>These terms follow French law.</li>
+        </ul>
+      </article>
+      <article class="legal-card" id="lgData">
+        <h3>Your data</h3>
+        <p>The hub collects as little as it can. There is no advertising and no tracking cookie. The hub counts the visitors on it, for its owner only: each visit adds a salted daily hash of the IP address and browser, never the address itself, kept for about a week. Zadig Colin is responsible for the data described here (the data controller): write to support@revision-hub.fr.</p>
+        <dl class="legal-dl">
+          <dt>On your device</dt><dd>Your scores and progress, Night / Day, language and voice choices, your login and your number of Ask AI questions today and your answer to the notification pop-up are kept in your browser's storage. They stay on this device, unless you log in to an account. This storage only serves the hub's own features and is never used to track you, so it needs no consent. The cookie button at the bottom right asks whether the hub may remember the last course you opened: that is the only optional item, it stays off until you accept, and your choice is kept in the same storage.</dd>
+          <dt>Ask AI</dt><dd>Your question and the conversation so far are sent to Google (the Gemini API, Google LLC, United States), whose AI writes the answer, or to Groq, Inc. (United States) when Google's service does not answer. Google may use what it receives to improve its products, so do not write personal information in your questions. The hub does not keep them.</dd>
+          <dt>Explain (Political Science)</dt><dd>Your written answers are sent to Google (the Gemini API, Google LLC, United States), whose AI grades them against the course's key ideas, or to Groq, Inc. (United States) when Google's service does not answer. Google may use what it receives to improve its products, so do not write personal information in your answers. The hub does not keep them; your grades stay on your device and, logged in, in your progress.</dd>
+          <dt>Notifications</dt><dd>If you turn them on in Patch notes, your browser gives us an address to send you a notification, kept with the host until you turn them off. Nothing else is stored: no name and no e-mail.</dd>
+          <dt>Reviews</dt><dd>Your stars, your text, the account name and a checkmark if you post from an account, and the course are stored with the host until the review is removed. Everyone sees the stars, the text and the course; only logged-in visitors see the name. A review can be hidden or removed if it is spam or an insult.</dd>
+          <dt>Accounts</dt><dd>Your name, e-mail and password are kept by the login service, Supabase, on its servers in Stockholm (Sweden), with the date you accepted the terms of use. Your password goes straight to it: the hub never sees it. Its e-mails to you (to confirm your address or choose a new password) are sent through Gmail (Google). Your results and your time on the site are kept with the host under an account number, without your name or e-mail. All of it is kept until you delete it: Delete my account, on your dashboard, deletes your account and your saved progress. The same account also works on Nexus, the partner site, which keeps its own results.</dd>
+          <dt>Google sign-in</dt><dd>If you choose Continue with Google, Google gives the login service your name, your e-mail address and your profile picture, and Google knows you signed in to the hub. The hub uses only your name and e-mail.</dd>
+          <dt>Break and Room (Services)</dt><dd>These pages only open the booking site of All-La-Catho (Break) or the school's booking form (Room) in a new tab. Your e-mail, password, balance and what you type there stay on their sites: the hub never sees them and keeps nothing about your booking.</dd>
+          <dt>Hosting and fonts</dt><dd>The host named in the legal notice receives your IP address to send you the pages. To block abuse, such as too many requests in a minute, the hub counts requests under a scrambled form of your address and forgets it after that minute. The fonts come from Google Fonts, which also receives your IP address.</dd>
+          <dt>Why, and on what basis</dt><dd>Your account, your saved progress, Ask AI and the account e-mails give you the service you ask for: their basis is these terms (GDPR, article 6(1)(b)). A review is posted because you choose to: its basis is your consent, which you can withdraw by asking for the review to be removed. Your IP address is used to send the pages, to block abuse and to load the fonts: the basis is the hub's legitimate interest in working safely (article 6(1)(f)). No decision about you is ever made automatically.</dd>
+          <dt>Outside the EU</dt><dd>The host, Google (for the fonts, Gmail, Google sign-in and Gemini) and Groq are based in the United States. The host and Google say they comply with the EU-U.S. Data Privacy Framework; Groq uses the European Commission's standard contractual clauses. Supabase is also based outside the EU, under the same clauses, but it keeps the accounts in Sweden.</dd>
+          <dt>Your rights</dt><dd>You can ask to see, correct or delete your data, to receive a copy of it, to limit its use or to object to it: write to support@revision-hub.fr, and you get an answer within a month. You can also complain to the CNIL, the French data protection authority (www.cnil.fr).</dd>
+        </dl>
+      </article>
+      <article class="legal-card" id="lgRights">
+        <h3>Copyright</h3>
+        <p>© 2026 Zadig Colin. The hub's design, code, texts, made-up cases, question banks and generators are protected by copyright. Do not copy or republish them without written permission. Using them to revise, and sharing the hub's link, is welcome.</p>
+        <p>Copying the hub, its design or its course content with automated tools or AI, to rebuild or republish them, is not allowed without written permission.</p>
+        <p>EDHEC is the name of EDHEC Business School, and the course names refer to its programme. TOSA is a certification by Isograd. Microsoft, Word and Excel are trademarks of Microsoft Corporation. They are named only to describe what the hub helps you revise; none of them is linked to the hub.</p>
+        <p>The partner site and its content belong to its author.</p>
+        <p>The hub also uses open-source work:</p>
+        <dl class="legal-dl">
+          <dt data-noi18n>Univer</dt><dd>Apache licence. It runs the spreadsheet in the Excel tasks.</dd>
+          <dt data-noi18n>Fluent System Icons</dt><dd>MIT licence, by Microsoft. They draw the Word ribbon.</dd>
+          <dt data-noi18n>Piper</dt><dd>MIT licence. It makes the spoken Learn chapters, with these voices: fr_FR upmc (CC BY-SA 4.0), en_US mike (CC0 1.0) and en_US ljspeech (public domain). The audio is made on the author's computer and played from the site: no other service is called while you listen.</dd>
+          <dt data-noi18n>Geist</dt><dd>SIL Open Font Licence. It is the hub's font.</dd>
+        </dl>
+      </article>
+      <article class="legal-card" id="lgSales">
+        <h3>Prices and sales</h3>
+        <p>Nothing is sold today: every part of the hub is free, and no payment can be made.</p>
+        <p>Before any paid plan opens, its terms of sale will be published here: the seller's full details, the price, payment, cancellation and your right of withdrawal.</p>
+      </article>
+      <p class="official">Last updated: 12 November 2026</p>
+    </div>
+    </main>
+<script>
+{ const nav = document.querySelector('.legal-toc'); if (nav) nav.addEventListener('click', e => { const b = e.target.closest('[data-to]'); if (!b) return; const sec = document.getElementById(b.dataset.to); sec.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); sec.setAttribute('tabindex', '-1'); sec.focus({ preventScroll: true }); }); const to = new URLSearchParams(location.search).get('to'); if (to && document.getElementById(to)) setTimeout(() => document.getElementById(to).scrollIntoView({ block: 'start' }), 80); }
+{ const de = document.documentElement, sb = document.createElement('div'), th = document.createElement('i'); sb.className = 'sb'; sb.append(th); document.body.append(sb);
+const upd = () => { const H = innerHeight, T = de.scrollHeight, tr = sb.clientHeight; sb.classList.toggle('on', T > H + 1); if (T <= H + 1) return; const h = Math.max(36, tr * H / T); th.style.height = h + 'px'; th.style.transform = 'translateY(' + (scrollY / (T - H)) * (tr - h) + 'px)'; };
+addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); new ResizeObserver(upd).observe(document.body); upd();
+th.addEventListener('pointerdown', e => { e.preventDefault(); th.setPointerCapture(e.pointerId); sb.classList.add('drag'); const y0 = e.clientY, s0 = scrollY; const mv = m => { const T = de.scrollHeight, H = innerHeight, tr = sb.clientHeight, h = th.offsetHeight; scrollTo(0, s0 + (m.clientY - y0) * (T - H) / (tr - h)); }; const up = () => { sb.classList.remove('drag'); th.removeEventListener('pointermove', mv); th.removeEventListener('pointerup', up); }; th.addEventListener('pointermove', mv); th.addEventListener('pointerup', up); }); }
+</script>
+<i id="rh-end" hidden></i>
+</body>
+</html>

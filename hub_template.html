@@ -30,7 +30,7 @@
   <div class="theme-host" id="themeHost"></div>
   <span class="sep" aria-hidden="true"></span>
   <!-- Pricing comes back in this slot when it opens (PRICING_OPEN in hub.js); #pricing is still there, behind ?pricing -->
-  <a class="about-link" id="aboutLink" href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.2"/><path d="M12 7.8v.1"/></svg><span>About</span></a>
+  <a class="about-link" id="servicesLink" href="#services" aria-haspopup="menu" aria-expanded="false"><svg class="ic-grid" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.6" height="6.6" rx="1.6"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.6"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.6"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.6"/></svg><span>Services</span></a>
 </nav>
 <div class="langdock lg" id="langHost"></div>
 </div>
@@ -58,6 +58,7 @@
       <li><b>Your progress stays with you</b><span>Scores and progress are saved in your browser on this device. No account needed.</span></li>
       <li><b>Like an app on your phone</b><span>Use your browser's "Add to Home Screen" to open the hub in one tap.</span></li>
     </ul>
+    <div class="about-row" data-anim><a class="pill lg" id="aboutLink2" href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.2"/><path d="M12 7.8v.1"/></svg><span>About</span></a></div>
     <footer class="contact lg" data-anim>
       <div class="who-made"><b>Created by Zadig Colin</b><span>Questions, a mistake spotted or an idea? Contact me.</span></div>
       <nav class="links" aria-label="Contact the creator">
@@ -77,6 +78,7 @@
 
 <section class="more" id="patches" aria-label="Patch notes" inert>
   <div class="more-in">
+    <!--PN-START-->
     <div class="pn-card lg" id="patchNotes" data-anim>
       <div class="about-head">
         <p class="eyebrow"><i aria-hidden="true"></i><span>Patch notes</span></p>
@@ -87,6 +89,7 @@
         </div>
       </div>
       <ol class="pn-list">
+        <li class="pn-g"><div class="pn big"><div class="pn-top"><span class="pn-v">v1.8</span><span class="pn-tag">Big update</span><time datetime="2026-12-13" data-noi18n>13 Dec 2026</time></div><h4>Services and a new look</h4><ul><li>Services: Break and Room</li><li>Every course has a new design</li></ul></div></li>
         <li class="pn-g"><div class="pn big"><div class="pn-top"><span class="pn-v">v1.7</span><span class="pn-tag">Big update</span><time datetime="2026-12-10" data-noi18n>10 Dec 2026</time></div><h4>Notifications</h4><ul><li>Get notified of each big update</li><li>Reviewer names for members only</li></ul>
           <ol class="pn-kids">
             <li class="pn small"><div class="pn-top"><span class="pn-v">v1.7.1</span><time datetime="2026-12-10" data-noi18n>10 Dec 2026</time></div><p>Reviews can be hidden or removed if needed.</p></li>
@@ -130,11 +133,13 @@
         <button class="pn-toggle" id="pnToggle" type="button" aria-expanded="false" aria-controls="pnOlder"><span>Earlier patches</span><span class="pn-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
       </div>
     </div>
+    <!--PN-END-->
   </div>
 </section>
 
 <section class="more" id="legal" aria-label="Legal information" inert>
   <div class="more-in">
+    <!--LG-START-->
     <div class="price-head" data-anim>
       <h2>Legal information</h2>
       <p>Who runs the hub, the rules for using it, what happens to your data and who owns what.</p>
@@ -192,6 +197,7 @@
           <dt>Reviews</dt><dd>Your stars, your text, the account name and a checkmark if you post from an account, and the course are stored with the host until the review is removed. Everyone sees the stars, the text and the course; only logged-in visitors see the name. A review can be hidden or removed if it is spam or an insult.</dd>
           <dt>Accounts</dt><dd>Your name, e-mail and password are kept by the login service, Supabase, on its servers in Stockholm (Sweden), with the date you accepted the terms of use. Your password goes straight to it: the hub never sees it. Its e-mails to you (to confirm your address or choose a new password) are sent through Gmail (Google). Your results and your time on the site are kept with the host under an account number, without your name or e-mail. All of it is kept until you delete it: Delete my account, on your dashboard, deletes your account and your saved progress.{{DATA_SHARED}}</dd>
           <dt>Google sign-in</dt><dd>If you choose Continue with Google, Google gives the login service your name, your e-mail address and your profile picture, and Google knows you signed in to the hub. The hub uses only your name and e-mail.</dd>
+          <dt>Break and Room (Services)</dt><dd>These pages only open the booking site of All-La-Catho (Break) or the school's booking form (Room) in a new tab. Your e-mail, password, balance and what you type there stay on their sites: the hub never sees them and keeps nothing about your booking.</dd>
           <dt>Hosting and fonts</dt><dd>The host named in the legal notice receives your IP address to send you the pages. To block abuse, such as too many requests in a minute, the hub counts requests under a scrambled form of your address and forgets it after that minute. The fonts come from Google Fonts, which also receives your IP address.</dd>
           <dt>Why, and on what basis</dt><dd>Your account, your saved progress, Ask AI and the account e-mails give you the service you ask for: their basis is these terms (GDPR, article 6(1)(b)). A review is posted because you choose to: its basis is your consent, which you can withdraw by asking for the review to be removed. Your IP address is used to send the pages, to block abuse and to load the fonts: the basis is the hub's legitimate interest in working safely (article 6(1)(f)). No decision about you is ever made automatically.</dd>
           <dt>Outside the EU</dt><dd>The host, Google (for the fonts, Gmail, Google sign-in and Gemini) and Groq are based in the United States. The host and Google say they comply with the EU-U.S. Data Privacy Framework; Groq uses the European Commission's standard contractual clauses. Supabase is also based outside the EU, under the same clauses, but it keeps the accounts in Sweden.</dd>
@@ -223,6 +229,7 @@
       </div>
       <p class="official" data-anim>Last updated: 12 November 2026</p>
     </div>
+    <!--LG-END-->
   </div>
 </section>
 
@@ -243,6 +250,84 @@
       <p class="about-text">Zadig built ODYXS on his own: personal finance, portfolio tracking, an ETF savings calculator and a market news digest in one plain place. Free, for information only.</p>
     </div>
     <a class="pill lg irid" id="aboutFinancial" href="https://financial-hub.zadigcolin76.workers.dev/" target="_blank" rel="noopener"><span>Visit ODYXS</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="svc-menu lg" id="svcMenu" role="menu" aria-label="Services" hidden>
+  <button class="svc-item" type="button" role="menuitem" data-svc="svcRoom"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M14.5 12h.01"/></svg><span>Room</span></button>
+  <button class="svc-item" type="button" role="menuitem" data-svc="svcBreak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg><span>Break</span></button>
+</div>
+
+<section class="more" id="services" aria-label="Services" inert>
+  <div class="more-in">
+    <div class="price-head" data-anim>
+      <h2>Services</h2>
+      <p>Small tools for your days at EDHEC.</p>
+    </div>
+
+    <div class="svc-pane" id="svcBreak">
+      <article class="svc-card lg svc-hero" data-anim>
+        <div class="svc-now" id="brkNow" role="status" aria-live="polite"><i aria-hidden="true"></i><span></span></div>
+        <h3>Your Break meal, no queue</h3>
+        <p>Book your 1 € meal deal online before 10:00, then tap your card at the Break.</p>
+        <a class="pill lg irid svc-go" id="brkBook" href="https://allresto.moneweb.fr/external-auth/signin-saml2-customer" target="_blank" rel="noopener noreferrer"><span>Book my meal</span></a>
+        <p class="svc-hint">On the next page, press EDHEC - Connect.</p>
+      </article>
+      <div class="svc-facts" data-anim>
+        <div class="svc-fact lg"><b>6–10 h</b><span>Same day, on school days</span></div>
+        <div class="svc-fact lg"><b>1 €</b><span>Meal deal, paid from your balance</span></div>
+        <div class="svc-fact lg"><b>No queue</b><span>Only the Break has click and collect</span></div>
+      </div>
+      <article class="svc-card lg" data-anim>
+        <h3>How it works</h3>
+        <ol class="svc-steps">
+          <li><b>Press “Book my meal”</b><span>A sign-in page opens.</span></li>
+          <li><b>Press “EDHEC - Connect”</b><span>Not the e-mail box at the top.</span></li>
+          <li><b>Sign in</b><span>With your EDHEC e-mail and password.</span></li>
+          <li><b>Book the Break, then pay</b><span>Pick the 1 € meal deal. It comes off your balance.</span></li>
+          <li><b>Tap your card at the Break</b><span>Your meal is handed to you.</span></li>
+        </ol>
+      </article>
+      <article class="svc-card lg" data-anim>
+        <h3>Questions</h3>
+        <div class="svc-faq">
+          <details><summary>“Book” shows nothing</summary><p>You can only book the same day, from 6:00 to 10:00.</p></details>
+          <details><summary>How do I top up?</summary><p>Use “Recharger”, under your name.</p></details>
+          <details><summary>I can't sign in</summary><p>Press “EDHEC - Connect”, not the first box.</p></details>
+        </div>
+      </article>
+      <p class="official" data-anim>All-La-Catho runs the bookings and your balance. This site receives nothing and is not the EDHEC or Catho website.</p>
+    </div>
+
+    <div class="svc-pane" id="svcRoom" hidden>
+      <article class="svc-card lg svc-hero" data-anim>
+        <h3>Book a revision room</h3>
+        <p>The school's booking form, in one click.</p>
+        <a class="pill lg irid svc-go" id="roomBook" href="#" target="_blank" rel="noopener noreferrer"><span>Book a room</span></a>
+        <p class="svc-hint">Sign in with your EDHEC account.</p>
+      </article>
+      <article class="svc-card lg svc-rule" data-anim>
+        <div class="svc-rule-big"><b>48 h</b><span>Book at least 48 hours ahead.</span></div>
+        <div class="svc-ready"><h4>Have these ready</h4><ul><li>Your full name</li><li>Your EDHEC e-mail address</li><li>Your phone number</li></ul></div>
+      </article>
+      <article class="svc-card lg" data-anim>
+        <h3>When should I book?</h3>
+        <p>Pick the day and time: you get the last moment to book.</p>
+        <div class="svc-when">
+          <label><span>Day</span><input type="date" id="roomDay"></label>
+          <label><span>Time</span><input type="time" id="roomTime" value="14:00" step="900"></label>
+        </div>
+        <div class="svc-res" id="roomRes" role="status" aria-live="polite"></div>
+      </article>
+      <article class="svc-card lg" data-anim>
+        <h3>Questions</h3>
+        <div class="svc-faq">
+          <details><summary>I can't sign in</summary><p>Use your EDHEC account, not a personal Microsoft one.</p></details>
+          <details><summary>I'm already at school</summary><p>Scan the QR code on the room's door. The 48 h rule still applies.</p></details>
+        </div>
+      </article>
+      <p class="official" data-anim>The school sees your name and e-mail when you send the form. This site receives nothing and is not the EDHEC website.</p>
     </div>
   </div>
 </section>
@@ -295,7 +380,6 @@
           <li>Tables, pictures and shapes</li>
         </ul>
         <a class="pill lg irid plan-cta sw-go" href="word.html">Enter Training</a>
-        <button class="pill lg irid plan-cta sw-lock" type="button" disabled aria-label="Computer only. Open this on a laptop or desktop."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Computer only</button>
       </article>
       <article class="plan sw-excel lg" data-anim>
         <h3>Excel</h3>
@@ -307,7 +391,6 @@
           <li>Charts and pivot tables</li>
         </ul>
         <a class="pill lg irid plan-cta sw-go" href="excel.html">Enter Training</a>
-        <button class="pill lg irid plan-cta sw-lock" type="button" disabled aria-label="Computer only. Open this on a laptop or desktop."><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Computer only</button>
       </article>
     </div>
     <p class="official" data-anim>TOSA is a certification by Isograd. This is independent practice, not an official TOSA test.</p>

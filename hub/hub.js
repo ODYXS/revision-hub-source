@@ -19,7 +19,7 @@
   };
   const LAST = 'rh-hub-v1';
   const N = COURSES.length, PAD = 48, BTN_H = 48;
-  const root = document.documentElement, stage = $('stage'), more = $('more'), pricing = $('pricing'), about = $('about'), account = $('account'), software = $('software'), legal = $('legal'), patches = $('patches'), cv = $('gl'), enterBtn = $('enterBtn'), live = $('live'), flatRow = $('flat');
+  const root = document.documentElement, stage = $('stage'), more = $('more'), pricing = $('pricing'), about = $('about'), services = $('services'), account = $('account'), software = $('software'), legal = $('legal'), patches = $('patches'), cv = $('gl'), enterBtn = $('enterBtn'), live = $('live'), flatRow = $('flat');
   const reduce = RH.reduced;
   // fluted glass behind the cards on both sides of the room, rings round the card on phones (asked on 13 November 2026):
   // its reeds' width in px (half that on phones) and how strongly each bends the light behind it
@@ -82,6 +82,13 @@
     stage.classList.toggle('short', G.short); stage.classList.toggle('phone', G.phone);
     const st = stage.style;
     st.setProperty('--title-y', G.titleY + 'px'); st.setProperty('--title-fs', G.titleFs + 'px');
+    // the title is set in wide Archivo Black: scale it down until it fits 88% of the screen and stays modest (about 0.62 of its old size at most)
+    const tt = stage.querySelector('.title');
+    if (tt) {
+      let fs = Math.round(G.titleFs * 0.66); st.setProperty('--title-fs', fs + 'px');
+      const room = G.W * 0.88;
+      if (tt.scrollWidth > room) { fs = Math.max(18, Math.floor(fs * room / tt.scrollWidth)); st.setProperty('--title-fs', fs + 'px'); }
+    }
     st.setProperty('--dock-y', G.dockY + 'px'); st.setProperty('--down-y', G.downY + 'px'); st.setProperty('--cy', G.cy + 'px'); st.setProperty('--bp', G.bp + 'px');
     root.style.setProperty('--btn-w', (G.Wb - 2 * G.bp) + 'px');   // the Enter course button: the phones' top bar and Review & Contact take its width
     st.setProperty('--wb', G.Wb + 'px'); st.setProperty('--hb', G.Hb + 'px'); st.setProperty('--gap', G.gap + 'px'); st.setProperty('--r', G.R + 'px');
@@ -95,15 +102,17 @@
     if (line) out.push(line); return out;
   };
   const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); };
-  const titleFont = (c, fs) => { if ('letterSpacing' in c) c.letterSpacing = (-0.03 * fs) + 'px'; c.font = `600 ${fs}px "Geist"`; };
-  const plainFont = c => { if ('letterSpacing' in c) c.letterSpacing = '0px'; };
+  // the course look's type (13 December 2026): the names of the courses in Archivo Black, expanded, in capitals; the text in Familjen Grotesk
+  const titleFont = (c, fs) => { if ('letterSpacing' in c) c.letterSpacing = (0.01 * fs) + 'px'; if ('fontStretch' in c) c.fontStretch = 'semi-expanded'; c.font = `900 ${fs}px "Archivo"`; };
+  const plainFont = c => { if ('letterSpacing' in c) c.letterSpacing = '0px'; if ('fontStretch' in c) c.fontStretch = 'normal'; };
+  const shownT = s => shown(s).toUpperCase();
   const titleRoom = (h, bp) => h - bp - BTN_H - 16 - bp;   // height left above the button: the card's padding on top, 16 px of air over the button
   function titleSize(c, w, h, bp) {
     const inner = w * 0.84, room = titleRoom(h, bp);
     let fs = Math.round(Math.min(w * 0.15, 56));
     for (; fs > 18; fs--) {
       titleFont(c, fs);
-      if (COURSES.every(k => { const ls = wrapText(c, shown(k.course), inner); return ls.every(l => c.measureText(l).width <= inner) && ls.length * fs * 1.08 <= room * 0.82; })) break;
+      if (COURSES.every(k => { const ls = wrapText(c, shownT(k.course), inner); return ls.every(l => c.measureText(l).width <= inner) && ls.length * fs * 1.08 <= room * 0.82; })) break;
     }
     plainFont(c); return fs;
   }
@@ -122,9 +131,9 @@
     } else c.strokeStyle = `rgba(255,255,255,${day ? 0.7 : 0.22})`;
     c.lineWidth = 1.2; rr(c, x + 0.6, y + 0.6, w - 1.2, h - 1.2, r - 0.6); c.stroke();
     if ('letterSpacing' in c) c.letterSpacing = '-0.16px';
-    c.font = '600 16px "Geist"'; c.fillStyle = open ? md.ink : md.muted;
+    c.font = '600 16px "Familjen Grotesk"'; c.fillStyle = open ? md.ink : md.muted;
     const tw = c.measureText(label).width;   // a long label ("Not available at the moment") shrinks to fit a narrow card
-    if (tw > w - 28) c.font = `600 ${Math.floor(16 * (w - 28) / tw)}px "Geist"`;
+    if (tw > w - 28) c.font = `600 ${Math.floor(16 * (w - 28) / tw)}px "Familjen Grotesk"`;
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(label, x + w / 2, y + h / 2 + 1);
     plainFont(c);
   }
@@ -141,7 +150,7 @@
     c.fillStyle = g; c.fillRect(-ext, -ext, w + 2 * ext, h + 2 * ext);
     // subject name, centred in the space above the button
     titleFont(c, fs);
-    const lines = wrapText(c, shown(k.course), w * 0.84), lh = fs * 1.08;
+    const lines = wrapText(c, shownT(k.course), w * 0.84), lh = fs * 1.08;
     let y = bp + (titleRoom(h, bp) - lines.length * lh) / 2;
     c.textAlign = 'center'; c.textBaseline = 'top'; c.fillStyle = md.ink;
     for (const l of lines) { c.fillText(l, w / 2, y); y += lh; }
@@ -482,9 +491,9 @@ void main(){
   }, true);
 
   // ---------- views: the room melts, Review & Contact, About, Pricing or Account surfaces on top (no page scroll in between) ----------
-  const PANES = { more, pricing, about, account, software, legal, patches };
+  const PANES = { more, pricing, about, services, account, software, legal, patches };
   const backMain = $('backMain');   // the top-left pill: Back to Main in the room, Back inside a view (html[data-view], hub.css)
-  const OPENER = { more: 'down', pricing: 'down', about: 'aboutLink', account: 'accountLink', software: 'enterBtn', legal: 'down', patches: 'down' };   // where focus goes back to
+  const OPENER = { more: 'down', pricing: 'down', about: 'aboutLink2', services: 'servicesLink', account: 'accountLink', software: 'enterBtn', legal: 'down', patches: 'down' };   // where focus goes back to
   // the rims' hue spin (main-thread style work) is paused for what nothing shows: a view's once it has gone hidden (.85 s) and the
   // room's once a view covers it; any change of view resumes them at once, from where they stopped
   let restT = 0;
@@ -584,14 +593,14 @@ void main(){
   // #reviews is the Review & Contact view, #pricing the Pricing view, #account the Account view, #software Business
   // Software's Word / Excel, #legal the legal information: a link or a reload opens them, and the browser Back button closes them
   let pushed = false, legalFrom = null;   // legalFrom: the account card's link that opened Legal information
-  const viewOf = h => ({ '#reviews': 'more', '#pricing': pricingOn ? 'pricing' : 'hub', '#about': 'about', '#account': 'account', '#software': 'software', '#legal': 'legal', '#patches': 'patches' })[h] || 'hub';
+  const viewOf = h => ({ '#reviews': 'more', '#pricing': pricingOn ? 'pricing' : 'hub', '#about': 'about', '#services': 'services', '#account': 'account', '#software': 'software', '#legal': 'legal', '#patches': 'patches' })[h] || 'hub';
   function openView(v) { if (root.dataset.view !== v) { pushed = true; location.hash = v; } }
   addEventListener('hashchange', () => {
     if (!pricingOn && location.hash === '#pricing') history.replaceState(history.state, '', location.pathname + location.search);   // closed
     showView(viewOf(location.hash));
   });
   $('down').onclick = () => { pushed = true; location.hash = 'reviews'; };
-  for (const [id, v] of [['aboutLink', 'about'], ['accountLink', 'account'], ['legalLink', 'legal'], ['patchLink', 'patches']])
+  for (const [id, v] of [['aboutLink2', 'about'], ['accountLink', 'account'], ['legalLink', 'legal'], ['patchLink', 'patches']])
     $(id).addEventListener('click', e => { e.preventDefault(); if (e.currentTarget.getAttribute('aria-disabled') !== 'true') openView(v); });
   // entering a course: the Updates bubble turns into the Ask AI bubble that waits at the same corner on the course page
   let toAsk = false;
@@ -605,6 +614,78 @@ void main(){
     nb.animate([r0, r1], { duration: 620, easing: 'cubic-bezier(.32,.72,0,1)' });
     for (const c of nb.children) c.animate([{ opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 360, delay: 160, easing: 'ease-out', fill: 'backwards' });
   }
+  // Services: Break (the click and collect) and Room (the school's booking form). The links are in one place each
+  const BREAK_URL = 'https://allresto.moneweb.fr/external-auth/signin-saml2-customer';
+  const ROOM_URL = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=06OSlggqyE6gvR2zVetCMDu7mhSC14JMicFw_VxB0i5UN1ZKQUdYWDFYUkJWNUpQV0pHTEw0T0o3NCQlQCN0PWcu&origin=QRCode';
+  $('brkBook').href = BREAK_URL; $('roomBook').href = ROOM_URL;
+  const SVC = ['svcRoom', 'svcBreak'];
+  const showSvc = id => { for (const k of SVC) $(k).hidden = k !== id; };
+  // Services menu: a glass panel, as wide as the top bar, with Room and Break side by side; it fades in under the button
+  const svcMenu = $('svcMenu'), svcLink = $('servicesLink'), svcItems = [...svcMenu.querySelectorAll('.svc-item')];
+  let svcOpen = false, svcAnim = null;
+  const barBox = () => (matchMedia('(max-width:700px)').matches ? document.querySelector('.hubbar') : document.querySelector('.topdock')).getBoundingClientRect();
+  function svcPlace() { const b = barBox(); svcMenu.style.left = b.left + 'px'; svcMenu.style.top = (b.bottom + 8) + 'px'; svcMenu.style.width = b.width + 'px'; }
+  function svcShow(on) {
+    if (on === svcOpen) return; svcOpen = on;
+    svcLink.setAttribute('aria-expanded', on); svcLink.classList.toggle('open', on);
+    if (svcAnim) { svcAnim.cancel(); svcAnim = null; }
+    if (on) {
+      svcMenu.hidden = false; svcPlace();
+      if (!reduce) svcAnim = svcMenu.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 180, easing: 'ease-out', fill: 'both' });
+      setTimeout(() => svcItems[0].focus({ preventScroll: true }), 40);
+    } else if (reduce) svcMenu.hidden = true;
+    else { svcAnim = svcMenu.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: 'ease-in', fill: 'both' }); svcAnim.onfinish = () => { if (!svcOpen) svcMenu.hidden = true; }; }
+  }
+  svcLink.addEventListener('click', e => { e.preventDefault(); svcShow(!svcOpen); });
+  for (const it of svcItems) it.addEventListener('click', () => { showSvc(it.dataset.svc); svcShow(false); openView('services'); });
+  addEventListener('pointerdown', e => { if (svcOpen && !svcMenu.contains(e.target) && !svcLink.contains(e.target)) svcShow(false); }, true);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && svcOpen) { svcShow(false); svcLink.focus(); } });
+  addEventListener('resize', () => { if (svcOpen) svcPlace(); });
+  if (window.ResizeObserver) new ResizeObserver(() => { if (svcOpen) svcPlace(); }).observe(document.querySelector('.hubbar'));
+  if (window.ResizeObserver) new ResizeObserver(() => { if (svcOpen) svcPlace(); }).observe(document.querySelector('.topdock'));
+  // Room: the last moment to book is 48 hours before the time wanted
+  const roomDay = $('roomDay'), roomTime = $('roomTime'), roomRes = $('roomRes');
+  const pad = n => String(n).padStart(2, '0'), dnow = new Date(Date.now() + 3 * 864e5);
+  roomDay.value = dnow.getFullYear() + '-' + pad(dnow.getMonth() + 1) + '-' + pad(dnow.getDate());
+  const roomBtn = () => '<a class="pill lg irid svc-go" href="' + ROOM_URL + '" target="_blank" rel="noopener noreferrer"><span>' + shown('Book now') + '</span></a>';
+  function roomCheck() {
+    const loc = document.documentElement.lang === 'fr' ? 'fr-FR' : 'en-GB';
+    const fmt = d => d.toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long' }) + (loc === 'fr-FR' ? ' à ' : ', ') + d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
+    const span = ms => { const h = Math.floor(ms / 36e5), d = Math.floor(h / 24), r = h % 24; return d ? d + ' ' + shown(d > 1 ? 'days' : 'day') + (r ? ' ' + shown('and') + ' ' + r + ' h' : '') : h + ' h'; };
+    roomRes.className = 'svc-res on';
+    if (!roomDay.value) { roomRes.textContent = shown('Pick a day first.'); return; }
+    const p = roomDay.value.split('-'), t = (roomTime.value || '14:00').split(':'), want = new Date(+p[0], p[1] - 1, +p[2], +t[0], +t[1]), now = Date.now();
+    if (want.getTime() <= now) { roomRes.textContent = shown('This time has already passed.'); return; }
+    const lim = new Date(want.getTime() - 48 * 36e5);
+    if (lim.getTime() <= now) {
+      const f = new Date(now + 48 * 36e5); f.setMinutes(Math.ceil(f.getMinutes() / 15) * 15, 0, 0);
+      roomRes.innerHTML = '<p></p>' + roomBtn(); roomRes.firstChild.textContent = shown('That is less than 48 hours away: too late for this time. The earliest you can still ask for is {first}.').replace('{first}', fmt(f)); return;
+    }
+    roomRes.innerHTML = '<p></p>' + roomBtn();
+    roomRes.firstChild.textContent = shown('For a room on {when}, book before {limit}.').replace('{when}', fmt(want)).replace('{limit}', fmt(lim)) + ' ' + shown('You still have {left}.').replace('{left}', span(lim.getTime() - now));
+  }
+  roomDay.addEventListener('change', roomCheck); roomTime.addEventListener('change', roomCheck); roomCheck();
+  addEventListener('i18n:ready', roomCheck);
+  // Break: bookings are open Monday to Friday, 6:00 to 10:00, Paris time, whatever the visitor's zone
+  const brkNow = $('brkNow'), brkTxt = brkNow.querySelector('span');
+  const parisNow = () => {
+    const p = {};
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
+    return { d: p.weekday, m: (+p.hour % 24) * 60 + (+p.minute) };
+  };
+  const paintBreak = () => {
+    const t = parisNow(), wk = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].indexOf(t.d) >= 0, open = wk && t.m >= 360 && t.m < 600;
+    brkNow.classList.toggle('open', open);
+    let msg;
+    if (open) { const l = 600 - t.m; msg = shown('Open now: book before 10:00 ({left} left).').replace('{left}', (l >= 60 ? Math.floor(l / 60) + ' h ' : '') + (l % 60) + ' min'); }
+    else if (wk && t.m < 360) msg = shown('Closed for now: it opens today at 6:00.');
+    else if (t.d === 'Fri' || t.d === 'Sat') msg = shown('Closed for the weekend: it opens again on Monday at 6:00.');
+    else msg = shown('Closed for today: it opens again tomorrow at 6:00.');
+    if (brkTxt.textContent !== msg) brkTxt.textContent = msg;
+  };
+  brkTxt.setAttribute('data-noi18n', '');
+  paintBreak(); setInterval(paintBreak, 30000);
+  addEventListener('i18n:ready', paintBreak);
   $('notifyBubble').addEventListener('click', () => { if (root.dataset.view !== 'patches') openView('patches'); });   // the round bubble at the bottom left: the update screen
   // Legal information: each pill scrolls its section into view (a #hash would close the view)
   const toSection = id => {
@@ -1105,7 +1186,7 @@ void main(){
       // a word fits when it, the icon (18 px) and the gap (8 px) leave 2 px of air each side in its cell; layout widths,
       // not screen ones, since the page's arrival animation moves the bar while this runs
       const spills = e => { const t = e.querySelector('span'); return t.offsetWidth > 1 && t.offsetWidth + 18 + 8 + 4 > e.clientWidth; };
-      const over = () => bar.scrollWidth > bar.clientWidth + 1 || spills($('accountLink')) || spills($('aboutLink'));
+      const over = () => bar.scrollWidth > bar.clientWidth + 1 || spills($('accountLink')) || spills($('servicesLink'));
       for (const c of ['tight', 'tighter']) { if (!over()) break; bar.classList.add(c); }
       if (over()) { bar.classList.remove('tight', 'tighter'); bar.style.width = ''; }
     };
@@ -1182,7 +1263,7 @@ void main(){
   wake();
   let rz = 0;
   addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { place(); sizeGL(); buildAtlases(); wake(); }, 120); });
-  const fonts = ['600 40px "Geist"', '560 40px "Geist"', '600 16px "Geist"'];
+  const fonts = ['900 40px "Archivo"', '600 16px "Familjen Grotesk"'];
   const fontsIn = Promise.all(fonts.map(f => document.fonts.load(f))).catch(() => {});
   const atlasesIn = Promise.race([fontsIn, new Promise(r => setTimeout(r, 2500))]).then(() => { buildAtlases(); wake(); });
   // if the fonts arrive after the time limit, paint the cards again with them

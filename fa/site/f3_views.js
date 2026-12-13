@@ -54,7 +54,6 @@ const entryText = lines => lines.map(([a, d, c]) => (d ? 'Dr ' : 'Cr ') + a + ' 
 
 /* ================= OVERVIEW ================= */
 VIEWS.home = function () {
-  const cases = Object.values(S.fx || {}).filter(s => s && s.best != null).length;
   let confirmBox = null;
   const resetBtn = h('button', { class: 'btn ghost small', type: 'button', onclick: () => {
     if (confirmBox) return;
@@ -63,17 +62,13 @@ VIEWS.home = function () {
       h('button', { class: 'btn small ghost', type: 'button', onclick: () => { confirmBox.remove(); confirmBox = null; } }, 'Cancel'));
     resetBtn.after(confirmBox);
   } }, 'Reset progress');
-  const stat = (v, l) => h('span', null, h('b', { text: v }), ' ' + l);
   return h('section', null,
     h('div', { class: 'rh-hero wide stack', id: 'hero' },
-      h('h1', null, 'Every ', h('em', { text: 'debit' }), ' has a ', h('b', { text: 'credit' }), '.'),
-      h('p', { text: 'Learn the rules chapter by chapter, then practise on a generated full case and on the exam-format MCQ. Every exercise is scored, and your progress stays in this browser.' }),
-      h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => go('full') }, 'Start a full case'),
-        h('button', { class: 'btn', type: 'button', onclick: () => go('learn') }, 'Learn the rules'))),
-    h('div', { class: 'progress' },
-      stat(`${cases}`, 'full cases completed'),
-      stat(S.mcqBestPct != null ? `${S.mcqBestPct}%` : '—', 'best MCQ'),
-      resetBtn));
+      h('h1', { text: 'Financial Accounting' }),
+      h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => go('learn') }, 'Start learning'),
+        h('button', { class: 'btn', type: 'button', onclick: () => go('exercises') }, 'Exercises')),
+      ),
+    h('div', { class: 'progress' }, resetBtn));
 };
 
 function tile(l, v) { return h('div', { class: 'tile' }, h('span', { class: 'label', text: l }), h('span', { class: 'v', text: v })); }
@@ -312,13 +307,13 @@ VIEWS.learn = function () {
   const sec = s => h('article', { class: 'sheet lsec' }, h('h3', { text: s.t }), s.b.map(block));
   const i = CHAPTERS.indexOf(c);
   return h('section', null,
-    h('div', { class: 'stack' }, h('h2', { text: 'Learn the framework' })),
     nav,
-    h('div', { class: 'stack' }, RH.voice.mount('fa', c.id), h('h2', { text: c.title }), h('p', { class: 'muted', text: c.key })),
+    RH.voice.mount('fa', c.id),   // outside the card: a glass bar inside a blurred card makes the card's text vanish
+    h('div', { class: 'sheet stack lhead' }, h('h2', { text: c.title }), h('p', { class: 'muted', text: c.key })),
     c.sections.map(sec),
-    h('div', { class: 'row center' },
-      i < N - 1 ? h('button', { class: 'btn primary', type: 'button', onclick: () => { S.chap = CHAPTERS[i + 1].id; save(); render(); } }, 'Next chapter')
-        : h('button', { class: 'btn primary', type: 'button', onclick: () => go('mcq') }, 'Practise with the MCQ')));
+    h('div', { class: 'row center lnav' },
+      h('button', { class: 'btn' + (i < N - 1 ? '' : ' primary'), type: 'button', onclick: () => go('exercises') }, 'Exercises'),
+      i < N - 1 ? h('button', { class: 'btn primary', type: 'button', onclick: () => { S.chap = CHAPTERS[i + 1].id; save(); render(); } }, 'Next chapter') : null));
 };
 function parseAmt(v) {
   v = String(v).trim().replace(/[\s€]/g, '');
@@ -531,7 +526,9 @@ function makeCalc(onClose) {
   return { el, measure };
 }
 
-const ROUND = 10;
+const ROUND = 10, SPOT_LENS = [5, 10, 15, 20];
+const spotLen = () => (SPOT_LENS.includes(S.spotLen) ? S.spotLen : ROUND);
+let exRun = null;   // 'spot' while a round is on (the MCQ's run is in S.mcqx, saved)
 VIEWS.spot = function () {
   const wrap = h('section', null);
   let items, i, score, answered, missed;
@@ -546,12 +543,13 @@ VIEWS.spot = function () {
     tbtn.setAttribute('aria-expanded', String(v)); tbtn.replaceChildren(calcIcon(), v ? 'Hide calculator' : 'Calculator');
     if (v) requestAnimationFrame(calc.measure);
   }
-  wrap.append(h('div', { class: 'stack' },
-    h('div', { class: 'row', style: 'align-items:center' }, h('h2', { class: 'grow', text: 'Spot the error' }), tbtn),
+  const leave = h('button', { class: 'btn ghost small lg leave', type: 'button', onclick: () => { exRun = null; render(); } }, 'Leave this test');
+  wrap.append(h('div', { class: 'stack spothead' },
+    h('div', { class: 'row', style: 'align-items:center' }, h('h2', { class: 'grow', text: 'Spot the error' }), leave, tbtn),
     h('p', { class: 'muted', text: 'Short cases with a journal entry. Is it right? Think of the correct entry first, then decide. New cases every round.' })), grid);
   setCalc(!!S.calcOpen);
   function newRound() {
-    items = shuffle(SPOT).slice(0, ROUND).map(f => { const c = f(); if (Math.random() < .6) { const w = pick(c.wrongs); return { text: c.text, correct: c.lines, shown: w.lines, ok: false, why: w.why }; } return { text: c.text, correct: c.lines, shown: c.lines, ok: true, why: c.ok }; });
+    items = shuffle(SPOT).slice(0, spotLen()).map(f => { const c = f(); if (Math.random() < .6) { const w = pick(c.wrongs); return { text: c.text, correct: c.lines, shown: w.lines, ok: false, why: w.why }; } return { text: c.text, correct: c.lines, shown: c.lines, ok: true, why: c.ok }; });
     i = 0; score = 0; answered = null; missed = []; draw();
   }
   function next() { i++; answered = null; draw(); window.scrollTo(0, 0); }
@@ -582,10 +580,11 @@ VIEWS.spot = function () {
         fb));
   }
   function end() {
-    if (S.spotBest10 == null || score > S.spotBest10) { S.spotBest10 = score; save(); }
+    const bk = 'spotBest' + items.length;   // one best per round length (spotBest10 is the first one)
+    if (S[bk] == null || score > S[bk]) { S[bk] = score; save(); }
     host.replaceChildren(h('div', { class: 'runner stack' },
       h('div', { class: 'sheet stack' }, h('span', { class: 'label', text: 'Spot the error · result' }), h('span', { class: 'score', text: `${score} / ${items.length}` }),
-        h('p', { class: 'muted', text: `Best round: ${S.spotBest10} / ${ROUND}` }),
+        h('p', { class: 'muted', text: `Best round: ${S[bk]} / ${items.length}` }),
         h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { newRound(); window.scrollTo(0, 0); } }, 'New round'), h('button', { class: 'btn', type: 'button', onclick: () => go('full') }, 'Write entries in a full case'))),
       missed.length ? h('h3', { text: 'To review' }) : null,
       h('div', { class: 'review' }, missed.map(t => h('div', { class: 'rv' }, h('b', { text: t.text + ' ' }), t.ok ? 'The entry was correct: ' + t.why : t.why)))));
@@ -786,12 +785,16 @@ function caseSolution(C) {
 // caseQuestions, examQ or numQ change, or a saved exam would come back with other questions under its answers.
 const MCQ_V = 4;   // 4: at most 25 questions, a countdown clock
 const MCQ_MAX = 25, MCQ_MS = 60 * 60 * 1000;   // one hour, counted down like the Macroeconomics exam (its clock is 2 hours)
-const mcqClock = ms => { const s = Math.max(0, Math.ceil(ms / 1000)), m = Math.floor(s / 60); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
 function mcqExam(seed, level) {
   const C = makeCase(seed, level), all = withSeed(seed + 7, () => caseQuestions(C));
   if (all.length <= MCQ_MAX) return { C, qs: all };
   const keep = new Set(withSeed(seed + 9, () => shuffle(all.map((_, i) => i))).slice(0, MCQ_MAX));
   return { C, qs: all.filter((_, i) => keep.has(i)) };
+}
+const MCQ_LV = [1, 2, 3, 4], MCQ_HINT = ['simplest', 'mixed', 'harder', 'full exam'];
+// a new exam: a new seed, the chosen difficulty, and the case with its questions
+function mcqBegin(level) {
+  S.mcqx = { v: MCQ_V, seed: Math.floor(Math.random() * 1e9), level, ans: {}, sec: 0, start: Date.now(), done: false }; save(); render(); window.scrollTo(0, 0);
 }
 VIEWS.mcq = function () {
   const wrap = h('section', null);
@@ -799,37 +802,17 @@ VIEWS.mcq = function () {
   const setTop = () => { const t = $('.top'); document.documentElement.style.setProperty('--toph', (t ? t.offsetHeight : 100) + 'px'); };
   window.addEventListener('resize', setTop);
   cleanup.push(() => { clearInterval(timer); window.removeEventListener('resize', setTop); save(); });
-  // the main page: a difficulty slider and Start (like the full cases); the exam begins after Start
-  const MCQ_LV = [1, 2, 3, 4], MCQ_HINT = ['simplest', 'mixed', 'harder', 'full exam'];
-  function starter() {
-    clearInterval(timer);
-    let pick = S.mcqLevel || 2;
-    const radios = h('div', { class: 'mcq-len', role: 'radiogroup', 'aria-label': 'Difficulty' }, MCQ_LV.map((l, k) => h('button', { type: 'button', role: 'radio', 'aria-checked': String(pick === l),
-      onclick: () => { pick = l; S.mcqLevel = l; save(); [...radios.children].forEach((x, j) => x.setAttribute('aria-checked', String(j + 1 === l))); } },
-      h('b', { text: FX_LEVELS[l] }), h('small', { text: MCQ_HINT[k] }))));
-    wrap.replaceChildren(h('div', { class: 'mcq-start', id: 'hero' },
-      h('div', { class: 'mcq-intro' }, h('h1', { text: 'MCQ' }),
-        h('p', { text: 'A new company each time: a case sheet, one question beside each.' })),
-      h('div', { class: 'mcq-set' },
-        h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Difficulty' }), radios),
-        h('button', { class: 'btn primary mcq-go', type: 'button', onclick: () => begin(pick) }, 'Start the MCQ'))));
-  }
-  // a new exam: a new seed, the chosen difficulty, and the case with its questions
-  function begin(level) {
-    S.mcqx = { v: MCQ_V, seed: Math.floor(Math.random() * 1e9), level, ans: {}, sec: 0, start: Date.now(), done: false }; save(); draw(); window.scrollTo(0, 0);
-  }
-  // back to the main page: a new case is chosen after Start, keyboard focus on the heading
-  const restart = () => { clearInterval(timer); S.mcqx = null; save(); starter(); window.scrollTo(0, 0); const t = wrap.querySelector('h1'); if (t) t.focus({ preventScroll: true }); };
-  if (!S.mcqx || S.mcqx.seed == null || S.mcqx.v !== MCQ_V) S.mcqx = null;
-  if (!S.mcqx) starter(); else draw();
+  // back to the Exercises start page (a new case is chosen after Start)
+  const restart = () => { clearInterval(timer); S.mcqx = null; save(); render(); window.scrollTo(0, 0); };
+  draw();   // VIEWS.exercises only calls this while a run is saved
 
   function draw() {
     clearInterval(timer);
     const st = S.mcqx, { C, qs } = mcqExam(st.seed, st.level), N = qs.length, done = !!st.done;
     const answered = () => Object.keys(st.ans).filter(k => st.ans[k] != null).length;
-    const clock = h('span', { class: 'exam-clock', id: 'mcqClock' });
+    const clock = rhTimer(MCQ_MS);   // the timer pill, bottom left (Ask AI is hidden meanwhile)
     if (!st.start) st.start = Date.now() - (st.sec || 0) * 1000;   // wall clock: it runs on while the page is hidden, as in the exam
-    const showClock = () => { clock.textContent = mcqClock(st.start + MCQ_MS - Date.now()); };
+    const showClock = () => clock.set(st.start + MCQ_MS - Date.now());
     showClock();
     if (!done) {
       let tick = 0;
@@ -949,11 +932,47 @@ VIEWS.mcq = function () {
     if (!done) drawFoot(false);
     wrap.replaceChildren(
       h('div', { class: 'stack' },
-        h('div', { class: 'fx-bar' }, h('h2', { class: 'grow', text: 'MCQ', tabindex: '-1' }), clock, newCase),
-        h('p', { class: 'muted', text: `The exam exercise: a new company, its transactions on the case sheet and ${N} questions on the entries and the balance sheet. Answers and score only after Submit, like the exam.` })),
+        h('div', { class: 'fx-bar' }, h('h2', { class: 'grow', text: 'MCQ', tabindex: '-1' }), newCase)),   // no paragraph over the picture: the start page says what the MCQ is
       h('div', { class: 'fx-switch' }, swSheet, swAns),
-      split);
+      split, done ? null : clock.el);
     requestAnimationFrame(setTop);
   }
+  return wrap;
+};
+
+/* ================= EXERCISES: Spot the error and the MCQ behind one start page (as Political Science's Exercises) =================
+   The kind is the address (#spot, #mcq; #exercises opens the last one). A run in progress opens straight on its own view. */
+VIEWS.exercises = function () {
+  let type = EX_TYPES.includes(S.exType) ? S.exType : 'mcq';
+  if (type === 'mcq' && S.mcqx && S.mcqx.seed != null && S.mcqx.v === MCQ_V) return VIEWS.mcq();
+  if (type === 'spot' && exRun === 'spot') return VIEWS.spot();
+  const wrap = h('section', null);
+  const KINDS = [['mcq', 'MCQ', 'exam format'], ['spot', 'Spot the error', 'short cases']];
+  const lens = () => (type === 'mcq' ? MCQ_LV.map((l, k) => [l, FX_LEVELS[l], MCQ_HINT[k]]) : SPOT_LENS.map(n => [n, String(n), `about ${Math.ceil(n / 2)} min`]));
+  const cur = () => (type === 'mcq' ? (S.mcqLevel || 2) : spotLen());
+  const typeBtns = KINDS.map(([id, t, hint]) => h('button', { type: 'button', role: 'radio', 'aria-checked': String(type === id),
+    onclick: () => { type = id; S.exType = id; save(); paint(); } }, h('b', { text: t }), h('small', { text: hint })));
+  const lenBox = h('div', { class: 'mcq-len mcq-lens', role: 'radiogroup', 'aria-label': 'Difficulty' }, [0, 1, 2, 3].map(() => h('button', { type: 'button', role: 'radio',
+    onclick: e => { const k = [...lenBox.children].indexOf(e.currentTarget), v = lens()[k][0]; if (type === 'mcq') S.mcqLevel = v; else S.spotLen = v; save(); paint(); } }, h('b'), h('small'))));
+  const label = h('span', { class: 'mcq-label' });
+  const go1 = h('button', { class: 'btn primary mcq-go', type: 'button', onclick: () => { if (type === 'mcq') mcqBegin(cur()); else { exRun = 'spot'; render(); window.scrollTo(0, 0); } } });
+  const fact = (v, l) => h('div', { class: 'fact' }, h('b', { text: v }), h('span', { text: l }));
+  const facts = h('div', { class: 'facts' });
+  const paint = () => {   // the choice changes in place: no redraw, so nothing jumps
+    typeBtns.forEach((b, k) => b.setAttribute('aria-checked', String(KINDS[k][0] === type)));
+    label.textContent = type === 'mcq' ? 'Difficulty' : 'Length';
+    lens().forEach(([v, t, hint], k) => { const b = lenBox.children[k]; b.setAttribute('aria-checked', String(v === cur())); b.firstChild.textContent = t; b.lastChild.textContent = hint; });
+    go1.textContent = type === 'mcq' ? 'Start the MCQ' : 'Start the round';
+    const n = spotLen(), bs = S['spotBest' + n];   // the facts follow the type: what a run is, and the best so far
+    facts.replaceChildren(...(type === 'mcq'
+      ? [fact(String(MCQ_MAX), 'questions'), fact('1 h', 'time limit'), S.mcqBestPct != null ? fact(`${S.mcqBestPct}%`, 'best score') : null]
+      : [fact(String(n), 'cases'), fact(`${Math.ceil(n / 2)} min`, 'about'), bs != null ? fact(`${bs} / ${n}`, 'best round') : null]).filter(Boolean));
+  };
+  wrap.append(h('div', { class: 'mcq-start', id: 'hero' },
+    h('div', { class: 'mcq-intro' }, h('h1', { text: 'Exercises' }), h('p', { text: 'Pick a type, then start.' }), facts),
+    h('div', { class: 'mcq-set' },
+      h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Type' }), h('div', { class: 'mcq-len two mcq-type', role: 'radiogroup', 'aria-label': 'Type' }, typeBtns)),
+      h('div', { class: 'mcq-field' }, label, lenBox), go1)));
+  paint();
   return wrap;
 };
