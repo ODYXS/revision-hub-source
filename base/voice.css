@@ -1,4 +1,6 @@
 /* Listen bar (base/voice.js): a glass pill with the Listen button, a stop control and the Man / Woman switch */
+/* the bar and its open speed list sit above the cards that follow (their glass makes stacking contexts of their own) */
+html.rh .voice{position:relative;z-index:30}
 :where(.rh) .voice{display:flex;flex-direction:column;align-items:stretch;gap:var(--sp-2);width:100%;max-width:100%}
 :where(.rh) .vbar{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-1);width:100%;box-sizing:border-box;max-width:100%;padding:5px;border-radius:var(--r-pill)}
 :where(.rh) .vbar button{font-family:var(--f-display);font-weight:600;font-size:.88rem;cursor:pointer;border:0;color:var(--ink)}
