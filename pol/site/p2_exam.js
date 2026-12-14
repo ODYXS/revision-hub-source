@@ -3,9 +3,12 @@
    has two knowledge questions; Part 2 (12 points) is one topic, an essay or a fictional case study with five questions.
    The mock exam gives no mark per question: the marks below are ours (Part 1: 4 + 4; the case: 3 + 2 + 2 + 2 + 3; the essay 12).
    The paper is the same every time, so a past exam can be compared with a new one. The key ideas of each question are
-   kept on the server (ask/exam_pol_rubric.mjs); the page sends only the answers. Text is bilingual: en / fr. */
-const POL_EXAM = {
-  minutes: 120,   // the mock exam gives no time: two hours, as the Macroeconomics exam
+   kept on the server (ask/exam_pol_rubric.mjs); the page sends only the answers. Text is bilingual: en / fr.
+   Four subjects (papers) in the same format: 1 is the mock exam itself (ideology; its question ids q1, q2, essay, c1 to c5 never change:
+   past exams point at them), 2 to 4 are written from sessions 1 to 4 of the course (course-material/polsci/). Each paper is the same every time. */
+const POL_S1 = {
+  id: 's1', short: { en: 'Ideology', fr: 'Idéologie' },
+  title: { en: 'Ideology (the mock exam)', fr: 'Idéologie (l\'examen blanc)' },
   part1: [
     { id: 'q1', pts: 4, text: {
       en: `Q.1. Imagine you are in a discussion with someone who makes the sweeping claim that "Gen Z does not care about politics". What could two empirically substantiated arguments be to contradict, or at least nuance, this claim?`,

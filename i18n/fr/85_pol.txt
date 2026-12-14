@@ -550,6 +550,14 @@ The daily AI limit is reached, so grade yourself: tick the key ideas your answer
 The AI grader is not available right now, so grade yourself: tick the key ideas your answer covers.||La correction par l'IA n'est pas disponible pour le moment : note-toi toi-même en cochant les idées clés que ta réponse couvre.
 See my grade||Voir ma note
 Grading…||Correction…
+One question at a time. Answer in your own words: an AI grades the key ideas out of 10 and tells you what was right or missing.||Une question à la fois. Réponds avec tes mots : une IA note les idées clés sur 10 et te dit ce qui était juste ou manquant.
+Question {0} of {1}||Question {0} sur {1}
+Check answer||Vérifier ma réponse
+Skip this question||Passer cette question
+Try the AI again||Réessayer avec l'IA
+Good answer||Bonne réponse
+Partly there||En partie
+Missing key ideas||Idées clés manquantes
 
 What is political disaffiliation, and what three factors explain it among young people?||Qu'est-ce que la désaffiliation politique, et quels trois facteurs l'expliquent chez les jeunes ?
 Political disaffiliation means not identifying with any political party or tendency, because people are unaware of them, uninterested or reject them. The Institut Montaigne survey explains it by three factors: young people know less about politics, so many cannot place themselves on the left-right scale or name a party; they distrust current leaders and institutions more; and they have lower faith in representative democracy.||La désaffiliation politique, c'est ne s'identifier à aucun parti ni à aucune tendance politique, parce qu'on les ignore, qu'on ne s'y intéresse pas ou qu'on les rejette. L'enquête de l'Institut Montaigne l'explique par trois facteurs : les jeunes connaissent moins la politique, donc beaucoup ne peuvent pas se placer sur l'échelle gauche-droite ni nommer un parti ; ils se défient davantage des dirigeants et des institutions actuels ; et ils ont moins confiance dans la démocratie représentative.

@@ -8,7 +8,9 @@
 //   200      { results: [{ id, ideas: [0 | 0.5 | 1, ...], comment }], model }
 import { chat, fail, foreign, json } from './groq.mjs';
 import { RUBRIC } from './exam_rubric.mjs';
-import { POL_RUBRIC } from './exam_pol_rubric.mjs';
+import { POL_RUBRIC as POL_MOCK } from './exam_pol_rubric.mjs';
+import { POL_RUBRIC_MORE } from './exam_pol_rubric_more.mjs';
+const POL_RUBRIC = { ...POL_MOCK, ...POL_RUBRIC_MORE };   // subject 1 (the mock exam) and subjects 2 to 4
 
 const MAX_ITEMS = 7, MAX_ANSWER = 2500, MAX_BODY = 60_000, MAX_COMMENT = 280;
 const FAMILIES = ['open', 'mult', 'infl', 'clim', 'gdp', 'lab', 'gro'];

@@ -197,7 +197,7 @@ VIEWS.learn = function () {
 
 /* ================= EXPLAIN: open questions answered in your own words, graded by AI on the key ideas (self-graded if the AI is away) ================= */
 const BANK = typeof EXPLAIN === 'undefined' ? [] : EXPLAIN, EX = Object.fromEntries(BANK.map(q => [q.id, q]));
-const EX_CAP = 15, EX_MAX = 1200, today = () => new Date().toLocaleDateString('en-CA');
+const EX_CAP = 40, EX_MAX = 1200, today = () => new Date().toLocaleDateString('en-CA');
 const IDEA = { 1: ['✓', 'Covered'], 0.5: ['½', 'Partly'], 0: ['✗', 'Missing'] }, level = sc => sc >= 7 ? 'ok' : sc >= 4 ? 'mid' : 'err';
 // the grader's answer, or null if it is not whole (then the student grades themselves)
 async function aiGrade(items) {
@@ -238,7 +238,7 @@ VIEWS.explain = function () {
       put(wrap,
         h('div', { class: 'mcq-start', id: 'hero' },
           h('div', { class: 'mcq-intro' }, h('h1', { text: 'Explain' }),
-            h('p', { text: 'Answer in your own words. An AI grades the key ideas, out of 10.' })),
+            h('p', { text: 'One question at a time. Answer in your own words: an AI grades the key ideas out of 10 and tells you what was right or missing.' })),
           h('div', { class: 'mcq-set' },
             h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Sessions' }), h('div', { class: 'mcq-chs', role: 'group', 'aria-label': 'Sessions' }, CHAPTERS.map(toggle))),
             h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Length' }),
@@ -246,7 +246,7 @@ VIEWS.explain = function () {
                 h('b', { text: String(x) }), h('small', { text: 'questions' }))))),
             h('button', { class: 'btn primary mcq-go', type: 'button', disabled: n ? null : true, onclick: () => {
               const ids = BANK.filter(q => pick.has(q.ch)).map(q => q.id);
-              S.ex = { ids: shuffle(ids).slice(0, Math.min(S.exLen, ids.length)), ans: {}, done: false, res: null, self: null }; save(); render(); } }, `Start: ${n} questions`))),
+              S.ex = { ids: shuffle(ids).slice(0, Math.min(S.exLen, ids.length)), ans: {}, done: false, res: {}, cur: 0, self: null }; save(); render(); } }, `Start: ${n} questions`))),
         h('div', { class: 'facts' },
           h('div', { class: 'fact' }, h('b', { text: S.exBest != null ? `${S.exBest}%` : '—' }), h('span', { text: 'your best score' })),
           h('div', { class: 'fact' }, h('b', { text: S.exLast != null ? `${S.exLast}%` : '—' }), h('span', { text: 'your last score' })),
@@ -255,38 +255,53 @@ VIEWS.explain = function () {
     };
     draw(); return wrap;
   }
-  const N = run.ids.length, text = id => run.ans[id] || '', filled = () => run.ids.filter(id => text(id).trim()).length;
+  // a test saved before the questions came one at a time: it starts from its first question, with the answers already typed
+  if (!run.done) { if (!run.res) run.res = {}; if (!Number.isInteger(run.cur) || run.cur < 0 || run.cur >= run.ids.length) run.cur = 0; if (run.self && !run.self.id) run.self = null; }
+  const N = run.ids.length, text = id => run.ans[id] || '', marked = () => run.ids.filter(id => run.res[id]).length;
   let busy = false;
   const again = () => { S.ex = null; save(); render(); };
-  function finish(res) {
-    run.res = res; run.done = true; run.wrongOnly = false;
-    const total = run.ids.reduce((s, id) => s + res[id].score, 0), p = Math.round(total / (10 * N) * 100);
+  const top = () => { if (wrap.isConnected) window.scrollTo(0, 0); };
+  function finish() {   // every question is marked: the results
+    run.done = true; run.wrongOnly = false; run.self = null;
+    const total = run.ids.reduce((s, id) => s + run.res[id].score, 0), p = Math.round(total / (10 * N) * 100);
     if (S.exBest == null || p > S.exBest) S.exBest = p;
     S.exLast = p; S.exDone = (S.exDone || 0) + 1;
-    save(); draw(); if (wrap.isConnected) window.scrollTo(0, 0);
+    save(); draw(); top();
     window.trackEvent && window.trackEvent('pol-explain', 'Finished: pol-explain');
     window.RH && RH.progress && RH.progress.record({ course: 'pol', mode: 'explain', score: total, max: 10 * N });   // for the account dashboard
   }
-  async function grade() {
-    if (S.exDay.d === today() && S.exDay.n >= EX_CAP) { run.self = { why: 'cap', ticks: {} }; save(); return draw(); }
+  const next = () => { if (run.cur < N - 1) { run.cur++; save(); draw(); top(); } else finish(); };
+  // the AI grades the answer on screen (one request per question); when it is away or the daily limit is reached, the student grades themselves
+  async function check() {
+    const id = run.ids[run.cur];
+    if (busy || !text(id).trim()) return;
+    if (S.exDay.d === today() && S.exDay.n >= EX_CAP) { run.self = { id, why: 'cap', ticks: [] }; save(); return draw(); }
     busy = true; draw();
-    const items = run.ids.filter(id => text(id).trim()).map(id => ({ id, answer: text(id).slice(0, EX_MAX) }));
-    const res = items.length ? await aiGrade(items) : {};
+    const out = await aiGrade([{ id, answer: text(id).slice(0, EX_MAX) }]);
     busy = false;
-    if (!res) { run.self = { why: 'off', ticks: {} }; save(); return draw(); }
-    if (items.length) S.exDay = { d: today(), n: (S.exDay.d === today() ? S.exDay.n : 0) + 1 };
-    for (const id of run.ids) if (!res[id]) res[id] = { score: 0, ideas: EX[id].ideas.map(() => 0), comment: '' };   // no answer, no points
-    finish(res);
+    if (S.ex !== run) return;   // the student left the test while it was grading
+    if (!out) { run.self = { id, why: 'off', ticks: [] }; save(); return draw(); }
+    S.exDay = { d: today(), n: (S.exDay.d === today() ? S.exDay.n : 0) + 1 };
+    run.res[id] = out[id]; save(); draw();
   }
-  function seeGrade() {
-    finish(Object.fromEntries(run.ids.map(id => {
-      const t = run.self.ticks[id] || [], k = t.filter(Boolean).length;
-      return [id, { score: Math.round(10 * k / EX[id].ideas.length), ideas: EX[id].ideas.map((_, j) => t[j] ? 1 : 0), comment: '' }];
-    })));
+  function skip() {   // no answer, no points: the key ideas and the model answer are still shown
+    const id = run.ids[run.cur];
+    run.res[id] = { score: 0, ideas: EX[id].ideas.map(() => 0), comment: '' }; save(); draw();
+  }
+  function seeGrade() {   // the student's own grade of the answer on screen
+    const id = run.self.id, t = run.self.ticks, k = t.filter(Boolean).length;
+    run.res[id] = { score: Math.round(10 * k / EX[id].ideas.length), ideas: EX[id].ideas.map((_, j) => t[j] ? 1 : 0), comment: '', self: true };
+    run.self = null; save(); draw();
   }
   const head = (id, k) => h('div', { class: 'mq-top' }, h('span', { class: 'mq-n', text: String(k + 1) }), h('span', { class: 'mq-ch', text: chapTitle(EX[id].ch) }));
   const mine = id => text(id).trim() ? h('blockquote', { class: 'ex-mine', text: text(id) }) : h('p', { class: 'ex-note', text: 'No answer' });
   const model = (id, open) => h('details', { class: 'ex-model', open: open ? true : null }, h('summary', { text: 'Model answer' }), h('p', { text: EX[id].model }));
+  const verdict = sc => (sc >= 7 ? 'Good answer' : sc >= 4 ? 'Partly there' : 'Missing key ideas');
+  const ideasList = (id, r) => h('ul', { class: 'ex-ideas' }, EX[id].ideas.map((t, j) => h('li', { class: r.ideas[j] === 1 ? 'y' : r.ideas[j] ? 'h' : 'n' },
+    h('b', { 'aria-hidden': 'true', text: IDEA[r.ideas[j]][0] }), h('span', null, h('span', { class: 'vh', text: IDEA[r.ideas[j]][1] + ': ' }), t))));
+  // the bar under the question: where the student is, and the one button that moves on
+  const foot = (button) => h('div', { class: 'mq-foot' }, h('div', { class: 'count' }, h('span', { text: `Question ${run.cur + 1} of ${N}` }),
+    h('div', { class: 'mq-bar' }, h('i', { style: `width:${marked() / N * 100}%` }))), button);
   function draw() {
     if (run.done) {   // the results
       const total = run.ids.reduce((s, id) => s + run.res[id].score, 0), pct = Math.round(total / (10 * N) * 100), weak = run.ids.filter(id => run.res[id].score < 7).length;
@@ -296,9 +311,7 @@ VIEWS.explain = function () {
         return h('article', { class: 'mq' + (r.score >= 7 ? ' ok' : r.score <= 3 ? ' no' : ''), 'data-q': id },
           head(id, k), h('p', { class: 'mq-q', text: q.q }),
           h('div', null, h('span', { class: 'pill ' + level(r.score), text: `${r.score} / 10` })),
-          mine(id),
-          h('ul', { class: 'ex-ideas' }, q.ideas.map((t, j) => h('li', { class: r.ideas[j] === 1 ? 'y' : r.ideas[j] ? 'h' : 'n' },
-            h('b', { 'aria-hidden': 'true', text: IDEA[r.ideas[j]][0] }), h('span', null, h('span', { class: 'vh', text: IDEA[r.ideas[j]][1] + ': ' }), t)))),
+          mine(id), ideasList(id, r),
           r.comment ? h('p', { class: 'why', 'data-noi18n': '', text: r.comment }) : null,
           model(id, false));
       });
@@ -307,42 +320,50 @@ VIEWS.explain = function () {
           h('div', { class: 'ring', style: `--p:${pct}`, role: 'img', 'aria-label': `${pct}%` }, h('b', { class: 'num', text: `${pct}%` })),
           h('h1', { class: 'num', text: `${total} / ${10 * N}` }),
           h('p', { text: pct >= 80 ? 'Very good. Read the model answers to lock it in.' : pct >= 50 ? 'Good start. Check the ideas you missed.' : 'Keep going: read the model answers, then go back to Learn.' }),
-          run.self ? h('p', { class: 'ex-note', text: 'Self-graded' }) : null,
+          run.ids.some(id => run.res[id].self) ? h('p', { class: 'ex-note', text: 'Self-graded' }) : null,
           h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: again }, 'New test'),
             weak ? h('button', { class: 'btn', type: 'button', 'aria-pressed': String(!!run.wrongOnly), onclick: () => { run.wrongOnly = !run.wrongOnly; save(); draw(); } }, run.wrongOnly ? 'Show every question' : 'Show only my weak answers') : null)),
         qs, h('div', { class: 'row center' }, h('button', { class: 'btn primary', type: 'button', onclick: again }, 'New test')));
       return;
     }
+    const k = run.cur, id = run.ids[k], r = run.res[id];
     const quit = h('button', { class: 'btn ghost small lg leave', type: 'button', onclick: again }, 'Leave this test');
-    if (run.self) {   // grade yourself: tick the ideas your answer covers
-      const t = id => run.self.ticks[id] || (run.self.ticks[id] = []);
-      put(wrap, h('div', { class: 'row' }, h('h2', { text: 'Explain' }), h('span', { class: 'grow' }), quit),
-        h('p', { class: 'ex-note', text: run.self.why === 'cap' ? 'The daily AI limit is reached, so grade yourself: tick the key ideas your answer covers.' : 'The AI grader is not available right now, so grade yourself: tick the key ideas your answer covers.' }),
-        run.ids.map((id, k) => h('article', { class: 'mq', 'data-q': id },
-          head(id, k), h('p', { class: 'mq-q', text: EX[id].q }), mine(id), model(id, true),
-          h('ul', { class: 'ex-ideas' }, EX[id].ideas.map((x, j) => h('li', null, h('label', null,
-            h('input', { type: 'checkbox', checked: t(id)[j] ? true : null, onchange: e => { t(id)[j] = e.target.checked; save(); } }), h('span', { text: x }))))))),
-        h('div', { class: 'row center' }, h('button', { class: 'btn primary', type: 'button', onclick: seeGrade }, 'See my grade')));
+    const bar = h('div', { class: 'row' }, h('h2', { text: 'Explain' }), h('span', { class: 'grow' }), busy ? null : quit);
+    if (r) {   // the feedback on this answer, then the next question
+      put(wrap, bar,
+        h('article', { class: 'mq' + (r.score >= 7 ? ' ok' : r.score <= 3 ? ' no' : ''), 'data-q': id },
+          head(id, k), h('p', { class: 'mq-q', text: EX[id].q }),
+          h('div', null, h('span', { class: 'pill ' + level(r.score), text: `${r.score} / 10` }), ' ', h('b', { text: verdict(r.score) })),
+          mine(id), ideasList(id, r),
+          r.comment ? h('p', { class: 'why', 'data-noi18n': '', text: r.comment }) : null,
+          r.self ? h('p', { class: 'ex-note', text: 'Self-graded' }) : null,
+          model(id, true)),
+        foot(h('button', { class: 'btn primary', type: 'button', onclick: next }, k < N - 1 ? 'Next question' : 'See results')));
       return;
     }
-    let ask = null;   // the answers
-    const bar = h('i', { style: `width:${filled() / N * 100}%` }), cnt = h('span', { text: `${filled()} / ${N} answered` });
-    const sub = h('button', { class: 'btn primary', type: 'button', disabled: busy ? true : null, onclick: () => {
-      if (filled() === N) return grade();
-      if (ask) return;
-      ask = h('span', { class: 'confirm' }, 'Some questions have no answer. Submit anyway?', h('button', { class: 'btn small', type: 'button', onclick: grade }, 'Submit'), h('button', { class: 'btn small ghost', type: 'button', onclick: () => { ask.remove(); ask = null; } }, 'Keep answering'));
-      foot.before(ask); } }, busy ? 'Grading…' : 'Submit');
-    const foot = h('div', { class: 'mq-foot' }, h('div', { class: 'count' }, cnt, h('div', { class: 'mq-bar' }, bar)), sub);
-    put(wrap, h('div', { class: 'row' }, h('h2', { text: 'Explain' }), h('span', { class: 'grow' }), busy ? null : quit),
-      run.ids.map((id, k) => {
-        const n = h('span', { class: 'ex-cnt', text: `${text(id).length} / ${EX_MAX}` });
-        const ta = h('textarea', { class: 'ex-ans', rows: 5, maxlength: EX_MAX, 'aria-label': EX[id].q, readonly: busy ? true : null }); ta.value = text(id);
-        ta.addEventListener('input', () => {
-          run.ans[id] = ta.value; save(); n.textContent = `${ta.value.length} / ${EX_MAX}`;
-          cnt.textContent = `${filled()} / ${N} answered`; bar.style.width = filled() / N * 100 + '%';
-        });
-        return h('article', { class: 'mq' + (text(id).trim() ? ' done' : ''), 'data-q': id }, head(id, k), h('p', { class: 'mq-q', text: EX[id].q }), ta, n);
-      }), foot);
+    if (run.self) {   // grade yourself: tick the ideas your answer covers
+      const t = run.self.ticks;
+      put(wrap, bar,
+        h('p', { class: 'ex-note', text: run.self.why === 'cap' ? 'The daily AI limit is reached, so grade yourself: tick the key ideas your answer covers.' : 'The AI grader is not available right now, so grade yourself: tick the key ideas your answer covers.' }),
+        h('article', { class: 'mq', 'data-q': id },
+          head(id, k), h('p', { class: 'mq-q', text: EX[id].q }), mine(id), model(id, true),
+          h('ul', { class: 'ex-ideas' }, EX[id].ideas.map((x, j) => h('li', null, h('label', null,
+            h('input', { type: 'checkbox', checked: t[j] ? true : null, onchange: e => { t[j] = e.target.checked; save(); } }), h('span', { text: x })))))),
+        h('div', { class: 'row center' },
+          run.self.why === 'off' ? h('button', { class: 'btn', type: 'button', onclick: () => { run.self = null; save(); check(); } }, 'Try the AI again') : null,
+          h('button', { class: 'btn primary', type: 'button', onclick: seeGrade }, 'See my grade')));
+      return;
+    }
+    // the question: one at a time, answered in the student's own words
+    const n = h('span', { class: 'ex-cnt', text: `${text(id).length} / ${EX_MAX}` });
+    const ta = h('textarea', { class: 'ex-ans', rows: 7, maxlength: EX_MAX, 'aria-label': EX[id].q, readonly: busy ? true : null }); ta.value = text(id);
+    const go = h('button', { class: 'btn primary', type: 'button', disabled: busy || !text(id).trim() ? true : null, onclick: check }, busy ? 'Grading…' : 'Check answer');
+    ta.addEventListener('input', () => { run.ans[id] = ta.value; save(); n.textContent = `${ta.value.length} / ${EX_MAX}`; go.disabled = !ta.value.trim(); });
+    put(wrap, bar,
+      h('article', { class: 'mq' + (text(id).trim() ? ' done' : ''), 'data-q': id }, head(id, k), h('p', { class: 'mq-q', text: EX[id].q }), ta, n,
+        busy ? null : h('div', { class: 'row' }, h('span', { class: 'grow' }), h('button', { class: 'btn ghost small', type: 'button', onclick: skip }, 'Skip this question'))),
+      foot(go));
+    if (!busy && !text(id).trim() && wrap.isConnected) ta.focus({ preventScroll: true });
   }
   draw(); return wrap;
 };
@@ -469,7 +490,7 @@ VIEWS.exercises = function () {
       S.mcq = { ids: shuffle(ids).slice(0, Math.min(S.len, ids.length)).map(i => ({ i, order: shuffle([0, 1, 2, 3]) })), ans: {}, done: false };
     } else {
       const ids = BANK.filter(q => p.has(q.ch)).map(q => q.id);
-      S.ex = { ids: shuffle(ids).slice(0, Math.min(S.exLen, ids.length)), ans: {}, done: false, res: null, self: null };
+      S.ex = { ids: shuffle(ids).slice(0, Math.min(S.exLen, ids.length)), ans: {}, done: false, res: {}, cur: 0, self: null };
     }
     save(); render();
   };
@@ -519,13 +540,15 @@ const clockText = ms => {
 const wordsOf = s => (s || '').trim().split(/\s+/).filter(Boolean).length;
 const wordsText = s => tx(`${wordsOf(s)} words`, `${wordsOf(s)} mots`);
 const examDate = t => new Date(t).toLocaleDateString(xl() === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+// the paper (subject) of a run: runs and past exams saved before the other subjects existed have none, and are subject 1
+const paperOf = run => POL_EXAM.subjects.find(x => x.id === (run && run.subject)) || POL_EXAM.subjects[0];
 // the questions of a paper: Part 1 always; Part 2 is the essay or the five questions of the case study
-function itemsOf(topic) {
-  const L = xl();
-  const p1 = POL_EXAM.part1.map(q => ({ id: q.id, pts: q.pts, part: 1, text: q.text[L] }));
-  const p2 = topic === 'case'
-    ? POL_EXAM.case.map(q => ({ id: q.id, pts: q.pts, part: 2, text: q.text[L] }))
-    : [{ id: POL_EXAM.essay.id, pts: POL_EXAM.essay.pts, part: 2, text: POL_EXAM.essay.text[L] }];
+function itemsOf(run) {
+  const L = xl(), P = paperOf(run);
+  const p1 = P.part1.map(q => ({ id: q.id, pts: q.pts, part: 1, text: q.text[L] }));
+  const p2 = run.topic === 'case'
+    ? P.case.map(q => ({ id: q.id, pts: q.pts, part: 2, text: q.text[L] }))
+    : [{ id: P.essay.id, pts: P.essay.pts, part: 2, text: P.essay.text[L] }];
   return [...p1, ...p2];
 }
 // each question's points: its share of the key ideas the AI found (1 each, 0.5 partly, 0 missing), out of its points
@@ -551,14 +574,18 @@ VIEWS.exam = function () {
 
 function examIntro() {
   let past = S.exams || [];
-  const start = () => { S.exam = { start: Date.now(), ans: {}, phase: 'paper', topic: 'essay' }; save(); render(); };
+  // a random subject each time, never the one just done (S.examSubject = the last one drawn)
+  const start = () => {
+    const pool = POL_EXAM.subjects.filter(x => x.id !== S.examSubject), pick = pool[Math.floor(Math.random() * pool.length)];
+    S.examSubject = pick.id; S.exam = { start: Date.now(), ans: {}, phase: 'paper', topic: 'essay', subject: pick.id }; save(); render();
+  };
   const fact = (v, l) => h('div', { class: 'fact' }, h('b', { text: v }), h('span', { text: l }));
   const rule = (v, l) => h('div', null, h('b', { text: v }), h('small', { text: l }));
   return h('section', { class: 'exam-intro' },
     h('div', { class: 'mcq-start', id: 'hero' },
       h('div', { class: 'mcq-intro' },
         h('h1', { text: tx('Final exam', 'Examen final') }),
-        h('p', { text: tx('The course exam, the same paper every time.', 'L\'examen du cours, le même sujet à chaque fois.') }),
+        h('p', { text: tx('The course exam. A different subject is drawn at random each time.', 'L\'examen du cours. Un sujet différent est tiré au sort à chaque fois.') }),
         h('div', { class: 'facts' }, fact(`${POL_EXAM.minutes / 60} h`, tx('no documents', 'sans documents')), fact('20', tx('points', 'points')), fact(String(past.length), tx('exams finished', 'examens terminés')))),
       h('div', { class: 'mcq-set' },
         h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: tx('Rules', 'Règles') }),
@@ -566,12 +593,12 @@ function examIntro() {
         h('button', { class: 'btn primary mcq-go', type: 'button', onclick: start }, tx('Start the exam', 'Commencer l\'examen')),
         past.length ? h('details', { class: 'exam-history' }, h('summary', { text: tx('History', 'Historique') }),
           h('ul', { class: 'past' }, past.map(e => h('li', null,
-            h('span', { text: examDate(e.date) }), h('b', { class: 'num', text: `${sfmt(e.total)} / 20` }),
+            h('span', { text: examDate(e.date) }), h('span', { class: 'muted', text: `${tx('Subject', 'Sujet')} ${paperOf(e).id.slice(1)}` }), h('b', { class: 'num', text: `${sfmt(e.total)} / 20` }),
             h('button', { class: 'btn small ghost', type: 'button', onclick: () => { S.exam = Object.assign({}, e, { phase: 'done', review: true }); save(); render(); } }, tx('Open', 'Ouvrir')))))) : null)));
 }
 
 function examPaper(run) {
-  const A = run.ans, L = xl();
+  const A = run.ans, L = xl(), P = paperOf(run);
   // the timer sits where Ask AI sits on the other pages (Ask AI is hidden during the exam): bottom left, same glass pill
   const clockTxt = h('b', { id: 'examClock' }, h('span', { class: 'hm' }), h('span', { class: 'sec' }), h('span', { class: 'mn' }));   // H:MM:SS on a PC; on a phone only the minutes left
   const setClock = (el, ms) => { const t = clockText(ms), [hm, sec, mn] = el.children; hm.textContent = t.slice(0, 5); sec.textContent = t.slice(5); mn.textContent = String(Math.ceil(Math.max(0, ms) / 60000)); ring.style.strokeDashoffset = String(RING_LEN * (1 - Math.max(0, Math.min(1, ms / EXAM_MS)))); };
@@ -605,15 +632,15 @@ function examPaper(run) {
     onclick: () => { const y = window.scrollY; run.topic = t; save(); render(); window.scrollTo(0, y); } }, label);
   const part2 = run.topic === 'case'
     ? h('div', { class: 'sheet stack' }, h('h4', { text: tx('Topic 2: case study', 'Sujet 2 : étude de cas') }),
-      POL_EXAM.caseIntro[L].map(t => h('p', { text: t })),
-      POL_EXAM.case.map(it => q(it, 6)))
+      P.caseIntro[L].map(t => h('p', { text: t })),
+      P.case.map(it => q({ id: it.id, text: it.text[L] }, 6)))   // the text is {en, fr}: pass the chosen language, as Part 1 does
     : h('div', { class: 'sheet stack' }, h('h4', { text: tx('Topic 1: essay', 'Sujet 1 : dissertation') }),
-      h('p', { text: POL_EXAM.essay.text[L] }), area('essay', 14, tx('Essay', 'Dissertation')));
+      h('p', { text: P.essay.text[L] }), area(P.essay.id, 14, tx('Essay', 'Dissertation')));
   return h('section', { class: 'exam' }, clock,
     h('div', { class: 'row exam-top' }, h('h2', { text: tx('Final exam', 'Examen final') }), h('span', { class: 'grow' }),
       h('button', { class: 'btn primary', type: 'button', onclick: () => submitExam('hand-in') }, tx('Hand in the exam', 'Rendre l\'examen'))),
     h('h3', { class: 'exam-part', text: tx('Part 1: knowledge (8 points)', 'Partie 1 : connaissances (8 points)') }),
-    POL_EXAM.part1.map(it => q({ id: it.id, text: it.text[L] }, 4)),
+    P.part1.map(it => q({ id: it.id, text: it.text[L] }, 4)),
     h('h3', { class: 'exam-part', text: tx('Part 2: topic (12 points)', 'Partie 2 : sujet (12 points)') }),
     h('div', { class: 'row', role: 'radiogroup', 'aria-label': tx('Topic', 'Sujet') },
       topicBtn('essay', tx('Topic 1: essay', 'Sujet 1 : dissertation')), topicBtn('case', tx('Topic 2: case study', 'Sujet 2 : étude de cas'))),
@@ -630,7 +657,7 @@ function submitExam(why) {
   markPaper();
 }
 async function markPaper() {
-  const run = S.exam, items = itemsOf(run.topic), L = xl();
+  const run = S.exam, items = itemsOf(run), L = xl();
   const headers = { 'content-type': 'application/json' };
   try { const tok = window.RH && RH.auth && await RH.auth.token(); if (tok) headers.authorization = 'Bearer ' + tok; } catch (e) {}
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 60000);
@@ -641,7 +668,7 @@ async function markPaper() {
     if (!r.ok || !Array.isArray(j.results)) throw new Error('marking');
     run.ai = j.results; run.phase = 'done'; run.date = Date.now();
     const sc = scoreOf(run, items);
-    S.exams = [{ date: run.date, topic: run.topic, total: sc.total, p1: sc.p1, p2: sc.p2, ans: run.ans, ai: run.ai }].concat(S.exams || []).slice(0, 30);
+    S.exams = [{ date: run.date, topic: run.topic, subject: run.subject || 's1', total: sc.total, p1: sc.p1, p2: sc.p2, ans: run.ans, ai: run.ai }].concat(S.exams || []).slice(0, 30);
     save();
     window.RH && RH.progress && RH.progress.record({ course: 'pol', mode: 'exam', score: sc.total, max: 20 });   // for the account dashboard
   } catch (e) {
@@ -660,7 +687,7 @@ function examMarking(run) {
 }
 
 function examResults(run) {
-  const items = itemsOf(run.topic), sc = scoreOf(run, items), L = xl();
+  const items = itemsOf(run), sc = scoreOf(run, items), L = xl();
   const mark = { 1: tx('present', 'présente'), 0.5: tx('partly', 'en partie'), 0: tx('missing', 'absente') };
   const row = it => {
     const pts = sc.pts[it.id], g = (run.ai || []).find(x => x.id === it.id) || { ideas: [], comment: '' };
