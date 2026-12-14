@@ -13,9 +13,9 @@ const fxPhone = () => window.matchMedia('(max-width: 979px)').matches;
 /* The account picker (11 December 2026): one box that is both a drop-down (the chevron, grouped like the old list) and a
    search field (type "Inpu" and Input VAT is offered). Same contract as the select it replaced: .value is the English
    account name or '', a 'change' event fires when it changes, .focus() goes to the field. Matches the shown (French) name too. */
-function fxSelect(v) {
+function fxSelect(v, groups) {
   const T = s => (window.uiT ? window.uiT(s) : s), norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
-  const all = FX_GROUPS.flatMap(([g, list]) => list.map(a => ({ g, a })));
+  const all = (groups || FX_GROUPS).flatMap(([g, list]) => list.map(a => ({ g, a })));
   let value = '', open = false, act = -1, shown = [];
   const input = h('input', { type: 'text', class: 'fxcb-in', role: 'combobox', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Account', 'aria-autocomplete': 'list', 'aria-expanded': 'false', placeholder: T('Account…') });
   const chev = h('button', { type: 'button', class: 'fxcb-btn', tabindex: '-1', 'aria-label': 'Show the accounts' });
@@ -134,29 +134,42 @@ VIEWS.full = function () {
   const wrap = h('section', null);
   let timer = null, io = null;
   const setTop = () => { const t = $('.top'); document.documentElement.style.setProperty('--toph', (t ? t.offsetHeight : 100) + 'px'); };
-  const stop = () => { if (timer) clearInterval(timer); timer = null; if (io) io.disconnect(); io = null; document.body.classList.remove('fx-wide'); window.removeEventListener('resize', setTop); };
+  const stop = () => { FIN.stop(); if (timer) clearInterval(timer); timer = null; if (io) io.disconnect(); io = null; document.body.classList.remove('fx-wide'); window.removeEventListener('resize', setTop); };
   cleanup.push(stop);
   const lvl = C => h('span', { class: 'fx-lvl l' + C.level, text: FX_LEVELS[C.level] });
 
   /* ---------- starter: choose a difficulty, then start the case (like the MCQ starter) ---------- */
   function list() {
-    fxMode = 'start'; stop(); window.scrollTo(0, 0); S.fxLast = null; save();
+    fxMode = 'start'; stop(); window.scrollTo(0, 0); S.fxLast = null; S.finLast = null; save();
     const nTx = fxGenerate(1000, 5).T.length;   // about 17 entries, all of them hard
-    const hist = S.fxHist || [];
+    let f = S.fxFormat === 'fin' ? 'fin' : 'mid';   // the format: Midterms (the full cases) or Finals (a quarter from opening balances)
     const fact = (v, l) => h('div', { class: 'fact' }, h('b', { text: v }), h('span', { text: l }));
     const dateOf = t => new Date(t).toLocaleDateString(document.documentElement.lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
     // as the exam page of the other courses: the facts under the title, the choice, Start, and the History drop-down
+    const intro = h('p'), facts = h('div', { class: 'facts' }), rules = h('div', { class: 'mcq-len mcq-rules' }), histBox = h('div', { class: 'exam-hist' });
+    const paint = () => {
+      S.fxFormat = f; save();
+      const hist = (S.fxHist || []).filter(e => (e.fmt || 'mid') === f);
+      intro.textContent = f === 'fin' ? 'A new quarter each time. Opening balances, 15 questions.' : 'A new made-up company each time. Only the harder entries.';
+      facts.replaceChildren(fact('1 h 30', 'time limit'), f === 'fin' ? fact('15', 'questions') : fact(String(nTx), 'transactions'), fact(String(hist.length), 'exams finished'));
+      rules.replaceChildren(...(f === 'fin' ? [['Worksheet', 'journal entries'], ['Answer sheet', '4 columns'], ['Score', 'out of 100']] : [['Journal', 'entries'], ['Statements', '2 reports'], ['Score', 'out of 100']])
+        .map(([v, l]) => h('div', null, h('b', { text: v }), h('small', { text: l }))));
+      histBox.replaceChildren(hist.length ? h('details', { class: 'exam-history' }, h('summary', { text: 'History' }),
+        h('ul', { class: 'past' }, hist.map(e => h('li', null, h('span', { text: `${dateOf(e.date)} · ${e.name}` }), h('b', { class: 'num', text: `${e.pct}%` }))))) : null);
+    };
     wrap.replaceChildren(h('div', { class: 'mcq-start', id: 'hero' },
-      h('div', { class: 'mcq-intro' }, h('h1', { text: 'Exam' }),
-        h('p', { text: 'A new made-up company each time. Only the harder entries.' }),
-        h('div', { class: 'facts' }, fact('1 h 30', 'time limit'), fact(String(nTx), 'transactions'), fact(String(hist.length), 'exams finished'))),
+      h('div', { class: 'mcq-intro' }, h('h1', { text: 'Exam' }), intro, facts),
       h('div', { class: 'mcq-set' },
-        h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Rules' }),
-          h('div', { class: 'mcq-len mcq-rules' }, [['Journal', 'entries'], ['Statements', '2 reports'], ['Score', 'out of 100']].map(([v, l]) => h('div', null, h('b', { text: v }), h('small', { text: l }))))),
-        h('button', { class: 'btn primary mcq-go', type: 'button', onclick: () => newCase(5) }, 'Start the exam'),
-        hist.length ? h('details', { class: 'exam-history' }, h('summary', { text: 'History' }),
-          h('ul', { class: 'past' }, hist.map(e => h('li', null,
-            h('span', { text: `${dateOf(e.date)} · ${e.name}` }), h('b', { class: 'num', text: `${e.pct}%` })))) ) : null)));
+        h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Rules' }), rules),
+        h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Format' }), fmtSwitch(f, k => { f = k; paint(); })),
+        h('button', { class: 'btn primary mcq-go', type: 'button', onclick: () => f === 'fin' ? newFinals() : newCase(5) }, 'Start the exam'),
+        histBox)));
+    paint();
+  }
+  /* a new quarter for the Finals: a new company and new figures, straight into the split screen */
+  function newFinals() {
+    S.finSeed = 1000 + Math.floor(Math.random() * 9000); S.fin = null; S.fxFormat = 'fin'; save();
+    fxMode = 'finrun'; finRun(wrap, finGenerate(S.finSeed), list);
   }
   /* a new case: a new case number, the chosen difficulty, straight into the split screen */
   function newCase(level) {
@@ -468,8 +481,9 @@ VIEWS.full = function () {
 
   if (!S.fxSeed) { S.fxSeed = 1000 + Math.floor(Math.random() * 9000); S.fxLevel = S.fxLevel || 2; }
   fxSetCase(S.fxSeed, S.fxLevel);
-  if (!fxBooted) { fxBooted = true; const l = S.fxLast; if (l && (l.mode === 'run' || l.mode === 'cover')) { fxMode = l.mode; fxCur = 0; } }
-  if (fxMode === 'run' && fxCur != null) run(0); else if (fxMode === 'cover' && fxCur != null) cover(0); else list();
+  if (!fxBooted) { fxBooted = true; const l = S.fxLast; if (l && (l.mode === 'run' || l.mode === 'cover')) { fxMode = l.mode; fxCur = 0; } else if (S.fxFormat === 'fin' && S.finLast && S.finLast.mode === 'run' && S.finSeed) fxMode = 'finrun'; }
+  if (fxMode === 'finrun' && S.finSeed) finRun(wrap, finGenerate(S.finSeed), list);
+  else if (fxMode === 'run' && fxCur != null) run(0); else if (fxMode === 'cover' && fxCur != null) cover(0); else list();
   return wrap;
 };
 

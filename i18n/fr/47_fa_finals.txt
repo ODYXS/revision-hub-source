@@ -1,0 +1,263 @@
+Midterms||Partiels
+Finals||Finaux
+Format||Format
+A new quarter each time. Opening balances, 15 questions.||Un nouveau trimestre à chaque fois. Soldes d'ouverture, 15 questions.
+Worksheet||Feuille de travail
+journal entries||écritures
+4 columns||4 colonnes
+New exam||Nouvel examen
+TOTAL||TOTAL
+Balances at 1 January 2027||Soldes au 1er janvier 2027
+Required work||Travail demandé
+Worksheet:||Feuille de travail :
+Answer sheet:||Copie :
+Important:||Important :
+record the journal entries for each question. It is not graded, but it is mandatory: it must support your answers on the answer sheet.||enregistre les écritures de chaque question. Elle n'est pas notée, mais elle est obligatoire : elle doit justifier tes réponses sur la copie.
+complete the four-column Balance of Accounts as at 31 March 2027. Include the opening balances in the debit and credit movement columns.||remplis la balance des comptes à quatre colonnes au 31 mars 2027. Inclus les soldes d'ouverture dans les colonnes de mouvements au débit et au crédit.
+on the real exam, an answer sheet handed in without the corresponding worksheet gets zero, whatever the answers.||à l'examen réel, une copie rendue sans la feuille de travail correspondante vaut zéro, quelles que soient les réponses.
+Write your entries here. They are not graded and nothing is checked. Press “Show the correct entries” on a question when you want to compare.||Écris tes écritures ici. Elles ne sont pas notées et rien n'est vérifié. Appuie sur « Afficher les écritures correctes » d'une question quand tu veux comparer.
+Show the correct entries||Afficher les écritures correctes
+Hide the correct entries||Masquer les écritures correctes
+Go to the worksheet for question {0}||Aller à la feuille de travail de la question {0}
+Balance of Accounts at 31 March 2027||Balance des comptes au 31 mars 2027
+Dr. Mov.||Mvt Dr
+Cr. Mov.||Mvt Cr
+Dr. Balance||Solde Dr
+Cr. Balance||Solde Cr
+TOTAL – Balance Sheet Accounts||TOTAL – Comptes de bilan
+TOTAL – Income Statement Accounts||TOTAL – Comptes de résultat
+Green: right. Red: wrong or missing, with the correct figure under it. A figure typed where nothing is expected costs a point.||Vert : juste. Rouge : faux ou manquant, avec le bon montant dessous. Un montant saisi là où rien n'est attendu coûte un point.
+Debit and credit movements include the opening balances. Leave an empty box for zero. Each right figure is 1 point; a figure typed where nothing is expected costs 1.||Les mouvements au débit et au crédit incluent les soldes d'ouverture. Laisse une case vide pour zéro. Chaque montant juste vaut 1 point ; un montant saisi là où rien n'est attendu coûte 1.
+Submit the answer sheet||Rendre la copie
+Your worksheet is empty. On the real exam, an answer sheet without its worksheet gets zero; here your score is shown anyway. Press Submit again to hand it in.||Ta feuille de travail est vide. À l'examen réel, une copie sans sa feuille de travail vaut zéro ; ici ton score s'affiche quand même. Appuie encore sur Valider pour la rendre.
+Only {0} boxes are filled in. Press Submit again to hand it in as it is.||Seulement {0} cases sont remplies. Appuie encore sur Valider pour la rendre telle quelle.
+not submitted||non rendu
+{0} of {1} boxes filled in||{0} cases remplies sur {1}
+Excellent: you are ready for this kind of exam.||Excellent : tu es prêt pour ce type d'examen.
+Good work. Compare the red boxes with the correct entries, then try another quarter.||Bon travail. Compare les cases rouges avec les écritures correctes, puis essaie un autre trimestre.
+Halfway there. Read the correct entries of the worksheet, then try another quarter.||À mi-chemin. Lis les écritures correctes de la feuille de travail, puis essaie un autre trimestre.
+Keep going: read every correct entry, then start a new quarter.||Continue : lis chaque écriture correcte, puis commence un nouveau trimestre.
+Start this exam again||Refaire cet examen
+Exam complete||Examen terminé
+Unearned Revenue||Produits constatés d'avance
+Retained Earnings||Report à nouveau
+Interest Revenue||Produits d'intérêts
+External Expenses||Charges externes
+Maintenance Expense||Entretien et réparations
+Training & Staff Development Expenses||Formation du personnel
+Property, Plant and Equipment - Gross||Immobilisations corporelles (brut)
+professional computers||ordinateurs professionnels
+smart-office devices||objets connectés de bureau
+networking equipment||équipements réseau
+security cameras||caméras de sécurité
+audio-visual equipment||équipements audiovisuels
+office printers||imprimantes de bureau
+conference screens||écrans de conférence
+wireless access points||bornes Wi-Fi
+AI computing servers||serveurs de calcul IA
+3D printers||imprimantes 3D
+server racks||baies de serveurs
+video-conference systems||systèmes de visioconférence
+laser cutters||découpeuses laser
+December VAT return and amounts due||Déclaration de TVA de décembre et sommes dues
+Merchandise and equipment||Marchandises et matériel
+Consulting and a sale on account||Conseil et une vente à crédit
+Advertising, rent and a quotation||Publicité, loyer et un devis
+End of January||Fin janvier
+January VAT return and amounts due||Déclaration de TVA de janvier et sommes dues
+Merchandise bought and a customer order||Marchandises achetées et une commande client
+Sales and IT support||Ventes et assistance informatique
+End of February||Fin février
+February VAT return and the AGM||Déclaration de TVA de février et assemblée générale
+Consulting and a delivery||Conseil et une livraison
+A sale and maintenance||Une vente et un entretien
+Marketing, a collection and a payment||Marketing, un encaissement et un paiement
+End of March||Fin mars
+VAT position and income tax||Position de TVA et impôt sur les sociétés
+VAT is 20% and corporate income tax is 25%.||La TVA est de 20 % et l'impôt sur les sociétés de 25 %.
+Each amount says whether it is VAT excl. or VAT incl.||Chaque montant précise s'il est HT ou TTC.
+The company uses a perpetual inventory system: every sale of merchandise also records its cost (Dr Cost of Goods Sold / Cr Inventory).||L'entreprise tient un inventaire permanent : chaque vente de marchandises enregistre aussi son coût (Dr Coût d'achat des marchandises vendues / Cr Stocks).
+VAT is settled monthly.||La TVA est réglée chaque mois.
+At each month-end the VAT position is recorded: Output VAT and Input VAT are closed into VAT Payable (or VAT Receivable).||À chaque fin de mois, la position de TVA est enregistrée : TVA collectée et TVA déductible sont soldées dans TVA à décaisser (ou Crédit de TVA).
+The return for a month is filed in the following month, and that is when a VAT payable is paid.||La déclaration d'un mois est déposée le mois suivant, et c'est à ce moment que la TVA à décaisser est payée.
+A VAT receivable is carried forward, never refunded: it stays on the books and is used first against the next VAT payable.||Un crédit de TVA est reporté, jamais remboursé : il reste en comptabilité et s'impute en premier sur la prochaine TVA à décaisser.
+No VAT on salaries, interest, insurance, capital or loans.||Pas de TVA sur les salaires, les intérêts, l'assurance, le capital ni les emprunts.
+Depreciation is straight-line by month; the month an asset starts being used counts as a full month.||L'amortissement est linéaire, au mois ; le mois où un bien est mis en service compte pour un mois complet.
+A payment that covers future months is a prepaid expense (excluding VAT) until the months are used.||Un paiement qui couvre des mois futurs est une charge constatée d'avance (hors TVA) tant que les mois ne sont pas écoulés.
+Cash received before delivery is an unearned revenue (excluding VAT) until the goods are delivered.||Un encaissement avant livraison est un produit constaté d'avance (hors TVA) jusqu'à la livraison.
+Interest and income tax owed are recorded in Other Liabilities.||Les intérêts et l'impôt sur les sociétés dus sont enregistrés dans Autres dettes.
+Net Income is last year's profit, kept in its own account until the shareholders decide where it goes.||Le résultat net est le bénéfice de l'an dernier, gardé dans son propre compte jusqu'à ce que les actionnaires décident de son affectation.
+Expense accounts: online advertising and campaigns go to Advertising Expense, outsourced services such as IT support to External Expenses, repairs and maintenance to Maintenance Expense, and rent to Rent Expense.||Comptes de charges : la publicité en ligne et les campagnes vont en Publicité, les services externalisés comme l'assistance informatique en Charges externes, les réparations et l'entretien en Entretien et réparations, et le loyer en Loyers.
+Record each event as its own entry.||Enregistre chaque événement dans sa propre écriture.
+The movement columns of the answer sheet total every debit and every credit posted to the account, the opening balance included.||Les colonnes de mouvements de la copie totalisent chaque débit et chaque crédit passés sur le compte, solde d'ouverture compris.
+The company provides consulting services and sells {0} and {1} to business customers.||L'entreprise fournit des services de conseil et vend des {0} et des {1} à des clients professionnels.
+It was established in 2026 and enters 2027 with both consulting assignments and merchandise orders.||Créée en 2026, elle entre en 2027 avec des missions de conseil et des commandes de marchandises.
+Accounts Receivable: {0} due on 20 January 2027; {1} due on 15 February 2027.||Créances clients : {0} à encaisser le 20 janvier 2027 ; {1} à encaisser le 15 février 2027.
+All invoices were issued in 2026.||Toutes les factures ont été émises en 2026.
+Accounts Payable: {0} due on 25 January 2027; {1} due on 20 February 2027.||Dettes fournisseurs : {0} à payer le 25 janvier 2027 ; {1} à payer le 20 février 2027.
+All invoices relate to 2026 purchases.||Toutes les factures concernent des achats de 2026.
+Accumulated Depreciation: relates to equipment acquired and put into use on 1 April 2026.||Amortissements cumulés : concernent du matériel acquis et mis en service le 1er avril 2026.
+The equipment is depreciated on a straight-line basis at an unchanged monthly rate.||Le matériel est amorti de façon linéaire, à un taux mensuel inchangé.
+Other Liabilities: {0} in interest payable and {1} in corporate income tax payable, both due on 31 January 2027 and relating to 2026.||Autres dettes : {0} d'intérêts à payer et {1} d'impôt sur les sociétés à payer, tous deux exigibles le 31 janvier 2027 et relatifs à 2026.
+Prepaid Expenses: {0} for insurance covering 1 January to 31 March 2027 and {1} for office rent covering January 2027.||Charges constatées d'avance : {0} d'assurance couvrant du 1er janvier au 31 mars 2027 et {1} de loyer des bureaux couvrant janvier 2027.
+VAT Payable: the VAT for December 2026.||TVA à décaisser : la TVA de décembre 2026.
+Bank Loan: {0} at {1}% a year, interest paid monthly one month later.||Emprunt bancaire : {0} au taux de {1} % par an, intérêts payés chaque mois, un mois plus tard.
+Net Income: the profit of 2026, not yet transferred to retained earnings.||Résultat net : le bénéfice de 2026, pas encore affecté au report à nouveau.
+The company files its December VAT return and takes the appropriate accounting action.||L'entreprise dépose sa déclaration de TVA de décembre et passe l'écriture appropriée.
+The company files its January VAT return and takes the appropriate accounting action.||L'entreprise dépose sa déclaration de TVA de janvier et passe l'écriture appropriée.
+The company files its February VAT return and takes the appropriate accounting action.||L'entreprise dépose sa déclaration de TVA de février et passe l'écriture appropriée.
+On 20 January, the company collects the customer invoices due that day.||Le 20 janvier, l'entreprise encaisse les factures clients échues ce jour-là.
+On 25 January, the company settles the supplier invoices due that day.||Le 25 janvier, l'entreprise règle les factures fournisseurs échues ce jour-là.
+On 31 January, the company settles the interest and income tax liabilities inherited from 2026.||Le 31 janvier, l'entreprise règle les dettes d'intérêts et d'impôt sur les sociétés héritées de 2026.
+The company receives {0} costing {1} (VAT excl.).||L'entreprise reçoit des {0} pour {1} (HT).
+The supplier allows payment in February.||Le fournisseur accorde un paiement en février.
+The company purchases {0} for {1} (VAT excl.), pays immediately and puts the equipment into use in January.||L'entreprise achète des {0} pour {1} (HT), paie immédiatement et met le matériel en service en janvier.
+It is depreciated over {0} years on a straight-line basis, with a full month of depreciation from January.||Le matériel est amorti de façon linéaire sur {0} ans, avec un mois complet d'amortissement dès janvier.
+The company completes a consulting assignment for {0} (VAT excl.).||L'entreprise réalise une mission de conseil de {0} (HT).
+The customer pays immediately.||Le client paie immédiatement.
+The company sells {0} for {1} (VAT excl.) on account, payable in February.||L'entreprise vend des {0} pour {1} (HT) à crédit, payables en février.
+The customer receives the merchandise immediately.||Le client reçoit les marchandises immédiatement.
+Its original cost was {0}.||Leur coût d'origine était de {0}.
+The company receives an online advertising service costing {0} (VAT incl.).||L'entreprise reçoit un service de publicité en ligne d'un coût de {0} (TTC).
+The invoice is paid immediately.||La facture est payée immédiatement.
+The company receives an invoice for office rent covering February and March, amounting to {0} (VAT excl.).||L'entreprise reçoit une facture de loyer des bureaux pour février et mars, d'un montant de {0} (HT).
+The company receives a quotation of {0} (VAT excl.) for renovating its offices.||L'entreprise reçoit un devis de {0} (HT) pour rénover ses bureaux.
+The company finds the price attractive and considers proceeding.||L'entreprise trouve le prix intéressant et envisage de donner suite.
+The company pays {0} in January salaries and records {1} in January loan interest, payable in February.||L'entreprise paie {0} de salaires de janvier et enregistre {1} d'intérêts d'emprunt de janvier, payables en février.
+The company collects the outstanding invoice for the {0} sold on credit in January.||L'entreprise encaisse la facture en attente de la vente à crédit de {0} en janvier.
+The company also collects the {0} customer invoice due on 15 February.||L'entreprise encaisse aussi la facture client de {0} échue le 15 février.
+The company settles the supplier invoices due on 20 February.||L'entreprise règle les factures fournisseurs échues le 20 février.
+The company also pays the January merchandise purchase invoice (see question 2).||L'entreprise paie aussi la facture d'achat de marchandises de janvier (voir question 2).
+The company receives {0} costing {1} (VAT excl.), payable in March.||L'entreprise reçoit des {0} pour {1} (HT), payables en mars.
+A customer orders {0} worth {1} (VAT excl.) for delivery in March and pays the full invoice immediately.||Un client commande des {0} d'une valeur de {1} (HT) à livrer en mars et paie immédiatement la totalité de la facture.
+The company completes a consulting project for {0} (VAT excl.), payable in March.||L'entreprise réalise un projet de conseil de {0} (HT), payable en mars.
+The company sells {0} for {1} (VAT excl.).||L'entreprise vend des {0} pour {1} (HT).
+The customer pays immediately and receives the merchandise, which originally cost {0}.||Le client paie immédiatement et reçoit les marchandises, qui avaient coûté {0}.
+The company receives an invoice for outsourced IT support covering March and April, costing {0} (VAT excl.).||L'entreprise reçoit une facture d'assistance informatique externalisée pour mars et avril, d'un coût de {0} (HT).
+On 28 February, the company pays {0} in salaries and the interest due from January.||Le 28 février, l'entreprise paie {0} de salaires et les intérêts dus pour janvier.
+It records {0} in February loan interest, payable in March.||Elle enregistre {0} d'intérêts d'emprunt de février, payables en mars.
+The company holds its Annual General Meeting (AGM).||L'entreprise tient son assemblée générale annuelle (AG).
+The shareholders approve the financial statements for 2026 and decide to transfer the entire net income for that year to retained earnings, without distributing any dividends.||Les actionnaires approuvent les comptes de 2026 et décident d'affecter la totalité du résultat net de l'année au report à nouveau, sans distribuer de dividendes.
+The customer pays {0} immediately, and the remaining invoice balance is payable in April.||Le client paie {0} immédiatement, et le solde de la facture est payable en avril.
+The company delivers the {0} fully paid for in February (question 7).||L'entreprise livre les {0} (commande payée en totalité en février, question 7).
+The merchandise originally cost {0}.||Les marchandises avaient coûté {0}.
+The company sells {0} for {1} (VAT excl.) on account, payable in April.||L'entreprise vend des {0} pour {1} (HT) à crédit, payables en avril.
+The customer receives the merchandise, which originally cost {0}.||Le client reçoit les marchandises, qui avaient coûté {0}.
+The company receives a maintenance service costing {0} (VAT incl.).||L'entreprise reçoit un service d'entretien d'un coût de {0} (TTC).
+The company receives an invoice for a marketing campaign covering April to June, costing {0} (VAT excl.).||L'entreprise reçoit une facture de campagne marketing couvrant avril à juin, d'un coût de {0} (HT).
+The company collects the consulting invoice due in March (see question 8).||L'entreprise encaisse la facture de conseil échue en mars (voir question 8).
+The company pays the outstanding supplier invoice for the {0} purchased in February (see question 7).||L'entreprise paie la facture fournisseur en attente pour l'achat de {0} de février (voir question 7).
+On 31 March, the company pays {0} in salaries and the interest due from February.||Le 31 mars, l'entreprise paie {0} de salaires et les intérêts dus pour février.
+It records {0} in March loan interest, payable in April.||Elle enregistre {0} d'intérêts d'emprunt de mars, payables en avril.
+The company records depreciation for the first quarter of 2027.||L'entreprise enregistre l'amortissement du premier trimestre 2027.
+The company determines and records corporate income tax for the first quarter.||L'entreprise détermine et enregistre l'impôt sur les sociétés du premier trimestre.
+The tax remains payable after quarter-end.||L'impôt reste à payer après la fin du trimestre.
+The corresponding return and any payment will be due in April.||La déclaration correspondante et l'éventuel paiement seront dus en avril.
+The company determines and records its VAT position for January.||L'entreprise détermine et enregistre sa position de TVA de janvier.
+The company determines and records its VAT position for February.||L'entreprise détermine et enregistre sa position de TVA de février.
+The company determines and records its VAT position for March.||L'entreprise détermine et enregistre sa position de TVA de mars.
+At month-end, the company records the January rent and insurance expenses.||En fin de mois, l'entreprise enregistre les charges de loyer et d'assurance de janvier.
+At month-end, the company records the February rent and insurance expenses.||En fin de mois, l'entreprise enregistre les charges de loyer et d'assurance de février.
+At month-end, the company records the March rent and insurance expenses and the outsourced IT support relating to March.||En fin de mois, l'entreprise enregistre les charges de loyer et d'assurance de mars et l'assistance informatique externalisée relative à mars.
+The December VAT position was recorded at the end of December and left a VAT payable of {0}.||La position de TVA de décembre a été enregistrée fin décembre et a laissé une TVA à décaisser de {0}.
+The January VAT position was recorded at the end of January and left a VAT payable of {0}.||La position de TVA de janvier a été enregistrée fin janvier et a laissé une TVA à décaisser de {0}.
+The February VAT position was recorded at the end of February and left a VAT payable of {0}.||La position de TVA de février a été enregistrée fin février et a laissé une TVA à décaisser de {0}.
+Filing the return means paying it: VAT Payable ↓ and Cash ↓.||Déposer la déclaration revient à la payer : TVA à décaisser ↓ et Trésorerie ↓.
+It is not an expense.||Ce n'est pas une charge.
+The customer settles what it owed: Cash ↑ and Accounts Receivable ↓ by {0}.||Le client règle ce qu'il devait : Trésorerie ↑ et Créances clients ↓ de {0}.
+The revenue and the VAT were recorded in 2026, so they are not recorded again.||Le chiffre d'affaires et la TVA ont été enregistrés en 2026, ils ne le sont donc pas à nouveau.
+Paying a supplier only clears the debt: Accounts Payable ↓ and Cash ↓ by {0}.||Payer un fournisseur ne fait que solder la dette : Dettes fournisseurs ↓ et Trésorerie ↓ de {0}.
+The purchase was recorded in 2026; paying is not a new expense.||L'achat a été enregistré en 2026 ; payer n'est pas une nouvelle charge.
+Both debts were recorded in 2026 (in Other Liabilities): {0} of interest and {1} of income tax.||Les deux dettes ont été enregistrées en 2026 (dans Autres dettes) : {0} d'intérêts et {1} d'impôt sur les sociétés.
+Paying them clears the liability: Other Liabilities ↓ and Cash ↓.||Les payer solde la dette : Autres dettes ↓ et Trésorerie ↓.
+They are not expenses of 2027.||Ce ne sont pas des charges de 2027.
+Goods bought to be resold are not an expense yet: they are an asset, Inventory.||Des marchandises achetées pour être revendues ne sont pas encore une charge : c'est un actif, Stocks.
+It is recorded at {0} excluding VAT; the VAT paid ({1}) is recoverable: Input VAT.||Elle est enregistrée à {0} hors TVA ; la TVA payée ({1}) est récupérable : TVA déductible.
+A fixed asset is recorded at cost, not as an expense.||Une immobilisation est enregistrée à son coût, pas en charge.
+The depreciation is recorded at the end of the quarter.||L'amortissement est enregistré à la fin du trimestre.
+The service is completed, so it is revenue now: {0} excluding VAT.||Le service est rendu, c'est donc du chiffre d'affaires maintenant : {0} hors TVA.
+The goods are delivered, so it is revenue now: {0} excluding VAT.||Les marchandises sont livrées, c'est donc du chiffre d'affaires maintenant : {0} hors TVA.
+The VAT charged ({0}) is owed to the State: Output VAT.||La TVA facturée ({0}) est due à l'État : TVA collectée.
+{0} is received now and the customer still owes {1} (Accounts Receivable).||{0} sont encaissés maintenant et le client doit encore {1} (Créances clients).
+Not paid yet: the customer owes {0} (Accounts Receivable).||Pas encore payé : le client doit {0} (Créances clients).
+Perpetual inventory: the goods leave the stock when they are sold, so their cost is an expense now (Cost of Goods Sold) and Inventory falls by {0}.||Inventaire permanent : les marchandises sortent du stock quand elles sont vendues, leur coût est donc une charge maintenant (Coût d'achat des marchandises vendues) et les Stocks baissent de {0}.
+There is no VAT on this entry.||Il n'y a pas de TVA sur cette écriture.
+Advertising is used up at once, so it is an expense.||La publicité est consommée tout de suite : c'est une charge.
+VAT included: expense = {0} ÷ 1.2 = {1}; the VAT ({2}) is recoverable: Input VAT.||TVA comprise : charge = {0} ÷ 1.2 = {1} ; la TVA ({2}) est récupérable : TVA déductible.
+The rent is for February and March, months that have not started, so it is not an expense yet: it is an asset, Prepaid Expenses, of {0} excluding VAT.||Le loyer porte sur février et mars, des mois qui n'ont pas commencé : ce n'est pas encore une charge, c'est un actif, Charges constatées d'avance, de {0} hors TVA.
+The VAT paid ({0}) is recoverable: Input VAT.||La TVA payée ({0}) est récupérable : TVA déductible.
+A quotation is only an offer: nothing has been exchanged, so there is nothing to record.||Un devis n'est qu'une offre : rien n'a été échangé, il n'y a donc rien à enregistrer.
+No entry.||Aucune écriture.
+Salaries are an expense with no VAT, paid now: Cash falls by {0}.||Les salaires sont une charge sans TVA, payée maintenant : la Trésorerie baisse de {0}.
+The January interest is an expense of January that is paid in February, so it is owed: Other Liabilities ↑.||Les intérêts de janvier sont une charge de janvier payée en février, ils sont donc dus : Autres dettes ↑.
+No VAT on interest.||Pas de TVA sur les intérêts.
+Both VAT accounts are closed.||Les deux comptes de TVA sont soldés.
+Output VAT ({0}) is less than Input VAT ({1}), so the State owes the company {2}: VAT Receivable (an asset).||La TVA collectée ({0}) est inférieure à la TVA déductible ({1}) : l'État doit {2} à l'entreprise : Crédit de TVA (un actif).
+It is carried forward, not refunded.||Il est reporté, pas remboursé.
+It is added to the {0} already carried forward.||Il s'ajoute aux {0} déjà reportés.
+It is not refunded: it is carried forward and used against the next VAT payable.||Il n'est pas remboursé : il est reporté et imputé sur la prochaine TVA à décaisser.
+So nothing is paid and there is no entry.||Rien n'est donc payé et il n'y a pas d'écriture.
+No cash moves and there is no VAT on this adjustment.||Aucune trésorerie ne bouge et il n'y a pas de TVA sur cet ajustement.
+Rent {0}, insurance {1} ÷ 3 = {2}.||Loyer {0}, assurance {1} ÷ 3 = {2}.
+Rent {0}, insurance {1} ÷ 3 = {2}, IT support {3} ÷ 2 = {4}.||Loyer {0}, assurance {1} ÷ 3 = {2}, assistance informatique {3} ÷ 2 = {4}.
+The customers settle what they owed: Cash ↑ and Accounts Receivable ↓.||Les clients règlent ce qu'ils devaient : Trésorerie ↑ et Créances clients ↓.
+The revenue and VAT were recorded when the invoices were issued, so they are not recorded again.||Le chiffre d'affaires et la TVA ont été enregistrés à l'émission des factures, ils ne le sont donc pas à nouveau.
+Paying suppliers only clears debts: Accounts Payable ↓ and Cash ↓.||Payer les fournisseurs ne fait que solder des dettes : Dettes fournisseurs ↓ et Trésorerie ↓.
+The purchases were recorded when the invoices arrived.||Les achats ont été enregistrés à l'arrivée des factures.
+Goods bought to be resold are an asset, Inventory.||Des marchandises achetées pour être revendues sont un actif, Stocks.
+The customer pays before receiving anything, so the company has not earned the money yet: it is a liability, Unearned Revenue, of {0} excluding VAT, not revenue.||Le client paie avant de recevoir quoi que ce soit, l'entreprise n'a donc pas encore gagné cet argent : c'est une dette, Produits constatés d'avance, de {0} hors TVA, pas du chiffre d'affaires.
+The VAT charged ({0}) is owed to the State when the cash is received: Output VAT.||La TVA facturée ({0}) est due à l'État dès l'encaissement : TVA collectée.
+The customer pays {0}.||Le client paie {0}.
+The support covers March and April, which have not started: it is a prepaid expense of {0} excluding VAT, not an expense yet.||L'assistance couvre mars et avril, qui n'ont pas commencé : c'est une charge constatée d'avance de {0} hors TVA, pas encore une charge.
+Salaries are an expense (no VAT).||Les salaires sont une charge (sans TVA).
+The January interest was already recorded as owed, so paying it clears Other Liabilities: it is not an expense again.||Les intérêts de janvier étaient déjà enregistrés comme dus : les payer solde Autres dettes, ce n'est pas à nouveau une charge.
+Cash falls by {0}.||La Trésorerie baisse de {0}.
+The February interest is an expense of February that is paid in March, so it is owed: Other Liabilities ↑.||Les intérêts de février sont une charge de février payée en mars, ils sont donc dus : Autres dettes ↑.
+Output VAT ({0}) is more than Input VAT ({1}), so the company owes {2} to the State.||La TVA collectée ({0}) dépasse la TVA déductible ({1}) : l'entreprise doit {2} à l'État.
+{0} of VAT receivable is carried forward from last month, so it is used first (VAT Receivable ↓ by {1}).||{0} de crédit de TVA sont reportés du mois dernier, ils sont donc imputés en premier (Crédit de TVA ↓ de {1}).
+What is left, {0}, is VAT Payable.||Le reste, {0}, est de la TVA à décaisser.
+The whole {0} is VAT Payable.||La totalité, {0}, est de la TVA à décaisser.
+Nothing is left to pay.||Il ne reste rien à payer.
+It is paid when the return is filed next month.||Elle est payée au dépôt de la déclaration, le mois suivant.
+The corresponding VAT return and any payment will be due in April.||La déclaration de TVA correspondante et l'éventuel paiement seront dus en avril.
+The 2026 profit (Net Income) becomes retained earnings: Net Income ↓ and Retained Earnings ↑ by {0}.||Le bénéfice de 2026 (Résultat net) devient du report à nouveau : Résultat net ↓ et Report à nouveau ↑ de {0}.
+Total equity does not change, no cash moves and there is no VAT.||Les capitaux propres ne changent pas, aucune trésorerie ne bouge et il n'y a pas de TVA.
+The goods are delivered, so the money received in February is now earned: Unearned Revenue ↓ and Revenue ↑ by {0}.||Les marchandises sont livrées : l'argent reçu en février est maintenant gagné : Produits constatés d'avance ↓ et Chiffre d'affaires ↑ de {0}.
+The VAT was recorded when the cash came in, so there is none here.||La TVA a été enregistrée à l'encaissement, il n'y en a donc pas ici.
+Perpetual inventory: the goods leave the stock, so their cost is an expense (Cost of Goods Sold) and Inventory falls by {0}.||Inventaire permanent : les marchandises sortent du stock, leur coût est donc une charge (Coût d'achat des marchandises vendues) et les Stocks baissent de {0}.
+Maintenance is used up at once, so it is an expense.||L'entretien est consommé tout de suite : c'est une charge.
+The campaign runs from April to June, after the quarter: it is a prepaid expense of {0} excluding VAT, not an expense of this quarter.||La campagne court d'avril à juin, après le trimestre : c'est une charge constatée d'avance de {0} hors TVA, pas une charge de ce trimestre.
+Revenue and VAT were recorded in February.||Le chiffre d'affaires et la TVA ont été enregistrés en février.
+Paying the supplier clears the debt: Accounts Payable ↓ and Cash ↓ by {0}.||Payer le fournisseur solde la dette : Dettes fournisseurs ↓ et Trésorerie ↓ de {0}.
+The purchase was recorded in February.||L'achat a été enregistré en février.
+The February interest was already owed, so paying it clears Other Liabilities.||Les intérêts de février étaient déjà dus : les payer solde Autres dettes.
+The March interest is an expense of March that is paid in April, so it is owed: Other Liabilities ↑.||Les intérêts de mars sont une charge de mars payée en avril, ils sont donc dus : Autres dettes ↑.
+Depreciation is an expense credited to Accumulated Depreciation, never to the asset.||L'amortissement est une charge au crédit d'Amortissements cumulés, jamais du bien lui-même.
+Old equipment: the opening accumulated depreciation {0} covers April to December 2026 (9 months), so the monthly rate is {1}.||Ancien matériel : les amortissements cumulés d'ouverture, {0}, couvrent avril à décembre 2026 (9 mois), le taux mensuel est donc de {1}.
+New equipment: {0} ÷ {1} years ÷ 12 = {2} a month, a full month from January.||Nouveau matériel : {0} ÷ {1} ans ÷ 12 = {2} par mois, un mois complet dès janvier.
+Both for 3 months.||Les deux pour 3 mois.
+Tax is 25% of the profit before tax of the quarter, an expense owed to the tax authority (Other Liabilities).||L'impôt est de 25 % du résultat avant impôt du trimestre, une charge due à l'administration fiscale (Autres dettes).
+The profit before tax is revenue less all the other expenses recorded so far, {0}.||Le résultat avant impôt est le chiffre d'affaires moins toutes les autres charges déjà enregistrées, {0}.
+At the end of January the VAT position was a VAT receivable (the State owes the company).||À la fin de janvier, la position de TVA était un crédit de TVA (l'État doit de l'argent à l'entreprise).
+At the end of February the VAT position was a VAT receivable (the State owes the company).||À la fin de février, la position de TVA était un crédit de TVA (l'État doit de l'argent à l'entreprise).
+The January share of what was paid in advance is used up: it moves from the asset Prepaid Expenses to expenses.||La part de janvier de ce qui a été payé d'avance est consommée : elle passe de l'actif Charges constatées d'avance aux charges.
+The February share of what was paid in advance is used up: it moves from the asset Prepaid Expenses to expenses.||La part de février de ce qui a été payé d'avance est consommée : elle passe de l'actif Charges constatées d'avance aux charges.
+The March share of what was paid in advance is used up: it moves from the asset Prepaid Expenses to expenses.||La part de mars de ce qui a été payé d'avance est consommée : elle passe de l'actif Charges constatées d'avance aux charges.
+VAT payable brought forward: {0}||TVA à décaisser reportée : {0}
+Invoice due on 20 January: {0}||Facture échue le 20 janvier : {0}
+Invoice due on 25 January: {0}||Facture échue le 25 janvier : {0}
+VAT = {0} × {1}% = {2} → total {3}||TVA = {0} × {1} % = {2} → total {3}
+VAT = {0} × {1}% = {2} → invoice {3}||TVA = {0} × {1} % = {2} → facture {3}
+VAT = {0} × {1}% = {2} → cash {3}||TVA = {0} × {1} % = {2} → encaissement {3}
+Cost of the goods sold: {0}||Coût des marchandises vendues : {0}
+{0} ÷ 1.2 = {1} → VAT {2} − {3} = {4}||{0} ÷ 1.2 = {1} → TVA {2} − {3} = {4}
+No entry: nothing has been exchanged yet||Aucune écriture : rien n'a encore été échangé
+Output VAT {0} − Input VAT {1} = {2}||TVA collectée {0} − TVA déductible {1} = {2}
+VAT receivable b/f {0}||Crédit de TVA reporté {0}
+No VAT payable: no payment, no entry||Pas de TVA à décaisser : pas de paiement, pas d'écriture
+{0} × 1.2 = {1} (January sale) + {2} = {3}||{0} × 1.2 = {1} (vente de janvier) + {2} = {3}
+Net Income 2026: {0}||Résultat net 2026 : {0}
+Advance received in February: {0}||Acompte reçu en février : {0}
+Cost of the goods delivered: {0}||Coût des marchandises livrées : {0}
+full cases||cas complets
+a full quarter||un trimestre complet

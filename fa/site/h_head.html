@@ -425,6 +425,43 @@ body.fx-wide .wrap{max-width:1360px}
 .jt.fx-your tr.sub td{font-weight:700}
 .fx-good{color:var(--good);font-weight:700;margin:0} .fx-bad{color:var(--bad);font-weight:700;margin:0}
 .fx-noentry{margin:0;font-weight:700}
+/* Finals: the Midterms / Finals slider, the case sheet's notes, the worksheet and the four-column answer sheet */
+.fmt-sw{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.fmt-sw button:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
+/* History drop-down: the same as the other courses' exam page */
+.exam-history{width:100%;display:flex;flex-direction:column;gap:var(--sp-2)}
+.exam-history summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:var(--sp-2);width:100%;box-sizing:border-box;min-height:46px;padding:0 18px;border-radius:var(--r-pill);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--rule);font:600 1.02rem var(--f-display);color:var(--ink)}
+.exam-history summary::-webkit-details-marker{display:none}
+.exam-history summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform var(--dur-1) var(--ease)}
+.exam-history[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
+.exam-history summary:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
+.past{list-style:none;margin:0;padding:0 2px 0 0;display:flex;flex-direction:column;gap:var(--sp-1);width:100%;max-height:calc(2 * 46px + var(--sp-1));overflow-y:auto;overscroll-behavior:contain}
+.past li{flex:none;display:flex;align-items:center;gap:var(--sp-2);min-height:46px;box-sizing:border-box;padding:4px 18px;border-radius:var(--r-pill);background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule)}
+.past li span{margin-right:auto}
+html.rh[data-mood="night"] .exam-history summary{background:rgba(255,255,255,.07)}
+html.rh[data-mood="night"] .past li{background:rgba(255,255,255,.06)}
+.fin-notes,.fin-req{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:var(--sp-2);font-size:.93rem}
+.fin-h{font-size:1.1rem;margin:var(--sp-2) 0 0}
+.fin-help{margin:0;font-size:.9rem}
+.fin-qtext{display:none}
+.fin-qtext p{margin:0 0 6px;font-size:.97rem}
+.fin-key{margin-top:var(--sp-2)}
+.fx-txn.wide{width:auto;min-width:34px;padding:0 10px;border-radius:var(--r-pill)}
+.fin-grid{display:flex;flex-direction:column;min-width:640px}
+.fin-row{display:grid;grid-template-columns:minmax(190px,2.1fr) repeat(4,minmax(86px,1fr));gap:var(--sp-2);align-items:center;padding:5px 0;border-bottom:1px solid var(--rule)}
+.fin-row.hdr{font-size:.8rem;font-weight:700;color:var(--muted);position:sticky;top:0}
+.fin-row.hdr span:not(:first-child){text-align:right}
+.fin-row.tot{font-weight:700;border-top:2px solid var(--rule-strong)}
+.fin-acct{font-size:.9rem;line-height:1.25}
+.fin-cell{display:flex;flex-direction:column;align-items:flex-end;gap:1px;min-width:0}
+.fin-in{width:100%;min-width:0;text-align:right;font-family:var(--f-mono);padding:7px 8px}
+.fin-cell b{font-family:var(--f-mono);font-weight:600;font-size:.88rem;font-variant-numeric:tabular-nums;min-height:1.2em}
+.fin-cell small{font-family:var(--f-mono);font-size:.78rem;font-variant-numeric:tabular-nums}
+.fin-cell.good b{color:var(--good)} .fin-cell.bad b{color:var(--bad)} .fin-cell.bad small{color:var(--muted)}
+.fin-cell.bad small::before{content:"✓ "}
+.fin-sheet .tw{overflow-x:auto}
+.fx-sheet .tw,.fx-sheet>*{flex-shrink:0}
+@media (max-width:979px){.fin-qtext{display:block}}
 .fx-why>summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:.92rem}
 .fx-fig{display:flex;flex-direction:column;gap:var(--sp-2)}
 .fx-shead{font-weight:700;color:var(--accent);font-size:.9rem;margin-top:8px;border-bottom:1px solid var(--rule);padding-bottom:3px}
