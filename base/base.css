@@ -336,7 +336,7 @@ html.rh main.wrap#app{width:100%;box-sizing:border-box}
 :where(.rh) .rh-foot .rh-foot-txt.rh-copy{position:relative;top:0;order:1;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:calc(20rem + var(--sp-2));max-width:100%;min-height:17px;padding:2px 12px;border:0;border-radius:var(--r-pill);color:var(--ink);font-family:var(--f-display);font-weight:600;font-size:.62rem;letter-spacing:-.01em;line-height:1.1;white-space:nowrap;background-color:var(--glass)}   /* the copyright: a glass pill like Legal information and Updates, as wide as the two together (its own class, so a course page's .pill tag style does not catch it) */
 :where(.rh) .rh-foot p{margin:0}
 :where(.rh) .rh-foot .rh-foot-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:var(--sp-2)}
-:where(.rh) .rh-foot .pill{margin-top:0;min-height:30px;padding:5px 12px 5px 10px;gap:var(--sp-2);font-size:.78rem}
+:where(.rh) .rh-foot .pill{margin-top:0;min-height:36px;padding:5px 12px 5px 10px;gap:var(--sp-2);font-size:.78rem}
 :where(.rh) .rh-foot .pill svg{width:var(--ic-sm);height:var(--ic-sm)}
 :where(.rh) .rh-foot .rh-foot-links .pill{width:10rem;justify-content:center;white-space:nowrap}   /* Legal information and Updates: the same size */
 /* phones: the buttons are round (48.6 px), so the row is narrower; Legal information and Updates sit side by side,
@@ -469,3 +469,16 @@ html.rh .rh-pn-x:active{transform:scale(.94)}
 html.rh .rh-pn-x:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
 html.rh .rh-pn-x svg{width:var(--ic-md);height:var(--ic-md);fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round}
 @media (prefers-reduced-motion:reduce){html.rh .rh-pn-ov,html.rh .rh-pn-box{transition:none}}
+
+/* Touch targets (16 December 2026). A few small controls keep their look and take a bigger area to press from an invisible
+   pseudo-element: it reaches a little past the control, never over its neighbours (the gaps are 6 px and more). The pills of
+   the foot are taller instead (they carry their own ::after). Body-text links are left alone. */
+:where(.rh) .seg[role="radiogroup"] button::after,
+:where(.rh) .chaparrow::after,
+:where(.rh) .btn.small::after{content:"";position:absolute;inset:-6px -2px}
+:where(.rh) .btn.small{position:relative}
+:where(.rh) .cc-msg a{padding-block:8px}
+
+/* No default tap highlight on touch (16 December 2026): the property is inherited, so one rule on the root covers every link, button and
+   clickable box. The site's own press feedback (lift, scale .97) and the visible keyboard focus ring are not touched. */
+html.rh{-webkit-tap-highlight-color:transparent}

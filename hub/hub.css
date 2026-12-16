@@ -703,3 +703,11 @@ html.rh body :is(h1,h2){font-family:var(--f-head);font-weight:900;font-stretch:1
 .plan:is(.sw-word,.sw-excel) li{padding:var(--sp-3) 0;border-bottom:var(--bw) solid color-mix(in oklab, var(--ink) 12%, transparent);align-items:center}
 .plan:is(.sw-word,.sw-excel) li::before{width:8px;height:8px;translate:none;background:var(--c)}
 .plan:is(.sw-word,.sw-excel) .plan-cta{margin-top:var(--sp-3)}
+
+/* Touch targets (16 December 2026): the phones' 32 px icon controls press from a slightly larger area; the small links and the
+   disclosure toggle get padding that reaches past their text (it does not move anything) */
+@media (max-width:700px){:is(.back-main,.acct-link,.about-link)::after{content:"";position:absolute;inset:-6px -2px}}
+.legal-pills .pill{min-height:36px}
+.acct-linkbtn{padding:10px 8px;margin:-6px -2px}
+.acct-legal{padding-block:8px}
+.dash-table summary{padding-block:10px;margin-block:-10px}
