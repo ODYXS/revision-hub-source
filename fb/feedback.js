@@ -31,17 +31,19 @@
   }
 
   /* ---------- review form ---------- */
-  function reviewForm(course, onDone, compact) {
+  function reviewForm(course, onDone, compact, dry, lean) {   // dry: the preview page, nothing is posted or saved; lean: the short card (no labels, count or long notes)
     let stars = 0;
     const LABELS = ['', 'Poor', 'Could be better', 'Good', 'Very good', 'Excellent'];
-    const txt = el('span', { class: 'fb-star-txt', text: 'Tap a star' });
+    const txt = el('span', { class: 'fb-star-txt', text: lean ? '' : 'Tap a star' });
     const btns = [1, 2, 3, 4, 5].map(n => el('button', { type: 'button', role: 'radio', 'aria-checked': 'false', 'aria-label': `${n} star${n > 1 ? 's' : ''}`, text: '★',
       onclick: () => setStars(n), onmouseenter: () => paint(n), onmouseleave: () => paint(stars) }));
     const paint = n => btns.forEach((b, i) => b.classList.toggle('on', i < n));
-    function setStars(n) { stars = n; paint(n); btns.forEach((b, i) => b.setAttribute('aria-checked', String(i + 1 === n))); txt.textContent = LABELS[n]; send.disabled = false; err.textContent = ''; }
+    function setStars(n) { stars = n; paint(n); btns.forEach((b, i) => b.setAttribute('aria-checked', String(i + 1 === n))); txt.textContent = LABELS[n]; send.disabled = false; err.textContent = '';
+      btns.forEach((b, i) => { b.classList.remove('pop'); if (i < n) { b.style.setProperty('--i', i); void b.offsetWidth; b.classList.add('pop'); } });   // the lift wave (feedback.css), on a change only
+    }
     const group = el('div', { class: 'fb-star-in', role: 'radiogroup', 'aria-label': 'Your rating' }, btns);
     group.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); setStars(Math.min(5, stars + 1)); btns[stars - 1].focus(); } if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); setStars(Math.max(1, stars - 1)); btns[stars - 1].focus(); } });
-    const ta = el('textarea', { maxlength: '400', placeholder: 'What do you like? What could be better?', dir: 'auto' });
+    const ta = el('textarea', { maxlength: '400', placeholder: 'What do you like? What could be better?', dir: 'auto', 'aria-label': lean ? 'Comment (optional)' : null });
     const count = el('span', { class: 'fb-count', text: '0 / 400' }); ta.addEventListener('input', () => { count.textContent = `${ta.value.length} / 400`; });
     const who = el('p', { class: 'fb-small', text: 'Posting without an account: your review shows without a name. Log in to post with your name and a checkmark.' });
     tok().then(t => { if (t) who.textContent = 'Posted with your account name and a checkmark.'; });
@@ -50,21 +52,23 @@
     const err = el('p', { class: 'fb-err', role: 'alert' });
     const send = el('button', { class: 'fb-btn main', type: 'submit', text: 'Post review', disabled: true });
     const form = el('form', { class: 'fb-form' },
-      el('div', { class: 'fb-lab' }, el('span', { text: 'Your rating' }), el('div', { class: 'fb-row' }, group, txt)),
+      el('div', { class: 'fb-lab' }, lean ? null : el('span', { text: 'Your rating' }), el('div', { class: 'fb-row' }, group, txt)),
       sel ? el('label', { class: 'fb-lab' }, el('span', { text: 'Which site?' }), sel) : null,
-      el('label', { class: 'fb-lab' }, el('span', { text: 'Comment (optional)' }), ta), count,
-      who, hp,
-      el('p', { class: 'fb-small', text: 'Your review is shown on the site straight away; an account name only to logged-in visitors. Don\'t include personal information. Reviews are only hidden or removed if they are spam or insults.' }),
+      el('label', { class: 'fb-lab' }, lean ? null : el('span', { text: 'Comment (optional)' }), ta), lean ? null : count,
+      lean ? null : who, hp,
+      lean ? null : el('p', { class: 'fb-small', text: 'Your review is shown on the site straight away; an account name only to logged-in visitors. Don\'t include personal information. Reviews are only hidden or removed if they are spam or insults.' }),
       err, el('div', { class: 'fb-row' }, compact ? compact : null, el('span', { class: 'grow' }), send));
     form.addEventListener('submit', async e => {
       e.preventDefault(); if (!stars) return;
       send.disabled = true; send.textContent = 'Posting…'; err.textContent = '';
+      if (dry) { setTimeout(() => onDone(null), 400); return; }
       const c = sel ? sel.value : course;
       try {
         const tk = await tok(), r = await fetch('/api/reviews', { method: 'POST', headers: Object.assign({ 'content-type': 'application/json' }, tk ? { authorization: 'Bearer ' + tk } : {}), body: JSON.stringify({ stars, text: ta.value, course: c, website: hp.value }) });
         const d = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(d.error === 'daily' ? (d.message || 'Too many reviews today. Try again tomorrow.') : r.status === 429 ? 'Too many requests. Wait a minute and try again.' : d.message || 'Could not post your review. Try again.');
         const s = load(); s.reviewed = s.reviewed || {}; s.reviewed[c] = true; save(s);
+        if (tk && window.RH && RH.auth && RH.auth.markReviewed) RH.auth.markReviewed().catch(() => {});   // the account remembers it, for its other devices
         if (d.review) addLocal(d.review);
         track('review-posted', 'Review posted'); onDone(d.review);
       } catch (x) { err.textContent = x.message && !/fetch/i.test(x.message) ? x.message : 'No connection. Try again.'; send.disabled = false; send.textContent = 'Post review'; }
@@ -94,7 +98,7 @@
     const box = el('div', { class: 'fb-strip', 'aria-live': 'polite' }, el('span', { text: 'Reviews: loading…' }));
     host.append(box);
     const draw = () => {
-      const s = DATA && DATA.stats && DATA.stats[COURSE], done = (load().reviewed || {})[COURSE];
+      const s = DATA && DATA.stats && DATA.stats[COURSE], done = (load().reviewed || {})[COURSE] || reviewedAny(load());
       const btn = done ? el('span', { text: 'Thanks for your review ✓' }) : el('button', { class: 'fb-btn', type: 'button', text: 'Leave a review', onclick: () => dialog(COURSE) });
       put(box, ...(s && s.n ? [starsView(s.avg), el('b', { text: s.avg.toFixed(1) }), el('span', { text: `· ${s.n} review${s.n > 1 ? 's' : ''}` })] : [el('span', { text: DATA && DATA.error ? 'Reviews unavailable right now' : 'No reviews yet' })]),
         btn, el('a', { href: './#reviews', text: 'See all reviews' }));
@@ -190,7 +194,7 @@
       const s = DATA && DATA.stats && DATA.stats.all;
       const list = DATA ? DATA.reviews : [];
       const max = s ? Math.max(1, ...s.dist) : 1;
-      const done = (load().reviewed || {}).all;
+      const done = reviewedAny(load());
       // In the hub's slot, four reviews or more drift by on their own. A second, hidden copy (not .fb-rev)
       // follows the first so the loop has no seam. Fewer reviews, or reduced motion, sit still.
       // Only the 12 most recent drift; with more, "Show all" turns the row into the still list.
@@ -217,14 +221,15 @@
     if (!slot && location.hash === '#reviews') { let once = false; subs.push(() => { if (!once) { once = true; sec.scrollIntoView({ block: 'start' }); } }); }
   }
 
-  /* ---------- asked once, after a finished MCQ or exam: on this device only (the flag is kept in fb-v1) ---------- */
+  /* ---------- asked once, after any finished exercise or exam: on this device only (the flag is kept in fb-v1) ---------- */
   // Reviews from the course pages are posted for the whole hub ('all'); the dialog names the course the student just finished.
   const ASK_NAME = { fa: 'Financial Accounting', macro: 'Macroeconomics', pol: 'Political Science', word: 'Word', excel: 'Excel' };
   function askOnce() {
     document.addEventListener('rh:finished', e => {
       const d = e.detail || {};
-      if (!['mcq', 'exam'].includes(d.mode)) return;
-      const s = load(); if (s.asked || (s.reviewed || {}).all) return;   // asked once on this device, whatever the answer
+      if (!['mcq', 'exam', 'case', 'quiz', 'test', 'explain'].includes(d.mode)) return;   // every kind of exercise and exam (the modes of RH.progress.record)
+      if (gate.open) return;   // the exam's marking screen holds its own review box, and the result waits for it
+      const s = load(); if (s.asked || reviewedAny(s)) return;   // asked once on this device, whatever the answer
       setTimeout(() => prompt(d.course), 1500);   // after the result has been drawn
     });
   }
@@ -240,8 +245,43 @@
     box.querySelector('.fb-btn.main').focus({ preventScroll: true });
   }
 
+  /* ---------- the review box under "Marking your exam" (RH.review) ---------- */
+  // A card below the marking section, with the whole review form and a "Not now" button. The exam's result stays hidden (pending()) until the
+  // visitor posts a review or clicks "Not now". Asked once per device, the same flags as the bar above (asked, reviewed.all). The card is built once,
+  // so what was typed survives the page redrawing when the marking ends. preview (the ?preview=marking page): shown whatever was answered, nothing is posted or saved.
+  const gate = { started: false, open: false, node: null, preview: false, onResolve: null };
+  const reviewedAny = s => Object.values(s.reviewed || {}).some(Boolean);   // a review left from this device, whichever page it was for
+  // A visitor logged in on another device: the account says it left a review (and an account that has none yet learns of this device's review)
+  async function checkAccount() {
+    if (!window.RH || !RH.auth || !RH.auth.user || !RH.auth.user()) return;
+    const s = load();
+    if (await RH.auth.reviewed()) {
+      s.reviewed = s.reviewed || {}; s.reviewed.all = true; save(s);
+      document.querySelector('.fb-ask')?.remove();
+      if (gate.open && !gate.preview) { gate.open = false; gate.node = null; if (gate.onResolve) gate.onResolve(); }   // the marking screen stops waiting for it
+    } else if (reviewedAny(s) && RH.auth.markReviewed) RH.auth.markReviewed().catch(() => {});
+  }
+  function inlineBox(course, opts) {
+    opts = opts || {};
+    if (!gate.started) { gate.started = true; const s = load(); gate.open = !!opts.preview || !(s.asked || reviewedAny(s)); gate.preview = !!opts.preview; gate.onResolve = opts.onResolve; }
+    if (!gate.open) return null;
+    if (gate.node) return gate.node;
+    const dry = !!opts.preview;
+    const done = () => { gate.open = false; gate.node = null; if (opts.onResolve) opts.onResolve(); };
+    const notNow = el('button', { class: 'fb-btn', type: 'button', text: 'Not now', onclick: () => { if (!dry) { const s = load(); s.asked = true; save(s); } done(); } });
+    const body = el('div');
+    const hint = el('p', { class: 'fb-hint', text: 'Just want your answer? Click "Not now".' });
+    body.append(reviewForm('all', () => { hint.remove(); put(body, el('p', { class: 'fb-ok', text: 'Thank you! Your review is now on the site.' })); setTimeout(done, 1200); }, notNow, dry, true));
+    gate.node = el('section', { class: 'sheet stack fb-inline', 'aria-label': 'Leave a review' },
+      el('h3', { text: 'Enjoying the revision hub? Leave a review.' }),
+      body, hint);
+    return gate.node;
+  }
+  if (window.RH) window.RH.review = { box: inlineBox, pending: () => gate.open };
+
   if (MODE === 'hub') hub(); else strip();
   if (MODE !== 'hub') askOnce();
-  addEventListener('rh:auth', () => { fetchReviews(); });   // logging in or out changes what the list shows
+  addEventListener('rh:auth', () => { fetchReviews(); checkAccount(); });   // logging in or out changes what the list shows
   fetchReviews();
+  checkAccount();
 })();

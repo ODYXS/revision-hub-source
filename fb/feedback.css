@@ -1,5 +1,5 @@
 /* ===== Reviews ===== */
-.fb-strip,.fb-ov,.fb-hub{--fb-acc:var(--accent,var(--pencil,#2453d4));--fb-acc-ink:var(--accent-ink,var(--pencil-ink,#fff));--fb-soft:var(--accent-soft,var(--pencil-soft,#e8eef8));
+.fb-strip,.fb-ov,.fb-hub,.fb-inline{--fb-acc:var(--accent,var(--pencil,#2453d4));--fb-acc-ink:var(--accent-ink,var(--pencil-ink,#fff));--fb-soft:var(--accent-soft,var(--pencil-soft,#e8eef8));
   --fb-line:var(--rule,var(--line,rgba(127,127,127,.3)));--fb-star:#e3a008;--fb-off:var(--fb-line);font-family:var(--f-body,system-ui,sans-serif)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fb-strip,:root:not([data-theme="light"]) .fb-ov,:root:not([data-theme="light"]) .fb-hub{--fb-star:#f5b83d}}
 :root[data-theme="dark"] .fb-strip,:root[data-theme="dark"] .fb-ov,:root[data-theme="dark"] .fb-hub{--fb-star:#f5b83d}
@@ -60,7 +60,7 @@
 @media (max-width:600px){.fb-sum{grid-template-columns:minmax(0,1fr)}.fb-hub{padding:16px}}
 @media (prefers-reduced-motion:reduce){.fb-star-in button{transition:none}}
 /* ===== on the liquid-glass base (html.rh): strip and dialog ===== */
-html.rh .fb-strip,html.rh .fb-ov{--fb-star:#f0b23c;--fb-line:var(--hair);--fb-off:color-mix(in oklab, var(--ink) 22%, transparent);--fb-soft:color-mix(in oklab, var(--accent) 16%, transparent)}
+html.rh .fb-strip,html.rh .fb-ov,html.rh .fb-inline{--fb-star:#f0b23c;--fb-line:var(--hair);--fb-off:color-mix(in oklab, var(--ink) 22%, transparent);--fb-soft:color-mix(in oklab, var(--accent) 16%, transparent)}
 html.rh .fb-strip{justify-content:center}
 html.rh .fb-btn:not(.pill){border:0;min-height:38px;padding:8px 16px;border-radius:var(--r-pill);background:var(--glass);color:var(--ink);font-family:var(--f-display);font-weight:600;
   box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);transition:transform var(--dur-2) var(--soft-spring), background-color var(--dur-2) var(--ease)}
@@ -155,3 +155,25 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
 .rv-arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rv-arrow:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.rv-track.rv-slide,.rv-track .dash-rev{transition:none}}
+
+/* the review box under "Marking your exam" (RH.review in feedback.js): the course's own card, the review form inside it.
+   Short and calm: a title in the page's heading face, the stars on a pill, one soft field, two equal buttons, the hint last */
+.fb-inline{text-align:center;gap:var(--sp-4)}
+.fb-inline h3{margin:0;font-family:var(--f-head,var(--f-display,inherit));font-weight:900;font-stretch:115%;text-transform:uppercase;letter-spacing:.01em;font-size:1.45rem;line-height:1.15;text-wrap:balance}
+.fb-inline .fb-form{gap:var(--sp-4)}
+.fb-inline .fb-lab>.fb-row{flex-direction:column;justify-content:center;gap:var(--sp-1)}
+.fb-inline .fb-star-in{gap:var(--sp-1);padding:var(--sp-1) var(--sp-3);border-radius:var(--r-pill);background:color-mix(in oklab, var(--ink) 6%, transparent)}
+.fb-inline .fb-star-in button{font-size:2.3rem;padding:4px 5px}
+.fb-inline .fb-star-txt{font-size:.9rem;font-weight:600}
+.fb-inline .fb-star-txt:empty{display:none}
+html.rh .fb-inline .fb-form textarea{min-height:76px;border-color:transparent;background:color-mix(in oklab, var(--ink) 6%, transparent);resize:none;text-align:left}
+html.rh .fb-inline .fb-form textarea::placeholder{color:var(--muted)}
+.fb-inline .fb-form>.fb-row:last-child{flex-wrap:nowrap;gap:var(--sp-2)}
+.fb-inline .fb-form>.fb-row:last-child .grow{display:none}
+.fb-inline .fb-form>.fb-row:last-child .fb-btn{flex:1 1 0;min-width:0;white-space:nowrap;justify-content:center}
+.fb-inline .fb-hint{margin:calc(-1 * var(--sp-2)) 0 0;font-size:.8rem;line-height:1.4;color:var(--muted)}
+/* the stars light up left to right, each one lifting a little and settling back (a change only: the click that sets the rating) */
+@media (prefers-reduced-motion:no-preference){
+  .fb-inline .fb-star-in button.pop{animation:fb-star-lift var(--dur-2) var(--ease) calc(var(--i, 0) * var(--dur-1) / 5) both}
+}
+@keyframes fb-star-lift{0%{transform:none}45%{transform:translateY(calc(-1 * var(--sp-1))) scale(1.12)}100%{transform:none}}
