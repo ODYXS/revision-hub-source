@@ -2869,7 +2869,10 @@ html.i18n-wait body{visibility:hidden}
   const reduce = RH.reduced;
   // fluted glass behind the cards on both sides of the room, rings round the card on phones (asked on 13 November 2026):
   // its reeds' width in px (half that on phones) and how strongly each bends the light behind it
-  const FLUTE = { w: 40, k: 0.6 };
+  // LOOK 1 (16 December 2026): crisper reeds after fluted-glass references: stronger lens, light with a sharp edge cut into fins by every reed,
+  // wider rainbow fringes, a thin bright line at each seam. LOOK 0 is the look before it, kept whole: open /?flute=classic for it, or set LOOK = 0 here.
+  const LOOK = /[?&]flute=classic\b/.test(location.search) ? 0 : 1;
+  const FLUTE = { w: 40, k: LOOK ? 1.0 : 0.6 };
   root.dataset.view = 'hub';
   // Pricing is closed to visitors while the user and partners work on it (asked on 2 November 2026): it has no link in the
   // bar for now (About holds the slot) and #pricing shows the room. An address with
@@ -3008,7 +3011,7 @@ html.i18n-wait body{visibility:hidden}
   // ---------- WebGL ----------
   const FS_BODY = `
 uniform vec2 uRes; uniform float uDpr, uTs, uCy, uWb, uHb, uR, uX0, uSMax, uPitch, uN, uOff, uTime, uVel, uPad, uDay, uMix, uDis, uPop;
-uniform vec2 uCell, uAtlas, uPopC; uniform sampler2D uTexN, uTexD; uniform vec3 uRoom, uGlow, uFl; uniform float uRing;
+uniform vec2 uCell, uAtlas, uPopC; uniform sampler2D uTexN, uTexD; uniform vec3 uRoom, uGlow, uFl; uniform float uRing, uLook;
 float baseLod;
 float slotX(vec2 s, out float i){ float x = s.x + uOff; float k = floor((x + uPitch*0.5)/uPitch); i = mod(k, uN); return x - k*uPitch; }
 float boxSd(float lx, float ly){ vec2 q = abs(vec2(lx, ly)) - vec2(uWb, uHb)*0.5 + uR; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uR; }
@@ -3037,7 +3040,15 @@ float lightAt(vec2 q){
   float o = clamp(flDist(q)/flSpan(), 0.0, 1.0);
   float y = q.y/uRes.y;
   float wave = sin(y*3.4 + o*2.6 + uTime*0.22 + side*1.3) + 0.45*sin(y*7.3 - uTime*0.31 + o*4.0 - side);
-  return smoothstep(0.0, 0.8, o)*(0.3 + 0.7*smoothstep(-0.7, 0.9, wave));
+  return smoothstep(0.0, 0.8, o)*(0.3 + 0.7*smoothstep(mix(-0.7, -0.12, uLook), mix(0.9, 0.3, uLook), wave));   // look 1: a sharp edge, so every reed cuts it into a fin
+}
+// the light seen through the reed at fe (px out into the reeds): each channel through a slightly different lens
+vec3 reedI(vec2 pp, vec2 fn, float fe, float fw0){
+  float t = fract(max(fe, 0.0)/uFl.y) - 0.5;
+  float ln = sin(3.14159*t)*uFl.y*uFl.z*fw0;
+  vec2 b = pp - fn*ln;
+  float ch = mix(0.14, 0.3, uLook);   // how far apart the three colours are seen
+  return vec3(lightAt(b + fn*ln*ch), lightAt(b), lightAt(b - fn*ln*ch));
 }
 void main(){
   vec2 fc = vec2(gl_FragCoord.x, uRes.y*uDpr - gl_FragCoord.y)/uDpr;
@@ -3110,17 +3121,24 @@ void main(){
   if (fw > 0.0) {
     // behind the reeds: the course colour rises from the screen's edges and fades, duller and dimmer, towards the middle;
     // each channel is seen through a slightly different lens (the rainbow fringes of real glass)
-    vec3 I = vec3(lightAt(pb + fn*lens*0.14), lightAt(pb), lightAt(pb - fn*lens*0.14));
+    vec3 I = reedI(p, fn, flDist(p), fw);
+    // where two reeds meet the lens flips side, a hard step in the light: a few taps across the seam (within about a pixel of it) give it a clean, anti-aliased edge
+    float px = 1.0/uDpr;
+    if ((0.5 - abs(ft))*uFl.y < px*1.5) {
+      float fe0 = flDist(p); vec3 acc = vec3(0.0);
+      for (int k = 0; k < 4; k++) { float dd = (float(k) - 1.5)*px*0.7; acc += reedI(p + fn*dd, fn, fe0 + dd, fw); }
+      I = acc*0.25;
+    }
     float o = smoothstep(0.0, 1.0, clamp(flDist(p)/flSpan(), 0.0, 1.0));
     vec3 grey = vec3(dot(uGlow, vec3(0.3, 0.59, 0.11)));
     vec3 tone = mix(mix(grey, uGlow, 0.3 + 0.7*o), mix(uGlow, vec3(1.0), 0.3), I*I*0.7);
     bg = mix(mix(bg, tone, I*0.95), mix(bg, mix(tone, vec3(1.0), 0.3), I*0.5), uDay);
-    // the reeds' own light: lit in their middle, darker at their sides, a fine bright line where two meet, a little grain
+    // the reeds' own light: lit in their middle, darker at their sides, a fine bright line where two meet, and just enough grain (about 1.5 levels of 255) to keep the soft gradients from banding
     float prof = cos(3.14159*ft);
-    float hair = 1.0 - smoothstep(0.0, 1.3, (0.5 - abs(ft))*uFl.y);
+    float hair = 1.0 - smoothstep(0.0, mix(1.3, 0.9, uLook), (0.5 - abs(ft))*uFl.y);
     float spec = pow(clamp(1.0 - abs(ft + 0.18*fn.x)*3.0, 0.0, 1.0), 4.0);
     bg *= mix(1.0, mix(0.42 + 0.72*prof, 0.84 + 0.2*prof, uDay), fw);
-    bg += fw*(hair*mix(0.08, 0.12, uDay) + spec*mix(0.05, 0.08, uDay)*(0.4 + I.g)) + (hash(fc) - 0.5)*0.035*fw;
+    bg += fw*(hair*mix(0.08, 0.12, uDay)*(1.0 + 1.6*uLook) + spec*mix(0.05, 0.08, uDay)*(0.4 + I.g)) + (hash(fc) - 0.5)*0.012*fw;
   }
   if (uFl.x > 0.0) {   // with the reeds: the glass cards less see-through, and the reeds' light kept out from behind them
     float a2 = min(1.0, col.a*1.3); col.rgb *= a2/max(col.a, 1e-3); col.a = a2;
@@ -3130,7 +3148,7 @@ void main(){
   outc = mix(outc, uRoom, uDis*0.55);
   FRAG = vec4(outc, 1.0);
 }`;
-  const UNIFORMS = ['uRes', 'uDpr', 'uTs', 'uCy', 'uWb', 'uHb', 'uR', 'uX0', 'uSMax', 'uPitch', 'uN', 'uOff', 'uTime', 'uVel', 'uPad', 'uDay', 'uMix', 'uDis', 'uPop', 'uPopC', 'uCell', 'uAtlas', 'uTexN', 'uTexD', 'uRoom', 'uGlow', 'uFl', 'uRing'];
+  const UNIFORMS = ['uLook', 'uRes', 'uDpr', 'uTs', 'uCy', 'uWb', 'uHb', 'uR', 'uX0', 'uSMax', 'uPitch', 'uN', 'uOff', 'uTime', 'uVel', 'uPad', 'uDay', 'uMix', 'uDis', 'uPop', 'uPopC', 'uCell', 'uAtlas', 'uTexN', 'uTexD', 'uRoom', 'uGlow', 'uFl', 'uRing'];
   const atlases = { night: document.createElement('canvas'), day: document.createElement('canvas') };
   let gl = null, U = {}, texs = null, ready = false, atlasTs = 1;
 
@@ -3199,11 +3217,14 @@ void main(){
   }
   function sizeGL() {
     if (!gl) return;
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    // the screen's own resolution: up to 3 on a phone (a 3x screen was drawn at 2 and stretched, soft), but never so many pixels that the shader gets slow
+    let dpr = Math.min(devicePixelRatio || 1, 3);
+    if (G.W * G.H * dpr * dpr > 4.2e6) dpr = Math.min(dpr, 2);
     cv.width = Math.round(G.W * dpr); cv.height = Math.round(G.H * dpr); gl.viewport(0, 0, cv.width, cv.height);
     gl.uniform2f(U.uRes, G.W, G.H); gl.uniform1f(U.uDpr, cv.width / G.W);
     gl.uniform1f(U.uCy, G.cy); gl.uniform1f(U.uWb, G.Wb); gl.uniform1f(U.uHb, G.Hb); gl.uniform1f(U.uR, G.R); gl.uniform1f(U.uX0, G.x0);
     gl.uniform1f(U.uSMax, G.sMax); gl.uniform1f(U.uPitch, G.pitch); gl.uniform1f(U.uN, N);
+    gl.uniform1f(U.uLook, LOOK);
     gl.uniform3f(U.uFl, G.phone ? 6 : G.Wb / 2 + G.gap / 2, FLUTE.w * (G.phone ? 0.45 : 1), FLUTE.k);
     gl.uniform1f(U.uRing, G.phone ? 1 : 0);   // a phone has no room beside its card: there the reeds ring it
   }
