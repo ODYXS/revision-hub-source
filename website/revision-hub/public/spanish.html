@@ -3536,9 +3536,25 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
 @media (prefers-reduced-motion:no-preference){.fb-ask{animation:fb-ask-in var(--dur-2) var(--ease) both}}
 @keyframes fb-ask-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
 /* the daily reminder sits above the bottom row (Ask AI, Cookies, Review & Contact, the page foot), so it covers none of them */
+/* the daily reminder: a quiet card that does not block anything. No backdrop, no blur on the page, no focus taken; the page stays usable under it.
+   Phones: centred above the bottom row (Ask AI, Cookies, Review & Contact). Desktop: bottom right, above the Cookies button. */
 .fb-nudge{background:color-mix(in oklab, var(--room, var(--sheet, #fff)) 90%, transparent);bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + var(--bar-h,48.6px) + var(--sp-3));justify-items:center}
-.fb-nudge .fb-row{width:100%;justify-content:center;gap:var(--sp-2)}
-.fb-nudge .fb-row .fb-btn{flex:1 1 0;max-width:12rem}
+@media (min-width:701px){
+  .fb-nudge{left:auto;right:max(16px,env(safe-area-inset-right,0px));transform:none;width:min(320px,calc(100% - 32px))}
+}
+.fb-nudge.fit{right:auto;bottom:auto;transform:none;animation:none}
+.fb-nudge.span{align-content:center}   /* PC: it covers the carousel and Review & Contact, its text in the middle */
+@keyframes fb-nudge-in{from{opacity:0;transform:translateY(var(--sp-2))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  @media (min-width:701px){.fb-nudge{animation:fb-nudge-in var(--dur-2) var(--ease) both}}
+  .fb-nudge.fit{animation:fb-nudge-in var(--dur-2) var(--ease) both}
+}
+.fb-nudge{padding:var(--sp-3);gap:var(--sp-2)}
+.fb-nudge p{font-size:.875rem;line-height:1.3}
+html.rh .fb-nudge .fb-row .fb-btn:not(.pill){padding-block:var(--sp-2);font-size:.875rem;white-space:nowrap}
+.fb-nudge .fb-row{width:100%;justify-content:center;gap:var(--sp-2);flex-wrap:wrap}   /* side by side; stacked only when the card is too narrow for both */
+.fb-nudge .fb-row .fb-btn{flex:1 1 0;min-width:max-content;max-width:12rem}
+@media (max-width:360px){html.rh .fb-nudge .fb-row .fb-btn:not(.pill){padding-inline:var(--sp-2);font-size:.85rem;white-space:nowrap}}
 
 /* admin only: hide or delete a review; a hidden one is dimmed for the admin and absent for everyone else */
 .fb-adm{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-top:2px}
@@ -3881,6 +3897,32 @@ html.rh .fb-inline .fb-form textarea::placeholder{color:var(--muted)}
   // Eligible: no review from this device and, logged in, none from the account (metadata rh_reviewed). The day it last showed is kept in fb-v1 (nudge) and,
   // logged in, in the account (rh_nudged), so a second device does not ask again the same day. Closing it (Not now, Escape) only ends today's: it comes back
   // tomorrow until a review is published. It waits until nothing else is asking or running (cookie choice made, no dialog, no quiz or exam on screen).
+  // On the hub the card sits over the Review & Contact button, the button it asks about: centred on it with its bottom edge on the button's bottom edge, exactly as wide as the
+  // button, so Updates and Cookies stay uncovered. It moves up or sideways only as far as needed to stay off the other controls (Enter course, the carousel,
+  // Updates, Cookies, the top bars) while still covering part of the button. With no such spot it stays on the button. Elsewhere (the course pages) the CSS places it.
+  function fit(box) {
+    box.classList.remove('fit', 'span'); ['left', 'top', 'width', 'height'].forEach(p => box.style.removeProperty(p));
+    const vis = e => e && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden';
+    const down = document.getElementById('down'); if (!vis(down)) return;
+    const others = ['enterBtn', 'notifyBubble', 'backMain'].map(i => document.getElementById(i)).concat([...document.querySelectorAll('.stage>.dock, .cc, .topdock, .hubbar')]).filter(vis);
+    const d = down.getBoundingClientRect(), W = innerWidth, H = innerHeight, g = 16, M = 4;
+    const w = d.width;   // exactly as wide as the button
+    box.style.width = w + 'px';
+    // PC: the carousel's dock sits right above the button, as wide and with the same edges: the card covers both, from the dock's top to the button's bottom
+    const dock = document.querySelector('.stage>.dock'), k = vis(dock) && dock.getBoundingClientRect();
+    if (W > 700 && k && Math.abs(k.left - d.left) < 2 && Math.abs(k.right - d.right) < 2 && k.bottom <= d.top && d.top - k.bottom <= 120) {   // not on a tall tablet, where the two are far apart
+      box.classList.add('fit', 'span'); box.style.left = d.left + 'px'; box.style.top = k.top + 'px'; box.style.height = (d.bottom - k.top) + 'px'; return;
+    }
+    const h = box.getBoundingClientRect().height, rs = others.map(e => e.getBoundingClientRect());
+    const hit = r => rs.some(o => r.left < o.right + M && r.right > o.left - M && r.top < o.bottom + M && r.bottom > o.top - M);
+    const put = (x, bottom) => { box.classList.add('fit'); box.style.left = x + 'px'; box.style.top = Math.round(bottom - h) + 'px'; };
+    const centre = d.left, bottom0 = Math.min(d.bottom, H - 8);
+    for (const x of [centre, W - g - w, g]) {
+      if (x + w < d.left + 24 || x > d.right - 24) continue;   // it must still cover the button
+      for (let bottom = bottom0; bottom >= d.top + 8; bottom -= 4) if (!hit({ left: x, right: x + w, top: bottom - h, bottom })) return put(x, bottom);
+    }
+    put(centre, bottom0);
+  }
   function nudge() {
     if (/[?&]preview/.test(location.search)) return;
     let tries = 0;
@@ -3900,15 +3942,21 @@ html.rh .fb-inline .fb-form textarea::placeholder{color:var(--muted)}
       }
       s.nudge = today; save(s);
       if (window.RH && RH.auth && RH.auth.user && RH.auth.user() && RH.auth.markNudged) RH.auth.markNudged(today).catch(() => {});
-      const close = () => { if (!box.isConnected) return; box.remove(); document.removeEventListener('keydown', esc, true); };
-      const esc = e => { if (e.key === 'Escape') close(); };
+      const close = () => { if (box.isConnected) box.remove(); };
+      // not a modal: nothing is dimmed or blocked, focus stays where it was, and it only closes by its own buttons (or Escape while it holds focus)
       const box = el('div', { class: 'fb-ask fb-nudge lg', role: 'region', 'aria-label': "Haven't published a review yet?" },
         el('p', { text: "Haven't published a review yet?" }),
         el('div', { class: 'fb-row' },
           el('button', { class: 'fb-btn main', type: 'button', text: 'Leave a review', onclick: () => { close(); dialog('all'); } }),
           el('button', { class: 'fb-btn', type: 'button', text: 'Not now', onclick: close })));
-      document.addEventListener('keydown', esc, true);
+      box.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
       document.body.append(box);
+      if (MODE === 'hub') {   // the hub lays its buttons out on resize, and moves them in: follow the button's real box
+        const again = () => { if (box.isConnected) fit(box); else { ro.disconnect(); removeEventListener('resize', later); } };
+        const later = () => { again(); setTimeout(again, 400); };
+        const ro = new ResizeObserver(again), down = document.getElementById('down');
+        fit(box); addEventListener('resize', later); if (down) ro.observe(down);
+      }
     }
     setTimeout(attempt, 12000);
   }

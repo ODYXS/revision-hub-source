@@ -282,6 +282,32 @@
   // Eligible: no review from this device and, logged in, none from the account (metadata rh_reviewed). The day it last showed is kept in fb-v1 (nudge) and,
   // logged in, in the account (rh_nudged), so a second device does not ask again the same day. Closing it (Not now, Escape) only ends today's: it comes back
   // tomorrow until a review is published. It waits until nothing else is asking or running (cookie choice made, no dialog, no quiz or exam on screen).
+  // On the hub the card sits over the Review & Contact button, the button it asks about: centred on it with its bottom edge on the button's bottom edge, exactly as wide as the
+  // button, so Updates and Cookies stay uncovered. It moves up or sideways only as far as needed to stay off the other controls (Enter course, the carousel,
+  // Updates, Cookies, the top bars) while still covering part of the button. With no such spot it stays on the button. Elsewhere (the course pages) the CSS places it.
+  function fit(box) {
+    box.classList.remove('fit', 'span'); ['left', 'top', 'width', 'height'].forEach(p => box.style.removeProperty(p));
+    const vis = e => e && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden';
+    const down = document.getElementById('down'); if (!vis(down)) return;
+    const others = ['enterBtn', 'notifyBubble', 'backMain'].map(i => document.getElementById(i)).concat([...document.querySelectorAll('.stage>.dock, .cc, .topdock, .hubbar')]).filter(vis);
+    const d = down.getBoundingClientRect(), W = innerWidth, H = innerHeight, g = 16, M = 4;
+    const w = d.width;   // exactly as wide as the button
+    box.style.width = w + 'px';
+    // PC: the carousel's dock sits right above the button, as wide and with the same edges: the card covers both, from the dock's top to the button's bottom
+    const dock = document.querySelector('.stage>.dock'), k = vis(dock) && dock.getBoundingClientRect();
+    if (W > 700 && k && Math.abs(k.left - d.left) < 2 && Math.abs(k.right - d.right) < 2 && k.bottom <= d.top && d.top - k.bottom <= 120) {   // not on a tall tablet, where the two are far apart
+      box.classList.add('fit', 'span'); box.style.left = d.left + 'px'; box.style.top = k.top + 'px'; box.style.height = (d.bottom - k.top) + 'px'; return;
+    }
+    const h = box.getBoundingClientRect().height, rs = others.map(e => e.getBoundingClientRect());
+    const hit = r => rs.some(o => r.left < o.right + M && r.right > o.left - M && r.top < o.bottom + M && r.bottom > o.top - M);
+    const put = (x, bottom) => { box.classList.add('fit'); box.style.left = x + 'px'; box.style.top = Math.round(bottom - h) + 'px'; };
+    const centre = d.left, bottom0 = Math.min(d.bottom, H - 8);
+    for (const x of [centre, W - g - w, g]) {
+      if (x + w < d.left + 24 || x > d.right - 24) continue;   // it must still cover the button
+      for (let bottom = bottom0; bottom >= d.top + 8; bottom -= 4) if (!hit({ left: x, right: x + w, top: bottom - h, bottom })) return put(x, bottom);
+    }
+    put(centre, bottom0);
+  }
   function nudge() {
     if (/[?&]preview/.test(location.search)) return;
     let tries = 0;
@@ -301,15 +327,21 @@
       }
       s.nudge = today; save(s);
       if (window.RH && RH.auth && RH.auth.user && RH.auth.user() && RH.auth.markNudged) RH.auth.markNudged(today).catch(() => {});
-      const close = () => { if (!box.isConnected) return; box.remove(); document.removeEventListener('keydown', esc, true); };
-      const esc = e => { if (e.key === 'Escape') close(); };
+      const close = () => { if (box.isConnected) box.remove(); };
+      // not a modal: nothing is dimmed or blocked, focus stays where it was, and it only closes by its own buttons (or Escape while it holds focus)
       const box = el('div', { class: 'fb-ask fb-nudge lg', role: 'region', 'aria-label': "Haven't published a review yet?" },
         el('p', { text: "Haven't published a review yet?" }),
         el('div', { class: 'fb-row' },
           el('button', { class: 'fb-btn main', type: 'button', text: 'Leave a review', onclick: () => { close(); dialog('all'); } }),
           el('button', { class: 'fb-btn', type: 'button', text: 'Not now', onclick: close })));
-      document.addEventListener('keydown', esc, true);
+      box.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
       document.body.append(box);
+      if (MODE === 'hub') {   // the hub lays its buttons out on resize, and moves them in: follow the button's real box
+        const again = () => { if (box.isConnected) fit(box); else { ro.disconnect(); removeEventListener('resize', later); } };
+        const later = () => { again(); setTimeout(again, 400); };
+        const ro = new ResizeObserver(again), down = document.getElementById('down');
+        fit(box); addEventListener('resize', later); if (down) ro.observe(down);
+      }
     }
     setTimeout(attempt, 12000);
   }

@@ -108,7 +108,8 @@ html:not(.rh-placed) :is(.hubbar,.stage){visibility:hidden;animation:rh-unhide 0
 /* Every card carries its button in the canvas artwork (so the side walls bend it too).
    On the middle card a real button sits exactly on top: it adds the live rim, hover and keyboard focus. */
 .hit{position:absolute;z-index:4;pointer-events:none}
-.hit .enter-btn.lg{position:absolute;left:var(--bp,20px);right:var(--bp,20px);bottom:var(--bp,20px);height:48px;min-height:48px;padding:0;margin:0;
+:root{--enter-h:48px}   /* the Enter course button's height: Review & Contact takes it too */
+.hit .enter-btn.lg{position:absolute;left:var(--bp,20px);right:var(--bp,20px);bottom:var(--bp,20px);height:var(--enter-h);min-height:var(--enter-h);padding:0;margin:0;
   pointer-events:auto;color:transparent;background-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
   transition:opacity var(--dur-2) var(--ease), background-color var(--dur-3) var(--ease), background-position var(--dur-4) var(--ease), box-shadow var(--dur-3) var(--ease)}
 .hit .enter-btn.lg:hover{transform:none;background-color:rgba(255,255,255,.1);
@@ -154,12 +155,12 @@ html:not(.rh-placed) :is(.hubbar,.stage){visibility:hidden;animation:rh-unhide 0
 .ind{position:absolute;left:0;top:50%;width:26px;height:10px;margin:-5px 0 0 -13px;border-radius:var(--r-pill);pointer-events:none;will-change:transform;
   background:linear-gradient(90deg, var(--c1,#0f9d6b), var(--c2,#7fe0bd));
   box-shadow:0 0 16px -1px var(--c1,#0f9d6b), 0 0 4px var(--c2,#7fe0bd), inset 0 1px 1px rgba(255,255,255,.7), inset 0 -1px 2px rgba(0,0,0,.15)}
-.stage>.down{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));margin:0 auto;width:var(--btn-w,max-content);z-index:6}   /* as wide as Enter course */
+.stage>.down{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));margin:0 auto;width:var(--btn-w,max-content);box-sizing:border-box;height:var(--enter-h);min-height:var(--enter-h);padding-block:0;z-index:6}   /* as wide and as high as Enter course */
 /* a phone held upright: */
 .stage.phone>.down{bottom:max(20px,calc(env(safe-area-inset-bottom) + 12px));width:var(--btn-w)}   /* low on the screen, as wide as Enter course */
 /* short screens (a phone turned sideways): the dock and Review & Contact share one centred row under the card */
 .stage.short>.dock{left:calc(50% - 92px)}
-.stage.short>.down{left:calc(50% + 39px);right:auto;top:var(--dock-y);bottom:auto;margin:-23px 0 0;width:max-content}
+.stage.short>.down{left:calc(50% + 39px);right:auto;top:var(--dock-y);bottom:auto;margin:calc(var(--enter-h) / -2) 0 0;width:var(--btn-w)}
 
 /* no WebGL: the same room with flat glass cards side by side, each with its own button */
 .hub-flat{display:none}

@@ -127,9 +127,25 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
 @media (prefers-reduced-motion:no-preference){.fb-ask{animation:fb-ask-in var(--dur-2) var(--ease) both}}
 @keyframes fb-ask-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
 /* the daily reminder sits above the bottom row (Ask AI, Cookies, Review & Contact, the page foot), so it covers none of them */
+/* the daily reminder: a quiet card that does not block anything. No backdrop, no blur on the page, no focus taken; the page stays usable under it.
+   Phones: centred above the bottom row (Ask AI, Cookies, Review & Contact). Desktop: bottom right, above the Cookies button. */
 .fb-nudge{background:color-mix(in oklab, var(--room, var(--sheet, #fff)) 90%, transparent);bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + var(--bar-h,48.6px) + var(--sp-3));justify-items:center}
-.fb-nudge .fb-row{width:100%;justify-content:center;gap:var(--sp-2)}
-.fb-nudge .fb-row .fb-btn{flex:1 1 0;max-width:12rem}
+@media (min-width:701px){
+  .fb-nudge{left:auto;right:max(16px,env(safe-area-inset-right,0px));transform:none;width:min(320px,calc(100% - 32px))}
+}
+.fb-nudge.fit{right:auto;bottom:auto;transform:none;animation:none}
+.fb-nudge.span{align-content:center}   /* PC: it covers the carousel and Review & Contact, its text in the middle */
+@keyframes fb-nudge-in{from{opacity:0;transform:translateY(var(--sp-2))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  @media (min-width:701px){.fb-nudge{animation:fb-nudge-in var(--dur-2) var(--ease) both}}
+  .fb-nudge.fit{animation:fb-nudge-in var(--dur-2) var(--ease) both}
+}
+.fb-nudge{padding:var(--sp-3);gap:var(--sp-2)}
+.fb-nudge p{font-size:.875rem;line-height:1.3}
+html.rh .fb-nudge .fb-row .fb-btn:not(.pill){padding-block:var(--sp-2);font-size:.875rem;white-space:nowrap}
+.fb-nudge .fb-row{width:100%;justify-content:center;gap:var(--sp-2);flex-wrap:wrap}   /* side by side; stacked only when the card is too narrow for both */
+.fb-nudge .fb-row .fb-btn{flex:1 1 0;min-width:max-content;max-width:12rem}
+@media (max-width:360px){html.rh .fb-nudge .fb-row .fb-btn:not(.pill){padding-inline:var(--sp-2);font-size:.85rem;white-space:nowrap}}
 
 /* admin only: hide or delete a review; a hidden one is dimmed for the admin and absent for everyone else */
 .fb-adm{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-top:2px}
