@@ -47,7 +47,7 @@
     const count = el('span', { class: 'fb-count', text: '0 / 400' }); ta.addEventListener('input', () => { count.textContent = `${ta.value.length} / 400`; });
     const who = el('p', { class: 'fb-small', text: 'Posting without an account: your review shows without a name. Log in to post with your name and a checkmark.' });
     tok().then(t => { if (t) who.textContent = 'Posted with your account name and a checkmark.'; });
-    const sel = course === 'all' && MODE === 'hub' ? el('select', null, ['all', 'fa'].map(k => el('option', { value: k, text: k === 'all' ? 'The whole hub' : NAMES[k] }))) : null;
+    const sel = null;   // no site choice: a review is for the whole hub ('all'), from the hub and from every course page
     const hp = el('input', { type: 'text', name: 'website', class: 'fb-hp', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true' });
     const err = el('p', { class: 'fb-err', role: 'alert' });
     const send = el('button', { class: 'fb-btn main', type: 'submit', text: 'Post review', disabled: true });
@@ -84,7 +84,7 @@
     const esc = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
     const body = el('div');
     const ov = el('div', { class: 'fb-ov', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Leave a review' },
-      el('div', { class: 'fb-dlg' }, el('div', { class: 'fb-dlg-head' }, el('b', { text: `Rate ${name || NAMES[course]}` }), el('button', { class: 'fb-x', type: 'button', 'aria-label': 'Close', text: '×', onclick: () => close() })), body));
+      el('div', { class: 'fb-dlg fb-inline' }, el('div', { class: 'fb-dlg-head' }, el('b', { text: `Rate ${name || NAMES[course]}` }), el('button', { class: 'fb-x', type: 'button', 'aria-label': 'Close', text: '×', onclick: () => close() })), body));
     body.append(reviewForm(course, () => { put(body, el('p', { class: 'fb-ok', text: 'Thank you! Your review is now on the site.' })); setTimeout(close, 1600); }));
     ov.addEventListener('click', e => { if (e.target === ov) close(); });
     document.addEventListener('keydown', esc, true);
@@ -235,7 +235,7 @@
   }
   function prompt(course) {
     if (document.querySelector('.fb-ask')) return;
-    const mark = () => { const s = load(); s.asked = true; save(s); };
+    const mark = () => { const s = load(); s.asked = true; s.nudge = dayKey(); save(s); };   // this also counts as today's ask
     const box = el('div', { class: 'fb-ask lg', role: 'region', 'aria-label': 'Leave a review' },
       el('div', { class: 'fb-row' },
         el('button', { class: 'fb-btn main', type: 'button', text: 'Leave a review', onclick: () => { mark(); box.remove(); dialog('all', ASK_NAME[course]); } }),
@@ -250,6 +250,7 @@
   // visitor posts a review or clicks "Not now". Asked once per device, the same flags as the bar above (asked, reviewed.all). The card is built once,
   // so what was typed survives the page redrawing when the marking ends. preview (the ?preview=marking page): shown whatever was answered, nothing is posted or saved.
   const gate = { started: false, open: false, node: null, preview: false, onResolve: null };
+  const dayKey = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };   // the visitor's calendar day
   const reviewedAny = s => Object.values(s.reviewed || {}).some(Boolean);   // a review left from this device, whichever page it was for
   // A visitor logged in on another device: the account says it left a review (and an account that has none yet learns of this device's review)
   async function checkAccount() {
@@ -277,6 +278,41 @@
       body, hint);
     return gate.node;
   }
+  /* ---------- a reminder at most once a calendar day, for someone who has not published a review ---------- */
+  // Eligible: no review from this device and, logged in, none from the account (metadata rh_reviewed). The day it last showed is kept in fb-v1 (nudge) and,
+  // logged in, in the account (rh_nudged), so a second device does not ask again the same day. Closing it (Not now, Escape) only ends today's: it comes back
+  // tomorrow until a review is published. It waits until nothing else is asking or running (cookie choice made, no dialog, no quiz or exam on screen).
+  function nudge() {
+    if (/[?&]preview/.test(location.search)) return;
+    let tries = 0;
+    const calm = () => !document.querySelector('.fb-ask, .fb-ov, .push-ask, .exam-timer, .rh-timer, .mq-foot') && !gate.open && document.visibilityState === 'visible'
+      && (document.querySelector('.cc') || {}).dataset?.view === 'dot' && (MODE !== 'hub' || document.documentElement.dataset.view === 'hub');
+    const later = () => { if (++tries < 40) setTimeout(attempt, 15000); };
+    async function attempt() {
+      if (!calm()) return later();
+      const today = dayKey(); let s = load();
+      if (reviewedAny(s) || s.nudge === today) return;
+      if (window.RH && RH.auth && RH.auth.user && RH.auth.user()) {
+        const a = await RH.auth.reviewState();
+        s = load();
+        if (a && a.reviewed) { s.reviewed = s.reviewed || {}; s.reviewed.all = true; save(s); return; }
+        if (a && a.nudged === today) { s.nudge = today; save(s); return; }
+        if (!calm() || s.nudge === today) return later();
+      }
+      s.nudge = today; save(s);
+      if (window.RH && RH.auth && RH.auth.user && RH.auth.user() && RH.auth.markNudged) RH.auth.markNudged(today).catch(() => {});
+      const close = () => { if (!box.isConnected) return; box.remove(); document.removeEventListener('keydown', esc, true); };
+      const esc = e => { if (e.key === 'Escape') close(); };
+      const box = el('div', { class: 'fb-ask fb-nudge lg', role: 'region', 'aria-label': "Haven't published a review yet?" },
+        el('p', { text: "Haven't published a review yet?" }),
+        el('div', { class: 'fb-row' },
+          el('button', { class: 'fb-btn main', type: 'button', text: 'Leave a review', onclick: () => { close(); dialog('all'); } }),
+          el('button', { class: 'fb-btn', type: 'button', text: 'Not now', onclick: close })));
+      document.addEventListener('keydown', esc, true);
+      document.body.append(box);
+    }
+    setTimeout(attempt, 12000);
+  }
   if (window.RH) window.RH.review = { box: inlineBox, pending: () => gate.open };
 
   if (MODE === 'hub') hub(); else strip();
@@ -284,4 +320,5 @@
   addEventListener('rh:auth', () => { fetchReviews(); checkAccount(); });   // logging in or out changes what the list shows
   fetchReviews();
   checkAccount();
+  nudge();
 })();

@@ -1262,6 +1262,9 @@ html:has(.cc[data-view="bar"]) .rh-foot{--cc-pad:var(--cc-room,0px)}   /* only t
     async setPassword(password) { const t = await token(); if (!t) throw new AuthError('expired', 'Logged out.'); await call('/user', send('PUT', { password }, t)); },
     // the account remembers that a review was left (metadata rh_reviewed, this site's own key), so another device does not ask again
     async reviewed() { const t = await token(); if (!t) return false; try { const u = await call('/user', { headers: { authorization: 'Bearer ' + t } }); return !!((u.user_metadata || {}).rh_reviewed); } catch (e) { return false; } },
+    // the day the review reminder last showed to this account (metadata rh_nudged), with whether a review was left: one call
+    async reviewState() { const t = await token(); if (!t) return null; try { const u = await call('/user', { headers: { authorization: 'Bearer ' + t } }), m = u.user_metadata || {}; return { reviewed: !!m.rh_reviewed, nudged: m.rh_nudged || '' }; } catch (e) { return null; } },
+    async markNudged(day) { const t = await token(); if (t) await call('/user', send('PUT', { data: { rh_nudged: day } }, t)); },
     async markReviewed() { const t = await token(); if (t) await call('/user', send('PUT', { data: { rh_reviewed: new Date().toISOString().slice(0, 10) } }, t)); },
     // this session only (scope=local): a session on the partner site stays
     async logout() { const s = session(); drop(AUTH); changed(); if (s && s.at && API) fetch(API + '/logout?scope=local', { method: 'POST', headers: { apikey: KEY, authorization: 'Bearer ' + s.at } }).catch(() => {}); },
@@ -2334,7 +2337,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="4f84295cfe3b" data-parts="core,fa">
+<script data-i18n data-ver="0834c6ddd62b" data-parts="core,fa">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -5491,7 +5494,12 @@ html.rh .fb-ov{background:color-mix(in oklab, var(--room) 55%, transparent);-web
 html.rh .fb-dlg{border:0;border-radius:var(--r-xl);color:var(--ink);
   background:color-mix(in oklab, var(--solid) 88%, transparent);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);
   box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair), 0 24px 60px -20px rgba(0,0,0,.55)}
-html.rh .fb-dlg-head b{font-family:var(--f-display);font-weight:600;letter-spacing:-.02em}
+/* the dialog takes the look of the review card under "Marking your exam" (.fb-inline, below): the same card, title, star pill, tinted comment box and pill buttons */
+html.rh .fb-dlg{background:var(--card);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);padding:var(--sp-5);gap:var(--sp-4);
+  box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair), 0 24px 60px -20px rgba(0,0,0,.55)}
+html.rh .fb-dlg-head{align-items:center}
+html.rh .fb-dlg-head b{flex:1;text-align:center;padding-inline-start:calc(34px + var(--sp-3));font-family:var(--f-head,var(--f-display));font-weight:900;font-stretch:115%;text-transform:uppercase;letter-spacing:.01em;font-size:1.3rem;line-height:1.15;text-wrap:balance}
+@media (max-width:420px){html.rh .fb-dlg{padding:var(--sp-4)}}
 html.rh .fb-x{border:0;background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);color:var(--ink)}
 html.rh .fb-form textarea,html.rh .fb-form input[type=text],html.rh .fb-form select{background:var(--solid);border-color:var(--hair);color:var(--ink)}
 /* hub Review & Contact view on the liquid-glass base: title, the note, the summary, then the reviews drifting by */
@@ -5539,6 +5547,10 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
 .fb-ask .fb-row{display:flex;align-items:center;gap:var(--sp-3)}
 @media (prefers-reduced-motion:no-preference){.fb-ask{animation:fb-ask-in var(--dur-2) var(--ease) both}}
 @keyframes fb-ask-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+/* the daily reminder sits above the bottom row (Ask AI, Cookies, Review & Contact, the page foot), so it covers none of them */
+.fb-nudge{background:color-mix(in oklab, var(--room, var(--sheet, #fff)) 90%, transparent);bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + var(--bar-h,48.6px) + var(--sp-3));justify-items:center}
+.fb-nudge .fb-row{width:100%;justify-content:center;gap:var(--sp-2)}
+.fb-nudge .fb-row .fb-btn{flex:1 1 0;max-width:12rem}
 
 /* admin only: hide or delete a review; a hidden one is dimmed for the admin and absent for everyone else */
 .fb-adm{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-top:2px}
@@ -5646,7 +5658,7 @@ html.rh .fb-inline .fb-form textarea::placeholder{color:var(--muted)}
     const count = el('span', { class: 'fb-count', text: '0 / 400' }); ta.addEventListener('input', () => { count.textContent = `${ta.value.length} / 400`; });
     const who = el('p', { class: 'fb-small', text: 'Posting without an account: your review shows without a name. Log in to post with your name and a checkmark.' });
     tok().then(t => { if (t) who.textContent = 'Posted with your account name and a checkmark.'; });
-    const sel = course === 'all' && MODE === 'hub' ? el('select', null, ['all', 'fa'].map(k => el('option', { value: k, text: k === 'all' ? 'The whole hub' : NAMES[k] }))) : null;
+    const sel = null;   // no site choice: a review is for the whole hub ('all'), from the hub and from every course page
     const hp = el('input', { type: 'text', name: 'website', class: 'fb-hp', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true' });
     const err = el('p', { class: 'fb-err', role: 'alert' });
     const send = el('button', { class: 'fb-btn main', type: 'submit', text: 'Post review', disabled: true });
@@ -5683,7 +5695,7 @@ html.rh .fb-inline .fb-form textarea::placeholder{color:var(--muted)}
     const esc = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
     const body = el('div');
     const ov = el('div', { class: 'fb-ov', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Leave a review' },
-      el('div', { class: 'fb-dlg' }, el('div', { class: 'fb-dlg-head' }, el('b', { text: `Rate ${name || NAMES[course]}` }), el('button', { class: 'fb-x', type: 'button', 'aria-label': 'Close', text: '×', onclick: () => close() })), body));
+      el('div', { class: 'fb-dlg fb-inline' }, el('div', { class: 'fb-dlg-head' }, el('b', { text: `Rate ${name || NAMES[course]}` }), el('button', { class: 'fb-x', type: 'button', 'aria-label': 'Close', text: '×', onclick: () => close() })), body));
     body.append(reviewForm(course, () => { put(body, el('p', { class: 'fb-ok', text: 'Thank you! Your review is now on the site.' })); setTimeout(close, 1600); }));
     ov.addEventListener('click', e => { if (e.target === ov) close(); });
     document.addEventListener('keydown', esc, true);
@@ -5834,7 +5846,7 @@ html.rh .fb-inline .fb-form textarea::placeholder{color:var(--muted)}
   }
   function prompt(course) {
     if (document.querySelector('.fb-ask')) return;
-    const mark = () => { const s = load(); s.asked = true; save(s); };
+    const mark = () => { const s = load(); s.asked = true; s.nudge = dayKey(); save(s); };   // this also counts as today's ask
     const box = el('div', { class: 'fb-ask lg', role: 'region', 'aria-label': 'Leave a review' },
       el('div', { class: 'fb-row' },
         el('button', { class: 'fb-btn main', type: 'button', text: 'Leave a review', onclick: () => { mark(); box.remove(); dialog('all', ASK_NAME[course]); } }),
@@ -5849,6 +5861,7 @@ html.rh .fb-inline .fb-form textarea::placeholder{color:var(--muted)}
   // visitor posts a review or clicks "Not now". Asked once per device, the same flags as the bar above (asked, reviewed.all). The card is built once,
   // so what was typed survives the page redrawing when the marking ends. preview (the ?preview=marking page): shown whatever was answered, nothing is posted or saved.
   const gate = { started: false, open: false, node: null, preview: false, onResolve: null };
+  const dayKey = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };   // the visitor's calendar day
   const reviewedAny = s => Object.values(s.reviewed || {}).some(Boolean);   // a review left from this device, whichever page it was for
   // A visitor logged in on another device: the account says it left a review (and an account that has none yet learns of this device's review)
   async function checkAccount() {
@@ -5876,6 +5889,41 @@ html.rh .fb-inline .fb-form textarea::placeholder{color:var(--muted)}
       body, hint);
     return gate.node;
   }
+  /* ---------- a reminder at most once a calendar day, for someone who has not published a review ---------- */
+  // Eligible: no review from this device and, logged in, none from the account (metadata rh_reviewed). The day it last showed is kept in fb-v1 (nudge) and,
+  // logged in, in the account (rh_nudged), so a second device does not ask again the same day. Closing it (Not now, Escape) only ends today's: it comes back
+  // tomorrow until a review is published. It waits until nothing else is asking or running (cookie choice made, no dialog, no quiz or exam on screen).
+  function nudge() {
+    if (/[?&]preview/.test(location.search)) return;
+    let tries = 0;
+    const calm = () => !document.querySelector('.fb-ask, .fb-ov, .push-ask, .exam-timer, .rh-timer, .mq-foot') && !gate.open && document.visibilityState === 'visible'
+      && (document.querySelector('.cc') || {}).dataset?.view === 'dot' && (MODE !== 'hub' || document.documentElement.dataset.view === 'hub');
+    const later = () => { if (++tries < 40) setTimeout(attempt, 15000); };
+    async function attempt() {
+      if (!calm()) return later();
+      const today = dayKey(); let s = load();
+      if (reviewedAny(s) || s.nudge === today) return;
+      if (window.RH && RH.auth && RH.auth.user && RH.auth.user()) {
+        const a = await RH.auth.reviewState();
+        s = load();
+        if (a && a.reviewed) { s.reviewed = s.reviewed || {}; s.reviewed.all = true; save(s); return; }
+        if (a && a.nudged === today) { s.nudge = today; save(s); return; }
+        if (!calm() || s.nudge === today) return later();
+      }
+      s.nudge = today; save(s);
+      if (window.RH && RH.auth && RH.auth.user && RH.auth.user() && RH.auth.markNudged) RH.auth.markNudged(today).catch(() => {});
+      const close = () => { if (!box.isConnected) return; box.remove(); document.removeEventListener('keydown', esc, true); };
+      const esc = e => { if (e.key === 'Escape') close(); };
+      const box = el('div', { class: 'fb-ask fb-nudge lg', role: 'region', 'aria-label': "Haven't published a review yet?" },
+        el('p', { text: "Haven't published a review yet?" }),
+        el('div', { class: 'fb-row' },
+          el('button', { class: 'fb-btn main', type: 'button', text: 'Leave a review', onclick: () => { close(); dialog('all'); } }),
+          el('button', { class: 'fb-btn', type: 'button', text: 'Not now', onclick: close })));
+      document.addEventListener('keydown', esc, true);
+      document.body.append(box);
+    }
+    setTimeout(attempt, 12000);
+  }
   if (window.RH) window.RH.review = { box: inlineBox, pending: () => gate.open };
 
   if (MODE === 'hub') hub(); else strip();
@@ -5883,6 +5931,7 @@ html.rh .fb-inline .fb-form textarea::placeholder{color:var(--muted)}
   addEventListener('rh:auth', () => { fetchReviews(); checkAccount(); });   // logging in or out changes what the list shows
   fetchReviews();
   checkAccount();
+  nudge();
 })();
 </script>
 <i id="rh-end" hidden></i>

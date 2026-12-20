@@ -59,7 +59,7 @@ html.rh{--f-head:'Archivo',system-ui,sans-serif;--f-display:'Familjen Grotesk',s
 html.rh h1,html.rh h2{font-family:var(--f-head);font-weight:900;font-stretch:115%;text-transform:uppercase;letter-spacing:.01em}
 /* the Macroeconomics yellow: every filled accent (primary buttons, picked chips and lengths, options, ticks, bars) takes it with dark text */
 html.rh[data-mood]{--accent-fill:#f2b02a}
-html.rh .btn.primary,html.rh .chip[aria-pressed="true"],html.rh .mcq-len button[aria-checked="true"],html.rh .opt[aria-pressed="true"] .key2{color:#1a1305}
+html.rh :is(.fb-ask,.fb-dlg,.fb-inline) .fb-btn.main:not(.pill),html.rh .btn.primary,html.rh .chip[aria-pressed="true"],html.rh .mcq-len button[aria-checked="true"],html.rh .opt[aria-pressed="true"] .key2{color:#1a1305}
 html.rh .mcq-len button[aria-checked="true"] small{color:rgba(26,19,5,.75)}
 html.rh .mcq-ch[aria-pressed="true"] .tick svg{stroke:#1a1305}
 html.rh .dock-bubble{--c1:#f2b02a;--c2:#ffd45a}
