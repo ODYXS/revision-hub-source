@@ -10,7 +10,7 @@
 import { accountsOpen, currentUser } from './auth.mjs';
 
 // ccs, sgc, quiz and test: the removed courses' results; still accepted so a stored or device history keeps its data (the dashboard shows no card for them)
-const COURSES = ['fa', 'word', 'excel', 'macro', 'pol', 'ccs', 'sgc', 'hub'];
+const COURSES = ['fa', 'word', 'excel', 'macro', 'pol', 'spa', 'ccs', 'sgc', 'hub'];
 const MODES = ['mcq', 'exam', 'case', 'quiz', 'test', 'explain'];
 const MAX_ATT = 2000, MAX_DAYS = 400, MAX_DEVICES = 12, MAX_BODY = 300_000;
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });

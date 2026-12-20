@@ -325,6 +325,12 @@ html.rh:not(:has(#down)) :is(.ask-fab,.cc-dot){height:var(--bar-h);min-height:0;
   :where(.rh) .rh-top .seg[role="radiogroup"] button{padding:7px 7px}
   :where(.rh) .rh-brand b{font-size:.8rem}
 }
+/* the top bar's two switches, English / French and Night / Day, are cut to the same cell (36 high; 32 wide with a letter pair or an icon,
+   64 wide where the words show), so they are the same size inside; and the bar's end padding is the thumb's own margin (concentric, and never past the bar) */
+:where(.rh) .rh-top .seg[role="radiogroup"] button{box-sizing:border-box;display:grid;grid-auto-flow:column;place-items:center;gap:var(--sp-1);width:calc(var(--sp-6) * 2);height:36px;padding:0;white-space:nowrap}
+:where(.rh) .rh-top{padding-inline:calc((var(--bar-h) - 36px) / 2)}
+@media (max-width:560px){:where(.rh) .rh-top .seg[role="radiogroup"] button{width:32px}}
+@media (max-width:400px){:where(.rh) .rh-top .rh-full{display:none}}   /* phones: the course name keeps its room (fullscreen is for larger screens) */
 
 /* foot of the course pages (RH.shell): between the floating Ask AI (left) and Cookies (right), at their bottom edge.
    The small text sits above the two pills (Legal information, Updates), centred; the pills keep their normal size.
@@ -340,7 +346,7 @@ html.rh main.wrap#app{width:100%;box-sizing:border-box}
 :where(.rh) .rh-foot .rh-foot-txt.rh-copy{position:relative;top:0;order:1;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:calc(20rem + var(--sp-2));max-width:100%;min-height:17px;padding:2px 12px;border:0;border-radius:var(--r-pill);color:var(--ink);font-family:var(--f-display);font-weight:600;font-size:.62rem;letter-spacing:-.01em;line-height:1.1;white-space:nowrap;background-color:var(--glass)}   /* the copyright: a glass pill like Legal information and Updates, as wide as the two together (its own class, so a course page's .pill tag style does not catch it) */
 :where(.rh) .rh-foot p{margin:0}
 :where(.rh) .rh-foot .rh-foot-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:var(--sp-2)}
-:where(.rh) .rh-foot .pill{margin-top:0;min-height:36px;padding:5px 12px 5px 10px;gap:var(--sp-2);font-size:.78rem}
+:where(.rh) .rh-foot .pill{margin-top:0;min-height:calc(var(--bar-h) - 18px);padding:5px 12px 5px 10px;gap:var(--sp-2);font-size:.78rem}
 :where(.rh) .rh-foot .pill svg{width:var(--ic-sm);height:var(--ic-sm)}
 :where(.rh) .rh-foot .rh-foot-links .pill{width:10rem;justify-content:center;white-space:nowrap}   /* Legal information and Updates: the same size */
 /* phones: the buttons are round (48.6 px), so the row is narrower; Legal information and Updates sit side by side,
@@ -1292,7 +1298,7 @@ html:has(.cc[data-view="bar"]) .rh-foot{--cc-pad:var(--cc-room,0px)}   /* only t
 
   /* ---------- progress: results and time ---------- */
   const PAGE = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '');
-  const COURSE = { index: 'hub', accounting: 'fa', word: 'word', excel: 'excel', macro: 'macro', polsci: 'pol' }[PAGE] || 'hub';
+  const COURSE = { index: 'hub', accounting: 'fa', word: 'word', excel: 'excel', macro: 'macro', polsci: 'pol', spanish: 'spa' }[PAGE] || 'hub';
   const hist = () => { const h = load(HIST, null) || {}; h.dev = h.dev || rid(); h.att = h.att || []; h.time = h.time || {}; return h; };
   const day = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   // one finished MCQ, exam or case: { course, mode, score, max, level?, dur? (ms) }
@@ -1989,7 +1995,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="ceab0b9bc335" data-parts="core,bs">
+<script data-i18n data-ver="622a36d25c78" data-parts="core,bs">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -4228,18 +4234,17 @@ window.BS_BG = { w: 320, h: 180, ch: 1, b64: "UlJSUlJSUlJTVlZVVVVVVVVWVlVVVlZXV1
 /* ===== on the liquid-glass base (html.rh): the button is an iridescent glass pill, the panel floating glass ===== */
 html.rh .ask-fab{isolation:isolate;min-height:48px;padding:12px 20px 12px 16px;color:var(--ink);font-family:var(--f-display);font-weight:600;letter-spacing:-.01em;
   background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);
-  box-shadow:inset 0 1px 0 var(--edge), 0 10px 30px -12px rgba(0,0,0,.5), 0 8px 24px -12px color-mix(in oklab, var(--accent) 60%, transparent);
+  box-shadow:inset 0 var(--bw) 0 var(--edge), inset 0 -1px 1px color-mix(in oklab, var(--edge) 35%, transparent),
+    inset 0 0 14px -5px color-mix(in oklab, var(--edge) 50%, transparent), var(--shadow-2);   /* the glass edge of .lg (the level selector, the bars) */
   transition:transform var(--dur-3) var(--soft-spring), background-color var(--dur-3) var(--ease), box-shadow var(--dur-3) var(--ease)}
 html.rh .ask-fab::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:var(--bw-rim);pointer-events:none;
-  background:conic-gradient(from var(--hue), var(--iris));
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-/* the iridescent rim stands still while you study and turns when you point at the button */
+  background:conic-gradient(from var(--hue), rgba(255,255,255,.85), rgba(255,255,255,.12) 25%, rgba(255,255,255,.55) 50%, rgba(255,255,255,.1) 75%, rgba(255,255,255,.85));   /* the .lg rim */
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.75;z-index:2}
 html.rh .ask-fab:hover{transform:translateY(-2px) scale(1.03);background:var(--glass-hi)}
-html.rh .ask-fab:hover::before{animation:rh-spin 9s linear infinite}
 html.rh .ask-fab:active{transform:scale(.97);transition-duration:var(--dur-1)}
 html.rh .ask-fab:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
 html.rh .ask-panel{border:0;border-radius:var(--r-xl);color:var(--ink);
-  background:color-mix(in oklab, var(--solid) 88%, transparent);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);
+  background:color-mix(in oklab, var(--room) 94%, transparent);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);
   box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair), 0 24px 60px -20px rgba(0,0,0,.55)}
 html.rh .ask-head{background:transparent;border-bottom-color:var(--hair)}
 html.rh .ask-head b{font-family:var(--f-display);font-weight:600;letter-spacing:-.02em}
@@ -4255,7 +4260,7 @@ html.rh .ask-form textarea:focus{outline-color:var(--ink)}
 html.rh .ask-send{border-radius:var(--r-pill);padding:10px 16px;background:var(--accent-fill);color:#fff;font-family:var(--f-display);font-weight:600}
 @media (max-width:600px){html.rh .ask-fab{padding:13px}html.rh .ask-panel{border-radius:0;box-shadow:none;background:var(--room);-webkit-backdrop-filter:none;backdrop-filter:none}}
 /* opening and closing: the morph is in ask_client.js (a clip from the button's box to the panel's, as the cookie surface) */
-@media (prefers-reduced-motion:reduce){html.rh .ask-fab::before{animation:none}html.rh .ask-fab{transition:none}}
+@media (prefers-reduced-motion:reduce){html.rh .ask-fab{transition:none}}
 </style>
 <script data-ask data-course="word" data-name="Word" data-examples="[&quot;How do I make one page landscape in a portrait document?&quot;, &quot;Quelle est la différence entre un saut de page et un saut de section ?&quot;, &quot;How do I build a table of contents?&quot;]">
 (() => {

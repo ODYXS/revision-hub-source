@@ -77,6 +77,20 @@ function pol() {
   D.QUIZ.forEach(q => chunk(docs, 'MCQ', `${q[1]} ${q[2]}. ${q[6]}`));
   return docs;
 }
+/* ---------- Spanish (Spanish LV2 for business): the Learn units, the reading texts, the vocabulary and the MCQ reasons ---------- */
+function esp() {
+  const D = load(['e1a_texts', 'e1b_vocab', 'e1c_units', 'e1d_quiz'].map(n => rd('esp/site/' + n + '.js')).join('\n'), ['TEXTS', 'VOCAB', 'UNITS', 'QUIZ']), docs = [];
+  const en = x => Array.isArray(x) ? x[0] : x && x.es ? x.es : x;   // [english, french] -> english; {es} and plain strings are Spanish
+  for (const u of D.UNITS) for (const s of u.sections) {
+    const title = 'Learn · ' + en(u.title) + ' · ' + (en(s.t) || '');
+    const parts = [s.quote, ...(s.p || []).map(en), s.text ? D.TEXTS[s.text].paras.join(' ') : '', ...(s.list || []).map(en),
+      s.table ? s.table.rows.map(r => r.map(en).join(': ')).join('; ') : '', s.key ? en(s.key) : '',
+      s.vocab ? D.VOCAB[s.vocab].rows.map(r => r[0] + ' = ' + r[1]).join('; ') : ''];
+    chunk(docs, title, parts.filter(Boolean).join(' '));
+  }
+  D.QUIZ.forEach(q => chunk(docs, 'MCQ', q[2] + ' ' + q[3] + '. ' + q[7]));
+  return docs;
+}
 /* ---------- Word and Excel (Business Software): the Learn chapters, in English ---------- */
 function bs(app) {
   const D = load(rd('bs/site/b6_learn.js'), ['LEARN']), docs = [];
@@ -102,7 +116,7 @@ function pack(docs) {
   return { notes: docs.map((d, i) => (i && d.t === docs[i - 1].t ? '' : d.t) + '\t' + d.x).join('\n'), index: '\n' + lines.join('\n') + '\n' };
 }
 const F = fa(), EXPLAIN = {};
-const KB = { fa: F.docs, macro: macro(), pol: pol(), word: bs('word'), excel: bs('excel') };
+const KB = { fa: F.docs, macro: macro(), pol: pol(), spa: esp(), word: bs('word'), excel: bs('excel') };
 // the French account names as ask.mjs reads a question (normalised, without their brackets), to add the English name
 const FR_KEYS = F.fr.map(([en, fr]) => [en, S.norm(fr).replace(/\(.*?\)/g, '').trim()]).filter(([, f]) => f);
 const out = process.argv[2];

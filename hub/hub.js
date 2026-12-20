@@ -10,6 +10,7 @@
     { id: 'fa', course: 'Financial Accounting', color: '#0f9d6b', href: 'accounting.html' },
     { id: 'bs', course: 'Business Software', color: '#c23a7c', href: '#software' },
     { id: 'macro', course: 'Macroeconomics', color: '#d99a1e', href: 'macro.html' },
+    { id: 'spa', course: 'Spanish', color: '#e0552b', href: 'spanish.html' },
   ];
   // the cards are painted, out of reach of the page translation: they ask for the visitor's language (i18n/i18n.js)
   const shown = s => window.uiT ? window.uiT(s) : s;
@@ -93,7 +94,8 @@
       if (tt.scrollWidth > room) { fs = Math.max(18, Math.floor(fs * room / tt.scrollWidth)); st.setProperty('--title-fs', fs + 'px'); }
     }
     st.setProperty('--dock-y', G.dockY + 'px'); st.setProperty('--down-y', G.downY + 'px'); st.setProperty('--cy', G.cy + 'px'); st.setProperty('--bp', G.bp + 'px');
-    root.style.setProperty('--btn-w', (G.Wb - 2 * G.bp) + 'px');   // the Enter course button: the phones' top bar and Review & Contact take its width
+    root.style.setProperty('--btn-w', (G.Wb - 2 * G.bp) + 'px');
+    { const dn = $('down'), dh = dn && dn.offsetHeight; if (dh) root.style.setProperty('--down-h', dh + 'px'); }   // the carousel dock takes Review & Contact's height too   // the Enter course button: the phones' top bar and Review & Contact take its width
     st.setProperty('--wb', G.Wb + 'px'); st.setProperty('--hb', G.Hb + 'px'); st.setProperty('--gap', G.gap + 'px'); st.setProperty('--r', G.R + 'px');
     Object.assign($('hit').style, { left: (G.W - G.Wb) / 2 + 'px', top: (G.cy - G.Hb / 2) + 'px', width: G.Wb + 'px', height: G.Hb + 'px' });
   }
@@ -448,7 +450,8 @@ void main(){
   function moveIndicator(dt) {
     const m = mod(offset), lastDot = N - 1;
     const pos = m <= lastDot ? m : lastDot * (N - m);
-    const tx = SLOT / 2 + SLOT * pos;
+    const slot = dots[0].getBoundingClientRect().width || SLOT;   // a dot's width: 36, less when the dock is narrow
+    const tx = slot / 2 + slot * pos;
     if (indX === null || reduce) { indX = tx; indV = 0; }
     else for (let left = dt; left > 0; left -= 1 / 240) {
       const h = Math.min(left, 1 / 240);
@@ -819,7 +822,7 @@ void main(){
   });
 
   /* ---------- the dashboard: time on the site and results over time, read from RH.progress ---------- */
-  const COURSE_NAME = { fa: 'Financial Accounting', word: 'Word', excel: 'Excel', macro: 'Macroeconomics', pol: 'Political Science', ccs: 'CCS', sgc: 'SGC', hub: 'Hub' };
+  const COURSE_NAME = { fa: 'Financial Accounting', word: 'Word', excel: 'Excel', macro: 'Macroeconomics', pol: 'Political Science', spa: 'Spanish', ccs: 'CCS', sgc: 'SGC', hub: 'Hub' };
   const MODE_NAME = { mcq: 'MCQ', exam: 'Exam', case: 'Case', explain: 'Explain' };
   const SERIES = { mcq: 1, exam: 2, case: 3, explain: 2 };   // a test type keeps its colour on every course
   const NS = 'http://www.w3.org/2000/svg';
@@ -840,7 +843,7 @@ void main(){
   const hover = (el, value, label) => { el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', value + ', ' + label);
     for (const ev of ['pointerenter', 'focus']) el.addEventListener(ev, () => showTip(el, value, label)); for (const ev of ['pointerleave', 'blur']) el.addEventListener(ev, hideTip); };
   // each course's colour and letter, for its badge (identity only: the charts keep the validated palette)
-  const TINT = { fa: ['#0f9d6b', 'FA'], word: ['#2b5fc4', 'W'], excel: ['#107c41', 'E'], macro: ['#d99a1e', 'M'], pol: ['#3d5cff', 'P'], hub: ['#7a8199', 'H'] };
+  const TINT = { fa: ['#0f9d6b', 'FA'], word: ['#2b5fc4', 'W'], excel: ['#107c41', 'E'], macro: ['#d99a1e', 'M'], pol: ['#3d5cff', 'P'], spa: ['#e0552b', 'S'], hub: ['#7a8199', 'H'] };
   const ICON = {
     week: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
     all: '<path d="M6.5 3.5h11M6.5 20.5h11M8 3.5v2.2a4 4 0 0 0 1.6 3.2L12 11l2.4-2.1A4 4 0 0 0 16 5.7V3.5M8 20.5v-2.2a4 4 0 0 1 1.6-3.2L12 13l2.4 2.1a4 4 0 0 1 1.6 3.2v2.2"/>',
@@ -1093,7 +1096,7 @@ void main(){
     $('dashTotal').replaceChildren(figure(null, span(days(0, 14))), hd('span', null, 'in 14 days'));
     timeChart($('dashTime'), v.time); byCourse($('dashBy'), v.time);
     const per = {}; for (const a of v.att) (per[a.c] ||= []).push(a);
-    const cards = ['fa', 'word', 'excel', 'macro', 'pol'].filter(c => per[c]).map(c => resultCard(c, per[c].sort((a, b) => a.t - b.t)));
+    const cards = ['fa', 'word', 'excel', 'macro', 'pol', 'spa'].filter(c => per[c]).map(c => resultCard(c, per[c].sort((a, b) => a.t - b.t)));
     $('dashRes').replaceChildren(...(cards.length ? cards.map(k => k.card) : [hd('p', 'dash-empty', 'No results yet. Finish an MCQ, an exam or a case: it shows here.')]));
     for (const k of cards) k.draw();
     $('dashSync').textContent = dashMsg || (v.synced ? 'Saved to your account: every device you log in on adds up here.' : 'Not synced right now: this shows this device only. It syncs when you are back online.');

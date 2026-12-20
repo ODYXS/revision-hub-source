@@ -136,14 +136,15 @@ html:not(.rh-placed) :is(.hubbar,.stage){visibility:hidden;animation:rh-unhide 0
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 :is(.enter-btn,.sw-go) .drop{position:absolute;left:0;top:0;width:9px;height:9px;margin:-4.5px;border-radius:50%;pointer-events:none;z-index:4}
 
-.stage>.dock{position:absolute;left:50%;top:var(--dock-y);transform:translate(-50%,-50%);z-index:6}
-.arrow{width:40px;height:40px;border:0;border-radius:50%;background:transparent;cursor:pointer;display:grid;place-items:center;position:relative;z-index:3;
+.stage>.dock{position:absolute;left:50%;top:var(--dock-y);transform:translate(-50%,-50%);z-index:6;box-sizing:border-box;width:var(--btn-w);height:var(--down-h,auto);padding-block:0;padding-inline:calc((var(--down-h, 46px) - 40px) / 2);justify-content:space-between}   /* as wide and as high as Review & Contact (--btn-w, --down-h, hub.js) */
+.stage.short>.dock{width:auto;height:auto;padding:5px;justify-content:flex-start}
+.arrow{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:transparent;cursor:pointer;display:grid;place-items:center;position:relative;z-index:3;
   transition:background-color var(--dur-2) var(--ease)}
 .arrow:hover{background:color-mix(in oklab, var(--ink) 7%, transparent)}
 .arrow svg{width:var(--ic-md);height:var(--ic-md);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:translate var(--dur-2) var(--spring)}
 #prev:hover svg{translate:-2px 0} #next:hover svg{translate:2px 0}
-.track{position:relative;z-index:3;display:flex}
-.dot{width:36px;height:40px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+.track{position:relative;z-index:3;display:flex;flex:0 1 180px;min-width:0}   /* five 36 px slots; narrower when the dock (as wide as Review & Contact) is, so the arrows stay inside it */
+.dot{flex:1 1 0;min-width:0;width:36px;height:40px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
 .dot i{display:block;width:7px;height:7px;border-radius:var(--r-pill);background:color-mix(in oklab, var(--ink) 32%, transparent);
   transition:scale var(--dur-2) var(--spring), background-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease)}
 .dot:hover i{scale:1.3;background:var(--dc);box-shadow:0 0 8px var(--dc)}

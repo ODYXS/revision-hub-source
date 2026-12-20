@@ -99,12 +99,15 @@ SITES = [
    'Macroeconomics: chapters 2 to 8 of Business Economics in Learn, an MCQ and the final exam, in its format, with new numbers every time.', '%23b07a10', 'M'),
   ('polsci.html', 'pol/site/p_head.html', ['pol/site/' + x for x in ['p1_data.js', 'p2_exam.js', 'p2b_exam_more.js', 'p4_hemicycle.js', 'p5_bg.js', 'p3_app.js']],
    'Political Science I: sessions 1 to 5 and 7 to 9 of the course in Learn (ideology, liberalism, conservatism included), an MCQ, Explain and the final exam, in the format of the mock exam.', '%233d5cff', 'P'),
+  ('spanish.html', 'esp/site/e_head.html', ['esp/site/' + x for x in ['e1a_texts.js', 'e1b_vocab.js', 'e1c_units.js', 'e1d_quiz.js', 'e2_numbers.js', 'e4_photo.js', 'e5_bg.js', 'e3_app.js']],
+   'Spanish for business, BBA 1, Intermediate: the course texts, vocabulary and numbers in Learn, MCQ, language and reading exercises, a short essay and a timed exam.', '%23e0552b', 'S'),
 ]
 ASK = {  # course id, display name, example questions for the Ask AI panel
   'accounting.html': ('fa', 'Financial Accounting', ['How do I record a sale on credit with VAT?', 'Quelle est la différence entre Input VAT et Output VAT ?', 'How do I calculate monthly depreciation?']),
   'macro.html': ('macro', 'Macroeconomics', ['How does the Keynesian multiplier work?', 'Quelle est la différence entre PIB nominal et PIB réel ?', 'Why is the APC falling when income rises?']),
   'word.html': ('word', 'Word', ['How do I make one page landscape in a portrait document?', 'Quelle est la différence entre un saut de page et un saut de section ?', 'How do I build a table of contents?']),
   'excel.html': ('excel', 'Excel', ['What is the difference between VLOOKUP and INDEX MATCH?', 'Comment fixer une cellule dans une formule avec le signe dollar ?', 'How do I build a PivotTable?']),
+  'spanish.html': ('spa', 'Spanish', ['What is the difference between negocio and empresa?', 'Comment écrit-on 2 001 euros en espagnol ?', 'How do I present a company in the past and the present?']),
   'polsci.html': ('pol', 'Political Science', ['What is the substitution thesis?', 'Quelle est la différence entre un État et une nation ?', 'What is the difference between power and authority?']),
 }
 def wrangler_toml():
@@ -140,7 +143,7 @@ def ask_block(out):
     cid, name, ex = ASK[out]
     css = (ROOT / 'ask' / 'ask.css').read_text(encoding='utf-8'); js = (ROOT / 'ask' / 'ask_client.js').read_text(encoding='utf-8')
     return (f'<style data-ask>\n{css}</style>\n<script data-ask data-course="{cid}" data-name="{html.escape(name)}" data-examples="{html.escape(json.dumps(ex, ensure_ascii=False))}">\n{js}</script>\n')
-RH_PAGES = {'index.html', 'accounting.html', 'word.html', 'excel.html', 'macro.html', 'polsci.html'}   # pages already on the liquid-glass base (<html class="rh">); the others keep their old look until migrated
+RH_PAGES = {'index.html', 'accounting.html', 'word.html', 'excel.html', 'macro.html', 'polsci.html', 'spanish.html'}   # pages already on the liquid-glass base (<html class="rh">); the others keep their old look until migrated
 RH_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">\n')
 SKIN_PAGES = ('accounting.html', 'word.html', 'excel.html', 'macro.html')   # take base/skin.css (the Political Science look, shared); polsci.html carries its own copy in p_head.html
@@ -153,7 +156,7 @@ def base_block(out):
     ck_css = (ROOT / 'base' / 'cookies.css').read_text(encoding='utf-8'); ck_js = (ROOT / 'base' / 'cookies.js').read_text(encoding='utf-8')   # the cookie pill, on every page
     vo = ''   # the Listen bar (base/voice.js), on the Learn views of Macroeconomics, Political Science and Financial Accounting only
     if out in ('macro.html', 'polsci.html', 'accounting.html'): vo = '<style data-voice>\n' + (ROOT / 'base' / 'voice.css').read_text(encoding='utf-8') + '</style>\n<script data-voice>\n' + (ROOT / 'base' / 'voice.js').read_text(encoding='utf-8') + '</script>\n'
-    return f'<style data-base>\n{css}{ck_css}</style>\n<script data-base>\n{js}</script>\n<script data-cookies>\n{ck_js}</script>\n' + vo + (RH_FONTS if out in RH_PAGES else '') + (MACRO_FONTS if out in SKIN_PAGES + ('polsci.html', 'index.html') else '')
+    return f'<style data-base>\n{css}{ck_css}</style>\n<script data-base>\n{js}</script>\n<script data-cookies>\n{ck_js}</script>\n' + vo + (RH_FONTS if out in RH_PAGES else '') + (MACRO_FONTS if out in SKIN_PAGES + ('polsci.html', 'spanish.html', 'index.html') else '')
 # the last element of every page's body, after all its scripts: after a change of language the browser holds the first
 # paint until it is read (base.js), so the English / French morph starts from the whole page, translated
 END = '<i id="rh-end" hidden></i>\n'

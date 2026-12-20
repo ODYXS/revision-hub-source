@@ -321,6 +321,12 @@ html.rh:not(:has(#down)) :is(.ask-fab,.cc-dot){height:var(--bar-h);min-height:0;
   :where(.rh) .rh-top .seg[role="radiogroup"] button{padding:7px 7px}
   :where(.rh) .rh-brand b{font-size:.8rem}
 }
+/* the top bar's two switches, English / French and Night / Day, are cut to the same cell (36 high; 32 wide with a letter pair or an icon,
+   64 wide where the words show), so they are the same size inside; and the bar's end padding is the thumb's own margin (concentric, and never past the bar) */
+:where(.rh) .rh-top .seg[role="radiogroup"] button{box-sizing:border-box;display:grid;grid-auto-flow:column;place-items:center;gap:var(--sp-1);width:calc(var(--sp-6) * 2);height:36px;padding:0;white-space:nowrap}
+:where(.rh) .rh-top{padding-inline:calc((var(--bar-h) - 36px) / 2)}
+@media (max-width:560px){:where(.rh) .rh-top .seg[role="radiogroup"] button{width:32px}}
+@media (max-width:400px){:where(.rh) .rh-top .rh-full{display:none}}   /* phones: the course name keeps its room (fullscreen is for larger screens) */
 
 /* foot of the course pages (RH.shell): between the floating Ask AI (left) and Cookies (right), at their bottom edge.
    The small text sits above the two pills (Legal information, Updates), centred; the pills keep their normal size.
@@ -336,7 +342,7 @@ html.rh main.wrap#app{width:100%;box-sizing:border-box}
 :where(.rh) .rh-foot .rh-foot-txt.rh-copy{position:relative;top:0;order:1;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:calc(20rem + var(--sp-2));max-width:100%;min-height:17px;padding:2px 12px;border:0;border-radius:var(--r-pill);color:var(--ink);font-family:var(--f-display);font-weight:600;font-size:.62rem;letter-spacing:-.01em;line-height:1.1;white-space:nowrap;background-color:var(--glass)}   /* the copyright: a glass pill like Legal information and Updates, as wide as the two together (its own class, so a course page's .pill tag style does not catch it) */
 :where(.rh) .rh-foot p{margin:0}
 :where(.rh) .rh-foot .rh-foot-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:var(--sp-2)}
-:where(.rh) .rh-foot .pill{margin-top:0;min-height:36px;padding:5px 12px 5px 10px;gap:var(--sp-2);font-size:.78rem}
+:where(.rh) .rh-foot .pill{margin-top:0;min-height:calc(var(--bar-h) - 18px);padding:5px 12px 5px 10px;gap:var(--sp-2);font-size:.78rem}
 :where(.rh) .rh-foot .pill svg{width:var(--ic-sm);height:var(--ic-sm)}
 :where(.rh) .rh-foot .rh-foot-links .pill{width:10rem;justify-content:center;white-space:nowrap}   /* Legal information and Updates: the same size */
 /* phones: the buttons are round (48.6 px), so the row is narrower; Legal information and Updates sit side by side,

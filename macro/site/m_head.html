@@ -143,6 +143,7 @@ html.rh .rh-hero .btn.primary:hover{background:linear-gradient(180deg,#ffdc74,#f
 .example{background:var(--sheet);border-radius:var(--r-md);padding:12px 14px;box-shadow:inset 0 0 0 1px var(--rule);display:flex;flex-direction:column;gap:var(--sp-2)}
 .example h4{margin:0;font:600 .95rem var(--f-display);color:var(--accent)}
 .example,.lsec .tw{min-width:0;max-width:100%}
+.tw{min-width:0;max-width:100%;overflow-x:auto}   /* the exam's data tables scroll inside their box on a phone, never the page */
 .ltable{width:100%;border-collapse:collapse;font-size:.94rem}
 .ltable th{text-align:left;font-weight:600;color:var(--muted);font-size:.85rem;padding:6px 8px;border-bottom:1px solid var(--rule-strong)}
 .ltable td{padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
@@ -274,7 +275,7 @@ body:has(section.exam) .ask-fab,body:has(section.exam) .ask-panel{display:none!i
 .exam-in:focus-visible,.exam-area:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .exam-area{width:100%;box-sizing:border-box;font:inherit;line-height:1.5;padding:10px 12px;border:0;border-radius:var(--r-md);background:var(--sheet);color:var(--ink);resize:vertical;box-shadow:inset 0 0 0 1px var(--rule)}
 .exam-words{font-size:.85rem;text-align:right}
-.exam-t td,.exam-t th{white-space:nowrap}
+.exam-t td,.exam-t th,.ltable.exam-t td.r{white-space:nowrap;overflow-wrap:normal}   /* figures never break mid-number; the table scrolls in its box */
 .exam-ideas{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--sp-1)}
 .exam-ideas li{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2)}
 .exam-text{white-space:pre-wrap;margin:var(--sp-2) 0 0}

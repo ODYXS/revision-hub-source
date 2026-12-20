@@ -8,6 +8,7 @@ Financial Accounting||Comptabilité financière
 Political Science||Science politique
 Business Software||Logiciels bureautiques
 Macroeconomics||Macroéconomie
+Spanish||Espagnol
 Enter course||Entrer dans le cours
 Work in progress for now||En préparation pour l'instant
 work in progress for now||en préparation pour l'instant
