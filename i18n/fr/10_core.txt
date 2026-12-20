@@ -667,3 +667,5 @@ The school sees your name and e-mail when you send the form. This site receives 
 Services and a new look||Services et nouveau look
 Services: Break and Room||Services : Break et Room
 Every course has a new design||Chaque cours a un nouveau design
+A new Spanish course: Learn, Exercises and a timed exam||Un nouveau cours d'espagnol : Learn, Exercices et un examen chronométré
+Top bar and exam pages fit small phones||La barre du haut et les pages d'examen s'adaptent aux petits téléphones
