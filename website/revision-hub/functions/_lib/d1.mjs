@@ -10,6 +10,8 @@ const SCHEMA = [
   'CREATE TABLE IF NOT EXISTS push (endpoint TEXT PRIMARY KEY, p256dh TEXT NOT NULL, auth TEXT NOT NULL, t INTEGER NOT NULL, sent INTEGER NOT NULL DEFAULT 0)',
   'CREATE TABLE IF NOT EXISTS pushmsg (id INTEGER NOT NULL, title TEXT NOT NULL, body TEXT NOT NULL, url TEXT NOT NULL)',
   'CREATE TABLE IF NOT EXISTS visits (day TEXT NOT NULL, vid TEXT NOT NULL, last INTEGER NOT NULL, PRIMARY KEY (day, vid))',
+  'CREATE TABLE IF NOT EXISTS visitdays (day TEXT PRIMARY KEY, n INTEGER NOT NULL)',
+  'CREATE TABLE IF NOT EXISTS notnow (day TEXT PRIMARY KEY, clicks INTEGER NOT NULL, people INTEGER NOT NULL)',
 ];
 let made = false;   // once per isolate
 async function open(env) {
@@ -61,7 +63,30 @@ export const statsStore = env => ({
     const week = (await db.prepare('SELECT COUNT(DISTINCT vid) AS n FROM visits WHERE day >= ?').bind(weekStart).first()).n;
     return { now, today, week };
   },
-  prune: async day => { await (await open(env)).prepare('DELETE FROM visits WHERE day < ?').bind(day).run(); },
+  // "Not now" on a review prompt: two plain counts a day, every click and the first one of each device
+  declined: async (day, first) => { await (await open(env)).prepare('INSERT INTO notnow (day, clicks, people) VALUES (?, 1, ?) ON CONFLICT (day) DO UPDATE SET clicks = clicks + 1, people = people + excluded.people').bind(day, first ? 1 : 0).run(); },
+  notnow: async week => (await open(env)).prepare('SELECT COALESCE(SUM(people), 0) AS people, COALESCE(SUM(clicks), 0) AS clicks, COALESCE(SUM(CASE WHEN day >= ? THEN clicks END), 0) AS week FROM notnow').bind(week).first(),
+  // the days older than `day`: each one's total goes to visitdays (a plain number), then its hashes are deleted, both or neither
+  prune: async day => {
+    const db = await open(env);
+    await db.batch([
+      db.prepare('INSERT INTO visitdays (day, n) SELECT day, COUNT(*) FROM visits WHERE day < ? GROUP BY day ON CONFLICT (day) DO UPDATE SET n = MAX(n, excluded.n)').bind(day),
+      db.prepare('DELETE FROM visits WHERE day < ?').bind(day),
+    ]);
+  },
+  // the admin's infographics: totals only, worked out by the database (a Function has 10 ms of CPU). `since` opens the 30 days, `week` the last 7.
+  // Study time is in progress.doc: { dev: { device: { day: { course: seconds } } } }
+  insights: async (since, week) => {
+    const db = await open(env), first = async (q, ...a) => (await (a.length ? db.prepare(q).bind(...a) : db.prepare(q)).first()).n;
+    const TIME = "progress p, json_each(p.doc, '$.dev') dev, json_each(dev.value) d, json_each(d.value) c";
+    return {
+      days: (await db.prepare('SELECT day, n FROM visitdays WHERE day >= ?1 UNION ALL SELECT day, COUNT(*) AS n FROM visits WHERE day >= ?1 GROUP BY day ORDER BY day').bind(since).all()).results,
+      courses: (await db.prepare(`SELECT c.key AS course, SUM(c.value) AS s FROM ${TIME} WHERE d.key >= ? GROUP BY c.key`).bind(since).all()).results,
+      saved: await first('SELECT COUNT(*) AS n FROM progress'),
+      active: await first(`SELECT COUNT(DISTINCT p.uid) AS n FROM ${TIME} WHERE d.key >= ?`, week),
+      push: await first('SELECT COUNT(*) AS n FROM push'),
+    };
+  },
 });
 
 // Shared counters on the hits table. Only a hash of the bucket is kept.

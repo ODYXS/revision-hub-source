@@ -223,6 +223,11 @@
 
   /* ---------- asked once, after any finished exercise or exam: on this device only (the flag is kept in fb-v1) ---------- */
   // Reviews from the course pages are posted for the whole hub ('all'); the dialog names the course the student just finished.
+  // "Not now" on any review prompt adds one to the owner's count (acct/stats.mjs): `first` once per device, so people and clicks are told apart
+  const declined = () => {
+    const s = load(), first = !s.no; s.no = true; save(s);
+    fetch('/api/presence?notnow=' + (first ? 'first' : 'again'), { method: 'POST', keepalive: true }).catch(() => {});
+  };
   const ASK_NAME = { fa: 'Financial Accounting', macro: 'Macroeconomics', pol: 'Political Science', word: 'Word', excel: 'Excel' };
   function askOnce() {
     document.addEventListener('rh:finished', e => {
@@ -240,7 +245,7 @@
       el('div', { class: 'fb-row' },
         el('button', { class: 'fb-btn main', type: 'button', text: 'Leave a review', onclick: () => { mark(); box.remove(); dialog('all', ASK_NAME[course]); } }),
         el('p', { text: 'Enjoying the revision hub? Leave a review.' }),
-        el('button', { class: 'fb-btn', type: 'button', text: 'Not now', onclick: () => { mark(); box.remove(); } })));
+        el('button', { class: 'fb-btn', type: 'button', text: 'Not now', onclick: () => { mark(); declined(); box.remove(); } })));
     document.body.append(box);
     box.querySelector('.fb-btn.main').focus({ preventScroll: true });
   }
@@ -269,7 +274,7 @@
     if (gate.node) return gate.node;
     const dry = !!opts.preview;
     const done = () => { gate.open = false; gate.node = null; if (opts.onResolve) opts.onResolve(); };
-    const notNow = el('button', { class: 'fb-btn', type: 'button', text: 'Not now', onclick: () => { if (!dry) { const s = load(); s.asked = true; save(s); } done(); } });
+    const notNow = el('button', { class: 'fb-btn', type: 'button', text: 'Not now', onclick: () => { if (!dry) { const s = load(); s.asked = true; save(s); declined(); } done(); } });
     const body = el('div');
     const hint = el('p', { class: 'fb-hint', text: 'Just want your answer? Click "Not now".' });
     body.append(reviewForm('all', () => { hint.remove(); put(body, el('p', { class: 'fb-ok', text: 'Thank you! Your review is now on the site.' })); setTimeout(done, 1200); }, notNow, dry, true));
@@ -333,7 +338,7 @@
         el('p', { text: "Haven't published a review yet?" }),
         el('div', { class: 'fb-row' },
           el('button', { class: 'fb-btn main', type: 'button', text: 'Leave a review', onclick: () => { close(); dialog('all'); } }),
-          el('button', { class: 'fb-btn', type: 'button', text: 'Not now', onclick: close })));
+          el('button', { class: 'fb-btn', type: 'button', text: 'Not now', onclick: () => { declined(); close(); } })));
       box.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
       document.body.append(box);
       if (MODE === 'hub') {   // the hub lays its buttons out on resize, and moves them in: follow the button's real box

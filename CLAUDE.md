@@ -338,6 +338,21 @@ notation (C₀, c, s, Yd, APC, APS, Y_R, k = 1 / (1 − c)); chapter 1 of the co
   `<auth API>/user` with the caller's Bearer token and the `apikey` header: the baked-in Supabase project, unless the env
   sets `RH_AUTH_URL` (a GoTrue API base, `…/auth/v1`) and `RH_AUTH_KEY` (only the dev server does). Neither: 503 `off`; a
   token that is not a valid user: 401.
+- **User info / Admin info** (21 December 2026): a dropdown in the dashboard's header (`#dashView`, its panel `#dashMenu`: the Services menu's own classes, plus the Spanish Level menu's mark on the open view; arrows, Home / End, Escape) switches between `#dashUser`
+  (what every account sees: its own progress) and `#dashOwner` (visitor tiles, infographics, reviews, Notify users). It shows for the admin only,
+  once `/api/stats` answers 200 (`adminCard`); a 401 or 403 or logging out goes back to User info (`noAdmin`). The server checks the admin on
+  every call: the dropdown is not the protection. A chart is drawn when its view shows, since it takes its card's width.
+- **"Not now" count:** every review prompt (the daily card, the bar after an exercise, the box on the exam's marking screen; not Escape, not the
+  notification pop-up) calls `declined()` in `fb/feedback.js` → `POST /api/presence?notnow=first|again` → the D1 table `notnow` (day, clicks,
+  people): a device's first answer (`no` in `fb-v1`) counts as a person, every answer as a click. The tile is in Admin info.
+- **The admin's infographics** (21 December 2026, options A, B and D of four proposed; C, review health, was turned down): `#dashInsights` in
+  Admin info, for the `STATS_ADMIN_EMAIL` account only (`GET /api/stats?insights`, 403 for anyone else): **Visitors a day** (30 days, the full
+  days' average dashed, nothing drawn before the first day counted), **Study time by course** (every logged-in account added up, 30 days) and
+  **Audience** (daily visits, accounts with saved progress, accounts active, notifications). Totals only, never one account's data; the sums
+  are done in SQL (`insights` in `host/cloudflare/d1.mjs`, `json_each` over `progress.doc`) because of the 10 ms of CPU. It loads when the
+  dashboard opens, not on the visitors tiles' every-minute refresh. A day's visitor hashes go after a week; `prune` first keeps the day's
+  total in the table `visitdays`. The hash holds the day, so someone who comes on three days counts three times over a week: say "visits",
+  not "people", for more than one day. Legal's "Your data" says all this: keep it true.
 - **Dev server:** stands in for Supabase Auth at `/auth/v1` (Supabase's formats and error codes), Google included: its
   `/authorize` serves a page that plays Google (Continue / Cancel). The e-mailed link is at `/auth/v1/__mail?email=…`, what the
   page asked at `/auth/v1/__log`; an e-mail containing `ratelimit` or `outage` triggers those errors. With `RH_AUTH_URL` and

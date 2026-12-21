@@ -779,7 +779,7 @@ void main(){
   const ROWS = { login: ['acctGoogleRow', 'acctEmailRow', 'acctPassRow'], register: ['acctGoogleRow', 'acctNameRow', 'acctEmailRow', 'acctPassRow', 'acctTermsRow', 'acctShareRow'], forgot: ['acctEmailRow'], reset: ['acctPassRow', 'acctPass2Row'], confirm: [] };
   // the terms of use in force (Legal information, "Last updated": change both together). Registering needs them ticked;
   // the account keeps this date (rh_terms), and Continue with Google saves it on an account that has none yet
-  const TERMS = '2026-11-12';
+  const TERMS = '2026-12-21';
   let resetting = false, busy = false;
   const say = (m, ...v) => { acctMsg.textContent = ''; requestAnimationFrame(() => { acctMsg.textContent = v.reduce((s, x, i) => s.replace('{' + i + '}', x), m); }); };   // said again on every try
   const setMode = (m, keepMsg) => {
@@ -911,6 +911,45 @@ void main(){
     });
     host.replaceChildren(svg);
   }
+  // the admin's infographics (/api/stats?insights, totals only). Visitors a day: a line from the first day counted, the full days' average dashed, today as its end dot
+  const niceCount = v => { for (let p = 1; ; p *= 10) for (const n of [4, 10, 20, 50]) if (n * p >= v) return n * p; };
+  function daysChart(host, d) {
+    const at = k => { const x = new Date(d.today + 'T12:00Z'); x.setUTCDate(x.getUTCDate() - k); return x; }, got = Object.fromEntries(d.days.map(x => [x.day, x.n]));
+    const all = [...Array(30)].map((_, i) => { const t = at(29 - i), key = t.toISOString().slice(0, 10); return { t, i, key, n: got[key] || 0 }; });
+    const from = all.findIndex(x => x.key in got), days = from < 0 ? [] : all.slice(from), full = days.slice(0, -1);   // before the first day counted: nothing known, so nothing drawn
+    if (!days.length) { $('insDaysN').replaceChildren(); host.replaceChildren(hd('p', 'dash-empty', 'No visitors counted yet.')); return; }
+    const avg = full.length ? full.reduce((s, x) => s + x.n, 0) / full.length : null;
+    $('insDaysN').replaceChildren(...(avg == null ? [] : [hd('b', null, String(Math.round(avg))), hd('span', null, 'a day on average')]));
+    const W = Math.max(280, host.clientWidth || 600), H = 190, L = 38, B = 24, T = 18, pw = W - L - 6, ph = H - B - T, band = pw / 30;
+    const top = niceCount(Math.max(...days.map(x => x.n), 1)), y = n => T + ph - n / top * ph, x = i => L + (i + .5) * band, every = W < 480 ? 7 : 4;
+    const svg = sv('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': shown('Visitors a day, the last 30 days') });
+    for (const g of [0, top / 2, top]) svg.append(sv('line', { x1: L, x2: W - 6, y1: y(g), y2: y(g), class: 'dash-grid' }), sv('text', { x: L - 6, y: y(g) + 4, class: 'dash-ax', 'text-anchor': 'end' }, String(g)));
+    for (const a of all) if ((29 - a.i) % every === 0) svg.append(sv('text', { x: x(a.i), y: H - 6, class: 'dash-ax', 'text-anchor': a.i === 29 ? 'end' : 'middle' }, dfmt(a.t)));
+    if (avg != null) svg.append(sv('line', { x1: L, x2: W - 6, y1: y(avg), y2: y(avg), class: 'dash-avg' }));
+    if (days.length > 1) svg.append(sv('polyline', { class: 'dash-line s1', pathLength: 1, points: days.map(p => x(p.i) + ',' + y(p.n)).join(' ') }));
+    const end = days[days.length - 1]; svg.append(sv('circle', { class: 'dash-dot s1', style: '--k:9', cx: x(end.i), cy: y(end.n), r: 4 }));
+    for (const p of days) { const hit = sv('rect', { x: L + p.i * band, y: T, width: band, height: ph, class: 'dash-hit' }); svg.append(hit); hover(hit, String(p.n), p.t.toLocaleDateString(loc(), { weekday: 'short', day: 'numeric', month: 'short' })); }
+    host.replaceChildren(svg);
+  }
+  function insightBars(host, rows, none) {   // rows: [name, number, its text, colour or none]
+    const max = Math.max(...rows.map(r => r[1]), 1);
+    host.replaceChildren(...(rows.length ? rows.map(([label, n, text, tint], k) => {
+      const r = hd('div', 'dash-bar'), name = hd('span', 'dash-bn'), track = hd('div', 'dash-track'), fill = hd('i');
+      if (tint) { r.style.setProperty('--cc', tint); name.append(hd('i')); }
+      fill.style.width = (n ? Math.max(2, n / max * 100) : 0) + '%'; fill.style.setProperty('--k', k);
+      name.append(hd('span', null, label)); track.append(fill); r.append(name, track, hd('span', 'dash-bv', text)); return r; }) : [hd('p', 'dash-empty', none)]));
+  }
+  let insData = null;
+  function drawInsights() {
+    const d = insData; $('dashInsights').hidden = !d; if (!d) return;
+    daysChart($('insDays'), d);
+    insightBars($('insCourses'), d.courses.filter(c => c.s >= 30).map(c => [COURSE_NAME[c.course] || c.course, c.s, span(c.s), (TINT[c.course] || TINT.hub)[0]]), 'No study time counted yet.');
+    insightBars($('insAud'), [['Daily visits, 7 days', d.visits], ['Accounts with saved progress', d.saved], ['Accounts active, 7 days', d.active], ['Notifications on', d.push]].map(([l, n]) => [l, n, String(n)]));
+  }
+  async function loadInsights() {   // when the dashboard opens, not on the visitors card's every-minute refresh
+    const t = await RH.auth.token(), r = t ? await fetch('/api/stats?insights', { headers: { authorization: 'Bearer ' + t }, cache: 'no-store' }).catch(() => null) : null;
+    insData = r && r.ok ? await r.json().catch(() => null) : null; drawInsights();
+  }
   // the courses, longest time first: a bar each, the time at its end
   function byCourse(host, time) {
     const sum = {}; for (let k = 0; k < 14; k++) for (const [c, s] of Object.entries(time[dayKey(Date.now() - k * 864e5)] || {})) sum[c] = (sum[c] || 0) + s;
@@ -975,15 +1014,55 @@ void main(){
   let dashData = null, dashMsg = '', introT = 0;
   const dashNote = m => { dashMsg = m; drawDash(); };
   // the admin's card (visitors now and today): /api/stats answers 403 to every account but the admin's, so the card stays hidden for the others
+  // the dropdown in the header, for the admin only: User info (what every account sees, its own progress) or Admin info (#dashOwner).
+  // The same button and glass panel as Services: it drops under its button, as wide as the button and Log out together
+  const viewBtn = $('dashView'), viewMenu = $('dashMenu'), viewItems = [...viewMenu.querySelectorAll('.svc-item')], owner = () => !$('dashOwner').hidden;
+  let viewOpen = false, viewAnim = null;
+  function viewPlace() {
+    const a = viewBtn.getBoundingClientRect(), b = $('dashOut').getBoundingClientRect(), l = Math.min(a.left, b.left), r = Math.max(a.right, b.right);
+    Object.assign(viewMenu.style, { left: l + 'px', top: a.bottom + 8 + 'px', width: r - l + 'px' });
+  }
+  function viewDrop(on) {
+    if (on === viewOpen) return; viewOpen = on;
+    viewBtn.setAttribute('aria-expanded', on); viewBtn.classList.toggle('open', on);
+    if (viewAnim) { viewAnim.cancel(); viewAnim = null; }
+    if (on) {
+      viewMenu.hidden = false; viewPlace();
+      if (!reduce) viewAnim = viewMenu.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: 180, easing: 'ease-out', fill: 'both' });
+      setTimeout(() => { if (viewOpen) viewItems.find(i => i.getAttribute('aria-checked') === 'true').focus({ preventScroll: true }); }, 40);
+    } else if (reduce) viewMenu.hidden = true;
+    else { viewAnim = viewMenu.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: 'ease-in', fill: 'both' }); viewAnim.onfinish = () => { if (!viewOpen) viewMenu.hidden = true; }; }
+  }
+  viewBtn.addEventListener('click', () => viewDrop(!viewOpen));
+  for (const it of viewItems) it.addEventListener('click', () => { viewDrop(false); viewBtn.focus({ preventScroll: true }); if (it.getAttribute('aria-checked') !== 'true') { dashShow(it.dataset.view); drawDash(); } });   // a chart takes its card's width: drawn once it shows
+  viewMenu.addEventListener('keydown', e => {
+    const k = viewItems.indexOf(document.activeElement), to = { ArrowRight: k + 1, ArrowDown: k + 1, ArrowLeft: k - 1, ArrowUp: k - 1, Home: 0, End: viewItems.length - 1 }[e.key];
+    if (to != null) { e.preventDefault(); viewItems[(to + viewItems.length) % viewItems.length].focus(); } else if (e.key === 'Tab') { e.preventDefault(); viewDrop(false); viewBtn.focus(); }
+  });
+  viewBtn.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); viewDrop(true); } });
+  addEventListener('pointerdown', e => { if (viewOpen && !viewMenu.contains(e.target) && !viewBtn.contains(e.target)) viewDrop(false); }, true);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && viewOpen) { e.stopImmediatePropagation(); viewDrop(false); viewBtn.focus(); } }, true);   // first, and alone: Escape also closes the hub's open page
+  addEventListener('scroll', () => { if (viewOpen) viewPlace(); }, true);   // the header scrolls with the page: the panel stays with its button
+  addEventListener('resize', () => { if (viewOpen) viewPlace(); });
+  addEventListener('hashchange', () => viewDrop(false));
+  function dashShow(v) {
+    const own = v === 'admin'; for (const i of viewItems) i.setAttribute('aria-checked', String(i.dataset.view === v));
+    viewBtn.querySelector('svg').innerHTML = viewItems[own ? 1 : 0].querySelector('svg').innerHTML; viewBtn.querySelector('span').textContent = own ? 'Admin info' : 'User info';
+    $('dashOwner').hidden = !own; $('dashUser').hidden = own; $('dashH').textContent = own ? 'Your website' : 'Your progress'; hideTip();
+  }
+  const noAdmin = () => { viewDrop(false); $('dashPick').hidden = $('dashAdmin').hidden = $('dashPush').hidden = true; insData = null; dashShow('user'); };
+  dashShow('user');   // the button's word and icon, for a visitor who arrives logged in
   async function adminCard() {
     const box = $('dashAdmin'), t = await RH.auth.token();
     const r = t ? await fetch('/api/stats', { headers: { authorization: 'Bearer ' + t }, cache: 'no-store' }).catch(() => null) : null;
-    if (!r || !r.ok) { box.hidden = true; $('dashPush').hidden = true; return; }
-    $('dashPush').hidden = false;
+    if (!t || (r && [401, 403].includes(r.status))) return noAdmin();
+    if (!r || !r.ok) return;   // a passing failure: what shows stays
+    $('dashPush').hidden = $('dashPick').hidden = false;
     const d = await r.json();
+    $('adminNo').textContent = String(d.notnow.people); $('adminNoN').textContent = 'Clicks: ' + d.notnow.clicks + ' · this week: ' + d.notnow.week;
     $('adminNow').textContent = String(d.now); $('adminToday').textContent = String(d.today); $('adminWeek').textContent = String(d.week); box.hidden = false;
   }
-  setInterval(() => { if (!$('dashAdmin').hidden) adminCard(); }, 60000);
+  setInterval(() => { if (owner()) adminCard(); }, 60000);
   /* ---- browser notifications for new big updates (hub/sw.js, /api/push) ---- */
   (() => {
     const row = $('pushRow'), seg = $('pushSeg'), msg = $('pushMsg'), key = row && row.dataset.vapid;
@@ -1113,7 +1192,7 @@ void main(){
   });
   function drawDash() {
     const u = RH.auth.user(); if (!u || !dashData) return;
-    adminCard();
+    adminCard(); drawInsights();
     $('dashWho').textContent = u.name ? u.name + ' · ' + u.email : u.email;
     $('dashAv').textContent = (u.name ? u.name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('') : u.email[0] || '').toUpperCase();
     const v = dashData, days = (a, b) => { let s = 0; for (let k = a; k < b; k++) s += daySum(v.time, k); return s; };
@@ -1135,12 +1214,12 @@ void main(){
     $('dashSync').classList.toggle('off', !v.synced);
   }
   async function loadDash() {   // opening: the charts grow in once
-    if (!RH.auth.user()) return; dashData = await RH.progress.view();
+    if (!RH.auth.user()) return; insData = null; loadInsights(); dashData = await RH.progress.view();
     dash.classList.add('intro'); drawDash(); clearTimeout(introT); introT = setTimeout(() => dash.classList.remove('intro'), 1800);
   }
   function showAuth() {   // logged in: the dashboard; logged out (or choosing a new password): the card
     const on = !!RH.auth.user() && !resetting;
-    acctView.dataset.auth = on ? 'in' : 'out';
+    acctView.dataset.auth = on ? 'in' : 'out'; if (!on) noAdmin();
     if (on && location.hash === '#account') loadDash();
   }
   addEventListener('rh:auth', showAuth);

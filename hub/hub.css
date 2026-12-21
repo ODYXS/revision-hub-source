@@ -436,8 +436,19 @@ html[data-mood="night"] .dash{--dash-bg:#1a1a19;--dash-ink:#f0efec;--dash-muted:
 /* the tiles: an icon, the figure with its units set small, and a line of context (the last tile: the 30 days as squares) */
 .dash-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3)}
 .dash-tile{display:flex;flex-direction:column;gap:var(--sp-1);padding:16px 16px 16px;border-radius:var(--r-xl);min-width:0}
+.dash-view{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}   /* the dashboard's two views: #dashUser (everyone's own) and #dashOwner (the admin's), one shown at a time */
+.dash-view[hidden],.dash-pick[hidden]{display:none}
+.dash-pick .pill svg{width:var(--ic-md);height:var(--ic-md);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dash-pick .pill.open{background-color:color-mix(in oklab, var(--accent) 22%, transparent)}   /* as #servicesLink.open */
 .dash-admin[hidden]{display:none}   /* .dash-tiles sets display:grid, which would otherwise win over the hidden attribute */
-.dash-admin-note{justify-content:center;margin:0;font-size:.92rem;line-height:1.45;color:var(--muted)}   /* the admin's note: one tile of the row, the same glass as the others */
+.dash-insights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3)}   /* the admin's infographics: the visitors' line across, the two bar cards under it */
+.dash-insights[hidden]{display:none}
+.dash-insights>.wide{grid-column:1 / -1}
+#insAud .dash-bar{grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-1) var(--sp-3)}   /* long labels: the bar goes under them, so every track is as long */
+#insAud .dash-track{grid-row:2;grid-column:1 / -1}
+.dash-avg{stroke:var(--dash-muted);stroke-width:1.5;stroke-dasharray:6 4}
+@media (max-width:900px){.dash-insights{grid-template-columns:minmax(0,1fr)}}
+.dash-admin-note{margin:0;padding:0 8px;font-size:.86rem;line-height:1.45;color:var(--muted)}
 .dash-tile>*{position:relative;z-index:3}
 .dash-ic{width:34px;height:34px;margin-bottom:8px;border-radius:var(--r-sm);display:grid;place-items:center;color:color-mix(in oklab, var(--c) 62%, var(--ink));
   background:color-mix(in oklab, var(--c) 16%, transparent);box-shadow:inset 0 0 0 1px color-mix(in oklab, var(--c) 28%, transparent)}
@@ -545,6 +556,10 @@ rect.dash-hit:hover{fill:color-mix(in oklab, var(--dash-ink) 5%, transparent)}
   .dash-tv{font-size:1.45rem}
   .dash-head{padding:16px;border-radius:var(--r-xl)}
   .dash-av{width:46px;height:46px;font-size:1.05rem}
+  .dash-head h2{font-size:min(1.9rem,6.5vw)}   /* TA PROGRESSION in one word a line stays in the card */
+  .dash-pick:not([hidden]){flex:1 1 150px;min-width:0;display:flex}   /* the dropdown and Log out share a row, or take one each where they do not fit */
+  .dash-pick .pill{flex:1;min-width:0;padding-inline:16px;font-size:.92rem}
+  .dash-pick:not([hidden])+.pill{flex:1 0 auto;padding-inline:16px;font-size:.92rem}
   .dash-card{padding:16px 16px;border-radius:var(--r-lg)}
   .dash-course{padding:16px 12px 12px;border-radius:var(--r-lg)}
   .dash-total{align-items:flex-start}
@@ -689,6 +704,9 @@ html.rh body :is(h1,h2){font-family:var(--f-head);font-weight:900;font-stretch:1
 .svc-item svg{width:var(--ic-md);height:var(--ic-md);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .svc-item:hover,.svc-item:focus-visible{background:color-mix(in oklab, var(--accent) 22%, transparent)}
 .svc-item:active{transform:scale(.97)}
+/* the dashboard's User info / Admin info: the Services menu, plus the open view's mark (the Spanish Level menu's). It lies over the tiles, so its glass is fuller */
+.dash-menu{background-color:color-mix(in oklab, var(--room) 84%, transparent)}
+.svc-item[aria-checked="true"]{background:var(--ink);color:var(--room)}
 /* Room: the rule and the things to have ready sit on one card */
 .svc-rule{flex-direction:row;align-items:center;gap:var(--sp-5)}
 .svc-rule-big{flex:1 1 0;display:flex;flex-direction:column;gap:var(--sp-1)}
