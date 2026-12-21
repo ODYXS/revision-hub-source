@@ -588,7 +588,7 @@ function examIntro() {
       h('div', { class: 'mcq-intro' },
         h('h1', { text: tx('Final exam', 'Examen final') }),
         h('p', { text: tx('The course exam. A different subject is drawn at random each time.', 'L\'examen du cours. Un sujet différent est tiré au sort à chaque fois.') }),
-        h('div', { class: 'facts' }, fact(`${POL_EXAM.minutes / 60} h`, tx('no documents', 'sans documents')), fact('20', tx('points', 'points')), fact(String(past.length), tx('exams finished', 'examens terminés')))),
+        h('div', { class: 'facts' }, fact(`${Math.floor(POL_EXAM.minutes / 60)}h${String(POL_EXAM.minutes % 60).padStart(2, '0')}`, tx('no documents', 'sans documents')), fact('20', tx('points', 'points')), fact(String(past.length), tx('exams finished', 'examens terminés')))),
       h('div', { class: 'mcq-set' },
         h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: tx('Rules', 'Règles') }),
           h('div', { class: 'mcq-len mcq-rules' }, rule(tx('8 pts', '8 pts'), tx('Part 1', 'Partie 1')), rule(tx('12 pts', '12 pts'), tx('Part 2', 'Partie 2')), rule(tx('AI', 'IA'), tx('marked', 'corrigé')))),

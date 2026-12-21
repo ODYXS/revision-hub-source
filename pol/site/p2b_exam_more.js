@@ -141,4 +141,4 @@ const POL_S4 = {
 };
 
 // the four papers; the Political Science exam page picks one (S.examSubject)
-const POL_EXAM = { minutes: 120, subjects: [POL_S1, POL_S2, POL_S3, POL_S4] };
+const POL_EXAM = { minutes: 90, subjects: [POL_S1, POL_S2, POL_S3, POL_S4] };
