@@ -155,7 +155,7 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
 
 /* pills: on hover the glass lifts and brightens, a sheen sweeps across once, the rim turns iridescent
    and a soft glow in the course colour gathers underneath */
-:where(.rh) :is(a,button).pill{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:46px;padding:10px 22px;border:0;border-radius:var(--r-pill);cursor:pointer;color:var(--ink);
+:where(.rh) :is(a,button).pill{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:46px;padding:12px 24px;border:0;border-radius:var(--r-pill);cursor:pointer;color:var(--ink);
   text-decoration:none;font-family:var(--f-display);font-weight:600;font-size:.96rem;letter-spacing:-.01em;
   background-color:var(--glass);background-image:linear-gradient(105deg, transparent 38%, rgba(255,255,255,.3) 50%, transparent 62%);
   background-size:280% 100%;background-position:115% 0;background-repeat:no-repeat;
@@ -236,7 +236,7 @@ html.rh{--bar-h:48.6px}
 :where(.rh) .theme-host{display:contents}
 :where(.rh) .tabs.dock{max-width:100%;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
 :where(.rh) .tabs.dock::-webkit-scrollbar{display:none}
-:where(.rh) .tabs .tab{position:relative;z-index:3;flex:0 0 auto;border:0;background:transparent;border-radius:var(--r-pill);padding:8px 14px 12px;cursor:pointer;color:var(--muted);
+:where(.rh) .tabs .tab{position:relative;z-index:3;flex:0 0 auto;border:0;background:transparent;border-radius:var(--r-pill);padding:8px 16px 12px;cursor:pointer;color:var(--muted);
   font-family:var(--f-display);font-weight:600;font-size:.92rem;letter-spacing:-.01em;transition:color var(--dur-2) var(--ease), background-color var(--dur-2) var(--ease)}
 :where(.rh) .tabs .tab:hover{color:var(--ink);background:color-mix(in oklab, var(--ink) 6%, transparent)}
 :where(.rh) .tabs .tab[aria-selected="true"]{color:var(--ink)}
@@ -285,22 +285,22 @@ html.rh-sb::-webkit-scrollbar{width:0;height:0;display:none}
   :where(.rh) .rh-top .rh-t,:where(.rh) .rh-top .sb-t,:where(.rh) .rh-top .seg-t,:where(.rh) .rh-brand span{display:none}
   :where(.rh) .rh-top .seg[role="radiogroup"] button{padding:6px 10px}
   :where(.rh) .tabs.dock{flex:0 1 auto;min-width:0;padding:4px}
-  :where(.rh) .tabs .tab{padding:7px 12px 11px;line-height:1.3}
+  :where(.rh) .tabs .tab{padding:8px 12px 12px;line-height:1.3}
 }
 /* phones (asked 10 December 2026): the top bar, the tabs dock and the quiz foot are all --bar-h high, like the two round buttons
    (Ask AI left, cookies right); the dock is as wide as the top bar, and the foot sits between the round buttons, never under them */
 /* (the same on the desktop, asked 10 December 2026: every width) */
 @media (min-height:501px){
   html.rh .top .tabs.dock{box-sizing:border-box;height:var(--bar-h);padding:0 4px}
-  html.rh .top .tabs .tab{padding:8px 14px 14px}
+  html.rh .top .tabs .tab{padding:8px 16px 16px}
 }
 /* phones (13 December 2026): on every course the tabs dock is exactly the top bar's width and shape, and its tabs share it, so it never scrolls sideways when the page changes */
 @media (max-width:700px) and (min-height:501px){
   html.rh .top .tabs.dock{align-self:stretch;width:100%;max-width:none;overflow-x:hidden;scroll-padding-inline:0}
-  html.rh .top .tabs .tab{flex:1 1 auto;text-align:center;padding-inline:6px;white-space:nowrap}
+  html.rh .top .tabs .tab{flex:1 1 auto;text-align:center;padding-inline:8px;white-space:nowrap}
 }
 @media (max-width:380px){html.rh .top .tabs .tab{font-size:.82rem;padding-inline:3px}}
-html.rh .mq-foot{box-sizing:border-box;height:var(--bar-h);margin:0 calc(126px + var(--sp-2));padding:0 5px 0 16px;flex-wrap:nowrap;border-radius:var(--r-pill);
+html.rh .mq-foot{box-sizing:border-box;height:var(--bar-h);margin:0 calc(126px + var(--sp-2));padding:0 4px 0 16px;flex-wrap:nowrap;border-radius:var(--r-pill);
   bottom:max(16px,env(safe-area-inset-bottom,0px))}   /* 126 = Ask AI's 16 + 110: the foot starts past both labelled buttons */
 html.rh .mq-foot .btn,html.rh .mq-foot button{min-height:0;height:calc(var(--bar-h) - 10px);padding-block:0;padding-inline:16px}
 html.rh .mq-foot .count{gap:var(--sp-2);overflow:hidden}
@@ -308,7 +308,7 @@ html.rh .mq-foot .count .mq-bar{min-width:0}   /* at 360 px the progress line gi
 html.rh:not(:has(#down)) :is(.ask-fab,.cc-dot){height:var(--bar-h);min-height:0;padding-block:0}
 @media (max-width:600px){
   html.rh .mq-foot{margin:0 calc(var(--bar-h) + var(--sp-2))}
-  html.rh .mq-foot .btn,html.rh .mq-foot button{padding-inline:14px}
+  html.rh .mq-foot .btn,html.rh .mq-foot button{padding-inline:16px}
   html.rh:not(:has(#down)) :is(.ask-fab,.cc-dot){width:var(--bar-h);padding:0;justify-content:center}
 }
 /* phones: the top bar keeps icons for All courses and Night/Day */
@@ -338,14 +338,14 @@ html.rh:not(:has(#down)) :is(.ask-fab,.cc-dot){height:var(--bar-h);min-height:0;
    The small text sits above the two pills (Legal information, Updates), centred; the pills keep their normal size.
    The bottom padding puts the block 16 px above the screen's bottom edge, level with the floating buttons. */
 :where(.rh) .rh-foot{display:flex;flex-direction:column;align-items:center;gap:1px;box-sizing:border-box;
-  margin:auto 134px 0 134px;padding:36px 0 calc(env(safe-area-inset-bottom,0px) + 16px);color:var(--muted);text-align:center;font-size:.72rem;line-height:1.2}
+  margin:auto 134px 0 134px;padding:36px 0 calc(env(safe-area-inset-bottom,0px) + 16px);color:var(--muted);text-align:center;font-size:.75rem;line-height:1.2}
 /* the page is at least one screen tall and the foot sits at its bottom edge, so the block lines up with the floating buttons */
 html.rh body:has(.rh-foot){min-height:100dvh;display:flex;flex-direction:column;padding-bottom:0}
 html.rh body:has(.rh-foot)>#app{flex:1 0 auto}
 /* on a computer the course page's column is exactly the top bar's width (1060 px), whatever its content (13 December 2026) */
 html.rh main.wrap#app{width:100%;box-sizing:border-box}
-:where(.rh) .rh-foot .rh-foot-txt{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.7em;row-gap:0;min-width:0;font-size:.5rem;line-height:1;order:1;position:relative;top:1px}   /* under the pills: its bottom is level with Ask AI's and Cookies' bottom; the pills stay centred on their middle */
-:where(.rh) .rh-foot .rh-foot-txt.rh-copy{position:relative;top:0;order:1;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:calc(20rem + var(--sp-2));max-width:100%;min-height:17px;padding:2px 12px;border:0;border-radius:var(--r-pill);color:var(--ink);font-family:var(--f-display);font-weight:600;font-size:.62rem;letter-spacing:-.01em;line-height:1.1;white-space:nowrap;background-color:var(--glass)}   /* the copyright: a glass pill like Legal information and Updates, as wide as the two together (its own class, so a course page's .pill tag style does not catch it) */
+:where(.rh) .rh-foot .rh-foot-txt{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.7em;row-gap:0;min-width:0;font-size:.75rem;line-height:1;order:1;position:relative;top:1px}   /* under the pills: its bottom is level with Ask AI's and Cookies' bottom; the pills stay centred on their middle */
+:where(.rh) .rh-foot .rh-foot-txt.rh-copy{position:relative;top:0;order:1;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:calc(20rem + var(--sp-2));max-width:100%;min-height:24px;padding:var(--sp-1) var(--sp-3);border:0;border-radius:var(--r-pill);color:var(--ink);font-family:var(--f-display);font-weight:600;font-size:.75rem;letter-spacing:-.01em;line-height:1.1;white-space:nowrap;background-color:var(--glass)}   /* the copyright: a glass pill like Legal information and Updates, as wide as the two together (its own class, so a course page's .pill tag style does not catch it) */
 :where(.rh) .rh-foot p{margin:0}
 :where(.rh) .rh-foot .rh-foot-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:var(--sp-2)}
 :where(.rh) .rh-foot .pill{margin-top:0;min-height:calc(var(--bar-h) - 18px);padding:5px 12px 5px 10px;gap:var(--sp-2);font-size:.78rem}
@@ -356,9 +356,9 @@ html.rh main.wrap#app{width:100%;box-sizing:border-box}
 @media (max-width:600px){
   :where(.rh) .rh-foot{margin:auto calc(var(--bar-h) + var(--sp-2)) 0}
   :where(.rh) .rh-foot .rh-foot-links{flex-wrap:nowrap;width:100%;gap:6px}
-  :where(.rh) .rh-foot .rh-foot-links .pill{width:auto;flex:1 1 0;min-width:0;padding:0 8px;gap:4px;font-size:.6rem;line-height:1.15;white-space:normal;text-align:center}
+  :where(.rh) .rh-foot .rh-foot-links .pill{width:auto;flex:1 1 0;min-width:0;padding:0 var(--sp-2);gap:var(--sp-1);font-size:.75rem;line-height:1.15;white-space:normal;text-align:center}
   :where(.rh) .rh-foot .pill svg{width:12px;height:12px}
-  :where(.rh) .rh-foot .rh-foot-txt.rh-copy{width:100%;padding:0 8px;font-size:.56rem;line-height:1.1;white-space:nowrap;text-align:center}
+  :where(.rh) .rh-foot .rh-foot-txt.rh-copy{width:100%;padding:var(--sp-1) var(--sp-2);font-size:.75rem;line-height:1.2;white-space:normal;text-align:center}
 }
 
 /* tiles and chips of the course sites (answer options, drill tiles, filter chips, case dots): the pills' iridescent
@@ -373,7 +373,7 @@ html.rh main.wrap#app{width:100%;box-sizing:border-box}
 :where(.rh) .rh-pick{display:inline-flex;align-items:center;max-width:100%;border-radius:var(--r-pill);background:var(--glass);
   box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair), 0 10px 24px -18px rgba(0,0,0,.6)}
 :where(.rh) .rh-pick select{appearance:none;-webkit-appearance:none;min-width:0;max-width:100%;min-height:44px;margin:0;border:0;border-radius:inherit;
-  background:transparent;color:var(--ink);font:inherit;font-weight:600;padding:10px 50px 10px 18px;cursor:pointer;text-overflow:ellipsis}
+  background:transparent;color:var(--ink);font:inherit;font-weight:600;padding:12px 50px 12px 16px;cursor:pointer;text-overflow:ellipsis}
 :where(.rh) .rh-pick select:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
 :where(.rh) .rh-pick option{background:var(--solid);color:var(--ink)}
 :where(.rh) .rh-chev{position:absolute;right:8px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:var(--r-pill);pointer-events:none;
@@ -389,16 +389,16 @@ html.rh main.wrap#app{width:100%;box-sizing:border-box}
    split, the answer grid and the review cards. Written on the tokens each site defines per mood:
    --good / --bad with their -soft tints, --sheet (opaque reading surface), --rule. */
 :where(.rh) .pill-ok,:where(.rh) .pill-no,:where(.rh) .pill-skip{display:inline-flex;align-items:center;gap:var(--sp-1);font-family:var(--f-mono);font-weight:600;font-variant-numeric:tabular-nums;
-  font-size:.85rem;border-radius:var(--r-pill);padding:3px 10px;white-space:nowrap;border:1px solid}
+  font-size:.85rem;border-radius:var(--r-pill);padding:3px 12px;white-space:nowrap;border:1px solid}
 :where(.rh) .pill-ok{background:var(--good-soft);color:var(--good);border-color:var(--good)}
 :where(.rh) .pill-no{background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}
 :where(.rh) .pill-skip{background:var(--sheet);color:var(--muted);border-color:var(--rule)}
-:where(.rh) :is(.pill-ok,.pill-no,.pill-skip).big{font-size:.95rem;padding:5px 12px}
-:where(.rh) .qcard{border:var(--bw-strong) solid transparent;border-radius:var(--r-lg);padding:18px;background:var(--card);box-shadow:var(--card-shadow);display:flex;flex-direction:column;gap:var(--sp-3);
+:where(.rh) :is(.pill-ok,.pill-no,.pill-skip).big{font-size:.95rem;padding:4px 12px}
+:where(.rh) .qcard{border:var(--bw-strong) solid transparent;border-radius:var(--r-lg);padding:16px;background:var(--card);box-shadow:var(--card-shadow);display:flex;flex-direction:column;gap:var(--sp-3);
   transition:background-color var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease);min-width:0}
 :where(.rh) .qcard.ok{background:var(--good-soft);border-color:var(--good)}
 :where(.rh) .qcard.no{background:var(--bad-soft);border-color:var(--bad)}
-:where(.rh) .opt.right,:where(.rh) .opt.wrong{flex-wrap:wrap;border-width:var(--bw-strong);padding:10px 13px}
+:where(.rh) .opt.right,:where(.rh) .opt.wrong{flex-wrap:wrap;border-width:var(--bw-strong);padding:12px 12px}
 :where(.rh) .opt.right{border-color:var(--good);background:var(--good-soft)}
 :where(.rh) .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
 :where(.rh) .opt.dim{opacity:.5}
@@ -406,11 +406,11 @@ html.rh main.wrap#app{width:100%;box-sizing:border-box}
 :where(.rh) .qcard .opt.right{background:var(--good);border-color:var(--good);color:var(--sheet)}
 :where(.rh) .qcard .opt.wrong{background:var(--bad);border-color:var(--bad);color:var(--sheet)}
 :where(.rh) .qcard :is(.opt.right,.opt.wrong) .k{color:inherit}
-:where(.rh) .tag-ok,:where(.rh) .tag-no{margin-left:auto;align-self:center;flex:none;font-size:.8rem;font-weight:700;border-radius:var(--r-pill);padding:3px 10px;white-space:nowrap;color:var(--sheet)}
+:where(.rh) .tag-ok,:where(.rh) .tag-no{margin-left:auto;align-self:center;flex:none;font-size:.8rem;font-weight:700;border-radius:var(--r-pill);padding:3px 12px;white-space:nowrap;color:var(--sheet)}
 :where(.rh) .tag-ok{background:var(--good)} :where(.rh) .tag-no{background:var(--bad)}
 :where(.rh) .qcard .opt.right .tag-ok{background:var(--sheet);color:var(--good)}
 :where(.rh) .qcard .opt.wrong .tag-no{background:var(--sheet);color:var(--bad)}
-:where(.rh) .verdict{display:flex;gap:var(--sp-3);align-items:flex-start;border-radius:var(--r-md);padding:14px 16px;border:var(--bw-strong) solid}
+:where(.rh) .verdict{display:flex;gap:var(--sp-3);align-items:flex-start;border-radius:var(--r-md);padding:16px 16px;border:var(--bw-strong) solid}
 :where(.rh) .verdict.ok{background:var(--good-soft);border-color:var(--good)}
 :where(.rh) .verdict.no{background:var(--bad-soft);border-color:var(--bad)}
 :where(.rh) .qcard .verdict{background:var(--sheet)}
@@ -430,7 +430,7 @@ html.rh main.wrap#app{width:100%;box-sizing:border-box}
 :where(.rh) .acell{height:38px;border-radius:var(--r-sm);border:0;font-family:var(--f-mono);font-weight:600;font-size:.85rem;cursor:pointer;color:var(--sheet);padding:0;transition:filter var(--dur-1) var(--ease)}
 :where(.rh) .acell.ok{background:var(--good)} :where(.rh) .acell.no{background:var(--bad)} :where(.rh) .acell.skip{background:var(--rule);color:var(--muted)}
 :where(.rh) .acell:hover{filter:brightness(1.12)}
-:where(.rh) .rv2{background:var(--sheet);border:var(--bw-strong) solid var(--rule-strong);border-radius:var(--r-md);padding:12px 14px;display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+:where(.rh) .rv2{background:var(--sheet);border:var(--bw-strong) solid var(--rule-strong);border-radius:var(--r-md);padding:12px 16px;display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 :where(.rh) .rv2.ok{background:var(--good-soft);border-color:var(--good)} :where(.rh) .rv2.no{background:var(--bad-soft);border-color:var(--bad)}
 :where(.rh) .rv2.skip{border-style:dashed}   /* right and wrong: tint and border colour; not answered: a dashed border */
 :where(.rh) .rv2.flash{animation:rh-flash var(--dur-4) var(--ease)}
@@ -439,9 +439,9 @@ html.rh main.wrap#app{width:100%;box-sizing:border-box}
 :where(.rh) .rvnum{font-family:var(--f-mono);font-weight:600;color:var(--muted);font-size:.85rem}
 :where(.rh) .rvq{font-weight:700}
 :where(.rh) .rvex{font-size:.92rem;font-weight:700;color:var(--ink)}
-:where(.rh) .st{font-size:.8rem;font-weight:700;border-radius:var(--r-pill);padding:2px 10px;color:var(--sheet)}
+:where(.rh) .st{font-size:.8rem;font-weight:700;border-radius:var(--r-pill);padding:2px 12px;color:var(--sheet)}
 :where(.rh) .st-ok{background:var(--good)} :where(.rh) .st-no{background:var(--bad)} :where(.rh) .st-skip{background:var(--muted)}
-:where(.rh) .ansbox{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);align-items:baseline;border-radius:var(--r-sm);padding:8px 10px;min-width:0}
+:where(.rh) .ansbox{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);align-items:baseline;border-radius:var(--r-sm);padding:8px 12px;min-width:0}
 :where(.rh) .ansbox.ok{background:var(--good-soft);border:1px solid var(--good)}
 :where(.rh) .ansbox.no{background:var(--bad-soft);border:1px solid var(--bad)}
 :where(.rh) .rv2 .ansbox{background:var(--sheet)}
@@ -468,7 +468,7 @@ html.rh.refract .btn.leave{backdrop-filter:url(#lgf) blur(12px) saturate(1.6)}
 html.rh .rh-pn-ov{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));
   background:color-mix(in oklab, var(--room) 55%, transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .26s var(--ease)}
 html.rh .rh-pn-ov.on{opacity:1}
-html.rh .rh-pn-box{position:relative;width:min(760px,100%);height:min(86vh,820px);box-sizing:border-box;padding:10px 8px;border-radius:var(--r-xl);overflow:hidden;background:color-mix(in oklab, var(--room) 92%, transparent);
+html.rh .rh-pn-box{position:relative;width:min(760px,100%);height:min(86vh,820px);box-sizing:border-box;padding:12px 8px;border-radius:var(--r-xl);overflow:hidden;background:color-mix(in oklab, var(--room) 92%, transparent);
   transform:translateY(12px) scale(.985);transition:transform .34s var(--spring)}
 html.rh .rh-pn-ov.on .rh-pn-box{transform:none}
 html.rh .rh-pn-box:focus{outline:0}
@@ -494,6 +494,16 @@ html.rh .rh-pn-x svg{width:var(--ic-md);height:var(--ic-md);fill:none;stroke:cur
 /* No default tap highlight on touch (16 December 2026): the property is inherited, so one rule on the root covers every link, button and
    clickable box. The site's own press feedback (lift, scale .97) and the visible keyboard focus ring are not touched. */
 html.rh{-webkit-tap-highlight-color:transparent}
+/* UI-craft pass (21 December 2026): on phones the foot's pills, the top bar's pills and Reset progress can be pressed from 44 px
+   (Apple HIG, WCAG 2.5.5); the top bar keeps its short-landscape size. */
+@media (max-width:700px){
+  :where(.rh) .rh-foot .pill{min-height:44px}
+  :where(.rh) .progress .btn{position:relative}
+  :where(.rh) .progress .btn::after{content:"";position:absolute;inset:-6px 0}
+}
+@media (max-width:700px) and (min-height:501px){:where(.rh) .rh-top .pill{min-height:44px}}
+/* UI-craft pass (21 December 2026): body copy never ends on a lone word. */
+:where(.rh) :is(p,li,dd,blockquote){text-wrap:pretty}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,900&family=Familjen+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap">
@@ -505,15 +515,15 @@ html.rh,html.rh body{background:transparent;margin:0}body{padding:0;font-family:
 .price-head p{margin:0;color:var(--muted);max-width:46ch}
 .updated,.official{margin:0;color:var(--muted);font-size:.84rem;text-align:center}
 .legal-toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2);width:min(760px,100%)}
-.legal-toc .pill{min-height:38px;padding:7px 10px;font-size:.86rem;white-space:nowrap}
+.legal-toc .pill{min-height:38px;padding:8px 12px;font-size:.86rem;white-space:nowrap}
 @media (min-width:460px){.legal-toc{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:800px){.legal-toc{display:flex}.legal-toc .pill{flex:1 1 auto}}
 .legal{width:min(760px,100%);display:flex;flex-direction:column;gap:var(--sp-3)}
-.legal-card{scroll-margin-top:84px;padding:24px 26px;border-radius:var(--r-xl);color:var(--ink);background:color-mix(in oklab, var(--room) 84%, transparent);
+.legal-card{scroll-margin-top:84px;padding:24px 24px;border-radius:var(--r-xl);color:var(--ink);background:color-mix(in oklab, var(--room) 84%, transparent);
   -webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);box-shadow:inset 0 1px 0 color-mix(in oklab, var(--edge) 70%, transparent), 0 0 0 1px var(--hair), 0 24px 48px -32px rgba(0,0,0,.6)}
 .legal-card h3{margin:0 0 12px;font:600 1.3rem/1.2 var(--f-display);letter-spacing:-.02em}
 .legal-card p,.legal-card li{margin:0;font-size:.95rem;line-height:1.6;color:color-mix(in oklab, var(--ink) 88%, transparent)}
-.legal-card p+p{margin-top:10px}
+.legal-card p+p{margin-top:12px}
 .legal-card p+.legal-dl,.legal-card .legal-dl+p{margin-top:16px}
 .legal-card ul{margin:12px 0 0;padding-left:1.15em;display:flex;flex-direction:column;gap:var(--sp-2)}
 .legal-card li::marker{color:var(--muted)}
@@ -522,9 +532,9 @@ html.rh,html.rh body{background:transparent;margin:0}body{padding:0;font-family:
 .legal-dl dt{font:600 .9rem/1.6 var(--f-display);color:var(--ink)}
 .legal-dl dd{margin:0;font-size:.95rem;line-height:1.6;color:color-mix(in oklab, var(--ink) 88%, transparent);overflow-wrap:anywhere}
 @media (max-width:600px){
-  .legal-card{padding:18px 18px 20px;border-radius:var(--r-lg)}
+  .legal-card{padding:16px 16px 20px;border-radius:var(--r-lg)}
   .legal-dl{grid-template-columns:minmax(0,1fr);gap:var(--sp-1)}
-  .legal-dl dd+dt{margin-top:10px}
+  .legal-dl dd+dt{margin-top:12px}
 }
 
 

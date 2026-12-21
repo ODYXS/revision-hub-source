@@ -30,13 +30,13 @@ button{font:inherit;color:inherit}
 .stack{display:flex;flex-direction:column;gap:var(--sp-3)}
 .row{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center}
 .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
-main{padding-top:22px}
+main{padding-top:24px}
 .view{display:flex;flex-direction:column;gap:var(--sp-5)}
 .view>section{display:flex;flex-direction:column;gap:var(--sp-5)}
 /* content glass: translucent fill and rim light, no backdrop blur */
 .sheet{background:var(--card);border:0;border-radius:var(--r);padding:20px;box-shadow:var(--shadow);min-width:0}
 /* buttons map onto the base pill: glass, or filled in the software's colour for the main action */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:42px;border:0;border-radius:var(--r-pill);padding:9px 18px;cursor:pointer;
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:42px;border:0;border-radius:var(--r-pill);padding:8px 16px;cursor:pointer;
   font-family:var(--f-display);font-weight:600;font-size:.95rem;letter-spacing:-.01em;color:var(--ink);background:var(--glass);
   box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--rule);transition:transform var(--dur-2) var(--soft-spring), background-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease)}
 .btn:hover{background:var(--glass-hi);transform:translateY(-1px);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--rule-strong), 0 8px 20px -12px color-mix(in oklab, var(--accent) 70%, transparent)}
@@ -56,23 +56,23 @@ main{padding-top:22px}
 .progress b{font-family:var(--f-mono);font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
 /* the five TOSA levels, low to high: one bar that grows in the software's colour */
 .levels{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--sp-2)}
-.levels li{display:flex;flex-direction:column;gap:var(--sp-1);padding:12px 12px 10px;border-radius:var(--r-md);
+.levels li{display:flex;flex-direction:column;gap:var(--sp-1);padding:12px 12px 12px;border-radius:var(--r-md);
   background:color-mix(in oklab, var(--app) calc(8% + var(--n) * 12%), transparent);box-shadow:inset 0 0 0 1px var(--rule)}
 .levels li:nth-child(1){--n:0} .levels li:nth-child(2){--n:1} .levels li:nth-child(3){--n:2} .levels li:nth-child(4){--n:3} .levels li:nth-child(5){--n:4}
 .levels b{font-family:var(--f-display);font-weight:600;font-size:.98rem}
 .levels span{font-size:.85rem;color:var(--muted)}
 .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:var(--sp-3)}
 .kgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.kcard{background:var(--card);border:0;box-shadow:var(--card-shadow);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.kcard{background:var(--card);border:0;box-shadow:var(--card-shadow);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .kcard p{font-size:.95rem;line-height:1.5}
 .official{color:var(--muted);font-size:.84rem;text-align:center}
 .soon{align-items:center;text-align:center;padding:clamp(28px,6vw,56px) 20px}
 .soon p{max-width:52ch}
 /* the MCQ and the Exam: a start page, one question at a time, then the score on the TOSA scale */
-.btn.ghost{background:transparent}.btn.small{min-height:34px;padding:5px 12px;font-size:.88rem}
+.btn.ghost{background:transparent}.btn.small{min-height:34px;padding:4px 12px;font-size:.88rem}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3)}
-.fact{background:var(--card);box-shadow:var(--card-shadow);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:var(--sp-1)}
+.fact{background:var(--card);box-shadow:var(--card-shadow);border-radius:var(--r);padding:16px 16px;display:flex;flex-direction:column;gap:var(--sp-1)}
 .fact b{font-family:var(--f-display);font-weight:600;font-size:1.7rem;letter-spacing:-.03em;color:var(--accent)}
 .fact span{color:var(--muted);font-size:.93rem;line-height:1.45}
 .note{text-align:center;font-size:.92rem}
@@ -82,13 +82,13 @@ main{padding-top:22px}
 .tq-head .qd{font-size:.9rem}
 .tq-head .quit{margin-left:auto}
 .tq-head .confirm{flex-basis:100%;display:flex;gap:var(--sp-2);align-items:center;flex-wrap:wrap;background:var(--bad-soft);border:1px solid var(--bad);border-radius:var(--r-md);padding:8px 12px}
-.qclock{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:600;padding:3px 10px;border-radius:var(--r-pill);background:var(--accent-soft);color:var(--accent)}
+.qclock{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:600;padding:3px 12px;border-radius:var(--r-pill);background:var(--accent-soft);color:var(--accent)}
 .qclock.low{background:var(--bad-soft);color:var(--bad)}
-.tq-q{background:var(--card);box-shadow:var(--card-shadow);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:var(--sp-2)}
+.tq-q{background:var(--card);box-shadow:var(--card-shadow);border-radius:var(--r);padding:16px 16px;display:flex;flex-direction:column;gap:var(--sp-2)}
 .tq-kind{font-size:.82rem;font-weight:700;color:var(--accent)}
 .tq-text{font-family:var(--f-display);font-size:clamp(1.05rem,2.2vw,1.22rem);font-weight:600;line-height:1.4;letter-spacing:-.01em}
 .opts{display:grid;gap:var(--sp-2)}
-.opt{display:flex;align-items:center;gap:var(--sp-3);text-align:left;border:0;border-radius:var(--r-md);padding:12px 14px;background:var(--card);box-shadow:var(--card-shadow);cursor:pointer;color:var(--ink);font:inherit;
+.opt{display:flex;align-items:center;gap:var(--sp-3);text-align:left;border:0;border-radius:var(--r-md);padding:12px 16px;background:var(--card);box-shadow:var(--card-shadow);cursor:pointer;color:var(--ink);font:inherit;
   transition:background-color var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease)}
 .opt:hover{background:var(--glass-hi)}
 .opt .key{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-mono);font-size:.82rem;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--rule-strong)}
@@ -99,12 +99,12 @@ main{padding-top:22px}
 .opt.bad{box-shadow:inset 0 0 0 2px var(--bad), var(--card-shadow);background:var(--bad-soft)}
 .opt.good .key{color:var(--good);box-shadow:inset 0 0 0 2px var(--good);background:none}
 .opt.bad .key{color:var(--bad);box-shadow:inset 0 0 0 2px var(--bad);background:none}
-.tq-fb{background:var(--card);box-shadow:var(--card-shadow);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-2)}
+.tq-fb{background:var(--card);box-shadow:var(--card-shadow);border-radius:var(--r);padding:16px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-2)}
 .tq-fb p{margin:0}
 .emu-host{min-width:0}
 .zone-pick{min-height:1.5em}
 /* emulated software: said plainly under the window, on the start page and on the Overview */
-.emu-note{display:flex;gap:var(--sp-3);align-items:flex-start;margin:0;padding:10px 14px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--ink);font-size:.9rem;line-height:1.45}
+.emu-note{display:flex;gap:var(--sp-3);align-items:flex-start;margin:0;padding:12px 16px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--ink);font-size:.9rem;line-height:1.45}
 .emu-note::before{content:"i";flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:600 .78rem/1 var(--f-display);color:#fff;background:var(--accent-fill);margin-top:1px}
 .emu-note.center{max-width:720px;align-self:center;margin-inline:auto}
 .tq-foot{display:flex;justify-content:center;gap:var(--sp-2);position:sticky;bottom:12px;z-index:25;pointer-events:none}
@@ -112,16 +112,16 @@ main{padding-top:22px}
 .tq-foot .btn:not(.primary){background:var(--sheet)}
 .fig{max-width:360px}
 .figgrid{border-collapse:collapse;font-size:.9rem;background:var(--sheet)}
-.figgrid th,.figgrid td{border:1px solid var(--rule-strong);padding:4px 10px;min-width:56px}
+.figgrid th,.figgrid td{border:1px solid var(--rule-strong);padding:4px 12px;min-width:56px}
 .figgrid th{background:var(--accent-soft);color:var(--muted);font-weight:600;font-size:.8rem}
 .figgrid td.num{text-align:right;font-family:var(--f-mono)}
 .result h1{display:flex;align-items:baseline;justify-content:center;gap:var(--sp-1)}
 .result h1 small{font-size:.35em;color:var(--muted);letter-spacing:0}
 .result .lvl{font-family:var(--f-display);font-weight:600;font-size:1.3rem}
-.scale{position:relative;display:flex;width:100%;max-width:720px;gap:var(--sp-1);margin-top:10px}
+.scale{position:relative;display:flex;width:100%;max-width:720px;gap:var(--sp-1);margin-top:12px}
 .scale .seg{display:flex;flex-direction:column;align-items:center;gap:var(--sp-1);padding:8px 2px;border-radius:var(--r-sm);background:var(--accent-soft);font-size:.8rem;min-width:0}
 .scale .seg span{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.scale .seg small{color:var(--muted);font-size:.72rem}
+.scale .seg small{color:var(--muted);font-size:.75rem}
 .scale .seg.on{background:var(--accent-fill);color:#fff}.scale .seg.on small{color:rgba(255,255,255,.85)}
 .scale .mark{position:absolute;top:-8px;bottom:-8px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
 .doms{display:flex;flex-direction:column;gap:var(--sp-3)}
@@ -130,18 +130,18 @@ main{padding-top:22px}
 .dom b{text-align:right}
 .row.center{justify-content:center}
 .review{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-3)}
-.rv{background:var(--card);box-shadow:var(--card-shadow);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:var(--sp-2)}
+.rv{background:var(--card);box-shadow:var(--card-shadow);border-radius:var(--r);padding:16px 16px;display:flex;flex-direction:column;gap:var(--sp-2)}
 .rv-head{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;font-size:.86rem}
 .rv-q{font-weight:600}
 .rv-why{color:var(--muted);font-size:.94rem}
-.pill{display:inline-flex;align-items:center;font-family:var(--f-mono);font-size:.72rem;font-weight:600;border-radius:var(--r-pill);padding:2px 9px;border:1px solid currentColor;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;font-family:var(--f-mono);font-size:.75rem;font-weight:600;border-radius:var(--r-pill);padding:2px 8px;border:1px solid currentColor;white-space:nowrap}
 .pill.ok{color:var(--good);background:var(--good-soft)} .pill.err{color:var(--bad);background:var(--bad-soft)}
 .tw{overflow-x:auto}
 /* the emulated software */
 {{EMU_CSS}}
 @media (max-width:820px){.sheet{padding:16px}.kgrid.three{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.dom{grid-template-columns:minmax(0,1fr) 4em}.dom .bar{grid-column:1 / -1;grid-row:2}}
-@media (max-width:600px){.scale .seg span{font-size:.68rem}.scale .seg small{display:none}.tq-head .quit{margin-left:0}}
-@media (max-width:600px){.levels{grid-template-columns:minmax(0,1fr)}.levels li{flex-direction:row;justify-content:space-between;align-items:baseline;padding:10px 14px}}
+@media (max-width:600px){.scale .seg span{font-size:.75rem}.scale .seg small{display:none}.tq-head .quit{margin-left:0}}
+@media (max-width:600px){.levels{grid-template-columns:minmax(0,1fr)}.levels li{flex-direction:row;justify-content:space-between;align-items:baseline;padding:12px 16px}}
 /* phones can't run the exercises and the exam (a full software window and a keyboard): those two tabs show a note instead; Overview and Learn work on a phone (asked 13 December 2026) */
 .phone-block{display:none}
 @media (max-width:700px), (pointer:coarse) and (max-height:500px){
@@ -157,18 +157,18 @@ main.wrap{width:100%;box-sizing:border-box}
 /* Learn: a chapter at a time, the chapters slide round without end, the open one in the middle (b2_app.js) */
 .lp{margin:0;font-size:1.02rem;line-height:1.75;max-width:72ch}
 .ll{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:var(--sp-2);line-height:1.6}
-.ltip{border:1px dashed var(--rule-strong);border-radius:var(--r-sm);padding:11px 14px;line-height:1.6}
+.ltip{border:1px dashed var(--rule-strong);border-radius:var(--r-sm);padding:12px 16px;line-height:1.6}
 .ltip b{color:var(--accent)}
 .lkeys{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--sp-2)}
 .lkeys li{flex:1 1 min(100%,300px);display:flex;align-items:center;gap:var(--sp-3);padding:8px 12px;border-radius:var(--r-md);background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule);min-width:0}
-.lkeys kbd{flex:none;font:600 .82rem/1 var(--f-mono);padding:5px 8px;border-radius:var(--r-xs);background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--rule-strong);white-space:nowrap}
+.lkeys kbd{flex:none;font:600 .82rem/1 var(--f-mono);padding:4px 8px;border-radius:var(--r-xs);background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--rule-strong);white-space:nowrap}
 .lkeys span{font-size:.92rem;line-height:1.35;min-width:0}
 .lsec{display:flex;flex-direction:column;gap:var(--sp-3)}
 .lsec h3{font-size:1.15rem}
 .chapslide{--gap:var(--sp-3);--cw:calc((100% - 2 * var(--gap)) / 3);display:flex;flex-direction:column;align-items:center;gap:var(--sp-3)}
 @media (max-width:640px){.chapslide{--cw:66%}
   .chapview{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}}
-.chapview{align-self:stretch;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;padding:6px 8px 18px;margin:-6px -8px -18px}
+.chapview{align-self:stretch;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;padding:8px 8px 16px;margin:-6px -8px -18px}
 .chapnav{display:flex;gap:var(--gap);transform:translateX(calc(50% - var(--cw) / 2 - var(--shift, 3) * (var(--cw) + var(--gap)) + var(--drag, 0px)))}
 .chapnav.sliding{transition:transform var(--dur-2) var(--ease)}
 .chapview.dragging,.chapview.dragging .chapbtn{cursor:grabbing}
@@ -177,7 +177,7 @@ main.wrap{width:100%;box-sizing:border-box}
 .chaparrow:hover{background:color-mix(in oklab, var(--ink) 7%, transparent)}
 .chaparrow svg{width:var(--ic-md);height:var(--ic-md);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:translate var(--dur-2) var(--spring)}
 .chapprev:hover svg{translate:-2px 0}.chapnext:hover svg{translate:2px 0}
-.chapbtn{flex:0 0 var(--cw);min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-1);text-align:left;border:0;border-radius:var(--r-md);padding:12px 14px;cursor:pointer;color:var(--ink);font:inherit;background:var(--card);box-shadow:var(--card-shadow)}
+.chapbtn{flex:0 0 var(--cw);min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-1);text-align:left;border:0;border-radius:var(--r-md);padding:12px 16px;cursor:pointer;color:var(--ink);font:inherit;background:var(--card);box-shadow:var(--card-shadow)}
 .chapbtn b{font:600 1rem/1.25 var(--f-display)}
 .chapbtn[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent), var(--card-shadow);background:var(--accent-soft)}
 /* the starters (Exercises and Exam): a centred title, one centred glass card, the facts as one quiet line; a selection glides */
@@ -190,30 +190,30 @@ main.wrap{width:100%;box-sizing:border-box}
 .mcq-label{font-family:var(--f-display);font-weight:600;font-size:.86rem;color:var(--muted)}
 .mcq-len{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-1);padding:4px;border-radius:var(--r-lg);background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule);width:100%}
 .mcq-len.five{grid-template-columns:repeat(5,minmax(0,1fr))}
-.mcq-len button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border:0;border-radius:var(--r-md);padding:6px;cursor:pointer;font:inherit;color:var(--ink);background:none;transition:background-color var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease),color var(--dur-2) var(--ease)}
+.mcq-len button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border:0;border-radius:var(--r-md);padding:8px;cursor:pointer;font:inherit;color:var(--ink);background:none;transition:background-color var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease),color var(--dur-2) var(--ease)}
 .mcq-len b{font:600 .98rem/1.15 var(--f-display);letter-spacing:-.02em}
 .mcq-len small{color:var(--muted);font-size:.76rem;transition:color var(--dur-2) var(--ease)}
 .mcq-len button[aria-checked="true"]{background:var(--accent-fill);color:#fff}.mcq-len button[aria-checked="true"] small{color:rgba(255,255,255,.85)}
-.mcq-len>div{display:flex;flex-direction:column;align-items:center;gap:0;padding:5px 6px;border-radius:var(--r-md);color:var(--ink)}
+.mcq-len>div{display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 8px;border-radius:var(--r-md);color:var(--ink)}
 .mcq-rules{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 .mcq-go{min-height:46px;width:100%;font-size:1.02rem}
 .mcq-intro .facts{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);margin:0;width:100%}
-.mcq-intro .fact{display:flex;align-items:baseline;gap:6px;background:none;box-shadow:none;padding:0}
+.mcq-intro .fact{display:flex;align-items:baseline;gap:8px;background:none;box-shadow:none;padding:0}
 .mcq-intro .fact b{font:600 .95rem/1 var(--f-display);color:var(--ink)}
 .mcq-intro .fact span{color:var(--muted);font-size:.8rem}
 @media (max-width:700px){.mcq-len{grid-template-columns:repeat(2,minmax(0,1fr))}.mcq-len.five{grid-template-columns:repeat(2,minmax(0,1fr))}.mcq-len.five>:first-child{grid-column:1 / -1}}
-@media (max-width:480px){.mcq-intro .facts{gap:var(--sp-1) var(--sp-3)}.mcq-intro .fact b{font-size:.92rem}.mcq-intro .fact span{font-size:.74rem}}
+@media (max-width:480px){.mcq-intro .facts{gap:var(--sp-1) var(--sp-3)}.mcq-intro .fact b{font-size:.92rem}.mcq-intro .fact span{font-size:.75rem}}
 /* the exam's History drop-down */
 .exam-history{width:100%;display:flex;flex-direction:column;gap:var(--sp-2)}
-.exam-history summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:var(--sp-2);width:100%;box-sizing:border-box;min-height:46px;padding:0 18px;border-radius:var(--r-pill);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--rule);font:600 1.02rem var(--f-display);color:var(--ink)}
+.exam-history summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:var(--sp-2);width:100%;box-sizing:border-box;min-height:46px;padding:0 16px;border-radius:var(--r-pill);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--rule);font:600 1.02rem var(--f-display);color:var(--ink)}
 .exam-history summary::-webkit-details-marker{display:none}
 .exam-history summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform var(--dur-1) var(--ease)}
 .exam-history[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
 .past{list-style:none;margin:0;padding:0 2px 0 0;display:flex;flex-direction:column;gap:var(--sp-1);width:100%;max-height:calc(2 * 46px + var(--sp-1));overflow-y:auto;overscroll-behavior:contain}
-.past li{flex:none;display:flex;align-items:center;gap:var(--sp-2);min-height:46px;box-sizing:border-box;padding:4px 18px;border-radius:var(--r-pill);background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule)}
+.past li{flex:none;display:flex;align-items:center;gap:var(--sp-2);min-height:46px;box-sizing:border-box;padding:4px 16px;border-radius:var(--r-pill);background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule)}
 .past li span{margin-right:auto}
 /* the timer pill of the exam, where Ask AI sits; Ask AI is hidden while it shows */
-.exam-timer{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:45;display:inline-flex;align-items:center;gap:var(--sp-2);box-sizing:border-box;height:48.6px;min-height:0;padding:0 18px 0 14px;margin:0;line-height:1;border-radius:var(--r-pill);color:var(--ink);font-family:var(--f-display);font-weight:600;font-variant-numeric:tabular-nums}
+.exam-timer{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:45;display:inline-flex;align-items:center;gap:var(--sp-2);box-sizing:border-box;height:48.6px;min-height:0;padding:0 16px 0 16px;margin:0;line-height:1;border-radius:var(--r-pill);color:var(--ink);font-family:var(--f-display);font-weight:600;font-variant-numeric:tabular-nums}
 .exam-timer b{font-weight:600;font-size:.92rem;line-height:1;letter-spacing:0}
 .exam-timer svg{width:var(--ic-md);height:var(--ic-md);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .exam-timer.low{color:var(--bad)}
@@ -226,15 +226,15 @@ main.wrap{width:100%;box-sizing:border-box}
 body:has(.rh-timer) .ask-fab,body:has(.rh-timer) .ask-panel{display:none!important}
 /* every card and question sits on frosted glass: the picture behind never runs through the text */
 .sheet,.tq-q,.tq-fb,.opt,.rv,.fact,.kcard,.levels li{-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6)}
-.tq-head{background:var(--card);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);border-radius:var(--r-lg);box-shadow:var(--card-shadow);padding:10px 16px}
+.tq-head{background:var(--card);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);border-radius:var(--r-lg);box-shadow:var(--card-shadow);padding:12px 16px}
 .emu-note,.note,.official{background:color-mix(in oklab, var(--room) 90%, transparent);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);box-shadow:var(--card-shadow),inset 0 0 0 1px var(--rule)}
 /* the notes over the picture (13 December 2026): one width, one radius; the emulation note has a square icon tile and an accent edge, the TOSA line is a quiet capsule */
-.emu-note{background:linear-gradient(color-mix(in oklab, var(--accent) 9%, transparent),color-mix(in oklab, var(--accent) 9%, transparent)),color-mix(in oklab, var(--room) 90%, transparent);width:100%;box-sizing:border-box;max-width:none;align-items:center;gap:var(--sp-4);padding:14px 20px 14px 14px;border-radius:var(--r-xl);margin-inline:auto;font-size:.92rem;box-shadow:var(--card-shadow),inset 0 0 0 1px color-mix(in oklab, var(--accent) 28%, var(--rule))}
+.emu-note{background:linear-gradient(color-mix(in oklab, var(--accent) 9%, transparent),color-mix(in oklab, var(--accent) 9%, transparent)),color-mix(in oklab, var(--room) 90%, transparent);width:100%;box-sizing:border-box;max-width:none;align-items:center;gap:var(--sp-4);padding:16px 20px 16px 16px;border-radius:var(--r-xl);margin-inline:auto;font-size:.92rem;box-shadow:var(--card-shadow),inset 0 0 0 1px color-mix(in oklab, var(--accent) 28%, var(--rule))}
 .emu-note::before{width:32px;height:32px;margin-top:0;border-radius:var(--r-sm);font-size:.95rem;font-weight:700}
 .emu-note.center{align-self:center;width:min(880px,100%);max-width:none}   /* the width of the box above it (.mcq-start) */
 .emu-note+.official{margin-top:var(--sp-2)}
-.note,.official{border-radius:var(--r-pill);padding:9px 20px;width:fit-content;max-width:min(720px,100%);margin-inline:auto;font-size:.82rem;line-height:1.4}
-.progress>span{background:var(--card);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);box-shadow:var(--card-shadow);border-radius:var(--r-pill);padding:4px 14px}
+.note,.official{border-radius:var(--r-pill);padding:8px 20px;width:fit-content;max-width:min(720px,100%);margin-inline:auto;font-size:.82rem;line-height:1.4}
+.progress>span{background:var(--card);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);box-shadow:var(--card-shadow);border-radius:var(--r-pill);padding:4px 16px}
 /* on a phone the tab bar is as wide as the bar above it, its four tabs sharing the width */
 @media (max-width:700px) and (min-height:501px){html.rh .top .tabs.dock{align-self:stretch;max-width:none}html.rh .top .tabs .tab{flex:1 1 auto;text-align:center}}
 /* the foot's pills (Updates, Legal information, copyright) over the picture */

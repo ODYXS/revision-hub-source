@@ -218,7 +218,8 @@ html[data-mood="night"] .wd-ruler{background:linear-gradient(90deg,#3a3a3a 0 cal
 .wd-pop.menu{display:flex;flex-direction:column}
 .wd-pop hr{border:0;border-top:1px solid var(--w-line);margin:3px 6px}
 .wd-mi{display:flex;align-items:center;gap:8px;border:0;background:none;text-align:left;padding:6px 10px;border-radius:4px;cursor:pointer;white-space:nowrap;color:var(--w-ink)}
-.wd-mi:hover,.wd-mi:focus-visible{background:var(--w-hover);outline:none}
+.wd-mi:hover,.wd-mi:focus-visible{background:var(--w-hover)}
+.wd-mi:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
 .wd-sw{width:14px;height:14px;border-radius:2px;border:1px solid rgba(0,0,0,.25);flex:none}
 .wd-tlabel{padding:4px 6px 6px;font-size:12px}
 .wd-tgrid{display:grid;grid-template-columns:repeat(8,18px);gap:2px;padding:0 6px 6px}

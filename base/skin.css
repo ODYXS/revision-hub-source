@@ -29,3 +29,5 @@ html.rh :is(.rh-hero,.mcq-start,.sheet,.kcard,.mq,.cq,.fx-tile,.chapbtn){-webkit
 .lnav .btn{width:100%;min-height:52px;height:100%;white-space:normal;text-align:center;line-height:1.2;justify-content:center}
 .lnav .btn:not(.primary){background:var(--card);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6)}
 @media (max-width:420px){.row.lnav{grid-template-columns:repeat(2,minmax(0,1fr))}.lnav .btn{padding-inline:12px;font-size:.92rem}}
+/* UI-craft pass (21 December 2026): a box inside a Learn card takes the small radius, so its corner sits close to the card's (outer radius minus padding is 0 to 4 px; 6 px keeps it from looking sharp) */
+.sheet :is(.key,.lquote,.ltip){border-radius:var(--r-xs)}

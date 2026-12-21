@@ -75,7 +75,7 @@ html.rh div.cc.lg[data-view="dot"]:has(.cc-dot:focus-visible){outline:2.5px soli
   html.rh:has(#down){--ck-b:calc(max(16px,env(safe-area-inset-bottom,0px)) + 62px)}   /* the hub: Review & Contact spans the bottom, the dot waits above it (no room beside it or the top capsule) */
   .cc-bar{padding:var(--sp-3);gap:var(--sp-2)}
   .cc-msg{font-size:.88rem;line-height:1.4}
-  .cc-b{min-height:36px;padding:4px var(--sp-3);font-size:.86rem}
+  .cc-b{min-height:44px;padding:var(--sp-2) var(--sp-3);font-size:.86rem}
   html:has(#down) .cc-bar .cc-msg span+span{display:none}   /* the hub is short: the optional note waits in the panel */
   html:has(#down) .cc-bar .cc-actions{display:flex}
   html:has(#down) .cc-bar .ghost{grid-column:auto}

@@ -31,13 +31,13 @@ button{font:inherit;color:inherit}
 .stack{display:flex;flex-direction:column;gap:var(--sp-3)}
 .row{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center}
 .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
-main{padding-top:22px}
+main{padding-top:24px}
 .view{display:flex;flex-direction:column;gap:var(--sp-5)}
 .view>section{display:flex;flex-direction:column;gap:var(--sp-5)}
 /* content glass: translucent fill and rim light, no backdrop blur */
 .sheet{background:var(--card);border:0;border-radius:var(--r);padding:20px;box-shadow:var(--shadow);min-width:0}
 /* buttons map onto the base pill: glass, or filled in the software's colour for the main action */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:42px;border:0;border-radius:var(--r-pill);padding:9px 18px;cursor:pointer;
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:42px;border:0;border-radius:var(--r-pill);padding:8px 16px;cursor:pointer;
   font-family:var(--f-display);font-weight:600;font-size:.95rem;letter-spacing:-.01em;color:var(--ink);background:var(--glass);
   box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--rule);transition:transform var(--dur-2) var(--soft-spring), background-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease)}
 .btn:hover{background:var(--glass-hi);transform:translateY(-1px);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--rule-strong), 0 8px 20px -12px color-mix(in oklab, var(--accent) 70%, transparent)}
@@ -68,23 +68,23 @@ html.rh .rh-hero.wide .row .btn{flex:1 1 0;min-width:11.5rem;height:3.1rem;justi
 #app>section:has(>.rh-hero):has(>.progress){margin:0;flex:1 0 auto;display:grid;grid-template-rows:1fr auto 1fr}
 #app>section:has(>.rh-hero):has(>.progress)>.rh-hero{grid-row:2}
 #app>section:has(>.rh-hero):has(>.progress)>.progress{grid-row:3;align-self:center;justify-self:center;position:relative;top:18px}   /* the overview: the card stays centred, and Reset progress sits halfway between it and the pills below (the foot has 36 px of air above them) */
-.kcard{background:var(--card);border:0;box-shadow:var(--card-shadow);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.kcard{background:var(--card);border:0;box-shadow:var(--card-shadow);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .kcard p{font-size:.95rem;line-height:1.5}
 .official{color:var(--muted);font-size:.84rem;text-align:center}
 .soon{align-items:center;text-align:center;padding:clamp(28px,6vw,56px) 20px}
 .soon p{max-width:52ch}
-.btn.ghost{background:transparent}.btn.small{min-height:34px;padding:5px 12px;font-size:.88rem}
+.btn.ghost{background:transparent}.btn.small{min-height:34px;padding:4px 12px;font-size:.88rem}
 .progress .btn,.progress .confirm{background:var(--glass);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6)}   /* Reset progress: glass over the picture, not bare text */
-.progress .confirm{display:inline-flex;align-items:center;gap:var(--sp-2);padding:4px 6px 4px 14px;border-radius:var(--r-pill);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--rule)}
+.progress .confirm{display:inline-flex;align-items:center;gap:var(--sp-2);padding:4px 8px 4px 16px;border-radius:var(--r-pill);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--rule)}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .mcq-len.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 
 
 .row.center{justify-content:center}
-.pill{display:inline-flex;align-items:center;font-family:var(--f-mono);font-size:.72rem;font-weight:600;border-radius:var(--r-pill);padding:2px 9px;border:1px solid currentColor;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;font-family:var(--f-mono);font-size:.75rem;font-weight:600;border-radius:var(--r-pill);padding:2px 8px;border:1px solid currentColor;white-space:nowrap}
 .pill.ok{color:var(--good);background:var(--good-soft)} .pill.err{color:var(--bad);background:var(--bad-soft)}
 .chip-row{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
-.chip{border:0;border-radius:var(--r-pill);padding:7px 14px;font:600 .9rem var(--f-display);cursor:pointer;color:var(--muted);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--rule)}
+.chip{border:0;border-radius:var(--r-pill);padding:8px 16px;font:600 .9rem var(--f-display);cursor:pointer;color:var(--muted);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--rule)}
 .chip[aria-pressed="true"]{background:var(--accent-fill);color:#fff;box-shadow:none}
 /* Learn: a session at a time, its sections as cards; quotes on the sheet */
 /* the sessions slide round without end, the open one in the middle (p3_app.js): three in view, on phones one with its
@@ -92,7 +92,7 @@ html.rh .rh-hero.wide .row .btn{flex:1 1 0;min-width:11.5rem;height:3.1rem;justi
 .chapslide{--gap:var(--sp-3);--cw:calc((100% - 2 * var(--gap)) / 3);display:flex;flex-direction:column;align-items:center;gap:var(--sp-3)}
 @media (max-width:640px){.chapslide{--cw:66%}
   .chapview{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}}
-.chapview{align-self:stretch;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;padding:6px 8px 18px;margin:-6px -8px -18px}   /* 8 px: under the gap, so the hidden cards' rims stay out */
+.chapview{align-self:stretch;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;padding:8px 8px 16px;margin:-6px -8px -18px}   /* 8 px: under the gap, so the hidden cards' rims stay out */
 .chapnav{display:flex;gap:var(--gap);transform:translateX(calc(50% - var(--cw) / 2 - var(--shift, 3) * (var(--cw) + var(--gap)) + var(--drag, 0px)))}
 .chapnav.sliding{transition:transform var(--dur-2) var(--ease)}
 .chapview.dragging,.chapview.dragging .chapbtn{cursor:grabbing}
@@ -101,7 +101,7 @@ html.rh .rh-hero.wide .row .btn{flex:1 1 0;min-width:11.5rem;height:3.1rem;justi
 .chaparrow:hover{background:color-mix(in oklab, var(--ink) 7%, transparent)}
 .chaparrow svg{width:var(--ic-md);height:var(--ic-md);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:translate var(--dur-2) var(--spring)}
 .chapprev:hover svg{translate:-2px 0}.chapnext:hover svg{translate:2px 0}
-.chapbtn{flex:0 0 var(--cw);min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-1);text-align:left;border:0;border-radius:var(--r-md);padding:12px 14px;cursor:pointer;color:var(--ink);font:inherit;background:var(--card);box-shadow:var(--card-shadow)}
+.chapbtn{flex:0 0 var(--cw);min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-1);text-align:left;border:0;border-radius:var(--r-md);padding:12px 16px;cursor:pointer;color:var(--ink);font:inherit;background:var(--card);box-shadow:var(--card-shadow)}
 .chapbtn b{font:600 1rem/1.25 var(--f-display)}
 .chapbtn[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent), var(--card-shadow);background:var(--accent-soft)}
 .lsec{display:flex;flex-direction:column;gap:var(--sp-3)}
@@ -109,15 +109,15 @@ html.rh .rh-hero.wide .row .btn{flex:1 1 0;min-width:11.5rem;height:3.1rem;justi
 .lsec ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:var(--sp-1)}
 .lsec li{line-height:1.5}
 .lsec .lh{font-weight:600}
-.lquote{margin:0;display:flex;flex-direction:column;gap:var(--sp-2);background:var(--sheet);border-radius:var(--r-md);padding:var(--sp-3) var(--sp-4);box-shadow:inset 3px 0 0 var(--accent), inset 0 0 0 1px var(--rule)}
+.lquote{margin:0;display:flex;flex-direction:column;gap:var(--sp-2);background:var(--sheet);border-radius:var(--r-xs);padding:var(--sp-3) var(--sp-4);box-shadow:inset 3px 0 0 var(--accent), inset 0 0 0 1px var(--rule)}
 .lquote p{font-style:italic;line-height:1.55}
 .lquote cite{font-style:normal;color:var(--muted);font-size:.88rem}
 .lsec .tw{min-width:0;max-width:100%;overflow-x:auto}   /* a four-column table (session 3) scrolls inside its card on a phone, never the page */
 .ltable{width:100%;border-collapse:collapse;font-size:.94rem}
-.ltable th{text-align:left;font-weight:600;color:var(--muted);font-size:.85rem;padding:6px 8px;border-bottom:1px solid var(--rule-strong)}
-.ltable td{padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+.ltable th{text-align:left;font-weight:600;color:var(--muted);font-size:.85rem;padding:8px 8px;border-bottom:1px solid var(--rule-strong)}
+.ltable td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
 .ltable td.r{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
-.key{padding:10px 14px;border-radius:var(--r-md);background:var(--accent-soft);font-size:.95rem;line-height:1.5}
+.key{padding:var(--sp-3) var(--sp-4);border-radius:var(--r-xs);background:var(--accent-soft);font-size:.95rem;line-height:1.5}
 /* Explain: open answers graded by AI (or by the student), shown with the MCQ's cards */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ex-ans{width:100%;min-height:7.5em;resize:vertical;border:0;border-radius:var(--r-md);padding:var(--sp-3);font:inherit;line-height:1.5;color:var(--ink);background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule)}
@@ -145,7 +145,7 @@ html.rh .rh-hero.wide .row .btn{flex:1 1 0;min-width:11.5rem;height:3.1rem;justi
 .mcq-field{display:flex;flex-direction:column;gap:var(--sp-2)}
 .mcq-label{font-family:var(--f-display);font-weight:600;font-size:.86rem;color:var(--muted)}
 .mcq-chs{display:flex;flex-direction:column;gap:var(--sp-2)}
-.mcq-ch{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:var(--sp-3);text-align:left;border:0;border-radius:var(--r-md);padding:12px 14px;cursor:pointer;font:inherit;color:var(--ink);
+.mcq-ch{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:var(--sp-3);text-align:left;border:0;border-radius:var(--r-md);padding:12px 16px;cursor:pointer;font:inherit;color:var(--ink);
   background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule);transition:box-shadow var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease), transform var(--dur-2) var(--soft-spring)}
 .mcq-ch:hover{transform:translateY(-1px)}
 .mcq-ch b{font:600 .98rem/1.3 var(--f-display);letter-spacing:-.01em}
@@ -155,24 +155,24 @@ html.rh .rh-hero.wide .row .btn{flex:1 1 0;min-width:11.5rem;height:3.1rem;justi
 .mcq-ch[aria-pressed="true"]{background:color-mix(in oklab, var(--app) 14%, var(--sheet));box-shadow:inset 0 0 0 2px var(--accent)}
 .mcq-ch[aria-pressed="true"] .tick{background:var(--accent-fill);box-shadow:none}.mcq-ch[aria-pressed="true"] .tick svg{opacity:1}
 .mcq-len{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-1);padding:4px;border-radius:var(--r-lg);background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule)}
-.mcq-len button{display:flex;flex-direction:column;align-items:center;gap:0;border:0;border-radius:var(--r-md);padding:8px 6px;cursor:pointer;font:inherit;color:var(--ink);background:none;transition:background-color var(--dur-1) var(--ease)}
+.mcq-len button{display:flex;flex-direction:column;align-items:center;gap:0;border:0;border-radius:var(--r-md);padding:8px 8px;cursor:pointer;font:inherit;color:var(--ink);background:none;transition:background-color var(--dur-1) var(--ease)}
 .mcq-len b{font:600 1.35rem/1.1 var(--f-display);letter-spacing:-.03em}
 .mcq-len small{color:var(--muted);font-size:.76rem}
 .mcq-len button[aria-checked="true"]{background:var(--accent-fill);color:#fff}.mcq-len button[aria-checked="true"] small{color:rgba(255,255,255,.85)}
 .mcq-go{min-height:52px;font-size:1.02rem}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3)}
-.fact{background:var(--card);box-shadow:var(--card-shadow);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:var(--sp-1)}
+.fact{background:var(--card);box-shadow:var(--card-shadow);border-radius:var(--r);padding:16px 16px;display:flex;flex-direction:column;gap:var(--sp-1)}
 .fact b{font-family:var(--f-display);font-weight:600;font-size:1.7rem;letter-spacing:-.03em;color:var(--accent)}
 .fact span{color:var(--muted);font-size:.93rem;line-height:1.45}
-.mq{display:flex;flex-direction:column;gap:var(--sp-3);background:var(--card);border-radius:var(--r);padding:16px 18px;box-shadow:var(--card-shadow);transition:box-shadow var(--dur-1) var(--ease)}
+.mq{display:flex;flex-direction:column;gap:var(--sp-3);background:var(--card);border-radius:var(--r);padding:16px 16px;box-shadow:var(--card-shadow);transition:box-shadow var(--dur-1) var(--ease)}
 .mq.done{box-shadow:inset 3px 0 0 var(--accent), var(--card-shadow)}
 .mq.ok{box-shadow:inset 3px 0 0 var(--good), var(--card-shadow)}.mq.no{box-shadow:inset 3px 0 0 var(--bad), var(--card-shadow)}
 .mq-top{display:flex;align-items:center;gap:var(--sp-3)}
-.mq-n{flex:none;min-width:30px;height:30px;padding:0 6px;border-radius:var(--r-pill);display:grid;place-items:center;font:600 .86rem var(--f-mono);color:var(--accent);background:var(--accent-soft)}
+.mq-n{flex:none;min-width:30px;height:30px;padding:0 8px;border-radius:var(--r-pill);display:grid;place-items:center;font:600 .86rem var(--f-mono);color:var(--accent);background:var(--accent-soft)}
 .mq-ch{font-size:.82rem;color:var(--muted);font-weight:600}
 .mq-q{font:600 1.04rem/1.45 var(--f-display);letter-spacing:-.01em}
 .opts{display:grid;gap:var(--sp-2)}
-.opt{display:flex;align-items:center;gap:var(--sp-3);text-align:left;border:0;border-radius:var(--r-md);padding:11px 14px;background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule);cursor:pointer;color:var(--ink);font:inherit;transition:background-color var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease)}
+.opt{display:flex;align-items:center;gap:var(--sp-3);text-align:left;border:0;border-radius:var(--r-md);padding:12px 16px;background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule);cursor:pointer;color:var(--ink);font:inherit;transition:background-color var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease)}
 .opt:hover:not(:disabled){background:var(--glass-hi)}
 .opt .key2{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-mono);font-size:.82rem;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--rule-strong)}
 .opt[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent);background:var(--accent-soft)}
@@ -190,7 +190,7 @@ html.rh .rh-hero.wide .row .btn{flex:1 1 0;min-width:11.5rem;height:3.1rem;justi
 .dom .bar{height:8px;background:var(--rule);border-radius:var(--r-pill);overflow:hidden}.dom .bar i{display:block;height:100%;background:var(--accent-fill);border-radius:var(--r-pill)}
 .dom b{text-align:right}
 /* one bar: the progress line fills it, the count sits at its start, Submit ends it */
-.mq-foot{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;align-items:center;gap:var(--sp-3);padding:8px 8px 8px 18px;border-radius:var(--r-pill);
+.mq-foot{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;align-items:center;gap:var(--sp-3);padding:8px 8px 8px 16px;border-radius:var(--r-pill);
   background:color-mix(in oklab, var(--room) 78%, transparent);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);
   box-shadow:inset 0 1px 0 var(--edge),0 0 0 1px var(--rule),0 12px 30px -16px rgba(0,0,0,.45)}
 .mq-foot .count{flex:1;min-width:0;display:flex;align-items:center;gap:var(--sp-3);font-size:.9rem;color:var(--muted);white-space:nowrap}
@@ -200,14 +200,14 @@ html.rh .rh-hero.wide .row .btn{flex:1 1 0;min-width:11.5rem;height:3.1rem;justi
 @media (min-width:601px){.mq-foot{padding-left:124px;padding-right:124px}}
 .mq-foot.exam-foot{justify-content:center}
 /* the exam's bar sits between the timer and Cookies (base.css margins), so its button is centred with equal padding */
-html.rh .mq-foot.exam-foot{padding:0 5px;justify-content:center}
+html.rh .mq-foot.exam-foot{padding:0 4px;justify-content:center}
 /* the title and the hand-in button stay on one line, the button at the right */
 .exam-top{flex-wrap:nowrap;align-items:center}
 .exam-top h2{min-width:0}
 .exam-top .btn{flex:none}
 @media (max-width:600px){.exam-top h2{font-size:1.45rem}}
 /* the exam timer: Ask AI's place and size, a glass pill */
-.exam-timer{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:45;display:inline-flex;align-items:center;gap:var(--sp-2);box-sizing:border-box;height:48.6px;min-height:0;padding:0 18px 0 14px;margin:0;line-height:1;border-radius:var(--r-pill);color:var(--ink);font-family:var(--f-display);font-weight:600;font-variant-numeric:tabular-nums}
+.exam-timer{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:45;display:inline-flex;align-items:center;gap:var(--sp-2);box-sizing:border-box;height:48.6px;min-height:0;padding:0 16px 0 16px;margin:0;line-height:1;border-radius:var(--r-pill);color:var(--ink);font-family:var(--f-display);font-weight:600;font-variant-numeric:tabular-nums}
 .exam-timer b{font-weight:600;font-size:.92rem;line-height:1;letter-spacing:0}
 .exam-timer svg{width:var(--ic-md);height:var(--ic-md);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .exam-timer.low{color:var(--bad)}
@@ -221,7 +221,7 @@ html.rh .mq-foot.exam-foot{padding:0 5px;justify-content:center}
 .confirm{display:flex;gap:var(--sp-2);align-items:center;flex-wrap:wrap;background:var(--bad-soft);border:1px solid var(--bad);border-radius:var(--r-md);padding:8px 12px}
 @media (max-width:820px){.mcq-start{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.dom{grid-template-columns:minmax(0,1fr) 4em}.dom .bar{grid-column:1 / -1;grid-row:2}}
 @media (max-width:820px){.sheet{padding:16px}}
-.cq{display:flex;flex-direction:column;gap:var(--sp-2);padding:14px 16px;border-radius:var(--r);background:var(--card);box-shadow:var(--card-shadow)}
+.cq{display:flex;flex-direction:column;gap:var(--sp-2);padding:16px 16px;border-radius:var(--r);background:var(--card);box-shadow:var(--card-shadow)}
 .cq.ok{box-shadow:inset 0 0 0 2px var(--good), var(--card-shadow)}.cq.no{box-shadow:inset 0 0 0 2px var(--bad), var(--card-shadow)}
 .cq-q{font-weight:600}
 .cq-res{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);align-items:baseline;font-size:.94rem}
@@ -229,7 +229,7 @@ html.rh .mq-foot.exam-foot{padding:0 5px;justify-content:center}
 /* the final exam: a timed paper in the format of the course's exam */
 .exam{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
 .exam-top{padding:var(--sp-2) 0}
-.exam-clock{font-family:var(--f-mono);font-size:1.05rem;font-weight:600;padding:6px 12px;border-radius:var(--r-md);background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule)}
+.exam-clock{font-family:var(--f-mono);font-size:1.05rem;font-weight:600;padding:8px 12px;border-radius:var(--r-md);background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule)}
 .exam-part{font-size:1.1rem;margin-top:var(--sp-2)}
 .exam-q{display:flex;flex-direction:column;gap:var(--sp-2)}
 .exam-q .cq-q{font-weight:600}
@@ -250,14 +250,14 @@ body:has(section.exam) .ask-fab,body:has(section.exam) .ask-panel{display:none!i
 .exam-stat b{font-family:var(--f-display);font-weight:600;font-size:1.5rem;letter-spacing:-.03em;color:var(--accent)}
 .exam-stat span{font-size:.82rem;color:var(--muted)}
 .exam-rules{gap:var(--sp-2);padding-left:0;list-style:none}
-.exam-rules li{position:relative;padding-left:22px}
+.exam-rules li{position:relative;padding-left:24px}
 .exam-rules li::before{content:none}
 .exam-past{gap:var(--sp-3)}
 .exam-past h3{font-size:1rem}
 .exam-field{display:inline-flex;align-items:center;gap:var(--sp-2);max-width:100%}
-.exam-in{width:12ch;max-width:100%;font:inherit;padding:8px 10px;border:0;border-radius:var(--r-md);background:var(--sheet);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule);font-variant-numeric:tabular-nums}
+.exam-in{width:12ch;max-width:100%;font:inherit;padding:8px 12px;border:0;border-radius:var(--r-md);background:var(--sheet);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule);font-variant-numeric:tabular-nums}
 .exam-in:focus-visible,.exam-area:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.exam-area{width:100%;box-sizing:border-box;font:inherit;line-height:1.5;padding:10px 12px;border:0;border-radius:var(--r-md);background:var(--sheet);color:var(--ink);resize:vertical;box-shadow:inset 0 0 0 1px var(--rule)}
+.exam-area{width:100%;box-sizing:border-box;font:inherit;line-height:1.5;padding:12px 12px;border:0;border-radius:var(--r-md);background:var(--sheet);color:var(--ink);resize:vertical;box-shadow:inset 0 0 0 1px var(--rule)}
 .exam-words{font-size:.85rem;text-align:right}
 .exam-t td,.exam-t th{white-space:nowrap}
 .exam-ideas{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:var(--sp-1)}
@@ -273,18 +273,18 @@ body:has(section.exam) .ask-fab,body:has(section.exam) .ask-panel{display:none!i
 .mcq-intro h1{font-size:clamp(2rem,4vw,2.9rem)}
 .mcq-intro p{font-size:.95rem;max-width:40ch}
 .mcq-set{gap:var(--sp-3)}
-.mcq-len button{padding:6px 6px}
+.mcq-len button{padding:8px 8px}
 .mcq-len b{font-size:.98rem}
 .mcq-go{min-height:46px}
 .exam-past{padding:var(--sp-3) var(--sp-4)}
 .exam-past h3{font-size:.9rem}
 .exam-past .past{display:flex;flex-wrap:wrap;gap:var(--sp-2);list-style:none;padding:0;margin:0}
-.exam-past .past li{display:flex;align-items:center;gap:var(--sp-2);padding:4px 6px 4px 12px;border-radius:var(--r-pill);background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule)}
+.exam-past .past li{display:flex;align-items:center;gap:var(--sp-2);padding:4px 8px 4px 12px;border-radius:var(--r-pill);background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule)}
 /* (9 December 2026) chapter choice: two columns of compact cards, titles wrap, so the starter fits the screen */
 .mcq-chs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
-.mcq-ch{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:var(--sp-2);padding:7px 10px}
+.mcq-ch{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:var(--sp-2);padding:8px 12px}
 .mcq-ch b{font-size:.86rem;line-height:1.25}
-.mcq-ch small{font-size:.72rem;white-space:nowrap;grid-column:auto}
+.mcq-ch small{font-size:.75rem;white-space:nowrap;grid-column:auto}
 .mcq-ch .tick{width:18px;height:18px}
 
 /* (10 December 2026) starters: a centred title, one centred glass card, the stats as one quiet line; a selection glides */
@@ -296,14 +296,14 @@ body:has(section.exam) .ask-fab,body:has(section.exam) .ask-panel{display:none!i
 .mcq-field{align-items:center;width:100%}
 .mcq-len,.mcq-chs{width:100%}
 .mcq-chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:var(--sp-2)}
-.mcq-ch{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:center;gap:var(--sp-2);padding:8px 10px;text-align:left}
+.mcq-ch{display:grid;grid-template-columns:18px minmax(0,1fr);align-items:center;gap:var(--sp-2);padding:8px 12px;text-align:left}
 .mcq-ch b{font-size:.84rem;line-height:1.25}
-.mcq-ch small{grid-column:2;font-size:.72rem;white-space:nowrap}
+.mcq-ch small{grid-column:2;font-size:.75rem;white-space:nowrap}
 .mcq-ch .tick{width:18px;height:18px}
 .mcq-len button,.mcq-len small,.mcq-ch{transition:background-color var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease),color var(--dur-2) var(--ease)}
 .mcq-go{width:100%}
 .mcq-intro .facts{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);margin:0;width:100%}
-.mcq-intro .fact{display:flex;align-items:baseline;gap:6px;background:none;box-shadow:none;padding:0}
+.mcq-intro .fact{display:flex;align-items:baseline;gap:8px;background:none;box-shadow:none;padding:0}
 .mcq-intro .fact b{font:600 .95rem/1 var(--f-display);color:var(--ink)}
 .mcq-intro .fact span{color:var(--muted);font-size:.8rem}
 .exam-stats{justify-content:center;gap:var(--sp-5)}
@@ -322,8 +322,8 @@ body:has(section.exam) .ask-fab,body:has(section.exam) .ask-panel{display:none!i
 /* (11 December 2026) past exams: as wide as the starter and centred; each row a pill whose Open button sits at an equal 4 px inset, so the two curves are concentric */
 .exam-past{width:min(880px,100%);margin:0 auto}
 .exam-past .past{flex-direction:column;flex-wrap:nowrap}
-.exam-past .past li{flex-wrap:nowrap;padding:4px 4px 4px 18px;border-radius:var(--r-pill)}
-.exam-past .past li .btn{border-radius:var(--r-pill);align-self:stretch;padding-inline:18px}
+.exam-past .past li{flex-wrap:nowrap;padding:4px 4px 4px 16px;border-radius:var(--r-pill)}
+.exam-past .past li .btn{border-radius:var(--r-pill);align-self:stretch;padding-inline:16px}
 /* (11 December 2026) starter stats: the number over its caption, like the exam stats */
 .mcq-intro .facts{gap:var(--sp-2) var(--sp-6)}
 .mcq-intro .fact{flex-direction:column;align-items:center;gap:2px}
@@ -333,33 +333,33 @@ body:has(section.exam) .ask-fab,body:has(section.exam) .ask-panel{display:none!i
 .mcq-start{padding:clamp(14px,2vw,22px);gap:var(--sp-3)}
 .mcq-intro h1{font-size:clamp(1.9rem,3.6vw,2.6rem)}
 .mcq-intro .facts{gap:var(--sp-1) var(--sp-5)}
-.mcq-intro .fact{flex-direction:row;align-items:baseline;gap:6px}
+.mcq-intro .fact{flex-direction:row;align-items:baseline;gap:8px}
 .mcq-intro .fact b{font:600 1rem/1.1 var(--f-display);letter-spacing:-.02em}
 .mcq-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3);width:100%;align-items:start}
 .mcq-chs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-1)}
-.mcq-ch{flex:none;grid-template-columns:16px minmax(0,1fr);padding:5px 8px;gap:6px;border-radius:var(--r-sm)}
+.mcq-ch{flex:none;grid-template-columns:16px minmax(0,1fr);padding:4px 8px;gap:8px;border-radius:var(--r-sm)}
 .mcq-ch b{font-size:.76rem;line-height:1.15}
 .mcq-ch .tick{width:16px;height:16px}
 .mcq-ch .tick svg{width:11px;height:11px}
-.mcq-len button{padding:5px 6px}
-.mcq-len small{font-size:.7rem}
+.mcq-len button{padding:4px 8px}
+.mcq-len small{font-size:.75rem}
 @media (max-width:820px){.mcq-chs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.mcq-row{grid-template-columns:minmax(0,1fr)}}
 /* Final exam intro: the same parts as Exercises (facts, a labelled pill group, big buttons) */
-.mcq-len>div{display:flex;flex-direction:column;align-items:center;gap:0;padding:5px 6px;border-radius:var(--r-md);color:var(--ink)}
+.mcq-len>div{display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 8px;border-radius:var(--r-md);color:var(--ink)}
 .mcq-rules{grid-template-columns:repeat(3,minmax(0,1fr))}
 .exam-intro .mcq-set .mcq-field{width:100%}
 .exam-intro .mcq-intro .facts{flex-wrap:nowrap;gap:var(--sp-2) var(--sp-5)}
 .exam-intro .fact{white-space:nowrap}
 @media (max-width:480px){.exam-intro .mcq-intro .facts{flex-wrap:wrap;gap:var(--sp-1) var(--sp-3)}}
 .exam-history{width:100%;display:flex;flex-direction:column;gap:var(--sp-2)}
-.exam-history summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:var(--sp-2);width:100%;box-sizing:border-box;min-height:46px;padding:0 18px;border-radius:var(--r-pill);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--rule);font:600 1.02rem var(--f-display);color:var(--ink)}
+.exam-history summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:var(--sp-2);width:100%;box-sizing:border-box;min-height:46px;padding:0 16px;border-radius:var(--r-pill);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--rule);font:600 1.02rem var(--f-display);color:var(--ink)}
 .exam-history summary::-webkit-details-marker{display:none}
 .exam-history summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform var(--dur-1) var(--ease)}
 .exam-history[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
 .exam-history .past{width:100%;max-height:calc(2 * 46px + var(--sp-1));overflow-y:auto;overscroll-behavior:contain;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-1);padding-right:2px}   /* no scrollbar-width here: it would replace the site's glass scrollbar (base.css) */
 .exam-history .past li{flex:none;display:flex;align-items:center;gap:var(--sp-2);min-height:46px;box-sizing:border-box;padding:4px 4px 4px 16px;border-radius:var(--r-pill);background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule)}
-.exam-history .past li .btn{border-radius:var(--r-pill);align-self:stretch;padding-inline:18px}
+.exam-history .past li .btn{border-radius:var(--r-pill);align-self:stretch;padding-inline:16px}
 
 /* Night: readable text on the cards (the dither behind is bright) */
 html.rh[data-mood="night"] .mcq-intro p,html.rh[data-mood="night"] .mcq-label{color:color-mix(in oklab, var(--ink) 78%, transparent)}

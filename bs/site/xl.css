@@ -82,7 +82,8 @@ html[data-mood="night"] .xl-c.tb-a{background:#2b3a55;color:#f0f0f0}html[data-mo
 .xl-pop{position:absolute;z-index:20;background:var(--x-pop);color:var(--x-ink);border:1px solid var(--x-line);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.25);padding:4px;min-width:180px;max-width:min(420px,calc(100% - 8px))}
 .xl-pop.menu{display:flex;flex-direction:column}
 .xl-mi{border:0;background:none;text-align:left;padding:6px 10px;border-radius:4px;cursor:pointer;white-space:nowrap;color:var(--x-ink)}
-.xl-mi:hover,.xl-mi:focus-visible{background:var(--x-hover);outline:none}
+.xl-mi:hover,.xl-mi:focus-visible{background:var(--x-hover)}
+.xl-mi:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
 .xl-pop.dlg{padding:12px;width:340px}
 .xl-dlg-t{font-weight:600;margin-bottom:8px}
 .xl-dlg-c{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
