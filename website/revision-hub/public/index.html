@@ -336,7 +336,7 @@ html.rh:not(:has(#down)) :is(.ask-fab,.cc-dot){height:var(--bar-h);min-height:0;
 /* foot of the course pages (RH.shell): between the floating Ask AI (left) and Cookies (right), at their bottom edge.
    The small text sits above the two pills (Legal information, Updates), centred; the pills keep their normal size.
    The bottom padding puts the block 16 px above the screen's bottom edge, level with the floating buttons. */
-:where(.rh) .rh-foot{display:flex;flex-direction:column;align-items:center;gap:1px;box-sizing:border-box;
+:where(.rh) .rh-foot{display:flex;flex-direction:column;align-items:center;gap:var(--sp-1);box-sizing:border-box;
   margin:auto 134px 0 134px;padding:36px 0 calc(env(safe-area-inset-bottom,0px) + 16px);color:var(--muted);text-align:center;font-size:.75rem;line-height:1.2}
 /* the page is at least one screen tall and the foot sits at its bottom edge, so the block lines up with the floating buttons */
 html.rh body:has(.rh-foot){min-height:100dvh;display:flex;flex-direction:column;padding-bottom:0}
@@ -344,20 +344,20 @@ html.rh body:has(.rh-foot)>#app{flex:1 0 auto}
 /* on a computer the course page's column is exactly the top bar's width (1060 px), whatever its content (13 December 2026) */
 html.rh main.wrap#app{width:100%;box-sizing:border-box}
 :where(.rh) .rh-foot .rh-foot-txt{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.7em;row-gap:0;min-width:0;font-size:.75rem;line-height:1;order:1;position:relative;top:1px}   /* under the pills: its bottom is level with Ask AI's and Cookies' bottom; the pills stay centred on their middle */
-:where(.rh) .rh-foot .rh-foot-txt.rh-copy{position:relative;top:0;order:1;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:calc(20rem + var(--sp-2));max-width:100%;min-height:24px;padding:var(--sp-1) var(--sp-3);border:0;border-radius:var(--r-pill);color:var(--ink);font-family:var(--f-display);font-weight:600;font-size:.75rem;letter-spacing:-.01em;line-height:1.1;white-space:nowrap;background-color:var(--glass)}   /* the copyright: a glass pill like Legal information and Updates, as wide as the two together (its own class, so a course page's .pill tag style does not catch it) */
+:where(.rh) .rh-foot .rh-foot-txt.rh-copy{position:relative;top:0;order:1;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:calc(20rem + var(--sp-2));max-width:100%;min-height:0;height:calc(var(--bar-h) - 26px - var(--sp-1));padding:0 var(--sp-3);border:0;border-radius:var(--r-pill);color:var(--ink);font-family:var(--f-display);font-weight:600;font-size:.75rem;letter-spacing:-.01em;line-height:1.1;white-space:nowrap;background-color:var(--glass)}   /* the copyright: a glass pill like Legal information and Updates, as wide as the two together (its own class, so a course page's .pill tag style does not catch it) */
 :where(.rh) .rh-foot p{margin:0}
 :where(.rh) .rh-foot .rh-foot-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:var(--sp-2)}
-:where(.rh) .rh-foot .pill{margin-top:0;min-height:calc(var(--bar-h) - 18px);padding:5px 12px 5px 10px;gap:var(--sp-2);font-size:.78rem}
+:where(.rh) .rh-foot .pill{margin-top:0;min-height:0;height:26px;padding:0 12px 0 10px;gap:var(--sp-2);font-size:.78rem}
 :where(.rh) .rh-foot .pill svg{width:var(--ic-sm);height:var(--ic-sm)}
 :where(.rh) .rh-foot .rh-foot-links .pill{width:10rem;justify-content:center;white-space:nowrap}   /* Legal information and Updates: the same size */
 /* phones: the buttons are round (48.6 px), so the row is narrower; Legal information and Updates sit side by side,
    the same size, the label wrapping onto two lines inside a 30 px pill */
 @media (max-width:600px){
   :where(.rh) .rh-foot{margin:auto calc(var(--bar-h) + var(--sp-2)) 0}
-  :where(.rh) .rh-foot .rh-foot-links{flex-wrap:nowrap;width:100%;gap:6px}
-  :where(.rh) .rh-foot .rh-foot-links .pill{width:auto;flex:1 1 0;min-width:0;padding:0 var(--sp-2);gap:var(--sp-1);font-size:.75rem;line-height:1.15;white-space:normal;text-align:center}
+  :where(.rh) .rh-foot .rh-foot-links{flex-wrap:nowrap;align-items:stretch;width:100%;gap:var(--sp-2)}   /* the whole foot (pills + copyright) is as tall as the round buttons: top on their top, bottom on their bottom (21 December 2026) */
+  :where(.rh) .rh-foot .rh-foot-links .pill{width:auto;flex:1 1 0;min-width:0;height:auto;min-height:26px;padding:2px 6px;gap:var(--sp-1);font-size:.75rem;line-height:1.05;white-space:normal;text-align:center}
   :where(.rh) .rh-foot .pill svg{width:12px;height:12px}
-  :where(.rh) .rh-foot .rh-foot-txt.rh-copy{width:100%;padding:var(--sp-1) var(--sp-2);font-size:.75rem;line-height:1.2;white-space:normal;text-align:center}
+  :where(.rh) .rh-foot .rh-foot-txt.rh-copy{width:100%;height:auto;min-height:calc(var(--bar-h) - 26px - var(--sp-1));padding:1px var(--sp-2);font-size:.75rem;line-height:1.1;white-space:normal;text-align:center}   /* wide enough: one line, exactly the buttons' height; a long French line may wrap and grow the foot a few px upward */
 }
 
 /* tiles and chips of the course sites (answer options, drill tiles, filter chips, case dots): the pills' iridescent
@@ -496,13 +496,30 @@ html.rh{-webkit-tap-highlight-color:transparent}
 /* UI-craft pass (21 December 2026): on phones the foot's pills, the top bar's pills and Reset progress can be pressed from 44 px
    (Apple HIG, WCAG 2.5.5); the top bar keeps its short-landscape size. */
 @media (max-width:700px){
-  :where(.rh) .rh-foot .pill{min-height:44px}
   :where(.rh) .progress .btn{position:relative}
   :where(.rh) .progress .btn::after{content:"";position:absolute;inset:-6px 0}
 }
-@media (max-width:700px) and (min-height:501px){:where(.rh) .rh-top .pill{min-height:44px}}
+/* the Back button on a phone is a true circle, concentric with the bar's rounded end (bar radius 24.3 - 4.3 inset = 20 = half of 40); it was an oval 36 x 44 */
+@media (max-width:560px) and (min-height:501px){:where(.rh) .rh-top .rh-back{box-sizing:border-box;width:40px;min-height:40px;padding:0;margin-left:-2px}}
+/* English at 381 px and up has room for the foot's labels on one line; French and the narrowest phones let them wrap and the foot grows a few px upward */
+@media (min-width:381px) and (max-width:600px){:where(html:not([lang="fr"]).rh) .rh-foot :is(.rh-foot-links .pill,.rh-copy){white-space:nowrap}}
+/* French on a phone: shorter foot labels (a hidden French twin, .ft-s) so they stay on one line and the foot is as tall as the round buttons; the bell and page icons go below 381 px */
+:where(.rh) .rh-foot .ft-s{display:none}
+@media (max-width:600px){
+  html[lang="fr"].rh .rh-foot .ft-s{display:inline}
+  html[lang="fr"].rh .rh-foot .rh-copy p.ft-s{display:block}
+  html[lang="fr"].rh .rh-foot .rh-copy p:not(.ft-s),html[lang="fr"].rh .rh-foot .rh-legal span:not(.ft-s){display:none}
+  html[lang="fr"].rh .rh-foot :is(.rh-foot-links .pill,.rh-copy){white-space:nowrap}
+  html[lang="fr"].rh .rh-foot .rh-copy{padding-inline:var(--sp-1)}
+}
+@media (max-width:380px){html[lang="fr"].rh .rh-foot .pill svg{display:none}}
 /* UI-craft pass (21 December 2026): body copy never ends on a lone word. */
 :where(.rh) :is(p,li,dd,blockquote){text-wrap:pretty}
+/* UI-craft pass 2 (21 December 2026): French tab names fit a 390 px bar (the 4 px that clipped Examen); touch tablets get the phones' 44 px pressable areas. */
+@media (min-width:381px) and (max-width:420px){html.rh .top .tabs{gap:2px}html.rh .top .tabs .tab{padding-inline:6px}}
+@media (pointer:coarse) and (min-width:701px) and (max-width:1100px){
+  :where(.rh) .seg[role="radiogroup"] button::after{inset:-8px -2px}
+}
 /* Cookie consent (base/cookies.js): one glass surface pinned to the bottom RIGHT that morphs between a bar (first visit), a panel and a round reopen dot.
    Sizes and radius are animated by cookies.js (WAAPI); this file holds the three resting shapes and their faces. The dot is the Ask AI bubble's height,
    radius and offset (mirrored: Ask AI is bottom left). Tokens only; nothing animates at rest. */
@@ -1023,9 +1040,9 @@ html:has(.cc[data-view="bar"]) .rh-foot{--cc-pad:var(--cc-room,0px)}   /* only t
     if (app && !document.querySelector('.rh-foot')) {
       const foot = document.createElement('footer');
       foot.className = 'rh-foot';
-      foot.innerHTML = '<div class="rh-foot-txt rh-copy lg"><p>© ' + new Date().getFullYear() + ' Zadig Colin. All rights reserved.</p></div>'
+      foot.innerHTML = '<div class="rh-foot-txt rh-copy lg"><p>© ' + new Date().getFullYear() + ' Zadig Colin. All rights reserved.</p><p class="ft-s" data-noi18n>© ' + new Date().getFullYear() + ' Zadig Colin. Droits réservés.</p></div>'
         + '<div class="rh-foot-links"><a class="pill lg rh-updates" href="./#patches"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9Z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span>Updates</span></a>'
-        + '<a class="pill lg rh-legal" href="./#legal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6C5.46957 2 4.96086 2.21072 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8M14 2C14.3166 1.99949 14.6301 2.06161 14.9225 2.18277C15.215 2.30394 15.4806 2.48176 15.704 2.706L19.292 6.294C19.5168 6.51751 19.6952 6.78335 19.8167 7.07616C19.9382 7.36898 20.0005 7.68297 20 8M14 2V7C14 7.26522 14.1054 7.51957 14.2929 7.70711C14.4804 7.89464 14.7348 8 15 8L20 8M10 9H8M16 13H8M16 17H8"/></svg><span>Legal information</span></a></div>';
+        + '<a class="pill lg rh-legal" href="./#legal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6C5.46957 2 4.96086 2.21072 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8M14 2C14.3166 1.99949 14.6301 2.06161 14.9225 2.18277C15.215 2.30394 15.4806 2.48176 15.704 2.706L19.292 6.294C19.5168 6.51751 19.6952 6.78335 19.8167 7.07616C19.9382 7.36898 20.0005 7.68297 20 8M14 2V7C14 7.26522 14.1054 7.51957 14.2929 7.70711C14.4804 7.89464 14.7348 8 15 8L20 8M10 9H8M16 13H8M16 17H8"/></svg><span>Legal information</span><span class="ft-s" data-noi18n>Infos légales</span></a></div>';
       app.after(foot);
     }
     // All courses and Legal information leave with the page transition
@@ -2257,6 +2274,12 @@ html.rh body :is(h1,h2){font-family:var(--f-head);font-weight:900;font-stretch:1
   .dot{position:relative}
   .dot::after{content:"";position:absolute;inset:-2px 0}
 }
+@media (pointer:coarse) and (min-width:701px) and (max-width:1100px){
+  :is(.back-main,.acct-link,.about-link)::after{content:"";position:absolute;inset:-6px -2px}
+  .arrow::after{content:"";position:absolute;inset:-2px}
+  .dot{position:relative}
+  .dot::after{content:"";position:absolute;inset:-2px 0}
+}
 
 </style>
 <style data-i18n>
@@ -2273,7 +2296,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="0834c6ddd62b" data-parts="core">
+<script data-i18n data-ver="dda078b27016" data-parts="core">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -2672,7 +2695,7 @@ html.i18n-wait body{visibility:hidden}
         <h3>Your Break meal, no queue</h3>
         <p>Book your 1 € meal deal online before 10:00, then tap your card at the Break.</p>
         <a class="pill lg irid svc-go" id="brkBook" href="https://allresto.moneweb.fr/external-auth/signin-saml2-customer" target="_blank" rel="noopener noreferrer"><span>Book my meal</span></a>
-        <p class="svc-hint">On the next page, press EDHEC - Connect.</p>
+        <p class="svc-hint">On the next page, press EDHEC&nbsp;- Connect.</p>
       </article>
       <div class="svc-facts" data-anim>
         <div class="svc-fact lg"><b>6–10 h</b><span>Same day, on school days</span></div>
@@ -2683,7 +2706,7 @@ html.i18n-wait body{visibility:hidden}
         <h3>How it works</h3>
         <ol class="svc-steps">
           <li><b>Press “Book my meal”</b><span>A sign-in page opens.</span></li>
-          <li><b>Press “EDHEC - Connect”</b><span>Not the e-mail box at the top.</span></li>
+          <li><b>Press “EDHEC&nbsp;- Connect”</b><span>Not the e-mail box at the top.</span></li>
           <li><b>Sign in</b><span>With your EDHEC e-mail and password.</span></li>
           <li><b>Book the Break, then pay</b><span>Pick the 1 € meal deal. It comes off your balance.</span></li>
           <li><b>Tap your card at the Break</b><span>Your meal is handed to you.</span></li>
@@ -2694,7 +2717,7 @@ html.i18n-wait body{visibility:hidden}
         <div class="svc-faq">
           <details><summary>“Book” shows nothing</summary><p>You can only book the same day, from 6:00 to 10:00.</p></details>
           <details><summary>How do I top up?</summary><p>Use “Recharger”, under your name.</p></details>
-          <details><summary>I can't sign in</summary><p>Press “EDHEC - Connect”, not the first box.</p></details>
+          <details><summary>I can't sign in</summary><p>Press “EDHEC&nbsp;- Connect”, not the first box.</p></details>
         </div>
       </article>
       <p class="official" data-anim>All-La-Catho runs the bookings and your balance. This site receives nothing and is not the EDHEC or Catho website.</p>
@@ -3541,6 +3564,7 @@ void main(){
   for (const it of svcItems) it.addEventListener('click', () => { showSvc(it.dataset.svc); svcShow(false); openView('services'); });
   addEventListener('pointerdown', e => { if (svcOpen && !svcMenu.contains(e.target) && !svcLink.contains(e.target)) svcShow(false); }, true);
   addEventListener('keydown', e => { if (e.key === 'Escape' && svcOpen) { svcShow(false); svcLink.focus(); } });
+  addEventListener('hashchange', () => { if (svcOpen) svcShow(false); });   // Account, Legal, Review & Contact: the menu does not stay over them
   addEventListener('resize', () => { if (svcOpen) svcPlace(); });
   if (window.ResizeObserver) new ResizeObserver(() => { if (svcOpen) svcPlace(); }).observe(document.querySelector('.hubbar'));
   if (window.ResizeObserver) new ResizeObserver(() => { if (svcOpen) svcPlace(); }).observe(document.querySelector('.topdock'));
@@ -3937,7 +3961,11 @@ void main(){
       });
       setTimeout(() => yes.focus({ preventScroll: true }), still ? 0 : 520);
     }
-    setTimeout(() => offer().catch(() => {}), 6000);
+    // one pop-up at a time (21 December 2026): the cookie choice comes first, and nothing else (a review dialog or card) may be up
+    let tries = 0;
+    const calm = () => { const c = document.querySelector('.cc'); return (!c || c.dataset.view === 'dot') && !document.querySelector('.fb-ask, .fb-ov'); };
+    const later = () => { if (asked()) return; if (!calm() && ++tries < 90) return void setTimeout(later, 4000); offer().catch(() => {}); };
+    setTimeout(later, 6000);
   })();
   // the admin's "Notify users" card: sends in batches until every subscriber has been pushed
   $('dashPushGo').addEventListener('click', async () => {
@@ -4413,7 +4441,7 @@ html.rh .fb-inline .fb-form textarea::placeholder{color:var(--muted)}
   const starsView = v => el('span', { class: 'fb-stars', role: 'img', 'aria-label': v == null ? 'No rating yet' : `${v} out of 5 stars` }, '★★★★★', el('i', { style: `width:${v == null ? 0 : v / 5 * 100}%`, 'aria-hidden': 'true' }, '★★★★★'));
   // the checkmark of a review posted from an account
   const tick = r => r.verified ? (() => { const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('class', 'fb-tick'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Posted on a verified account'); p.setAttribute('d', 'M5 12.5l4.5 4.5L19 7.5'); svg.append(p); const t = document.createElementNS(ns, 'title'); t.textContent = 'Posted on a verified account'; svg.prepend(t); return svg; })() : null;
-  const when = t => { const d = (Date.now() - t) / 864e5; return d < 1 ? 'today' : d < 2 ? 'yesterday' : d < 30 ? `${Math.floor(d)} days ago` : new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+  const when = t => { const d = (Date.now() - t) / 864e5; return d < 1 ? 'today' : d < 2 ? 'yesterday' : d < 30 ? `${Math.floor(d)} days ago` : new Date(t).toLocaleDateString(document.documentElement.lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
 
   /* ---------- data ---------- */
   let DATA = null; const subs = [];

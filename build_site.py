@@ -257,6 +257,24 @@ def build():
         "worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'",
         '',
     ]), encoding='utf-8', newline='\n')
+    # robots.txt, sitemap.xml and a real not-found page (21 December 2026): without a top-level 404.html, Cloudflare Pages treats the
+    # site as a single-page app and answers every unknown address with the home page and a 200
+    site_url = 'https://revision-hub.fr/'
+    (PUB / 'robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: ' + site_url + 'sitemap.xml\n', encoding='utf-8', newline='\n')
+    day = datetime.date.today().isoformat()
+    (PUB / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + ''.join(f'  <url><loc>{site_url}{u}</loc><lastmod>{day}</lastmod></url>\n' for u in ('', 'accounting', 'macro', 'polsci', 'spanish', 'word', 'excel'))
+        + '</urlset>\n', encoding='utf-8', newline='\n')
+    (PUB / '404.html').write_text('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
+        '<meta name="robots" content="noindex"><title>Page not found - Revision Hub</title>\n'
+        '<style>:root{color-scheme:light dark;--room:#e6e9f1;--ink:#10152a;--muted:#4f5873}@media (prefers-color-scheme:dark){:root{--room:#0a0d1a;--ink:#f1f3fb;--muted:#a3abc6}}'
+        'html,body{margin:0;min-height:100%;background:var(--room);color:var(--ink);font-family:system-ui,sans-serif}'
+        'main{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:16px;padding:32px;text-align:center}'
+        'h1{margin:0;font-size:clamp(1.6rem,6vw,2.4rem);letter-spacing:-.02em}p{margin:0;color:var(--muted)}'
+        'a{display:inline-flex;align-items:center;min-height:44px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--room);text-decoration:none;font-weight:600}'
+        'a:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}</style>\n</head>\n<body>\n'
+        '<main><h1>Page not found</h1><p>This address does not exist on Revision Hub.</p><a href="/">Back to Revision Hub</a></main>\n</body>\n</html>\n',
+        encoding='utf-8', newline='\n')
     functions()
     if I18N_ON:
         (PUB / 'i18n').mkdir(); dicts = []

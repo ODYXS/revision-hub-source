@@ -67,11 +67,11 @@ Skipped||Passée
 Done right||Faite correctement
 Not done as asked||Pas faite comme demandé
 best exercises||meilleur score aux exercices
-Erase your progress on this page?||Effacer votre progression sur cette page ?
+Erase your progress on this page?||Effacer ta progression sur cette page ?
 Erase it||Effacer
 The four domains of the exam, one chapter each, in plain words.||Les quatre domaines de l'examen, un chapitre chacun, en mots simples.
-Open practice: pick a kind of question and a topic, the right answer shows after each one, and you finish whenever you want.||Entraînement libre : choisissez un type de question et un thème, la bonne réponse s'affiche après chacune, et vous terminez quand vous voulez.
-Pick a kind of question and a topic, then start. The right answer shows after each one.||Choisissez un type de question et un thème, puis commencez. La bonne réponse s'affiche après chacune.
+Open practice: pick a kind of question and a topic, the right answer shows after each one, and you finish whenever you want.||Entraînement libre : choisis un type de question et un thème, la bonne réponse s'affiche après chacune, et tu termines quand tu veux.
+Pick a kind of question and a topic, then start. The right answer shows after each one.||Choisis un type de question et un thème, puis commence. La bonne réponse s'affiche après chacune.
 no timer||sans minuteur
 Topic||Thème
 Questions||Questions
@@ -91,8 +91,8 @@ Answers||Réponses
 out of 1000||sur 1000
 Time left||Temps restant
 The exercises and the exam need a computer||Les exercices et l'examen demandent un ordinateur
-They use a full software window with a ribbon and a keyboard, so they can't run on a phone. Learn works here; open Revision Hub on a laptop or desktop computer for the rest.||Ils utilisent une vraie fenêtre de logiciel avec un ruban et un clavier, donc ils ne fonctionnent pas sur un téléphone. Learn fonctionne ici ; ouvre Revision Hub sur un ordinateur pour le reste.
-Go to Learn||Aller à Learn
+They use a full software window with a ribbon and a keyboard, so they can't run on a phone. Learn works here; open Revision Hub on a laptop or desktop computer for the rest.||Ils utilisent une vraie fenêtre de logiciel avec un ruban et un clavier, donc ils ne fonctionnent pas sur un téléphone. Apprendre fonctionne ici ; ouvre Revision Hub sur un ordinateur pour le reste.
+Go to Learn||Aller à Apprendre
 Emulated in your browser: not the real Word, but it has everything the questions need.||Émulé dans ton navigateur : ce n'est pas le vrai Word, mais tout ce qu'il faut pour les questions y est.
 Emulated in your browser: not the real Excel, but it has everything the questions need.||Émulé dans ton navigateur : ce n'est pas le vrai Excel, mais tout ce qu'il faut pour les questions y est.
 Independent practice, not an official TOSA test.||Entraînement indépendant, pas un test TOSA officiel.

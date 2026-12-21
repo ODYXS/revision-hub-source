@@ -13,7 +13,7 @@
   const starsView = v => el('span', { class: 'fb-stars', role: 'img', 'aria-label': v == null ? 'No rating yet' : `${v} out of 5 stars` }, '★★★★★', el('i', { style: `width:${v == null ? 0 : v / 5 * 100}%`, 'aria-hidden': 'true' }, '★★★★★'));
   // the checkmark of a review posted from an account
   const tick = r => r.verified ? (() => { const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('class', 'fb-tick'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Posted on a verified account'); p.setAttribute('d', 'M5 12.5l4.5 4.5L19 7.5'); svg.append(p); const t = document.createElementNS(ns, 'title'); t.textContent = 'Posted on a verified account'; svg.prepend(t); return svg; })() : null;
-  const when = t => { const d = (Date.now() - t) / 864e5; return d < 1 ? 'today' : d < 2 ? 'yesterday' : d < 30 ? `${Math.floor(d)} days ago` : new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+  const when = t => { const d = (Date.now() - t) / 864e5; return d < 1 ? 'today' : d < 2 ? 'yesterday' : d < 30 ? `${Math.floor(d)} days ago` : new Date(t).toLocaleDateString(document.documentElement.lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
 
   /* ---------- data ---------- */
   let DATA = null; const subs = [];

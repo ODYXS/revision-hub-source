@@ -565,7 +565,7 @@ Small tools for your days at EDHEC.||De petits outils pour tes journées à l'ED
 Your Break meal, no queue||Ton repas au Break, sans la queue
 The Break's click and collect: book and pay your 1 € meal deal in the morning, between 6 and 10, then at the Break, downstairs at EDHEC, tap your card and your meal is handed to you. No long queue.||Le click and collect du Break : tu réserves et tu paies ta formule à 1 € le matin, entre 6 h et 10 h, puis au Break, en bas de l'EDHEC, tu bipes ta carte et on te donne ton repas en main propre. Sans la grande file.
 Book my meal||Réserver mon repas
-On the All-La-Catho page, press EDHEC - Connect, then your EDHEC e-mail and password.||Sur la page All-La-Catho, appuie sur EDHEC - Connect, puis ton mail EDHEC et ton mot de passe.
+On the All-La-Catho page, press EDHEC - Connect, then your EDHEC e-mail and password.||Sur la page All-La-Catho, appuie sur EDHEC - Connect, puis ton mail EDHEC et ton mot de passe.
 Open now: book before 10:00 ({left} left).||Ouvert en ce moment : réserve avant 10 h (encore {left}).
 Closed for now: it opens today at 6:00.||Fermé pour l'instant : ça ouvre aujourd'hui à 6 h.
 Closed for today: it opens again tomorrow at 6:00.||Fermé pour aujourd'hui : ça rouvre demain à 6 h.
@@ -577,8 +577,8 @@ You skip the long queue: far fewer students use the click and collect, so its qu
 How it works||Comment ça marche
 Open the booking page||Ouvre la page de réservation
 The button opens an All-La-Catho sign-in page.||Le bouton ouvre une page de connexion All-La-Catho.
-Press “EDHEC - Connect”||Appuie sur « EDHEC - Connect »
-Under “or sign in with”, not the e-mail box at the top.||Sous « ou connectez-vous avec », pas la case e-mail du haut.
+Press “EDHEC - Connect”||Appuie sur « EDHEC - Connect »
+Under “or sign in with”, not the e-mail box at the top.||Sous « ou connecte-toi avec », pas la case e-mail du haut.
 Sign in as for your EDHEC mail||Connecte-toi comme pour ta messagerie EDHEC
 Your EDHEC e-mail address, then your password, on the school's Microsoft page.||Ton adresse e-mail EDHEC, puis ton mot de passe, sur la page Microsoft de l'école.
 Book the Break||Réserve le Break
@@ -593,7 +593,7 @@ Bookings are open the same day only, between 6 and 10 a.m. Outside these hours, 
 How do I top up?||Comment recharger ?
 Once signed in, your balance is under your name, with a “Recharger” (top up) button.||Une fois connecté, ton solde est sous ton nom, avec un bouton « Recharger ».
 I can't sign in||Je n'arrive pas à me connecter
-Press “EDHEC - Connect” rather than typing your e-mail in the first box, then use the same e-mail and password as for your EDHEC mail.||Appuie sur « EDHEC - Connect » plutôt que de taper ton mail dans la première case, puis mets le même mail et le même mot de passe que pour ta messagerie EDHEC.
+Press “EDHEC - Connect” rather than typing your e-mail in the first box, then use the same e-mail and password as for your EDHEC mail.||Appuie sur « EDHEC - Connect » plutôt que de taper ton mail dans la première case, puis mets le même mail et le même mot de passe que pour ta messagerie EDHEC.
 All-La-Catho and its booking site run the bookings and your balance. This site only takes you there and receives nothing from it. It is not the EDHEC or Catho website.||All-La-Catho et son site de réservation gèrent les réservations et ton solde. Ce site t'y emmène seulement et n'en reçoit rien. Ce n'est pas le site de l'EDHEC ni de Catho.
 Find a free room on campus. Coming soon.||Trouve une salle libre sur le campus. Bientôt disponible.
 Break (Services)||Break (Services)
@@ -642,7 +642,7 @@ When you send the form, the school sees your name and e-mail address (Microsoft 
 Break and Room (Services)||Break et Room (Services)
 These pages only open the booking site of All-La-Catho (Break) or the school's booking form (Room) in a new tab. Your e-mail, password, balance and what you type there stay on their sites: the hub never sees them and keeps nothing about your booking.||Ces pages ouvrent seulement le site de réservation d'All-La-Catho (Break) ou le formulaire de réservation de l'école (Room) dans un nouvel onglet. Ton e-mail, ton mot de passe, ton solde et ce que tu y écris restent sur leurs sites : le hub ne les voit jamais et ne garde rien de ta réservation.
 Book your 1 € meal deal online before 10:00, then tap your card at the Break.||Réserve ta formule à 1 € en ligne avant 10 h, puis bipe ta carte au Break.
-On the next page, press EDHEC - Connect.||Sur la page suivante, appuie sur EDHEC - Connect.
+On the next page, press EDHEC - Connect.||Sur la page suivante, appuie sur EDHEC - Connect.
 Only the Break has click and collect||Seul le Break a le click and collect
 Press “Book my meal”||Appuie sur « Réserver mon repas »
 A sign-in page opens.||Une page de connexion s'ouvre.
@@ -655,7 +655,7 @@ Tap your card at the Break||Bipe ta carte au Break
 Your meal is handed to you.||On te donne ton repas.
 You can only book the same day, from 6:00 to 10:00.||On ne réserve que le jour même, de 6 h à 10 h.
 Use “Recharger”, under your name.||Utilise « Recharger », sous ton nom.
-Press “EDHEC - Connect”, not the first box.||Appuie sur « EDHEC - Connect », pas sur la première case.
+Press “EDHEC - Connect”, not the first box.||Appuie sur « EDHEC - Connect », pas sur la première case.
 All-La-Catho runs the bookings and your balance. This site receives nothing and is not the EDHEC or Catho website.||All-La-Catho gère les réservations et ton solde. Ce site ne reçoit rien et n'est pas le site de l'EDHEC ni de Catho.
 The school's booking form, in one click.||Le formulaire de réservation de l'école, en un clic.
 Sign in with your EDHEC account.||Connecte-toi avec ton compte EDHEC.
@@ -668,5 +668,5 @@ The school sees your name and e-mail when you send the form. This site receives 
 Services and a new look||Services et nouveau look
 Services: Break and Room||Services : Break et Room
 Every course has a new design||Chaque cours a un nouveau design
-A new Spanish course: Learn, Exercises and a timed exam||Un nouveau cours d'espagnol : Learn, Exercices et un examen chronométré
+A new Spanish course: Learn, Exercises and a timed exam||Un nouveau cours d'espagnol : Apprendre, Exercices et un examen chronométré
 Top bar and exam pages fit small phones||La barre du haut et les pages d'examen s'adaptent aux petits téléphones

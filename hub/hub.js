@@ -664,6 +664,7 @@ void main(){
   for (const it of svcItems) it.addEventListener('click', () => { showSvc(it.dataset.svc); svcShow(false); openView('services'); });
   addEventListener('pointerdown', e => { if (svcOpen && !svcMenu.contains(e.target) && !svcLink.contains(e.target)) svcShow(false); }, true);
   addEventListener('keydown', e => { if (e.key === 'Escape' && svcOpen) { svcShow(false); svcLink.focus(); } });
+  addEventListener('hashchange', () => { if (svcOpen) svcShow(false); });   // Account, Legal, Review & Contact: the menu does not stay over them
   addEventListener('resize', () => { if (svcOpen) svcPlace(); });
   if (window.ResizeObserver) new ResizeObserver(() => { if (svcOpen) svcPlace(); }).observe(document.querySelector('.hubbar'));
   if (window.ResizeObserver) new ResizeObserver(() => { if (svcOpen) svcPlace(); }).observe(document.querySelector('.topdock'));
@@ -1060,7 +1061,11 @@ void main(){
       });
       setTimeout(() => yes.focus({ preventScroll: true }), still ? 0 : 520);
     }
-    setTimeout(() => offer().catch(() => {}), 6000);
+    // one pop-up at a time (21 December 2026): the cookie choice comes first, and nothing else (a review dialog or card) may be up
+    let tries = 0;
+    const calm = () => { const c = document.querySelector('.cc'); return (!c || c.dataset.view === 'dot') && !document.querySelector('.fb-ask, .fb-ov'); };
+    const later = () => { if (asked()) return; if (!calm() && ++tries < 90) return void setTimeout(later, 4000); offer().catch(() => {}); };
+    setTimeout(later, 6000);
   })();
   // the admin's "Notify users" card: sends in batches until every subscriber has been pushed
   $('dashPushGo').addEventListener('click', async () => {

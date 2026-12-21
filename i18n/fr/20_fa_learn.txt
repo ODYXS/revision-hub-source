@@ -189,7 +189,7 @@ Principal||Capital emprunté
 Interest||Intérêts
 Rate %||Taux %
 Loan instalment||Échéance d'emprunt
-Part||Part
+Part||Partie
 
 # --- profit and income tax ---
 Profit and income tax||Résultat et impôt sur les sociétés
