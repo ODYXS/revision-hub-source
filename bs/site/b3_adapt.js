@@ -17,7 +17,7 @@ const ADAPT = (() => {
   function start(mode, seed = Date.now() % 1e9) { return { mode, seed, ids: [], ans: [], est: 450, t0: Date.now(), done: false }; }
   function next(run, bank) {
     const f = run.opt || {};   // Exercises: a topic (dom 0-3) and/or a kind of question (mcq, zone, task) chosen on the start page
-    if (f.dom != null || f.type) bank = bank.filter(q => (f.dom == null || q.dom === f.dom) && (!f.type || q.type === f.type));
+    if (f.dom != null || f.type || f.ids) bank = bank.filter(q => (f.dom == null || q.dom === f.dom) && (!f.type || q.type === f.type) && (!f.ids || f.ids.includes(q.id)));
     const i = run.ids.length, open = run.mode === 'mcq'; if (!open && i >= N) return null;
     const used = new Set(open ? run.ids.slice(i - i % bank.length) : run.ids), rand = rng(run.seed + i * 7919);
     const dom = f.dom != null ? f.dom : (i + run.seed) % 4;

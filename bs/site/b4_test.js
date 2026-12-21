@@ -34,6 +34,9 @@ const TEST = (() => {
   function view(mode, X) {
     const { h, S, save, A } = X;
     S.runs = S.runs || {}; S.last = S.last || {};
+    // Weak spots: a question missed in Exercises is kept (n = 0) and leaves the list after two right answers in a row
+    const weakIds = () => Object.keys(S.weak || {}).filter(id => qById(id));
+    const weakNote = (id, ok) => { const w = S.weak || (S.weak = {}); if (!ok) w[id] = { n: 0 }; else if (w[id] && ++w[id].n >= 2) delete w[id]; };
     const sec = h('section', { class: 'tosa' });
     let timer = 0, handle = null;
     const stop = () => { clearInterval(timer); if (handle) { handle.destroy(); handle = null; } };
@@ -65,16 +68,19 @@ const TEST = (() => {
         notes);
       // Exercises: open practice, a kind of question and a topic chosen here, then start
       const o = S.exOpt = Object.assign({ type: 'all', dom: 'all' }, S.exOpt);
-      const kindBtns = KINDS.map(([id, t, hint]) => h('button', { type: 'button', role: 'radio', 'aria-checked': String(o.type === id), onclick: () => { o.type = id; save(); paint(); } }, h('b', { text: t }), h('small', { text: hint })));
+      const wn = weakIds().length;
+      if (o.type === 'weak' && !wn) o.type = 'all';   // nothing left to review
+      const kinds = KINDS.concat([['weak', 'Weak spots', wn ? `${wn} to review` : 'none yet']]);
+      const kindBtns = kinds.map(([id, t, hint]) => h('button', { type: 'button', role: 'radio', disabled: id === 'weak' && !wn ? true : null, 'aria-checked': String(o.type === id), onclick: () => { o.type = id; save(); paint(); } }, h('b', { text: t }), h('small', { text: hint })));
       const topBtns = ['all', 0, 1, 2, 3].map(d => h('button', { type: 'button', role: 'radio', 'aria-checked': String(o.dom === d), onclick: () => { o.dom = d; save(); paint(); } }, h('b', { text: d === 'all' ? 'All' : topics()[d] })));
-      const paint = () => { kindBtns.forEach((b, k) => b.setAttribute('aria-checked', String(KINDS[k][0] === o.type))); topBtns.forEach((b, k) => b.setAttribute('aria-checked', String(['all', 0, 1, 2, 3][k] === o.dom))); };
+      const paint = () => { kindBtns.forEach((b, k) => b.setAttribute('aria-checked', String(kinds[k][0] === o.type))); topBtns.forEach((b, k) => b.setAttribute('aria-checked', String(['all', 0, 1, 2, 3][k] === o.dom))); };
       return h('div', { class: 'stack' },
         h('div', { class: 'mcq-start', id: 'hero' },
           h('div', { class: 'mcq-intro' }, h('h1', { text: 'Exercises' }),
             h('p', { text: 'Pick a kind of question and a topic, then start. The right answer shows after each one.' }),
             h('div', { class: 'facts' }, fact('—', 'no timer'), fact('∞', 'questions'), best != null ? fact(`${best} / 1000`, 'best score') : null)),
           h('div', { class: 'mcq-set' },
-            h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Type' }), h('div', { class: 'mcq-len', role: 'radiogroup', 'aria-label': 'Type' }, kindBtns)),
+            h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Type' }), h('div', { class: 'mcq-len five mcq-type', role: 'radiogroup', 'aria-label': 'Type' }, kindBtns)),
             h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Topic' }), h('div', { class: 'mcq-len five', role: 'radiogroup', 'aria-label': 'Topic' }, topBtns)),
             h('button', { class: 'btn primary mcq-go', type: 'button', onclick: begin }, 'Start the exercises'),
             corrections)),
@@ -82,7 +88,10 @@ const TEST = (() => {
     }
     function begin() {
       S.runs[mode] = ADAPT.start(mode); S.runs[mode].picks = []; S.runs[mode].cur = null;
-      if (!exam) { const o = S.exOpt || {}; S.runs[mode].opt = { dom: typeof o.dom === 'number' ? o.dom : null, type: o.type && o.type !== 'all' ? o.type : null }; }
+      if (!exam) {
+        const o = S.exOpt || {}, weak = o.type === 'weak' && weakIds().length > 0;
+        S.runs[mode].opt = weak ? { dom: null, type: null, ids: weakIds(), weak: true } : { dom: typeof o.dom === 'number' ? o.dom : null, type: o.type && o.type !== 'all' && o.type !== 'weak' ? o.type : null };
+      }
       save(); questionScreen();
     }
 
@@ -122,7 +131,9 @@ const TEST = (() => {
           else if (q.type === 'zone') { pick = choice; ok = [].concat(q.cmd).includes(choice); }
           else { validate.disabled = true; if (handle.ready) await handle.ready; await handle.commit(); const res = EMU.check(handle.model(), q.checks); ok = res.ok; pick = ok ? 'done' : 'not done'; }
         }
-        ADAPT.answer(r, q, ok); r.picks.push(pick); r.cur = null; save();
+        ADAPT.answer(r, q, ok); r.picks.push(pick); r.cur = null;
+        if (!exam && !skipped) weakNote(q.id, ok);
+        save();
         if (!exam) feedback(ok, pick);
         else if (r.ids.length >= ADAPT.N) end(); else questionScreen();
       }
@@ -167,10 +178,11 @@ const TEST = (() => {
       const r = run(); if (!r) return show(startScreen());
       ADAPT.finish(r); const res = ADAPT.score(r, BANK);
       const rec = Object.assign(res, { mode, ids: r.ids, ans: r.ans, picks: r.picks, used: Math.min(HOUR, Date.now() - r.t0), date: Date.now() });
-      S.last[mode] = rec; if (exam) S.examBest = Math.max(S.examBest || 0, res.score); else S.mcqBest = Math.max(S.mcqBest || 0, res.score);
+      const weakRun = !exam && r.opt && r.opt.weak;   // a weak-spots run does not count in the best score or the dashboard
+      if (!weakRun) { S.last[mode] = rec; if (exam) S.examBest = Math.max(S.examBest || 0, res.score); else S.mcqBest = Math.max(S.mcqBest || 0, res.score); }
       if (exam) S.hist = (S.hist || []).concat({ date: Date.now(), score: res.score, level: res.level }).slice(-30);
       S.runs[mode] = null; save(); show(resultScreen(rec));
-      if (!window.RH || !RH.progress) return;   // for the account dashboard: the MCQ's score is its right answers out of the ones answered
+      if (weakRun || !window.RH || !RH.progress) return;   // for the account dashboard: the MCQ's score is its right answers out of the ones answered
       RH.progress.record(exam ? { course: APP, mode, score: res.score, max: 1000, level: res.level, dur: rec.used } : { course: APP, mode, score: res.right, max: res.asked, level: res.level, dur: rec.used });   // for the account dashboard
     }
     function resultScreen(rec, old) {

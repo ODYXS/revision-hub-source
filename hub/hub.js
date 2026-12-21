@@ -12,6 +12,12 @@
     { id: 'macro', course: 'Macroeconomics', color: '#d99a1e', href: 'macro.html' },
     { id: 'spa', course: 'Spanish', color: '#e0552b', href: 'spanish.html' },
   ];
+  // how far a course is, in percent: the ticks of its Learn sections, kept by the course page in its own saved object (a course with no ticks yet reads 0, so every card shows its ring)
+  const PROG_KEY = { pol: ['pol-lab-v1'], macro: ['macro-lab-v1'], fa: ['it4u-ledger-lab-v1'], spa: ['spa-lab-v1'], bs: ['bs-word-v1', 'bs-excel-v1'] };   // Business Software is two pages (Word, Excel): its card shows their average
+  const progOf = id => {
+    const one = key => { try { const o = JSON.parse(localStorage.getItem(key) || 'null'); return o ? Math.max(0, Math.min(100, Math.round(o.pct || 0))) : 0; } catch (e) { return 0; } };
+    const keys = PROG_KEY[id] || []; return keys.length ? Math.round(keys.reduce((s, k) => s + one(k), 0) / keys.length) : 0;
+  };
   // the cards are painted, out of reach of the page translation: they ask for the visitor's language (i18n/i18n.js)
   const shown = s => window.uiT ? window.uiT(s) : s;
   const MOODS = {
@@ -122,7 +128,7 @@
     plainFont(c); return fs;
   }
   // the same glass pill the HTML button draws, so a card looks identical whether it is in the middle or on a wall
-  function drawPill(c, x, y, w, h, label, md, open) {
+  function drawPill(c, x, y, w, h, label, md, open, ring) {
     const r = h / 2, day = md.day;
     rr(c, x, y, w, h, r);
     c.fillStyle = `rgba(255,255,255,${day ? (open ? 0.55 : 0.32) : (open ? 0.12 : 0.06)})`; c.fill();
@@ -138,9 +144,21 @@
     if ('letterSpacing' in c) c.letterSpacing = '-0.16px';
     c.font = '600 16px "Familjen Grotesk"'; c.fillStyle = open ? md.ink : md.muted;
     const tw = c.measureText(label).width;   // a long label ("Not available at the moment") shrinks to fit a narrow card
-    if (tw > w - 28) c.font = `600 ${Math.floor(16 * (w - 28) / tw)}px "Familjen Grotesk"`;
+    const room = w - 28 - (ring ? 2 * h : 0);   // a progress ring sits at the right end: the centred label leaves room for it
+    if (tw > room) c.font = `600 ${Math.floor(16 * room / tw)}px "Familjen Grotesk"`;
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(label, x + w / 2, y + h / 2 + 1);
     plainFont(c);
+    if (ring) {   // the course's progress: a ring in the pill's right end, concentric with it and 4 px in; the percentage in its middle
+      const lw = 4, R = h / 2 - 4 - lw / 2, cx = x + w - h / 2, cy = y + h / 2, a0 = -Math.PI / 2;
+      c.lineWidth = lw; c.lineCap = 'round';
+      c.strokeStyle = day ? hexA(md.ink, 0.14) : 'rgba(255,255,255,.2)'; c.beginPath(); c.arc(cx, cy, R, 0, 2 * Math.PI); c.stroke();
+      if (ring.pc > 0) { c.strokeStyle = css(day ? mix(ring.color, md.ink, 0.45) : mix(ring.color, '#ffffff', 0.72)); c.beginPath(); c.arc(cx, cy, R, a0, a0 + 2 * Math.PI * ring.pc / 100); c.stroke(); }
+      c.lineCap = 'butt';
+      c.font = '600 12px "Familjen Grotesk"';
+      const txt = c.measureText(ring.pc + '%').width > 2 * R - lw - 4 ? String(ring.pc) : ring.pc + '%';   // 100% does not fit at 12 px: the sign goes
+      c.fillStyle = md.ink; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, cx, cy + 1);
+      plainFont(c);
+    }
   }
   function drawCard(c, k, w, h, fs, md, bp) {
     const day = md.day, ext = PAD * 0.8;
@@ -160,7 +178,8 @@
     c.textAlign = 'center'; c.textBaseline = 'top'; c.fillStyle = md.ink;
     for (const l of lines) { c.fillText(l, w / 2, y); y += lh; }
     plainFont(c);
-    drawPill(c, bp, h - bp - BTN_H, w - 2 * bp, BTN_H, shown(k.href ? 'Enter course' : k.soon), md, !!k.href);
+    const pc = k.href ? progOf(k.id) : null;   // a course with ticks shows its progress as a ring in the button
+    drawPill(c, bp, h - bp - BTN_H, w - 2 * bp, BTN_H, shown(k.href ? 'Enter course' : k.soon), md, !!k.href, pc != null ? { pc, color: k.color } : null);
     c.textAlign = 'left';
   }
 
@@ -405,7 +424,15 @@ void main(){
         };
       }
       else { b = document.createElement('button'); b.type = 'button'; b.className = 'pill lg'; b.disabled = true; b.textContent = k.soon; b.setAttribute('aria-label', k.course + ', ' + k.soon.toLowerCase()); }
-      card.append(h, b); card.dataset.i = i; return card;
+      const pc = k.href ? progOf(k.id) : null;
+      if (pc != null) {   // the progress ring, in the button's right end (as on the painted cards)
+        const ring = document.createElement('span'); ring.className = 'prg'; ring.style.setProperty('--rc', k.color); ring.setAttribute('role', 'img'); ring.setAttribute('aria-label', shown('Your progress') + ': ' + pc + '%');
+        ring.innerHTML = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle class="pt" cx="20" cy="20" r="18"/><circle class="pf" cx="20" cy="20" r="18" pathLength="100"/></svg><b></b>';
+        ring.lastChild.textContent = pc >= 100 ? '100' : pc + '%'; const pf = ring.querySelector('.pf'); pf.style.strokeDasharray = pc + ' 100'; if (!pc) pf.style.opacity = '0';
+        b.append(ring);
+      }
+      card.append(h, b);
+      card.dataset.i = i; return card;
     }));
     requestAnimationFrame(() => flatRow.children[active] && flatRow.children[active].scrollIntoView({ inline: 'center', block: 'nearest' }));
     let st = 0;

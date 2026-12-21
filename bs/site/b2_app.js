@@ -41,9 +41,10 @@ document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () =>
 addEventListener('hashchange', render);
 
 /* ================= OVERVIEW ================= */
-const fresh = () => ({ examBest: null, mcqBest: null, cases: {}, runs: {}, last: {}, hist: [], chap: null, exOpt: null });
+const fresh = () => ({ examBest: null, mcqBest: null, cases: {}, runs: {}, last: {}, hist: [], chap: null, exOpt: null, done: {}, pct: 0, weak: {} });
 VIEWS.home = function () {
   const stat = (v, l) => h('span', null, h('b', { text: v }), ' ' + l);
+  const prog = RH.learn.stats(S, LEARN[APP]);
   let box = null;
   const reset = h('button', { class: 'btn small ghost', type: 'button', onclick: () => {
     if (box) return;
@@ -56,7 +57,8 @@ VIEWS.home = function () {
   return h('section', null,
     h('div', { class: 'rh-hero wide stack', id: 'hero' },
       h('h1', { text: A.name }),
-      h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => go('learn') }, 'Start learning'),
+      h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { if (prog.pct > 0) { S.chap = prog.next ? prog.next.chap : LEARN[APP][0].id; RH.learn.jump(prog.next ? prog.next.at : null); save(); } go('learn'); } },
+          prog.pct > 0 ? `Continue learning · ${prog.pct}%` : 'Start learning'),
         h('button', { class: 'btn', type: 'button', onclick: () => go('exercises') }, 'Exercises'))),
     h('div', { class: 'progress' },
       S.examBest != null ? stat(`${S.examBest} / 1000`, `best exam (${ADAPT.levelOf(S.examBest)})`) : null,
@@ -150,14 +152,14 @@ VIEWS.learn = function () {
     h('div', { class: 'dock lg chapdock' },
       h('button', { class: 'chaparrow chapprev', type: 'button', 'aria-label': 'Previous chapter', onclick: () => slide(-1, '.chapprev') }, ARROW('M15 5l-7 7 7 7')),
       h('button', { class: 'chaparrow chapnext', type: 'button', 'aria-label': 'Next chapter', onclick: () => slide(1, '.chapnext') }, ARROW('M9 5l7 7-7 7'))));
-  const sec = s => h('article', { class: 'sheet lsec' }, h('h3', { 'data-noi18n': '', text: L(s.t) }), s.b.map(block));
-  return h('section', null,
+  const sec = (s, k) => RH.learn.decorate(h('article', { class: 'sheet lsec' }, h('h3', { 'data-noi18n': '', text: L(s.t) }), s.b.map(block)), S, save, CHAPTERS, c, k, L(s.t));
+  return RH.learn.land(h('section', null,
     nav,
     h('div', { class: 'sheet stack lhead' }, h('h2', { 'data-noi18n': '', text: L(c.title) }), h('p', { class: 'muted', 'data-noi18n': '', text: L(c.key) })),
     c.sections.map(sec),
     h('div', { class: 'row center lnav' },
       h('button', { class: 'btn' + (at < N - 1 ? '' : ' primary'), type: 'button', onclick: () => go('exercises') }, 'Exercises'),
-      at < N - 1 ? h('button', { class: 'btn primary', type: 'button', onclick: () => { S.chap = CHAPTERS[at + 1].id; save(); render(); } }, 'Next chapter') : null));
+      at < N - 1 ? h('button', { class: 'btn primary', type: 'button', onclick: () => { S.chap = CHAPTERS[at + 1].id; save(); render(); } }, 'Next chapter') : null)));
 };
 
 /* ================= EXERCISES and EXAM: the full TOSA format, open practice or in 1 hour (b4_test.js) ================= */

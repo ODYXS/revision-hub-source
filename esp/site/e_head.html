@@ -149,6 +149,8 @@ html.rh[data-mood="night"] .mcq-ch[aria-pressed="true"],html.rh[data-mood="night
 .mcq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-1);width:100%}
 .mcq-len{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-1);padding:4px;border-radius:var(--r-lg);background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule);width:100%}
 .mcq-len.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mcq-len.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:600px){.mcq-len.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mcq-len button,.mcq-len>div{display:flex;flex-direction:column;align-items:center;gap:0;border:0;border-radius:var(--r-md);padding:4px 8px;cursor:pointer;font:inherit;color:var(--ink);background:none;transition:background-color var(--dur-2) var(--ease),color var(--dur-2) var(--ease)}
 .mcq-len>div{cursor:default}
 .mcq-len b{font:600 .98rem/1.1 var(--f-display);letter-spacing:-.03em}
@@ -213,8 +215,6 @@ html.rh .mq-foot.exam-foot{padding:0 4px;justify-content:center}
 .exam-timer svg{width:var(--ic-md);height:var(--ic-md);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .exam-timer.low{color:var(--bad)}
 body:has(.exam-timer) .ask-fab,body:has(.exam-timer) .ask-panel{display:none!important}   /* in the exam the time sits where Ask AI sits */
-/* the small glowing line the shell draws under the open tab (Overview, Learn, Exercises, Exam) is not used on this course; the open tab shows by its ink */
-.tabs .dock-bubble{display:none}
 .exam-timer .mn,.exam-timer .xt-ring{display:none}
 @media (max-width:600px){.exam-timer{width:48.6px;padding:0;justify-content:center}.exam-timer .hm,.exam-timer .sec,.exam-timer>svg:not(.xt-ring){display:none}.exam-timer .mn{display:inline}.exam-timer b{font-size:.8rem}
   .exam-timer .xt-ring{display:block;position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}

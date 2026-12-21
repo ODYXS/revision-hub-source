@@ -156,7 +156,9 @@ def base_block(out):
     ck_css = (ROOT / 'base' / 'cookies.css').read_text(encoding='utf-8'); ck_js = (ROOT / 'base' / 'cookies.js').read_text(encoding='utf-8')   # the cookie pill, on every page
     vo = ''   # the Listen bar (base/voice.js), on the Learn views of Macroeconomics, Political Science and Financial Accounting only
     if out in ('macro.html', 'polsci.html', 'accounting.html'): vo = '<style data-voice>\n' + (ROOT / 'base' / 'voice.css').read_text(encoding='utf-8') + '</style>\n<script data-voice>\n' + (ROOT / 'base' / 'voice.js').read_text(encoding='utf-8') + '</script>\n'
-    return f'<style data-base>\n{css}{ck_css}</style>\n<script data-base>\n{js}</script>\n<script data-cookies>\n{ck_js}</script>\n' + vo + (RH_FONTS if out in RH_PAGES else '') + (MACRO_FONTS if out in SKIN_PAGES + ('polsci.html', 'spanish.html', 'index.html') else '')
+    lk = ''   # the Learn kit (base/learnkit.js): a tick and an Ask AI strip on each Learn section, progress from the ticks (every course)
+    if out in ('macro.html', 'polsci.html', 'accounting.html', 'word.html', 'excel.html', 'spanish.html'): lk = '<style data-learnkit>\n' + (ROOT / 'base' / 'learnkit.css').read_text(encoding='utf-8') + '</style>\n<script data-learnkit>\n' + (ROOT / 'base' / 'learnkit.js').read_text(encoding='utf-8') + '</script>\n'
+    return f'<style data-base>\n{css}{ck_css}</style>\n<script data-base>\n{js}</script>\n<script data-cookies>\n{ck_js}</script>\n' + vo + lk + (RH_FONTS if out in RH_PAGES else '') + (MACRO_FONTS if out in SKIN_PAGES + ('polsci.html', 'spanish.html', 'index.html') else '')
 # the last element of every page's body, after all its scripts: after a change of language the browser holds the first
 # paint until it is read (base.js), so the English / French morph starts from the whole page, translated
 END = '<i id="rh-end" hidden></i>\n'

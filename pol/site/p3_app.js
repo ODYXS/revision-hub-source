@@ -20,10 +20,18 @@ const chapTitle = id => CH[id].title;   // chapters are named by their title, as
 
 /* ================= storage (per-viewer convenience) ================= */
 const KEY = 'pol-lab-v1';
-const fresh = () => ({ chap: 's1', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, exBest: null, exLast: null, exDone: 0, ex: null, exPick: null, exLen: 5, exDay: { d: '', n: 0 }, exam: null, exams: [] });
+const fresh = () => ({ chap: 's1', mcqBest: null, mcqLast: null, mcqDone: 0, mcq: null, pick: null, len: 20, exBest: null, exLast: null, exDone: 0, ex: null, exPick: null, exLen: 5, exDay: { d: '', n: 0 }, exam: null, exams: [], done: {}, pct: 0, weak: {} });
 let S = fresh();
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+/* ================= weak spots: the questions missed, kept on this device until they are answered right twice in a row.
+   An MCQ has no id, so its text is its key ('m' + a hash); an Explain question's key is its id. S.weak = { key: { n: right in a row } } ================= */
+const hashOf = s => { let x = 5381; for (let i = 0; i < s.length; i++) x = ((x << 5) + x + s.charCodeAt(i)) | 0; return (x >>> 0).toString(36); };
+const mkey = q => 'm' + hashOf(q[1]);
+const weakNote = (key, ok) => { const w = S.weak || (S.weak = {}); if (!ok) w[key] = { n: 0 }; else if (w[key] && ++w[key].n >= 2) delete w[key]; };
+const weakMcq = () => QUIZ.map((_, i) => i).filter(i => S.weak && S.weak[mkey(QUIZ[i])]);
+const weakEx = () => BANK.filter(q => S.weak && S.weak[q.id]);
 
 /* ================= shell ================= */
 const shell = RH.shell({ course: 'pol', color: '#3d5cff', hero: '#hero' });
@@ -42,6 +50,7 @@ addEventListener('hashchange', render);
 
 /* ================= OVERVIEW: the hero and one line of progress, as on the other courses ================= */
 VIEWS.home = function () {
+  const prog = RH.learn.stats(S, CHAPTERS);   // the ticks: once there is some progress, the main button picks up where the student stopped
   let confirmBox = null;
   const resetBtn = h('button', { class: 'btn ghost small', type: 'button', onclick: () => {
     if (confirmBox) return;
@@ -53,7 +62,7 @@ VIEWS.home = function () {
   return h('section', null,
     h('div', { class: 'rh-hero wide stack', id: 'hero' },
       h('h1', { text: 'Political Science' }),
-      h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => go('learn') }, 'Start learning'),
+      h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { if (prog.pct > 0) { S.chap = prog.next ? prog.next.chap : CHAPTERS[0].id; jumpTo = prog.next ? prog.next.at : null; save(); } go('learn'); } }, prog.pct > 0 ? `Continue learning · ${prog.pct}%` : 'Start learning'),
         h('button', { class: 'btn', type: 'button', onclick: () => go('exercises') }, 'Exercises'))),
     h('div', { class: 'progress' },
       resetBtn));
@@ -65,6 +74,7 @@ VIEWS.home = function () {
 // a ring of 2R + 1 cards around the open one (the cards past its neighbours are inert); --shift and --drag move it (p_head.html).
 // A slide opens the new chapter at once: the view is drawn again and the strip carries on from where the old one stood.
 const RING = 3, STILL = matchMedia('(prefers-reduced-motion: reduce)');
+let jumpTo = null;   // Overview's Continue: the section to scroll to once Learn is drawn
 const VOICED = ['s1', 's2', 's3', 's4', 's5', 's7', 's8', 's9'];   // the sessions with a recording (audio/pol); the others have no Listen bar yet
 let chapFrom = null;   // { n, off, focus }: the slide the redrawn strip finishes
 const ARROW = d => {   // the hub's chevrons
@@ -172,7 +182,9 @@ VIEWS.learn = function () {
     h('div', { class: 'dock lg chapdock' },
       h('button', { class: 'chaparrow chapprev', type: 'button', 'aria-label': 'Previous session', onclick: () => slide(-1, '.chapprev') }, ARROW('M15 5l-7 7 7 7')),
       h('button', { class: 'chaparrow chapnext', type: 'button', 'aria-label': 'Next session', onclick: () => slide(1, '.chapnext') }, ARROW('M9 5l7 7-7 7'))));
-  const sec = s => h('article', { class: 'sheet lsec' },
+  const secText = s => [...(s.p || []), s.quote && s.quote.text, s.lh, ...(s.list || []), s.table && s.table.rows.map(r => r.join(' ')).join('. '), s.key].filter(Boolean).join(' ');
+  const sec = (s, k) => h('article', { class: 'sheet lsec' },
+    RH.learn.tick(S, save, CHAPTERS, c, k),
     h('h3', { text: s.t }),
     (s.p || []).map(t => h('p', null, ...emph(t))),
     s.quote ? h('blockquote', { class: 'lquote' }, h('p', { text: s.quote.text }), h('cite', { text: s.quote.by })) : null,
@@ -180,9 +192,10 @@ VIEWS.learn = function () {
     s.list ? h('ul', null, s.list.map(t => h('li', null, ...emph(t)))) : null,
     s.table ? h('div', { class: 'tw' }, h('table', { class: 'ltable' }, h('thead', null, h('tr', null, s.table.head.map(t => h('th', { text: t })))),
       h('tbody', null, s.table.rows.map(r => h('tr', null, r.map((t, k) => h('td', { class: k && /^[\d.,%–\s]+%?$/.test(t) ? 'r' : null, text: t }))))))) : null,
-    s.key ? h('p', { class: 'key' }, ...emph(s.key)) : null);
+    s.key ? h('p', { class: 'key' }, ...emph(s.key)) : null,
+    RH.learn.ask(s.t, () => secText(s)));
   const i = CHAPTERS.indexOf(c);
-  return h('section', null, nav,
+  const page = h('section', null, nav,
     VOICED.includes(c.id) ? RH.voice.mount('pol', c.id) : null,   // outside the card: a glass bar inside a blurred card made the card's text vanish
     h('div', { class: 'sheet stack lhead' }, h('h2', { text: c.title }), h('p', { class: 'muted', text: c.lead })),
     c.sections.map(sec),
@@ -193,6 +206,8 @@ VIEWS.learn = function () {
         if (S.ex && S.ex.done) S.ex = null;
         save(); go('exercises'); } }, 'Exercise this session'),
       i < CHAPTERS.length - 1 ? h('button', { class: 'btn primary', type: 'button', onclick: () => { S.chap = CHAPTERS[i + 1].id; save(); render(); } }, 'Next session') : null));
+  if (jumpTo != null) { const k = jumpTo; jumpTo = null; setTimeout(() => { const n = page.querySelectorAll('.lsec')[k]; if (n) n.scrollIntoView({ behavior: STILL.matches ? 'auto' : 'smooth', block: 'start' }); }, 500); }
+  return page;
 };
 
 /* ================= EXPLAIN: open questions answered in your own words, graded by AI on the key ideas (self-graded if the AI is away) ================= */
@@ -264,11 +279,11 @@ VIEWS.explain = function () {
   function finish() {   // every question is marked: the results
     run.done = true; run.wrongOnly = false; run.self = null;
     const total = run.ids.reduce((s, id) => s + run.res[id].score, 0), p = Math.round(total / (10 * N) * 100);
-    if (S.exBest == null || p > S.exBest) S.exBest = p;
-    S.exLast = p; S.exDone = (S.exDone || 0) + 1;
+    run.ids.forEach(id => weakNote(id, run.res[id].score >= 7));
+    if (!run.weak) { if (S.exBest == null || p > S.exBest) S.exBest = p; S.exLast = p; S.exDone = (S.exDone || 0) + 1; }
     save(); draw(); top();
     window.trackEvent && window.trackEvent('pol-explain', 'Finished: pol-explain');
-    window.RH && RH.progress && RH.progress.record({ course: 'pol', mode: 'explain', score: total, max: 10 * N });   // for the account dashboard
+    if (!run.weak) window.RH && RH.progress && RH.progress.record({ course: 'pol', mode: 'explain', score: total, max: 10 * N });   // for the account dashboard
   }
   const next = () => { if (run.cur < N - 1) { run.cur++; save(); draw(); top(); } else finish(); };
   // the AI grades the answer on screen (one request per question); when it is away or the daily limit is reached, the student grades themselves
@@ -411,11 +426,15 @@ VIEWS.mcq = function () {
   const N = run.ids.length, answered = () => Object.keys(run.ans).length, right = k => run.ans[k] === 0;
   function submit() {
     run.done = true; const correct = run.ids.filter((_, k) => right(k)).length, p = Math.round(correct / N * 100);
-    if (S.mcqBest == null || p > S.mcqBest) S.mcqBest = p;
-    S.mcqLast = p; S.mcqDone = (S.mcqDone || 0) + 1; run.wrongOnly = false;
+    run.ids.forEach(({ i }, k) => weakNote(mkey(QUIZ[i]), right(k)));
+    if (!run.weak) {   // a weak-spots drill is a handful of questions: it does not count in the scores
+      if (S.mcqBest == null || p > S.mcqBest) S.mcqBest = p;
+      S.mcqLast = p; S.mcqDone = (S.mcqDone || 0) + 1;
+    }
+    run.wrongOnly = false;
     save(); draw(); window.scrollTo(0, 0);
     window.trackEvent && window.trackEvent('pol-mcq', 'Finished: pol-mcq');
-    window.RH && RH.progress && RH.progress.record({ course: 'pol', mode: 'mcq', score: correct, max: N });   // for the account dashboard
+    if (!run.weak) window.RH && RH.progress && RH.progress.record({ course: 'pol', mode: 'mcq', score: correct, max: N });   // for the account dashboard
   }
   function draw() {
     const correct = run.ids.filter((_, k) => right(k)).length, pct = Math.round(correct / N * 100);
@@ -468,26 +487,32 @@ VIEWS.exercises = function () {
   if (S.mcq) return VIEWS.mcq();
   if (S.ex) return VIEWS.explain();
   const wrap = h('section', null);
-  const kind = () => (S.exType === 'explain' ? 'explain' : 'mcq');
-  const cfg = () => kind() === 'mcq'
-    ? { pickKey: 'pick', lenKey: 'len', lens: [10, 20, 30], bank: id => QUIZ.filter(q => q[0] === id).length, sub: x => `about ${Math.round(x * 0.6)} min`, best: S.mcqBest, last: S.mcqLast, done: S.mcqDone || 0, doneText: 'MCQs finished' }
-    : { pickKey: 'exPick', lenKey: 'exLen', lens: [3, 5, 10], bank: id => BANK.filter(q => q.ch === id).length, sub: () => 'questions', best: S.exBest, last: S.exLast, done: S.exDone || 0, doneText: 'tests graded' };
+  const weakN = () => weakMcq().length + weakEx().length;
+  const weakKind = () => (weakMcq().length ? 'mcq' : 'explain');   // the drill takes the missed MCQs first, then the missed Explain questions
+  const kind = () => (S.exType === 'explain' ? 'explain' : S.exType === 'weak' && weakN() ? 'weak' : 'mcq');
+  const cfg = () => kind() === 'explain'
+    ? { pickKey: 'exPick', lenKey: 'exLen', lens: [3, 5, 10], bank: id => BANK.filter(q => q.ch === id).length, sub: () => 'questions', best: S.exBest, last: S.exLast, done: S.exDone || 0, doneText: 'tests graded' }
+    : { pickKey: 'pick', lenKey: 'len', lens: [10, 20, 30], bank: kind() === 'weak' ? (weakKind() === 'mcq' ? id => weakMcq().filter(i => QUIZ[i][0] === id).length : id => weakEx().filter(q => q.ch === id).length) : id => QUIZ.filter(q => q[0] === id).length,
+      sub: x => `about ${Math.round(x * 0.6)} min`, best: S.mcqBest, last: S.mcqLast, done: S.mcqDone || 0, doneText: 'MCQs finished' };
   const picked = c => new Set(S[c.pickKey] && S[c.pickKey].length ? S[c.pickKey] : CHAPTERS.map(x => x.id));
   const count = c => { const p = picked(c); return Math.min(S[c.lenKey], CHAPTERS.filter(x => p.has(x.id)).reduce((t, x) => t + c.bank(x.id), 0)); };
   const paint = () => {   // the selected state changes in place: no redraw, so it glides
     const c = cfg(), p = picked(c), n = count(c);
     wrap.querySelectorAll('.mcq-ch').forEach((b, k) => b.setAttribute('aria-pressed', String(p.has(CHAPTERS[k].id))));
     wrap.querySelectorAll('.mcq-lens button').forEach((b, k) => { b.setAttribute('aria-checked', String(c.lens[k] === S[c.lenKey])); b.firstChild.textContent = String(c.lens[k]); b.lastChild.textContent = c.sub(c.lens[k]); });
-    wrap.querySelectorAll('.mcq-type button').forEach((b, k) => b.setAttribute('aria-checked', String(kind() === ['mcq', 'explain'][k])));
+    wrap.querySelectorAll('.mcq-type button').forEach((b, k) => b.setAttribute('aria-checked', String(kind() === ['mcq', 'explain', 'weak'][k])));
     const fs = wrap.querySelectorAll('.facts .fact');
     [[c.best != null ? `${c.best}%` : '—', 'your best score'], [c.last != null ? `${c.last}%` : '—', 'your last score'], [String(c.done), c.doneText]].forEach(([v, l], k) => { if (fs[k]) { fs[k].firstChild.textContent = v; fs[k].lastChild.textContent = l; } });
     const go = wrap.querySelector('.mcq-go'); if (go) { go.disabled = !n; go.textContent = `Start: ${n} questions`; }
   };
   const start = () => {
-    const c = cfg(), p = picked(c);
-    if (kind() === 'mcq') {
-      const ids = QUIZ.map((_, i) => i).filter(i => p.has(QUIZ[i][0]));
-      S.mcq = { ids: shuffle(ids).slice(0, Math.min(S.len, ids.length)).map(i => ({ i, order: shuffle([0, 1, 2, 3]) })), ans: {}, done: false };
+    const c = cfg(), p = picked(c), weak = kind() === 'weak';
+    if (kind() === 'mcq' || (weak && weakKind() === 'mcq')) {
+      const ids = (weak ? weakMcq() : QUIZ.map((_, i) => i)).filter(i => p.has(QUIZ[i][0]));
+      S.mcq = { ids: shuffle(ids).slice(0, Math.min(S.len, ids.length)).map(i => ({ i, order: shuffle([0, 1, 2, 3]) })), ans: {}, done: false, weak: weak || undefined };
+    } else if (weak) {
+      const ids = weakEx().filter(q => p.has(q.ch)).map(q => q.id);
+      S.ex = { ids: shuffle(ids).slice(0, Math.min(S.len, ids.length)), ans: {}, done: false, res: {}, cur: 0, self: null, weak: true };
     } else {
       const ids = BANK.filter(q => p.has(q.ch)).map(q => q.id);
       S.ex = { ids: shuffle(ids).slice(0, Math.min(S.exLen, ids.length)), ans: {}, done: false, res: {}, cur: 0, self: null };
@@ -500,7 +525,7 @@ VIEWS.exercises = function () {
       onclick: () => { const q = picked(cfg()); if (q.has(ch.id) && q.size > 1) q.delete(ch.id); else q.add(ch.id); S[cfg().pickKey] = [...q]; save(); paint(); } },
       h('span', { class: 'tick', 'aria-hidden': 'true' }), h('b', { text: ch.title }));
       b.querySelector('.tick').innerHTML = CHECK; return b; };
-    const kinds = [['mcq', 'MCQ', 'multiple choice'], ['explain', 'Explain', 'in your own words']];
+    const kinds = [['mcq', 'MCQ', 'multiple choice'], ['explain', 'Explain', 'in your own words'], ['weak', 'Weak spots', weakN() ? `${weakN()} to review` : 'none yet']];
     put(wrap,
       h('div', { class: 'mcq-start', id: 'hero' },
         h('div', { class: 'mcq-intro' }, h('h1', { text: 'Exercises' }),
@@ -508,7 +533,7 @@ VIEWS.exercises = function () {
         h('div', { class: 'mcq-set' },
           h('div', { class: 'mcq-row' },
             h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Type' }),
-              h('div', { class: 'mcq-len two mcq-type', role: 'radiogroup', 'aria-label': 'Type' }, kinds.map(([k, l, sm]) => h('button', { type: 'button', role: 'radio', 'aria-checked': String(kind() === k),
+              h('div', { class: 'mcq-len mcq-type', role: 'radiogroup', 'aria-label': 'Type' }, kinds.map(([k, l, sm]) => h('button', { type: 'button', role: 'radio', 'aria-checked': String(kind() === k), disabled: k === 'weak' && !weakN() ? true : null,
                 onclick: () => { S.exType = k; save(); paint(); } }, h('b', { text: l }), h('small', { text: sm }))))),
             h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Length' }),
               h('div', { class: 'mcq-len mcq-lens', role: 'radiogroup', 'aria-label': 'Length' }, c.lens.map((x, k) => h('button', { type: 'button', role: 'radio', 'aria-checked': String(S[c.lenKey] === x),

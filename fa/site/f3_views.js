@@ -55,17 +55,19 @@ const entryText = lines => lines.map(([a, d, c]) => (d ? 'Dr ' : 'Cr ') + a + ' 
 /* ================= OVERVIEW ================= */
 VIEWS.home = function () {
   let confirmBox = null;
+  const prog = RH.learn.stats(S, CHAPTERS);
   const resetBtn = h('button', { class: 'btn ghost small', type: 'button', onclick: () => {
     if (confirmBox) return;
     confirmBox = h('span', { class: 'confirm' }, 'Erase your progress on this device?',
-      h('button', { class: 'btn small', type: 'button', onclick: () => { S = { fc: {}, drills: {}, mcqBestPct: null, spotBest10: null, trained: 0, streak: 0, bestStreak: 0, caseShown: {}, theme: S.theme }; save(); render(); } }, 'Erase'),
+      h('button', { class: 'btn small', type: 'button', onclick: () => { S = { fc: {}, drills: {}, mcqBestPct: null, spotBest10: null, trained: 0, streak: 0, bestStreak: 0, caseShown: {}, theme: S.theme, done: {}, pct: 0, weak: {} }; save(); render(); } }, 'Erase'),
       h('button', { class: 'btn small ghost', type: 'button', onclick: () => { confirmBox.remove(); confirmBox = null; } }, 'Cancel'));
     resetBtn.after(confirmBox);
   } }, 'Reset progress');
   return h('section', null,
     h('div', { class: 'rh-hero wide stack', id: 'hero' },
       h('h1', { text: 'Financial Accounting' }),
-      h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => go('learn') }, 'Start learning'),
+      h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { if (prog.pct > 0) { S.chap = prog.next ? prog.next.chap : CHAPTERS[0].id; RH.learn.jump(prog.next ? prog.next.at : null); save(); } go('learn'); } },
+          prog.pct > 0 ? `Continue learning · ${prog.pct}%` : 'Start learning'),
         h('button', { class: 'btn', type: 'button', onclick: () => go('exercises') }, 'Exercises')),
       ),
     h('div', { class: 'progress' }, resetBtn));
@@ -304,16 +306,16 @@ VIEWS.learn = function () {
     h('div', { class: 'dock lg chapdock' },
       h('button', { class: 'chaparrow chapprev', type: 'button', 'aria-label': 'Previous chapter', onclick: () => slide(-1, '.chapprev') }, ARROW('M15 5l-7 7 7 7')),
       h('button', { class: 'chaparrow chapnext', type: 'button', 'aria-label': 'Next chapter', onclick: () => slide(1, '.chapnext') }, ARROW('M9 5l7 7-7 7'))));
-  const sec = s => h('article', { class: 'sheet lsec' }, h('h3', { text: s.t }), s.b.map(block));
+  const sec = (s, k) => RH.learn.decorate(h('article', { class: 'sheet lsec' }, h('h3', { text: s.t }), s.b.map(block)), S, save, CHAPTERS, c, k, s.t);
   const i = CHAPTERS.indexOf(c);
-  return h('section', null,
+  return RH.learn.land(h('section', null,
     nav,
     RH.voice.mount('fa', c.id),   // outside the card: a glass bar inside a blurred card makes the card's text vanish
     h('div', { class: 'sheet stack lhead' }, h('h2', { text: c.title }), h('p', { class: 'muted', text: c.key })),
     c.sections.map(sec),
     h('div', { class: 'row center lnav' },
       h('button', { class: 'btn' + (i < N - 1 ? '' : ' primary'), type: 'button', onclick: () => go('exercises') }, 'Exercises'),
-      i < N - 1 ? h('button', { class: 'btn primary', type: 'button', onclick: () => { S.chap = CHAPTERS[i + 1].id; save(); render(); } }, 'Next chapter') : null));
+      i < N - 1 ? h('button', { class: 'btn primary', type: 'button', onclick: () => { S.chap = CHAPTERS[i + 1].id; save(); render(); } }, 'Next chapter') : null)));
 };
 function parseAmt(v) {
   v = String(v).trim().replace(/[\s€]/g, '');
@@ -529,6 +531,10 @@ function makeCalc(onClose) {
 const ROUND = 10, SPOT_LENS = [5, 10, 15, 20];
 const spotLen = () => (SPOT_LENS.includes(S.spotLen) ? S.spotLen : ROUND);
 let exRun = null;   // 'spot' while a round is on (the MCQ's run is in S.mcqx, saved)
+let spotWeak = false;   // the round on now drills the kinds of case that were missed
+// Weak spots: a case of Spot the error is made by one of the SPOT generators, so the kind of case missed is kept (n = 0) and leaves the list after two right answers in a row
+const weakNote = (key, ok) => { const w = S.weak || (S.weak = {}); if (!ok) w[key] = { n: 0 }; else if (w[key] && ++w[key].n >= 2) delete w[key]; };
+const weakGens = () => SPOT.filter((_, k) => S.weak && S.weak['s' + k]);
 VIEWS.spot = function () {
   const wrap = h('section', null);
   let items, i, score, answered, missed;
@@ -549,7 +555,8 @@ VIEWS.spot = function () {
     h('p', { class: 'muted', text: 'Short cases with a journal entry. Is it right? Think of the correct entry first, then decide. New cases every round.' })), grid);
   setCalc(!!S.calcOpen);
   function newRound() {
-    items = shuffle(SPOT).slice(0, spotLen()).map(f => { const c = f(); if (Math.random() < .6) { const w = pick(c.wrongs); return { text: c.text, correct: c.lines, shown: w.lines, ok: false, why: w.why }; } return { text: c.text, correct: c.lines, shown: c.lines, ok: true, why: c.ok }; });
+    const gens = spotWeak && weakGens().length ? Array.from({ length: spotLen() }, (_, k) => shuffle(weakGens())[k % weakGens().length]) : shuffle(SPOT).slice(0, spotLen());
+    items = gens.map(f => { const c = f(), g = SPOT.indexOf(f); if (Math.random() < .6) { const w = pick(c.wrongs); return { g, text: c.text, correct: c.lines, shown: w.lines, ok: false, why: w.why }; } return { g, text: c.text, correct: c.lines, shown: c.lines, ok: true, why: c.ok }; });
     i = 0; score = 0; answered = null; missed = []; draw();
   }
   function next() { i++; answered = null; draw(); window.scrollTo(0, 0); }
@@ -557,7 +564,7 @@ VIEWS.spot = function () {
     keyHandler = null;
     if (i >= items.length) return end();
     const t = items[i];
-    const choose = v => { if (answered != null) return; answered = v; if ((v === 'ok') === t.ok) score++; else missed.push(t); draw(); };
+    const choose = v => { if (answered != null) return; answered = v; weakNote('s' + t.g, (v === 'ok') === t.ok); if ((v === 'ok') === t.ok) score++; else missed.push(t); draw(); };
     let fb = null;
     if (answered != null) {
       const right = (answered === 'ok') === t.ok;
@@ -581,10 +588,11 @@ VIEWS.spot = function () {
   }
   function end() {
     const bk = 'spotBest' + items.length;   // one best per round length (spotBest10 is the first one)
-    if (S[bk] == null || score > S[bk]) { S[bk] = score; save(); }
+    if (!spotWeak && (S[bk] == null || score > S[bk])) S[bk] = score;   // a weak-spots round does not count in the best round
+    save();
     host.replaceChildren(h('div', { class: 'runner stack' },
       h('div', { class: 'sheet stack' }, h('span', { class: 'label', text: 'Spot the error · result' }), h('span', { class: 'score', text: `${score} / ${items.length}` }),
-        h('p', { class: 'muted', text: `Best round: ${S[bk]} / ${items.length}` }),
+        spotWeak ? null : h('p', { class: 'muted', text: `Best round: ${S[bk]} / ${items.length}` }),
         h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { newRound(); window.scrollTo(0, 0); } }, 'New round'), h('button', { class: 'btn', type: 'button', onclick: () => go('full') }, 'Write entries in a full case'))),
       missed.length ? h('h3', { text: 'To review' }) : null,
       h('div', { class: 'review' }, missed.map(t => h('div', { class: 'rv' }, h('b', { text: t.text + ' ' }), t.ok ? 'The entry was correct: ' + t.why : t.why)))));
@@ -945,17 +953,19 @@ VIEWS.mcq = function () {
 VIEWS.exercises = function () {
   let type = EX_TYPES.includes(S.exType) ? S.exType : 'mcq';
   if (type === 'mcq' && S.mcqx && S.mcqx.seed != null && S.mcqx.v === MCQ_V) return VIEWS.mcq();
-  if (type === 'spot' && exRun === 'spot') return VIEWS.spot();
+  if (type === 'weak' && !weakGens().length) type = 'spot';   // nothing left to review
+  if (type !== 'mcq' && exRun === 'spot') return VIEWS.spot();
   const wrap = h('section', null);
-  const KINDS = [['mcq', 'MCQ', 'exam format'], ['spot', 'Spot the error', 'short cases']];
+  const wn = weakGens().length;
+  const KINDS = [['mcq', 'MCQ', 'exam format'], ['spot', 'Spot the error', 'short cases'], ['weak', 'Weak spots', wn ? `${wn} to review` : 'none yet']];
   const lens = () => (type === 'mcq' ? MCQ_LV.map((l, k) => [l, FX_LEVELS[l], MCQ_HINT[k]]) : SPOT_LENS.map(n => [n, String(n), `about ${Math.ceil(n / 2)} min`]));
   const cur = () => (type === 'mcq' ? (S.mcqLevel || 2) : spotLen());
-  const typeBtns = KINDS.map(([id, t, hint]) => h('button', { type: 'button', role: 'radio', 'aria-checked': String(type === id),
+  const typeBtns = KINDS.map(([id, t, hint]) => h('button', { type: 'button', role: 'radio', disabled: id === 'weak' && !wn ? true : null, 'aria-checked': String(type === id),
     onclick: () => { type = id; S.exType = id; save(); paint(); } }, h('b', { text: t }), h('small', { text: hint })));
   const lenBox = h('div', { class: 'mcq-len mcq-lens', role: 'radiogroup', 'aria-label': 'Difficulty' }, [0, 1, 2, 3].map(() => h('button', { type: 'button', role: 'radio',
     onclick: e => { const k = [...lenBox.children].indexOf(e.currentTarget), v = lens()[k][0]; if (type === 'mcq') S.mcqLevel = v; else S.spotLen = v; save(); paint(); } }, h('b'), h('small'))));
   const label = h('span', { class: 'mcq-label' });
-  const go1 = h('button', { class: 'btn primary mcq-go', type: 'button', onclick: () => { if (type === 'mcq') mcqBegin(cur()); else { exRun = 'spot'; render(); window.scrollTo(0, 0); } } });
+  const go1 = h('button', { class: 'btn primary mcq-go', type: 'button', onclick: () => { if (type === 'mcq') mcqBegin(cur()); else { spotWeak = type === 'weak'; exRun = 'spot'; render(); window.scrollTo(0, 0); } } });
   const fact = (v, l) => h('div', { class: 'fact' }, h('b', { text: v }), h('span', { text: l }));
   const facts = h('div', { class: 'facts' });
   const paint = () => {   // the choice changes in place: no redraw, so nothing jumps
@@ -971,7 +981,7 @@ VIEWS.exercises = function () {
   wrap.append(h('div', { class: 'mcq-start', id: 'hero' },
     h('div', { class: 'mcq-intro' }, h('h1', { text: 'Exercises' }), h('p', { text: 'Pick a type, then start.' }), facts),
     h('div', { class: 'mcq-set' },
-      h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Type' }), h('div', { class: 'mcq-len two mcq-type', role: 'radiogroup', 'aria-label': 'Type' }, typeBtns)),
+      h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Type' }), h('div', { class: 'mcq-len mcq-type', role: 'radiogroup', 'aria-label': 'Type' }, typeBtns)),
       h('div', { class: 'mcq-field' }, label, lenBox), go1)));
   paint();
   return wrap;

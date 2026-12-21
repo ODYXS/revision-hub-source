@@ -29,7 +29,7 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 
 /* ================= storage (per-viewer convenience) ================= */
 const KEY = 'it4u-ledger-lab-v1';
-let S = { fc: {}, drills: {}, mcqBestPct: null, spotBest10: null, trained: 0, streak: 0, bestStreak: 0, caseShown: {}, theme: 'system' };
+let S = { fc: {}, drills: {}, mcqBestPct: null, spotBest10: null, trained: 0, streak: 0, bestStreak: 0, caseShown: {}, theme: 'system', done: {}, pct: 0, weak: {} };
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
@@ -59,7 +59,7 @@ function rhTimer(totalMs) {
   };
   return { el, set };
 }
-const EX_TYPES = ['spot', 'mcq'];   // the exercises; the full cases are the Exam tab
+const EX_TYPES = ['spot', 'mcq', 'weak'];   // the exercises (weak = Spot the error on the kinds of case missed); the full cases are the Exam tab
 let cleanup = [];
 function go(v) { if (location.hash.slice(1) === v) render(); else location.hash = v; }
 function render() {

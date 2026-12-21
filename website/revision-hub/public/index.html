@@ -1727,6 +1727,14 @@ html:not(.rh-placed) :is(.hubbar,.stage){visibility:hidden;animation:rh-unhide 0
 .flat-card>*{position:relative;z-index:3}
 .flat-card h2{flex:1;display:grid;place-items:center;margin:0;text-align:center;font-family:var(--f-display);font-weight:600;letter-spacing:-.03em;font-size:clamp(1.5rem,4.4vw,2.6rem);line-height:1.08}
 .flat-card .pill{width:100%;height:48px}
+.flat-card .pill{position:relative}
+.prg{position:absolute;top:var(--sp-1);right:var(--sp-1);bottom:var(--sp-1);aspect-ratio:1;display:grid;place-items:center;pointer-events:none}
+.prg svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke-width:4;stroke-linecap:round}
+.prg .pt{stroke:var(--rule)}
+.prg .pf{stroke:color-mix(in oklab,var(--rc) 28%,#fff)}
+html[data-mood="day"] .prg .pf{stroke:color-mix(in oklab,var(--rc) 55%,var(--ink))}
+.prg b{position:relative;font-size:.75rem;font-weight:var(--w-semibold);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:no-preference){.prg .pf{transition:stroke-dasharray var(--dur-3) var(--ease)}}
 .flat-card button.pill{color:var(--muted);cursor:default}
 
 /* view change, going down: controls lift away, the room pushes in and melts, then the reviews rise in a cascade.
@@ -2296,7 +2304,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="dda078b27016" data-parts="core">
+<script data-i18n data-ver="47765d9f1ac4" data-parts="core">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -2510,6 +2518,7 @@ html.i18n-wait body{visibility:hidden}
         </div>
       </div>
       <ol class="pn-list">
+        <li class="pn-g"><div class="pn big"><div class="pn-top"><span class="pn-v">v2.0</span><span class="pn-tag">Big update</span><time datetime="2026-12-21" data-noi18n>21 Dec 2026</time></div><h4>Track your revision</h4><ul><li>Tick each Learn section as read: your progress shows on the course and on the hub</li><li>Ask AI inside every Learn section</li><li>Weak spots: practise the questions you missed</li></ul></div></li>
         <li class="pn-g"><div class="pn big"><div class="pn-top"><span class="pn-v">v1.9</span><span class="pn-tag">Big update</span><time datetime="2026-12-20" data-noi18n>20 Dec 2026</time></div><h4>Spanish</h4><ul><li>A new Spanish course: Learn, Exercises and a timed exam</li><li>Top bar and exam pages fit small phones</li></ul></div></li>
         <li class="pn-g"><div class="pn big"><div class="pn-top"><span class="pn-v">v1.8</span><span class="pn-tag">Big update</span><time datetime="2026-12-13" data-noi18n>13 Dec 2026</time></div><h4>Services and a new look</h4><ul><li>Services: Break and Room</li><li>Every course has a new design</li></ul></div></li>
         <li class="pn-g"><div class="pn big"><div class="pn-top"><span class="pn-v">v1.7</span><span class="pn-tag">Big update</span><time datetime="2026-12-10" data-noi18n>10 Dec 2026</time></div><h4>Notifications</h4><ul><li>Get notified of each big update</li><li>Reviewer names for members only</li></ul>
@@ -2613,8 +2622,8 @@ html.i18n-wait body{visibility:hidden}
         <h3>Your data</h3>
         <p>The hub collects as little as it can. There is no advertising and no tracking cookie. The hub counts the visitors on it, for its owner only: each visit adds a salted daily hash of the IP address and browser, never the address itself, kept for about a week. Zadig Colin is responsible for the data described here (the data controller): write to support@revision-hub.fr.</p>
         <dl class="legal-dl">
-          <dt>On your device</dt><dd>Your scores and progress, Night / Day, language and voice choices, your login and your number of Ask AI questions today, your answer to the notification pop-up and the day the review reminder last showed are kept in your browser's storage. They stay on this device, unless you log in to an account. This storage only serves the hub's own features and is never used to track you, so it needs no consent. The cookie button at the bottom right asks whether the hub may remember the last course you opened: that is the only optional item, it stays off until you accept, and your choice is kept in the same storage.</dd>
-          <dt>Ask AI</dt><dd>Your question and the conversation so far are sent to Google (the Gemini API, Google LLC, United States), whose AI writes the answer, or to Groq, Inc. (United States) when Google's service does not answer. Google may use what it receives to improve its products, so do not write personal information in your questions. The hub does not keep them.</dd>
+          <dt>On your device</dt><dd>Your scores and progress (the Learn sections you ticked and the questions you missed), Night / Day, language and voice choices, your login and your number of Ask AI questions today, your answer to the notification pop-up and the day the review reminder last showed are kept in your browser's storage. They stay on this device, unless you log in to an account. This storage only serves the hub's own features and is never used to track you, so it needs no consent. The cookie button at the bottom right asks whether the hub may remember the last course you opened: that is the only optional item, it stays off until you accept, and your choice is kept in the same storage.</dd>
+          <dt>Ask AI</dt><dd>Your question, the conversation so far and, when you ask from a Learn section, that section's title and text are sent to Google (the Gemini API, Google LLC, United States), whose AI writes the answer, or to Groq, Inc. (United States) when Google's service does not answer. Google may use what it receives to improve its products, so do not write personal information in your questions. The hub does not keep them.</dd>
           <dt>Explain (Political Science)</dt><dd>Your written answers are sent to Google (the Gemini API, Google LLC, United States), whose AI grades them against the course's key ideas, or to Groq, Inc. (United States) when Google's service does not answer. Google may use what it receives to improve its products, so do not write personal information in your answers. The hub does not keep them; your grades stay on your device and, logged in, in your progress.</dd>
           <dt>Notifications</dt><dd>If you turn them on in Patch notes, your browser gives us an address to send you a notification, kept with the host until you turn them off. Nothing else is stored: no name and no e-mail.</dd>
           <dt>Reviews</dt><dd>Your stars, your text, the account name and a checkmark if you post from an account, and the course are stored with the host until the review is removed. Everyone sees the stars, the text and the course; only logged-in visitors see the name. A review can be hidden or removed if it is spam or an insult.</dd>
@@ -2912,6 +2921,12 @@ html.i18n-wait body{visibility:hidden}
     { id: 'macro', course: 'Macroeconomics', color: '#d99a1e', href: 'macro.html' },
     { id: 'spa', course: 'Spanish', color: '#e0552b', href: 'spanish.html' },
   ];
+  // how far a course is, in percent: the ticks of its Learn sections, kept by the course page in its own saved object (a course with no ticks yet reads 0, so every card shows its ring)
+  const PROG_KEY = { pol: ['pol-lab-v1'], macro: ['macro-lab-v1'], fa: ['it4u-ledger-lab-v1'], spa: ['spa-lab-v1'], bs: ['bs-word-v1', 'bs-excel-v1'] };   // Business Software is two pages (Word, Excel): its card shows their average
+  const progOf = id => {
+    const one = key => { try { const o = JSON.parse(localStorage.getItem(key) || 'null'); return o ? Math.max(0, Math.min(100, Math.round(o.pct || 0))) : 0; } catch (e) { return 0; } };
+    const keys = PROG_KEY[id] || []; return keys.length ? Math.round(keys.reduce((s, k) => s + one(k), 0) / keys.length) : 0;
+  };
   // the cards are painted, out of reach of the page translation: they ask for the visitor's language (i18n/i18n.js)
   const shown = s => window.uiT ? window.uiT(s) : s;
   const MOODS = {
@@ -3022,7 +3037,7 @@ html.i18n-wait body{visibility:hidden}
     plainFont(c); return fs;
   }
   // the same glass pill the HTML button draws, so a card looks identical whether it is in the middle or on a wall
-  function drawPill(c, x, y, w, h, label, md, open) {
+  function drawPill(c, x, y, w, h, label, md, open, ring) {
     const r = h / 2, day = md.day;
     rr(c, x, y, w, h, r);
     c.fillStyle = `rgba(255,255,255,${day ? (open ? 0.55 : 0.32) : (open ? 0.12 : 0.06)})`; c.fill();
@@ -3038,9 +3053,21 @@ html.i18n-wait body{visibility:hidden}
     if ('letterSpacing' in c) c.letterSpacing = '-0.16px';
     c.font = '600 16px "Familjen Grotesk"'; c.fillStyle = open ? md.ink : md.muted;
     const tw = c.measureText(label).width;   // a long label ("Not available at the moment") shrinks to fit a narrow card
-    if (tw > w - 28) c.font = `600 ${Math.floor(16 * (w - 28) / tw)}px "Familjen Grotesk"`;
+    const room = w - 28 - (ring ? 2 * h : 0);   // a progress ring sits at the right end: the centred label leaves room for it
+    if (tw > room) c.font = `600 ${Math.floor(16 * room / tw)}px "Familjen Grotesk"`;
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(label, x + w / 2, y + h / 2 + 1);
     plainFont(c);
+    if (ring) {   // the course's progress: a ring in the pill's right end, concentric with it and 4 px in; the percentage in its middle
+      const lw = 4, R = h / 2 - 4 - lw / 2, cx = x + w - h / 2, cy = y + h / 2, a0 = -Math.PI / 2;
+      c.lineWidth = lw; c.lineCap = 'round';
+      c.strokeStyle = day ? hexA(md.ink, 0.14) : 'rgba(255,255,255,.2)'; c.beginPath(); c.arc(cx, cy, R, 0, 2 * Math.PI); c.stroke();
+      if (ring.pc > 0) { c.strokeStyle = css(day ? mix(ring.color, md.ink, 0.45) : mix(ring.color, '#ffffff', 0.72)); c.beginPath(); c.arc(cx, cy, R, a0, a0 + 2 * Math.PI * ring.pc / 100); c.stroke(); }
+      c.lineCap = 'butt';
+      c.font = '600 12px "Familjen Grotesk"';
+      const txt = c.measureText(ring.pc + '%').width > 2 * R - lw - 4 ? String(ring.pc) : ring.pc + '%';   // 100% does not fit at 12 px: the sign goes
+      c.fillStyle = md.ink; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, cx, cy + 1);
+      plainFont(c);
+    }
   }
   function drawCard(c, k, w, h, fs, md, bp) {
     const day = md.day, ext = PAD * 0.8;
@@ -3060,7 +3087,8 @@ html.i18n-wait body{visibility:hidden}
     c.textAlign = 'center'; c.textBaseline = 'top'; c.fillStyle = md.ink;
     for (const l of lines) { c.fillText(l, w / 2, y); y += lh; }
     plainFont(c);
-    drawPill(c, bp, h - bp - BTN_H, w - 2 * bp, BTN_H, shown(k.href ? 'Enter course' : k.soon), md, !!k.href);
+    const pc = k.href ? progOf(k.id) : null;   // a course with ticks shows its progress as a ring in the button
+    drawPill(c, bp, h - bp - BTN_H, w - 2 * bp, BTN_H, shown(k.href ? 'Enter course' : k.soon), md, !!k.href, pc != null ? { pc, color: k.color } : null);
     c.textAlign = 'left';
   }
 
@@ -3305,7 +3333,15 @@ void main(){
         };
       }
       else { b = document.createElement('button'); b.type = 'button'; b.className = 'pill lg'; b.disabled = true; b.textContent = k.soon; b.setAttribute('aria-label', k.course + ', ' + k.soon.toLowerCase()); }
-      card.append(h, b); card.dataset.i = i; return card;
+      const pc = k.href ? progOf(k.id) : null;
+      if (pc != null) {   // the progress ring, in the button's right end (as on the painted cards)
+        const ring = document.createElement('span'); ring.className = 'prg'; ring.style.setProperty('--rc', k.color); ring.setAttribute('role', 'img'); ring.setAttribute('aria-label', shown('Your progress') + ': ' + pc + '%');
+        ring.innerHTML = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle class="pt" cx="20" cy="20" r="18"/><circle class="pf" cx="20" cy="20" r="18" pathLength="100"/></svg><b></b>';
+        ring.lastChild.textContent = pc >= 100 ? '100' : pc + '%'; const pf = ring.querySelector('.pf'); pf.style.strokeDasharray = pc + ' 100'; if (!pc) pf.style.opacity = '0';
+        b.append(ring);
+      }
+      card.append(h, b);
+      card.dataset.i = i; return card;
     }));
     requestAnimationFrame(() => flatRow.children[active] && flatRow.children[active].scrollIntoView({ inline: 'center', block: 'nearest' }));
     let st = 0;

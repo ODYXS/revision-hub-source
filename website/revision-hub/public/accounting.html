@@ -1513,14 +1513,14 @@ html:has(.cc[data-view="bar"]) .rh-foot{--cc-pad:var(--cc-room,0px)}   /* only t
 <style data-voice>
 /* Listen bar (base/voice.js): a glass pill with the Listen button, a stop control and the Man / Woman switch */
 /* the bar and its open speed list sit above the cards that follow (their glass makes stacking contexts of their own) */
-html.rh .voice{position:relative;z-index:30}
+html.rh .voice{position:relative;z-index:10}   /* above the cards that follow, below the sticky header (z-index 20): the bar slides under it, never over it */
 :where(.rh) .voice{display:flex;flex-direction:column;align-items:stretch;gap:var(--sp-2);width:100%;max-width:100%}
 :where(.rh) .vbar{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-1);width:100%;box-sizing:border-box;max-width:100%;padding:var(--sp-1);border-radius:var(--r-pill)}
 :where(.rh) .vbar button{font-family:var(--f-display);font-weight:600;font-size:.88rem;cursor:pointer;border:0;color:var(--ink)}
 :where(.rh) .vbar .vplay{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:44px;padding:var(--sp-2) var(--sp-4) var(--sp-2) var(--sp-3);border-radius:var(--r-pill);background:var(--ink);color:var(--room)}
 :where(.rh) .vplay .vic{display:inline-flex}
 :where(.rh) .vbar svg{width:var(--ic-sm);height:var(--ic-sm);fill:currentColor;stroke:none}
-:where(.rh) .vstop{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 var(--bw) var(--edge)}
+:where(.rh) .vstop{display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;width:44px;height:44px;aspect-ratio:1;padding:0;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 var(--bw) var(--edge)}
 :where(.rh) .vstop[hidden]{display:none}
 :where(.rh) .voice-seg{margin-left:auto}
 :where(.rh) .voice-seg button{min-width:64px;min-height:44px}
@@ -1697,6 +1697,138 @@ html.rh .voice{position:relative;z-index:30}
     return wrap;
   }
   (window.RH = window.RH || {}).voice = { mount };
+})();
+</script>
+<style data-learnkit>
+/* Learn kit: the tick of a Learn section and the Ask AI strip (base/learnkit.js) */
+.lsec{position:relative;scroll-margin-top:calc(var(--bar-h, 56px) + var(--sp-5))}
+.lsec>h3{padding-right:calc(var(--sp-6) + var(--sp-3))}   /* room for the tick */
+.ltick{position:absolute;top:var(--sp-3);right:var(--sp-3);width:28px;height:28px;padding:0;border-radius:50%;box-sizing:border-box;
+  border:var(--bw-strong) solid var(--rule-strong, var(--rule));background:transparent;color:transparent;display:grid;place-items:center;cursor:pointer}
+.ltick::after{content:"";position:absolute;inset:-8px}   /* the touch target is 44 px, the tick stays 28 */
+.ltick svg{width:var(--ic-sm);height:var(--ic-sm);fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.ltick:hover{border-color:var(--good)}
+.ltick[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:#fff}
+html.rh[data-mood="night"] .ltick[aria-pressed="true"]{color:#08170f}
+@media (prefers-reduced-motion:no-preference){
+  .ltick{transition:background var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease)}
+  .ltick:active{transform:scale(.92)}
+  .ltick.pop{animation:ltick-pop var(--dur-2) var(--spring)}   /* a small spring scale-up when a section is ticked */
+  .ltick.pop svg{animation:ltick-pop var(--dur-2) var(--spring) 60ms backwards}
+}
+@keyframes ltick-pop{from{transform:scale(.55)}to{transform:scale(1)}}
+
+.lask{display:flex;flex-direction:column;gap:var(--sp-2);border-top:var(--bw) solid var(--rule);padding-top:var(--sp-3);margin-top:var(--sp-1)}
+.lask-h{display:flex;align-items:center;gap:var(--sp-1);font-size:.8rem;color:var(--muted);font-weight:var(--w-medium)}
+.lask-h svg{width:var(--ic-sm);height:var(--ic-sm);flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lask-left{margin-left:auto;font-weight:var(--w-regular)}
+.lask-out{display:flex;flex-direction:column;gap:var(--sp-2)}
+.lask-out:empty{display:none}
+.lask-q{margin:0;font-size:.8rem;color:var(--muted)}
+.lask-a{background:var(--sheet);border-radius:var(--r-md);padding:var(--sp-3);font-size:.93rem;line-height:1.5;overflow-wrap:anywhere}
+.lask-a.err{background:var(--bad-soft);color:var(--ink)}
+.lask-a p{margin:0 0 .55em} .lask-a p:last-child{margin-bottom:0}
+.lask-a ul,.lask-a ol{margin:.2em 0 .55em;padding-left:1.3em}
+.lask-form{display:flex;gap:var(--sp-2);align-items:center}
+.lask-in{flex:1;min-width:0;min-height:44px;box-sizing:border-box;border:0;border-radius:var(--r-pill);padding:0 var(--sp-4);font:inherit;font-size:16px;color:var(--ink);background:var(--sheet);box-shadow:inset 0 0 0 var(--bw) var(--rule-strong, var(--rule))}
+.lask-in::placeholder{color:var(--muted)}
+.lask-send{min-height:44px;padding-inline:var(--sp-4)}
+
+/* Weak spots: the third choice of the exercises' Type selector stays off until a question has been missed */
+.mcq-len.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mcq-len button:disabled{opacity:.5;cursor:not-allowed}
+</style>
+<script data-learnkit>
+/* Learn kit (Political Science and Macroeconomics): a tick on each Learn section, the progress the ticks give, and an Ask AI
+   strip at the foot of each section. The course keeps its ticks in its own saved object (S.done = { "<chapter>:<section>": 1 })
+   and the percentage in S.pct, which the hub reads to draw the course card's bar. The Ask AI strip uses the panel's client
+   (RHAsk, ask/ask_client.js): same endpoint, same daily count, plus the section's title and text as context. */
+(() => {
+  if (!window.RH) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, props, ...kids) => {
+    const e = document.createElement(tag);
+    for (const k in props || {}) {
+      const v = props[k]; if (v == null || v === false) continue;
+      if (k === 'text') e.textContent = v; else if (typeof v === 'function') e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v);
+    }
+    for (const c of kids.flat()) if (c != null && c !== false) e.append(c);
+    return e;
+  };
+  const svg = (d, cls) => { const s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); if (cls) s.setAttribute('class', cls); p.setAttribute('d', d); s.append(p); return s; };
+  const key = (c, k) => c.id + ':' + k;
+
+  // the ticks, counted over the sections that exist; next = the first section not ticked
+  function stats(S, chapters) {
+    const done = S.done || {}; let n = 0, t = 0, next = null;
+    for (const c of chapters) for (let k = 0; k < c.sections.length; k++) { t++; if (done[key(c, k)]) n++; else if (!next) next = { chap: c.id, at: k }; }
+    return { n, t, pct: t ? Math.round(n / t * 100) : 0, next };
+  }
+  // the round tick in a section's top right corner
+  function tick(S, save, chapters, c, k) {
+    const on = () => !!(S.done && S.done[key(c, k)]);
+    const b = el('button', { class: 'ltick', type: 'button', 'aria-pressed': String(on()), 'aria-label': 'Mark this section as read' }, svg('M5 12.5l4.5 4.5L19 7.5'));
+    b.addEventListener('click', () => {
+      S.done = S.done || {};
+      if (on()) delete S.done[key(c, k)]; else S.done[key(c, k)] = 1;
+      S.pct = stats(S, chapters).pct; save();
+      b.setAttribute('aria-pressed', String(on()));
+      if (on()) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }   // the pop plays on a tick only, not on an untick or at rest
+    });
+    b.addEventListener('animationend', e => { if (e.target === b.firstChild) b.classList.remove('pop'); });   // the check's pop is the last to end
+    return b;
+  }
+  /* ---- Ask AI inside a section ---- */
+  function ask(title, text) {
+    const out = el('div', { class: 'lask-out', 'aria-live': 'polite' });
+    const left = el('span', { class: 'lask-left' });
+    const input = el('input', { class: 'lask-in', type: 'text', maxlength: '300', placeholder: 'Ask about this section', 'aria-label': 'Ask about this section', dir: 'auto', autocomplete: 'off' });
+    const send = el('button', { class: 'btn small primary lask-send', type: 'submit', text: 'Send' });
+    let hist = [], busy = false;
+    const A = () => window.RHAsk;
+    // the Ask AI client loads after the course page's script, so the count is filled in once it is there (and again after each question)
+    const showLeft = () => { const a = A(); if (!a) { left.textContent = ''; return; } const n = a.left(); left.textContent = `${n} question${n === 1 ? '' : 's'} left today`; };
+    if (document.readyState !== 'complete') addEventListener('load', showLeft, { once: true });
+    const lock = on => { busy = on; send.disabled = on; };
+    async function run(q, shown) {
+      if (busy) return;
+      const a = A();
+      out.append(el('p', { class: 'lask-q', text: shown }));
+      const box = el('div', { class: 'lask-a' }); out.append(box);
+      if (!a) { box.classList.add('err'); box.textContent = 'The assistant is not available on this copy of the site. Open the website version to use it.'; return; }
+      box.innerHTML = '<span class="ask-dots" aria-label="Thinking"><i></i><i></i><i></i></span>';
+      lock(true);
+      try {
+        const ans = await a.call(q, hist, { t: title, x: text().slice(0, 1400) });
+        box.innerHTML = a.md(ans);
+        hist.push({ role: 'user', content: q }, { role: 'assistant', content: ans }); hist = hist.slice(-6);
+      } catch (e) { box.classList.add('err'); box.textContent = a.whyNot(e); }
+      finally { lock(false); showLeft(); }
+    }
+    const strip = el('form', { class: 'lask' },
+      el('div', { class: 'lask-h' }, svg('M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z'), el('span', { text: 'Ask AI about this section' }), left),
+      out,
+      el('div', { class: 'lask-form' }, input, send));
+    strip.addEventListener('submit', e => { e.preventDefault(); const q = input.value.trim(); if (q.length < 2 || busy) return; input.value = ''; run(q, q); });
+    showLeft();
+    return strip;
+  }
+  // one call for a course whose sections are built as one <article>: the tick first, the Ask AI strip last (the strip reads the card's own text)
+  function decorate(art, S, save, chapters, c, k, title) {
+    art.prepend(tick(S, save, chapters, c, k));
+    art.append(ask(title, () => [...art.children].filter(n => !n.classList.contains('ltick') && !n.classList.contains('lask')).map(n => n.textContent).join(' ').replace(/\s+/g, ' ').trim()));
+    return art;
+  }
+  // Overview's Continue: remember the section, scroll to it once the Learn page is in place
+  let pending = null;
+  const jump = at => { pending = at; };
+  function land(page) {
+    if (pending == null) return page;
+    const k = pending; pending = null;
+    setTimeout(() => { const n = page.querySelectorAll('.lsec')[k]; if (n) n.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }, 500);
+    return page;
+  }
+  RH.learn = { stats, tick, ask, decorate, jump, land };
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">
@@ -2366,7 +2498,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="dda078b27016" data-parts="core,fa">
+<script data-i18n data-ver="47765d9f1ac4" data-parts="core,fa">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -2777,7 +2909,7 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 
 /* ================= storage (per-viewer convenience) ================= */
 const KEY = 'it4u-ledger-lab-v1';
-let S = { fc: {}, drills: {}, mcqBestPct: null, spotBest10: null, trained: 0, streak: 0, bestStreak: 0, caseShown: {}, theme: 'system' };
+let S = { fc: {}, drills: {}, mcqBestPct: null, spotBest10: null, trained: 0, streak: 0, bestStreak: 0, caseShown: {}, theme: 'system', done: {}, pct: 0, weak: {} };
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
@@ -2807,7 +2939,7 @@ function rhTimer(totalMs) {
   };
   return { el, set };
 }
-const EX_TYPES = ['spot', 'mcq'];   // the exercises; the full cases are the Exam tab
+const EX_TYPES = ['spot', 'mcq', 'weak'];   // the exercises (weak = Spot the error on the kinds of case missed); the full cases are the Exam tab
 let cleanup = [];
 function go(v) { if (location.hash.slice(1) === v) render(); else location.hash = v; }
 function render() {
@@ -3027,17 +3159,19 @@ const entryText = lines => lines.map(([a, d, c]) => (d ? 'Dr ' : 'Cr ') + a + ' 
 /* ================= OVERVIEW ================= */
 VIEWS.home = function () {
   let confirmBox = null;
+  const prog = RH.learn.stats(S, CHAPTERS);
   const resetBtn = h('button', { class: 'btn ghost small', type: 'button', onclick: () => {
     if (confirmBox) return;
     confirmBox = h('span', { class: 'confirm' }, 'Erase your progress on this device?',
-      h('button', { class: 'btn small', type: 'button', onclick: () => { S = { fc: {}, drills: {}, mcqBestPct: null, spotBest10: null, trained: 0, streak: 0, bestStreak: 0, caseShown: {}, theme: S.theme }; save(); render(); } }, 'Erase'),
+      h('button', { class: 'btn small', type: 'button', onclick: () => { S = { fc: {}, drills: {}, mcqBestPct: null, spotBest10: null, trained: 0, streak: 0, bestStreak: 0, caseShown: {}, theme: S.theme, done: {}, pct: 0, weak: {} }; save(); render(); } }, 'Erase'),
       h('button', { class: 'btn small ghost', type: 'button', onclick: () => { confirmBox.remove(); confirmBox = null; } }, 'Cancel'));
     resetBtn.after(confirmBox);
   } }, 'Reset progress');
   return h('section', null,
     h('div', { class: 'rh-hero wide stack', id: 'hero' },
       h('h1', { text: 'Financial Accounting' }),
-      h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => go('learn') }, 'Start learning'),
+      h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { if (prog.pct > 0) { S.chap = prog.next ? prog.next.chap : CHAPTERS[0].id; RH.learn.jump(prog.next ? prog.next.at : null); save(); } go('learn'); } },
+          prog.pct > 0 ? `Continue learning · ${prog.pct}%` : 'Start learning'),
         h('button', { class: 'btn', type: 'button', onclick: () => go('exercises') }, 'Exercises')),
       ),
     h('div', { class: 'progress' }, resetBtn));
@@ -3276,16 +3410,16 @@ VIEWS.learn = function () {
     h('div', { class: 'dock lg chapdock' },
       h('button', { class: 'chaparrow chapprev', type: 'button', 'aria-label': 'Previous chapter', onclick: () => slide(-1, '.chapprev') }, ARROW('M15 5l-7 7 7 7')),
       h('button', { class: 'chaparrow chapnext', type: 'button', 'aria-label': 'Next chapter', onclick: () => slide(1, '.chapnext') }, ARROW('M9 5l7 7-7 7'))));
-  const sec = s => h('article', { class: 'sheet lsec' }, h('h3', { text: s.t }), s.b.map(block));
+  const sec = (s, k) => RH.learn.decorate(h('article', { class: 'sheet lsec' }, h('h3', { text: s.t }), s.b.map(block)), S, save, CHAPTERS, c, k, s.t);
   const i = CHAPTERS.indexOf(c);
-  return h('section', null,
+  return RH.learn.land(h('section', null,
     nav,
     RH.voice.mount('fa', c.id),   // outside the card: a glass bar inside a blurred card makes the card's text vanish
     h('div', { class: 'sheet stack lhead' }, h('h2', { text: c.title }), h('p', { class: 'muted', text: c.key })),
     c.sections.map(sec),
     h('div', { class: 'row center lnav' },
       h('button', { class: 'btn' + (i < N - 1 ? '' : ' primary'), type: 'button', onclick: () => go('exercises') }, 'Exercises'),
-      i < N - 1 ? h('button', { class: 'btn primary', type: 'button', onclick: () => { S.chap = CHAPTERS[i + 1].id; save(); render(); } }, 'Next chapter') : null));
+      i < N - 1 ? h('button', { class: 'btn primary', type: 'button', onclick: () => { S.chap = CHAPTERS[i + 1].id; save(); render(); } }, 'Next chapter') : null)));
 };
 function parseAmt(v) {
   v = String(v).trim().replace(/[\s€]/g, '');
@@ -3501,6 +3635,10 @@ function makeCalc(onClose) {
 const ROUND = 10, SPOT_LENS = [5, 10, 15, 20];
 const spotLen = () => (SPOT_LENS.includes(S.spotLen) ? S.spotLen : ROUND);
 let exRun = null;   // 'spot' while a round is on (the MCQ's run is in S.mcqx, saved)
+let spotWeak = false;   // the round on now drills the kinds of case that were missed
+// Weak spots: a case of Spot the error is made by one of the SPOT generators, so the kind of case missed is kept (n = 0) and leaves the list after two right answers in a row
+const weakNote = (key, ok) => { const w = S.weak || (S.weak = {}); if (!ok) w[key] = { n: 0 }; else if (w[key] && ++w[key].n >= 2) delete w[key]; };
+const weakGens = () => SPOT.filter((_, k) => S.weak && S.weak['s' + k]);
 VIEWS.spot = function () {
   const wrap = h('section', null);
   let items, i, score, answered, missed;
@@ -3521,7 +3659,8 @@ VIEWS.spot = function () {
     h('p', { class: 'muted', text: 'Short cases with a journal entry. Is it right? Think of the correct entry first, then decide. New cases every round.' })), grid);
   setCalc(!!S.calcOpen);
   function newRound() {
-    items = shuffle(SPOT).slice(0, spotLen()).map(f => { const c = f(); if (Math.random() < .6) { const w = pick(c.wrongs); return { text: c.text, correct: c.lines, shown: w.lines, ok: false, why: w.why }; } return { text: c.text, correct: c.lines, shown: c.lines, ok: true, why: c.ok }; });
+    const gens = spotWeak && weakGens().length ? Array.from({ length: spotLen() }, (_, k) => shuffle(weakGens())[k % weakGens().length]) : shuffle(SPOT).slice(0, spotLen());
+    items = gens.map(f => { const c = f(), g = SPOT.indexOf(f); if (Math.random() < .6) { const w = pick(c.wrongs); return { g, text: c.text, correct: c.lines, shown: w.lines, ok: false, why: w.why }; } return { g, text: c.text, correct: c.lines, shown: c.lines, ok: true, why: c.ok }; });
     i = 0; score = 0; answered = null; missed = []; draw();
   }
   function next() { i++; answered = null; draw(); window.scrollTo(0, 0); }
@@ -3529,7 +3668,7 @@ VIEWS.spot = function () {
     keyHandler = null;
     if (i >= items.length) return end();
     const t = items[i];
-    const choose = v => { if (answered != null) return; answered = v; if ((v === 'ok') === t.ok) score++; else missed.push(t); draw(); };
+    const choose = v => { if (answered != null) return; answered = v; weakNote('s' + t.g, (v === 'ok') === t.ok); if ((v === 'ok') === t.ok) score++; else missed.push(t); draw(); };
     let fb = null;
     if (answered != null) {
       const right = (answered === 'ok') === t.ok;
@@ -3553,10 +3692,11 @@ VIEWS.spot = function () {
   }
   function end() {
     const bk = 'spotBest' + items.length;   // one best per round length (spotBest10 is the first one)
-    if (S[bk] == null || score > S[bk]) { S[bk] = score; save(); }
+    if (!spotWeak && (S[bk] == null || score > S[bk])) S[bk] = score;   // a weak-spots round does not count in the best round
+    save();
     host.replaceChildren(h('div', { class: 'runner stack' },
       h('div', { class: 'sheet stack' }, h('span', { class: 'label', text: 'Spot the error · result' }), h('span', { class: 'score', text: `${score} / ${items.length}` }),
-        h('p', { class: 'muted', text: `Best round: ${S[bk]} / ${items.length}` }),
+        spotWeak ? null : h('p', { class: 'muted', text: `Best round: ${S[bk]} / ${items.length}` }),
         h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { newRound(); window.scrollTo(0, 0); } }, 'New round'), h('button', { class: 'btn', type: 'button', onclick: () => go('full') }, 'Write entries in a full case'))),
       missed.length ? h('h3', { text: 'To review' }) : null,
       h('div', { class: 'review' }, missed.map(t => h('div', { class: 'rv' }, h('b', { text: t.text + ' ' }), t.ok ? 'The entry was correct: ' + t.why : t.why)))));
@@ -3917,17 +4057,19 @@ VIEWS.mcq = function () {
 VIEWS.exercises = function () {
   let type = EX_TYPES.includes(S.exType) ? S.exType : 'mcq';
   if (type === 'mcq' && S.mcqx && S.mcqx.seed != null && S.mcqx.v === MCQ_V) return VIEWS.mcq();
-  if (type === 'spot' && exRun === 'spot') return VIEWS.spot();
+  if (type === 'weak' && !weakGens().length) type = 'spot';   // nothing left to review
+  if (type !== 'mcq' && exRun === 'spot') return VIEWS.spot();
   const wrap = h('section', null);
-  const KINDS = [['mcq', 'MCQ', 'exam format'], ['spot', 'Spot the error', 'short cases']];
+  const wn = weakGens().length;
+  const KINDS = [['mcq', 'MCQ', 'exam format'], ['spot', 'Spot the error', 'short cases'], ['weak', 'Weak spots', wn ? `${wn} to review` : 'none yet']];
   const lens = () => (type === 'mcq' ? MCQ_LV.map((l, k) => [l, FX_LEVELS[l], MCQ_HINT[k]]) : SPOT_LENS.map(n => [n, String(n), `about ${Math.ceil(n / 2)} min`]));
   const cur = () => (type === 'mcq' ? (S.mcqLevel || 2) : spotLen());
-  const typeBtns = KINDS.map(([id, t, hint]) => h('button', { type: 'button', role: 'radio', 'aria-checked': String(type === id),
+  const typeBtns = KINDS.map(([id, t, hint]) => h('button', { type: 'button', role: 'radio', disabled: id === 'weak' && !wn ? true : null, 'aria-checked': String(type === id),
     onclick: () => { type = id; S.exType = id; save(); paint(); } }, h('b', { text: t }), h('small', { text: hint })));
   const lenBox = h('div', { class: 'mcq-len mcq-lens', role: 'radiogroup', 'aria-label': 'Difficulty' }, [0, 1, 2, 3].map(() => h('button', { type: 'button', role: 'radio',
     onclick: e => { const k = [...lenBox.children].indexOf(e.currentTarget), v = lens()[k][0]; if (type === 'mcq') S.mcqLevel = v; else S.spotLen = v; save(); paint(); } }, h('b'), h('small'))));
   const label = h('span', { class: 'mcq-label' });
-  const go1 = h('button', { class: 'btn primary mcq-go', type: 'button', onclick: () => { if (type === 'mcq') mcqBegin(cur()); else { exRun = 'spot'; render(); window.scrollTo(0, 0); } } });
+  const go1 = h('button', { class: 'btn primary mcq-go', type: 'button', onclick: () => { if (type === 'mcq') mcqBegin(cur()); else { spotWeak = type === 'weak'; exRun = 'spot'; render(); window.scrollTo(0, 0); } } });
   const fact = (v, l) => h('div', { class: 'fact' }, h('b', { text: v }), h('span', { text: l }));
   const facts = h('div', { class: 'facts' });
   const paint = () => {   // the choice changes in place: no redraw, so nothing jumps
@@ -3943,7 +4085,7 @@ VIEWS.exercises = function () {
   wrap.append(h('div', { class: 'mcq-start', id: 'hero' },
     h('div', { class: 'mcq-intro' }, h('h1', { text: 'Exercises' }), h('p', { text: 'Pick a type, then start.' }), facts),
     h('div', { class: 'mcq-set' },
-      h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Type' }), h('div', { class: 'mcq-len two mcq-type', role: 'radiogroup', 'aria-label': 'Type' }, typeBtns)),
+      h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: 'Type' }), h('div', { class: 'mcq-len mcq-type', role: 'radiogroup', 'aria-label': 'Type' }, typeBtns)),
       h('div', { class: 'mcq-field' }, label, lenBox), go1)));
   paint();
   return wrap;
@@ -5423,11 +5565,26 @@ html.rh .ask-send{border-radius:var(--r-pill);padding:12px 16px;background:var(-
     if (!retryQ) { bubble('user', null, q); ta.value = ''; grow(); }
     busy = true; send.disabled = true;
     const wait = bubble('bot', '<span class="ask-dots" aria-label="Thinking"><i></i><i></i><i></i></span>');
+    try {
+      const answer = await call(q, hist);
+      wait.innerHTML = md(answer);
+      hist.push({ role: 'user', content: q }, { role: 'assistant', content: answer }); hist = hist.slice(-6);
+      showLeft();
+    } catch (e) {
+      wait.remove();
+      const b = bubble('err', null, whyNot(e));
+      if (e.retry !== false) b.append(el('br'), el('button', { type: 'button', text: 'Try again', onclick: () => { b.remove(); ask(q); } }));
+    } finally { busy = false; send.disabled = false; scroll(); if (!panel.hidden && !matchMedia('(hover: none)').matches) ta.focus({ preventScroll: true }); }
+  }
+  /* One question to /api/ask: the panel above and the Ask AI strips of the Learn views (base/learnkit.js) both use it, so they share
+     the daily count. context = { t, x }: the title and text of the section being read. Resolves to the answer, or throws an Error with `retry`. */
+  async function call(q, history, context) {
+    if (used() >= DAILY) throw Object.assign(new Error(`You have used your ${DAILY} questions for today. Come back tomorrow!`), { retry: false });
     const ac = new AbortController(), timer = setTimeout(() => ac.abort(), 20000);
     try {
       const headers = { 'content-type': 'application/json' };
       try { const tok = window.RH && RH.auth && await RH.auth.token(); if (tok) headers.authorization = 'Bearer ' + tok; } catch (e) {}
-      const r = await fetch('/api/ask', { method: 'POST', signal: ac.signal, headers, body: JSON.stringify({ course: COURSE, question: q, history: hist.slice(-4) }) });
+      const r = await fetch('/api/ask', { method: 'POST', signal: ac.signal, headers, body: JSON.stringify({ course: COURSE, question: q, history: history.slice(-4), context: context || undefined }) });
       let data = null; try { data = await r.json(); } catch (e) {}
       if (!r.ok || !data || !data.answer) {
         const msg = data && data.error === 'daily' ? data.message
@@ -5436,16 +5593,15 @@ html.rh .ask-send{border-radius:var(--r-pill);padding:12px 16px;background:var(-
           : (data && data.message) || 'Something went wrong. Try again in a moment.';
         throw Object.assign(new Error(msg), { retry: r.status !== 404 && !(data && data.error === 'config') });
       }
-      wait.innerHTML = md(data.answer);
-      hist.push({ role: 'user', content: q }, { role: 'assistant', content: data.answer }); hist = hist.slice(-6);
-      bump(); showLeft(); track('ask-question', 'Ask AI: question');
+      bump(); track('ask-question', 'Ask AI: question');
+      return data.answer;
     } catch (e) {
-      wait.remove();
-      const msg = e.name === 'AbortError' ? 'The answer took too long. Try again.' : (e.retry === undefined ? 'No connection. Check your internet and try again.' : e.message);
-      const b = bubble('err', null, msg);
-      if (e.retry !== false) b.append(el('br'), el('button', { type: 'button', text: 'Try again', onclick: () => { b.remove(); ask(q); } }));
-    } finally { clearTimeout(timer); busy = false; send.disabled = false; scroll(); if (!panel.hidden && !matchMedia('(hover: none)').matches) ta.focus({ preventScroll: true }); }
+      if (e.name === 'AbortError') throw Object.assign(new Error('The answer took too long. Try again.'), { retry: true });
+      throw e;
+    } finally { clearTimeout(timer); }
   }
+  const whyNot = e => (e.retry === undefined ? 'No connection. Check your internet and try again.' : e.message);
+  window.RHAsk = { call, md, whyNot, left: () => Math.max(0, DAILY - used()) };
 })();
 </script>
 <style data-fb>

@@ -156,3 +156,12 @@ best score||meilleur score
 best round||meilleure manche
 multiple choice||choix multiples
 Chapters||Chapitres
+Mark this section as read||Marquer cette partie comme lue
+Ask AI about this section||Demande à l'IA sur cette partie
+Ask about this section||Pose une question sur cette partie
+Weak spots||Points faibles
+none yet||aucun pour l'instant
+{0} to review||{0} à revoir
+Mixed||Mixte
+all questions||toutes les questions
+Continue learning||Continuer à apprendre

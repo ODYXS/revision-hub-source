@@ -175,6 +175,14 @@ html:not(.rh-placed) :is(.hubbar,.stage){visibility:hidden;animation:rh-unhide 0
 .flat-card>*{position:relative;z-index:3}
 .flat-card h2{flex:1;display:grid;place-items:center;margin:0;text-align:center;font-family:var(--f-display);font-weight:600;letter-spacing:-.03em;font-size:clamp(1.5rem,4.4vw,2.6rem);line-height:1.08}
 .flat-card .pill{width:100%;height:48px}
+.flat-card .pill{position:relative}
+.prg{position:absolute;top:var(--sp-1);right:var(--sp-1);bottom:var(--sp-1);aspect-ratio:1;display:grid;place-items:center;pointer-events:none}
+.prg svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke-width:4;stroke-linecap:round}
+.prg .pt{stroke:var(--rule)}
+.prg .pf{stroke:color-mix(in oklab,var(--rc) 28%,#fff)}
+html[data-mood="day"] .prg .pf{stroke:color-mix(in oklab,var(--rc) 55%,var(--ink))}
+.prg b{position:relative;font-size:.75rem;font-weight:var(--w-semibold);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:no-preference){.prg .pf{transition:stroke-dasharray var(--dur-3) var(--ease)}}
 .flat-card button.pill{color:var(--muted);cursor:default}
 
 /* view change, going down: controls lift away, the room pushes in and melts, then the reviews rise in a cascade.

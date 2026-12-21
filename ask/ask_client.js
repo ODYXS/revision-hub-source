@@ -156,11 +156,26 @@
     if (!retryQ) { bubble('user', null, q); ta.value = ''; grow(); }
     busy = true; send.disabled = true;
     const wait = bubble('bot', '<span class="ask-dots" aria-label="Thinking"><i></i><i></i><i></i></span>');
+    try {
+      const answer = await call(q, hist);
+      wait.innerHTML = md(answer);
+      hist.push({ role: 'user', content: q }, { role: 'assistant', content: answer }); hist = hist.slice(-6);
+      showLeft();
+    } catch (e) {
+      wait.remove();
+      const b = bubble('err', null, whyNot(e));
+      if (e.retry !== false) b.append(el('br'), el('button', { type: 'button', text: 'Try again', onclick: () => { b.remove(); ask(q); } }));
+    } finally { busy = false; send.disabled = false; scroll(); if (!panel.hidden && !matchMedia('(hover: none)').matches) ta.focus({ preventScroll: true }); }
+  }
+  /* One question to /api/ask: the panel above and the Ask AI strips of the Learn views (base/learnkit.js) both use it, so they share
+     the daily count. context = { t, x }: the title and text of the section being read. Resolves to the answer, or throws an Error with `retry`. */
+  async function call(q, history, context) {
+    if (used() >= DAILY) throw Object.assign(new Error(`You have used your ${DAILY} questions for today. Come back tomorrow!`), { retry: false });
     const ac = new AbortController(), timer = setTimeout(() => ac.abort(), 20000);
     try {
       const headers = { 'content-type': 'application/json' };
       try { const tok = window.RH && RH.auth && await RH.auth.token(); if (tok) headers.authorization = 'Bearer ' + tok; } catch (e) {}
-      const r = await fetch('/api/ask', { method: 'POST', signal: ac.signal, headers, body: JSON.stringify({ course: COURSE, question: q, history: hist.slice(-4) }) });
+      const r = await fetch('/api/ask', { method: 'POST', signal: ac.signal, headers, body: JSON.stringify({ course: COURSE, question: q, history: history.slice(-4), context: context || undefined }) });
       let data = null; try { data = await r.json(); } catch (e) {}
       if (!r.ok || !data || !data.answer) {
         const msg = data && data.error === 'daily' ? data.message
@@ -169,14 +184,13 @@
           : (data && data.message) || 'Something went wrong. Try again in a moment.';
         throw Object.assign(new Error(msg), { retry: r.status !== 404 && !(data && data.error === 'config') });
       }
-      wait.innerHTML = md(data.answer);
-      hist.push({ role: 'user', content: q }, { role: 'assistant', content: data.answer }); hist = hist.slice(-6);
-      bump(); showLeft(); track('ask-question', 'Ask AI: question');
+      bump(); track('ask-question', 'Ask AI: question');
+      return data.answer;
     } catch (e) {
-      wait.remove();
-      const msg = e.name === 'AbortError' ? 'The answer took too long. Try again.' : (e.retry === undefined ? 'No connection. Check your internet and try again.' : e.message);
-      const b = bubble('err', null, msg);
-      if (e.retry !== false) b.append(el('br'), el('button', { type: 'button', text: 'Try again', onclick: () => { b.remove(); ask(q); } }));
-    } finally { clearTimeout(timer); busy = false; send.disabled = false; scroll(); if (!panel.hidden && !matchMedia('(hover: none)').matches) ta.focus({ preventScroll: true }); }
+      if (e.name === 'AbortError') throw Object.assign(new Error('The answer took too long. Try again.'), { retry: true });
+      throw e;
+    } finally { clearTimeout(timer); }
   }
+  const whyNot = e => (e.retry === undefined ? 'No connection. Check your internet and try again.' : e.message);
+  window.RHAsk = { call, md, whyNot, left: () => Math.max(0, DAILY - used()) };
 })();

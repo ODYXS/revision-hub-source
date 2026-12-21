@@ -34,11 +34,15 @@ const svgOf = d => {
 
 /* ================= storage ================= */
 const KEY = 'spa-lab-v1';
-const fresh = () => ({ level: 'intermediate', unit: 'u1', pick: null, len: 20, type: 'mcq', wprompt: 'w1', stats: {}, mcq: null, write: null, exam: null, exams: [], lastText: null, lastPrompt: null });
+const fresh = () => ({ level: 'intermediate', unit: 'u1', pick: null, len: 20, type: 'mcq', wprompt: 'w1', stats: {}, mcq: null, write: null, exam: null, exams: [], lastText: null, lastPrompt: null, done: {}, pct: 0, weak: {} });
 let S = fresh();
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 const stat = t => (S.stats[t] = S.stats[t] || { best: null, last: null, done: 0 });
+// Weak spots: a missed MCQ question is kept (n = 0) and leaves the list after two right answers in a row. Its key is a hash of its text; the numbers are made up each time, so they are not kept.
+const hashOf = s => { let x = 5381; for (let i = 0; i < s.length; i++) x = ((x << 5) + x + s.charCodeAt(i)) | 0; return (x >>> 0).toString(36); };
+const qkey = q => 'm' + hashOf(q.q);
+const weakNote = (q, ok) => { if (q.k === 'num') return; const w = S.weak || (S.weak = {}), key = qkey(q); if (!ok) w[key] = { n: 0 }; else if (w[key] && ++w[key].n >= 2) delete w[key]; };
 S.level = 'intermediate';   // the only level the material covers
 
 /* ================= shell and router ================= */
@@ -101,6 +105,7 @@ function mountLevel() {
 }
 VIEWS.home = function () {
   let confirmBox = null;
+  const prog = RH.learn.stats(S, UNITS);
   const resetBtn = h('button', { class: 'btn ghost small', type: 'button', onclick: () => {
     if (confirmBox) return;
     confirmBox = h('span', { class: 'confirm' }, tx('Erase your progress on this device?', 'Effacer votre progression sur cet appareil ?'),
@@ -111,7 +116,8 @@ VIEWS.home = function () {
   return h('section', null,
     h('div', { class: 'rh-hero wide stack', id: 'hero' },
       h('h1', { text: tx('Spanish', 'Espagnol') }),
-      h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => go('learn') }, tx('Start learning', 'Commencer à apprendre')),
+      h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: () => { if (prog.pct > 0) { S.unit = prog.next ? prog.next.chap : UNITS[0].id; RH.learn.jump(prog.next ? prog.next.at : null); save(); } go('learn'); } },
+          prog.pct > 0 ? tx(`Continue learning · ${prog.pct}%`, `Continuer à apprendre · ${prog.pct} %`) : tx('Start learning', 'Commencer à apprendre')),
         h('button', { class: 'btn', type: 'button', onclick: () => go('exercises') }, tx('Exercises', 'Exercices')))),
     h('div', { class: 'progress' }, resetBtn));
 };
@@ -131,7 +137,7 @@ const vocabTable = v => {
 const lTable = t => h('div', { class: 'tw' }, h('table', { class: 'ltable' },
   h('thead', null, h('tr', null, t.head.map(x => h('th', { text: lt(x) })))),
   h('tbody', null, t.rows.map(r => h('tr', null, r.map(c => h('td', { lang: isEs(c) ? 'es' : null, text: cell(c) })))))));
-const learnSection = s => h('article', { class: 'sheet lsec' },
+const learnSection = (s, k, c) => RH.learn.decorate(h('article', { class: 'sheet lsec' },
   h('h3', { text: lt(s.t) }),
   s.quote ? h('blockquote', { class: 'lquote', lang: 'es' }, h('p', { text: s.quote })) : null,
   (s.p || []).map(t => h('p', { text: lt(t) })),
@@ -139,7 +145,7 @@ const learnSection = s => h('article', { class: 'sheet lsec' },
   s.vocab ? vocabTable(VOCAB[s.vocab]) : null,
   s.list ? h('ul', null, s.list.map(t => h('li', { lang: isEs(t) ? 'es' : null, text: cell(t) }))) : null,
   s.table ? lTable(s.table) : null,
-  s.key ? h('p', { class: 'key', lang: isEs(s.key) ? 'es' : null, text: cell(s.key) }) : null);
+  s.key ? h('p', { class: 'key', lang: isEs(s.key) ? 'es' : null, text: cell(s.key) }) : null), S, save, UNITS, c, k, lt(s.t));
 
 VIEWS.learn = function () {
   const c = UNIT[S.unit] || UNITS[0], N = UNITS.length, at = UNITS.indexOf(c);
@@ -201,12 +207,12 @@ VIEWS.learn = function () {
       h('button', { class: 'chaparrow chapprev', type: 'button', 'aria-label': tx('Previous unit', 'Unité précédente'), onclick: () => slide(-1, '.chapprev') }, svgOf('M15 5l-7 7 7 7')),
       h('button', { class: 'chaparrow chapnext', type: 'button', 'aria-label': tx('Next unit', 'Unité suivante'), onclick: () => slide(1, '.chapnext') }, svgOf('M9 5l7 7-7 7'))));
   const i = UNITS.indexOf(c), last = i === UNITS.length - 1;
-  return h('section', null, nav,
+  return RH.learn.land(h('section', null, nav,
     h('div', { class: 'sheet lhead' }, h('h2', { text: unitTitle(c.id) })),
-    c.sections.map(learnSection),
+    c.sections.map((s, k) => learnSection(s, k, c)),
     h('div', { class: 'row center lnav' },
       h('button', { class: 'btn' + (last ? ' primary' : ''), type: 'button', onclick: () => { S.pick = [c.id]; S.type = 'mcq'; if (S.mcq && S.mcq.done) S.mcq = null; save(); go('exercises'); } }, tx('Exercise this unit', 'S\'exercer sur cette unité')),
-      last ? null : h('button', { class: 'btn primary', type: 'button', onclick: () => { S.unit = UNITS[i + 1].id; save(); render(); } }, tx('Next unit', 'Unité suivante'))));
+      last ? null : h('button', { class: 'btn primary', type: 'button', onclick: () => { S.unit = UNITS[i + 1].id; save(); render(); } }, tx('Next unit', 'Unité suivante')))));
 };
 
 /* ================= the questions ================= */
@@ -250,6 +256,8 @@ function quizView(key) {   // key: 'mcq' (the language drill is an MCQ run of ty
   function submit() {
     run.done = true; run.wrongOnly = false;
     const correct = run.qs.filter((_, k) => right(k)).length, p = Math.round(correct / N * 100), st = stat(run.type);
+    run.qs.forEach((q, k) => { if (run.ans[k] != null) weakNote(q, right(k)); });
+    if (run.weak) { save(); draw(); window.scrollTo(0, 0); return; }   // a weak-spots run does not count in the scores or the dashboard
     if (st.best == null || p > st.best) st.best = p;
     st.last = p; st.done = (st.done || 0) + 1;
     save(); draw(); window.scrollTo(0, 0);
@@ -355,7 +363,8 @@ function writeView() {
 }
 
 /* ================= EXERCISES: one start page for the three kinds ================= */
-const KINDS = () => [['mcq', tx('MCQ', 'QCM'), tx('all topics', 'tous les thèmes')], ['lang', tx('Language', 'Langue'), tx('words, verbs, numbers', 'mots, verbes, nombres')], ['write', tx('Writing', 'Rédaction'), tx('a short essay', 'une courte rédaction')]];
+const weakPool = () => (S.weak && Object.keys(S.weak).length ? poolOf(UNITS.map(u => u.id), 'mcq', true).filter(q => q.k !== 'num' && S.weak[qkey(q)]) : []);
+const KINDS = () => { const wn = weakPool().length; return [['mcq', tx('MCQ', 'QCM'), tx('all topics', 'tous les thèmes')], ['lang', tx('Language', 'Langue'), tx('words, verbs, numbers', 'mots, verbes, nombres')], ['write', tx('Writing', 'Rédaction'), tx('a short essay', 'une courte rédaction')], ['weak', tx('Weak spots', 'Points faibles'), wn ? tx(`${wn} to review`, `${wn} à revoir`) : tx('none yet', 'aucun pour l\'instant'), !wn]]; };
 const readQs = id => READQ[id].map(x => x[0] === 'mc'
   ? mk(id, 'read', x[1], x[2], [x[3], x[4], x[5]], x[6])
   : { u: id, k: 'read', q: x[1], opts: ['Verdadero', 'Falso'], a: x[2] ? 0 : 1, why: x[3] });
@@ -364,21 +373,22 @@ VIEWS.exercises = function () {
   if (S.write) return writeView();
   const wrap = h('section', null);
   const draw = () => {
-    const type = KINDS().some(k => k[0] === S.type) ? S.type : 'mcq', st = stat(type), lens = [10, 20, 30];
+    const type0 = KINDS().find(k => k[0] === S.type && !k[3]) ? S.type : 'mcq', weak = type0 === 'weak', type = weak ? 'mcq' : type0, st = stat(type), lens = [10, 20, 30];
+    const wpool = weak ? weakPool() : [];
     const picked = new Set(S.pick && S.pick.length ? S.pick : UNITS.map(u => u.id));
     const counts = Object.fromEntries(UNITS.map(u => [u.id, type === 'mcq' || type === 'lang' ? poolOf([u.id], type, false).length : 0]));
     const ids = UNITS.map(u => u.id).filter(u => picked.has(u));
-    const pool = type === 'mcq' || type === 'lang' ? poolOf(ids, type, false).length : 0;
+    const pool = weak ? wpool.length : type === 'mcq' || type === 'lang' ? poolOf(ids, type, false).length : 0;
     const tile = (label, small, on, click, radio, en) => { const b = h('button', { class: 'mcq-ch' + (radio ? ' wide' : ''), type: 'button', role: radio ? 'radio' : null, [radio ? 'aria-checked' : 'aria-pressed']: String(on), disabled: en === false ? true : null, onclick: click },
       h('span', { class: 'tick', 'aria-hidden': 'true' }), h('b', { text: label }), small ? h('small', { text: small }) : null); b.querySelector('.tick').innerHTML = CHECK; return b; };
     let n = 0, startLabel, onStart, field;
     if (type === 'mcq' || type === 'lang') {
       n = Math.min(S.len, pool);
-      field = [h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: tx('Units', 'Unités') }), h('div', { class: 'mcq-chs', role: 'group', 'aria-label': tx('Units', 'Unités') },
+      field = weak ? [] : [h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: tx('Units', 'Unités') }), h('div', { class: 'mcq-chs', role: 'group', 'aria-label': tx('Units', 'Unités') },
         UNITS.map(u => tile(unitTitle(u.id), counts[u.id] ? `${counts[u.id]} ${tx('questions', 'questions')}` : tx('none here', 'aucune ici'), picked.has(u.id),
           () => { const q = new Set(S.pick && S.pick.length ? S.pick : UNITS.map(x => x.id)); if (q.has(u.id) && q.size > 1) q.delete(u.id); else q.add(u.id); S.pick = [...q]; save(); draw(); }))))];
       startLabel = tx(`Start: ${n} questions`, `Commencer : ${n} questions`);
-      onStart = () => { const qs = shuffle(poolOf(ids, type, false)).slice(0, Math.min(S.len, pool)); S.mcq = { type, qs, ans: {}, done: false }; save(); render(); };
+      onStart = () => { const qs = shuffle(weak ? wpool : poolOf(ids, type, false)).slice(0, Math.min(S.len, pool)); S.mcq = { type, qs, ans: {}, done: false, weak: weak || undefined }; save(); render(); };
     } else {
       const P = WRITE.find(x => x.id === S.wprompt) || WRITE[0];
       field = [h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: tx('Subject', 'Sujet') }), h('div', { class: 'mcq-list', role: 'radiogroup', 'aria-label': tx('Subject', 'Sujet') },
@@ -390,7 +400,7 @@ VIEWS.exercises = function () {
       h('div', { class: 'mcq-len', role: 'radiogroup', 'aria-label': tx('Length', 'Longueur') }, lens.map(x => h('button', { type: 'button', role: 'radio', 'aria-checked': String(S.len === x), onclick: () => { S.len = x; save(); draw(); } },
         h('b', { text: String(x) }), h('small', { text: tx(`about ${Math.round(x * .6)} min`, `environ ${Math.round(x * .6)} min`) })))) ) : null;
     const typeBlock = h('div', { class: 'mcq-field' }, h('span', { class: 'mcq-label', text: tx('Type', 'Type') }),
-      h('div', { class: 'mcq-len', role: 'radiogroup', 'aria-label': tx('Type', 'Type') }, KINDS().map(([k, l, sm]) => h('button', { type: 'button', role: 'radio', 'aria-checked': String(type === k), onclick: () => { S.type = k; save(); draw(); } }, h('b', { text: l }), h('small', { text: sm })))));
+      h('div', { class: 'mcq-len four mcq-type', role: 'radiogroup', 'aria-label': tx('Type', 'Type') }, KINDS().map(([k, l, sm, off]) => h('button', { type: 'button', role: 'radio', disabled: off ? true : null, 'aria-checked': String(type0 === k), onclick: () => { S.type = k; save(); draw(); } }, h('b', { text: l }), h('small', { text: sm })))));
     const fact = (v, l) => h('div', { class: 'fact' }, h('b', { text: v }), h('span', { text: l }));
     put(wrap, h('div', { class: 'mcq-start', id: 'hero' },
       h('div', { class: 'mcq-intro' }, h('h1', { text: tx('Exercises', 'Exercices') }),
