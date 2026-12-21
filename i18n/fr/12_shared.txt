@@ -165,3 +165,28 @@ none yet||aucun pour l'instant
 Mixed||Mixte
 all questions||toutes les questions
 Continue learning||Continuer à apprendre
+Cheat sheet||Fiche de révision
+Still Waiting for the Whole Course||Cours complet encore en attente
+Download the whole course||Télécharger tout le cours
+To know||À savoir
+Key ideas to remember||Idées clés à retenir
+In this chapter||Dans ce chapitre
+In this session||Dans cette séance
+In this domain||Dans ce domaine
+Do not mix up||À ne pas confondre
+The whole course in short:||Tout le cours en bref :
+key ideas and every formula||idées clés et toutes les formules
+key ideas, formulas and entries||idées clés, formules et écritures
+key ideas and key terms||idées clés et termes clés
+key ideas and shortcuts||idées clés et raccourcis
+key ideas, functions and shortcuts||idées clés, fonctions et raccourcis
+key ideas and vocabulary||idées clés et vocabulaire
+Key terms||Termes clés
+Shortcuts||Raccourcis
+Vocabulary||Vocabulaire
+Keys||Touches
+What they do||Ce qu'elles font
+Formula||Formule
+Domain {0}||Domaine {0}
+Unit {0}||Unité {0}
+Session {0}||Séance {0}

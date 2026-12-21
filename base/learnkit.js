@@ -87,5 +87,33 @@
     setTimeout(() => { const n = page.querySelectorAll('.lsec')[k]; if (n) n.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }, 500);
     return page;
   }
-  RH.learn = { stats, tick, ask, decorate, jump, land };
+  /* ---- the cheat sheet: in each chapter's title card, its download button always in view, the points and the table unfolding in place ----
+     The file, the whole course, is made ahead by tools/sheets/make.py: sheets/<id>-<en or fr>.pdf. o is the course's SHEET_OF: { id, course (its name), sub (the
+     cover's second line), chapters, title(c), lead(c), kicker(c), raw (its text is already in the page's language: kept away from the translator, which would rewrite 1.001 as 1,001), of(c), eq(text) => node, or none,
+     published: false while the course is not whole yet: the button waits, off, and make.py makes no file }; of(c) = { pts: [text], look, label, head, rows: [[name, text]] } */
+  const DOWN = 'M12 4v11M7 10.5l5 5 5-5M5 20h14', DOC = 'M7 3.5h7l4 4v13H7zM14 3.5v4h4M10 12.5h5M10 16.5h5';
+  const eqRows = (o, eqs) => el('dl', { 'data-noi18n': o.raw ? '' : null, class: 'cs-eqs' + (eqs.length < 6 ? ' few' : '') }, eqs.map(([name, eq]) => [el('dt', { text: name }), el('dd', {}, o.eq ? o.eq(eq) : eq)]).flat());
+  function sheet(o, c) {
+    const d = o.of(c), n = (d.rows || []).length, id = 'cs-' + c.id;
+    const lang = window.UI_LANG === 'fr' ? 'fr' : 'en', say = t => (window.uiT ? window.uiT(t) : t);
+    const get = () => {   // a link, so a phone saves the file too; it is named when it is clicked, once the dictionary is there
+      if (o.published === false) return el('button', { class: 'cs-go', type: 'button', disabled: true }, el('span', { text: 'Still Waiting for the Whole Course' }));
+      const a = el('a', { class: 'cs-go', href: 'sheets/' + o.id + '-' + lang + '.pdf', download: '', type: 'application/pdf' }, svg(DOWN), el('span', { text: 'Download the whole course' }));
+      a.addEventListener('click', () => {
+        a.download = say(o.course) + ' - ' + say('Cheat sheet') + '.pdf';
+        fetch('/api/presence?download=' + o.id, { method: 'POST', keepalive: true }).catch(() => {});   // one more on the owner's count (acct/stats.mjs), nothing about the student
+      });
+      return a;
+    };
+    const body = el('div', { class: 'cs-in', id }, el('div', { class: 'cs-pad' },
+      el('div', {}, el('h3', { text: 'To know' }), el('ul', { 'data-noi18n': o.raw ? '' : null }, d.pts.map(t => el('li', { text: t })))), n ? el('div', {}, el('h3', { text: d.label }), eqRows(o, d.rows)) : null));
+    body.inert = true;
+    const more = el('button', { class: 'cs-more', type: 'button', 'aria-expanded': 'false', 'aria-controls': id, onclick: () => {
+      const on = more.getAttribute('aria-expanded') !== 'true';
+      more.setAttribute('aria-expanded', String(on)); box.classList.toggle('open', on); body.inert = !on;
+    } }, el('span', { class: 'cs-ic', 'aria-hidden': 'true' }, svg(DOC)), el('b', { text: 'Cheat sheet' }), svg('M6 9l6 6 6-6', 'cs-ch'));
+    const box = el('div', { class: 'cs' + (n ? '' : ' no-eq') }, el('div', { class: 'cs-bar' }, more, get()), body);
+    return box;
+  }
+  RH.learn = { stats, tick, ask, decorate, jump, land, sheet };
 })();

@@ -12,6 +12,7 @@ const SCHEMA = [
   'CREATE TABLE IF NOT EXISTS visits (day TEXT NOT NULL, vid TEXT NOT NULL, last INTEGER NOT NULL, PRIMARY KEY (day, vid))',
   'CREATE TABLE IF NOT EXISTS visitdays (day TEXT PRIMARY KEY, n INTEGER NOT NULL)',
   'CREATE TABLE IF NOT EXISTS notnow (day TEXT PRIMARY KEY, clicks INTEGER NOT NULL, people INTEGER NOT NULL)',
+  'CREATE TABLE IF NOT EXISTS downloads (day TEXT NOT NULL, course TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, course))',
 ];
 let made = false;   // once per isolate
 async function open(env) {
@@ -66,6 +67,9 @@ export const statsStore = env => ({
   // "Not now" on a review prompt: two plain counts a day, every click and the first one of each device
   declined: async (day, first) => { await (await open(env)).prepare('INSERT INTO notnow (day, clicks, people) VALUES (?, 1, ?) ON CONFLICT (day) DO UPDATE SET clicks = clicks + 1, people = people + excluded.people').bind(day, first ? 1 : 0).run(); },
   notnow: async week => (await open(env)).prepare('SELECT COALESCE(SUM(people), 0) AS people, COALESCE(SUM(clicks), 0) AS clicks, COALESCE(SUM(CASE WHEN day >= ? THEN clicks END), 0) AS week FROM notnow').bind(week).first(),
+  // the cheat sheets downloaded: a plain count a day and a course
+  downloaded: async (day, course) => { await (await open(env)).prepare('INSERT INTO downloads (day, course, n) VALUES (?, ?, 1) ON CONFLICT (day, course) DO UPDATE SET n = n + 1').bind(day, course).run(); },
+  downloads: async week => (await open(env)).prepare('SELECT COALESCE(SUM(n), 0) AS total, COALESCE(SUM(CASE WHEN day >= ? THEN n END), 0) AS week FROM downloads').bind(week).first(),
   // the days older than `day`: each one's total goes to visitdays (a plain number), then its hashes are deleted, both or neither
   prune: async day => {
     const db = await open(env);

@@ -2130,3 +2130,5 @@ multiple choice||choix multiples
 in your own words||avec tes propres mots
 Practise by session: multiple choice, or questions answered in your own words.||Entraîne-toi par séance : des questions à choix multiples, ou des questions auxquelles tu réponds avec tes propres mots.
 Exercise this session||S'exercer sur cette séance
+Three meanings of power||Trois sens du pouvoir
+Two conceptions of politics||Deux conceptions de la politique

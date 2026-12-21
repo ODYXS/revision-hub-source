@@ -3,7 +3,8 @@
 //                        server stores, per Paris day, a hash of (STATS_SALT, day, IP, browser), so one visitor counts once a day.
 //   POST /api/presence?notnow=first|again → someone answered "Not now" to a review prompt (fb/feedback.js): one more on the day's
 //                        count, `first` when this device had never done so. Nothing about the visitor is kept.
-//   GET  /api/stats    → the counts, and notnow { people, clicks, week }: the counts (now, today, week = distinct visitors over the last 7 Paris days), for the admin only: the login's e-mail must be STATS_ADMIN_EMAIL, else 403 (the
+//   POST /api/presence?download=<course id> → a cheat sheet was downloaded (base/learnkit.js): one more on the day's count for that course. Nothing about the visitor is kept.
+//   GET  /api/stats    → the counts, notnow { people, clicks, week } and downloads { total, week }: the counts (now, today, week = distinct visitors over the last 7 Paris days), for the admin only: the login's e-mail must be STATS_ADMIN_EMAIL, else 403 (the
 //                        hub's dashboard shows the card only when this answers 200).
 //   GET  /api/stats?insights → the same admin only: { today, days: [{ day, n }], courses: [{ course, s }], visits, saved, active, push }, the
 //                        dashboard's infographics. Totals only, never one account's data. A day's hashes go after a week, its total stays.
@@ -13,6 +14,7 @@ import { accountsOpen, currentUser } from './auth.mjs';
 const NOW_WINDOW = 150_000;   // seen in the last 2.5 minutes = on the site now (a page pings every minute, a hidden tab not at all)
 const KEEP_DAYS = 7;
 const TREND_DAYS = 30;
+const SHEETS = ['macro', 'fa', 'pol', 'word', 'excel', 'spa'];   // the courses with a cheat sheet to download
 const OLD_COURSES = ['ccs', 'sgc', 'hub'];   // no longer courses, or the hub itself: left out of the study time by course
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const fail = (status, error, message) => json(status, { error, message });
@@ -34,7 +36,12 @@ export async function presence(req, env, store) {
     let oh = ''; try { oh = new URL(origin).host; } catch (e) {}
     if (oh !== new URL(req.url).host && !/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(oh)) return fail(403, 'origin', 'Not allowed.');
   }
-  const now = Date.now(), day = parisDay(now), no = new URL(req.url).searchParams.get('notnow');
+  const now = Date.now(), day = parisDay(now), q = new URL(req.url).searchParams, no = q.get('notnow'), file = q.get('download');
+  if (file != null) {
+    if (!SHEETS.includes(file)) return fail(400, 'bad', 'Invalid data.');
+    try { await store.downloaded(day, file); } catch (e) { return fail(500, 'storage', 'Not counted.'); }
+    return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
+  }
   if (no != null) {
     if (no !== 'first' && no !== 'again') return fail(400, 'bad', 'Invalid data.');
     try { await store.declined(day, no === 'first'); } catch (e) { return fail(500, 'storage', 'Not counted.'); }
@@ -60,6 +67,6 @@ export async function stats(req, env, store) {
     }
     const counts = await store.count(day, now - NOW_WINDOW, week);
     await store.prune(parisDay(now - KEEP_DAYS * 864e5));
-    return json(200, { now: counts.now, today: counts.today, week: counts.week, notnow: await store.notnow(week) });
+    return json(200, { now: counts.now, today: counts.today, week: counts.week, notnow: await store.notnow(week), downloads: await store.downloads(week) });
   } catch (e) { return fail(500, 'storage', 'Not available right now.'); }
 }

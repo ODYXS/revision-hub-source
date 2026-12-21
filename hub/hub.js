@@ -11,10 +11,16 @@
     { id: 'bs', course: 'Business Software', color: '#c23a7c', href: '#software' },
     { id: 'macro', course: 'Macroeconomics', color: '#d99a1e', href: 'macro.html' },
     { id: 'spa', course: 'Spanish', color: '#e0552b', href: 'spanish.html' },
+    // The six subjects of Nexus, the partner site (asked on 21 December 2026: a card each). ext: it opens there, in a new tab; no progress of
+    // ours, so an arrow takes the ring's place, and a pill over the name says whose it is.
+    ...[['mgmt', 'Management', '#2f8fd0'], ['sgc', 'Societal & Global Challenges', '#2aa39a'], ['comm', 'Composition & Communication', '#e3b008'],
+      ['mkt', 'Marketing Diagnosis', '#d6455d'], ['math', 'Mathematics', '#7a5ae0'], ['fre', 'French, Intermediate', '#5b7a99']]
+      .map(([s, course, color]) => ({ id: 'nx-' + s, course, color, href: '{{NEXUS_URL}}?s=' + s, ext: true, tag: 'Partner · Nexus', cta: 'Open on Nexus' })),
   ];
   // how far a course is, in percent: the ticks of its Learn sections, kept by the course page in its own saved object (a course with no ticks yet reads 0, so every card shows its ring)
   const PROG_KEY = { pol: ['pol-lab-v1'], macro: ['macro-lab-v1'], fa: ['it4u-ledger-lab-v1'], spa: ['spa-lab-v1'], bs: ['bs-word-v1', 'bs-excel-v1'] };   // Business Software is two pages (Word, Excel): its card shows their average
   const progOf = id => {
+    if (COURSES.find(k => k.id === id).ext) return null;
     const one = key => { try { const o = JSON.parse(localStorage.getItem(key) || 'null'); return o ? Math.max(0, Math.min(100, Math.round(o.pct || 0))) : 0; } catch (e) { return 0; } };
     const keys = PROG_KEY[id] || []; return keys.length ? Math.round(keys.reduce((s, k) => s + one(k), 0) / keys.length) : 0;
   };
@@ -148,7 +154,13 @@
     if (tw > room) c.font = `600 ${Math.floor(16 * room / tw)}px "Familjen Grotesk"`;
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(label, x + w / 2, y + h / 2 + 1);
     plainFont(c);
-    if (ring) {   // the course's progress: a ring in the pill's right end, concentric with it and 4 px in; the percentage in its middle
+    if (ring && ring.arrow) {   // a course on another site: an arrow out, in a disc where the ring would be
+      const R = h / 2 - 4, cx = x + w - h / 2, cy = y + h / 2, a = 4.6;
+      c.fillStyle = day ? hexA(md.ink, 0.1) : 'rgba(255,255,255,.16)'; c.beginPath(); c.arc(cx, cy, R, 0, 2 * Math.PI); c.fill();
+      c.strokeStyle = md.ink; c.lineWidth = 2; c.lineCap = c.lineJoin = 'round';
+      c.beginPath(); c.moveTo(cx - a, cy + a); c.lineTo(cx + a, cy - a); c.moveTo(cx - a * 0.7, cy - a); c.lineTo(cx + a, cy - a); c.lineTo(cx + a, cy + a * 0.7); c.stroke();
+      c.lineCap = 'butt'; c.lineJoin = 'miter';
+    } else if (ring) {   // the course's progress: a ring in the pill's right end, concentric with it and 4 px in; the percentage in its middle
       const lw = 4, R = h / 2 - 4 - lw / 2, cx = x + w - h / 2, cy = y + h / 2, a0 = -Math.PI / 2;
       c.lineWidth = lw; c.lineCap = 'round';
       c.strokeStyle = day ? hexA(md.ink, 0.14) : 'rgba(255,255,255,.2)'; c.beginPath(); c.arc(cx, cy, R, 0, 2 * Math.PI); c.stroke();
@@ -175,18 +187,24 @@
     titleFont(c, fs);
     const lines = wrapText(c, shownT(k.course), w * 0.84), lh = fs * 1.08;
     let y = bp + (titleRoom(h, bp) - lines.length * lh) / 2;
+    if (k.tag && h < 320) y = bp + 20 + (h - 2 * bp - BTN_H - 20 - lines.length * lh) / 2;   // a short card on a phone: the name is centred between the header and the button
     c.textAlign = 'center'; c.textBaseline = 'top'; c.fillStyle = md.ink;
-    for (const l of lines) { c.fillText(l, w / 2, y); y += lh; }
+    const top = y; for (const l of lines) { c.fillText(l, w / 2, y); y += lh; }
     plainFont(c);
+    if (k.tag) {   // the partner site: a quiet header along the card's top, its rules reaching the button's two edges
+      c.font = '600 14px "Familjen Grotesk"'; const t = shown(k.tag), tw = c.measureText(t).width, ty = bp + 10, gap = 12, x1 = (w - tw) / 2 - gap;
+      c.fillStyle = hexA(md.ink, 0.8); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, w / 2, ty + 1);
+      c.strokeStyle = hexA(md.ink, 0.22); c.lineWidth = 1; c.beginPath(); c.moveTo(bp + 4, ty + 0.5); c.lineTo(x1, ty + 0.5); c.moveTo(w - x1, ty + 0.5); c.lineTo(w - bp - 4, ty + 0.5); c.stroke(); plainFont(c);
+    }
     const pc = k.href ? progOf(k.id) : null;   // a course with ticks shows its progress as a ring in the button
-    drawPill(c, bp, h - bp - BTN_H, w - 2 * bp, BTN_H, shown(k.href ? 'Enter course' : k.soon), md, !!k.href, pc != null ? { pc, color: k.color } : null);
+    drawPill(c, bp, h - bp - BTN_H, w - 2 * bp, BTN_H, shown(k.cta || (k.href ? 'Enter course' : k.soon)), md, !!k.href, k.ext ? { arrow: true } : pc != null ? { pc, color: k.color } : null);
     c.textAlign = 'left';
   }
 
   // ---------- WebGL ----------
   const FS_BODY = `
 uniform vec2 uRes; uniform float uDpr, uTs, uCy, uWb, uHb, uR, uX0, uSMax, uPitch, uN, uOff, uTime, uVel, uPad, uDay, uMix, uDis, uPop;
-uniform vec2 uCell, uAtlas, uPopC; uniform sampler2D uTexN, uTexD; uniform vec3 uRoom, uGlow, uFl; uniform float uRing, uLook;
+uniform vec2 uCell, uAtlas, uPopC; uniform sampler2D uTexN, uTexD; uniform vec3 uRoom, uGlow, uFl; uniform float uRing, uLook, uCols;
 float baseLod;
 float slotX(vec2 s, out float i){ float x = s.x + uOff; float k = floor((x + uPitch*0.5)/uPitch); i = mod(k, uN); return x - k*uPitch; }
 float boxSd(float lx, float ly){ vec2 q = abs(vec2(lx, ly)) - vec2(uWb, uHb)*0.5 + uR; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uR; }
@@ -198,9 +216,8 @@ vec4 tint(vec2 uv, float lod){
 }
 vec4 strip(vec2 s, float bias, float aa){
   float i; float lx = slotX(s, i);
-  vec2 c = vec2(i*uCell.x + uPad + lx + uWb*0.5, uPad + s.y + uHb*0.5);
-  c.x = clamp(c.x, i*uCell.x + 1.0, (i + 1.0)*uCell.x - 1.0);
-  c.y = clamp(c.y, 1.0, uCell.y - 1.0);
+  vec2 cell = vec2(mod(i, uCols), floor(i/uCols + 0.001))*uCell;   // the atlas is a grid, uCols cards a row
+  vec2 c = clamp(vec2(uPad + lx + uWb*0.5, uPad + s.y + uHb*0.5), vec2(1.0), uCell - 1.0) + cell;
   float cov = clamp(0.5 - boxSd(lx, s.y)/aa, 0.0, 1.0);
   return tint(c/uAtlas, baseLod + bias)*cov;
 }
@@ -323,7 +340,7 @@ void main(){
   outc = mix(outc, uRoom, uDis*0.55);
   FRAG = vec4(outc, 1.0);
 }`;
-  const UNIFORMS = ['uLook', 'uRes', 'uDpr', 'uTs', 'uCy', 'uWb', 'uHb', 'uR', 'uX0', 'uSMax', 'uPitch', 'uN', 'uOff', 'uTime', 'uVel', 'uPad', 'uDay', 'uMix', 'uDis', 'uPop', 'uPopC', 'uCell', 'uAtlas', 'uTexN', 'uTexD', 'uRoom', 'uGlow', 'uFl', 'uRing'];
+  const UNIFORMS = ['uCols', 'uLook', 'uRes', 'uDpr', 'uTs', 'uCy', 'uWb', 'uHb', 'uR', 'uX0', 'uSMax', 'uPitch', 'uN', 'uOff', 'uTime', 'uVel', 'uPad', 'uDay', 'uMix', 'uDis', 'uPop', 'uPopC', 'uCell', 'uAtlas', 'uTexN', 'uTexD', 'uRoom', 'uGlow', 'uFl', 'uRing'];
   const atlases = { night: document.createElement('canvas'), day: document.createElement('canvas') };
   let gl = null, U = {}, texs = null, ready = false, atlasTs = 1;
 
@@ -360,16 +377,18 @@ void main(){
       g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR);
     });
     g.uniform1i(U.uTexN, 0); g.uniform1i(U.uTexD, 1);
-    g.uniform2f(U.uCell, 1, 1); g.uniform2f(U.uAtlas, 1, 1); g.uniform1f(U.uPad, PAD); g.uniform1f(U.uTs, 0);
+    g.uniform2f(U.uCell, 1, 1); g.uniform1f(U.uCols, 1); g.uniform2f(U.uAtlas, 1, 1); g.uniform1f(U.uPad, PAD); g.uniform1f(U.uTs, 0);
     gl = g;
   }
   const pot = v => 2 ** Math.ceil(Math.log2(Math.max(1, v)));
+  const COLS = 4, LINES = Math.ceil(N / COLS);   // the cards are painted in a grid: eleven in one row would be too wide an image to stay sharp
+  const texSize = v => gl.texStorage2D ? Math.ceil(v) : pot(Math.ceil(v));   // WebGL 1 can only shrink an image whose sides are powers of two
   function paintAtlas(cvs, md, cw, ch, ts) {
-    cvs.width = pot(Math.ceil(N * cw * ts)); cvs.height = pot(Math.ceil(ch * ts));
+    cvs.width = texSize(COLS * cw * ts); cvs.height = texSize(LINES * ch * ts);
     const c = cvs.getContext('2d');
     c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cvs.width, cvs.height); c.setTransform(ts, 0, 0, ts, 0, 0);
     const fs = titleSize(c, G.Wb, G.Hb, G.bp);
-    COURSES.forEach((k, i) => { c.save(); c.translate(i * cw + PAD, PAD); drawCard(c, k, G.Wb, G.Hb, fs, md, G.bp); c.restore(); });
+    COURSES.forEach((k, i) => { c.save(); c.translate(i % COLS * cw + PAD, Math.floor(i / COLS) * ch + PAD); drawCard(c, k, G.Wb, G.Hb, fs, md, G.bp); c.restore(); });
   }
   function upload(t, cvs, unitNo) {
     gl.activeTexture(gl.TEXTURE0 + unitNo); gl.bindTexture(gl.TEXTURE_2D, t);
@@ -384,11 +403,11 @@ void main(){
     if (!gl || gl.isContextLost()) return;
     const cw = G.Wb + 2 * PAD, ch = G.Hb + 2 * PAD, max = gl.getParameter(gl.MAX_TEXTURE_SIZE);
     let ts = Math.min(devicePixelRatio || 1, 2);
-    while ((pot(N * cw * ts) > max || pot(ch * ts) > max) && ts > 0.5) ts -= 0.25;
+    while ((texSize(COLS * cw * ts) > max || texSize(LINES * ch * ts) > max || texSize(COLS * cw * ts) * texSize(LINES * ch * ts) > 16.7e6) && ts > 0.5) ts -= 0.25;   // 16.7 million: the largest canvas an iPhone paints
     paintAtlas(atlases.night, MOODS.night, cw, ch, ts); upload(texs.night, atlases.night, 0);
     paintAtlas(atlases.day, MOODS.day, cw, ch, ts); upload(texs.day, atlases.day, 1);
     gl.uniform2f(U.uCell, cw, ch); gl.uniform2f(U.uAtlas, atlases.night.width / ts, atlases.night.height / ts);
-    gl.uniform1f(U.uTs, ts); atlasTs = ts; ready = true;
+    gl.uniform1f(U.uTs, ts); gl.uniform1f(U.uCols, COLS); atlasTs = ts; ready = true;
   }
   function sizeGL() {
     if (!gl) return;
@@ -415,8 +434,8 @@ void main(){
       const h = document.createElement('h2'); h.textContent = k.course;
       let b;
       if (k.href) {
-        b = document.createElement('a'); b.href = k.href; b.className = 'pill lg irid'; b.textContent = 'Enter course'; b.setAttribute('aria-label', 'Enter ' + k.course);
-        b.onclick = e => {
+        b = document.createElement('a'); b.href = k.href; b.className = 'pill lg irid'; b.textContent = k.cta || 'Enter course'; b.setAttribute('aria-label', enterName(k));
+        if (k.ext) { b.target = '_blank'; b.rel = 'noopener noreferrer'; } else b.onclick = e => {
           if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { remember(k.id); return; }
           e.preventDefault();
           if (k.href[0] === '#') { openView(k.href.slice(1)); return; }
@@ -431,6 +450,7 @@ void main(){
         ring.lastChild.textContent = pc >= 100 ? '100' : pc + '%'; const pf = ring.querySelector('.pf'); pf.style.strokeDasharray = pc + ' 100'; if (!pc) pf.style.opacity = '0';
         b.append(ring);
       }
+      if (k.tag) { const t = document.createElement('span'); t.className = 'flat-tag'; t.textContent = k.tag; h.append(t); }
       card.append(h, b);
       card.dataset.i = i; return card;
     }));
@@ -449,20 +469,22 @@ void main(){
   // ---------- carousel state ----------
   const wrap = v => ((v + N / 2) % N + N) % N - N / 2;
   const mod = v => ((v % N) + N) % N;
-  const track = $('track'), ind = $('ind'), SLOT = 36;
+  const enterName = k => k.ext ? k.course + ': open on Nexus' : 'Enter ' + k.course;
+  const track = $('track'), ind = $('ind'), SHOWN = 5;   // the dock shows five dots, whatever the number of courses: it keeps Review & Contact's size
   const dots = COURSES.map((k, i) => {
     const b = document.createElement('button'); b.className = 'dot'; b.type = 'button';
     b.setAttribute('aria-label', 'Show ' + k.course); b.style.setProperty('--dc', k.color); b.append(document.createElement('i'));
-    b.onclick = () => goTo(i); track.append(b); return b;
+    b.onclick = () => { if (!swiped) goTo(i); }; track.append(b); return b;
   });
   let glow = unit(COURSES[START].color);
   function setActive(a) {
     active = a;
     const k = COURSES[a];
-    dots.forEach((d, i) => d.setAttribute('aria-current', i === a ? 'true' : 'false'));
+    dots.forEach((d, i) => { d.setAttribute('aria-current', i === a ? 'true' : 'false'); d.tabIndex = Math.abs(wrap(i - a)) > SHOWN / 2 ? -1 : 0; });
     enterBtn.hidden = !k.href;   // the courses not open yet: the card's own label shows (Work in progress / Coming soon), nothing to enter
     if (k.href) enterBtn.href = k.href;
-    enterBtn.setAttribute('aria-label', 'Enter ' + k.course);
+    if (k.ext) { enterBtn.target = '_blank'; enterBtn.rel = 'noopener noreferrer'; } else { enterBtn.removeAttribute('target'); enterBtn.removeAttribute('rel'); }
+    enterBtn.setAttribute('aria-label', enterName(k));
     root.style.setProperty('--rh-accent', k.color);
     live.textContent = k.course + (k.href ? '' : ', ' + k.soon.toLowerCase()) + '. Course ' + (a + 1) + ' of ' + N + '.';
     if (flat) {
@@ -470,15 +492,13 @@ void main(){
       if (c && Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid) > 4) c.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
     }
   }
-  // The bubble follows the carousel. Between the last course and the first it sweeps back across
-  // the whole dock instead of vanishing on one side; its own springy lag makes it stretch and wobble.
+  // The dots slide round without end, as the Learn chapters: the open course's is always in the middle, the others fade out at the
+  // edges (asked on 21 December 2026, when Nexus's subjects joined). The bubble stays in the middle; its springy lag makes it stretch and wobble.
   let indX = null, indV = 0;
   const IK = 420, IC = 2 * Math.sqrt(IK) * 0.6;
   function moveIndicator(dt) {
-    const m = mod(offset), lastDot = N - 1;
-    const pos = m <= lastDot ? m : lastDot * (N - m);
-    const slot = dots[0].getBoundingClientRect().width || SLOT;   // a dot's width: 36, less when the dock is narrow
-    const tx = slot / 2 + slot * pos;
+    const m = mod(offset), wide = track.clientWidth || 180, slot = wide / SHOWN, tx = slot * offset;   // a dot's room: 36, less when the dock is narrow
+    dots.forEach((d, i) => { d.style.transform = `translateX(${(wide / 2 + slot * (wrap(i - m) - 0.5)).toFixed(2)}px)`; d.style.width = slot + 'px'; });
     if (indX === null || reduce) { indX = tx; indV = 0; }
     else for (let left = dt; left > 0; left -= 1 / 240) {
       const h = Math.min(left, 1 / 240);
@@ -486,14 +506,25 @@ void main(){
     }
     const i0 = Math.floor(m) % N, c = mix(COURSES[i0].color, COURSES[(i0 + 1) % N].color, m - Math.floor(m));
     const sp = Math.abs(indV), sx = 1 + Math.min(sp / 380, 0.9), sy = 1 - Math.min(sp / 2600, 0.22);
-    ind.style.transform = `translateX(${indX.toFixed(2)}px) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
+    const lag = Math.max(-slot * 0.7, Math.min(slot * 0.7, indX - tx));
+    ind.style.transform = `translateX(${(wide / 2 + lag).toFixed(2)}px) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
     ind.style.setProperty('--c1', css(c));
     ind.style.setProperty('--c2', css(c.map(v => Math.round(v + (255 - v) * 0.45))));
     return Math.abs(tx - indX) < 0.05 && Math.abs(indV) < 1;
   }
-  // a dot goes straight to its course, in the dots' own order (the arrows are the ones that loop round)
-  const goTo = i => { const base = Math.round(target); target = base + (i - mod(base)); wake(); };
+  // a dot goes to its course by the way it shows on
+  const goTo = i => { const base = Math.round(target); target = base + wrap(i - mod(base)); wake(); };
   const step = d => { target = Math.round(target) + d; wake(); };
+  // the dots are swiped or dragged too
+  let swipe = null, swiped = false;
+  track.addEventListener('pointerdown', e => { if (e.button === 0) swipe = { x: e.clientX, o: target, id: e.pointerId, on: false }; });
+  track.addEventListener('pointermove', e => {
+    if (!swipe) return; const dx = e.clientX - swipe.x;
+    if (!swipe.on) { if (Math.abs(dx) < 6) return; swipe.on = true; track.setPointerCapture(swipe.id); }
+    target = swipe.o - dx / (track.clientWidth / SHOWN); wake();
+  });
+  const endSwipe = () => { if (swipe && swipe.on) { swiped = true; setTimeout(() => { swiped = false; }, 0); target = Math.round(target); wake(); } swipe = null; };
+  track.addEventListener('pointerup', endSwipe); track.addEventListener('pointercancel', endSwipe);
   $('prev').onclick = () => step(-1);
   $('next').onclick = () => step(1);
   stage.addEventListener('keydown', e => {
@@ -609,6 +640,7 @@ void main(){
   enterBtn.onclick = e => {
     const k = COURSES[active]; if (!k.href) return;
     if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // new tab or window: a plain link
+    if (k.ext) { pop(enterBtn, e); return; }   // the partner site: the link opens its new tab, the hub stays
     e.preventDefault(); pop(enterBtn, e);
     if (k.href[0] === '#') openView(k.href.slice(1)); else leave(k);   // the room melts while the button bounces (Business Software: its Word / Excel view)
   };
@@ -779,7 +811,7 @@ void main(){
   const ROWS = { login: ['acctGoogleRow', 'acctEmailRow', 'acctPassRow'], register: ['acctGoogleRow', 'acctNameRow', 'acctEmailRow', 'acctPassRow', 'acctTermsRow', 'acctShareRow'], forgot: ['acctEmailRow'], reset: ['acctPassRow', 'acctPass2Row'], confirm: [] };
   // the terms of use in force (Legal information, "Last updated": change both together). Registering needs them ticked;
   // the account keeps this date (rh_terms), and Continue with Google saves it on an account that has none yet
-  const TERMS = '2026-12-21';
+  const TERMS = '2026-12-22';
   let resetting = false, busy = false;
   const say = (m, ...v) => { acctMsg.textContent = ''; requestAnimationFrame(() => { acctMsg.textContent = v.reduce((s, x, i) => s.replace('{' + i + '}', x), m); }); };   // said again on every try
   const setMode = (m, keepMsg) => {
@@ -1060,6 +1092,7 @@ void main(){
     $('dashPush').hidden = $('dashPick').hidden = false;
     const d = await r.json();
     $('adminNo').textContent = String(d.notnow.people); $('adminNoN').textContent = 'Clicks: ' + d.notnow.clicks + ' · this week: ' + d.notnow.week;
+    $('adminDown').textContent = String(d.downloads.total); $('adminDownN').textContent = 'This week: ' + d.downloads.week;
     $('adminNow').textContent = String(d.now); $('adminToday').textContent = String(d.today); $('adminWeek').textContent = String(d.week); box.hidden = false;
   }
   setInterval(() => { if (owner()) adminCard(); }, 60000);

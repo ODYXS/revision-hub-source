@@ -1704,6 +1704,43 @@ html.rh[data-mood="night"] .ltick[aria-pressed="true"]{color:#08170f}
 /* Weak spots: the third choice of the exercises' Type selector stays off until a question has been missed */
 .mcq-len.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mcq-len button:disabled{opacity:.5;cursor:not-allowed}
+/* the cheat sheet, in the chapter's title card. Its two download buttons are the strongest thing on the screen, open or closed: solid, tall, the main one in the
+   course's own bright colour, the other in the ink of the mood */
+.cs{margin-top:var(--sp-3);border-radius:var(--r-lg);background:color-mix(in oklab, var(--accent-fill) 14%, transparent);box-shadow:inset 0 0 0 var(--bw) color-mix(in oklab, var(--accent-fill) 60%, transparent)}
+.cs-bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);padding:var(--sp-3)}
+.cs-more{flex:1 1 220px;min-width:0;min-height:56px;display:flex;align-items:center;gap:var(--sp-3);padding:0 var(--sp-2);border:0;border-radius:var(--r-sm);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.cs-more:hover{background:color-mix(in oklab, var(--ink) 6%, transparent)}
+.cs-more b{font:600 1.05rem/1.2 var(--f-display)}
+.cs-ic{flex:none;width:36px;height:36px;border-radius:var(--r-sm);display:grid;place-items:center;background:color-mix(in oklab, var(--accent-fill) 32%, transparent)}
+.cs svg{flex:none;width:var(--ic-lg);height:var(--ic-lg);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cs-more[aria-expanded="true"] .cs-ch{transform:rotate(180deg)}
+.cs-go{box-sizing:border-box;flex:0 1 auto;min-height:56px;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);padding:0 var(--sp-5);border:0;border-radius:var(--r-pill);font:700 1.05rem/1.2 var(--f-display);cursor:pointer}
+.cs-go svg{width:22px;height:22px;stroke-width:2.1}
+.cs-go{background:var(--cs-main,var(--accent-fill));color:var(--cs-on,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 12px 26px -10px var(--accent-fill)}
+.cs-go:disabled{background:color-mix(in oklab, var(--ink) 12%, transparent);color:color-mix(in oklab, var(--ink) 72%, transparent);box-shadow:none;cursor:not-allowed}   /* the course is not whole yet */
+.cs-go:not(:disabled):hover{filter:brightness(1.07)}
+.cs-go:not(:disabled):active{transform:scale(.97)}
+:is(.cs-go,.cs-more):focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
+.cs-in{display:grid;grid-template-rows:0fr;visibility:hidden}
+.cs.open .cs-in{grid-template-rows:1fr;visibility:visible}
+.cs-pad{min-height:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-4) var(--sp-5);padding:0 calc(var(--sp-3) + var(--sp-2))}   /* on the title's left edge */
+.cs.open .cs-pad{padding-block:var(--sp-2) var(--sp-4)}
+.cs.no-eq .cs-pad{grid-template-columns:minmax(0,1fr)}
+.cs h3{margin:0 0 var(--sp-2);font:600 1rem/1.3 var(--f-display)}
+.cs ul{margin:0;padding-left:18px;font-size:.95rem;line-height:1.5}
+.cs li{margin:0 0 var(--sp-2)}
+.cs-eqs{margin:0;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);font-size:.93rem;line-height:1.4}
+.cs-eqs :is(dt,dd){margin:0;min-width:0;overflow-wrap:anywhere;padding:var(--sp-2) 0;border-top:var(--bw) solid var(--rule);display:flex;align-items:center}
+.cs-eqs .frac :is(.num,.den){font:inherit;white-space:normal}.cs-eqs .frac .den{align-self:stretch}   /* the course's .num is a figure's class elsewhere, in its own face */
+.cs-eqs dt{padding-right:var(--sp-3);color:var(--muted)}
+.cs-eqs dd{justify-content:flex-end;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.cs-eqs :is(dt,dd):is(:nth-child(1),:nth-child(2)){border-top:0}
+@media (prefers-reduced-motion:no-preference){
+  .cs-in{transition:grid-template-rows var(--dur-2) var(--ease),visibility 0s var(--dur-2)}.cs.open .cs-in{transition:grid-template-rows var(--dur-2) var(--ease),visibility 0s}
+  .cs-ch{transition:transform var(--dur-2) var(--ease)}.cs-go{transition:transform var(--dur-1) var(--spring),filter var(--dur-1) var(--ease)}
+}
+@media (max-width:760px){.cs-pad{grid-template-columns:minmax(0,1fr)}.cs-go{padding-inline:var(--sp-3)}}
+@media (max-width:640px){.cs-more,.cs-go{flex:1 1 100%}.cs-ch{margin-left:auto}}   /* the button takes its own row, and fills it */
 </style>
 <script data-learnkit>
 /* Learn kit (Political Science and Macroeconomics): a tick on each Learn section, the progress the ticks give, and an Ask AI
@@ -1795,7 +1832,35 @@ html.rh[data-mood="night"] .ltick[aria-pressed="true"]{color:#08170f}
     setTimeout(() => { const n = page.querySelectorAll('.lsec')[k]; if (n) n.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }, 500);
     return page;
   }
-  RH.learn = { stats, tick, ask, decorate, jump, land };
+  /* ---- the cheat sheet: in each chapter's title card, its download button always in view, the points and the table unfolding in place ----
+     The file, the whole course, is made ahead by tools/sheets/make.py: sheets/<id>-<en or fr>.pdf. o is the course's SHEET_OF: { id, course (its name), sub (the
+     cover's second line), chapters, title(c), lead(c), kicker(c), raw (its text is already in the page's language: kept away from the translator, which would rewrite 1.001 as 1,001), of(c), eq(text) => node, or none,
+     published: false while the course is not whole yet: the button waits, off, and make.py makes no file }; of(c) = { pts: [text], look, label, head, rows: [[name, text]] } */
+  const DOWN = 'M12 4v11M7 10.5l5 5 5-5M5 20h14', DOC = 'M7 3.5h7l4 4v13H7zM14 3.5v4h4M10 12.5h5M10 16.5h5';
+  const eqRows = (o, eqs) => el('dl', { 'data-noi18n': o.raw ? '' : null, class: 'cs-eqs' + (eqs.length < 6 ? ' few' : '') }, eqs.map(([name, eq]) => [el('dt', { text: name }), el('dd', {}, o.eq ? o.eq(eq) : eq)]).flat());
+  function sheet(o, c) {
+    const d = o.of(c), n = (d.rows || []).length, id = 'cs-' + c.id;
+    const lang = window.UI_LANG === 'fr' ? 'fr' : 'en', say = t => (window.uiT ? window.uiT(t) : t);
+    const get = () => {   // a link, so a phone saves the file too; it is named when it is clicked, once the dictionary is there
+      if (o.published === false) return el('button', { class: 'cs-go', type: 'button', disabled: true }, el('span', { text: 'Still Waiting for the Whole Course' }));
+      const a = el('a', { class: 'cs-go', href: 'sheets/' + o.id + '-' + lang + '.pdf', download: '', type: 'application/pdf' }, svg(DOWN), el('span', { text: 'Download the whole course' }));
+      a.addEventListener('click', () => {
+        a.download = say(o.course) + ' - ' + say('Cheat sheet') + '.pdf';
+        fetch('/api/presence?download=' + o.id, { method: 'POST', keepalive: true }).catch(() => {});   // one more on the owner's count (acct/stats.mjs), nothing about the student
+      });
+      return a;
+    };
+    const body = el('div', { class: 'cs-in', id }, el('div', { class: 'cs-pad' },
+      el('div', {}, el('h3', { text: 'To know' }), el('ul', { 'data-noi18n': o.raw ? '' : null }, d.pts.map(t => el('li', { text: t })))), n ? el('div', {}, el('h3', { text: d.label }), eqRows(o, d.rows)) : null));
+    body.inert = true;
+    const more = el('button', { class: 'cs-more', type: 'button', 'aria-expanded': 'false', 'aria-controls': id, onclick: () => {
+      const on = more.getAttribute('aria-expanded') !== 'true';
+      more.setAttribute('aria-expanded', String(on)); box.classList.toggle('open', on); body.inert = !on;
+    } }, el('span', { class: 'cs-ic', 'aria-hidden': 'true' }, svg(DOC)), el('b', { text: 'Cheat sheet' }), svg('M6 9l6 6 6-6', 'cs-ch'));
+    const box = el('div', { class: 'cs' + (n ? '' : ' no-eq') }, el('div', { class: 'cs-bar' }, more, get()), body);
+    return box;
+  }
+  RH.learn = { stats, tick, ask, decorate, jump, land, sheet };
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">
@@ -2209,7 +2274,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="35e465bcef7e" data-parts="core,pol">
+<script data-i18n data-ver="64c85d56741a" data-parts="core,pol">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -3214,6 +3279,19 @@ const EXPLAIN = [
     model: `Authoritarian conservatism rejects social change, defends authority and unquestioning obedience, and favours autocracy. Paternalistic conservatism accepts gradual, moderate change to conserve, and sees privilege as bringing noblesse oblige and duties towards the less well-off. Libertarian conservatism advocates a free market with authority, duty and a strong state for order. The New Right combines neoliberalism, which has absolute faith in the market, with neoconservatism, which stresses authority and emerged as a reaction against the permissive 1960s.`,
     ideas: [`Authoritarian conservatism: rejects social change and favours authority and autocracy over democracy.`, `Paternalistic conservatism: gradual change to conserve, and authority exercised for the good of the less well-off.`, `Libertarian conservatism: a free market combined with authority, duty and a strong state for order.`, `The New Right: neoliberalism's faith in the market, combined with neoconservatism's stress on authority.`] },
 ];
+/* Political Science: the cheat sheet (RH.learn.sheet; the PDFs of tools/sheets/make.py). Nothing is written here: a session's key points are the key sentences
+   that close its Learn sections (p1_data.js), picked by the section's place, and its table is taken from a section's own. A section added in the middle
+   shifts them: add at the end. tiles: a key sentence made of "Name: text." parts. */
+const SHEET = {
+  s1: { pts: [2, 3, 4, 5, 6, 8, 9, 13] },
+  s2: { pts: [1, 2, 3, 7, 8, 9, 10, 12] },
+  s3: { pts: [0, 1, 4, 5, 12, 14, 15, 16, 9], look: [{ h: 'Two conceptions of politics', split: [8] }], table: [13, 0, 1] },
+  s4: { pts: [1, 2, 3, 4, 5, 7, 12, 16, 11], look: [{ h: 'Three meanings of power', tiles: 8 }], table: [15, 0, 1] },
+  s5: { pts: [0, 1, 3, 4, 7, 8, 9, 10] },
+  s7: { pts: [0, 1, 2, 4, 5, 6, 8, 11], table: [3, 0, 1] },
+  s8: { pts: [0, 2, 3, 4, 5, 7, 9, 13, 14], table: [1, 0, 1, 2] },
+  s9: { pts: [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11] },
+};
 /* ================= Political Science: the final exam paper (p3_app.js draws it) =================
    The paper of the course's individual exam, in the format of the mock exam (English track, 2025): Part 1 (8 points)
    has two knowledge questions; Part 2 (12 points) is one topic, an essay or a fictional case study with five questions.
@@ -3637,6 +3715,9 @@ const emph = t => {
 // the French page draws its Learn once the dictionary is in (the first draw may have come before it)
 window.addEventListener('i18n:ready', () => { if (typeof render === 'function') render(); });
 
+// the cheat sheet of a session (RH.learn.sheet; p1b_sheet.js picks its sections' key sentences), also what tools/sheets/make.py prints as PDFs
+const SHEET_OF = { id: 'pol', course: 'Political Science', sub: 'key ideas and key terms', chapters: CHAPTERS, title: c => c.title, lead: c => c.lead, kicker: c => 'Session ' + c.id.slice(1),
+  of: c => { const d = SHEET[c.id], [s, a, b, from = 0] = d.table || []; return { pts: d.pts.map(i => c.sections[i].key), look: d.look, label: 'Key terms', head: d.table && [c.sections[s].table.head[a], c.sections[s].table.head[b]], rows: d.table ? c.sections[s].table.rows.slice(from).map(r => [r[a], r[b]]) : [] }; } };
 VIEWS.learn = function () {
   const c = CH[S.chap] || CHAPTERS[0], N = CHAPTERS.length, at = CHAPTERS.indexOf(c);
   const track = h('div', { class: 'chapnav' }, Array.from({ length: 2 * RING + 1 }, (_, k) => {
@@ -3720,7 +3801,7 @@ VIEWS.learn = function () {
   const i = CHAPTERS.indexOf(c);
   const page = h('section', null, nav,
     VOICED.includes(c.id) ? RH.voice.mount('pol', c.id) : null,   // outside the card: a glass bar inside a blurred card made the card's text vanish
-    h('div', { class: 'sheet stack lhead' }, h('h2', { text: c.title }), h('p', { class: 'muted', text: c.lead })),
+    h('div', { class: 'sheet stack lhead' }, h('h2', { text: c.title }), h('p', { class: 'muted', text: c.lead }), RH.learn.sheet(SHEET_OF, c)),
     c.sections.map(sec),
     h('div', { class: 'row center lnav' },
       h('button', { class: 'btn' + (i < CHAPTERS.length - 1 ? '' : ' primary'), type: 'button', onclick: () => {   // Exercises, with only this session ticked (a finished run is cleared so the start screen shows; one in progress stays)

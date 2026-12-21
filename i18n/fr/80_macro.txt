@@ -1313,7 +1313,7 @@ Unemployment rate||Taux de chômage
 Employment-to-population ratio||Rapport emploi/population
 Employment / (working-age population) × 100||Emploi / (population en âge de travailler) × 100
 Labor force participation rate||Taux d'activité
-Labor force / (working-age population) × 100||Population active / (population en âge de travailler) × 100
+(Labor force) / (working-age population) × 100||(Population active) / (population en âge de travailler) × 100
 Worked example: the United States, May 2021||Exemple chiffré : les États-Unis, mai 2021
 Labor force 161 million, unemployed 9 million||Population active 161 millions, chômeurs 9 millions
 Unemployment rate = 9 / 161 × 100 ≈ 5.6%||Taux de chômage = 9 / 161 × 100 ≈ 5.6%
@@ -2718,3 +2718,52 @@ exams done||examens faits
 Start the exam||Commencer l'examen
 Exercise this chapter||S'exercer sur ce chapitre
 Exercises||Exercices
+An aggregate adds up individual quantities to measure something at national level. GDP is the most studied.||Un agrégat additionne des grandeurs individuelles pour mesurer quelque chose au niveau national. Le PIB est le plus étudié.
+GDP is calculated in three ways (production, income, expenditure): each measures the same circular flow.||Le PIB se calcule de trois façons (production, revenus, dépenses) : chacune mesure le même circuit économique.
+Counting value added avoids counting the same value twice.||Compter la valeur ajoutée évite de compter deux fois la même valeur.
+Total supply equals total demand. X − M is the balance of trade: positive is a surplus, negative a deficit.||L'offre totale est égale à la demande totale. X − M est la balance commerciale : positive, c'est un excédent ; négative, un déficit.
+Leakages (S, T, M) leave the circular flow; injections (I, G, X) bring demand back to firms.||Les fuites (S, T, M) sortent du circuit ; les injections (I, G, X) ramènent de la demande aux entreprises.
+Keynes: consumption depends on current disposable income, and rises by less than income. Saving is what is left.||Keynes : la consommation dépend du revenu disponible courant et augmente moins que le revenu. L'épargne est ce qui reste.
+When disposable income rises, the APC falls and the APS rises.||Quand le revenu disponible augmente, la PMC diminue et la PME augmente.
+Below the break-even income households dissave; above it they start to save.||En dessous du seuil d'épargne, les ménages désépargnent ; au-dessus, ils commencent à épargner.
+Fisher: households choose between consuming now and later. The higher the interest rate, the stronger the incentive to save.||Fisher : les ménages choisissent entre consommer maintenant et plus tard. Plus le taux d'intérêt est élevé, plus l'incitation à épargner est forte.
+A lower interest rate encourages investment, and a change in investment brings a larger change in income (the multiplier).||Un taux d'intérêt plus bas encourage l'investissement, et une variation de l'investissement entraîne une variation plus grande du revenu (le multiplicateur).
+Slowdown: growth falls but stays positive. Recession (INSEE): at least two consecutive quarters of falling GDP. Depression: a recession that lasts several years.||Ralentissement : la croissance baisse mais reste positive. Récession (INSEE) : au moins deux trimestres consécutifs de baisse du PIB. Dépression : une récession qui dure plusieurs années.
+GDP follows the territory, GNP the nationality.||Le PIB suit le territoire, le PNB la nationalité.
+Nominal GDP is at current prices, real GDP at constant prices: real GDP is the best measure to compare growth over time.||Le PIB nominal est à prix courants, le PIB réel à prix constants : le PIB réel est la meilleure mesure pour comparer la croissance dans le temps.
+PPP converts GDP into one unit to compare countries, taking the cost of living into account.||La PPA convertit les PIB dans une même unité pour comparer les pays, en tenant compte du coût de la vie.
+GDP leaves out household work, volunteering, the underground economy and the cost of pollution. The HDI adds health and education to income.||Le PIB laisse de côté le travail domestique, le bénévolat, l'économie souterraine et le coût de la pollution. L'IDH ajoute la santé et l'éducation au revenu.
+Schumpeter: innovations arrive in clusters and drive growth through creative destruction.||Schumpeter : les innovations arrivent en grappes et portent la croissance par la destruction créatrice.
+Inflation: a general and sustained increase in prices, so money loses purchasing power.||Inflation : une hausse générale et durable des prix, donc la monnaie perd du pouvoir d'achat.
+Disinflation: prices rise more slowly. Deflation: prices fall. Stagflation: high inflation with low growth or recession.||Désinflation : les prix montent moins vite. Déflation : les prix baissent. Stagflation : forte inflation avec une croissance faible ou une récession.
+With V and Y fixed, the price level depends on the money supply.||Avec V et Y fixes, le niveau des prix dépend de la masse monétaire.
+Four causes: demand-led, cost-push, the money supply, and strategic inflation.||Quatre causes : la demande, les coûts, la masse monétaire et l'inflation stratégique.
+Phillips curve: low unemployment goes with higher inflation, high unemployment with lower inflation.||Courbe de Phillips : un chômage faible va avec une inflation plus forte, un chômage élevé avec une inflation plus faible.
+Keynesians see a trade-off between the two. For monetarists it fails in the long term, so monetary policy belongs to an independent central bank.||Les keynésiens voient un arbitrage entre les deux. Pour les monétaristes, il échoue à long terme : la politique monétaire revient donc à une banque centrale indépendante.
+Unemployed: without a job, available for work and actively seeking it.||Chômeur : sans emploi, disponible pour travailler et en recherche active.
+Frictional: people between two jobs. Structural: the economy changes. Cyclical: not enough demand.||Frictionnel : entre deux emplois. Structurel : l'économie change. Conjoncturel : pas assez de demande.
+Frictional and structural unemployment make up natural unemployment.||Le chômage frictionnel et le chômage structurel forment le chômage naturel.
+Passive policies pay compensation. Active policies act on labor supply (training) and labor demand (subsidies, exemptions).||Les politiques passives versent des indemnités. Les politiques actives agissent sur l'offre de travail (formation) et sur la demande de travail (subventions, exonérations).
+Classical view: wages adjust and bring back full employment, so unemployment is voluntary or frictional. Remedy: lower labor costs.||Vision classique : les salaires s'ajustent et ramènent le plein emploi, donc le chômage est volontaire ou frictionnel. Remède : baisser le coût du travail.
+Keynesian view: effective demand sets employment, so unemployment can be involuntary. Remedy: support demand.||Vision keynésienne : la demande effective fixe l'emploi, donc le chômage peut être involontaire. Remède : soutenir la demande.
+Budget: receipts above expenses give a surplus, below a deficit. Debt adds up past deficits minus past surpluses.||Budget : des recettes supérieures aux dépenses donnent un excédent, inférieures un déficit. La dette est la somme des déficits passés moins les excédents passés.
+An income tax reduces the quantity of labor employed and potential GDP. The gap between before-tax and after-tax wages is the tax wedge.||Un impôt sur le revenu réduit la quantité de travail employée et le PIB potentiel. L'écart entre le salaire avant et après impôt est le coin fiscal.
+Laffer curve: above the tax rate T*, a higher rate brings in less tax revenue.||Courbe de Laffer : au-delà du taux T*, un taux plus élevé rapporte moins de recettes fiscales.
+Fiscal stimulus is automatic (triggered by the state of the economy) or discretionary (decided by the government).||La relance budgétaire est automatique (déclenchée par l'état de l'économie) ou discrétionnaire (décidée par le gouvernement).
+The government expenditure multiplier is greater than the tax multiplier.||Le multiplicateur des dépenses publiques est supérieur au multiplicateur fiscal.
+Monetary policy: the central bank moves its policy rates, which change the cost of credit, then consumption and investment.||Politique monétaire : la banque centrale modifie ses taux directeurs, qui changent le coût du crédit, puis la consommation et l'investissement.
+Instruments: open market operations and reserve requirements; near zero rates, quantitative easing and forward guidance.||Instruments : les opérations d'open market et les réserves obligatoires ; à des taux proches de zéro, l'assouplissement quantitatif et la communication prospective.
+In the long run money is neutral, and fiscal policy is limited by public debt.||À long terme, la monnaie est neutre et la politique budgétaire est limitée par la dette publique.
+Paris Agreement (2015): hold warming well below 2°C and pursue efforts to limit it to 1.5°C.||Accord de Paris (2015) : contenir le réchauffement nettement en dessous de 2 °C et poursuivre les efforts pour le limiter à 1,5 °C.
+Nordhaus: act at the lowest cost, guided by a cost–benefit analysis. Stern: act strongly now, because delay costs far more.||Nordhaus : agir au moindre coût, guidé par une analyse coûts-bénéfices. Stern : agir fortement dès maintenant, car attendre coûte bien plus cher.
+Biodiversity has three levels: species, genetic and ecosystem diversity.||La biodiversité a trois niveaux : la diversité des espèces, génétique et des écosystèmes.
+Tragedy of the commons (Hardin): a free, unmanaged resource is overexploited. Ostrom: communities can manage it themselves.||Tragédie des communs (Hardin) : une ressource libre et non gérée est surexploitée. Ostrom : les communautés peuvent la gérer elles-mêmes.
+Negative externalities are a market failure. Coase: private bargaining, with clear property rights and negligible transaction costs. Pigou: a tax, the polluter pays.||Les externalités négatives sont une défaillance du marché. Coase : la négociation privée, avec des droits de propriété clairs et des coûts de transaction négligeables. Pigou : une taxe, le pollueur paie.
+Three kinds of instruments: regulatory (standards), market-based (taxes, carbon markets) and voluntary (charters, eco-labels).||Trois types d'instruments : réglementaires (normes), de marché (taxes, marchés du carbone) et volontaires (chartes, écolabels).
+Sustainable development meets the needs of the present without compromising those of future generations.||Le développement durable répond aux besoins du présent sans compromettre ceux des générations futures.
+Solow and Stiglitz: the forms of capital are substitutable. Strong sustainability: natural capital is irreplaceable.||Solow et Stiglitz : les formes de capital sont substituables. Durabilité forte : le capital naturel est irremplaçable.
+APC =||PMC =
+APS =||PME =
+= 1 − APC||= 1 − PMC
+MPC||PMC
+How monetary policy works||Comment agit la politique monétaire

@@ -147,6 +147,9 @@ const learnSection = (s, k, c) => RH.learn.decorate(h('article', { class: 'sheet
   s.table ? lTable(s.table) : null,
   s.key ? h('p', { class: 'key', lang: isEs(s.key) ? 'es' : null, text: cell(s.key) }) : null), S, save, UNITS, c, k, lt(s.t));
 
+// the cheat sheet of a unit (RH.learn.sheet; e1f_sheet.js), also what tools/sheets/make.py prints as PDFs
+const SHEET_OF = { id: 'spa', raw: true, course: 'Spanish', sub: 'key ideas and vocabulary', chapters: UNITS, title: c => unitTitle(c.id), lead: () => '', kicker: c => 'Unit ' + c.id.slice(1),
+  of: c => { const d = SHEET[c.id]; return { pts: d.pts.map(lt), look: d.look, label: d.vocab ? 'Vocabulary' : lt(d.label), head: d.vocab ? ['Spanish', tx('English', 'Français')] : d.head.map(lt), rows: d.vocab ? VOCAB[d.vocab].rows.map(r => [r[0], gloss(r)]) : d.rows.map(r => r.map(lt)) }; } };
 VIEWS.learn = function () {
   const c = UNIT[S.unit] || UNITS[0], N = UNITS.length, at = UNITS.indexOf(c);
   const track = h('div', { class: 'chapnav' }, Array.from({ length: 2 * RING + 1 }, (_, k) => {
@@ -208,7 +211,7 @@ VIEWS.learn = function () {
       h('button', { class: 'chaparrow chapnext', type: 'button', 'aria-label': tx('Next unit', 'Unité suivante'), onclick: () => slide(1, '.chapnext') }, svgOf('M9 5l7 7-7 7'))));
   const i = UNITS.indexOf(c), last = i === UNITS.length - 1;
   return RH.learn.land(h('section', null, nav,
-    h('div', { class: 'sheet lhead' }, h('h2', { text: unitTitle(c.id) })),
+    h('div', { class: 'sheet lhead' }, h('h2', { text: unitTitle(c.id) }), RH.learn.sheet(SHEET_OF, c)),
     c.sections.map((s, k) => learnSection(s, k, c)),
     h('div', { class: 'row center lnav' },
       h('button', { class: 'btn' + (last ? ' primary' : ''), type: 'button', onclick: () => { S.pick = [c.id]; S.type = 'mcq'; if (S.mcq && S.mcq.done) S.mcq = null; save(); go('exercises'); } }, tx('Exercise this unit', 'S\'exercer sur cette unité')),

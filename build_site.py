@@ -5,7 +5,7 @@ Output: website/revision-hub/ = public/ (the pages), functions/ (the Pages Funct
   It is committed in this repo: Cloudflare Pages deploys it (its Root directory) on a push to main.
   A zip of the same folder is written beside it (website/revision-hub.zip, not committed).
 """
-import datetime, hashlib, html, json, pathlib, re, shutil, subprocess, urllib.parse, zipfile
+import datetime, hashlib, html, importlib.util, json, pathlib, re, shutil, subprocess, urllib.parse, zipfile
 ROOT = pathlib.Path(__file__).parent
 # ---- settings: fill these in, then rebuild ----
 GOATCOUNTER = ''   # your GoatCounter code, e.g. 'zadig-revision'  (turns on the private visitor dashboard)
@@ -85,21 +85,21 @@ def analytics():   # counts only after "Accept all" in the cookie pill (RH.cooki
 OUT = ROOT / 'website' / 'revision-hub'
 HUB_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>'
 SITES = [
-  ('accounting.html', 'fa/site/h_head.html', ['fa/site/' + x for x in ['f1_data.js','f2_engine.js','f3_views.js','f4_cases.js','f5_casedata.js','f6a_finals.js','f6_full.js','f7_bg.js']],
+  ('accounting.html', 'fa/site/h_head.html', ['fa/site/' + x for x in ['f1_data.js','f1b_sheet.js','f2_engine.js','f3_views.js','f4_cases.js','f5_casedata.js','f6a_finals.js','f6_full.js','f7_bg.js']],
    'Financial Accounting: the rules chapter by chapter, thirteen full exam-style cases scored out of 100%, spot the error and an exam-format MCQ.', '%231f6b45', 'A'),
   # Business Software: Word and Excel are one page built twice; {{APP}} {{NAME}} {{COLOR}} {{EMU_CSS}} are filled in for
   # each, and each page carries only its own software (the test engine, then its emulator and its question bank)
-  ('word.html', 'bs/site/b_head.html', ['bs/site/' + x for x in ['b1_data.js', 'b3_adapt.js', 'w1_model.js', 'w0_icons.js', 'w2_ui.js', 'w3_bank.js', 'b4_test.js', 'b6_learn.js', 'b2_app.js', 'b0_word_img.js', 'b0_bg.js']],
+  ('word.html', 'bs/site/b_head.html', ['bs/site/' + x for x in ['b1_data.js', 'b3_adapt.js', 'w1_model.js', 'w0_icons.js', 'w2_ui.js', 'w3_bank.js', 'b4_test.js', 'b6_learn.js', 'b7_sheet.js', 'b2_app.js', 'b0_word_img.js', 'b0_bg.js']],
    'Word for the TOSA: questions and tasks in a Word that runs in the browser, in the format of the exam (35 questions, 1 hour).', '%232b5fc4', 'W',
    {'APP': 'word', 'NAME': 'Word', 'COLOR': '#2b5fc4', 'EMU_CSS': (ROOT / 'bs' / 'site' / 'wd.css').read_text(encoding='utf-8')}),
-  ('excel.html', 'bs/site/b_head.html', ['bs/site/' + x for x in ['b1_data.js', 'b3_adapt.js', 'x1_engine.js', 'x2_ui.js', 'x3_bank.js', 'x4_univer.js', 'b4_test.js', 'b6_learn.js', 'b2_app.js', 'b0_excel_img.js', 'b0_bg.js']],
+  ('excel.html', 'bs/site/b_head.html', ['bs/site/' + x for x in ['b1_data.js', 'b3_adapt.js', 'x1_engine.js', 'x2_ui.js', 'x3_bank.js', 'x4_univer.js', 'b4_test.js', 'b6_learn.js', 'b7_sheet.js', 'b2_app.js', 'b0_excel_img.js', 'b0_bg.js']],
    'Excel for the TOSA: questions and tasks in an Excel that runs in the browser, in the format of the exam (35 questions, 1 hour).', '%23107c41', 'X',
    {'APP': 'excel', 'NAME': 'Excel', 'COLOR': '#107c41', 'EMU_CSS': (ROOT / 'bs' / 'site' / 'xl.css').read_text(encoding='utf-8')}),
-  ('macro.html', 'macro/site/m_head.html', ['macro/site/' + x for x in ['m1_data.js', 'm2_hints.js', 'm2_exam.js', 'm4_bg.js', 'm3_app.js']],
+  ('macro.html', 'macro/site/m_head.html', ['macro/site/' + x for x in ['m1_data.js', 'm1_sheet.js', 'm2_hints.js', 'm2_exam.js', 'm4_bg.js', 'm3_app.js']],
    'Macroeconomics: chapters 2 to 8 of Business Economics in Learn, an MCQ and the final exam, in its format, with new numbers every time.', '%23b07a10', 'M'),
-  ('polsci.html', 'pol/site/p_head.html', ['pol/site/' + x for x in ['p1_data.js', 'p2_exam.js', 'p2b_exam_more.js', 'p4_hemicycle.js', 'p5_bg.js', 'p3_app.js']],
+  ('polsci.html', 'pol/site/p_head.html', ['pol/site/' + x for x in ['p1_data.js', 'p1b_sheet.js', 'p2_exam.js', 'p2b_exam_more.js', 'p4_hemicycle.js', 'p5_bg.js', 'p3_app.js']],
    'Political Science I: sessions 1 to 5 and 7 to 9 of the course in Learn (ideology, liberalism, conservatism included), an MCQ, Explain and the final exam, in the format of the mock exam.', '%233d5cff', 'P'),
-  ('spanish.html', 'esp/site/e_head.html', ['esp/site/' + x for x in ['e1a_texts.js', 'e1b_vocab.js', 'e1c_units.js', 'e1d_quiz.js', 'e2_numbers.js', 'e4_photo.js', 'e5_bg.js', 'e3_app.js']],
+  ('spanish.html', 'esp/site/e_head.html', ['esp/site/' + x for x in ['e1a_texts.js', 'e1b_vocab.js', 'e1c_units.js', 'e1f_sheet.js', 'e1d_quiz.js', 'e2_numbers.js', 'e4_photo.js', 'e5_bg.js', 'e3_app.js']],
    'Spanish for business, BBA 1, Intermediate: the course texts, vocabulary and numbers in Learn, MCQ, language and reading exercises, a short essay and a timed exam.', '%23e0552b', 'S'),
 ]
 ASK = {  # course id, display name, example questions for the Ask AI panel
@@ -305,6 +305,10 @@ def build():
     shutil.copytree(ROOT / 'hub' / 'icons', PUB / 'icons')
     shutil.copy(ROOT / 'hub' / 'sw.js', PUB / 'sw.js')   # the service worker that shows a push notification (hub/hub.js registers it on opt-in)
     (PUB / 'intro').mkdir(); shutil.copy(ROOT / 'hub' / 'intro' / 'revision-hub-intro.mp4', PUB / 'intro' / 'revision-hub-intro.mp4')   # the hub's opening video (hub/intro.js)
+    if (ROOT / 'course-sheets').is_dir(): shutil.copytree(ROOT / 'course-sheets', PUB / 'sheets')   # the cheat sheets' PDFs (made with tools/sheets/make.py)
+    spec = importlib.util.spec_from_file_location('make_sheets', ROOT / 'tools' / 'sheets' / 'make.py'); mk = importlib.util.module_from_spec(spec); spec.loader.exec_module(mk)
+    made = ROOT / 'tools' / 'sheets' / 'made.txt'
+    if not made.exists() or made.read_text(encoding='utf-8').strip() != mk.stamp(): print('WARNING: the cheat sheets changed: run  py -X utf8 tools/sheets/make.py  then build again')
     if (ROOT / 'course-audio').is_dir(): shutil.copytree(ROOT / 'course-audio', PUB / 'audio')   # the spoken Learn chapters (Listen bar; made with tools/voice/)
     # Univer (Apache-2.0), the spreadsheet of the Excel tasks: bundled from node_modules (npm install), served from the site
     # itself (no CDN), loaded by excel.html only when a task needs it
@@ -344,6 +348,7 @@ def build():
     assert hub.count('{{INTRO}}') == 1; hub = hub.replace('{{INTRO}}', intro)
     for key, v in zip(('{{ACCT_SHARED}}', '{{DATA_SHARED}}', '{{PARTNER_ATTR}}', '{{TERMS_SHARED}}', '{{BACK_MAIN}}'), shared_login() + (back_main(),)):
         assert hub.count(key) == 1, key; hub = hub.replace(key, v)
+    assert hub.count('{{NEXUS_URL}}') == 1; hub = hub.replace('{{NEXUS_URL}}', html.escape(PARTNER_URL, quote=True))   # Nexus's six subjects, in the carousel
     assert hub.count('{{VAPID_PUBLIC}}') == 1; hub = hub.replace('{{VAPID_PUBLIC}}', VAPID_PUBLIC)
     assert hub.count('{{MAIN_URL}}') == 1; hub = hub.replace('{{MAIN_URL}}', html.escape(MAIN_PAGE_URL, quote=True))   # About's Visit Nexus Hub pill
     hub = hub.replace('{{UPDATED}}', f'{today.day} {today.strftime("%B %Y")}').replace('{{ICON}}', hub_icon()).replace('{{YEAR}}', str(today.year)).replace('{{HOST}}', legal_host()).replace('{{JOINT}}', joint()).replace('</head>', analytics() + i18n_block() + '</head>').replace('</body>', fb_block('hub', 'all') + END + '</body>')

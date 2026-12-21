@@ -1548,6 +1548,43 @@ html.rh[data-mood="night"] .ltick[aria-pressed="true"]{color:#08170f}
 /* Weak spots: the third choice of the exercises' Type selector stays off until a question has been missed */
 .mcq-len.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mcq-len button:disabled{opacity:.5;cursor:not-allowed}
+/* the cheat sheet, in the chapter's title card. Its two download buttons are the strongest thing on the screen, open or closed: solid, tall, the main one in the
+   course's own bright colour, the other in the ink of the mood */
+.cs{margin-top:var(--sp-3);border-radius:var(--r-lg);background:color-mix(in oklab, var(--accent-fill) 14%, transparent);box-shadow:inset 0 0 0 var(--bw) color-mix(in oklab, var(--accent-fill) 60%, transparent)}
+.cs-bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);padding:var(--sp-3)}
+.cs-more{flex:1 1 220px;min-width:0;min-height:56px;display:flex;align-items:center;gap:var(--sp-3);padding:0 var(--sp-2);border:0;border-radius:var(--r-sm);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.cs-more:hover{background:color-mix(in oklab, var(--ink) 6%, transparent)}
+.cs-more b{font:600 1.05rem/1.2 var(--f-display)}
+.cs-ic{flex:none;width:36px;height:36px;border-radius:var(--r-sm);display:grid;place-items:center;background:color-mix(in oklab, var(--accent-fill) 32%, transparent)}
+.cs svg{flex:none;width:var(--ic-lg);height:var(--ic-lg);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cs-more[aria-expanded="true"] .cs-ch{transform:rotate(180deg)}
+.cs-go{box-sizing:border-box;flex:0 1 auto;min-height:56px;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);padding:0 var(--sp-5);border:0;border-radius:var(--r-pill);font:700 1.05rem/1.2 var(--f-display);cursor:pointer}
+.cs-go svg{width:22px;height:22px;stroke-width:2.1}
+.cs-go{background:var(--cs-main,var(--accent-fill));color:var(--cs-on,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 12px 26px -10px var(--accent-fill)}
+.cs-go:disabled{background:color-mix(in oklab, var(--ink) 12%, transparent);color:color-mix(in oklab, var(--ink) 72%, transparent);box-shadow:none;cursor:not-allowed}   /* the course is not whole yet */
+.cs-go:not(:disabled):hover{filter:brightness(1.07)}
+.cs-go:not(:disabled):active{transform:scale(.97)}
+:is(.cs-go,.cs-more):focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
+.cs-in{display:grid;grid-template-rows:0fr;visibility:hidden}
+.cs.open .cs-in{grid-template-rows:1fr;visibility:visible}
+.cs-pad{min-height:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-4) var(--sp-5);padding:0 calc(var(--sp-3) + var(--sp-2))}   /* on the title's left edge */
+.cs.open .cs-pad{padding-block:var(--sp-2) var(--sp-4)}
+.cs.no-eq .cs-pad{grid-template-columns:minmax(0,1fr)}
+.cs h3{margin:0 0 var(--sp-2);font:600 1rem/1.3 var(--f-display)}
+.cs ul{margin:0;padding-left:18px;font-size:.95rem;line-height:1.5}
+.cs li{margin:0 0 var(--sp-2)}
+.cs-eqs{margin:0;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);font-size:.93rem;line-height:1.4}
+.cs-eqs :is(dt,dd){margin:0;min-width:0;overflow-wrap:anywhere;padding:var(--sp-2) 0;border-top:var(--bw) solid var(--rule);display:flex;align-items:center}
+.cs-eqs .frac :is(.num,.den){font:inherit;white-space:normal}.cs-eqs .frac .den{align-self:stretch}   /* the course's .num is a figure's class elsewhere, in its own face */
+.cs-eqs dt{padding-right:var(--sp-3);color:var(--muted)}
+.cs-eqs dd{justify-content:flex-end;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.cs-eqs :is(dt,dd):is(:nth-child(1),:nth-child(2)){border-top:0}
+@media (prefers-reduced-motion:no-preference){
+  .cs-in{transition:grid-template-rows var(--dur-2) var(--ease),visibility 0s var(--dur-2)}.cs.open .cs-in{transition:grid-template-rows var(--dur-2) var(--ease),visibility 0s}
+  .cs-ch{transition:transform var(--dur-2) var(--ease)}.cs-go{transition:transform var(--dur-1) var(--spring),filter var(--dur-1) var(--ease)}
+}
+@media (max-width:760px){.cs-pad{grid-template-columns:minmax(0,1fr)}.cs-go{padding-inline:var(--sp-3)}}
+@media (max-width:640px){.cs-more,.cs-go{flex:1 1 100%}.cs-ch{margin-left:auto}}   /* the button takes its own row, and fills it */
 </style>
 <script data-learnkit>
 /* Learn kit (Political Science and Macroeconomics): a tick on each Learn section, the progress the ticks give, and an Ask AI
@@ -1639,7 +1676,35 @@ html.rh[data-mood="night"] .ltick[aria-pressed="true"]{color:#08170f}
     setTimeout(() => { const n = page.querySelectorAll('.lsec')[k]; if (n) n.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }, 500);
     return page;
   }
-  RH.learn = { stats, tick, ask, decorate, jump, land };
+  /* ---- the cheat sheet: in each chapter's title card, its download button always in view, the points and the table unfolding in place ----
+     The file, the whole course, is made ahead by tools/sheets/make.py: sheets/<id>-<en or fr>.pdf. o is the course's SHEET_OF: { id, course (its name), sub (the
+     cover's second line), chapters, title(c), lead(c), kicker(c), raw (its text is already in the page's language: kept away from the translator, which would rewrite 1.001 as 1,001), of(c), eq(text) => node, or none,
+     published: false while the course is not whole yet: the button waits, off, and make.py makes no file }; of(c) = { pts: [text], look, label, head, rows: [[name, text]] } */
+  const DOWN = 'M12 4v11M7 10.5l5 5 5-5M5 20h14', DOC = 'M7 3.5h7l4 4v13H7zM14 3.5v4h4M10 12.5h5M10 16.5h5';
+  const eqRows = (o, eqs) => el('dl', { 'data-noi18n': o.raw ? '' : null, class: 'cs-eqs' + (eqs.length < 6 ? ' few' : '') }, eqs.map(([name, eq]) => [el('dt', { text: name }), el('dd', {}, o.eq ? o.eq(eq) : eq)]).flat());
+  function sheet(o, c) {
+    const d = o.of(c), n = (d.rows || []).length, id = 'cs-' + c.id;
+    const lang = window.UI_LANG === 'fr' ? 'fr' : 'en', say = t => (window.uiT ? window.uiT(t) : t);
+    const get = () => {   // a link, so a phone saves the file too; it is named when it is clicked, once the dictionary is there
+      if (o.published === false) return el('button', { class: 'cs-go', type: 'button', disabled: true }, el('span', { text: 'Still Waiting for the Whole Course' }));
+      const a = el('a', { class: 'cs-go', href: 'sheets/' + o.id + '-' + lang + '.pdf', download: '', type: 'application/pdf' }, svg(DOWN), el('span', { text: 'Download the whole course' }));
+      a.addEventListener('click', () => {
+        a.download = say(o.course) + ' - ' + say('Cheat sheet') + '.pdf';
+        fetch('/api/presence?download=' + o.id, { method: 'POST', keepalive: true }).catch(() => {});   // one more on the owner's count (acct/stats.mjs), nothing about the student
+      });
+      return a;
+    };
+    const body = el('div', { class: 'cs-in', id }, el('div', { class: 'cs-pad' },
+      el('div', {}, el('h3', { text: 'To know' }), el('ul', { 'data-noi18n': o.raw ? '' : null }, d.pts.map(t => el('li', { text: t })))), n ? el('div', {}, el('h3', { text: d.label }), eqRows(o, d.rows)) : null));
+    body.inert = true;
+    const more = el('button', { class: 'cs-more', type: 'button', 'aria-expanded': 'false', 'aria-controls': id, onclick: () => {
+      const on = more.getAttribute('aria-expanded') !== 'true';
+      more.setAttribute('aria-expanded', String(on)); box.classList.toggle('open', on); body.inert = !on;
+    } }, el('span', { class: 'cs-ic', 'aria-hidden': 'true' }, svg(DOC)), el('b', { text: 'Cheat sheet' }), svg('M6 9l6 6 6-6', 'cs-ch'));
+    const box = el('div', { class: 'cs' + (n ? '' : ' no-eq') }, el('div', { class: 'cs-bar' }, more, get()), body);
+    return box;
+  }
+  RH.learn = { stats, tick, ask, decorate, jump, land, sheet };
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">
@@ -2015,7 +2080,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="35e465bcef7e" data-parts="core,bs">
+<script data-i18n data-ver="64c85d56741a" data-parts="core,bs">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -3742,6 +3807,100 @@ const LEARN = {
   ]
 };
 if (typeof module !== 'undefined') module.exports = LEARN;
+/* Word and Excel: the cheat sheet (RH.learn.sheet; the PDFs of tools/sheets/make.py), a page for each exam domain. Condensed from b6_learn.js, nothing added:
+   [English, French]. The table holds the domain's shortcuts, which come from b6_learn.js itself, unless rows gives another one (label, head and rows). */
+const SHEET = {
+  word: {
+    env: { pts: [
+      ['The File tab opens the Backstage view: open, save, print, share, export, options.', 'L\'onglet Fichier ouvre le mode Backstage : ouvrir, enregistrer, imprimer, partager, exporter, options.'],
+      ['Print Layout is the normal view; Outline shows the headings as a structure, Read Mode hides the tools.', 'Le mode Page est l\'affichage normal ; le mode Plan montre les titres comme une structure, le mode Lecture masque les outils.'],
+      ['The ¶ button shows spaces, tabs and paragraph marks.', 'Le bouton ¶ montre les espaces, les tabulations et les marques de paragraphe.'],
+      ['.docx: a document. .dotx: a template. PDF: made with Export or Save As.', '.docx : un document. .dotx : un modèle. PDF : créé avec Exporter ou Enregistrer sous.'],
+      ['A theme changes the colours, fonts and effects of the whole document at once.', 'Un thème change d\'un coup les couleurs, les polices et les effets de tout le document.'],
+      ['The Accessibility Checker is in the Review tab.', 'Le vérificateur d\'accessibilité est dans l\'onglet Révision.']] },
+    layout: { pts: [
+      ['Page break: starts a new page. Section break: starts a part with its own margins, orientation, columns, headers and footers.', 'Saut de page : commence une nouvelle page. Saut de section : commence une partie avec ses propres marges, orientation, colonnes, en-têtes et pieds de page.'],
+      ['Changing a style updates every paragraph that uses it.', 'Modifier un style met à jour tous les paragraphes qui l\'utilisent.'],
+      ['Heading styles build the Navigation Pane and the table of contents.', 'Les styles de titre construisent le volet de navigation et la table des matières.'],
+      ['First-line indent: only the first line moves in. Hanging indent: every line but the first moves in.', 'Retrait de première ligne : seule la première ligne rentre. Retrait suspendu : toutes les lignes sauf la première rentrent.'],
+      ['Format Painter: one click for one use, a double click for several.', 'Reproduire la mise en forme : un clic pour une fois, un double clic pour plusieurs.'],
+      ['To turn one page to landscape, put a section break before and after it.', 'Pour mettre une seule page en paysage, place un saut de section avant et après.']],
+      look: [{ h: 'Do not mix up', split: [0, 3] }] },
+    edit: { pts: [
+      ['Footnote: at the bottom of the page. Endnote: at the end of the document.', 'Note de bas de page : en bas de la page. Note de fin : à la fin du document.'],
+      ['Find and Replace can also search for a style, a font or a tab.', 'Rechercher et remplacer peut aussi chercher un style, une police ou une tabulation.'],
+      ['Track Changes records each change with its author, to accept or reject.', 'Le suivi des modifications enregistre chaque changement avec son auteur, à accepter ou refuser.'],
+      ['Compare and Combine merge two versions; Restrict Editing protects the document.', 'Comparer et Combiner fusionnent deux versions ; Restreindre la modification protège le document.'],
+      ['In a list, Tab moves an item one level down, Shift + Tab one level up.', 'Dans une liste, Tab descend un élément d\'un niveau, Maj + Tab le remonte.'],
+      ['Switch off Link to Previous for a section to have its own header.', 'Désactive Lier au précédent pour qu\'une section ait son propre en-tête.'],
+      ['After changes, update the table of contents (F9).', 'Après des modifications, mets à jour la table des matières (F9).']],
+      look: [{ h: 'Do not mix up', split: [0] }] },
+    graphics: { pts: [
+      ['In Line with Text, the default wrapping, treats a picture as a character.', 'Aligné sur le texte, l\'habillage par défaut, traite l\'image comme un caractère.'],
+      ['Keep Lock Aspect Ratio on, or hold Shift, to avoid distortion.', 'Garde les proportions verrouillées, ou maintiens Maj, pour éviter la déformation.'],
+      ['SmartArt turns a list into a diagram: process, cycle, hierarchy, pyramid…', 'SmartArt transforme une liste en schéma : processus, cycle, hiérarchie, pyramide…'],
+      ['In a table, Tab in the last cell adds a row.', 'Dans un tableau, Tab dans la dernière cellule ajoute une ligne.'],
+      ['Merge Cells joins cells, Split Cells divides them; AutoFit adjusts the widths.', 'Fusionner joint les cellules, Fractionner les divise ; Ajustement automatique règle les largeurs.'],
+      ['Repeat Header Rows shows the header row again on each page.', 'Répéter les lignes d\'en-tête affiche de nouveau l\'en-tête sur chaque page.'],
+      ['Alt Text describes a picture for screen readers.', 'Le texte de remplacement décrit une image pour les lecteurs d\'écran.']],
+      label: ['Where to find it', 'Où le trouver'], head: [['Task', 'Tâche'], ['Tab', 'Onglet']], rows: [
+        [['Crop, wrap text, remove the background', 'Rogner, habillage, supprimer l\'arrière-plan'], ['Picture Format', 'Format de l\'image']],
+        [['Fill, outline and effects of a shape', 'Remplissage, contour et effets d\'une forme'], ['Shape Format', 'Format de la forme']],
+        [['Table styles, borders and shading', 'Styles de tableau, bordures et trame'], ['Table Design', 'Création de tableau']],
+        [['Insert, delete, merge, sort, formula', 'Insérer, supprimer, fusionner, trier, formule'], ['Layout (of the table)', 'Disposition (du tableau)']]] },
+  },
+  excel: {
+    env: { pts: [
+      ['A date is a number that Excel displays as a date.', 'Une date est un nombre qu\'Excel affiche comme une date.'],
+      ['The fill handle copies a value or continues a series; Flash Fill (Ctrl + E) follows your example.', 'La poignée de recopie copie une valeur ou continue une série ; le remplissage instantané (Ctrl + E) suit ton exemple.'],
+      ['Paste Special pastes only the values, the formats or the formulas, or transposes.', 'Le collage spécial ne colle que les valeurs, les formats ou les formules, ou transpose.'],
+      ['Freeze Panes keeps rows or columns visible while scrolling.', 'Figer les volets garde des lignes ou des colonnes visibles pendant le défilement.'],
+      ['Print Titles repeats rows or columns on every page; Print Area limits what prints.', 'Titres à imprimer répète des lignes ou des colonnes sur chaque page ; Zone d\'impression limite ce qui s\'imprime.'],
+      ['.xlsx: a workbook. .xlsm: with macros. .csv: plain text with separators.', '.xlsx : un classeur. .xlsm : avec macros. .csv : du texte avec séparateurs.']] },
+    functions: { pts: [
+      ['Relative reference (A1): adapts when the formula is copied. Absolute reference ($A$1): stays fixed. Mixed reference ($A1, A$1): fixes the column or the row.', 'Référence relative (A1) : s\'adapte quand la formule est copiée. Référence absolue ($A$1) : reste fixe. Référence mixte ($A1, A$1) : fixe la colonne ou la ligne.'],
+      ['A formula starts with =. F4 cycles through the forms of a reference.', 'Une formule commence par =. F4 fait défiler les formes d\'une référence.'],
+      ['VLOOKUP needs FALSE for an exact match, and looks only to the right.', 'RECHERCHEV demande FAUX pour une correspondance exacte, et ne cherche que vers la droite.'],
+      ['Text in a test goes between quotation marks.', 'Le texte dans un test se met entre guillemets.'],
+      ['#DIV/0! division by zero, #NAME? unknown name, #REF! deleted reference, #VALUE! wrong type, #N/A not found, ##### column too narrow.', '#DIV/0! division par zéro, #NOM? nom inconnu, #REF! référence supprimée, #VALEUR! mauvais type, #N/A introuvable, ##### colonne trop étroite.']],
+      look: [{ h: 'Do not mix up', tiles: 0 }],
+      label: ['The functions', 'Les fonctions'], head: [['Function', 'Fonction'], ['What it does', 'Ce qu\'elle fait']], rows: [
+        [['SUM, AVERAGE, MIN, MAX', 'SOMME, MOYENNE, MIN, MAX'], ['total, mean, smallest, largest', 'total, moyenne, plus petite, plus grande']],
+        [['COUNT, COUNTA, COUNTBLANK', 'NB, NBVAL, NB.VIDE'], ['counts numbers, non-empty cells, empty cells', 'compte les nombres, les cellules non vides, les vides']],
+        [['SUMIF(range; criterion; sum range)', 'SOMME.SI(plage; critère; plage_somme)'], ['total of the rows that meet a condition', 'total des lignes qui remplissent une condition']],
+        [['COUNTIF(range; criterion)', 'NB.SI(plage; critère)'], ['number of cells that meet a condition', 'nombre de cellules qui remplissent une condition']],
+        [['IF(test; if true; if false)', 'SI(test; si vrai; si faux)'], ['chooses between two results', 'choisit entre deux résultats']],
+        [['AND, OR, NOT', 'ET, OU, NON'], ['all true, one true, the reverse', 'tous vrais, un seul vrai, l\'inverse']],
+        [['IFERROR(formula; value)', 'SIERREUR(formule; valeur)'], ['a value of your choice instead of an error', 'une valeur de ton choix à la place d\'une erreur']],
+        [['VLOOKUP(value; table; column; FALSE)', 'RECHERCHEV(valeur; table; colonne; FAUX)'], ['finds a value in the first column, returns another', 'cherche une valeur dans la première colonne, en renvoie une autre']],
+        [['INDEX with MATCH', 'INDEX avec EQUIV'], ['a lookup that can also go to the left', 'une recherche qui peut aussi aller vers la gauche']],
+        [['LEFT, RIGHT, MID, LEN, TRIM', 'GAUCHE, DROITE, STXT, NBCAR, SUPPRESPACE'], ['extract, length, extra spaces', 'extraire, longueur, espaces en trop']],
+        [['TODAY(), NOW()', 'AUJOURDHUI(), MAINTENANT()'], ['update at each recalculation', 'se mettent à jour à chaque recalcul']]] },
+    format: { pts: [
+      ['A number format changes how a value is shown, not the value.', 'Un format de nombre change l\'affichage d\'une valeur, pas la valeur.'],
+      ['0.25 in Percentage shows 25 %.', '0,25 en Pourcentage affiche 25 %.'],
+      ['Wrap Text keeps long text in its cell; Merge & Center joins cells.', 'Renvoyer à la ligne automatiquement garde un texte long dans sa cellule ; Fusionner et centrer joint des cellules.'],
+      ['Clear Formats removes the look and keeps the content.', 'Effacer les formats enlève la mise en forme et garde le contenu.'],
+      ['A table (Ctrl + T) has filters and a style, and grows when data is added below.', 'Un tableau (Ctrl + T) a des filtres et un style, et s\'agrandit quand on ajoute des données en dessous.'],
+      ['Conditional formatting follows the values: the colours change with the data.', 'La mise en forme conditionnelle suit les valeurs : les couleurs changent avec les données.'],
+      ['To colour a whole row, use a formula such as =$B2>100.', 'Pour colorer toute une ligne, utilise une formule comme =$B2>100.']],
+      label: ['Custom formats and shortcuts', 'Formats personnalisés et raccourcis'], head: [['Code or keys', 'Code ou touches'], ['Result', 'Résultat']], rows: [
+        ['0.00', ['always two decimals', 'toujours deux décimales']], ['#,##0', ['a thousands separator', 'un séparateur de milliers']], ['0 "km"', ['a unit after the number', 'une unité après le nombre']],
+        ['Ctrl + 1', ['Format Cells', 'Format de cellule']], [['Ctrl + Shift + %', 'Ctrl + Maj + %'], ['Percentage', 'Pourcentage']], ['Ctrl + T', ['Create a table', 'Créer un tableau']]] },
+    data: { pts: [
+      ['A filter hides rows without deleting them.', 'Un filtre masque des lignes sans les supprimer.'],
+      ['Before sorting, select one cell or the whole table: a partial selection breaks the rows apart.', 'Avant de trier, sélectionne une cellule ou tout le tableau : une sélection partielle casse les lignes.'],
+      ['Data Validation limits what can be typed: a list, a number, a date, a length.', 'La validation des données limite la saisie : une liste, un nombre, une date, une longueur.'],
+      ['A PivotTable does not update by itself: use Refresh (Alt + F5).', 'Un tableau croisé dynamique ne se met pas à jour seul : utilise Actualiser (Alt + F5).'],
+      ['Its source needs one header per column, no empty rows and no merged cells.', 'Sa source demande un en-tête par colonne, sans lignes vides ni cellules fusionnées.'],
+      ['PivotTable areas: Filters, Columns, Rows, Values.', 'Zones du tableau croisé : Filtres, Colonnes, Lignes, Valeurs.']],
+      label: ['Which tool?', 'Quel outil ?'], head: [['To', 'Pour'], ['Use', 'Utilise']], rows: [
+        [['compare values', 'comparer des valeurs'], ['a column chart', 'un histogramme']], [['show a trend over time', 'montrer une évolution'], ['a line chart', 'une courbe']],
+        [['show the parts of one whole', 'montrer les parts d\'un tout'], ['a pie chart', 'un graphique en secteurs']], [['show the link between two numbers', 'montrer le lien entre deux nombres'], ['a scatter chart', 'un nuage de points']],
+        [['delete repeated rows', 'supprimer des lignes en double'], ['Remove Duplicates', 'Supprimer les doublons']], [['split a column', 'fractionner une colonne'], ['Text to Columns', 'Convertir']],
+        [['add or remove the filters', 'ajouter ou enlever les filtres'], ['Ctrl + Shift + L', 'Ctrl + Maj + L']]] },
+  },
+};
 /* ================= helpers ================= */
 const APP = 'excel', A = APPS[APP];   // 'word' or 'excel', set by the build
 const $ = (s, r = document) => r.querySelector(s);
@@ -3818,9 +3977,14 @@ const ARROW = d => {   // the hub's chevrons
 const RING = 3, STILL = matchMedia('(prefers-reduced-motion: reduce)');
 let chapFrom = null;   // { n, off, focus }: the slide the redrawn strip finishes
 const FR_KEYS = [[/Ctrl/g, 'Ctrl'], [/Shift/g, 'Maj'], [/ or /g, ' ou '], [/arrow/g, 'flèche'], [/Home/g, 'Début'], [/End/g, 'Fin'], [/Enter/g, 'Entrée'], [/Space/g, 'Espace']];
+const isFr = () => document.documentElement.lang === 'fr', pickL = p => Array.isArray(p) ? p[isFr() ? 1 : 0] : p;
+const keyText = k => isFr() ? FR_KEYS.reduce((t, [a, b]) => t.replace(a, b), k) : k;
+// the cheat sheet of a domain (RH.learn.sheet; b7_sheet.js, with the shortcuts of b6_learn.js), also what tools/sheets/make.py prints as PDFs
+const SHEET_OF = { id: APP, raw: true, course: A.name, sub: APP === 'word' ? 'key ideas and shortcuts' : 'key ideas, functions and shortcuts', chapters: LEARN[APP], title: c => pickL(c.title), lead: c => pickL(c.key), kicker: c => 'Domain ' + (LEARN[APP].indexOf(c) + 1),
+  of: c => { const d = SHEET[APP][c.id], own = !!d.rows; return { pts: d.pts.map(pickL), look: d.look, label: own ? pickL(d.label) : 'Shortcuts', head: own ? d.head.map(pickL) : ['Keys', 'What they do'],
+    rows: own ? d.rows.map(r => r.map(pickL)) : c.sections.flatMap(s => s.b).filter(b => b[0] === 'keys').flatMap(b => b[1]).map(k => [keyText(k[0]), k[isFr() ? 2 : 1]]) }; } };
 VIEWS.learn = function () {
-  const CHAPTERS = LEARN[APP], fr = document.documentElement.lang === 'fr', L = p => p[fr ? 1 : 0];
-  const keyText = k => fr ? FR_KEYS.reduce((t, [a, b]) => t.replace(a, b), k) : k;
+  const CHAPTERS = LEARN[APP], fr = isFr(), L = p => p[fr ? 1 : 0];
   function block(b) {
     const [t, a] = b;
     if (t === 'p') return h('p', { class: 'lp', text: L(a) });
@@ -3899,7 +4063,7 @@ VIEWS.learn = function () {
   const sec = (s, k) => RH.learn.decorate(h('article', { class: 'sheet lsec' }, h('h3', { 'data-noi18n': '', text: L(s.t) }), s.b.map(block)), S, save, CHAPTERS, c, k, L(s.t));
   return RH.learn.land(h('section', null,
     nav,
-    h('div', { class: 'sheet stack lhead' }, h('h2', { 'data-noi18n': '', text: L(c.title) }), h('p', { class: 'muted', 'data-noi18n': '', text: L(c.key) })),
+    h('div', { class: 'sheet stack lhead' }, h('h2', { 'data-noi18n': '', text: L(c.title) }), h('p', { class: 'muted', 'data-noi18n': '', text: L(c.key) }), RH.learn.sheet(SHEET_OF, c)),
     c.sections.map(sec),
     h('div', { class: 'row center lnav' },
       h('button', { class: 'btn' + (at < N - 1 ? '' : ' primary'), type: 'button', onclick: () => go('exercises') }, 'Exercises'),

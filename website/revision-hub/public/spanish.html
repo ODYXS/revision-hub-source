@@ -1515,6 +1515,43 @@ html.rh[data-mood="night"] .ltick[aria-pressed="true"]{color:#08170f}
 /* Weak spots: the third choice of the exercises' Type selector stays off until a question has been missed */
 .mcq-len.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mcq-len button:disabled{opacity:.5;cursor:not-allowed}
+/* the cheat sheet, in the chapter's title card. Its two download buttons are the strongest thing on the screen, open or closed: solid, tall, the main one in the
+   course's own bright colour, the other in the ink of the mood */
+.cs{margin-top:var(--sp-3);border-radius:var(--r-lg);background:color-mix(in oklab, var(--accent-fill) 14%, transparent);box-shadow:inset 0 0 0 var(--bw) color-mix(in oklab, var(--accent-fill) 60%, transparent)}
+.cs-bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);padding:var(--sp-3)}
+.cs-more{flex:1 1 220px;min-width:0;min-height:56px;display:flex;align-items:center;gap:var(--sp-3);padding:0 var(--sp-2);border:0;border-radius:var(--r-sm);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.cs-more:hover{background:color-mix(in oklab, var(--ink) 6%, transparent)}
+.cs-more b{font:600 1.05rem/1.2 var(--f-display)}
+.cs-ic{flex:none;width:36px;height:36px;border-radius:var(--r-sm);display:grid;place-items:center;background:color-mix(in oklab, var(--accent-fill) 32%, transparent)}
+.cs svg{flex:none;width:var(--ic-lg);height:var(--ic-lg);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cs-more[aria-expanded="true"] .cs-ch{transform:rotate(180deg)}
+.cs-go{box-sizing:border-box;flex:0 1 auto;min-height:56px;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);padding:0 var(--sp-5);border:0;border-radius:var(--r-pill);font:700 1.05rem/1.2 var(--f-display);cursor:pointer}
+.cs-go svg{width:22px;height:22px;stroke-width:2.1}
+.cs-go{background:var(--cs-main,var(--accent-fill));color:var(--cs-on,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 12px 26px -10px var(--accent-fill)}
+.cs-go:disabled{background:color-mix(in oklab, var(--ink) 12%, transparent);color:color-mix(in oklab, var(--ink) 72%, transparent);box-shadow:none;cursor:not-allowed}   /* the course is not whole yet */
+.cs-go:not(:disabled):hover{filter:brightness(1.07)}
+.cs-go:not(:disabled):active{transform:scale(.97)}
+:is(.cs-go,.cs-more):focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
+.cs-in{display:grid;grid-template-rows:0fr;visibility:hidden}
+.cs.open .cs-in{grid-template-rows:1fr;visibility:visible}
+.cs-pad{min-height:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-4) var(--sp-5);padding:0 calc(var(--sp-3) + var(--sp-2))}   /* on the title's left edge */
+.cs.open .cs-pad{padding-block:var(--sp-2) var(--sp-4)}
+.cs.no-eq .cs-pad{grid-template-columns:minmax(0,1fr)}
+.cs h3{margin:0 0 var(--sp-2);font:600 1rem/1.3 var(--f-display)}
+.cs ul{margin:0;padding-left:18px;font-size:.95rem;line-height:1.5}
+.cs li{margin:0 0 var(--sp-2)}
+.cs-eqs{margin:0;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);font-size:.93rem;line-height:1.4}
+.cs-eqs :is(dt,dd){margin:0;min-width:0;overflow-wrap:anywhere;padding:var(--sp-2) 0;border-top:var(--bw) solid var(--rule);display:flex;align-items:center}
+.cs-eqs .frac :is(.num,.den){font:inherit;white-space:normal}.cs-eqs .frac .den{align-self:stretch}   /* the course's .num is a figure's class elsewhere, in its own face */
+.cs-eqs dt{padding-right:var(--sp-3);color:var(--muted)}
+.cs-eqs dd{justify-content:flex-end;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.cs-eqs :is(dt,dd):is(:nth-child(1),:nth-child(2)){border-top:0}
+@media (prefers-reduced-motion:no-preference){
+  .cs-in{transition:grid-template-rows var(--dur-2) var(--ease),visibility 0s var(--dur-2)}.cs.open .cs-in{transition:grid-template-rows var(--dur-2) var(--ease),visibility 0s}
+  .cs-ch{transition:transform var(--dur-2) var(--ease)}.cs-go{transition:transform var(--dur-1) var(--spring),filter var(--dur-1) var(--ease)}
+}
+@media (max-width:760px){.cs-pad{grid-template-columns:minmax(0,1fr)}.cs-go{padding-inline:var(--sp-3)}}
+@media (max-width:640px){.cs-more,.cs-go{flex:1 1 100%}.cs-ch{margin-left:auto}}   /* the button takes its own row, and fills it */
 </style>
 <script data-learnkit>
 /* Learn kit (Political Science and Macroeconomics): a tick on each Learn section, the progress the ticks give, and an Ask AI
@@ -1606,7 +1643,35 @@ html.rh[data-mood="night"] .ltick[aria-pressed="true"]{color:#08170f}
     setTimeout(() => { const n = page.querySelectorAll('.lsec')[k]; if (n) n.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }, 500);
     return page;
   }
-  RH.learn = { stats, tick, ask, decorate, jump, land };
+  /* ---- the cheat sheet: in each chapter's title card, its download button always in view, the points and the table unfolding in place ----
+     The file, the whole course, is made ahead by tools/sheets/make.py: sheets/<id>-<en or fr>.pdf. o is the course's SHEET_OF: { id, course (its name), sub (the
+     cover's second line), chapters, title(c), lead(c), kicker(c), raw (its text is already in the page's language: kept away from the translator, which would rewrite 1.001 as 1,001), of(c), eq(text) => node, or none,
+     published: false while the course is not whole yet: the button waits, off, and make.py makes no file }; of(c) = { pts: [text], look, label, head, rows: [[name, text]] } */
+  const DOWN = 'M12 4v11M7 10.5l5 5 5-5M5 20h14', DOC = 'M7 3.5h7l4 4v13H7zM14 3.5v4h4M10 12.5h5M10 16.5h5';
+  const eqRows = (o, eqs) => el('dl', { 'data-noi18n': o.raw ? '' : null, class: 'cs-eqs' + (eqs.length < 6 ? ' few' : '') }, eqs.map(([name, eq]) => [el('dt', { text: name }), el('dd', {}, o.eq ? o.eq(eq) : eq)]).flat());
+  function sheet(o, c) {
+    const d = o.of(c), n = (d.rows || []).length, id = 'cs-' + c.id;
+    const lang = window.UI_LANG === 'fr' ? 'fr' : 'en', say = t => (window.uiT ? window.uiT(t) : t);
+    const get = () => {   // a link, so a phone saves the file too; it is named when it is clicked, once the dictionary is there
+      if (o.published === false) return el('button', { class: 'cs-go', type: 'button', disabled: true }, el('span', { text: 'Still Waiting for the Whole Course' }));
+      const a = el('a', { class: 'cs-go', href: 'sheets/' + o.id + '-' + lang + '.pdf', download: '', type: 'application/pdf' }, svg(DOWN), el('span', { text: 'Download the whole course' }));
+      a.addEventListener('click', () => {
+        a.download = say(o.course) + ' - ' + say('Cheat sheet') + '.pdf';
+        fetch('/api/presence?download=' + o.id, { method: 'POST', keepalive: true }).catch(() => {});   // one more on the owner's count (acct/stats.mjs), nothing about the student
+      });
+      return a;
+    };
+    const body = el('div', { class: 'cs-in', id }, el('div', { class: 'cs-pad' },
+      el('div', {}, el('h3', { text: 'To know' }), el('ul', { 'data-noi18n': o.raw ? '' : null }, d.pts.map(t => el('li', { text: t })))), n ? el('div', {}, el('h3', { text: d.label }), eqRows(o, d.rows)) : null));
+    body.inert = true;
+    const more = el('button', { class: 'cs-more', type: 'button', 'aria-expanded': 'false', 'aria-controls': id, onclick: () => {
+      const on = more.getAttribute('aria-expanded') !== 'true';
+      more.setAttribute('aria-expanded', String(on)); box.classList.toggle('open', on); body.inert = !on;
+    } }, el('span', { class: 'cs-ic', 'aria-hidden': 'true' }, svg(DOC)), el('b', { text: 'Cheat sheet' }), svg('M6 9l6 6 6-6', 'cs-ch'));
+    const box = el('div', { class: 'cs' + (n ? '' : ' no-eq') }, el('div', { class: 'cs-bar' }, more, get()), body);
+    return box;
+  }
+  RH.learn = { stats, tick, ask, decorate, jump, land, sheet };
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">
@@ -1916,7 +1981,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="35e465bcef7e" data-parts="core">
+<script data-i18n data-ver="64c85d56741a" data-parts="core">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -2405,6 +2470,60 @@ const UNITS = [
     ] },
 ];
 const UNIT = Object.fromEntries(UNITS.map(u => [u.id, u]));
+/* Spanish: the cheat sheet, a page for each unit (RH.learn.sheet; the PDFs of tools/sheets/make.py). Condensed from Learn (e1c_units.js), nothing added:
+   [English, French], or the course's own Spanish as it is. vocab: a list of e1b_vocab.js as the table; or rows (label, head, rows). */
+const SHEET = {
+  u1: { pts: [
+    ['Empresa: a company, run in a formal and repeated way, with a volume of operations. Negocio: a business, any activity that makes money.', 'Empresa : une entreprise, menée de façon formelle et répétée, avec un volume d\'opérations. Negocio : une affaire, toute activité qui rapporte de l\'argent.'],
+    'RAE: «unidad de organización dedicada a actividades industriales, mercantiles o de prestación de servicios con fines lucrativos».',
+    ['A company is made of capital, trabajo and conocimiento.', 'Une entreprise est faite de capital, trabajo et conocimiento.'],
+    'Ahorro = ingresos − gastos.',
+    ['Beneficio: income is above expenses. Pérdida: expenses are above income.', 'Beneficio : les revenus dépassent les dépenses. Pérdida : les dépenses dépassent les revenus.']],
+    look: [{ h: 'Do not mix up', split: [0, 4] }], vocab: 'eco' },
+  u2: { pts: [
+    ['A characteristic takes the present: Mercadona está presente en 46 provincias.', 'Une caractéristique se met au présent : Mercadona está presente en 46 provincias.'],
+    ['A dated event takes the past: Mercadona nació en 1977. Tuenti fue creada en 2006.', 'Un événement daté se met au passé : Mercadona nació en 1977. Tuenti fue creada en 2006.'],
+    ['A habit in the past: Los usuarios se conectaban unas dos o tres veces al día.', 'Une habitude passée : Los usuarios se conectaban unas dos o tres veces al día.'],
+    ['A plan takes the future: Bigas Luna elegirá aquellos vídeos…', 'Un projet se met au futur : Bigas Luna elegirá aquellos vídeos…']],
+    label: ['The three companies', 'Les trois entreprises'], head: [['Company', 'Entreprise'], ['Facts', 'Faits']], rows: [
+      ['Mercadona', 'Valencia · supermercados · 1977 · 1.445 supermercados en 46 provincias · unas 70.000 personas'],
+      ['Tous', 'Barcelona · joyería y complementos · 1920 · 45 países y casi 400 tiendas'],
+      ['Tuenti', 'Madrid · red social · 2006 · 5,1 millones de usuarios a principios de 2009']] },
+  u3: { pts: [
+    ['Before: a celebrity in the ad (Shakira, 3.5 million euros). In 2012: consumers become participants (prosumers) and upload a video to YouTube.', 'Avant : une célébrité dans la pub (Shakira, 3,5 millions d\'euros). En 2012 : les consommateurs deviennent participants (prosumers) et publient une vidéo sur YouTube.'],
+    ['The cause, for the author: the economic crisis and the cost of a celebrity.', 'La cause, selon l\'auteur : la crise économique et le coût d\'une célébrité.'],
+    ['The agency is JWT Spain; the director Bigas Luna chooses the videos.', 'L\'agence est JWT Spain ; le réalisateur Bigas Luna choisit les vidéos.'],
+    ['3,000 euros for each video chosen, a grant of 20,000 euros for the best one.', '3 000 euros par vidéo choisie, une bourse de 20 000 euros pour la meilleure.']], vocab: 'frei' },
+  u4: { pts: [
+    ['To present a job: En dependencia del Director General… · Se responsabiliza de… · Se encarga de… · Tiene a su cargo…', 'Pour présenter un poste : En dependencia del Director General… · Se responsabiliza de… · Se encarga de… · Tiene a su cargo…'],
+    ['The empresario is the owner or manager of a company: inversor, emprendedor, director.', 'L\'empresario est le propriétaire ou le dirigeant d\'une entreprise : inversor, emprendedor, director.'],
+    ['Six areas: administration and finance, RR.HH., projects, IT, production, sales and marketing.', 'Six domaines : administration et finance, RR.HH., projets, informatique, production, ventes et marketing.']], vocab: 'org' },
+  u5: { pts: [
+    'El sector terciario incluye servicios como la educación y la atención médica.',
+    'Las PYMES son una fuente importante de empleo y promueven la diversificación en el mercado.',
+    'La inversión en la sanidad es esencial para garantizar la calidad de vida de la población y el rendimiento laboral.'], vocab: 'fab' },
+  u6: { pts: [
+    ['By size: number of employees and yearly turnover (volumen de negocios).', 'Selon la taille : nombre de salariés et chiffre d\'affaires annuel (volumen de negocios).'],
+    ['By capital: privada, pública, mixta. By purpose: con ánimo de lucro, sin ánimo de lucro.', 'Selon le capital : privada, pública, mixta. Selon la finalité : con ánimo de lucro, sin ánimo de lucro.'],
+    ['By legal form: Sociedad Limitada (SL), Sociedad Anónima (SA), Cooperativa.', 'Selon la forme juridique : Sociedad Limitada (SL), Sociedad Anónima (SA), Cooperativa.'],
+    ['A multinational needs more than exports: production and distribution in the other country.', 'Une multinationale ne se limite pas à exporter : il faut produire et distribuer dans l\'autre pays.']],
+    label: ['Sizes, sectors and territory', 'Tailles, secteurs et territoire'], head: [['Type', 'Type'], ['What it is', 'Ce que c\'est']], rows: [
+      ['Microempresa', 'menos de 10 empleados, hasta 2 millones €'], ['Pequeña empresa', 'menos de 50 empleados, hasta 10 millones €'], ['Mediana empresa', 'menos de 250 empleados, hasta 50 millones €'], ['Gran empresa', '250 empleados o más'],
+      ['Sector primario', 'agricultura, ganadería, pesca, extracción de recursos naturales'], ['Sector secundario', 'industria, fabricación, construcción'], ['Sector terciario', 'comercio, transporte, turismo, banca, seguros'],
+      ['Nacional', 'en distintos lugares de un mismo país'], ['Comunitaria', 'en varios países de la Unión Europea'], ['Multinacional', 'opera en países diferentes, con una base nacional'], ['Global', 'actúa en mercados interconectados a escala mundial']] },
+  u7: { pts: [
+    'Fortalecer la cultura organizacional.', 'Liderar la gestión del cambio.', 'Gestionar la escasez de talento.',
+    ['Hybrid work and heavy workloads weaken commitment and the sense of belonging.', 'Le travail hybride et la charge de travail affaiblissent l\'engagement et le sentiment d\'appartenance.'],
+    ['What attracts talent: the company\'s purpose, flexibility, professional development.', 'Ce qui attire les talents : la raison d\'être de l\'entreprise, la flexibilité, le développement professionnel.']], vocab: 'rrhh' },
+  u8: { pts: [
+    ['Before a noun, uno becomes un (masculine) or una (feminine): veintiún euros, veintiuna libras.', 'Devant un nom, uno devient un (masculin) ou una (féminin) : veintiún euros, veintiuna libras.'],
+    ['The hundreds change with the noun: doscientos euros, doscientas libras. Ciento and cien do not.', 'Les centaines changent avec le nom : doscientos euros, doscientas libras. Ciento et cien ne changent pas.'],
+    ['Three hundreds to watch: quinientos, setecientos, novecientos.', 'Trois centaines à surveiller : quinientos, setecientos, novecientos.'],
+    ['1.000 is mil; 1.000.000 is un millón.', '1.000 se dit mil ; 1.000.000 se dit un millón.']],
+    label: ['Numbers in words', 'Les nombres en lettres'], head: [['Number', 'Nombre'], ['In words', 'En lettres']], rows: [
+      ['101', 'ciento uno'], ['201', 'doscientos uno / doscientas una'], ['1.001', 'mil uno'], ['1.100', 'mil cien'], ['2.000', 'dos mil'], ['1.000.100', 'un millón cien'], ['2.000.000', 'dos millones'],
+      ['31 libras', 'treinta y una libras'], ['566 francos suizos', 'quinientos sesenta y seis francos suizos'], ['777 libras', 'setecientas setenta y siete libras'], ['%', 'por ciento'], [',', 'coma']] },
+};
 /* Questions, all taken from the course files. QUIZ: [unit, type, question, right, wrong, wrong, wrong, reason] (the right answer is first; the page shuffles).
    The vocabulary questions are made by the page from VOCAB. READQ: questions on a passage: ['mc', question, right, w, w, w, reason] or ['tf', statement, true|false, reason].
    VERBS: a sentence of the texts with a gap: [unit, sentence with ___, right, w, w, w, reason]. */
@@ -2902,6 +3021,9 @@ const learnSection = (s, k, c) => RH.learn.decorate(h('article', { class: 'sheet
   s.table ? lTable(s.table) : null,
   s.key ? h('p', { class: 'key', lang: isEs(s.key) ? 'es' : null, text: cell(s.key) }) : null), S, save, UNITS, c, k, lt(s.t));
 
+// the cheat sheet of a unit (RH.learn.sheet; e1f_sheet.js), also what tools/sheets/make.py prints as PDFs
+const SHEET_OF = { id: 'spa', raw: true, course: 'Spanish', sub: 'key ideas and vocabulary', chapters: UNITS, title: c => unitTitle(c.id), lead: () => '', kicker: c => 'Unit ' + c.id.slice(1),
+  of: c => { const d = SHEET[c.id]; return { pts: d.pts.map(lt), look: d.look, label: d.vocab ? 'Vocabulary' : lt(d.label), head: d.vocab ? ['Spanish', tx('English', 'Français')] : d.head.map(lt), rows: d.vocab ? VOCAB[d.vocab].rows.map(r => [r[0], gloss(r)]) : d.rows.map(r => r.map(lt)) }; } };
 VIEWS.learn = function () {
   const c = UNIT[S.unit] || UNITS[0], N = UNITS.length, at = UNITS.indexOf(c);
   const track = h('div', { class: 'chapnav' }, Array.from({ length: 2 * RING + 1 }, (_, k) => {
@@ -2963,7 +3085,7 @@ VIEWS.learn = function () {
       h('button', { class: 'chaparrow chapnext', type: 'button', 'aria-label': tx('Next unit', 'Unité suivante'), onclick: () => slide(1, '.chapnext') }, svgOf('M9 5l7 7-7 7'))));
   const i = UNITS.indexOf(c), last = i === UNITS.length - 1;
   return RH.learn.land(h('section', null, nav,
-    h('div', { class: 'sheet lhead' }, h('h2', { text: unitTitle(c.id) })),
+    h('div', { class: 'sheet lhead' }, h('h2', { text: unitTitle(c.id) }), RH.learn.sheet(SHEET_OF, c)),
     c.sections.map((s, k) => learnSection(s, k, c)),
     h('div', { class: 'row center lnav' },
       h('button', { class: 'btn' + (last ? ' primary' : ''), type: 'button', onclick: () => { S.pick = [c.id]; S.type = 'mcq'; if (S.mcq && S.mcq.done) S.mcq = null; save(); go('exercises'); } }, tx('Exercise this unit', 'S\'exercer sur cette unité')),

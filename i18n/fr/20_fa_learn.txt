@@ -388,3 +388,66 @@ Case Co pays the first instalment on the computer equipment.||Case Co paie la pr
 At year-end, Case Co records the depreciation accumulated on its computer equipment since acquisition (November and December).||En fin d'exercice, Case Co comptabilise l'amortissement cumulé de son matériel informatique depuis son acquisition (novembre et décembre).
 Case Co determines and records its VAT position at year-end.||Case Co détermine et comptabilise sa position de TVA en fin d'exercice.
 Taxable profit = accounting profit before tax; tax rate 25%. The tax is not paid on 31 December.||Bénéfice imposable = résultat comptable avant impôt ; taux d'impôt 25%. L'impôt n'est pas payé le 31 décembre.
+Assets: what the company controls. Liabilities: what it owes to others. Equity: what belongs to the owners.||Actif : ce que l'entreprise contrôle. Dettes : ce qu'elle doit aux autres. Capitaux propres : ce qui appartient aux propriétaires.
+Every transaction changes at least two items, so both sides always stay equal.||Chaque opération change au moins deux éléments, donc les deux côtés restent toujours égaux.
+Revenue increases equity, an expense decreases it.||Un produit augmente les capitaux propres, une charge les diminue.
+At year-end the net income (revenue − expenses) is added to equity.||En fin d'exercice, le résultat net (produits − charges) s'ajoute aux capitaux propres.
+The three parts||Les trois parties
+What each transaction changes||Ce que chaque opération change
+Effect||Effet
+Assets ↑||Actif ↑
+Assets ↓||Actif ↓
+Liabilities ↑||Dettes ↑
+Liabilities ↓||Dettes ↓
+Equity ↑||Capitaux propres ↑
+Equity ↓||Capitaux propres ↓
+Debit: the left column; it increases expenses and assets. Credit: the right column; it increases liabilities, equity and revenue.||Débit : la colonne de gauche ; il augmente les charges et l'actif. Crédit : la colonne de droite ; il augmente les dettes, les capitaux propres et les produits.
+Six steps: read, name the accounts, up or down, debit or credit, check VAT, compute and balance.||Six étapes : lire, nommer les comptes, hausse ou baisse, débit ou crédit, vérifier la TVA, calculer et équilibrer.
+Which side increases it||Quel côté l'augmente
+Output VAT: the VAT on sales, owed to the State, so a liability. Input VAT: the VAT on purchases, recovered from the State, so an asset.||TVA collectée : la TVA sur les ventes, due à l'État, donc une dette. TVA déductible : la TVA sur les achats, récupérée auprès de l'État, donc un actif.
+VAT never belongs to the company: it is never revenue and never an expense.||La TVA n'appartient jamais à l'entreprise : ce n'est jamais un produit ni une charge.
+VAT at 20%||La TVA à 20 %
+To get||Pour obtenir
+Do this||Fais ceci
+VAT excl. → VAT incl.||HT → TTC
+VAT incl. → VAT excl.||TTC → HT
+The VAT on an amount excl.||La TVA sur un montant HT
+The VAT inside an amount incl.||La TVA comprise dans un montant TTC
+VAT at year-end||La TVA en fin d'exercice
+Above zero||Au-dessus de zéro
+Below zero||En dessous de zéro
+Interest: the cost of borrowing, so an expense. Principal: what was borrowed; repaying it reduces the Bank Loan and is not an expense.||Intérêts : le coût de l'emprunt, donc une charge. Capital emprunté : ce qui a été emprunté ; le rembourser réduit l'emprunt bancaire et n'est pas une charge.
+Borrowing creates a liability: a loan is never revenue.||Emprunter crée une dette : un emprunt n'est jamais un produit.
+Depreciation spreads the cost of an asset, excluding VAT, over its years of use.||L'amortissement répartit le coût d'un actif, hors TVA, sur ses années d'utilisation.
+Formulas and entries||Formules et écritures
+Formula or entry||Formule ou écriture
+principal × annual rate × months ÷ 12||capital restant × taux annuel × mois ÷ 12
+Yearly depreciation||Amortissement annuel
+Monthly depreciation||Amortissement mensuel
+(cost − residual value) ÷ useful life||(coût − valeur résiduelle) ÷ durée d'utilité
+yearly depreciation ÷ 12||amortissement annuel ÷ 12
+cost − accumulated depreciation||coût − amortissements cumulés
+Prepaid expenses: paid before they are used, so an asset. Unearned revenues: received before they are earned, so a liability.||Charges constatées d'avance : payées avant d'être utilisées, donc un actif. Produits constatés d'avance : reçus avant d'être gagnés, donc une dette.
+Record revenue when the work is done and an expense when the service is used, not when cash moves.||Enregistre un produit quand le travail est fait et une charge quand le service est utilisé, pas quand la trésorerie bouge.
+When the customer pays later, there is no new revenue and no new VAT.||Quand le client paie plus tard, il n'y a ni nouveau produit ni nouvelle TVA.
+An adjusting entry moves no cash: it records only the months used or served.||Une écriture de régularisation ne touche pas la trésorerie : elle n'enregistre que les mois utilisés ou rendus.
+Goods stay in Inventory, an asset, until they are sold: their cost then becomes an expense (COGS).||Les marchandises restent en stock, un actif, jusqu'à leur vente : leur coût devient alors une charge (coût des marchandises vendues).
+Entries||Écritures
+Situation||Situation
+Prepaid expense, months used||Charge constatée d'avance, mois utilisés
+Unearned revenue, months served||Produit constaté d'avance, mois rendus
+Goods sold||Marchandises vendues
+goods available for sale − closing inventory||marchandises disponibles à la vente − stock final
+Income statement: the revenue and expenses of the period, down to the net income. Balance sheet: what the company has and how it is financed, at one date.||Compte de résultat : les produits et les charges de la période, jusqu'au résultat net. Bilan : ce que l'entreprise possède et comment c'est financé, à une date donnée.
+Year-end order: all invoices and bills, interest, loan instalment, depreciation, prepaid and unearned items, cost of goods sold, VAT position, income tax.||Ordre de fin d'exercice : toutes les factures, les intérêts, l'échéance de l'emprunt, l'amortissement, les charges et produits constatés d'avance, le coût des marchandises vendues, la liquidation de la TVA, l'impôt sur les sociétés.
+The net income is the link: it ends the income statement and appears in the equity of the balance sheet.||Le résultat net fait le lien : il termine le compte de résultat et figure dans les capitaux propres du bilan.
+Assets go from the least to the most liquid; equity and liabilities from the longest to the shortest term.||L'actif va du moins liquide au plus liquide ; les capitaux propres et les dettes, du plus long au plus court terme.
+Not expenses: VAT, loan principal, purchases of PPE and payments of amounts already recorded.||Pas des charges : la TVA, le capital emprunté, les achats d'immobilisations et les paiements de montants déjà enregistrés.
+Income tax depends on the profit, so it comes last. It is recorded in Other Liabilities.||L'impôt dépend du bénéfice, donc il vient en dernier. Il s'enregistre en autres dettes.
+25% × profit before tax||25 % × résultat avant impôt
+profit before tax − income tax||résultat avant impôt − impôt
+Final check||Vérification finale
+Dr Expense / Cr Prepaid Expenses||D Charge / C Charges constatées d'avance
+Output VAT − Input VAT||TVA collectée − TVA déductible
+Dr Depreciation Expense / Cr Accumulated Depreciation||D Dotations aux amortissements / C Amortissements cumulés
+Dr Cost of Goods Sold / Cr Inventory||D Coût d'achat des marchandises vendues / C Stocks

@@ -1,0 +1,52 @@
+/* The cheat sheets' PDFs (tools/sheets/make.py), after the course summary the user gave as the model: its colours, sizes and spacing, measured on it.
+   Inter for the text, Lora for the cover's title; {{FOOT}} is the line at the foot of a page. */
+@page{size:A4;margin:46pt 47pt 52pt;
+  @bottom-left{content:"{{FOOT}}";font:7pt Inter;color:#77736a}
+  @bottom-right{content:counter(page) " / " counter(pages);font:7pt Inter;color:#77736a}}
+@page cover{margin:0;@bottom-left{content:none}@bottom-right{content:none}}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#fff;color:#241a00;font:400 9pt/1.5 Inter,sans-serif}
+b{font-weight:700}
+.chap{break-inside:avoid;margin-top:26pt}.cover+.chap{margin-top:0}   /* a chapter is never cut, and short ones share a page */
+/* the title band */
+.band{padding:9pt 12pt 10pt;border-radius:4.5pt;background:#ffc81a;border-bottom:2pt solid #e0a400}
+.band small,.cover small{display:block;font-size:6.6pt;line-height:1.4;letter-spacing:.27em;text-transform:uppercase;color:#5c4500}
+.band h2{margin:4pt 0 0;font:700 15.5pt/1.25 Inter;letter-spacing:-.01em}
+/* key ideas */
+.ideas{margin-top:8pt;padding:6pt 11pt 7pt;border:.7pt solid #ecd98f;border-top:1.4pt solid #e0a400;border-radius:4.5pt;background:#fffae8}
+.ideas small{display:block;font:700 6.8pt/1.5 Inter;letter-spacing:.17em;text-transform:uppercase;color:#7a5600}
+.ideas ul{margin:3pt 0 0;padding-left:11pt}.ideas li{margin:0 0 2.4pt;padding-left:1pt}
+.outline{margin:7pt 0 0;padding:5.5pt 8pt;border-radius:4pt;background:#f1f0ec;color:#56524a;font-size:7.9pt;line-height:1.45}
+/* a numbered heading and its rule */
+.part{margin-top:12pt;break-inside:avoid}
+h3{margin:0 0 6.5pt;padding-bottom:4pt;border-bottom:1pt solid #ddd6c2;font:600 12pt/1.25 Inter;letter-spacing:-.01em;color:#7a5600}
+/* blue and green boxes, two by two */
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:6.5pt}
+.box{padding:5.5pt 9pt 6.5pt;border-radius:4pt;border-left:2.4pt solid #2f6db5;background:#eaf2fc}
+.box h4{margin:0 0 1.5pt;font:700 8.8pt/1.45 Inter;color:#1c5299}.box p{margin:0;font-size:8.6pt;line-height:1.5}
+.box.green{border-color:#1f7a52;background:#e8f3ee}.box.green h4{color:#17643f}
+/* yellow tiles */
+.tiles{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6.5pt}
+.tiles div{padding:6.5pt 8pt 7pt;border-radius:4pt;background:#ffd54a;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.tiles b{font-size:8.8pt;line-height:1.4}.tiles span{font-size:7.8pt;line-height:1.4}
+/* the formulas */
+table{width:100%;border-collapse:collapse;font-size:8.3pt;line-height:1.35}
+th{padding:5pt 6pt;background:#ffc81a;text-align:left;font-weight:700;font-size:7.9pt}
+td{padding:4pt 6pt;border-bottom:.8pt solid #e9e2cc;vertical-align:middle}td:first-child{width:40%;font-weight:600}
+tbody tr:nth-child(even){background:#fffbec}
+.eq{font-size:8.8pt}sub{font-size:.72em;line-height:0;vertical-align:baseline;position:relative;top:.22em}.eq-g{white-space:nowrap}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .2em;line-height:1.2;text-align:center}
+.frac .num{padding:0 .35em .08em}.frac .den{align-self:stretch;padding:.1em .35em 0;border-top:.8pt solid currentColor}
+/* the cover */
+.cover{page:cover;position:relative;width:210mm;height:296.8mm;overflow:hidden;padding:292pt 60pt 0;break-after:page;
+  background:radial-gradient(circle at 524pt 770pt,#f7bc00 0 169.5pt,#ffefa8 170pt 226pt,#ffd33d 226.5pt 282.5pt,#f7bc00 283pt)}   /* the ring is painted, not an element: one that runs past the page is cut and loses its round edge */
+.cover small{font-size:8pt;letter-spacing:.33em;color:#241a00}
+.cover h1{margin:14pt 0 0;font:700 38pt/1.1 Lora,serif;letter-spacing:-.005em}
+.cover p{margin:26pt 0 0;font-size:11.4pt;line-height:1.6}
+.cover hr{width:103pt;height:2pt;margin:13pt 0 14pt;border:0;background:#241a00}
+.cover ul{position:relative;margin:0;padding:0;list-style:none;font-size:9.2pt}.cover li{margin:0 0 4.6pt}
+.cover footer{position:absolute;left:60pt;bottom:35pt;font-size:7.6pt}
+.shape{position:absolute;background:#ffd84d}
+.shape.a{right:0;top:62pt;width:159pt;height:63pt}.shape.b{right:0;top:124pt;width:97pt;height:52pt}
+.cover>*:not(.shape,footer){position:relative}

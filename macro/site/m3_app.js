@@ -208,7 +208,8 @@ VIEWS.learn = function () {
   const i = CHAPTERS.indexOf(c);
   const page = h('section', null, nav,
     RH.voice.mount('macro', c.id),   // outside the card: a glass bar inside a blurred card makes the card's text vanish
-    h('div', { class: 'sheet stack lhead' }, h('h2', { text: c.title }), h('p', { class: 'muted', text: c.lead })),
+    h('div', { class: 'sheet stack lhead' }, h('h2', { text: c.title }), h('p', { class: 'muted', text: c.lead }),
+      RH.learn.sheet(SHEET_OF, c)),
     c.sections.map((s, k) => sec(s, k)),
     h('div', { class: 'row center lnav' },
       h('button', { class: 'btn' + (i < CHAPTERS.length - 1 ? '' : ' primary'), type: 'button', onclick: () => {   // the MCQ with only this chapter ticked (a finished MCQ is cleared so its start screen shows)
@@ -237,6 +238,10 @@ const eqNode = text => {
   }
   return h('span', { class: 'eq', role: 'math', 'aria-label': text }, kids, g(s));
 };
+
+// the cheat sheet of a chapter (RH.learn.sheet), also what tools/sheets/make.py prints as PDFs
+const SHEET_OF = { id: 'macro', course: 'Macroeconomics', sub: 'key ideas and every formula', chapters: CHAPTERS, title: c => c.title, lead: c => c.lead, kicker: c => 'Chapter ' + c.id.slice(1), eq: eqNode,
+  of: c => ({ pts: SHEET[c.id], look: SHEET_LOOK[c.id], label: 'Formulas', head: ['Name', 'Formula'], rows: ((FORMULAS.find(g => g.ch === c.id) || {}).items || []).map(it => [it.name, it.eq]) }) };
 
 /* ================= FORMULAS: the course's equations sit inside the lesson section that teaches them (they were their own tab until 13 December 2026) =================
    A section's own equations (s.f) are matched by their text to FORMULAS (m1_data.js), which adds what the equation means and a worked line.

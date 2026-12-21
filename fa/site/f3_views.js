@@ -214,6 +214,8 @@ const ARROW = d => {   // the hub's chevrons
 };
 const RING = 3, STILL = matchMedia('(prefers-reduced-motion: reduce)');
 let chapFrom = null;   // { n, off, focus }: the slide the redrawn strip finishes
+// the cheat sheet of a chapter (RH.learn.sheet; f1b_sheet.js), also what tools/sheets/make.py prints as PDFs
+const SHEET_OF = { id: 'fa', course: 'Financial Accounting', sub: 'key ideas, formulas and entries', chapters: CHAPTERS, title: c => c.title, lead: c => c.key, kicker: c => 'Chapter ' + (CHAPTERS.indexOf(c) + 1), of: c => SHEET[c.id] };
 VIEWS.learn = function () {
   const rows = [['Asset', 'Debit', 'Credit'], ['Expense', 'Debit', 'Credit'], ['Contra-asset (accum. depreciation)', 'Credit', 'Debit'], ['Liability', 'Credit', 'Debit'], ['Equity (capital)', 'Credit', 'Debit'], ['Revenue', 'Credit', 'Debit']];
   const dcTable = () => h('div', { class: 'tw' }, h('table', { class: 'dctable' }, h('thead', null, h('tr', null, h('th', { text: 'Account type' }), h('th', { text: 'Increase' }), h('th', { text: 'Decrease' }))),
@@ -311,7 +313,7 @@ VIEWS.learn = function () {
   return RH.learn.land(h('section', null,
     nav,
     RH.voice.mount('fa', c.id),   // outside the card: a glass bar inside a blurred card makes the card's text vanish
-    h('div', { class: 'sheet stack lhead' }, h('h2', { text: c.title }), h('p', { class: 'muted', text: c.key })),
+    h('div', { class: 'sheet stack lhead' }, h('h2', { text: c.title }), h('p', { class: 'muted', text: c.key }), RH.learn.sheet(SHEET_OF, c)),
     c.sections.map(sec),
     h('div', { class: 'row center lnav' },
       h('button', { class: 'btn' + (i < N - 1 ? '' : ' primary'), type: 'button', onclick: () => go('exercises') }, 'Exercises'),

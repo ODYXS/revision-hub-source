@@ -1737,6 +1737,43 @@ html.rh[data-mood="night"] .ltick[aria-pressed="true"]{color:#08170f}
 /* Weak spots: the third choice of the exercises' Type selector stays off until a question has been missed */
 .mcq-len.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mcq-len button:disabled{opacity:.5;cursor:not-allowed}
+/* the cheat sheet, in the chapter's title card. Its two download buttons are the strongest thing on the screen, open or closed: solid, tall, the main one in the
+   course's own bright colour, the other in the ink of the mood */
+.cs{margin-top:var(--sp-3);border-radius:var(--r-lg);background:color-mix(in oklab, var(--accent-fill) 14%, transparent);box-shadow:inset 0 0 0 var(--bw) color-mix(in oklab, var(--accent-fill) 60%, transparent)}
+.cs-bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);padding:var(--sp-3)}
+.cs-more{flex:1 1 220px;min-width:0;min-height:56px;display:flex;align-items:center;gap:var(--sp-3);padding:0 var(--sp-2);border:0;border-radius:var(--r-sm);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.cs-more:hover{background:color-mix(in oklab, var(--ink) 6%, transparent)}
+.cs-more b{font:600 1.05rem/1.2 var(--f-display)}
+.cs-ic{flex:none;width:36px;height:36px;border-radius:var(--r-sm);display:grid;place-items:center;background:color-mix(in oklab, var(--accent-fill) 32%, transparent)}
+.cs svg{flex:none;width:var(--ic-lg);height:var(--ic-lg);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cs-more[aria-expanded="true"] .cs-ch{transform:rotate(180deg)}
+.cs-go{box-sizing:border-box;flex:0 1 auto;min-height:56px;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);padding:0 var(--sp-5);border:0;border-radius:var(--r-pill);font:700 1.05rem/1.2 var(--f-display);cursor:pointer}
+.cs-go svg{width:22px;height:22px;stroke-width:2.1}
+.cs-go{background:var(--cs-main,var(--accent-fill));color:var(--cs-on,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 12px 26px -10px var(--accent-fill)}
+.cs-go:disabled{background:color-mix(in oklab, var(--ink) 12%, transparent);color:color-mix(in oklab, var(--ink) 72%, transparent);box-shadow:none;cursor:not-allowed}   /* the course is not whole yet */
+.cs-go:not(:disabled):hover{filter:brightness(1.07)}
+.cs-go:not(:disabled):active{transform:scale(.97)}
+:is(.cs-go,.cs-more):focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
+.cs-in{display:grid;grid-template-rows:0fr;visibility:hidden}
+.cs.open .cs-in{grid-template-rows:1fr;visibility:visible}
+.cs-pad{min-height:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-4) var(--sp-5);padding:0 calc(var(--sp-3) + var(--sp-2))}   /* on the title's left edge */
+.cs.open .cs-pad{padding-block:var(--sp-2) var(--sp-4)}
+.cs.no-eq .cs-pad{grid-template-columns:minmax(0,1fr)}
+.cs h3{margin:0 0 var(--sp-2);font:600 1rem/1.3 var(--f-display)}
+.cs ul{margin:0;padding-left:18px;font-size:.95rem;line-height:1.5}
+.cs li{margin:0 0 var(--sp-2)}
+.cs-eqs{margin:0;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);font-size:.93rem;line-height:1.4}
+.cs-eqs :is(dt,dd){margin:0;min-width:0;overflow-wrap:anywhere;padding:var(--sp-2) 0;border-top:var(--bw) solid var(--rule);display:flex;align-items:center}
+.cs-eqs .frac :is(.num,.den){font:inherit;white-space:normal}.cs-eqs .frac .den{align-self:stretch}   /* the course's .num is a figure's class elsewhere, in its own face */
+.cs-eqs dt{padding-right:var(--sp-3);color:var(--muted)}
+.cs-eqs dd{justify-content:flex-end;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.cs-eqs :is(dt,dd):is(:nth-child(1),:nth-child(2)){border-top:0}
+@media (prefers-reduced-motion:no-preference){
+  .cs-in{transition:grid-template-rows var(--dur-2) var(--ease),visibility 0s var(--dur-2)}.cs.open .cs-in{transition:grid-template-rows var(--dur-2) var(--ease),visibility 0s}
+  .cs-ch{transition:transform var(--dur-2) var(--ease)}.cs-go{transition:transform var(--dur-1) var(--spring),filter var(--dur-1) var(--ease)}
+}
+@media (max-width:760px){.cs-pad{grid-template-columns:minmax(0,1fr)}.cs-go{padding-inline:var(--sp-3)}}
+@media (max-width:640px){.cs-more,.cs-go{flex:1 1 100%}.cs-ch{margin-left:auto}}   /* the button takes its own row, and fills it */
 </style>
 <script data-learnkit>
 /* Learn kit (Political Science and Macroeconomics): a tick on each Learn section, the progress the ticks give, and an Ask AI
@@ -1828,7 +1865,35 @@ html.rh[data-mood="night"] .ltick[aria-pressed="true"]{color:#08170f}
     setTimeout(() => { const n = page.querySelectorAll('.lsec')[k]; if (n) n.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }, 500);
     return page;
   }
-  RH.learn = { stats, tick, ask, decorate, jump, land };
+  /* ---- the cheat sheet: in each chapter's title card, its download button always in view, the points and the table unfolding in place ----
+     The file, the whole course, is made ahead by tools/sheets/make.py: sheets/<id>-<en or fr>.pdf. o is the course's SHEET_OF: { id, course (its name), sub (the
+     cover's second line), chapters, title(c), lead(c), kicker(c), raw (its text is already in the page's language: kept away from the translator, which would rewrite 1.001 as 1,001), of(c), eq(text) => node, or none,
+     published: false while the course is not whole yet: the button waits, off, and make.py makes no file }; of(c) = { pts: [text], look, label, head, rows: [[name, text]] } */
+  const DOWN = 'M12 4v11M7 10.5l5 5 5-5M5 20h14', DOC = 'M7 3.5h7l4 4v13H7zM14 3.5v4h4M10 12.5h5M10 16.5h5';
+  const eqRows = (o, eqs) => el('dl', { 'data-noi18n': o.raw ? '' : null, class: 'cs-eqs' + (eqs.length < 6 ? ' few' : '') }, eqs.map(([name, eq]) => [el('dt', { text: name }), el('dd', {}, o.eq ? o.eq(eq) : eq)]).flat());
+  function sheet(o, c) {
+    const d = o.of(c), n = (d.rows || []).length, id = 'cs-' + c.id;
+    const lang = window.UI_LANG === 'fr' ? 'fr' : 'en', say = t => (window.uiT ? window.uiT(t) : t);
+    const get = () => {   // a link, so a phone saves the file too; it is named when it is clicked, once the dictionary is there
+      if (o.published === false) return el('button', { class: 'cs-go', type: 'button', disabled: true }, el('span', { text: 'Still Waiting for the Whole Course' }));
+      const a = el('a', { class: 'cs-go', href: 'sheets/' + o.id + '-' + lang + '.pdf', download: '', type: 'application/pdf' }, svg(DOWN), el('span', { text: 'Download the whole course' }));
+      a.addEventListener('click', () => {
+        a.download = say(o.course) + ' - ' + say('Cheat sheet') + '.pdf';
+        fetch('/api/presence?download=' + o.id, { method: 'POST', keepalive: true }).catch(() => {});   // one more on the owner's count (acct/stats.mjs), nothing about the student
+      });
+      return a;
+    };
+    const body = el('div', { class: 'cs-in', id }, el('div', { class: 'cs-pad' },
+      el('div', {}, el('h3', { text: 'To know' }), el('ul', { 'data-noi18n': o.raw ? '' : null }, d.pts.map(t => el('li', { text: t })))), n ? el('div', {}, el('h3', { text: d.label }), eqRows(o, d.rows)) : null));
+    body.inert = true;
+    const more = el('button', { class: 'cs-more', type: 'button', 'aria-expanded': 'false', 'aria-controls': id, onclick: () => {
+      const on = more.getAttribute('aria-expanded') !== 'true';
+      more.setAttribute('aria-expanded', String(on)); box.classList.toggle('open', on); body.inert = !on;
+    } }, el('span', { class: 'cs-ic', 'aria-hidden': 'true' }, svg(DOC)), el('b', { text: 'Cheat sheet' }), svg('M6 9l6 6 6-6', 'cs-ch'));
+    const box = el('div', { class: 'cs' + (n ? '' : ' no-eq') }, el('div', { class: 'cs-bar' }, more, get()), body);
+    return box;
+  }
+  RH.learn = { stats, tick, ask, decorate, jump, land, sheet };
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">
@@ -1908,6 +1973,7 @@ html.rh .rh-hero.wide .row{flex-wrap:wrap;justify-content:center}
 html.rh .rh-hero.wide .row .btn{flex:1 1 0;min-width:11.5rem;height:3.1rem;justify-content:center;white-space:nowrap}
 html.rh .rh-hero .btn.primary{background:linear-gradient(180deg,#ffd45a,#f2b02a);color:#1a1305;box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 12px 26px -12px rgba(224,156,20,.8)}
 html.rh .rh-hero .btn.primary:hover{background:linear-gradient(180deg,#ffdc74,#ffba38)}
+.cs{--cs-main:linear-gradient(180deg,#ffd45a,#f2b02a);--cs-on:#1a1305}   /* the cheat sheet's main download button, as the Overview's main button */
 #app:has(>section>.rh-hero){display:flex;flex-direction:column;padding-top:0}
 #app>section:has(>.rh-hero){margin:auto 0}
 /* the five TOSA levels, low to high: one bar that grows in the software's colour */
@@ -2291,7 +2357,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="35e465bcef7e" data-parts="core,macro">
+<script data-i18n data-ver="64c85d56741a" data-parts="core,macro">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -2635,7 +2701,7 @@ const CHAPTERS = [
         list: ['not employed;', 'currently available for work and able to start in the next two weeks;', 'actively seeking work: they took specific steps in the four-week period ending with the reference week to seek paid employment or self-employment, or found a job to start later, within a period of at most three months from the end of the reference week.'],
         key: 'Several institutions calculate a "standardised" unemployment rate: France Travail, the International Labor Office (ILO), the Bureau of Labor Statistics, the OECD, Eurostat… In France, the unemployment rate is calculated by dividing the number of unemployed people by the labor force.' },
       { t: 'Three labor market indicators', p: ['The unemployment rate is the percentage of the labor force that is unemployed. The employment-to-population ratio is the percentage of the working-age population who have jobs. The labor force participation rate is the percentage of the working-age population who are members of the labor force.'],
-        f: [['Unemployment rate', '(Number of unemployed) / (labor force) × 100'], ['Employment-to-population ratio', 'Employment / (working-age population) × 100'], ['Labor force participation rate', 'Labor force / (working-age population) × 100']],
+        f: [['Unemployment rate', '(Number of unemployed) / (labor force) × 100'], ['Employment-to-population ratio', 'Employment / (working-age population) × 100'], ['Labor force participation rate', '(Labor force) / (working-age population) × 100']],
         ex: { t: 'Worked example: the United States, May 2021', rows: [['Labor force 161 million, unemployed 9 million', 'Unemployment rate = 9 / 161 × 100 ≈ 5.6%'], ['Employed 152 million, working-age population 261 million', 'Employment-to-population ratio = 152 / 261 × 100 ≈ 58.2%'], ['Labor force 161 million, working-age population 261 million', 'Participation rate = 161 / 261 × 100 ≈ 61.7%']] } },
       { t: 'Reading the indicators', p: ['The slides give these figures for the United States:'],
         table: { head: ['Indicator', 'Value'], rows: [['Unemployment rate, 2010 (14.6 million ÷ 153.7 million)', '9.5%'], ['Employment-to-population ratio, 2010 (139.1 million ÷ 237.7 million)', '58.5%'], ['Employment-to-population ratio, 2021 (156.1 million ÷ 263 million)', '59.4%'], ['Labor force participation rate, 2008 (154.6 million ÷ 233.8 million)', '66.1%']] },
@@ -2827,7 +2893,7 @@ const FORMULAS = [
   { ch: 'c6', items: [
     { name: 'Unemployment rate', eq: '(Number of unemployed) / (labor force) × 100', why: 'The percentage of the labor force that is unemployed. It rises in a recession.', ex: '14.6 million unemployed in a labor force of 153.7 million: 9.5%.' },
     { name: 'Employment-to-population ratio', eq: 'Employment / (working-age population) × 100', why: 'The percentage of the working-age population who have a job. Watch the base: it is the whole working-age population.', ex: '139.1 million employed out of 237.7 million: 58.5%.' },
-    { name: 'Labor force participation rate', eq: 'Labor force / (working-age population) × 100', why: 'The percentage of the working-age population who are in the labor force, employed or looking for a job.', ex: 'A labor force of 154.6 million out of 233.8 million: 66.1%.' }] },
+    { name: 'Labor force participation rate', eq: '(Labor force) / (working-age population) × 100', why: 'The percentage of the working-age population who are in the labor force, employed or looking for a job.', ex: 'A labor force of 154.6 million out of 233.8 million: 66.1%.' }] },
   { ch: 'c7', items: [
     { name: 'Budget balance', eq: 'Budget balance = receipts − expenses (outlays)', why: 'Receipts above expenses is a surplus, below is a deficit, equal is a balanced budget.', ex: 'Receipts 500 and expenses 540 (billion): balance = −40, a deficit.' },
     { name: 'Government debt', eq: 'Debt = past deficits − past surpluses', why: 'Debt is the total the government has borrowed: the sum of past deficits minus past surpluses.', ex: 'Deficits of 40 and 30, a surplus of 10 (billion): debt = 40 + 30 − 10 = 60.' },
@@ -3022,6 +3088,74 @@ const QUIZ = [
   ['c8', 'What does the Meadows Report (1972), The Limits to Growth, conclude?', 'Infinite growth is impossible on a finite planet', 'Growth can be infinite thanks to technology', 'Markets always manage resources efficiently', 'Pollution has no effect on growth', 'The report belongs to the pessimistic view of strong sustainability.'],
   ['c8', 'The circular economy aims to…', 'keep materials and products in use as long as possible through reuse, repair, remanufacturing and recycling', 'sell the use of a product rather than the product', 'increase the volume of new products sold', 'lengthen supply chains', 'Selling use rather than the product is the functional (performance) economy; the circular economy also favors short and local supply chains.'],
 ];
+/* Macroeconomics: the cheat sheet's key points, chapter by chapter (RH.learn.sheet, base/learnkit.js). Condensed from the Learn sections, nothing added:
+   a change in a Learn section is checked here too. The formulas are not repeated: they come from FORMULAS (m1_data.js). French lines: i18n/fr/80_macro.txt. */
+const SHEET = {
+  c2: [
+    'An aggregate adds up individual quantities to measure something at national level. GDP is the most studied.',
+    'GDP is calculated in three ways (production, income, expenditure): each measures the same circular flow.',
+    'Counting value added avoids counting the same value twice.',
+    'Total supply equals total demand. X − M is the balance of trade: positive is a surplus, negative a deficit.',
+    'Leakages (S, T, M) leave the circular flow; injections (I, G, X) bring demand back to firms.',
+  ],
+  c3: [
+    'Keynes: consumption depends on current disposable income, and rises by less than income. Saving is what is left.',
+    'When disposable income rises, the APC falls and the APS rises.',
+    'Below the break-even income households dissave; above it they start to save.',
+    'Fisher: households choose between consuming now and later. The higher the interest rate, the stronger the incentive to save.',
+    'A lower interest rate encourages investment, and a change in investment brings a larger change in income (the multiplier).',
+  ],
+  c4: [
+    'Slowdown: growth falls but stays positive. Recession (INSEE): at least two consecutive quarters of falling GDP. Depression: a recession that lasts several years.',
+    'GDP follows the territory, GNP the nationality.',
+    'Nominal GDP is at current prices, real GDP at constant prices: real GDP is the best measure to compare growth over time.',
+    'PPP converts GDP into one unit to compare countries, taking the cost of living into account.',
+    'GDP leaves out household work, volunteering, the underground economy and the cost of pollution. The HDI adds health and education to income.',
+    'Schumpeter: innovations arrive in clusters and drive growth through creative destruction.',
+  ],
+  c5: [
+    'Inflation: a general and sustained increase in prices, so money loses purchasing power.',
+    'Disinflation: prices rise more slowly. Deflation: prices fall. Stagflation: high inflation with low growth or recession.',
+    'With V and Y fixed, the price level depends on the money supply.',
+    'Four causes: demand-led, cost-push, the money supply, and strategic inflation.',
+    'Phillips curve: low unemployment goes with higher inflation, high unemployment with lower inflation.',
+    'Keynesians see a trade-off between the two. For monetarists it fails in the long term, so monetary policy belongs to an independent central bank.',
+  ],
+  c6: [
+    'Unemployed: without a job, available for work and actively seeking it.',
+    'Frictional: people between two jobs. Structural: the economy changes. Cyclical: not enough demand.',
+    'Frictional and structural unemployment make up natural unemployment.',
+    'Passive policies pay compensation. Active policies act on labor supply (training) and labor demand (subsidies, exemptions).',
+    'Classical view: wages adjust and bring back full employment, so unemployment is voluntary or frictional. Remedy: lower labor costs.',
+    'Keynesian view: effective demand sets employment, so unemployment can be involuntary. Remedy: support demand.',
+  ],
+  c7: [
+    'Budget: receipts above expenses give a surplus, below a deficit. Debt adds up past deficits minus past surpluses.',
+    'An income tax reduces the quantity of labor employed and potential GDP. The gap between before-tax and after-tax wages is the tax wedge.',
+    'Laffer curve: above the tax rate T*, a higher rate brings in less tax revenue.',
+    'Fiscal stimulus is automatic (triggered by the state of the economy) or discretionary (decided by the government).',
+    'The government expenditure multiplier is greater than the tax multiplier.',
+    'Monetary policy: the central bank moves its policy rates, which change the cost of credit, then consumption and investment.',
+    'Instruments: open market operations and reserve requirements; near zero rates, quantitative easing and forward guidance.',
+    'In the long run money is neutral, and fiscal policy is limited by public debt.',
+  ],
+  c8: [
+    'Paris Agreement (2015): hold warming well below 2°C and pursue efforts to limit it to 1.5°C.',
+    'Nordhaus: act at the lowest cost, guided by a cost–benefit analysis. Stern: act strongly now, because delay costs far more.',
+    'Biodiversity has three levels: species, genetic and ecosystem diversity.',
+    'Tragedy of the commons (Hardin): a free, unmanaged resource is overexploited. Ostrom: communities can manage it themselves.',
+    'Negative externalities are a market failure. Coase: private bargaining, with clear property rights and negligible transaction costs. Pigou: a tax, the polluter pays.',
+    'Three kinds of instruments: regulatory (standards), market-based (taxes, carbon markets) and voluntary (charters, eco-labels).',
+    'Sustainable development meets the needs of the present without compromising those of future generations.',
+    'Solow and Stiglitz: the forms of capital are substitutable. Strong sustainability: natural capital is irreplaceable.',
+  ],
+};
+/* how the PDF lays a chapter's points out, by their place above; what is not named goes in Key ideas to remember.
+   tiles: a point made of "Name: text." sentences, a tile each. boxes: a box a point. split: a box for each "Name: text." of the point */
+const SHEET_LOOK = {
+  c3: [{ h: 'Do not mix up', boxes: [0, 3] }], c4: [{ h: 'Do not mix up', tiles: 0 }], c5: [{ h: 'Do not mix up', tiles: 1 }],
+  c6: [{ h: 'The three forms of unemployment', tiles: 1 }, { h: 'Do not mix up', boxes: [4, 5] }], c7: [{ h: 'How monetary policy works', boxes: [5, 6] }], c8: [{ h: 'Do not mix up', split: [1, 3, 7] }],
+};
 /* ================= Exam hints: the method for each question, never the answer (m2_hints.js) =================
    Each question of the paper has a "?" button. It opens the way to work the question out (which formula, which step),
    in the language of the page. Keys: '<family>.<question id>' (the families are in m2_exam.js: open, mult, infl, clim
@@ -3789,7 +3923,8 @@ VIEWS.learn = function () {
   const i = CHAPTERS.indexOf(c);
   const page = h('section', null, nav,
     RH.voice.mount('macro', c.id),   // outside the card: a glass bar inside a blurred card makes the card's text vanish
-    h('div', { class: 'sheet stack lhead' }, h('h2', { text: c.title }), h('p', { class: 'muted', text: c.lead })),
+    h('div', { class: 'sheet stack lhead' }, h('h2', { text: c.title }), h('p', { class: 'muted', text: c.lead }),
+      RH.learn.sheet(SHEET_OF, c)),
     c.sections.map((s, k) => sec(s, k)),
     h('div', { class: 'row center lnav' },
       h('button', { class: 'btn' + (i < CHAPTERS.length - 1 ? '' : ' primary'), type: 'button', onclick: () => {   // the MCQ with only this chapter ticked (a finished MCQ is cleared so its start screen shows)
@@ -3818,6 +3953,10 @@ const eqNode = text => {
   }
   return h('span', { class: 'eq', role: 'math', 'aria-label': text }, kids, g(s));
 };
+
+// the cheat sheet of a chapter (RH.learn.sheet), also what tools/sheets/make.py prints as PDFs
+const SHEET_OF = { id: 'macro', course: 'Macroeconomics', sub: 'key ideas and every formula', chapters: CHAPTERS, title: c => c.title, lead: c => c.lead, kicker: c => 'Chapter ' + c.id.slice(1), eq: eqNode,
+  of: c => ({ pts: SHEET[c.id], look: SHEET_LOOK[c.id], label: 'Formulas', head: ['Name', 'Formula'], rows: ((FORMULAS.find(g => g.ch === c.id) || {}).items || []).map(it => [it.name, it.eq]) }) };
 
 /* ================= FORMULAS: the course's equations sit inside the lesson section that teaches them (they were their own tab until 13 December 2026) =================
    A section's own equations (s.f) are matched by their text to FORMULAS (m1_data.js), which adds what the equation means and a worked line.

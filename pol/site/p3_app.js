@@ -114,6 +114,9 @@ const emph = t => {
 // the French page draws its Learn once the dictionary is in (the first draw may have come before it)
 window.addEventListener('i18n:ready', () => { if (typeof render === 'function') render(); });
 
+// the cheat sheet of a session (RH.learn.sheet; p1b_sheet.js picks its sections' key sentences), also what tools/sheets/make.py prints as PDFs
+const SHEET_OF = { id: 'pol', course: 'Political Science', sub: 'key ideas and key terms', chapters: CHAPTERS, title: c => c.title, lead: c => c.lead, kicker: c => 'Session ' + c.id.slice(1),
+  of: c => { const d = SHEET[c.id], [s, a, b, from = 0] = d.table || []; return { pts: d.pts.map(i => c.sections[i].key), look: d.look, label: 'Key terms', head: d.table && [c.sections[s].table.head[a], c.sections[s].table.head[b]], rows: d.table ? c.sections[s].table.rows.slice(from).map(r => [r[a], r[b]]) : [] }; } };
 VIEWS.learn = function () {
   const c = CH[S.chap] || CHAPTERS[0], N = CHAPTERS.length, at = CHAPTERS.indexOf(c);
   const track = h('div', { class: 'chapnav' }, Array.from({ length: 2 * RING + 1 }, (_, k) => {
@@ -197,7 +200,7 @@ VIEWS.learn = function () {
   const i = CHAPTERS.indexOf(c);
   const page = h('section', null, nav,
     VOICED.includes(c.id) ? RH.voice.mount('pol', c.id) : null,   // outside the card: a glass bar inside a blurred card made the card's text vanish
-    h('div', { class: 'sheet stack lhead' }, h('h2', { text: c.title }), h('p', { class: 'muted', text: c.lead })),
+    h('div', { class: 'sheet stack lhead' }, h('h2', { text: c.title }), h('p', { class: 'muted', text: c.lead }), RH.learn.sheet(SHEET_OF, c)),
     c.sections.map(sec),
     h('div', { class: 'row center lnav' },
       h('button', { class: 'btn' + (i < CHAPTERS.length - 1 ? '' : ' primary'), type: 'button', onclick: () => {   // Exercises, with only this session ticked (a finished run is cleared so the start screen shows; one in progress stays)

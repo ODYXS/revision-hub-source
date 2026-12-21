@@ -74,9 +74,14 @@ const ARROW = d => {   // the hub's chevrons
 const RING = 3, STILL = matchMedia('(prefers-reduced-motion: reduce)');
 let chapFrom = null;   // { n, off, focus }: the slide the redrawn strip finishes
 const FR_KEYS = [[/Ctrl/g, 'Ctrl'], [/Shift/g, 'Maj'], [/ or /g, ' ou '], [/arrow/g, 'flèche'], [/Home/g, 'Début'], [/End/g, 'Fin'], [/Enter/g, 'Entrée'], [/Space/g, 'Espace']];
+const isFr = () => document.documentElement.lang === 'fr', pickL = p => Array.isArray(p) ? p[isFr() ? 1 : 0] : p;
+const keyText = k => isFr() ? FR_KEYS.reduce((t, [a, b]) => t.replace(a, b), k) : k;
+// the cheat sheet of a domain (RH.learn.sheet; b7_sheet.js, with the shortcuts of b6_learn.js), also what tools/sheets/make.py prints as PDFs
+const SHEET_OF = { id: APP, raw: true, course: A.name, sub: APP === 'word' ? 'key ideas and shortcuts' : 'key ideas, functions and shortcuts', chapters: LEARN[APP], title: c => pickL(c.title), lead: c => pickL(c.key), kicker: c => 'Domain ' + (LEARN[APP].indexOf(c) + 1),
+  of: c => { const d = SHEET[APP][c.id], own = !!d.rows; return { pts: d.pts.map(pickL), look: d.look, label: own ? pickL(d.label) : 'Shortcuts', head: own ? d.head.map(pickL) : ['Keys', 'What they do'],
+    rows: own ? d.rows.map(r => r.map(pickL)) : c.sections.flatMap(s => s.b).filter(b => b[0] === 'keys').flatMap(b => b[1]).map(k => [keyText(k[0]), k[isFr() ? 2 : 1]]) }; } };
 VIEWS.learn = function () {
-  const CHAPTERS = LEARN[APP], fr = document.documentElement.lang === 'fr', L = p => p[fr ? 1 : 0];
-  const keyText = k => fr ? FR_KEYS.reduce((t, [a, b]) => t.replace(a, b), k) : k;
+  const CHAPTERS = LEARN[APP], fr = isFr(), L = p => p[fr ? 1 : 0];
   function block(b) {
     const [t, a] = b;
     if (t === 'p') return h('p', { class: 'lp', text: L(a) });
@@ -155,7 +160,7 @@ VIEWS.learn = function () {
   const sec = (s, k) => RH.learn.decorate(h('article', { class: 'sheet lsec' }, h('h3', { 'data-noi18n': '', text: L(s.t) }), s.b.map(block)), S, save, CHAPTERS, c, k, L(s.t));
   return RH.learn.land(h('section', null,
     nav,
-    h('div', { class: 'sheet stack lhead' }, h('h2', { 'data-noi18n': '', text: L(c.title) }), h('p', { class: 'muted', 'data-noi18n': '', text: L(c.key) })),
+    h('div', { class: 'sheet stack lhead' }, h('h2', { 'data-noi18n': '', text: L(c.title) }), h('p', { class: 'muted', 'data-noi18n': '', text: L(c.key) }), RH.learn.sheet(SHEET_OF, c)),
     c.sections.map(sec),
     h('div', { class: 'row center lnav' },
       h('button', { class: 'btn' + (at < N - 1 ? '' : ' primary'), type: 'button', onclick: () => go('exercises') }, 'Exercises'),
