@@ -26,7 +26,7 @@
   const ms = name => parseFloat(token(name)) * 1000;
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const measure = n => { const b = n.getBoundingClientRect(); return { w: b.width, h: b.height, r: getComputedStyle(n).borderTopLeftRadius }; };
-  const reserve = h => document.documentElement.style.setProperty('--cc-room', `${h + 16}px`);   // the page foot keeps this much room under its last row
+  const reserve = h => { if (!consent) document.documentElement.style.setProperty('--cc-room', `${h + 16}px`); };   // the page foot keeps this much room under its last row while the first question shows (a value on the root styles the whole page again)
 
   const mount = () => {
     const surface = el('div', { class: 'cc lg' });
@@ -98,15 +98,9 @@
         if (!(initial && view === 'dot')) {   // a visitor who already chose sees no flash
           if (calm()) face.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms('--dur-1'), easing: 'linear' });
           else {
-            const grow = !!from && to.w * to.h > from.w * from.h;
-            if (from) {
-              face.style.width = `${to.w}px`;   // the new face keeps its final width while the surface is still narrower: clipped, not reflowed
-              const a = surface.animate([{ width: `${from.w}px`, height: `${from.h}px`, borderRadius: from.r }, { width: `${to.w}px`, height: `${to.h}px`, borderRadius: to.r }],
-                { duration: ms(grow ? '--dur-3' : '--dur-2'), easing: token(grow ? '--spring' : '--glide') });
-              a.onfinish = a.oncancel = () => { face.style.width = ''; };
-            }
-            face.animate([{ opacity: 0, transform: 'translateY(10px)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],
-              { duration: ms('--dur-2'), delay: from ? 120 : 0, easing: token('--ease'), fill: 'backwards' });
+            // it takes its new size at once and rises into place, on opacity and transform alone (60 frames a second on a phone too)
+            surface.style.transformOrigin = '100% 100%';
+            surface.animate([{ opacity: 0, transform: 'translate3d(0,8px,0) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.22,1,.36,1)' });
           }
         }
       }

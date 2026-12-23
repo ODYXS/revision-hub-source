@@ -133,8 +133,8 @@ if (S.fxVer !== 2) { S.fx = {}; S.fxLast = null; S.fxVer = 2; save(); }
 VIEWS.full = function () {
   const wrap = h('section', null);
   let timer = null, io = null;
-  const setTop = () => { const t = $('.top'); document.documentElement.style.setProperty('--toph', (t ? t.offsetHeight : 100) + 'px'); };
-  const stop = () => { FIN.stop(); if (timer) clearInterval(timer); timer = null; if (io) io.disconnect(); io = null; document.body.classList.remove('fx-wide'); window.removeEventListener('resize', setTop); };
+  const setTop = () => { const t = $('.top'); document.documentElement.style.setProperty('--toph', (t ? t.offsetHeight : 100) + 'px'); }, onSize = RH.frame(setTop);
+  const stop = () => { FIN.stop(); if (timer) clearInterval(timer); timer = null; if (io) io.disconnect(); io = null; document.body.classList.remove('fx-wide'); window.removeEventListener('resize', onSize); };
   cleanup.push(stop);
   const lvl = C => h('span', { class: 'fx-lvl l' + C.level, text: FX_LEVELS[C.level] });
 
@@ -214,7 +214,7 @@ VIEWS.full = function () {
     fxMode = 'run'; fxCur = i; stop(); S.fxLast = { i, mode: 'run' }; save();
     const C = FCASES[i], st = fxState(C.id);
     if (!st.startedAt) { st.startedAt = Date.now(); save(); window.trackEvent && window.trackEvent('fa-full-case-start', 'Started: full case'); }
-    document.body.classList.add('fx-wide'); setTop(); window.addEventListener('resize', setTop);
+    document.body.classList.add('fx-wide'); setTop(); window.addEventListener('resize', onSize);
     window.scrollTo(0, 0);
     const sheetTx = {}, cards = {};
     let on = null;

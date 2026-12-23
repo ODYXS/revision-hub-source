@@ -100,9 +100,6 @@
     async setPassword(password) { const t = await token(); if (!t) throw new AuthError('expired', 'Logged out.'); await call('/user', send('PUT', { password }, t)); },
     // the account remembers that a review was left (metadata rh_reviewed, this site's own key), so another device does not ask again
     async reviewed() { const t = await token(); if (!t) return false; try { const u = await call('/user', { headers: { authorization: 'Bearer ' + t } }); return !!((u.user_metadata || {}).rh_reviewed); } catch (e) { return false; } },
-    // the day the review reminder last showed to this account (metadata rh_nudged), with whether a review was left: one call
-    async reviewState() { const t = await token(); if (!t) return null; try { const u = await call('/user', { headers: { authorization: 'Bearer ' + t } }), m = u.user_metadata || {}; return { reviewed: !!m.rh_reviewed, nudged: m.rh_nudged || '' }; } catch (e) { return null; } },
-    async markNudged(day) { const t = await token(); if (t) await call('/user', send('PUT', { data: { rh_nudged: day } }, t)); },
     async markReviewed() { const t = await token(); if (t) await call('/user', send('PUT', { data: { rh_reviewed: new Date().toISOString().slice(0, 10) } }, t)); },
     // this session only (scope=local): a session on the partner site stays
     async logout() { const s = session(); drop(AUTH); changed(); if (s && s.at && API) fetch(API + '/logout?scope=local', { method: 'POST', headers: { apikey: KEY, authorization: 'Bearer ' + s.at } }).catch(() => {}); },
@@ -148,7 +145,7 @@
     const h = hist();
     h.att.push(Object.assign({ id: rid(), c: o.course, m: o.mode, s: Math.round(o.score * 10) / 10, x: o.max, t: Date.now() }, o.level ? { lv: String(o.level).slice(0, 20) } : null, o.dur ? { d: Math.round(o.dur / 1000) } : null));
     h.att = h.att.slice(-1000); keep(HIST, h); sync(true);
-    document.dispatchEvent(new CustomEvent('rh:finished', { detail: { course: o.course, mode: o.mode } }));   // the review prompt (fb/feedback.js) listens
+    document.dispatchEvent(new CustomEvent('rh:finished', { detail: { course: o.course, mode: o.mode, score: o.score, max: o.max } }));   // the review prompt (fb/feedback.js) listens
   }
   // time on the site: counted in steps of at most 30 s while the page is visible and was used in the last 2 minutes
   let used = Date.now(), tick = Date.now();

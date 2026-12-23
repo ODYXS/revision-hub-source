@@ -9,11 +9,20 @@
   const write = v => { try { localStorage.setItem(KEY, v); } catch (e) {} };
   const mood = () => read() || (dark.matches ? 'night' : 'day');
   const apply = m => { root.dataset.mood = m; dispatchEvent(new CustomEvent('rh:theme', { detail: { mood: m } })); };
+  // chosen by hand: the page cross-fades from one mood to the other (html.rh-vt-mood, base.css); every colour easing by itself made the browser style the whole page again at each frame
+  let moodVT = null;
+  const swap = m => {
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden || root.matches('.rh-lang-in,.rh-lang-out,.rh-lang-vt,.rh-lang-swap,.rh-leave,.rh-leaving,.rh-arrive')) return apply(m);
+    root.classList.add('rh-vt-mood'); const t = moodVT = document.startViewTransition(() => apply(m));
+    t.ready.catch(() => {}); t.finished.catch(() => {}).finally(() => { if (moodVT === t) root.classList.remove('rh-vt-mood'); });
+  };
+  // a listener that fires many times a frame (scroll, resize) works once, just before the frame is drawn
+  const frame = fn => { let t = 0; return () => { if (!t) t = requestAnimationFrame(() => { t = 0; fn(); }); }; };
 
   const theme = {
     get: read,
     mood,
-    set(m) { if (m !== 'night' && m !== 'day') return; write(m); apply(m); },
+    set(m) { if (m !== 'night' && m !== 'day') return; write(m); swap(m); },
     // first visit on the new design: carry over a course's old 'dark'/'light' choice, never overwrite a newer one
     seed(legacy) {
       if (read() || (legacy !== 'dark' && legacy !== 'light')) return;
@@ -273,14 +282,14 @@
     const centre = t => { const a = t.getBoundingClientRect(), b = track.getBoundingClientRect(); return a.left - b.left + track.scrollLeft + a.width / 2; };
     const draw = () => {
       const sp = Math.abs(v), sx = 1 + Math.min(sp / 380, 0.9), sy = 1 - Math.min(sp / 2600, 0.22);
-      el.style.transform = `translateX(${x.toFixed(2)}px) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
+      el.style.transform = `translate3d(${x.toFixed(2)}px,0,0) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
     };
-    const frame = now => {
+    const move = now => {
       raf = 0;
       const dt = Math.min((now - last) / 1000, 0.05); last = now;
       for (let left = dt; left > 0; left -= 1 / 240) { const h = Math.min(left, 1 / 240); v += (K * (tx - x) - C * v) * h; x += v * h; }
-      if (Math.abs(tx - x) < 0.05 && Math.abs(v) < 1) { x = tx; v = 0; draw(); return; }
-      draw(); raf = requestAnimationFrame(frame);
+      if (Math.abs(tx - x) < 0.05 && Math.abs(v) < 1) { x = tx; v = 0; draw(); el.style.willChange = ''; return; }
+      draw(); raf = requestAnimationFrame(move);
     };
     const jump = () => { if (!cur) return; tx = x = centre(cur); v = 0; draw(); };
     new ResizeObserver(jump).observe(track);
@@ -290,7 +299,7 @@
         if (color) { el.style.setProperty('--c1', color); el.style.setProperty('--c2', lighten(color) || color); }
         cur = target; tx = centre(target);
         if (x === null || reduced || !track.offsetWidth) { jump(); return; }
-        if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+        if (!raf) { el.style.willChange = 'transform'; last = performance.now(); raf = requestAnimationFrame(move); }
       },
     };
   }
@@ -301,7 +310,7 @@
       const l = el.scrollLeft > 2, r = el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
       if (l || r) el.dataset.fade = [l && 'l', r && 'r'].filter(Boolean).join(' '); else delete el.dataset.fade;
     };
-    el.addEventListener('scroll', set, { passive: true });
+    el.addEventListener('scroll', frame(set), { passive: true });
     new ResizeObserver(set).observe(el);
     set();
   }
@@ -391,7 +400,7 @@
   // ---------- course shell ----------
   // One call wires a course page's header: the shared Night/Day control (seeded once from the site's old choice),
   // English / French, the tabs dock with its bubble and edge fades, the hub's memory of this course and All courses.
-  // It also adds the page's foot under #app: the disclaimer, the copyright and Legal information (the hub's #legal view).
+  // It also adds the page's foot under #app: the copyright, Updates, Legal information (the hub's #legal view) and Cookies.
   // show() marks the active tab, keeps it clear of the edge fades, and lets a new view rise in when the tab changes.
   // hub: the hub card this page belongs to when it is not the course itself (Word and Excel: Business Software); All
   // courses goes to the link's own address (Word and Excel: the hub's Word / Excel view).
@@ -413,8 +422,9 @@
       foot.className = 'rh-foot';
       foot.innerHTML = '<div class="rh-foot-txt rh-copy lg"><p>© ' + new Date().getFullYear() + ' Zadig Colin. All rights reserved.</p><p class="ft-s" data-noi18n>© ' + new Date().getFullYear() + ' Zadig Colin. Droits réservés.</p></div>'
         + '<div class="rh-foot-links"><a class="pill lg rh-updates" href="./#patches"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9Z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span>Updates</span></a>'
-        + '<a class="pill lg rh-legal" href="./#legal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6C5.46957 2 4.96086 2.21072 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8M14 2C14.3166 1.99949 14.6301 2.06161 14.9225 2.18277C15.215 2.30394 15.4806 2.48176 15.704 2.706L19.292 6.294C19.5168 6.51751 19.6952 6.78335 19.8167 7.07616C19.9382 7.36898 20.0005 7.68297 20 8M14 2V7C14 7.26522 14.1054 7.51957 14.2929 7.70711C14.4804 7.89464 14.7348 8 15 8L20 8M10 9H8M16 13H8M16 17H8"/></svg><span>Legal information</span><span class="ft-s" data-noi18n>Infos légales</span></a></div>';
+        + '<a class="pill lg rh-legal" href="./#legal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6C5.46957 2 4.96086 2.21072 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8M14 2C14.3166 1.99949 14.6301 2.06161 14.9225 2.18277C15.215 2.30394 15.4806 2.48176 15.704 2.706L19.292 6.294C19.5168 6.51751 19.6952 6.78335 19.8167 7.07616C19.9382 7.36898 20.0005 7.68297 20 8M14 2V7C14 7.26522 14.1054 7.51957 14.2929 7.70711C14.4804 7.89464 14.7348 8 15 8L20 8M10 9H8M16 13H8M16 17H8"/></svg><span>Legal information</span><span class="ft-s" data-noi18n>Infos légales</span></a><button class="pill lg rh-cook" type="button" aria-haspopup="dialog" aria-label="Cookie preferences"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-5-5Z"/><path d="M9 10h.01M14 15h.01M8.500 15h.01"/></svg><span>Cookies</span></button></div>';
       app.after(foot);
+      foot.querySelector('.rh-cook').addEventListener('click', e => { e.currentTarget.focus({ preventScroll: true }); RH.cookies.open(); });   // the dock keeps its places for studying: the choice is changed from here
     }
     // All courses and Legal information leave with the page transition
     document.querySelectorAll('.rh-back').forEach(a => a.addEventListener('click', e => {
@@ -501,9 +511,9 @@
       let gt = 0, lastRoom = room();
       const glide = () => { track.classList.add('rh-sb-glide'); clearTimeout(gt); gt = setTimeout(() => track.classList.remove('rh-sb-glide'), 900); };
       addEventListener('hashchange', glide);
-      addEventListener('resize', glide);
+      addEventListener('resize', glide, { passive: true });
       new ResizeObserver(() => { if (Math.abs(room() - lastRoom) > 2) glide(); lastRoom = room(); queue(); }).observe(document.body);
-      addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue);
+      addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue, { passive: true });
       thumb.addEventListener('pointerdown', e => {
         if (e.button) return;
         e.preventDefault(); thumb.setPointerCapture(e.pointerId); thumb.classList.add('rh-sb-drag');
@@ -526,5 +536,5 @@
     if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
   }
 
-  window.RH = { theme, mountThemeControl, mountLangControl, mountFullscreenControl, bubble, scrollFades, go, arrival, shell, pick, reduced };
+  window.RH = { frame, theme, mountThemeControl, mountLangControl, mountFullscreenControl, bubble, scrollFades, go, arrival, shell, pick, reduced };
 })();

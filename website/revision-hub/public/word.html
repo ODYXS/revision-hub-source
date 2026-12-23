@@ -30,7 +30,6 @@ html.rh-leave :is(.top,#app,.rh-foot,.ask-fab){opacity:0;pointer-events:none;tra
 /* the page's picture (the dither canvas, a direct child of the body) leaves and arrives with the content, so it never cuts or pops */
 @keyframes rh-bg-in{from{opacity:0}}
 /* Learn (base.js sets data-rhv on <html> with the open view) and an exercise or exam under way (html.rh-run): the picture is a little softer and duller behind the work, in every course */
-html.rh body>canvas[aria-hidden]{transition:filter var(--dur-3) var(--ease)}
 html.rh:is([data-rhv="learn"],.rh-run) body>canvas[aria-hidden]{filter:blur(2.2px) saturate(.5)}
 html.rh-leave body>canvas[aria-hidden]{opacity:0!important;transition:opacity .42s var(--ease)}
 html.rh-arrive body>canvas[aria-hidden]{animation:rh-bg-in 1.1s var(--ease) both}
@@ -48,11 +47,9 @@ html.rh-leave .top{translate:0 -36px} html.rh-leave :is(#app,.rh-foot){translate
    The frost is deep (70%): under a light veil the blurred titles still showed as dark shapes, which jumped when the
    language changed (one line in English, two in French); at 70% they fade into the frost */
 @keyframes rh-blur-out{
-  from{-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);background-color:transparent}
-  to{-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);background-color:var(--rh-veil)}}
+  from{opacity:0}}   /* the frost is always the same, only its opacity moves (60 frames a second) */
 @keyframes rh-blur-in{
-  from{-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);background-color:var(--rh-veil)}
-  to{-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);background-color:transparent}}
+  to{opacity:0}}
 html:is(.rh-lang-out,.rh-lang-in)::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;
   --rh-veil:color-mix(in oklab, var(--room, #888) 70%, transparent)}
 html.rh-lang-out::after{animation:rh-blur-out .65s cubic-bezier(.45,0,.3,1) both}
@@ -118,7 +115,6 @@ html.rh{
   --room:var(--rh-room);--ink:var(--rh-ink);--muted:var(--rh-muted);--glass:var(--rh-glass);--glass-hi:var(--rh-glass-hi);--edge:var(--rh-edge);--accent:var(--rh-accent);
   --accent-fill:color-mix(in oklab, var(--accent) 72%, #000);   /* filled buttons: white text keeps 4.5:1 */
   background:var(--room);
-  transition:--rh-room .7s var(--ease),--rh-ink .7s var(--ease),--rh-muted .7s var(--ease),--rh-glass .7s var(--ease),--rh-glass-hi .7s var(--ease),--rh-edge .7s var(--ease),--rh-accent .8s var(--ease);
 }
 html.rh[data-mood="night"]{--sh:0 0 0;--rh-room:#0a0d1a;--rh-ink:#f1f3fb;--rh-muted:#a3abc6;--rh-glass:rgba(255,255,255,.08);--rh-glass-hi:rgba(255,255,255,.15);--rh-edge:rgba(255,255,255,.34);
   --solid:#161a28;--hair:rgba(255,255,255,.12);--card:rgba(255,255,255,.055);
@@ -143,13 +139,15 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
 :where(.rh) .lg::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:var(--bw-rim);pointer-events:none;z-index:2;
   background:conic-gradient(from var(--hue), rgba(255,255,255,.85), rgba(255,255,255,.12) 25%, rgba(255,255,255,.55) 50%, rgba(255,255,255,.1) 75%, rgba(255,255,255,.85));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.75;
-  transition:opacity var(--dur-2) var(--ease), filter var(--dur-2) var(--ease)}
+  transition:opacity var(--dur-2) var(--ease)}
 /* iridescent rim: primary navigation actions only */
 :where(.rh) .irid::before{background:conic-gradient(from var(--hue), var(--iris));opacity:.95;animation:rh-spin 9s linear infinite}
 :where(.rh) .irid::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;opacity:.3;mix-blend-mode:overlay;
   background:conic-gradient(from var(--hue) at 35% 30%, #ff9fd8, #8fe3ff, #b9ffa8, #ffe39a, #c6a8ff, #ff9fd8);animation:rh-spin 9s linear infinite reverse;
   transition:opacity var(--dur-2) var(--ease)}
 @keyframes rh-spin{to{--hue:360deg}}
+/* the rim rests, and turns under the pointer only: turning all the time, it made the browser style and paint the button again at every frame */
+:where(.rh) .irid:not(:hover)::before,:where(.rh) .irid:not(:hover)::after{animation-play-state:paused}
 
 /* pills: on hover the glass lifts and brightens, a sheen sweeps across once, the rim turns iridescent
    and a soft glow in the course colour gathers underneath */
@@ -157,7 +155,7 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
   text-decoration:none;font-family:var(--f-display);font-weight:600;font-size:.96rem;letter-spacing:-.01em;
   background-color:var(--glass);background-image:linear-gradient(105deg, transparent 38%, rgba(255,255,255,.3) 50%, transparent 62%);
   background-size:280% 100%;background-position:115% 0;background-repeat:no-repeat;
-  transition:transform var(--dur-3) var(--soft-spring), background-color var(--dur-3) var(--ease), background-position var(--dur-4) var(--ease), box-shadow var(--dur-3) var(--ease)}
+  transition:transform var(--dur-3) var(--soft-spring), background-color var(--dur-3) var(--ease), background-position var(--dur-4) var(--ease)}
 :where(.rh) :is(a,button).pill>*{position:relative;z-index:3}
 :where(.rh) :is(a,button).pill:hover{transform:translateY(-2px) scale(1.03);background-color:var(--glass-hi);background-position:-15% 0;
   box-shadow:inset 0 1px 0 var(--edge), 0 14px 34px -16px rgba(0,0,0,.5), 0 8px 26px -10px color-mix(in oklab, var(--accent) 60%, transparent)}
@@ -177,7 +175,7 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
 :where(.rh) [data-fade~="l"]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px);mask-image:linear-gradient(90deg,transparent,#000 36px)}
 :where(.rh) [data-fade~="r"]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
 :where(.rh) [data-fade="l r"]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
-:where(.rh) .dock-bubble{position:absolute;left:0;bottom:4px;width:26px;height:6px;margin-left:-13px;border-radius:var(--r-pill);pointer-events:none;z-index:1;will-change:transform;
+:where(.rh) .dock-bubble{position:absolute;left:0;bottom:4px;width:26px;height:6px;margin-left:-13px;border-radius:var(--r-pill);pointer-events:none;z-index:1;
   background:linear-gradient(90deg, var(--c1,var(--accent)), var(--c2,color-mix(in oklab, var(--accent) 55%, #fff)));
   box-shadow:0 0 14px -1px var(--c1,var(--accent)), 0 0 4px var(--c2,#fff), inset 0 1px 1px rgba(255,255,255,.7), inset 0 -1px 2px rgba(0,0,0,.15)}
 
@@ -270,10 +268,10 @@ html.rh-sb::-webkit-scrollbar{width:0;height:0;display:none}
 .rh-sb-track[hidden]{display:none}
 .rh-sb-thumb{position:absolute;top:0;right:3px;width:6px;min-height:44px;border-radius:var(--r-pill);cursor:pointer;
   background:color-mix(in oklab, var(--ink) 14%, transparent);box-shadow:inset 0 1px 0 var(--edge), inset 0 0 0 1px var(--hair);
-  transition:width var(--dur-3) var(--ease), background-color var(--dur-3) var(--ease)}
-.rh-sb-track:hover .rh-sb-thumb,.rh-sb-thumb.rh-sb-drag{width:10px;background:color-mix(in oklab, var(--ink) 28%, transparent)}
+  transform-origin:100% 50%;transition:scale var(--dur-3) var(--ease), background-color var(--dur-3) var(--ease)}
+.rh-sb-track:hover .rh-sb-thumb,.rh-sb-thumb.rh-sb-drag{scale:1.65 1;background:color-mix(in oklab, var(--ink) 28%, transparent)}
 /* a change of page (base.js glide): the thumb's size and place glide over the new page length */
-.rh-sb-track.rh-sb-glide .rh-sb-thumb{transition:transform var(--dur-3) var(--ease), height var(--dur-3) var(--ease), width var(--dur-3) var(--ease), background-color var(--dur-3) var(--ease)}
+.rh-sb-track.rh-sb-glide .rh-sb-thumb{transition:transform var(--dur-3) var(--ease), scale var(--dur-3) var(--ease), background-color var(--dur-3) var(--ease)}
 @media (prefers-reduced-motion:reduce){.rh-sb-thumb,.rh-sb-track.rh-sb-glide .rh-sb-thumb{transition:none}}
 /* short screens (a phone turned sideways): the top bar and the tabs share one row, so the page keeps its height */
 @media (max-height:500px){
@@ -375,7 +373,7 @@ html.rh main.wrap#app{width:100%;box-sizing:border-box}
 :where(.rh) .rh-pick select:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
 :where(.rh) .rh-pick option{background:var(--solid);color:var(--ink)}
 :where(.rh) .rh-chev{position:absolute;right:8px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:var(--r-pill);pointer-events:none;
-  background:color-mix(in oklab, var(--accent) 16%, transparent);transition:background var(--dur-1) var(--ease)}
+  background:color-mix(in oklab, var(--accent) 16%, transparent);transition:background-color var(--dur-1) var(--ease)}
 :where(.rh) .rh-chev svg{position:absolute;inset:0;margin:auto;width:var(--ic-sm);height:var(--ic-sm);fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 :where(.rh) .rh-pick:hover .rh-chev{background:color-mix(in oklab, var(--accent) 26%, transparent)}
 
@@ -425,14 +423,14 @@ html.rh main.wrap#app{width:100%;box-sizing:border-box}
 :where(.rh) .split{display:flex;height:12px;border-radius:var(--r-pill);overflow:hidden;background:var(--rule)}
 :where(.rh) .split i{display:block;height:100%} :where(.rh) .split i.ok{background:var(--good)} :where(.rh) .split i.no{background:var(--bad)}
 :where(.rh) .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:var(--sp-2)}
-:where(.rh) .acell{height:38px;border-radius:var(--r-sm);border:0;font-family:var(--f-mono);font-weight:600;font-size:.85rem;cursor:pointer;color:var(--sheet);padding:0;transition:filter var(--dur-1) var(--ease)}
+:where(.rh) .acell{height:38px;border-radius:var(--r-sm);border:0;font-family:var(--f-mono);font-weight:600;font-size:.85rem;cursor:pointer;color:var(--sheet);padding:0}
 :where(.rh) .acell.ok{background:var(--good)} :where(.rh) .acell.no{background:var(--bad)} :where(.rh) .acell.skip{background:var(--rule);color:var(--muted)}
 :where(.rh) .acell:hover{filter:brightness(1.12)}
 :where(.rh) .rv2{background:var(--sheet);border:var(--bw-strong) solid var(--rule-strong);border-radius:var(--r-md);padding:12px 16px;display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 :where(.rh) .rv2.ok{background:var(--good-soft);border-color:var(--good)} :where(.rh) .rv2.no{background:var(--bad-soft);border-color:var(--bad)}
 :where(.rh) .rv2.skip{border-style:dashed}   /* right and wrong: tint and border colour; not answered: a dashed border */
 :where(.rh) .rv2.flash{animation:rh-flash var(--dur-4) var(--ease)}
-@keyframes rh-flash{0%{box-shadow:0 0 0 4px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes rh-flash{0%,100%{transform:none}35%{transform:scale(1.012)}}
 :where(.rh) .rvhead{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 :where(.rh) .rvnum{font-family:var(--f-mono);font-weight:600;color:var(--muted);font-size:.85rem}
 :where(.rh) .rvq{font-weight:700}
@@ -448,8 +446,22 @@ html.rh main.wrap#app{width:100%;box-sizing:border-box}
 @media (max-width:600px){:where(.rh) .opt.right>.grow,:where(.rh) .opt.wrong>.grow{flex:1 1 calc(100% - 44px)}}
 @media (max-width:480px){:where(.rh) .vhead{font-size:1.2rem}:where(.rh) .vicon{width:36px;height:36px;font-size:1.2rem}:where(.rh) .verdict{padding:12px}:where(.rh) .qcard{padding:12px}}
 
+/* what unfolds (a cheat sheet, older patches, a form's extra rows) takes its place at once; its content then rises, on opacity and transform alone */
+@keyframes rh-unfold{from{opacity:0;transform:translate3d(0,-6px,0)}}
+/* the light under a lifted button: a layer of its own whose opacity changes, never the shadow itself */
+:where(.rh :is(.btn,.dbtn)){position:relative}
+:where(.rh) :is(.btn,.dbtn)::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;box-shadow:0 8px 20px -12px color-mix(in oklab, var(--accent) 70%, transparent);transition:opacity var(--dur-2) var(--ease)}
+:where(.rh) .dbtn::before{box-shadow:0 12px 30px -16px color-mix(in oklab, var(--accent) 70%, transparent)}
+:where(.rh) :is(.btn,.dbtn):not(:disabled):hover::before{opacity:1}
+/* a card's changes stay its own: the browser does not look at the rest of the page again */
+:where(.rh) :is(.lsec,.fb-dlg,.rh-pn-box){contain:layout style}
+/* Night / Day: one cross-fade of two pictures of the page (base.js), not every colour of the page easing by itself */
+html.rh-vt-mood::view-transition-group(root){animation-duration:.4s}
+html.rh-vt-mood::view-transition-image-pair(root){animation:none}
+html.rh-vt-mood::view-transition-old(root){animation:rh-soft-out .4s linear both}
+html.rh-vt-mood::view-transition-new(root){animation:rh-soft-in .4s linear both}
+
 @media (prefers-reduced-motion:reduce){
-  html.rh{transition:none}
   :where(.rh) .rh-view-in>*,:where(.rh) .anim-pop,:where(.rh) .anim-shake,:where(.rh) .rv2.flash,:where(.rh) :is(.opt,.dbtn,.chip,.fx-dot,.fx-sw,.rh-pick)::after{animation:none}
   :where(.rh) .irid::before,:where(.rh) .irid::after,:where(.rh) :is(a,button).pill::after{animation:none}
   :where(.rh) :is(a,button).pill,:where(.rh) .seg[role="radiogroup"] .thumb,:where(.rh) .seg[role="radiogroup"] button{transition:none}
@@ -670,11 +682,20 @@ html:has(.cc[data-view="bar"]) .rh-foot{--cc-pad:var(--cc-room,0px)}   /* only t
   const write = v => { try { localStorage.setItem(KEY, v); } catch (e) {} };
   const mood = () => read() || (dark.matches ? 'night' : 'day');
   const apply = m => { root.dataset.mood = m; dispatchEvent(new CustomEvent('rh:theme', { detail: { mood: m } })); };
+  // chosen by hand: the page cross-fades from one mood to the other (html.rh-vt-mood, base.css); every colour easing by itself made the browser style the whole page again at each frame
+  let moodVT = null;
+  const swap = m => {
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden || root.matches('.rh-lang-in,.rh-lang-out,.rh-lang-vt,.rh-lang-swap,.rh-leave,.rh-leaving,.rh-arrive')) return apply(m);
+    root.classList.add('rh-vt-mood'); const t = moodVT = document.startViewTransition(() => apply(m));
+    t.ready.catch(() => {}); t.finished.catch(() => {}).finally(() => { if (moodVT === t) root.classList.remove('rh-vt-mood'); });
+  };
+  // a listener that fires many times a frame (scroll, resize) works once, just before the frame is drawn
+  const frame = fn => { let t = 0; return () => { if (!t) t = requestAnimationFrame(() => { t = 0; fn(); }); }; };
 
   const theme = {
     get: read,
     mood,
-    set(m) { if (m !== 'night' && m !== 'day') return; write(m); apply(m); },
+    set(m) { if (m !== 'night' && m !== 'day') return; write(m); swap(m); },
     // first visit on the new design: carry over a course's old 'dark'/'light' choice, never overwrite a newer one
     seed(legacy) {
       if (read() || (legacy !== 'dark' && legacy !== 'light')) return;
@@ -934,14 +955,14 @@ html:has(.cc[data-view="bar"]) .rh-foot{--cc-pad:var(--cc-room,0px)}   /* only t
     const centre = t => { const a = t.getBoundingClientRect(), b = track.getBoundingClientRect(); return a.left - b.left + track.scrollLeft + a.width / 2; };
     const draw = () => {
       const sp = Math.abs(v), sx = 1 + Math.min(sp / 380, 0.9), sy = 1 - Math.min(sp / 2600, 0.22);
-      el.style.transform = `translateX(${x.toFixed(2)}px) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
+      el.style.transform = `translate3d(${x.toFixed(2)}px,0,0) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
     };
-    const frame = now => {
+    const move = now => {
       raf = 0;
       const dt = Math.min((now - last) / 1000, 0.05); last = now;
       for (let left = dt; left > 0; left -= 1 / 240) { const h = Math.min(left, 1 / 240); v += (K * (tx - x) - C * v) * h; x += v * h; }
-      if (Math.abs(tx - x) < 0.05 && Math.abs(v) < 1) { x = tx; v = 0; draw(); return; }
-      draw(); raf = requestAnimationFrame(frame);
+      if (Math.abs(tx - x) < 0.05 && Math.abs(v) < 1) { x = tx; v = 0; draw(); el.style.willChange = ''; return; }
+      draw(); raf = requestAnimationFrame(move);
     };
     const jump = () => { if (!cur) return; tx = x = centre(cur); v = 0; draw(); };
     new ResizeObserver(jump).observe(track);
@@ -951,7 +972,7 @@ html:has(.cc[data-view="bar"]) .rh-foot{--cc-pad:var(--cc-room,0px)}   /* only t
         if (color) { el.style.setProperty('--c1', color); el.style.setProperty('--c2', lighten(color) || color); }
         cur = target; tx = centre(target);
         if (x === null || reduced || !track.offsetWidth) { jump(); return; }
-        if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+        if (!raf) { el.style.willChange = 'transform'; last = performance.now(); raf = requestAnimationFrame(move); }
       },
     };
   }
@@ -962,7 +983,7 @@ html:has(.cc[data-view="bar"]) .rh-foot{--cc-pad:var(--cc-room,0px)}   /* only t
       const l = el.scrollLeft > 2, r = el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
       if (l || r) el.dataset.fade = [l && 'l', r && 'r'].filter(Boolean).join(' '); else delete el.dataset.fade;
     };
-    el.addEventListener('scroll', set, { passive: true });
+    el.addEventListener('scroll', frame(set), { passive: true });
     new ResizeObserver(set).observe(el);
     set();
   }
@@ -1052,7 +1073,7 @@ html:has(.cc[data-view="bar"]) .rh-foot{--cc-pad:var(--cc-room,0px)}   /* only t
   // ---------- course shell ----------
   // One call wires a course page's header: the shared Night/Day control (seeded once from the site's old choice),
   // English / French, the tabs dock with its bubble and edge fades, the hub's memory of this course and All courses.
-  // It also adds the page's foot under #app: the disclaimer, the copyright and Legal information (the hub's #legal view).
+  // It also adds the page's foot under #app: the copyright, Updates, Legal information (the hub's #legal view) and Cookies.
   // show() marks the active tab, keeps it clear of the edge fades, and lets a new view rise in when the tab changes.
   // hub: the hub card this page belongs to when it is not the course itself (Word and Excel: Business Software); All
   // courses goes to the link's own address (Word and Excel: the hub's Word / Excel view).
@@ -1074,8 +1095,9 @@ html:has(.cc[data-view="bar"]) .rh-foot{--cc-pad:var(--cc-room,0px)}   /* only t
       foot.className = 'rh-foot';
       foot.innerHTML = '<div class="rh-foot-txt rh-copy lg"><p>© ' + new Date().getFullYear() + ' Zadig Colin. All rights reserved.</p><p class="ft-s" data-noi18n>© ' + new Date().getFullYear() + ' Zadig Colin. Droits réservés.</p></div>'
         + '<div class="rh-foot-links"><a class="pill lg rh-updates" href="./#patches"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9Z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><span>Updates</span></a>'
-        + '<a class="pill lg rh-legal" href="./#legal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6C5.46957 2 4.96086 2.21072 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8M14 2C14.3166 1.99949 14.6301 2.06161 14.9225 2.18277C15.215 2.30394 15.4806 2.48176 15.704 2.706L19.292 6.294C19.5168 6.51751 19.6952 6.78335 19.8167 7.07616C19.9382 7.36898 20.0005 7.68297 20 8M14 2V7C14 7.26522 14.1054 7.51957 14.2929 7.70711C14.4804 7.89464 14.7348 8 15 8L20 8M10 9H8M16 13H8M16 17H8"/></svg><span>Legal information</span><span class="ft-s" data-noi18n>Infos légales</span></a></div>';
+        + '<a class="pill lg rh-legal" href="./#legal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6C5.46957 2 4.96086 2.21072 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8M14 2C14.3166 1.99949 14.6301 2.06161 14.9225 2.18277C15.215 2.30394 15.4806 2.48176 15.704 2.706L19.292 6.294C19.5168 6.51751 19.6952 6.78335 19.8167 7.07616C19.9382 7.36898 20.0005 7.68297 20 8M14 2V7C14 7.26522 14.1054 7.51957 14.2929 7.70711C14.4804 7.89464 14.7348 8 15 8L20 8M10 9H8M16 13H8M16 17H8"/></svg><span>Legal information</span><span class="ft-s" data-noi18n>Infos légales</span></a><button class="pill lg rh-cook" type="button" aria-haspopup="dialog" aria-label="Cookie preferences"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-5-5Z"/><path d="M9 10h.01M14 15h.01M8.500 15h.01"/></svg><span>Cookies</span></button></div>';
       app.after(foot);
+      foot.querySelector('.rh-cook').addEventListener('click', e => { e.currentTarget.focus({ preventScroll: true }); RH.cookies.open(); });   // the dock keeps its places for studying: the choice is changed from here
     }
     // All courses and Legal information leave with the page transition
     document.querySelectorAll('.rh-back').forEach(a => a.addEventListener('click', e => {
@@ -1162,9 +1184,9 @@ html:has(.cc[data-view="bar"]) .rh-foot{--cc-pad:var(--cc-room,0px)}   /* only t
       let gt = 0, lastRoom = room();
       const glide = () => { track.classList.add('rh-sb-glide'); clearTimeout(gt); gt = setTimeout(() => track.classList.remove('rh-sb-glide'), 900); };
       addEventListener('hashchange', glide);
-      addEventListener('resize', glide);
+      addEventListener('resize', glide, { passive: true });
       new ResizeObserver(() => { if (Math.abs(room() - lastRoom) > 2) glide(); lastRoom = room(); queue(); }).observe(document.body);
-      addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue);
+      addEventListener('scroll', queue, { passive: true }); addEventListener('resize', queue, { passive: true });
       thumb.addEventListener('pointerdown', e => {
         if (e.button) return;
         e.preventDefault(); thumb.setPointerCapture(e.pointerId); thumb.classList.add('rh-sb-drag');
@@ -1187,7 +1209,7 @@ html:has(.cc[data-view="bar"]) .rh-foot{--cc-pad:var(--cc-room,0px)}   /* only t
     if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
   }
 
-  window.RH = { theme, mountThemeControl, mountLangControl, mountFullscreenControl, bubble, scrollFades, go, arrival, shell, pick, reduced };
+  window.RH = { frame, theme, mountThemeControl, mountLangControl, mountFullscreenControl, bubble, scrollFades, go, arrival, shell, pick, reduced };
 })();
 /* ================= Accounts and progress (every page) =================
    RH.auth: accounts through Supabase Auth, talking to its API (<project>/auth/v1) directly (no library): register
@@ -1291,9 +1313,6 @@ html:has(.cc[data-view="bar"]) .rh-foot{--cc-pad:var(--cc-room,0px)}   /* only t
     async setPassword(password) { const t = await token(); if (!t) throw new AuthError('expired', 'Logged out.'); await call('/user', send('PUT', { password }, t)); },
     // the account remembers that a review was left (metadata rh_reviewed, this site's own key), so another device does not ask again
     async reviewed() { const t = await token(); if (!t) return false; try { const u = await call('/user', { headers: { authorization: 'Bearer ' + t } }); return !!((u.user_metadata || {}).rh_reviewed); } catch (e) { return false; } },
-    // the day the review reminder last showed to this account (metadata rh_nudged), with whether a review was left: one call
-    async reviewState() { const t = await token(); if (!t) return null; try { const u = await call('/user', { headers: { authorization: 'Bearer ' + t } }), m = u.user_metadata || {}; return { reviewed: !!m.rh_reviewed, nudged: m.rh_nudged || '' }; } catch (e) { return null; } },
-    async markNudged(day) { const t = await token(); if (t) await call('/user', send('PUT', { data: { rh_nudged: day } }, t)); },
     async markReviewed() { const t = await token(); if (t) await call('/user', send('PUT', { data: { rh_reviewed: new Date().toISOString().slice(0, 10) } }, t)); },
     // this session only (scope=local): a session on the partner site stays
     async logout() { const s = session(); drop(AUTH); changed(); if (s && s.at && API) fetch(API + '/logout?scope=local', { method: 'POST', headers: { apikey: KEY, authorization: 'Bearer ' + s.at } }).catch(() => {}); },
@@ -1339,7 +1358,7 @@ html:has(.cc[data-view="bar"]) .rh-foot{--cc-pad:var(--cc-room,0px)}   /* only t
     const h = hist();
     h.att.push(Object.assign({ id: rid(), c: o.course, m: o.mode, s: Math.round(o.score * 10) / 10, x: o.max, t: Date.now() }, o.level ? { lv: String(o.level).slice(0, 20) } : null, o.dur ? { d: Math.round(o.dur / 1000) } : null));
     h.att = h.att.slice(-1000); keep(HIST, h); sync(true);
-    document.dispatchEvent(new CustomEvent('rh:finished', { detail: { course: o.course, mode: o.mode } }));   // the review prompt (fb/feedback.js) listens
+    document.dispatchEvent(new CustomEvent('rh:finished', { detail: { course: o.course, mode: o.mode, score: o.score, max: o.max } }));   // the review prompt (fb/feedback.js) listens
   }
   // time on the site: counted in steps of at most 30 s while the page is visible and was used in the last 2 minutes
   let used = Date.now(), tick = Date.now();
@@ -1413,7 +1432,7 @@ html:has(.cc[data-view="bar"]) .rh-foot{--cc-pad:var(--cc-room,0px)}   /* only t
   const ms = name => parseFloat(token(name)) * 1000;
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const measure = n => { const b = n.getBoundingClientRect(); return { w: b.width, h: b.height, r: getComputedStyle(n).borderTopLeftRadius }; };
-  const reserve = h => document.documentElement.style.setProperty('--cc-room', `${h + 16}px`);   // the page foot keeps this much room under its last row
+  const reserve = h => { if (!consent) document.documentElement.style.setProperty('--cc-room', `${h + 16}px`); };   // the page foot keeps this much room under its last row while the first question shows (a value on the root styles the whole page again)
 
   const mount = () => {
     const surface = el('div', { class: 'cc lg' });
@@ -1485,15 +1504,9 @@ html:has(.cc[data-view="bar"]) .rh-foot{--cc-pad:var(--cc-room,0px)}   /* only t
         if (!(initial && view === 'dot')) {   // a visitor who already chose sees no flash
           if (calm()) face.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms('--dur-1'), easing: 'linear' });
           else {
-            const grow = !!from && to.w * to.h > from.w * from.h;
-            if (from) {
-              face.style.width = `${to.w}px`;   // the new face keeps its final width while the surface is still narrower: clipped, not reflowed
-              const a = surface.animate([{ width: `${from.w}px`, height: `${from.h}px`, borderRadius: from.r }, { width: `${to.w}px`, height: `${to.h}px`, borderRadius: to.r }],
-                { duration: ms(grow ? '--dur-3' : '--dur-2'), easing: token(grow ? '--spring' : '--glide') });
-              a.onfinish = a.oncancel = () => { face.style.width = ''; };
-            }
-            face.animate([{ opacity: 0, transform: 'translateY(10px)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],
-              { duration: ms('--dur-2'), delay: from ? 120 : 0, easing: token('--ease'), fill: 'backwards' });
+            // it takes its new size at once and rises into place, on opacity and transform alone (60 frames a second on a phone too)
+            surface.style.transformOrigin = '100% 100%';
+            surface.animate([{ opacity: 0, transform: 'translate3d(0,8px,0) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.22,1,.36,1)' });
           }
         }
       }
@@ -1522,7 +1535,7 @@ html:has(.cc[data-view="bar"]) .rh-foot{--cc-pad:var(--cc-room,0px)}   /* only t
 .ltick[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:#fff}
 html.rh[data-mood="night"] .ltick[aria-pressed="true"]{color:#08170f}
 @media (prefers-reduced-motion:no-preference){
-  .ltick{transition:background var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease)}
+  .ltick{transition:background-color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease)}
   .ltick:active{transform:scale(.92)}
   .ltick.pop{animation:ltick-pop var(--dur-2) var(--spring)}   /* a small spring scale-up when a section is ticked */
   .ltick.pop svg{animation:ltick-pop var(--dur-2) var(--spring) 60ms backwards}
@@ -1580,8 +1593,8 @@ html.rh[data-mood="night"] .ltick[aria-pressed="true"]{color:#08170f}
 .cs-eqs dd{justify-content:flex-end;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .cs-eqs :is(dt,dd):is(:nth-child(1),:nth-child(2)){border-top:0}
 @media (prefers-reduced-motion:no-preference){
-  .cs-in{transition:grid-template-rows var(--dur-2) var(--ease),visibility 0s var(--dur-2)}.cs.open .cs-in{transition:grid-template-rows var(--dur-2) var(--ease),visibility 0s}
-  .cs-ch{transition:transform var(--dur-2) var(--ease)}.cs-go{transition:transform var(--dur-1) var(--spring),filter var(--dur-1) var(--ease)}
+  .cs.open .cs-pad{animation:rh-unfold var(--dur-2) var(--ease)}
+  .cs-ch{transition:transform var(--dur-2) var(--ease)}.cs-go{transition:transform var(--dur-1) var(--spring)}
 }
 @media (max-width:760px){.cs-pad{grid-template-columns:minmax(0,1fr)}.cs-go{padding-inline:var(--sp-3)}}
 @media (max-width:640px){.cs-more,.cs-go{flex:1 1 100%}.cs-ch{margin-left:auto}}   /* the button takes its own row, and fills it */
@@ -1621,7 +1634,7 @@ html.rh[data-mood="night"] .ltick[aria-pressed="true"]{color:#08170f}
       if (on()) delete S.done[key(c, k)]; else S.done[key(c, k)] = 1;
       S.pct = stats(S, chapters).pct; save();
       b.setAttribute('aria-pressed', String(on()));
-      if (on()) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }   // the pop plays on a tick only, not on an untick or at rest
+      if (on()) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); if (c.sections.every((_, i) => S.done[key(c, i)])) document.dispatchEvent(new Event('rh:chapter')); }   // a chapter finished: the review card (fb/feedback.js) listens; the pop plays on a tick only, not on an untick or at rest
     });
     b.addEventListener('animationend', e => { if (e.target === b.firstChild) b.classList.remove('pop'); });   // the check's pop is the last to end
     return b;
@@ -1691,6 +1704,7 @@ html.rh[data-mood="night"] .ltick[aria-pressed="true"]{color:#08170f}
       a.addEventListener('click', () => {
         a.download = say(o.course) + ' - ' + say('Cheat sheet') + '.pdf';
         fetch('/api/presence?download=' + o.id, { method: 'POST', keepalive: true }).catch(() => {});   // one more on the owner's count (acct/stats.mjs), nothing about the student
+        document.dispatchEvent(new Event('rh:sheet'));   // the review card (fb/feedback.js) listens
       });
       return a;
     };
@@ -1750,8 +1764,8 @@ main{padding-top:24px}
 /* buttons map onto the base pill: glass, or filled in the software's colour for the main action */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:42px;border:0;border-radius:var(--r-pill);padding:8px 16px;cursor:pointer;
   font-family:var(--f-display);font-weight:600;font-size:.95rem;letter-spacing:-.01em;color:var(--ink);background:var(--glass);
-  box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--rule);transition:transform var(--dur-2) var(--soft-spring), background-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease)}
-.btn:hover{background:var(--glass-hi);transform:translateY(-1px);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--rule-strong), 0 8px 20px -12px color-mix(in oklab, var(--accent) 70%, transparent)}
+  box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--rule);transition:transform var(--dur-2) var(--soft-spring), background-color var(--dur-2) var(--ease)}
+.btn:hover{background:var(--glass-hi);transform:translateY(-1px);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--rule-strong)}
 .btn:active{transform:scale(.97);transition-duration:var(--dur-1)}
 .btn.primary{background:var(--accent-fill);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 10px 24px -14px var(--accent-fill)}
 .btn.primary:hover{background:color-mix(in oklab, var(--accent-fill) 88%, #fff)}
@@ -1801,7 +1815,7 @@ main{padding-top:24px}
 .tq-text{font-family:var(--f-display);font-size:clamp(1.05rem,2.2vw,1.22rem);font-weight:600;line-height:1.4;letter-spacing:-.01em}
 .opts{display:grid;gap:var(--sp-2)}
 .opt{display:flex;align-items:center;gap:var(--sp-3);text-align:left;border:0;border-radius:var(--r-md);padding:12px 16px;background:var(--card);box-shadow:var(--card-shadow);cursor:pointer;color:var(--ink);font:inherit;
-  transition:background-color var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease)}
+  transition:background-color var(--dur-1) var(--ease)}
 .opt:hover{background:var(--glass-hi)}
 .opt .key{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-mono);font-size:.82rem;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--rule-strong)}
 .opt[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent), var(--card-shadow);background:var(--accent-soft)}
@@ -1838,7 +1852,7 @@ main{padding-top:24px}
 .scale .mark{position:absolute;top:-8px;bottom:-8px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
 .doms{display:flex;flex-direction:column;gap:var(--sp-3)}
 .dom{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) 4.5em;gap:var(--sp-3);align-items:center}
-.dom .bar{height:8px;background:var(--rule);border-radius:var(--r-pill);overflow:hidden}.dom .bar i{display:block;height:100%;background:var(--accent);border-radius:var(--r-pill)}
+.dom .bar{height:8px;background:var(--rule);border-radius:var(--r-pill);overflow:hidden}.dom .bar i{display:block;height:100%;background:var(--accent);border-radius:var(--r-pill);width:100%;transform:translate3d(calc(var(--v,0%) - 100%),0,0)}
 .dom b{text-align:right}
 .row.center{justify-content:center}
 .review{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-3)}
@@ -2151,7 +2165,7 @@ main.wrap{width:100%;box-sizing:border-box}
 .mcq-label{font-family:var(--f-display);font-weight:600;font-size:.86rem;color:var(--muted)}
 .mcq-len{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-1);padding:4px;border-radius:var(--r-lg);background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule);width:100%}
 .mcq-len.five{grid-template-columns:repeat(5,minmax(0,1fr))}
-.mcq-len button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border:0;border-radius:var(--r-md);padding:8px;cursor:pointer;font:inherit;color:var(--ink);background:none;transition:background-color var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease),color var(--dur-2) var(--ease)}
+.mcq-len button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border:0;border-radius:var(--r-md);padding:8px;cursor:pointer;font:inherit;color:var(--ink);background:none;transition:background-color var(--dur-2) var(--ease),color var(--dur-2) var(--ease)}
 .mcq-len b{font:600 .98rem/1.15 var(--f-display);letter-spacing:-.02em}
 .mcq-len small{color:var(--muted);font-size:.76rem;transition:color var(--dur-2) var(--ease)}
 .mcq-len button[aria-checked="true"]{background:var(--accent-fill);color:#fff}.mcq-len button[aria-checked="true"] small{color:rgba(255,255,255,.85)}
@@ -2182,7 +2196,7 @@ main.wrap{width:100%;box-sizing:border-box}
 .exam-timer .xt-ring{display:none}
 @media (max-width:600px){.exam-timer{width:48.6px;padding:0;justify-content:center}.exam-timer .hm,.exam-timer .sec,.exam-timer>svg:not(.xt-ring){display:none}.exam-timer .mn{display:inline}.exam-timer b{font-size:.8rem}
   .exam-timer .xt-ring{display:block;position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}
-  .exam-timer .xt-track{fill:none;stroke:var(--hair);stroke-width:3}.exam-timer .xt-fill{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+  .exam-timer .xt-track{fill:none;stroke:var(--hair);stroke-width:3}.exam-timer .xt-fill{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
   .exam-timer.low .xt-fill{stroke:var(--bad)}}
 body:has(.rh-timer) .ask-fab,body:has(.rh-timer) .ask-panel{display:none!important}
 /* every card and question sits on frosted glass: the picture behind never runs through the text */
@@ -2225,7 +2239,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="64c85d56741a" data-parts="core,bs">
+<script data-i18n data-ver="9d3c48f4c685" data-parts="core,bs">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -2304,7 +2318,7 @@ html.i18n-wait body{visibility:hidden}
     return pieces(n, ' · ', depth, false);
   }
   /* ---------- applying it to the page ---------- */
-  const SKIP = 'script,style,textarea,code,pre,[contenteditable],[data-noi18n],.fb-rev p,.fb-rev-top b';
+  const SKIP = 'script,style,textarea,code,pre,[contenteditable],[data-noi18n],.pn-v,:is(.fb-rev,.fb-rev-copy,.dash-rev) p:not(.fb-bare),.fb-rev-top b:not(.fb-anon)';
   const done = new WeakMap();
   const skipEl = el => !el || (el.closest && (el.closest(SKIP) || (el.closest('.ask-msg') && !el.closest('.ask-intro,.ask-msg.err'))));
   /* French amounts: 1,234.50 → 1 234,50 · €80 and 80€ → 80 € · 25% → 25 % (thin no-break spaces). The answer boxes accept both forms. */
@@ -2346,6 +2360,7 @@ html.i18n-wait body{visibility:hidden}
   function start(dict) {
     compile(dict);
     window.uiT = s => tr(s) ?? s;
+    window.i18nWalk = walk;   // a chapter drawn off the page (the dock's search)
     // every node is translated as it arrives: the page's own markup as the parser reads it (with the dictionary at hand,
     // a French page is French from its first paint, which the English / French morph needs) and whatever scripts draw later
     new MutationObserver(ms => { for (const m of ms) {
@@ -3887,7 +3902,7 @@ const TEST = (() => {
       const scale = h('div', { class: 'scale', role: 'img', 'aria-label': `${rec.score} out of 1000` },
         ADAPT.LEVELS.map(([name, lo, hi]) => h('div', { class: 'seg' + (name === rec.level ? ' on' : ''), style: `flex:${hi - lo + 1}` }, h('span', { text: name }), h('small', { class: 'num', text: `${lo}–${hi}` }))),
         h('i', { class: 'mark', style: `left:${pct(rec.score)}%` }));
-      const doms = h('div', { class: 'doms' }, A.domains.map(([name], d) => h('div', { class: 'dom' }, h('span', { text: name }), h('div', { class: 'bar' }, h('i', { style: `width:${rec.domains[d] || 0}%` })), h('b', { class: 'num', text: rec.domains[d] == null ? '—' : rec.domains[d] + ' %' }))));
+      const doms = h('div', { class: 'doms' }, A.domains.map(([name], d) => h('div', { class: 'dom' }, h('span', { text: name }), h('div', { class: 'bar' }, h('i', { style: `--v:${rec.domains[d] || 0}%` })), h('b', { class: 'num', text: rec.domains[d] == null ? '—' : rec.domains[d] + ' %' }))));
       const list = h('ol', { class: 'review', hidden: true }, rec.ids.map((id, k) => reviewItem(qById(id), rec.ans[k], rec.picks[k], k)));
       const toggle = h('button', { class: 'btn', type: 'button', onclick: () => { list.hidden = !list.hidden; toggle.textContent = list.hidden ? 'See the corrections' : 'Hide the corrections'; } }, 'See the corrections');
       return h('div', { class: 'stack' },
@@ -4580,7 +4595,7 @@ html.rh .ask-fab{isolation:isolate;min-height:48px;padding:12px 20px 12px 16px;c
   background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);
   box-shadow:inset 0 var(--bw) 0 var(--edge), inset 0 -1px 1px color-mix(in oklab, var(--edge) 35%, transparent),
     inset 0 0 14px -5px color-mix(in oklab, var(--edge) 50%, transparent), var(--shadow-2);   /* the glass edge of .lg (the level selector, the bars) */
-  transition:transform var(--dur-3) var(--soft-spring), background-color var(--dur-3) var(--ease), box-shadow var(--dur-3) var(--ease)}
+  transition:transform var(--dur-3) var(--soft-spring), background-color var(--dur-3) var(--ease)}
 html.rh .ask-fab::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:var(--bw-rim);pointer-events:none;
   background:conic-gradient(from var(--hue), rgba(255,255,255,.85), rgba(255,255,255,.12) 25%, rgba(255,255,255,.55) 50%, rgba(255,255,255,.1) 75%, rgba(255,255,255,.85));   /* the .lg rim */
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.75;z-index:2}
@@ -4595,7 +4610,7 @@ html.rh .ask-head b{font-family:var(--f-display);font-weight:600;letter-spacing:
 html.rh .ask-x,html.rh .ask-new{border:0;background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);color:var(--ink)}
 html.rh .ask-msg.user{background:var(--accent-fill);color:#fff}
 html.rh .ask-msg.bot{background:var(--glass);border-color:var(--hair)}
-html.rh .ask-chips button{border:0;border-radius:var(--r-md);background:var(--glass);box-shadow:inset 0 0 0 1px var(--hair);color:var(--ink);transition:background-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease)}
+html.rh .ask-chips button{border:0;border-radius:var(--r-md);background:var(--glass);box-shadow:inset 0 0 0 1px var(--hair);color:var(--ink);transition:background-color var(--dur-2) var(--ease)}
 html.rh .ask-chips button:hover{background:var(--glass-hi);box-shadow:inset 0 0 0 1px var(--accent)}
 html.rh .ask-form,html.rh .ask-foot{background:transparent}
 html.rh .ask-form{border-top-color:var(--hair)}
@@ -4606,12 +4621,12 @@ html.rh .ask-send{border-radius:var(--r-pill);padding:12px 16px;background:var(-
 /* opening and closing: the morph is in ask_client.js (a clip from the button's box to the panel's, as the cookie surface) */
 @media (prefers-reduced-motion:reduce){html.rh .ask-fab{transition:none}}
 </style>
-<script data-ask data-course="word" data-name="Word" data-examples="[&quot;How do I make one page landscape in a portrait document?&quot;, &quot;Quelle est la différence entre un saut de page et un saut de section ?&quot;, &quot;How do I build a table of contents?&quot;]">
+<script data-ask data-course="word" data-name="Word" data-examples="{&quot;en&quot;: [&quot;How do I build a table of contents?&quot;, &quot;How do page and section breaks differ?&quot;], &quot;fr&quot;: [&quot;Comment créer une table des matières ?&quot;, &quot;Saut de page, de section : quelle différence ?&quot;]}">
 (() => {
   /* Ask AI panel: text only. Talks to the site's own function at /api/ask. */
   const me = document.currentScript; if (!me || !/^https?:$/.test(location.protocol)) return;
   const COURSE = me.dataset.course, NAME = me.dataset.name || 'this course';
-  let EX = []; try { EX = JSON.parse(me.dataset.examples || '[]'); } catch (e) {}
+  let EX = []; try { EX = JSON.parse(me.dataset.examples || '{}')[document.documentElement.lang === 'fr' ? 'fr' : 'en'] || []; } catch (e) {}   // two example questions, in the page's language
   const DAILY = 30, KEY = 'ask-ai-v1';
   const el = (tag, attrs, ...kids) => { const e = document.createElement(tag); for (const k in attrs || {}) { const v = attrs[k]; if (v == null || v === false) continue; if (k === 'text') e.textContent = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
   const store = { get() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }, set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} } };
@@ -4682,8 +4697,8 @@ html.rh .ask-send{border-radius:var(--r-pill);padding:12px 16px;background:var(-
 
   /* ---- UI ---- */
   const icon = () => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true');
-    // a round speech bubble (centre 12, 11.5) and a question mark centred inside it
-    s.innerHTML = '<path d="M12 3a8.5 8.5 0 1 1-3.9 16.06L3.6 20.4l1.3-4.2A8.5 8.5 0 0 1 12 3z"/><path d="M9.9 9.4a2.2 2.2 0 1 1 3 2.05c-.55.27-.9.7-.9 1.3v.35M12 15.6h.01"/>'; return s; };
+    // a round speech bubble (centre 12, 11.5) and a sparkle centred inside it: AI, not help. The same drawing is in hub/hub.js (nbToAsk)
+    s.innerHTML = '<path d="M12 3a8.5 8.5 0 1 1-3.9 16.06L3.6 20.4l1.3-4.2A8.5 8.5 0 0 1 12 3z"/><path d="M12 8.4c.35 2 1.1 2.75 3.1 3.1-2 .35-2.75 1.1-3.1 3.1-.35-2-1.1-2.75-3.1-3.1 2-.35 2.75-1.1 3.1-3.1z" fill="currentColor"/>'; return s; };
   const fab = el('button', { class: 'ask-fab', type: 'button', 'aria-haspopup': 'dialog', 'aria-label': `Ask the AI a question about ${NAME}` }, icon(), el('span', { class: 'ask-lbl', text: 'Ask AI' }));
   const log = el('div', { class: 'ask-log', 'aria-live': 'polite' });
   const ta = el('textarea', { rows: '1', maxlength: '500', placeholder: 'Type your question…', 'aria-label': 'Your question', dir: 'auto' });
@@ -4700,55 +4715,34 @@ html.rh .ask-send{border-radius:var(--r-pill);padding:12px 16px;background:var(-
   const showLeft = () => { const n = Math.max(0, DAILY - used()); left.textContent = `${n} question${n === 1 ? '' : 's'} left today`; };
   const scroll = () => { log.scrollTop = log.scrollHeight; };
   function intro() {
-    log.replaceChildren(el('div', { class: 'ask-msg bot' }, el('div', { class: 'ask-intro', text: `Hi! Ask me anything about ${NAME}: a definition, a method, an exercise you are stuck on. I answer from the course notes on this site, in the language you write in. Don't share personal information.` })),
+    log.replaceChildren(el('div', { class: 'ask-msg bot' }, el('div', { class: 'ask-intro', text: document.documentElement.lang === 'fr' ? 'Une définition, une méthode, un exercice : je réponds à partir des notes du cours. Ne partage pas d\'informations personnelles.' : 'A definition, a method, an exercise: I answer from the course notes. Don\'t share personal information.' })),
       // a chip sends its question as shown (in French when the page is)
       EX.length ? el('div', { class: 'ask-chips' }, EX.map(q => el('button', { type: 'button', text: q, onclick: e => { ta.value = e.currentTarget.textContent; ask(); } }))) : null);
     showLeft();
   }
   function bubble(cls, html, text) { const b = el('div', { class: 'ask-msg ' + cls, dir: 'auto' }); if (html != null) b.innerHTML = html; else b.textContent = text; log.append(b); scroll(); return b; }
-  /* The morph (as the cookie surface, base/cookies.js): one glass shape that changes size. The panel's box animates from the
-     button's box to its own (left, top, width, height, radius and colour), on the spring; its content rises from a short blur,
-     and the button's content leaves at once. Closing runs it back into the button, which fades in as the panel lands.
-     Reduced motion: no morph. */
+  /* The panel rises from its button and sinks back into it, on opacity and transform alone: no size is animated, so nothing is laid out while it moves.
+     Reduced motion: it is simply there. */
   let closing = false;
-  const token = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  const ms = name => parseFloat(token(name)) * 1000;
+  const ONE = 'cubic-bezier(.22,1,.36,1)', HERE = { opacity: 1, transform: 'none' }, AWAY = { opacity: 0, transform: 'translate3d(0,8px,0) scale(.98)' };
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const boxOf = n => {
-    const b = n.getBoundingClientRect(), cs = getComputedStyle(n);
-    const r = Math.min(parseFloat(cs.borderTopLeftRadius) || 0, b.height / 2);   // the button's pill radius is capped to half its height
-    return { left: b.left, top: b.top, width: b.width, height: b.height, r, bg: cs.backgroundColor };
-  };
-  const frame = f => ({ left: f.left + 'px', top: f.top + 'px', width: f.width + 'px', height: f.height + 'px', borderRadius: f.r + 'px', backgroundColor: f.bg });
-  // the panel's content keeps the panel's final width while the box is smaller (as the cookie face): it is clipped, not reflowed
-  const keepWidth = w => [...panel.children].forEach(c => { c.style.width = w ? w + 'px' : ''; });
   function open() {
     if (!panel.hidden || closing) return;
     back = document.activeElement;
-    const from = boxOf(fab);
     panel.hidden = false; fab.hidden = true; document.documentElement.classList.add('ask-lock');
     if (!log.childElementCount) intro(); showLeft();
     if (!calm()) {
-      const to = boxOf(panel);
-      keepWidth(to.width);
-      panel.animate([frame(from), frame(to)], { duration: ms('--dur-3'), easing: token('--spring') }).finished.then(() => keepWidth(0), () => keepWidth(0));
-      [...panel.children].forEach(c => c.animate([{ opacity: 0, transform: 'translateY(10px)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],
-        { duration: ms('--dur-2'), delay: 140, easing: token('--ease'), fill: 'backwards' }));
+      panel.getAnimations().forEach(a => a.cancel());
+      panel.animate([AWAY, HERE], { duration: 240, easing: ONE });
     }
     setTimeout(() => ta.focus(), 30); track('ask-open', 'Ask AI: opened');
   }
   function shut() {
     if (panel.hidden || closing) return;
     closing = true; panel.style.pointerEvents = 'none';
-    const finish = () => { closing = false; panel.hidden = true; panel.style.pointerEvents = ''; fab.hidden = false; document.documentElement.classList.remove('ask-lock'); (back && back.focus ? back : fab).focus(); };
+    const finish = () => { closing = false; panel.hidden = true; panel.getAnimations().forEach(a => a.cancel()); panel.style.pointerEvents = ''; fab.hidden = false; document.documentElement.classList.remove('ask-lock'); (back && back.focus ? back : fab).focus(); };
     if (calm()) { finish(); return; }
-    const from = boxOf(panel);
-    keepWidth(from.width);
-    fab.hidden = false;   // shown behind the panel (measured once shown), so it can land where the panel lands
-    const to = boxOf(fab);
-    fab.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms('--dur-2') * 0.6, delay: ms('--dur-2') * 0.5, fill: 'backwards' });
-    [...panel.children].forEach(c => c.animate([{ opacity: 1, filter: 'blur(0)' }, { opacity: 0, filter: 'blur(6px)', transform: 'translateY(10px)' }], { duration: ms('--dur-1'), easing: token('--ease') }));
-    panel.animate([frame(from), frame(to)], { duration: ms('--dur-2'), easing: token('--glide') }).finished.then(() => { keepWidth(0); finish(); }, () => { keepWidth(0); finish(); });
+    fab.hidden = false; panel.animate([HERE, AWAY], { duration: 160, easing: ONE, fill: 'forwards' }).finished.then(finish, finish);
   }
   fab.addEventListener('click', open); close.addEventListener('click', shut);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { e.stopPropagation(); shut(); } });
@@ -4778,15 +4772,17 @@ html.rh .ask-send{border-radius:var(--r-pill);padding:12px 16px;background:var(-
   }
   /* One question to /api/ask: the panel above and the Ask AI strips of the Learn views (base/learnkit.js) both use it, so they share
      the daily count. context = { t, x }: the title and text of the section being read. Resolves to the answer, or throws an Error with `retry`. */
-  async function call(q, history, context) {
+  const call = (q, history, context) => post({ question: q, history: history.slice(-4), context: context || undefined }).then(d => d.answer);
+  // one POST to /api/ask, counted in the same daily number: a question, or the dock's Say it All (dock/dock.js), which may cancel it
+  async function post(part, ac = new AbortController(), ms = 20000) {
     if (used() >= DAILY) throw Object.assign(new Error(`You have used your ${DAILY} questions for today. Come back tomorrow!`), { retry: false });
-    const ac = new AbortController(), timer = setTimeout(() => ac.abort(), 20000);
+    let late = false; const timer = setTimeout(() => { late = true; ac.abort(); }, ms);
     try {
       const headers = { 'content-type': 'application/json' };
       try { const tok = window.RH && RH.auth && await RH.auth.token(); if (tok) headers.authorization = 'Bearer ' + tok; } catch (e) {}
-      const r = await fetch('/api/ask', { method: 'POST', signal: ac.signal, headers, body: JSON.stringify({ course: COURSE, question: q, history: history.slice(-4), context: context || undefined }) });
+      const r = await fetch('/api/ask', { method: 'POST', signal: ac.signal, headers, body: JSON.stringify({ course: COURSE, ...part }) });
       let data = null; try { data = await r.json(); } catch (e) {}
-      if (!r.ok || !data || !data.answer) {
+      if (!r.ok || !data || !(data.answer || data.result)) {
         const msg = data && data.error === 'daily' ? data.message
           : r.status === 429 ? 'Too many questions in a short time. Wait a minute and try again.'
           : r.status === 404 ? 'The assistant is not available on this copy of the site. Open the website version to use it.'
@@ -4794,33 +4790,29 @@ html.rh .ask-send{border-radius:var(--r-pill);padding:12px 16px;background:var(-
         throw Object.assign(new Error(msg), { retry: r.status !== 404 && !(data && data.error === 'config') });
       }
       bump(); track('ask-question', 'Ask AI: question');
-      return data.answer;
+      return data;
     } catch (e) {
+      if (e.name === 'AbortError' && !late) throw e;   // cancelled by the student
       if (e.name === 'AbortError') throw Object.assign(new Error('The answer took too long. Try again.'), { retry: true });
       throw e;
     } finally { clearTimeout(timer); }
   }
   const whyNot = e => (e.retry === undefined ? 'No connection. Check your internet and try again.' : e.message);
-  window.RHAsk = { call, md, whyNot, left: () => Math.max(0, DAILY - used()) };
+  window.RHAsk = { call, send: post, md, whyNot, left: () => Math.max(0, DAILY - used()) };
 })();
 </script>
 <style data-fb>
 /* ===== Reviews ===== */
-.fb-strip,.fb-ov,.fb-hub,.fb-inline{--fb-acc:var(--accent,var(--pencil,#2453d4));--fb-acc-ink:var(--accent-ink,var(--pencil-ink,#fff));--fb-soft:var(--accent-soft,var(--pencil-soft,#e8eef8));
+.fb-ask,.fb-ov,.fb-hub{--fb-acc:var(--accent,var(--pencil,#2453d4));--fb-acc-ink:var(--accent-ink,var(--pencil-ink,#fff));--fb-soft:var(--accent-soft,var(--pencil-soft,#e8eef8));
   --fb-line:var(--rule,var(--line,rgba(127,127,127,.3)));--fb-star:#e3a008;--fb-off:var(--fb-line);font-family:var(--f-body,system-ui,sans-serif)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fb-strip,:root:not([data-theme="light"]) .fb-ov,:root:not([data-theme="light"]) .fb-hub{--fb-star:#f5b83d}}
-:root[data-theme="dark"] .fb-strip,:root[data-theme="dark"] .fb-ov,:root[data-theme="dark"] .fb-hub{--fb-star:#f5b83d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fb-ov,:root:not([data-theme="light"]) .fb-hub{--fb-star:#f5b83d}}
+:root[data-theme="dark"] .fb-ov,:root[data-theme="dark"] .fb-hub{--fb-star:#f5b83d}
 .fb-stars{position:relative;display:inline-block;line-height:1;letter-spacing:1px;color:var(--fb-off);white-space:nowrap;font-size:1em}
 .fb-stars>i{position:absolute;inset:0 auto 0 0;overflow:hidden;color:var(--fb-star);font-style:normal;white-space:nowrap}
 .fb-btn{border:1px solid var(--fb-line);background:var(--sheet,#fff);color:var(--ink,#111);border-radius:var(--r-pill);padding:8px 16px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
 .fb-btn:hover{border-color:var(--fb-acc)} .fb-btn.main{background:var(--fb-acc);border-color:var(--fb-acc);color:var(--fb-acc-ink)} .fb-btn.main:hover{filter:brightness(1.08)}
 .fb-btn:disabled{opacity:.45;cursor:not-allowed} .fb-btn.link{border:none;background:none;padding:4px 2px;color:var(--muted,#666);text-decoration:underline;font-weight:600}
 .fb-btn:focus-visible,.fb-star-in button:focus-visible{outline:2.5px solid var(--fb-acc);outline-offset:2px}
-/* footer strip on course pages */
-.fb-strip{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);margin-top:8px;font-size:.9rem;color:var(--muted,#666)}
-.fb-strip .fb-stars{font-size:1.05rem}
-.fb-strip b{color:var(--ink,#111)}
-.fb-strip a{color:var(--muted,#666)}
 /* dialog */
 .fb-ov{position:fixed;inset:0;z-index:66;background:rgba(10,14,20,.45);display:flex;align-items:center;justify-content:center;padding:16px}
 .fb-ov[hidden]{display:none}
@@ -4866,9 +4858,8 @@ html.rh .ask-send{border-radius:var(--r-pill);padding:12px 16px;background:var(-
 .fb-empty{color:var(--muted,#666);margin:0}
 @media (max-width:600px){.fb-sum{grid-template-columns:minmax(0,1fr)}.fb-hub{padding:16px}}
 @media (prefers-reduced-motion:reduce){.fb-star-in button{transition:none}}
-/* ===== on the liquid-glass base (html.rh): strip and dialog ===== */
-html.rh .fb-strip,html.rh .fb-ov,html.rh .fb-inline{--fb-star:#f0b23c;--fb-line:var(--hair);--fb-off:color-mix(in oklab, var(--ink) 22%, transparent);--fb-soft:color-mix(in oklab, var(--accent) 16%, transparent)}
-html.rh .fb-strip{justify-content:center}
+/* ===== on the liquid-glass base (html.rh): dialog ===== */
+html.rh .fb-ask,html.rh .fb-ov,html.rh .dash-revs-list{--fb-star:#f0b23c;--fb-line:var(--hair);--fb-off:color-mix(in oklab, var(--ink) 22%, transparent);--fb-soft:color-mix(in oklab, var(--accent) 16%, transparent)}
 html.rh .fb-btn:not(.pill){border:0;min-height:38px;padding:8px 16px;border-radius:var(--r-pill);background:var(--glass);color:var(--ink);font-family:var(--f-display);font-weight:600;
   box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);transition:transform var(--dur-2) var(--soft-spring), background-color var(--dur-2) var(--ease)}
 html.rh .fb-btn:not(.pill):hover:not(:disabled){background:var(--glass-hi);transform:translateY(-1px)}
@@ -4880,7 +4871,6 @@ html.rh .fb-ov{background:color-mix(in oklab, var(--room) 55%, transparent);-web
 html.rh .fb-dlg{border:0;border-radius:var(--r-xl);color:var(--ink);
   background:color-mix(in oklab, var(--solid) 88%, transparent);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);
   box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair), 0 24px 60px -20px rgba(0,0,0,.55)}
-/* the dialog takes the look of the review card under "Marking your exam" (.fb-inline, below): the same card, title, star pill, tinted comment box and pill buttons */
 html.rh .fb-dlg{background:var(--card);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);padding:var(--sp-5);gap:var(--sp-4);
   box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair), 0 24px 60px -20px rgba(0,0,0,.55)}
 html.rh .fb-dlg-head{align-items:center}
@@ -4925,34 +4915,17 @@ html.rh .fb-hub .fb-tag{border-color:var(--fb-line)}
 @media (max-width:600px){html.rh .fb-hub .fb-sum{flex-direction:column;gap:var(--sp-3);width:100%}html.rh .fb-hub .fb-bars{width:100%}}
 @media print{.fb-ov{display:none!important}}
 
-/* the review prompt after a finished MCQ or exam (asked once per device): a glass bar at the bottom, above the course's controls */
-.fb-ask{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:55;box-sizing:border-box;width:min(440px,calc(100% - 32px));
-  padding:var(--sp-4);display:grid;gap:var(--sp-3);border-radius:var(--r-xl);color:var(--ink);background:var(--glass);
+/* the card that asks, on the course pages: a quiet glass card at the bottom, above the course's controls; from 768 px in the right corner, beside the results and not over them.
+   No backdrop, no focus taken; the page stays usable under it */
+.fb-ask{--fb-x:-50%;position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(var(--fb-x));z-index:55;box-sizing:border-box;width:min(360px,calc(100% - 32px));
+  padding:var(--sp-4);display:grid;gap:var(--sp-3);border-radius:var(--r-xl);color:var(--ink);background:color-mix(in oklab, var(--room) 92%, transparent);
   -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair), 0 18px 40px -20px rgba(0,0,0,.45)}
-.fb-ask p{margin:0;flex:1;min-width:0;text-align:center;font-size:.95rem;font-weight:700;line-height:1.45}
-.fb-ask .fb-row{display:flex;align-items:center;gap:var(--sp-3)}
+html.rh .fb-ask .fb-dlg-head b{padding-inline-start:calc(34px + var(--sp-2));font-family:var(--f-display);font-weight:700;font-stretch:normal;text-transform:none;letter-spacing:-.01em;font-size:1rem;line-height:1.3}
+.fb-ask .fb-dlg-head{gap:var(--sp-2)}
+.fb-ask .fb-ok,.fb-dlg .fb-ok{text-align:center;padding-block:var(--sp-3)}
 @media (prefers-reduced-motion:no-preference){.fb-ask{animation:fb-ask-in var(--dur-2) var(--ease) both}}
-@keyframes fb-ask-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
-/* the daily reminder sits above the bottom row (Ask AI, Cookies, Review & Contact, the page foot), so it covers none of them */
-/* the daily reminder: a quiet card that does not block anything. No backdrop, no blur on the page, no focus taken; the page stays usable under it.
-   Phones: centred above the bottom row (Ask AI, Cookies, Review & Contact). Desktop: bottom right, above the Cookies button. */
-.fb-nudge{background:color-mix(in oklab, var(--room, var(--sheet, #fff)) 90%, transparent);bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + var(--bar-h,48.6px) + var(--sp-3));justify-items:center}
-@media (min-width:701px){
-  .fb-nudge{left:auto;right:max(16px,env(safe-area-inset-right,0px));transform:none;width:min(320px,calc(100% - 32px))}
-}
-.fb-nudge.fit{right:auto;bottom:auto;transform:none;animation:none}
-.fb-nudge.span{align-content:center}   /* PC: it covers the carousel and Review & Contact, its text in the middle */
-@keyframes fb-nudge-in{from{opacity:0;transform:translateY(var(--sp-2))}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:no-preference){
-  @media (min-width:701px){.fb-nudge{animation:fb-nudge-in var(--dur-2) var(--ease) both}}
-  .fb-nudge.fit{animation:fb-nudge-in var(--dur-2) var(--ease) both}
-}
-.fb-nudge{padding:var(--sp-3);gap:var(--sp-2)}
-.fb-nudge p{font-size:.875rem;line-height:1.3}
-html.rh .fb-nudge .fb-row .fb-btn:not(.pill){padding-block:var(--sp-2);font-size:.875rem;white-space:nowrap}
-.fb-nudge .fb-row{width:100%;justify-content:center;gap:var(--sp-2);flex-wrap:wrap}   /* side by side; stacked only when the card is too narrow for both */
-.fb-nudge .fb-row .fb-btn{flex:1 1 0;min-width:max-content;max-width:12rem}
-@media (max-width:360px){html.rh .fb-nudge .fb-row .fb-btn:not(.pill){padding-inline:var(--sp-2);font-size:.85rem;white-space:nowrap}}
+@keyframes fb-ask-in{from{opacity:0;transform:translate(var(--fb-x),8px)}to{opacity:1;transform:translate(var(--fb-x),0)}}
+@media (min-width:768px){.fb-ask{--fb-x:0px;left:auto;right:var(--dk-g,20px);bottom:84px;width:340px}}
 
 /* admin only: hide or delete a review; a hidden one is dimmed for the admin and absent for everyone else */
 .fb-adm{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-top:2px}
@@ -4988,25 +4961,34 @@ html.rh .fb-nudge .fb-row .fb-btn:not(.pill){padding-block:var(--sp-2);font-size
 .rv-arrow:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.rv-track.rv-slide,.rv-track .dash-rev{transition:none}}
 
-/* the review box under "Marking your exam" (RH.review in feedback.js): the course's own card, the review form inside it.
-   Short and calm: a title in the page's heading face, the stars on a pill, one soft field, two equal buttons, the hint last */
-.fb-inline{text-align:center;gap:var(--sp-4)}
-.fb-inline h3{margin:0;font-family:var(--f-head,var(--f-display,inherit));font-weight:900;font-stretch:115%;text-transform:uppercase;letter-spacing:.01em;font-size:1.45rem;line-height:1.15;text-wrap:balance}
-.fb-inline .fb-form{gap:var(--sp-4)}
-.fb-inline .fb-lab>.fb-row{flex-direction:column;justify-content:center;gap:var(--sp-1)}
-.fb-inline .fb-star-in{gap:var(--sp-1);padding:var(--sp-1) var(--sp-3);border-radius:var(--r-pill);background:color-mix(in oklab, var(--ink) 6%, transparent)}
-.fb-inline .fb-star-in button{font-size:2.3rem;padding:4px 4px}
-.fb-inline .fb-star-txt{font-size:.9rem;font-weight:600}
-.fb-inline .fb-star-txt:empty{display:none}
-html.rh .fb-inline .fb-form textarea{min-height:76px;border-color:transparent;background:color-mix(in oklab, var(--ink) 6%, transparent);resize:none;text-align:left}
-html.rh .fb-inline .fb-form textarea::placeholder{color:var(--muted)}
-.fb-inline .fb-form>.fb-row:last-child{flex-wrap:nowrap;gap:var(--sp-2)}
-.fb-inline .fb-form>.fb-row:last-child .grow{display:none}
-.fb-inline .fb-form>.fb-row:last-child .fb-btn{flex:1 1 0;min-width:0;white-space:nowrap;justify-content:center}
-.fb-inline .fb-hint{margin:calc(-1 * var(--sp-2)) 0 0;font-size:.8rem;line-height:1.4;color:var(--muted)}
-/* the stars light up left to right, each one lifting a little and settling back (a change only: the click that sets the rating) */
+/* the two steps, in the card and in the dialog: the stars alone; the comment, the name and the two buttons unfold once a star is chosen */
+html.rh .fb-rate{--fb-off:color-mix(in oklab, var(--ink) 38%, transparent)}
+.fb-rate{gap:0;text-align:center}
+.fb-stars-row{display:grid;justify-items:center;gap:var(--sp-1)}
+.fb-rate .fb-star-in{gap:0;padding:0 var(--sp-2);border-radius:var(--r-pill);background:color-mix(in oklab, var(--ink) 6%, transparent)}
+.fb-rate .fb-star-in button{width:48px;height:48px;padding:0;font-size:2.1rem;border-radius:var(--r-pill);touch-action:manipulation}
+.fb-rate .fb-star-txt{font-size:.88rem;font-weight:600;min-height:0}
+.fb-rate .fb-star-txt:empty{display:none}
+.fb-step{display:grid;grid-template-rows:0fr;visibility:hidden}
+.fb-step.open{grid-template-rows:1fr;visibility:visible}
+.fb-step-in{min-height:0;overflow:hidden;display:grid;gap:var(--sp-3);margin-inline:-4px;padding-inline:4px}
+.fb-step-in>:first-child{margin-top:var(--sp-3)}
+.fb-step-in>:last-child{margin-bottom:4px}
+.fb-rate .fb-err:empty,.fb-rate .fb-hp{display:none}
+html.rh .fb-rate textarea{min-height:0;height:64px;box-sizing:border-box;resize:none;text-align:start;border-color:transparent;background:color-mix(in oklab, var(--ink) 6%, transparent)}
+html.rh .fb-rate textarea::placeholder{color:var(--muted)}
+html.rh .fb-rate textarea:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.fb-who{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 var(--sp-3);font-size:.85rem;text-align:start;color:var(--muted)}
+.fb-who label{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:32px;color:var(--ink);font-weight:600;cursor:pointer}
+.fb-who input{width:18px;height:18px;margin:0;accent-color:var(--accent-fill)}
+.fb-who input:disabled,.fb-who label:has(:disabled){cursor:default}
+.fb-as b{color:var(--ink);font-weight:600}
+.fb-rate .fb-row{flex-wrap:nowrap}
+html.rh .fb-rate .fb-row .fb-btn{flex:1 1 0;min-width:0;min-height:44px;padding-inline:var(--sp-3);white-space:nowrap}
+.fb-bare{color:var(--muted);font-style:italic}
 @media (prefers-reduced-motion:no-preference){
-  .fb-inline .fb-star-in button.pop{animation:fb-star-lift var(--dur-2) var(--ease) calc(var(--i, 0) * var(--dur-1) / 5) both}
+  .fb-step.open .fb-step-in{animation:rh-unfold var(--dur-2) var(--ease)}
+  .fb-rate .fb-star-in button.pop{animation:fb-star-lift var(--dur-2) var(--ease) calc(var(--i, 0) * var(--dur-1) / 5) both}
 }
 @keyframes fb-star-lift{0%{transform:none}45%{transform:translateY(calc(-1 * var(--sp-1))) scale(1.12)}100%{transform:none}}
 </style>
@@ -5014,12 +4996,16 @@ html.rh .fb-inline .fb-form textarea::placeholder{color:var(--muted)}
 (() => {
   /* Reviews: public, shown straight away. */
   const me = document.currentScript; if (!me || !/^https?:$/.test(location.protocol)) return;
-  const MODE = me.dataset.mode || 'site', COURSE = me.dataset.course || 'all';
-  const NAMES = { fa: 'Financial Accounting', all: 'the revision hub' };
+  const MODE = me.dataset.mode || 'site';
   const SHORT = { ccs: 'CCS', sgc: 'SGC', fa: 'Accounting', all: 'Hub' };
   const KEY = 'fb-v1';
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
   const save = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
+  // the two rules of the review card, each under its own key: a review was published from this device (never ask again), and when the card last showed or closed (14 days of peace)
+  const SENT = 'rh_review_submitted', SHUT = 'rh_review_dismissed_at', PEACE = 14 * 864e5;
+  const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const reviewed = () => !!get(SENT) || Object.values(load().reviewed || {}).some(Boolean);   // fb-v1's own flag: reviews left before December 2026
+  const FR = document.documentElement.lang === 'fr', num = v => v.toFixed(1).replace('.', FR ? ',' : '.');
   const track = (p, t) => { try { window.trackEvent && window.trackEvent(p, t); } catch (e) {} };
   const el = (tag, attrs, ...kids) => { const e = document.createElement(tag); for (const k in attrs || {}) { const v = attrs[k]; if (v == null || v === false) continue; if (k === 'text') e.textContent = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v); } kids.flat().forEach(c => c != null && c !== false && e.append(c)); return e; };
   const put = (n, ...k) => n.replaceChildren(...k.flat().filter(x => x != null && x !== false));
@@ -5043,80 +5029,78 @@ html.rh .fb-inline .fb-form textarea::placeholder{color:var(--muted)}
     DATA.stats = s; subs.forEach(f => f());
   }
 
-  /* ---------- review form ---------- */
-  function reviewForm(course, onDone, compact, dry, lean) {   // dry: the preview page, nothing is posted or saved; lean: the short card (no labels, count or long notes)
-    let stars = 0;
+  /* ---------- the review in two steps: the stars, then an optional comment ---------- */
+  // Nothing is posted by a star alone or by closing: only by "Send" or "Just the rating" (reviews are public at once).
+  function rateForm(onDone) {
+    let stars = 0, busy = false;
     const LABELS = ['', 'Poor', 'Could be better', 'Good', 'Very good', 'Excellent'];
-    const txt = el('span', { class: 'fb-star-txt', text: lean ? '' : 'Tap a star' });
-    const btns = [1, 2, 3, 4, 5].map(n => el('button', { type: 'button', role: 'radio', 'aria-checked': 'false', 'aria-label': `${n} star${n > 1 ? 's' : ''}`, text: '★',
+    const txt = el('span', { class: 'fb-star-txt', 'aria-live': 'polite' });
+    const btns = [1, 2, 3, 4, 5].map(n => el('button', { type: 'button', role: 'radio', 'aria-checked': 'false', tabindex: n === 1 ? '0' : '-1', 'aria-label': `${n} star${n > 1 ? 's' : ''}`, text: '★',
       onclick: () => setStars(n), onmouseenter: () => paint(n), onmouseleave: () => paint(stars) }));
     const paint = n => btns.forEach((b, i) => b.classList.toggle('on', i < n));
-    function setStars(n) { stars = n; paint(n); btns.forEach((b, i) => b.setAttribute('aria-checked', String(i + 1 === n))); txt.textContent = LABELS[n]; send.disabled = false; err.textContent = '';
-      btns.forEach((b, i) => { b.classList.remove('pop'); if (i < n) { b.style.setProperty('--i', i); void b.offsetWidth; b.classList.add('pop'); } });   // the lift wave (feedback.css), on a change only
+    function setStars(n) {
+      stars = n; paint(n); txt.textContent = LABELS[n]; err.textContent = '';
+      btns.forEach((b, i) => { b.setAttribute('aria-checked', String(i + 1 === n)); b.tabIndex = i + 1 === n ? 0 : -1; b.classList.remove('pop'); if (i < n) { b.style.setProperty('--i', i); void b.offsetWidth; b.classList.add('pop'); } });   // the lift wave (feedback.css), on a change only
+      step.classList.add('open'); step.inert = false;
     }
     const group = el('div', { class: 'fb-star-in', role: 'radiogroup', 'aria-label': 'Your rating' }, btns);
-    group.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); setStars(Math.min(5, stars + 1)); btns[stars - 1].focus(); } if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); setStars(Math.max(1, stars - 1)); btns[stars - 1].focus(); } });
-    const ta = el('textarea', { maxlength: '400', placeholder: 'What do you like? What could be better?', dir: 'auto', 'aria-label': lean ? 'Comment (optional)' : null });
-    const count = el('span', { class: 'fb-count', text: '0 / 400' }); ta.addEventListener('input', () => { count.textContent = `${ta.value.length} / 400`; });
-    const who = el('p', { class: 'fb-small', text: 'Posting without an account: your review shows without a name. Log in to post with your name and a checkmark.' });
-    tok().then(t => { if (t) who.textContent = 'Posted with your account name and a checkmark.'; });
-    const sel = null;   // no site choice: a review is for the whole hub ('all'), from the hub and from every course page
+    group.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 0; if (d) { e.preventDefault(); setStars(Math.max(1, Math.min(5, stars + d))); btns[stars - 1].focus(); } });
+    const ta = el('textarea', { rows: '2', maxlength: '400', placeholder: 'What helped you most? (optional)', dir: 'auto', 'aria-label': 'What helped you most? (optional)' });
+    // the name only ever comes from the account: logged out, the review is anonymous; logged in, one click makes it so
+    const me = window.RH && RH.auth && RH.auth.user && RH.auth.user(), name = me && me.name;
+    const anon = el('input', { type: 'checkbox', checked: !name, disabled: !name });
+    const as = el('span', { class: 'fb-as' }, name ? [el('span', { text: 'Posted as' }), ' ', el('b', { 'data-noi18n': '', text: name })] : el('span', { text: 'Log in to post with your name.' }));
+    anon.addEventListener('change', () => { as.hidden = anon.checked; });
     const hp = el('input', { type: 'text', name: 'website', class: 'fb-hp', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true' });
     const err = el('p', { class: 'fb-err', role: 'alert' });
-    const send = el('button', { class: 'fb-btn main', type: 'submit', text: 'Post review', disabled: true });
-    const form = el('form', { class: 'fb-form' },
-      el('div', { class: 'fb-lab' }, lean ? null : el('span', { text: 'Your rating' }), el('div', { class: 'fb-row' }, group, txt)),
-      sel ? el('label', { class: 'fb-lab' }, el('span', { text: 'Which site?' }), sel) : null,
-      el('label', { class: 'fb-lab' }, lean ? null : el('span', { text: 'Comment (optional)' }), ta), lean ? null : count,
-      lean ? null : who, hp,
-      lean ? null : el('p', { class: 'fb-small', text: 'Your review is shown on the site straight away; an account name only to logged-in visitors. Don\'t include personal information. Reviews are only hidden or removed if they are spam or insults.' }),
-      err, el('div', { class: 'fb-row' }, compact ? compact : null, el('span', { class: 'grow' }), send));
-    form.addEventListener('submit', async e => {
-      e.preventDefault(); if (!stars) return;
-      send.disabled = true; send.textContent = 'Posting…'; err.textContent = '';
-      if (dry) { setTimeout(() => onDone(null), 400); return; }
-      const c = sel ? sel.value : course;
+    const just = el('button', { class: 'fb-btn', type: 'button', text: 'Just the rating', onclick: () => post('') });
+    const send = el('button', { class: 'fb-btn main', type: 'submit', text: 'Send' });
+    const step = el('div', { class: 'fb-step' }, el('div', { class: 'fb-step-in' }, ta,
+      el('div', { class: 'fb-who' }, el('label', {}, anon, el('span', { text: 'Anonymous' })), as), hp, err,
+      el('div', { class: 'fb-row' }, just, send), el('p', { class: 'fb-small', text: 'Your review is public as soon as you send it.' })));
+    step.inert = true;
+    const form = el('form', { class: 'fb-form fb-rate' }, el('div', { class: 'fb-stars-row' }, group, txt), step);
+    async function post(text) {
+      if (!stars || busy) return;
+      busy = true; send.disabled = just.disabled = true; err.textContent = '';
       try {
-        const tk = await tok(), r = await fetch('/api/reviews', { method: 'POST', headers: Object.assign({ 'content-type': 'application/json' }, tk ? { authorization: 'Bearer ' + tk } : {}), body: JSON.stringify({ stars, text: ta.value, course: c, website: hp.value }) });
+        const tk = await tok(), r = await fetch('/api/reviews', { method: 'POST', headers: Object.assign({ 'content-type': 'application/json' }, tk ? { authorization: 'Bearer ' + tk } : {}),
+          body: JSON.stringify({ stars, text, course: 'all', anon: anon.checked, website: hp.value }) });
         const d = await r.json().catch(() => ({}));
-        if (!r.ok) throw new Error(d.error === 'daily' ? (d.message || 'Too many reviews today. Try again tomorrow.') : r.status === 429 ? 'Too many requests. Wait a minute and try again.' : d.message || 'Could not post your review. Try again.');
-        const s = load(); s.reviewed = s.reviewed || {}; s.reviewed[c] = true; save(s);
-        if (tk && window.RH && RH.auth && RH.auth.markReviewed) RH.auth.markReviewed().catch(() => {});   // the account remembers it, for its other devices
-        if (d.review) addLocal(d.review);
-        track('review-posted', 'Review posted'); onDone(d.review);
-      } catch (x) { err.textContent = x.message && !/fetch/i.test(x.message) ? x.message : 'No connection. Try again.'; send.disabled = false; send.textContent = 'Post review'; }
-    });
-    setTimeout(() => btns[0].focus(), 30);
+        if (!r.ok) throw new Error(d.error === 'daily' ? d.message || 'Too many reviews today. Try again tomorrow.' : r.status === 429 ? 'Too many requests. Wait a minute and try again.' : d.message || 'Could not post your review. Try again.');
+        set(SENT, '1');
+        if (tk && RH.auth.markReviewed) RH.auth.markReviewed().catch(() => {});   // the account remembers it, for its other devices
+        if (d.review) addLocal(d.review); else subs.forEach(f => f());
+        track('review-posted', 'Review posted'); onDone();
+      } catch (x) { err.textContent = x.message && !/fetch/i.test(x.message) ? x.message : 'No connection. Try again.'; busy = false; send.disabled = just.disabled = false; }
+    }
+    form.addEventListener('submit', e => { e.preventDefault(); post(ta.value); });
     return form;
   }
+  const TITLE = 'Did Revision Hub help you?';
+  const thanks = () => el('p', { class: 'fb-ok', role: 'status', text: 'Thank you! Your review is now on the site.' });
 
-  /* ---------- dialog ---------- */
-  function dialog(course, name) {
+  /* ---------- dialog: opened by the visitor, from a button or the link to share (#review) ---------- */
+  function dialog() {
+    if (document.querySelector('.fb-ov')) return;
     const back = document.activeElement;
-    const close = () => { ov.remove(); document.removeEventListener('keydown', esc, true); removeEventListener('hashchange', close); back && back.focus && back.focus(); };
-    const esc = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
-    const body = el('div');
-    const ov = el('div', { class: 'fb-ov', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Leave a review' },
-      el('div', { class: 'fb-dlg fb-inline' }, el('div', { class: 'fb-dlg-head' }, el('b', { text: `Rate ${name || NAMES[course]}` }), el('button', { class: 'fb-x', type: 'button', 'aria-label': 'Close', text: '×', onclick: () => close() })), body));
-    body.append(reviewForm(course, () => { put(body, el('p', { class: 'fb-ok', text: 'Thank you! Your review is now on the site.' })); setTimeout(close, 1600); }));
-    ov.addEventListener('click', e => { if (e.target === ov) close(); });
-    document.addEventListener('keydown', esc, true);
-    addEventListener('hashchange', close);   // the browser's Back (out of the hub's reviews view, to another course tab) closes it too
-    document.body.append(ov);
-  }
-
-  /* ---------- footer strip (course pages) ---------- */
-  function strip() {
-    const host = document.querySelector('.site-foot .foot-who'); if (!host) return;
-    const box = el('div', { class: 'fb-strip', 'aria-live': 'polite' }, el('span', { text: 'Reviews: loading…' }));
-    host.append(box);
-    const draw = () => {
-      const s = DATA && DATA.stats && DATA.stats[COURSE], done = (load().reviewed || {})[COURSE] || reviewedAny(load());
-      const btn = done ? el('span', { text: 'Thanks for your review ✓' }) : el('button', { class: 'fb-btn', type: 'button', text: 'Leave a review', onclick: () => dialog(COURSE) });
-      put(box, ...(s && s.n ? [starsView(s.avg), el('b', { text: s.avg.toFixed(1) }), el('span', { text: `· ${s.n} review${s.n > 1 ? 's' : ''}` })] : [el('span', { text: DATA && DATA.error ? 'Reviews unavailable right now' : 'No reviews yet' })]),
-        btn, el('a', { href: './#reviews', text: 'See all reviews' }));
+    document.querySelector('.fb-ask')?.remove();
+    const close = () => { ov.remove(); document.removeEventListener('keydown', key, true); removeEventListener('hashchange', close); back && back.focus && back.focus(); };
+    const key = e => {
+      if (e.key === 'Escape') { e.stopPropagation(); close(); }
+      if (e.key !== 'Tab') return;   // Tab stays inside
+      const f = [...ov.querySelectorAll('button,input,textarea')].filter(x => !x.disabled && x.tabIndex >= 0 && !x.closest('[inert]')), a = f.indexOf(document.activeElement);
+      if (f.length && (a < 0 || a === (e.shiftKey ? 0 : f.length - 1))) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
     };
-    subs.push(draw); draw();
+    const body = el('div', {}, reviewed() ? el('p', { class: 'fb-ok', text: 'Thanks for your review ✓' }) : rateForm(() => { put(body, thanks()); setTimeout(close, 1800); }));
+    const x = el('button', { class: 'fb-x', type: 'button', 'aria-label': 'Close', text: '×', onclick: () => close() });
+    const ov = el('div', { class: 'fb-ov', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Leave a review' },
+      el('div', { class: 'fb-dlg' }, el('div', { class: 'fb-dlg-head' }, el('b', { text: TITLE }), x), body));
+    ov.addEventListener('click', e => { if (e.target === ov) close(); });
+    document.addEventListener('keydown', key, true);
+    addEventListener('hashchange', close);   // the browser's Back (out of the hub's reviews view) closes it too
+    document.body.append(ov);
+    (ov.querySelector('.fb-star-in button') || x).focus({ preventScroll: true });
   }
 
   /* ---------- hub section ---------- */
@@ -5136,18 +5120,18 @@ html.rh .fb-inline .fb-form textarea::placeholder{color:var(--muted)}
       const del = el('button', { class: 'fb-btn fb-adm-del', type: 'button', text: 'Delete', onclick: () => { if (!ask) { ask = setTimeout(() => { ask = 0; del.textContent = 'Delete'; }, 3500); del.textContent = 'Sure? Delete'; return; } clearTimeout(ask); adminCall(r, 'DELETE').catch(() => fail(del)); } });
       return el('div', { class: 'fb-adm' }, hide, del);
     };
+    const bare = () => el('p', { class: 'fb-bare', text: 'Rating only, no comment.' });   // "Just the rating": the card says so instead of looking empty
     const card = (r, cls) => el('article', { class: cls + (r.hidden ? ' is-hidden' : ''), 'aria-hidden': cls === 'fb-rev-copy' ? 'true' : null },
-      el('div', { class: 'fb-rev-top' }, starsView(r.stars), el('b', { text: r.name || 'Anonymous' }), tick(r), el('span', { class: 'fb-tag', text: SHORT[r.course] || 'Hub' }), r.hidden ? el('span', { class: 'fb-tag fb-hid', text: 'Hidden' }) : null, el('span', { text: when(r.t) })),
-      r.text ? el('p', { text: r.text, dir: 'auto' }) : null,
-      null);
+      el('div', { class: 'fb-rev-top' }, starsView(r.stars), el('b', { class: r.name ? null : 'fb-anon', text: r.name || 'Anonymous' }), tick(r), el('span', { class: 'fb-tag', text: SHORT[r.course] || 'Hub' }), r.hidden ? el('span', { class: 'fb-tag fb-hid', text: 'Hidden' }) : null, el('span', { text: when(r.t) })),
+      r.text ? el('p', { text: r.text, dir: 'auto' }) : bare());
     // the admin's section on the dashboard (#dashRevs): every review in an endless carousel, the open one always in the middle
     // (the same movement as the Macroeconomics chapters: arrows, drag or swipe, a sideways scroll, the arrow keys). Three in
     // view, one on phones with its neighbours peeking in. A ring of 2R + 1 cards is drawn around the open one and drawn again
     // after each slide; fewer than three reviews sit in a plain list.
     const RING = 3; let revAt = 0;
     const revCard = r => el('article', { class: 'dash-rev' + (r.hidden ? ' is-hidden' : '') },
-      el('div', { class: 'fb-rev-top' }, starsView(r.stars), el('b', { text: r.name || 'Anonymous' }), tick(r), el('span', { class: 'fb-tag', text: SHORT[r.course] || 'Hub' }), r.hidden ? el('span', { class: 'fb-tag fb-hid', text: 'Hidden' }) : null, el('span', { text: when(r.t) })),
-      r.text ? el('p', { text: r.text, dir: 'auto' }) : null, adminBar(r));
+      el('div', { class: 'fb-rev-top' }, starsView(r.stars), el('b', { class: r.name ? null : 'fb-anon', text: r.name || 'Anonymous' }), tick(r), el('span', { class: 'fb-tag', text: SHORT[r.course] || 'Hub' }), r.hidden ? el('span', { class: 'fb-tag fb-hid', text: 'Hidden' }) : null, el('span', { text: when(r.t) })),
+      r.text ? el('p', { text: r.text, dir: 'auto' }) : bare(), adminBar(r));
     function carousel(list) {
       const n = list.length; revAt = ((revAt % n) + n) % n;
       const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -5199,7 +5183,7 @@ html.rh .fb-inline .fb-form textarea::placeholder{color:var(--muted)}
       const box = document.getElementById('dashRevs'); if (!box) return;
       const on = !!(DATA && DATA.admin); box.hidden = !on; if (!on) return;
       const list = DATA.reviews, hid = list.filter(r => r.hidden).length, host = box.querySelector('.dash-revs-list');
-      put(host, !list.length ? el('p', { class: 'dash-sub', text: 'No reviews yet.' }) : list.length < 3 ? el('div', { class: 'rv-plain' }, list.map(revCard)) : carousel(list));
+      put(host, !list.length ? el('div', { class: 'rv-none' }, starsView(null), el('b', { text: 'No reviews yet' }), el('span', { text: 'They show here as soon as someone leaves one.' })) : list.length < 3 ? el('div', { class: 'rv-plain' }, list.map(revCard)) : carousel(list));
       box.querySelector('.dash-revs-n').textContent = list.length + ' ' + (list.length === 1 ? 'review' : 'reviews') + (hid ? ' · ' + hid + ' hidden' : '');
     };
     const draw = () => {
@@ -5207,19 +5191,19 @@ html.rh .fb-inline .fb-form textarea::placeholder{color:var(--muted)}
       const s = DATA && DATA.stats && DATA.stats.all;
       const list = DATA ? DATA.reviews : [];
       const max = s ? Math.max(1, ...s.dist) : 1;
-      const done = reviewedAny(load());
+      const done = reviewed();
       // In the hub's slot, four reviews or more drift by on their own. A second, hidden copy (not .fb-rev)
       // follows the first so the loop has no seam. Fewer reviews, or reduced motion, sit still.
-      // Only the 12 most recent drift; with more, "Show all" turns the row into the still list.
+      // Only 12 drift, those with a comment first, the most recent before; with more, "Show all" turns the row into the still list.
       const drift = !!slot && !still && !all && list.length >= 4;
-      const moving = drift ? [...list].sort((a, b) => b.t - a.t).slice(0, 12) : [];
+      const moving = drift ? [...list].sort((a, b) => !!b.text - !!a.text || b.t - a.t).slice(0, 12) : [];
       const rows = el('div', { class: 'fb-list' + (drift ? ' fb-drift' : ''), tabindex: '-1', style: drift ? `--fb-dur:${Math.max(26, moving.length * 6.5)}s` : null },
         (drift ? moving : list.slice(0, shown)).map(r => card(r, 'fb-rev')), drift ? moving.map(r => card(r, 'fb-rev-copy')) : null);
       put(sec,
-        el('div', { class: 'fb-row' }, el('h2', { id: 'fbTitle', text: 'What students say' }), done ? el('span', { class: 'fb-small', text: 'Thanks for your review ✓' }) : el('button', { class: 'fb-btn main' + (slot ? ' pill lg' : ''), type: 'button', text: 'Leave a review', onclick: () => dialog('all') })),
+        el('div', { class: 'fb-row' }, el('h2', { id: 'fbTitle', text: 'What students say' }), done ? el('span', { class: 'fb-small', text: 'Thanks for your review ✓' }) : el('button', { class: 'fb-btn main' + (slot ? ' pill lg' : ''), type: 'button', text: 'Leave a review', onclick: dialog })),
         !DATA ? el('p', { class: 'fb-empty', text: 'Loading reviews…' }) : DATA.error ? el('p', { class: 'fb-empty', text: 'Reviews are unavailable right now. Try again later.' }) : null,
         DATA && !DATA.error ? el('div', { class: 'fb-sum' },
-          el('div', { class: 'fb-avg' }, el('b', { text: s && s.n ? s.avg.toFixed(1) : '–' }), starsView(s && s.n ? s.avg : null), el('span', { text: s && s.n ? `${s.n} review${s.n > 1 ? 's' : ''}` : 'No reviews yet' })),
+          el('div', { class: 'fb-avg' }, el('b', { text: s && s.n ? num(s.avg) : '–' }), starsView(s && s.n ? s.avg : null), el('span', { text: s && s.n ? `${s.n} review${s.n > 1 ? 's' : ''}` : 'No reviews yet' })),
           el('div', { class: 'fb-bars' }, [5, 4, 3, 2, 1].map(k => { const n = s ? s.dist[k - 1] : 0; return el('div', { class: 'fb-bar' }, el('span', { text: `${k} ★` }), el('div', { class: 'fb-track' }, el('i', { style: `width:${n / max * 100}%` })), el('span', { text: String(n) })); }))) : null,
         DATA && !DATA.error && !list.length ? el('p', { class: 'fb-empty', text: 'No reviews yet. Be the first!' }) : null,
         slot ? el('div', { class: 'fb-lane' + (drift ? ' fb-drifting' : '') }, rows) : rows,
@@ -5234,143 +5218,954 @@ html.rh .fb-inline .fb-form textarea::placeholder{color:var(--muted)}
     if (!slot && location.hash === '#reviews') { let once = false; subs.push(() => { if (!once) { once = true; sec.scrollIntoView({ block: 'start' }); } }); }
   }
 
-  /* ---------- asked once, after any finished exercise or exam: on this device only (the flag is kept in fb-v1) ---------- */
-  // Reviews from the course pages are posted for the whole hub ('all'); the dialog names the course the student just finished.
-  // "Not now" on any review prompt adds one to the owner's count (acct/stats.mjs): `first` once per device, so people and clicks are told apart
+  /* ---------- the card that asks, on the course pages, only after something went well ---------- */
+  // Three moments, no other: an exam or exercise passed at 70 % or more; a cheat sheet downloaded after at least 2 minutes on the site; a chapter finished
+  // (its last section ticked) from the second visit on. At most once in 14 days, never again after a review, and never over something else that is open.
+  // "Not now" (the card's ×) adds one to the owner's count (acct/stats.mjs): `first` once per device, so people and clicks are told apart
   const declined = () => {
     const s = load(), first = !s.no; s.no = true; save(s);
     fetch('/api/presence?notnow=' + (first ? 'first' : 'again'), { method: 'POST', keepalive: true }).catch(() => {});
   };
-  const ASK_NAME = { fa: 'Financial Accounting', macro: 'Macroeconomics', pol: 'Political Science', word: 'Word', excel: 'Excel' };
-  function askOnce() {
-    document.addEventListener('rh:finished', e => {
-      const d = e.detail || {};
-      if (!['mcq', 'exam', 'case', 'quiz', 'test', 'explain'].includes(d.mode)) return;   // every kind of exercise and exam (the modes of RH.progress.record)
-      if (gate.open) return;   // the exam's marking screen holds its own review box, and the result waits for it
-      const s = load(); if (s.asked || reviewedAny(s)) return;   // asked once on this device, whatever the answer
-      setTimeout(() => prompt(d.course), 1500);   // after the result has been drawn
-    });
+  // visits: a new one starts after 30 minutes away. fb-v1 keeps their number, the start of this one and when the site was last on screen
+  const visit = (() => {
+    const s = load(), now = Date.now();
+    if (!s.seen || now - s.seen > 18e5) {
+      if (s.visits == null) { let old = false; try { const d = new Date(), t = [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-'); old = Object.keys(JSON.parse(localStorage.getItem('rh-history-v1')).time).some(k => k !== t); } catch (e) {} s.visits = old ? 1 : 0; }   // someone who already came on another day
+      s.visits++; s.since = now;
+    }
+    const seen = () => { const v = load(); v.seen = Date.now(); save(v); };
+    s.seen = now; save(s); addEventListener('pagehide', seen); document.addEventListener('visibilitychange', seen);
+    return { n: s.visits, since: s.since };
+  })();
+  const rested = () => !reviewed() && !(Date.now() - Number(get(SHUT) || 0) < PEACE);
+  const calm = () => document.visibilityState === 'visible' && !document.querySelector('.fb-ask, .fb-ov, .push-ask, .rh-pn-ov, .exam-timer, .rh-timer, .mq-foot, .ask-panel:not([hidden]), .dk-pop:not([hidden])')
+    && ((document.querySelector('.cc') || { dataset: { view: 'dot' } }).dataset.view === 'dot');
+  let due = 0;
+  function ask() {
+    if (due || !rested()) return;
+    let tries = 0;
+    const go = () => { due = 0; if (!rested()) return; if (calm()) return card(); if (++tries < 30) due = setTimeout(go, 3000); };   // the moment has passed after a minute and a half
+    due = setTimeout(go, 1500);   // the result, or the tick, is seen first
   }
-  function prompt(course) {
-    if (document.querySelector('.fb-ask')) return;
-    const mark = () => { const s = load(); s.asked = true; s.nudge = dayKey(); save(s); };   // this also counts as today's ask
+  function card() {
+    set(SHUT, Date.now());   // it showed: that counts, even if the page is left without an answer
+    const close = () => { box.remove(); };
+    const no = () => { set(SHUT, Date.now()); declined(); close(); };
+    const body = el('div', {}, rateForm(() => { put(box, thanks()); setTimeout(close, 1800); }));
     const box = el('div', { class: 'fb-ask lg', role: 'region', 'aria-label': 'Leave a review' },
-      el('div', { class: 'fb-row' },
-        el('button', { class: 'fb-btn main', type: 'button', text: 'Leave a review', onclick: () => { mark(); box.remove(); dialog('all', ASK_NAME[course]); } }),
-        el('p', { text: 'Enjoying the revision hub? Leave a review.' }),
-        el('button', { class: 'fb-btn', type: 'button', text: 'Not now', onclick: () => { mark(); declined(); box.remove(); } })));
-    document.body.append(box);
-    box.querySelector('.fb-btn.main').focus({ preventScroll: true });
+      el('div', { class: 'fb-dlg-head' }, el('b', { text: TITLE }), el('button', { class: 'fb-x', type: 'button', 'aria-label': 'Not now', text: '×', onclick: no })), body);
+    box.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); no(); } });
+    document.body.append(box);   // focus stays where it was: the page goes on under it
   }
-
-  /* ---------- the review box under "Marking your exam" (RH.review) ---------- */
-  // A card below the marking section, with the whole review form and a "Not now" button. The exam's result stays hidden (pending()) until the
-  // visitor posts a review or clicks "Not now". Asked once per device, the same flags as the bar above (asked, reviewed.all). The card is built once,
-  // so what was typed survives the page redrawing when the marking ends. preview (the ?preview=marking page): shown whatever was answered, nothing is posted or saved.
-  const gate = { started: false, open: false, node: null, preview: false, onResolve: null };
-  const dayKey = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };   // the visitor's calendar day
-  const reviewedAny = s => Object.values(s.reviewed || {}).some(Boolean);   // a review left from this device, whichever page it was for
-  // A visitor logged in on another device: the account says it left a review (and an account that has none yet learns of this device's review)
+  function moments() {
+    document.addEventListener('rh:finished', e => { const d = e.detail || {}; if (d.max >= 5 && d.score / d.max >= 0.7) ask(); });   // five points at least: one right answer out of one is no result
+    document.addEventListener('rh:sheet', () => { if (Date.now() - visit.since >= 12e4) ask(); });
+    document.addEventListener('rh:chapter', () => { if (visit.n >= 2) ask(); });
+  }
+  // a visitor logged in on another device: the account says it left a review (and an account that has none yet learns of this device's review)
   async function checkAccount() {
     if (!window.RH || !RH.auth || !RH.auth.user || !RH.auth.user()) return;
-    const s = load();
-    if (await RH.auth.reviewed()) {
-      s.reviewed = s.reviewed || {}; s.reviewed.all = true; save(s);
-      document.querySelector('.fb-ask')?.remove();
-      if (gate.open && !gate.preview) { gate.open = false; gate.node = null; if (gate.onResolve) gate.onResolve(); }   // the marking screen stops waiting for it
-    } else if (reviewedAny(s) && RH.auth.markReviewed) RH.auth.markReviewed().catch(() => {});
+    if (await RH.auth.reviewed()) { set(SENT, '1'); document.querySelector('.fb-ask')?.remove(); subs.forEach(f => f()); }
+    else if (reviewed() && RH.auth.markReviewed) RH.auth.markReviewed().catch(() => {});
   }
-  function inlineBox(course, opts) {
-    opts = opts || {};
-    if (!gate.started) { gate.started = true; const s = load(); gate.open = !!opts.preview || !(s.asked || reviewedAny(s)); gate.preview = !!opts.preview; gate.onResolve = opts.onResolve; }
-    if (!gate.open) return null;
-    if (gate.node) return gate.node;
-    const dry = !!opts.preview;
-    const done = () => { gate.open = false; gate.node = null; if (opts.onResolve) opts.onResolve(); };
-    const notNow = el('button', { class: 'fb-btn', type: 'button', text: 'Not now', onclick: () => { if (!dry) { const s = load(); s.asked = true; save(s); declined(); } done(); } });
-    const body = el('div');
-    const hint = el('p', { class: 'fb-hint', text: 'Just want your answer? Click "Not now".' });
-    body.append(reviewForm('all', () => { hint.remove(); put(body, el('p', { class: 'fb-ok', text: 'Thank you! Your review is now on the site.' })); setTimeout(done, 1200); }, notNow, dry, true));
-    gate.node = el('section', { class: 'sheet stack fb-inline', 'aria-label': 'Leave a review' },
-      el('h3', { text: 'Enjoying the revision hub? Leave a review.' }),
-      body, hint);
-    return gate.node;
-  }
-  /* ---------- a reminder at most once a calendar day, for someone who has not published a review ---------- */
-  // Eligible: no review from this device and, logged in, none from the account (metadata rh_reviewed). The day it last showed is kept in fb-v1 (nudge) and,
-  // logged in, in the account (rh_nudged), so a second device does not ask again the same day. Closing it (Not now, Escape) only ends today's: it comes back
-  // tomorrow until a review is published. It waits until nothing else is asking or running (cookie choice made, no dialog, no quiz or exam on screen).
-  // On the hub the card sits over the Review & Contact button, the button it asks about: centred on it with its bottom edge on the button's bottom edge, exactly as wide as the
-  // button, so Updates and Cookies stay uncovered. It moves up or sideways only as far as needed to stay off the other controls (Enter course, the carousel,
-  // Updates, Cookies, the top bars) while still covering part of the button. With no such spot it stays on the button. Elsewhere (the course pages) the CSS places it.
-  function fit(box) {
-    box.classList.remove('fit', 'span'); ['left', 'top', 'width', 'height'].forEach(p => box.style.removeProperty(p));
-    const vis = e => e && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden';
-    const down = document.getElementById('down'); if (!vis(down)) return;
-    const others = ['enterBtn', 'notifyBubble', 'backMain'].map(i => document.getElementById(i)).concat([...document.querySelectorAll('.stage>.dock, .cc, .topdock, .hubbar')]).filter(vis);
-    const d = down.getBoundingClientRect(), W = innerWidth, H = innerHeight, g = 16, M = 4;
-    const w = d.width;   // exactly as wide as the button
-    box.style.width = w + 'px';
-    // PC: the carousel's dock sits right above the button, as wide and with the same edges: the card covers both, from the dock's top to the button's bottom
-    const dock = document.querySelector('.stage>.dock'), k = vis(dock) && dock.getBoundingClientRect();
-    if (W > 700 && k && Math.abs(k.left - d.left) < 2 && Math.abs(k.right - d.right) < 2 && k.bottom <= d.top && d.top - k.bottom <= 120) {   // not on a tall tablet, where the two are far apart
-      box.classList.add('fit', 'span'); box.style.left = d.left + 'px'; box.style.top = k.top + 'px'; box.style.height = (d.bottom - k.top) + 'px'; return;
-    }
-    const h = box.getBoundingClientRect().height, rs = others.map(e => e.getBoundingClientRect());
-    const hit = r => rs.some(o => r.left < o.right + M && r.right > o.left - M && r.top < o.bottom + M && r.bottom > o.top - M);
-    const put = (x, bottom) => { box.classList.add('fit'); box.style.left = x + 'px'; box.style.top = Math.round(bottom - h) + 'px'; };
-    const centre = d.left, bottom0 = Math.min(d.bottom, H - 8);
-    for (const x of [centre, W - g - w, g]) {
-      if (x + w < d.left + 24 || x > d.right - 24) continue;   // it must still cover the button
-      for (let bottom = bottom0; bottom >= d.top + 8; bottom -= 4) if (!hit({ left: x, right: x + w, top: bottom - h, bottom })) return put(x, bottom);
-    }
-    put(centre, bottom0);
-  }
-  function nudge() {
-    if (/[?&]preview/.test(location.search)) return;
-    let tries = 0;
-    const calm = () => !document.querySelector('.fb-ask, .fb-ov, .push-ask, .exam-timer, .rh-timer, .mq-foot') && !gate.open && document.visibilityState === 'visible'
-      && (document.querySelector('.cc') || {}).dataset?.view === 'dot' && (MODE !== 'hub' || document.documentElement.dataset.view === 'hub');
-    const later = () => { if (++tries < 40) setTimeout(attempt, 15000); };
-    async function attempt() {
-      if (!calm()) return later();
-      const today = dayKey(); let s = load();
-      if (reviewedAny(s) || s.nudge === today) return;
-      if (window.RH && RH.auth && RH.auth.user && RH.auth.user()) {
-        const a = await RH.auth.reviewState();
-        s = load();
-        if (a && a.reviewed) { s.reviewed = s.reviewed || {}; s.reviewed.all = true; save(s); return; }
-        if (a && a.nudged === today) { s.nudge = today; save(s); return; }
-        if (!calm() || s.nudge === today) return later();
-      }
-      s.nudge = today; save(s);
-      if (window.RH && RH.auth && RH.auth.user && RH.auth.user() && RH.auth.markNudged) RH.auth.markNudged(today).catch(() => {});
-      const close = () => { if (box.isConnected) box.remove(); };
-      // not a modal: nothing is dimmed or blocked, focus stays where it was, and it only closes by its own buttons (or Escape while it holds focus)
-      const box = el('div', { class: 'fb-ask fb-nudge lg', role: 'region', 'aria-label': "Haven't published a review yet?" },
-        el('p', { text: "Haven't published a review yet?" }),
-        el('div', { class: 'fb-row' },
-          el('button', { class: 'fb-btn main', type: 'button', text: 'Leave a review', onclick: () => { close(); dialog('all'); } }),
-          el('button', { class: 'fb-btn', type: 'button', text: 'Not now', onclick: () => { declined(); close(); } })));
-      box.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-      document.body.append(box);
-      if (MODE === 'hub') {   // the hub lays its buttons out on resize, and moves them in: follow the button's real box
-        const again = () => { if (box.isConnected) fit(box); else { ro.disconnect(); removeEventListener('resize', later); } };
-        const later = () => { again(); setTimeout(again, 400); };
-        const ro = new ResizeObserver(again), down = document.getElementById('down');
-        fit(box); addEventListener('resize', later); if (down) ro.observe(down);
-      }
-    }
-    setTimeout(attempt, 12000);
-  }
-  if (window.RH) window.RH.review = { box: inlineBox, pending: () => gate.open };
 
-  if (MODE === 'hub') hub(); else strip();
-  if (MODE !== 'hub') askOnce();
+  /* ---------- the hub: the line over Review & Contact, and the link to share ---------- */
+  const SHOW_COUNT = 5;
+  function home() {
+    const row = document.getElementById('homeRev'); if (!row) return;
+    const draw = () => {
+      const s = DATA && DATA.stats && DATA.stats.all, n = s ? s.n : 0;
+      // one thin pill, one button: the review dialog, or the list once this visitor has left one. The number of reviews shows from five on
+      const bits = [n ? el('span', { class: 'hr-n' }, el('span', { class: 'hr-s', 'aria-hidden': 'true', text: '★' }), el('b', { 'data-noi18n': '', text: num(s.avg) + '/5' })) : null,
+        n >= SHOW_COUNT ? el('span', { text: `${n} reviews` }) : null, reviewed() ? null : el('span', { class: 'hr-go', text: 'Leave a review (10 s)' })].filter(Boolean);
+      const dot = () => el('i', { 'aria-hidden': 'true', text: '·' });
+      put(row, bits.length ? el('button', { type: 'button', onclick: () => (reviewed() ? document.getElementById('down').click() : dialog()) }, ...bits.flatMap((b, i) => (i ? [dot(), b] : [b]))) : null);
+      row.hidden = !DATA || !row.children.length;
+    };
+    subs.push(draw);
+    // revision-hub.fr/#review or /?review=1 opens the dialog straight away; the address is put back, so a reload does not open it again
+    const link = () => {
+      const q = new URLSearchParams(location.search), on = location.hash === '#review' || q.get('review') === '1'; if (!on) return;
+      q.delete('review'); const rest = q.toString();
+      history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + (location.hash === '#review' ? '' : location.hash)); dialog();
+    };
+    addEventListener('hashchange', () => setTimeout(link, 0)); link();
+  }
+
+  if (MODE === 'hub') { hub(); home(); } else moments();
   addEventListener('rh:auth', () => { fetchReviews(); checkAccount(); });   // logging in or out changes what the list shows
   fetchReviews();
   checkAccount();
-  nudge();
+})();
+</script>
+<style data-dock>
+/* The study dock (December 2026). Bottom right. On a phone the open bar takes Ask AI in, one glass for all of it; from 768 px Ask AI is always a pill
+   of its own, always in the left corner, the bar in the right one. Folded, it is a circle like the toolbox; its words come with the bar's. Tokens only; nothing moves at rest. The layers follow the site's own order: the bar (45) over the header (20), the
+   panels (62) over the cookie surface (60), the dialogs (66) over all. */
+html.dk-on{--dk-h:48px;--z-dock:45;--z-dock-panel:62;--z-modal:66;--dk-b:max(16px,env(safe-area-inset-bottom,0px));--dk-clear:calc(var(--dk-b) + var(--dk-h) + var(--sp-3));
+  --dk-g:max(16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));scroll-padding-bottom:104px;--dk-glass:color-mix(in oklab,var(--room) 78%,transparent)}
+@media (min-width:768px){html.dk-on{--dk-b:max(20px,env(safe-area-inset-bottom,0px));--dk-g:max(20px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}}
+/* the bar keeps its open width; folding only slides the glass (dk-glass) to the right inside a clip, and slides what it holds back by as much. The clip's round
+   right end and the glass's round left end make the pill at every moment. Its shadow and its right rim are drawn apart, since the clip would cut them */
+.dk{position:fixed;right:var(--dk-g);bottom:var(--dk-b);z-index:var(--z-dock);height:var(--dk-h);width:var(--dk-w,var(--dk-h));color:var(--ink);isolation:isolate;pointer-events:none}
+.dk-clip{position:absolute;inset:0;overflow:hidden;border-radius:calc(var(--dk-h) / 2)}
+.dk-clip{--rim:inset 0 var(--bw) 0 var(--edge),inset 0 -1px 1px color-mix(in oklab,var(--edge) 35%,transparent),inset 0 0 0 1px var(--hair)}
+.dk-glass{position:absolute;inset:0 -4px 0 0;overflow:hidden;border-radius:calc(var(--dk-h) / 2) 0 0 calc(var(--dk-h) / 2);pointer-events:auto;background:var(--dk-glass);
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);transform:translate3d(var(--dk-d,0px),0,0)}
+/* the glass's edge: dk-rim draws it up to the right end's middle, dk-cap from there. Once each: drawn twice, the folded circle had a brighter half */
+.dk-rim{position:absolute;inset:0 calc(var(--dk-h) / 2) 0 0;overflow:hidden}
+.dk-rim i{position:absolute;inset:0 calc(-4px - var(--dk-h) / 2) 0 0;border-radius:calc(var(--dk-h) / 2) 0 0 calc(var(--dk-h) / 2);box-shadow:var(--rim);transform:translate3d(var(--dk-d,0px),0,0)}
+.dk-keep{position:absolute;right:4px;top:0;height:100%;transform:translate3d(calc(-1 * var(--dk-d,0px)),0,0)}
+.dk-open :is(.dk-glass,.dk-keep,.dk-rim i){transform:translate3d(0,0,0)}
+.dk-cap{position:absolute;top:0;right:0;width:calc(var(--dk-h) / 2 + 1px);height:100%;clip-path:inset(0 0 0 1px);box-shadow:var(--rim);border-radius:0 calc(var(--dk-h) / 2) calc(var(--dk-h) / 2) 0}
+.dk-sh{position:absolute;inset:0;border-radius:calc(var(--dk-h) / 2);box-shadow:var(--shadow-2);opacity:0}
+.dk-sh.one{left:auto;width:var(--dk-h);opacity:1}
+.dk-open .dk-sh{opacity:1}
+.dk-open .dk-sh.one{opacity:0}
+.dk button{position:relative;isolation:isolate;pointer-events:auto;box-sizing:border-box;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);height:var(--dk-h);min-width:44px;padding:0 var(--sp-3);border:0;background:none;color:inherit;
+  font:600 .92rem/1 var(--f-display);letter-spacing:-.01em;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* one drawing for the six icons and the toolbox: the same grid, the same stroke */
+.dk svg,html.rh.dk-on .ask-fab svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.dk .dk-t{position:absolute;top:0;right:0;width:var(--dk-h);padding:0;display:grid;place-items:center;border-radius:50%}
+.dk-t>*{grid-area:1/1}
+.dk-t .shut{opacity:0}
+.dk-open .dk-t .shut{opacity:1}
+.dk-open .dk-t .tools,.dk-run .dk-t .tools{opacity:0}
+.dk-in{box-sizing:border-box;display:flex;justify-content:space-evenly;width:max-content;height:100%;margin-right:var(--dk-h);visibility:hidden}
+.dk-in>*{opacity:0}
+.dk-open .dk-in{visibility:visible}
+.dk-open .dk-in>*{opacity:1}
+@media (min-width:768px){.dk-in{gap:2px;padding-left:4px}}
+/* the light under the mouse and under an open tool: 40 px high, 4 px inside the glass all round, a full circle where the button is an icon */
+.dk button::before,html.rh.dk-on .ask-fab::after{content:"";position:absolute;top:50%;left:50%;width:100%;height:40px;box-sizing:border-box;translate:-50% -50%;z-index:-1;border-radius:var(--r-pill);background:var(--glass-hi);opacity:0;pointer-events:none}
+.dk .dk-t::before{width:40px}
+@media (max-width:899.98px){.dk button::before{width:40px}}   /* where the tools are icons without words */
+@media (max-width:767.98px){html.rh.dk-on .ask-fab.dk-open::after{width:40px}}
+/* folded, the light of the mouse fills the circle up to its rim: 4 px inside, it read as a second ring */
+.dk:not(.dk-open) .dk-t::before,html.rh.dk-on .ask-fab:not(.dk-open)::after{width:calc(var(--dk-h) - 2px);height:calc(var(--dk-h) - 2px)}
+@media (hover:hover){.dk button:hover::before,html.rh.dk-on .ask-fab:hover::after{opacity:1}}
+@media (hover:none){html.rh.dk-on .ask-fab:hover{transform:none}}   /* a touch leaves no hover behind */
+.dk-in>[aria-expanded="true"]::before,html.rh.dk-on .ask-fab[hidden]::after{opacity:1;background:color-mix(in oklab,var(--accent) 24%,transparent)}
+@media (min-width:768px){html.rh.dk-on .ask-fab.dk-open::after{width:calc(100% - 8px)}}
+.dk button:focus-visible{outline:2.5px solid var(--ink);outline-offset:-5px;border-radius:var(--r-pill)}
+.dk-i{position:relative;display:grid;place-items:center;width:32px;height:32px}
+.dk-i>*{grid-area:1/1}
+/* the microphone is on */
+.dk-n{position:absolute;top:2px;right:2px;width:8px;height:8px;border-radius:50%;background:var(--sa-red);box-shadow:0 0 0 2px var(--room)}
+.dk-n[hidden]{display:none}
+/* the running Pomodoro, in the bar and in the folded button: the exam timer's circle. The same width as an icon */
+.dk-ring{position:relative;display:grid;place-items:center;width:32px;height:32px;opacity:0}
+.dk .dk-t .dk-ring{width:var(--dk-h);height:var(--dk-h)}
+.dk .dk-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);stroke-width:4}
+.dk .dk-t .dk-ring svg{stroke-width:3}
+.dk-ring .bg{stroke:var(--hair)}
+.dk-ring .fg{stroke:var(--accent)}
+.dk-brk :is(.dk-ring,.pm-ring) .fg{stroke:var(--good,#2f9e63)}
+.dk-held .dk-ring{filter:grayscale(1)}
+.dk-ring b{font:600 .8rem/1 var(--f-display);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.dk-run .dk-ring{opacity:1}
+.dk-run .dk-i:has(.dk-ring)>svg,.dk-open .dk-t .dk-ring{opacity:0}
+@media (max-width:899.98px){.dk-in .dk-l{display:none}.dk .dk-in>*{padding:0}}   /* on a small tablet too: the words would take most of the screen */
+/* Ask AI: one button. Its glass is a layer of its own (ask-skin). On a phone it is a part of the bar, and that layer goes as the bar opens:
+   nothing round is left but the light of an open panel */
+html.rh.dk-on .ask-fab{--bar-h:var(--dk-h);box-sizing:border-box;height:var(--dk-h);min-height:0;z-index:calc(var(--z-dock) + 1);left:var(--dk-g);right:auto;bottom:var(--dk-b);
+  width:var(--dk-h);padding:0 calc((var(--dk-h) - 18px) / 2);justify-content:flex-start;gap:var(--sp-2);white-space:nowrap;background:none;box-shadow:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.rh.dk-on .ask-fab::before{content:none}   /* the glass is the toolbox's own (ask-skin): no rim of its own */
+html.rh.dk-on .ask-fab .ask-lbl{opacity:0;visibility:hidden}
+@media (max-width:899.98px){html.rh.dk-on .ask-fab .ask-lbl{display:none}}
+@media (min-width:900px){html.rh.dk-on .ask-fab.dk-open{width:var(--dk-f)}html.rh.dk-on .ask-fab.dk-open .ask-lbl{opacity:1;visibility:visible}}
+html.rh.dk-on .ask-fab[hidden]{display:inline-flex}   /* it stays under its open panel: a second press closes it */
+.ask-skin{position:absolute;top:0;left:0;bottom:0;width:var(--dk-f,100%);z-index:-2;pointer-events:none;--as-d:calc(var(--dk-h) - var(--dk-f,var(--dk-h)))}
+/* the bar's own way, mirrored: the skin keeps its open width, and the glass slides to the left inside a clip. No width moves */
+.as-clip{position:absolute;inset:0;overflow:hidden;border-radius:calc(var(--dk-h) / 2);--rim:inset 0 var(--bw) 0 var(--edge),inset 0 -1px 1px color-mix(in oklab,var(--edge) 35%,transparent),inset 0 0 0 1px var(--hair)}
+.as-glass{position:absolute;inset:0 0 0 -4px;border-radius:0 calc(var(--dk-h) / 2) calc(var(--dk-h) / 2) 0;background:var(--dk-glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);transform:translate3d(var(--as-d),0,0)}
+.as-rim{position:absolute;inset:0 0 0 calc(var(--dk-h) / 2);overflow:hidden}
+.as-rim i{position:absolute;inset:0 0 0 calc(-4px - var(--dk-h) / 2);border-radius:0 calc(var(--dk-h) / 2) calc(var(--dk-h) / 2) 0;box-shadow:var(--rim);transform:translate3d(var(--as-d),0,0)}
+.ask-fab.dk-open :is(.as-glass,.as-rim i){transform:translate3d(0,0,0)}
+.as-cap{position:absolute;top:0;left:0;width:calc(var(--dk-h) / 2 + 1px);height:100%;clip-path:inset(0 1px 0 0);box-shadow:var(--rim);border-radius:calc(var(--dk-h) / 2) 0 0 calc(var(--dk-h) / 2)}
+.ask-skin .dk-sh.one{left:0;right:auto}
+/* a phone: the button is in the bar (dock.js), at its left end. Folded, one layer of the toolbox's own glass; open, no surface at all, the bar's glass is under it.
+   It never lifts or shrinks: the bar's other icons do not */
+@media (max-width:767.98px){
+  html.rh.dk-on .dk .ask-fab,html.rh.dk-on .dk .ask-fab:is(:hover,:active){position:absolute;inset:0 auto auto 0;margin:0;transform:none;background:none;box-shadow:none}
+  .ask-skin{width:100%;border-radius:50%;background:var(--dk-glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+    box-shadow:inset 0 var(--bw) 0 var(--edge),inset 0 -1px 1px color-mix(in oklab,var(--edge) 35%,transparent),inset 0 0 0 1px var(--hair),var(--shadow-2)}
+  .ask-skin>*{display:none}
+  .dk-open .ask-skin{opacity:0;visibility:hidden}
+  html.rh.dk-on .ask-fab.dk-open:focus-visible{outline-offset:-5px}
+  .dk .dk-in>*{flex:1 1 0}
+  .dk-open .dk-in>:not([aria-expanded="true"])::before,.dk.dk-open .dk-t::before,html.rh.dk-on .ask-fab.dk-open:not([hidden])::after{background:color-mix(in oklab,var(--ink) 9%,transparent)}   /* a soft tint, the same for the six: the Day glass's own light was a white disc on the bar */
+}
+
+/* the movement, 260 ms, on transform and opacity alone. Opening: the icons come in from the right as the glass reaches them. Folding: they are gone in 90 ms */
+html.dk-on{--dk-t:.26s;--dk-e:cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:no-preference){
+  .dk-glass,.dk-keep,.dk-rim i{transition:transform var(--dk-t) var(--dk-e)}
+  .dk-sh{transition:opacity var(--dk-t) var(--dk-e)}
+  .dk-in{transition:visibility 0s .09s}
+  .dk-open .dk-in{transition:none}
+  .dk-in>*{transform:translate3d(6px,0,0);transition:opacity .09s ease-out,transform 0s .09s}
+  .dk-open .dk-in>*{transform:none;transition:opacity .15s ease-out var(--d,40ms),transform .2s var(--dk-e) var(--d,40ms)}
+  .dk-in>:nth-child(3){--d:58ms}.dk-in>:nth-child(2){--d:76ms}.dk-in>:nth-child(1){--d:94ms}
+  .dk-t>*{transition:opacity .06s ease-out}
+  .dk-t>:is(.tools,.dk-ring),.dk-open .dk-t>.shut{transition:opacity .12s ease-out .06s}
+  .dk-open .dk-t>:is(.tools,.dk-ring){transition:opacity .06s ease-out}
+  .dk button::before,html.rh.dk-on .ask-fab::after{transition:opacity var(--dur-1) var(--ease)}
+  .as-glass,.as-rim i{transition:transform var(--dk-t) var(--dk-e)}
+  html.rh.dk-on .ask-fab{transition:transform var(--dur-3) var(--soft-spring)}
+  html.rh.dk-on .ask-fab .ask-lbl{transition:opacity .09s ease-out,visibility 0s .09s}
+  html.rh.dk-on .ask-fab.dk-open .ask-lbl{transition:opacity .15s ease-out .1s}
+  .dk-mov :is(.dk-glass,.dk-keep,.dk-rim i,.dk-in>*){will-change:transform,opacity}
+}
+@media (prefers-reduced-motion:no-preference) and (max-width:767.98px){
+  .ask-skin{transition:opacity .15s ease-out}
+  .dk-open .ask-skin{transition:opacity .06s linear,visibility 0s .06s}   /* gone before the bar's glass is under it: never two circles */
+}
+@media (prefers-reduced-motion:reduce){.dk-in>*,.dk-t>*,.dk-sh,.ask-skin,.dk-cover{transition:opacity .1s linear}html.rh.dk-on .ask-fab{transition:none}}
+html.dk-still :is(.dk *,.ask-fab,.ask-fab .ask-lbl,.ask-skin,.ask-skin *){transition:none!important}
+
+/* the panels: above the bar, half the screen at most on a phone, the course stays readable behind */
+.dk-sheet{position:fixed;inset:0;z-index:calc(var(--z-dock) - 1);display:none}   /* over the course and its header, under the bar */
+.dk-pan .dk-sheet{display:block}
+.dk-pop,html.rh.dk-on .ask-panel{position:fixed;z-index:var(--z-dock-panel);box-sizing:border-box;bottom:max(var(--dk-clear),calc(var(--dk-kb,0px) + var(--sp-2)));border-radius:var(--r-xl);color:var(--ink);contain:layout style;
+  background:color-mix(in oklab,var(--room) 92%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);
+  box-shadow:inset 0 1px 0 var(--edge),0 0 0 1px color-mix(in oklab,var(--ink) 18%,transparent),0 16px 40px rgba(0,0,0,.5)}
+html.dk-on[data-mood="day"] :is(.dk-pop,.ask-panel){box-shadow:0 0 0 1px color-mix(in oklab,var(--ink) 20%,transparent),0 16px 40px rgba(0,0,0,.14),0 2px 8px rgba(0,0,0,.06)}
+.dk-pop{right:var(--dk-g);width:min(340px,calc(100vw - 32px));max-height:min(520px,calc(100dvh - var(--dk-clear) - 96px));overflow:auto;overscroll-behavior:contain;padding:var(--sp-4);display:grid;gap:var(--sp-3);align-content:start}
+.dk-pop:focus{outline:none}
+.dk-pop[hidden]{display:none}
+html.rh.dk-on .ask-panel{inset:auto auto max(var(--dk-clear),calc(var(--dk-kb,0px) + var(--sp-2))) var(--dk-g);transform-origin:left bottom;width:min(400px,calc(100vw - 32px));height:min(520px,calc(100dvh - var(--dk-clear) - 96px));padding:0}
+html.rh.dk-on .ask-panel.big{width:min(680px,calc(100vw - 32px));height:calc(100dvh - var(--dk-clear) - 16px)}
+.dk-hd{display:flex;align-items:center;gap:var(--sp-2);touch-action:none}
+.dk-hd b{flex:1;font:600 1.02rem/1.25 var(--f-display);letter-spacing:-.02em}
+.dk-x,.ask-big{position:relative;box-sizing:border-box;width:34px;height:34px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:50%;cursor:pointer;color:var(--ink);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge),0 0 0 1px var(--hair)}
+.dk-x::after,.ask-big::after{content:"";position:absolute;inset:-5px}
+:is(.dk-x,.ask-big) svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ask-panel .ask-big .less,.ask-panel.big .ask-big .more{display:none}
+.ask-panel.big .ask-big .less{display:block}
+.dk-pop :is(button,input):focus-visible,.ask-big:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
+@media (max-width:767.98px){
+  .dk-pop{width:auto;left:var(--dk-g);max-height:min(50dvh,var(--dk-vv,50dvh))}
+  html.rh.dk-on .ask-panel{right:var(--dk-g);width:auto;height:min(48dvh,360px,var(--dk-vv,48dvh))}   /* as high as the calculator */
+  html.rh.dk-on .ask-panel.big{width:auto;height:min(calc(100dvh - var(--dk-clear) - 16px),var(--dk-vv,100dvh))}
+  html.dk-on.ask-lock,html.dk-on.ask-lock body{overflow:visible}   /* the course still scrolls behind the panel */
+  html.dk-on .ask-head{position:relative;padding:18px var(--sp-3) var(--sp-2) var(--sp-4);touch-action:none;align-items:center}
+  html.dk-on .ask-log{padding:var(--sp-3) var(--sp-4)}
+  html.dk-on .ask-form{padding:var(--sp-2) var(--sp-3)}
+  .dk-pop{padding-top:18px}
+  .dk-pop::before,html.dk-on .ask-head::before{content:"";position:absolute;top:7px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:color-mix(in oklab,var(--ink) 26%,transparent)}   /* swipe down to close */
+}
+
+html.dk-on .ask-head{align-items:center;padding:var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4);gap:var(--sp-2)}
+html.dk-on .ask-ttl{gap:2px}
+html.dk-on .ask-ttl :is(b,span){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.dk-on .ask-ttl span{font-size:.75rem}
+html.dk-on .ask-foot{justify-content:center;padding:0 var(--sp-3) var(--sp-2)}
+html.dk-on .ask-foot span{font-size:.72rem;white-space:nowrap}
+html.dk-on .ask-msg:has(.ask-intro){padding:var(--sp-2) var(--sp-3)}
+html.dk-on .ask-log{gap:var(--sp-2)}
+@media (max-width:767.98px){html.dk-on .ask-chips button{font-size:.8rem;padding:var(--sp-2) var(--sp-3)}html.dk-on .ask-intro{font-size:.82rem}}
+html.rh.dk-on :is(.ask-send,.ask-msg.user){color:var(--dk-on,#fff)}
+html.rh.dk-on .ask-new{position:relative;box-sizing:border-box;width:34px;height:34px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:0}
+html.rh.dk-on .ask-new::after{content:"";position:absolute;inset:-5px}
+.dk-on .ask-new svg{position:absolute;inset:9px;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+
+/* Pomodoro */
+.pm-now{display:flex;align-items:center;gap:var(--sp-4)}
+.pm-ring{position:relative;flex:none;width:112px;height:112px;display:grid;place-items:center}
+.pm-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke-width:6}
+.pm-ring .bg{stroke:color-mix(in oklab,var(--ink) 13%,transparent)}
+.pm-ring .fg{stroke:var(--accent);stroke-linecap:round}
+.pm-ring b{font:600 1.5rem/1 var(--f-display);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.pm-side{flex:1;min-width:0;display:grid;gap:var(--sp-2)}
+.pm-side p{margin:0;font-size:.9rem;line-height:1.4;color:var(--muted)}
+.pm-row{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.dk-b{box-sizing:border-box;min-height:44px;flex:1 1 auto;padding:0 var(--sp-3);border:0;border-radius:var(--r-pill);cursor:pointer;color:var(--ink);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge),0 0 0 1px var(--hair);font:600 .92rem/1 var(--f-display)}
+.dk-b[hidden]{display:none}
+.dk-b:hover{background:var(--glass-hi)}
+.dk-b.main{background:var(--accent-fill);color:var(--dk-on,#fff);box-shadow:none}
+.pm-pre{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-1);padding:var(--sp-1);border-radius:var(--r-pill);background:color-mix(in oklab,var(--ink) 7%,transparent)}
+.pm-pre button{min-height:40px;padding:0 var(--sp-1);border:0;border-radius:var(--r-pill);background:none;color:var(--ink);cursor:pointer;font:600 .9rem/1 var(--f-display);font-variant-numeric:tabular-nums}
+.pm-pre button[aria-checked="true"]{background:var(--ink);color:var(--room)}
+.pm-own{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)}
+.pm-own[hidden]{display:none}
+.pm-own label{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);font-size:.9rem;color:var(--muted)}
+.pm-own input{box-sizing:border-box;width:60px;min-height:44px;border:0;border-radius:var(--r-md);box-shadow:inset 0 0 0 1px var(--hair);background:var(--solid);color:var(--ink);font:600 1rem var(--f-display);text-align:center;font-variant-numeric:tabular-nums}
+.pm-snd{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);font-size:.9rem}
+
+@media (max-width:389px){.pm-own label{flex-direction:column;align-items:stretch;gap:var(--sp-1)}.pm-own input{width:100%}.pm-now{gap:var(--sp-3)}.pm-ring{width:96px;height:96px}.pm-ring b{font-size:1.3rem}.pm-row .dk-b{padding:0 var(--sp-2);font-size:.88rem}}
+
+/* Say it All */
+html.dk-on{--sa-red:#e5484d;--sa-good:#3fbf83;--sa-miss:#e8a33a}
+html.dk-on[data-mood="day"]{--sa-red:#c8353b;--sa-good:#1f8a57;--sa-miss:#b87310}
+.dk-pop.say{display:flex;flex-direction:column;overflow:hidden;height:min(360px,calc(100dvh - var(--dk-clear) - 96px))}
+.dk-pop.say[hidden]{display:none}
+.dk-pop.say .dk-hd{flex-wrap:wrap;row-gap:2px}
+.sa-sub{flex:0 0 100%;min-width:0;display:flex;align-items:baseline;gap:var(--sp-3)}
+.sa-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.75rem;color:var(--muted)}
+.sa-hide{position:relative;flex:none;height:34px;padding:0 var(--sp-3);border:0;border-radius:var(--r-pill);cursor:pointer;color:var(--ink);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge),0 0 0 1px var(--hair);font:600 .8rem/1 var(--f-display);white-space:nowrap}
+.sa-hide[hidden]{display:none}
+.sa-hide::after{content:"";position:absolute;inset:-5px 0}
+.sa-hide.on{background:var(--ink);color:var(--room);box-shadow:none}
+.sa-v{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.sa-v[hidden]{display:none}
+.sa-v textarea{flex:1;min-height:56px;box-sizing:border-box;width:100%;resize:none;padding:var(--sp-3);border:0;border-radius:var(--r-md);box-shadow:inset 0 0 0 1px var(--hair);background:var(--solid);color:var(--ink);font:400 16px/1.45 var(--f-body);overscroll-behavior:contain}
+.sa-v textarea::placeholder{color:var(--muted);opacity:1}
+html.rh .sa-v textarea:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--accent)}
+.sa-r{flex:none;display:flex;align-items:center;gap:10px}
+.sa-r .dk-b{flex:none;padding:0 var(--sp-4)}
+.sa-left{flex:none;font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.sa-mid{flex:1;min-width:0;font-size:.75rem;line-height:1.3;color:var(--muted);font-variant-numeric:tabular-nums}
+.sa-mic.on+.sa-mid{font-size:.92rem;font-weight:600;color:var(--ink)}
+.sa-tip{flex:none;margin:0;font-size:.75rem;line-height:1.35;color:var(--muted)}
+.sa-tip:empty{margin-top:calc(-1 * var(--sp-2))}
+.sa-tip.bad{color:var(--sa-red)}
+.sa-mic{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2)}
+.sa-mic[hidden]{display:none}
+.sa-mic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.sa-mic i{display:none;width:10px;height:10px;margin:4px;border-radius:50%;background:var(--sa-red)}
+.sa-mic.on svg{display:none}
+.sa-mic.on i{display:block}
+.sa-mic.on{box-shadow:inset 0 0 0 1.5px var(--sa-red)}
+.dk-b:disabled{opacity:.45;cursor:default}
+.sa-wait{align-items:center;justify-content:center;text-align:center;gap:var(--sp-3)}
+.sa-wait p{margin:0}
+.sa-wait .dk-b{flex:none;padding:0 var(--sp-5,24px)}
+.sa-spin{width:32px;height:32px;border-radius:50%;box-sizing:border-box;border:3px solid color-mix(in oklab,var(--ink) 14%,transparent);border-top-color:var(--accent)}
+/* the marks: read in five seconds, the score first */
+.sa-done:focus{outline:none}
+.sa-list{padding-bottom:var(--sp-3);flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;margin-inline:calc(-1 * var(--sp-1));padding-inline:var(--sp-1);scrollbar-width:thin}
+.sa-list.more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(to bottom,#000 calc(100% - 18px),transparent 100%)}
+.sa-s{display:flex;align-items:center;gap:var(--sp-3)}
+.sa-s b{flex:none;font:700 1.9rem/1 var(--f-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sa-s p{margin:0;font-size:.88rem;line-height:1.35}
+.sa-p{margin-top:var(--sp-3)}
+.sa-p h3{display:flex;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-1);font:600 .9rem/1.3 var(--f-display);letter-spacing:-.01em}
+.sa-p h3::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.sa-p.good{--c:var(--sa-good)}.sa-p.miss{--c:var(--sa-miss)}.sa-p.fix{--c:var(--sa-red)}
+.sa-p ul{margin:0;padding:0 0 0 17px;list-style:none;display:grid;gap:3px}
+.sa-p :is(li,p){margin:0;font-size:.85rem;line-height:1.4;overflow-wrap:anywhere}
+.sa-p p{padding-left:17px;color:var(--muted)}
+.sa-ai{margin:var(--sp-3) 0 var(--sp-2);font-size:.72rem;color:var(--muted)}
+.sa-act .dk-b{flex:1 1 0;padding:0 var(--sp-2);white-space:nowrap}
+@media (max-width:767.98px){.dk-pop.say{height:min(50dvh,340px,var(--dk-vv,50dvh));gap:var(--sp-2)}}
+/* the course, hidden while it is told: a layer of frost laid over the page, its blur always the same, only its opacity changing (blurring the page itself drew all of it again at each frame) */
+.dk-cover{position:fixed;inset:0;z-index:10;visibility:hidden;opacity:0;pointer-events:none;background:color-mix(in oklab,var(--room) 58%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.dk-cover.on{visibility:visible;opacity:1}
+#app.dk-veil{user-select:none}
+@media (prefers-reduced-motion:no-preference){
+  .dk-cover{transition:opacity var(--dk-t) var(--dk-e),visibility 0s var(--dk-t)}
+  .dk-cover.on{transition:opacity var(--dk-t) var(--dk-e)}
+  .dk-n:not([hidden]),.sa-mic.on i{animation:sa-pulse 1.2s ease-in-out infinite}   /* only while the microphone is on */
+  .sa-wait:not([hidden]) .sa-spin{animation:sa-turn .9s linear infinite}
+}
+@keyframes sa-pulse{50%{opacity:.35}}
+@keyframes sa-turn{to{transform:rotate(360deg)}}
+
+/* calculator */
+.dc-scr{display:grid;gap:2px;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-md);background:var(--solid);box-shadow:inset 0 0 0 1px var(--hair);font-variant-numeric:tabular-nums;text-align:right}
+.dc-scr input{width:100%;box-sizing:border-box;border:0;padding:0;background:none;color:var(--muted);font:400 16px/1.3 var(--f-display);text-align:right;outline:none}
+html.rh .dc-scr input:focus-visible{outline:none}   /* the whole screen shows the ring */
+.dc-scr:focus-within{box-shadow:inset 0 0 0 2px var(--accent)}
+.dc-scr output{font:600 1.55rem/1.15 var(--f-display);overflow-wrap:anywhere}
+.dc-keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.dc-keys button{min-height:44px;padding:0;border:0;border-radius:var(--r-md);background:var(--glass);color:var(--ink);box-shadow:inset 0 1px 0 var(--edge),0 0 0 1px var(--hair);font:600 1.08rem/1 var(--f-display);cursor:pointer;touch-action:manipulation}
+.dc-keys button:hover{background:var(--glass-hi)}
+.dc-keys .op{background:color-mix(in oklab,var(--ink) 9%,transparent)}
+.dc-keys .fx{font-size:.88rem;background:color-mix(in oklab,var(--accent) 16%,transparent)}
+.dc-keys .eq{background:var(--accent-fill);color:var(--dk-on,#fff);box-shadow:none}
+@media (prefers-reduced-motion:no-preference){.dc-keys button:active,.dk-b:active{transform:scale(.96)}}
+@media (max-width:767.98px){.dk-pop.calc{gap:var(--sp-2)}.dc-keys button{min-height:40px}}
+@media (max-width:767.98px) and (max-height:790px){.dc-keys button{min-height:36px}.dc-scr output{font-size:1.3rem}}
+
+/* Search: a low bar over the tools, as macOS's Find. The course stays in reach behind it */
+.dk-pop.dk-find{width:min(420px,calc(100vw - 32px));max-height:none;overflow:visible;padding:var(--sp-1);display:block;border-radius:calc(var(--dk-h) / 2 + var(--sp-1))}
+.dk-pop.dk-find[hidden]{display:none}
+html.rh:has(.cc[data-view="bar"]) .dk-pop.dk-find{bottom:max(calc(var(--dk-clear) + var(--cc-room,0px) - var(--sp-2)),calc(var(--dk-kb,0px) + 8px))}   /* a first visit: over the cookies' question, whose buttons stay free */
+.dk-pop.dk-find::before{content:none}
+.fi-row{display:flex;align-items:center;height:44px;padding-left:var(--sp-3)}
+.fi-row svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.fi-in{flex:1;min-width:0;height:44px;padding:0 var(--sp-2);border:0;background:none;color:var(--ink);font:500 16px/1.2 var(--f-body);text-overflow:ellipsis}
+.fi-in::placeholder{color:var(--muted);opacity:1}
+html.rh .dk-find .fi-in:focus-visible{outline:none}
+.dk-find:focus-within{outline:2px solid color-mix(in oklab,var(--accent) 70%,transparent);outline-offset:-2px}
+.fi-n{flex:none;padding:0 var(--sp-2);font:600 .85rem/1 var(--f-display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fi-n.no{color:var(--muted)}
+.fi-b{position:relative;flex:none;width:36px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:var(--r-pill);background:none;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.fi-b::after{content:"";position:absolute;inset:-2px 0}
+@media (hover:hover){.fi-b:hover:not(:disabled){background:var(--glass-hi)}}
+.fi-b:disabled{opacity:.35;cursor:default}
+.dk-find:not(.on) :is(.fi-n,.fi-b:not(.fi-x)){display:none}
+.fi-note{margin:0;padding:0 var(--sp-4) 6px calc(var(--sp-3) + 18px + var(--sp-2));min-height:1.3em;font-size:.75rem;line-height:1.3;color:var(--muted);font-variant-numeric:tabular-nums}
+.dk-find:not(.on) .fi-note{display:none}
+.fi-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+::highlight(rh-find){background-color:color-mix(in oklab,var(--accent,#0f9d6b) 30%,transparent)}
+::highlight(rh-find-on){background-color:var(--accent-fill,#0b7450);color:var(--dk-on,#fff)}
+.rh-fm{border-radius:2px;color:inherit;background:color-mix(in oklab,var(--accent) 30%,transparent)}
+.rh-fm.on{background:var(--accent-fill);color:var(--dk-on,#fff)}
+html.dk-finding .fb-ask{visibility:hidden}
+
+/* Cookies: opened from the page's foot (.rh-cook); the first-visit question and the settings open over the bar */
+html.rh.dk-on div.cc.lg{left:auto;right:var(--dk-g);bottom:var(--dk-clear)}
+html.rh.dk-on div.cc.lg[data-view="dot"]{opacity:0;visibility:hidden;pointer-events:none}
+html.rh.dk-on{--ck-w:min(560px,calc(100% - 32px));--ck-pw:min(420px,calc(100% - 32px))}
+
+/* the page's foot is level with the bar's row, between the two round buttons once it is folded; open, from 768 px, it moves to the middle of what the bar leaves, or over the bar where that is too narrow */
+html.dk-on{--ft:calc(var(--dk-g) + var(--dk-h) + var(--sp-1))}
+html.dk-on .rh-foot{padding-bottom:var(--dk-b)}
+@media (max-width:767.98px){html.rh.dk-on .rh-foot{--bar-h:var(--dk-h)}}   /* exactly the bar's height: the open bar covers it whole */
+@media (min-width:768px){
+  .rh-foot.dk-open:not(.dk-up){transform:translate3d(var(--dk-m,0),0,0)}
+  html.dk-on .rh-foot.dk-open.dk-up{padding-bottom:calc(var(--dk-b) + var(--dk-h) + var(--sp-2))}
+}
+@media (min-width:768px) and (prefers-reduced-motion:no-preference){html:not(.dk-still) .rh-foot{transition:transform var(--dk-t) var(--dk-e)}}
+@media (min-width:600.02px){html.rh.dk-on .rh-foot .rh-foot-links{width:23rem;max-width:100%;flex-wrap:nowrap}html.rh.dk-on .rh-foot .rh-foot-links .pill{width:auto;flex:1 1 auto}html.rh.dk-on .rh-foot .rh-copy{width:23rem}}
+@media (max-width:600px){
+  html.rh.dk-on .rh-foot{margin-inline:0;padding-inline:var(--ft);width:100%}
+  html.rh.dk-on .rh-foot .rh-foot-links{gap:var(--sp-1)}
+  html.rh.dk-on .rh-foot :is(.rh-foot-links .pill,.rh-copy){white-space:nowrap;font-size:clamp(9.5px,3.05vw,12px);letter-spacing:-.02em;padding-inline:4px}
+  html.rh.dk-on .rh-foot .rh-foot-links .pill{flex:1 1 auto}
+  html.rh.dk-on .rh-foot .pill svg{display:none}   /* three words between the two round buttons: no room for their icons */
+}
+/* the quiz's own foot and the review cards stand above the bar */
+html.rh.dk-on .mq-foot{bottom:var(--dk-clear);margin-inline:0;padding:0 4px 0 16px}
+html.dk-on .fb-ask{bottom:var(--dk-clear)}
+html.dk-pan .fb-ask{visibility:hidden}   /* a panel opens in the same corner: the card waits behind it */
+/* Overview: the toolbox stays folded. Its button looks as on the other tabs (not dimmed: asked) and answers no press */
+.dk .dk-t[aria-disabled="true"]{cursor:default}
+.dk .dk-t[aria-disabled="true"]::before{content:none}
+/* never in an exam, and never over Accounting's own calculator on a small screen */
+html.dk-on:has(.exam-timer,.rh-timer) :is(.dk,.dk-pop,.dk-sheet){display:none}
+@media (max-width:999px){html.dk-on body:has(.kcalc:not([hidden])) .dk{display:none}}
+html.dk-on.rh-leave .dk{opacity:0;transition:opacity .38s var(--ease)}
+@media print{.dk,.dk-pop{display:none!important}}
+</style>
+<script data-dock data-page="word">
+(() => {
+  /* Find in the course (December 2026), as macOS's Find bar: the dock opens it (dock.js), it searches the open course only. What is on screen is searched in
+     the page itself; the other chapters of Learn are drawn off the page, once, for their count. Past the last match, the next chapter that has one opens.
+     The words are painted by the CSS Custom Highlight API, which never touches the page; a browser without it gets <mark>s, taken out again in full. */
+  const root = document.documentElement, FR = root.lang === 'fr', PAGE = document.currentScript.dataset.page, APP_EL = document.getElementById('app');
+  if (!APP_EL) return;
+  const UNIT = { polsci: ['session', 'séance'], spanish: ['unit', 'unité'] }[PAGE] || ['chapter', 'chapitre'], many = n => (n === 1 ? UNIT[+FR] : UNIT[+FR] + 's');
+  const W = FR ? {
+    name: 'Rechercher', field: 'Chercher dans ce cours…', prev: 'Occurrence précédente', next: 'Occurrence suivante', close: 'Fermer la recherche',
+    here: `Tout est dans ${UNIT[0] === 'chapter' ? 'ce' : 'cette'} ${UNIT[1]}`, none: 'Rien dans ce cours', more: (n, c) => `${n} de plus dans ${c} ${c === 1 ? 'autre' : 'autres'} ${many(c)}`, there: (n, c) => `${n} dans ${c} ${many(c)}`, of: (i, n) => `${i} sur ${n}`,
+  } : {
+    name: 'Search', field: 'Find in course…', prev: 'Previous match', next: 'Next match', close: 'Close the search',
+    here: `All in this ${UNIT[0]}`, none: 'Nothing in this course', more: (n, c) => `${n} more in ${c} other ${many(c)}`, there: (n, c) => `${n} in ${c} ${many(c)}`, of: (i, n) => `${i} of ${n}`,
+  };
+  /* ---- reading the course ---- */
+  const KEY = PAGE === 'spanish' ? 'unit' : 'chap', all = () => (PAGE === 'spanish' ? UNITS : PAGE === 'word' || PAGE === 'excel' ? LEARN[APP] : CHAPTERS);
+  const openId = () => (all().find(c => c.id === S[KEY]) || all()[0]).id, inLearn = () => root.dataset.rhv === 'learn';
+  // what is not the course: buttons, fields, the chapter strip (its cards repeat the titles), Listen, each section's Ask AI, and what the student writes in
+  const SKIP = 'script,style,svg,button,select,input,textarea,[contenteditable],[aria-hidden="true"],.sr,.chapslide,.voice,.lask,.cs-go,.lnav', INLINE = /^(B|I|EM|STRONG|A|SUP|SUB|MARK|U|CODE|Q|ABBR|CITE)$/;
+  const near = new Map();
+  const plain = c => {   // no case, no accents; C₀ is found by C0, a curly apostrophe by a straight one
+    let f = near.get(c); if (f !== undefined) return f;
+    f = c === '’' || c === '‘' ? "'" : c === '−' || c === '–' ? '-' : c === 'œ' || c === 'Œ' ? 'oe' : c === 'æ' || c === 'Æ' ? 'ae' : c === '\u00ad' ? '' : c.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase();
+    near.set(c, f = /^\s+$/.test(f) ? ' ' : f); return f;
+  };
+  const fold = s => { let t = ''; const from = [], to = []; let k = 0; for (const c of s) { const f = plain(c); for (let i = 0; i < f.length; i++) { from.push(k); to.push(k + c.length); } t += f; k += c.length; } return { t, from, to }; };
+  // the text in runs: a word half in bold is one word, two paragraphs are never read as one
+  function runs(top) {
+    const out = []; let run = null, home = null;
+    const it = document.createTreeWalker(top, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, { acceptNode: n => (n.nodeType === 3 ? NodeFilter.FILTER_ACCEPT : n.matches(SKIP) ? NodeFilter.FILTER_REJECT : n.tagName === 'BR' ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP) });
+    for (let n; (n = it.nextNode());) {
+      if (n.nodeType !== 3) { run = null; continue; }
+      if (!n.data) continue;
+      let b = n.parentElement; while (b !== top && INLINE.test(b.tagName)) b = b.parentElement;
+      if (!run || b !== home) { home = b; out.push(run = { box: b, parts: [], s: '' }); }
+      run.parts.push([n, run.s.length]); run.s += n.data;
+    }
+    return out.map(r => Object.assign(r, fold(r.s)));
+  }
+  const each = (t, q, f) => { if (q) for (let k = t.indexOf(q); k >= 0; k = t.indexOf(q, k + q.length)) f(k); };
+  const off = new Map();   // id: the texts of a chapter that is not on screen
+  function read(id) {
+    let v = off.get(id); if (v) return v;
+    const was = S[KEY], voice = RH.voice && RH.voice.mount;
+    try {
+      S[KEY] = id; if (voice) RH.voice.mount = () => null;   // Listen's own mount() stops the chapter being listened to
+      const n = VIEWS.learn(); if (window.i18nWalk) i18nWalk(n);
+      v = runs(n).map(r => r.t);
+    } catch (e) { v = []; } finally { S[KEY] = was; if (voice) RH.voice.mount = voice; }
+    off.set(id, v); return v;
+  }
+  const count = id => { let n = 0; for (const t of read(id)) each(t, q, () => n++); return n; };
+  const others = () => all().map(c => c.id).filter(id => !(inLearn() && id === openId()));
+
+  /* ---- the bar ---- */
+  const el = (tag, props, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(props)) if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else if (k === 'text') n.textContent = v; else n.setAttribute(k, v === true ? '' : v); n.append(...kids); return n; };
+  const icon = d => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = d; return s; };
+  const field = el('input', { type: 'text', class: 'fi-in', placeholder: W.field, 'aria-label': W.field, autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'search', maxlength: '80' });
+  const num = el('span', { class: 'fi-n', 'aria-hidden': 'true' }), say = el('span', { class: 'fi-sr', role: 'status' }), note = el('p', { class: 'fi-note' });
+  const key = (label, d, f, cls) => el('button', { type: 'button', class: 'fi-b ' + (cls || ''), 'aria-label': label, title: label, onclick: f, onpointerdown: e => { if (document.activeElement === field) e.preventDefault(); } }, icon(d));   // the field keeps the keyboard
+  const prev = key(W.prev, '<path d="M6 14.500l6-6 6 6"/>', () => step(-1)), next = key(W.next, '<path d="M6 9.500l6 6 6-6"/>', () => step(1));
+  const x = key(W.close, '<path d="M6 6l12 12M18 6L6 18"/>', () => find.shut && find.shut(), 'fi-x');
+  const bar = el('section', { class: 'dk-pop dk-find', role: 'search', 'aria-label': W.name, hidden: true, 'data-noi18n': true }, el('div', { class: 'fi-row' }, icon('<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>'), field, num, prev, next, x), note, say);
+
+  /* ---- the matches on screen ---- */
+  let q = '', hits = [], at = -1, on = false, land = 0, tT = 0, sT = 0, idle = 0, marks = [];
+  const HL = window.CSS && CSS.highlights && window.Highlight ? { all: new Highlight(), one: new Highlight() } : null;
+  if (HL) HL.one.priority = 1;
+  function wipe() {   // the page as it was: the split texts are joined again in their first node
+    if (HL) { CSS.highlights.delete('rh-find'); CSS.highlights.delete('rh-find-on'); HL.all.clear(); HL.one.clear(); }
+    for (const [node, text, made] of marks) { for (const m of made) m.remove(); if (node.data !== text) node.data = text; }
+    marks = [];
+  }
+  function markAll() {   // without the Highlight API: each text node with a match is split, its pieces wrapped, the first node kept for wipe()
+    const by = new Map();
+    hits.forEach((h, i) => { h.marks = []; for (const [n, a, b] of h.bits) { if (!by.has(n)) by.set(n, []); by.get(n).push([a, b, i]); } });
+    for (const [n, list] of by) {
+      const text = n.data, made = []; let k = list[0][0], after = n;
+      const put = m => { after.after(m); after = m; made.push(m); };
+      for (const [a, b, i] of list) { if (a > k) put(document.createTextNode(text.slice(k, a))); const m = el('mark', { class: 'rh-fm', 'data-noi18n': true, text: text.slice(a, b) }); put(m); hits[i].marks.push(m); k = b; }
+      if (k < text.length) put(document.createTextNode(text.slice(k)));
+      marks.push([n, text, made]); n.data = text.slice(0, list[0][0]);
+    }
+  }
+  const rect = h => (h.marks ? h.marks[0] : h.range).getBoundingClientRect();
+  function scan(keep) {   // keep: the page was redrawn under the same words
+    clearTimeout(sT); if (!on) return;
+    if (!bar.getClientRects().length) { find.shut && find.shut(); return; }   // an exam has begun: no search in it
+    const old = at; wipe(); hits = []; at = -1;
+    if (q.length > 1) for (const r of runs(APP_EL)) {
+      let seen = null;
+      each(r.t, q, k => {
+        if (seen === null) seen = r.box.getClientRects().length > 0; if (!seen) return;
+        const a = r.from[k], b = r.to[k + q.length - 1], bits = [];
+        for (const [n, s] of r.parts) { const e = s + n.data.length; if (e > a && s < b) bits.push([n, Math.max(a, s) - s, Math.min(b, e) - s]); }
+        hits.push({ bits, box: r.box });
+      });
+    }
+    if (HL) { for (const h of hits) { const z = h.bits[h.bits.length - 1]; h.range = new Range(); h.range.setStart(h.bits[0][0], h.bits[0][1]); h.range.setEnd(z[0], z[2]); HL.all.add(h.range); } if (hits.length) { CSS.highlights.set('rh-find', HL.all); CSS.highlights.set('rh-find-on', HL.one); } }
+    else { markAll(); look.takeRecords(); }
+    if (hits.length) {
+      if (land) { set(land > 0 ? 0 : hits.length - 1, true); land = 0; }
+      else if (keep && old >= 0) set(Math.min(old, hits.length - 1));
+      else { const [top, low] = room(); const shut = h => h.box.closest('.cs-in') && h.box.closest('.cs:not(.open)'); let i = hits.findIndex(h => !shut(h) && rect(h).bottom > top); if (i < 0) i = hits.findIndex(h => !shut(h)); if (i < 0) i = 0; const r = rect(hits[i]); set(i, !!shut(hits[i]) || r.top < top || r.bottom > low); }   // from where the student is reading
+    } else show();
+    clearTimeout(idle); if (q.length > 1) more();
+  }
+  function set(i, go) {
+    const was = hits[at], h = hits[at = i];
+    if (HL) { HL.one.clear(); HL.one.add(h.range); } else { if (was && was.marks) was.marks.forEach(m => m.classList.remove('on')); h.marks.forEach(m => m.classList.add('on')); }
+    show(); if (go) reveal(h);
+  }
+  const room = () => { const t = document.querySelector('.top'), b = t && getComputedStyle(t).position !== 'static' ? Math.max(0, t.getBoundingClientRect().bottom) : 0; return [b, bar.getBoundingClientRect().top]; };   // what the header and the bar leave of the screen
+  function reveal(h) {
+    const shut = h.box.closest('.cs:not(.open)'); if (shut && h.box.closest('.cs-in')) shut.querySelector('.cs-more').click();   // a match in a folded cheat sheet unfolds it
+    for (let p = h.box; p && p !== APP_EL; p = p.parentElement) if (p.scrollWidth > p.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(p).overflowX)) { const a = p.getBoundingClientRect(), r = rect(h); if (r.left < a.left || r.right > a.right) p.scrollLeft += r.left - a.left - (a.width - r.width) / 2; }
+    const r = rect(h), [top, low] = room();
+    scrollTo({ top: scrollY + r.top - (top + low - r.height) / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });   // the middle of what is left, not of the screen: a phone's keyboard hides half of it
+  }
+  function show() {
+    const some = q.length > 1, ready = others().filter(id => off.has(id)), left = some ? ready.map(count) : [], n = left.reduce((a, b) => a + b, 0), c = left.filter(Boolean).length;
+    bar.classList.toggle('on', some); num.textContent = some ? (hits.length ? `${at + 1} / ${hits.length}` : '0') : ''; num.classList.toggle('no', !hits.length);
+    prev.disabled = next.disabled = !(hits.length || n);
+    const done = ready.length === others().length, t = !some ? '' : n ? (hits.length ? W.more(n, c) : W.there(n, c)) : !done ? '' : hits.length ? W.here : W.none;
+    if (note.textContent !== t && (done || !some || n)) note.textContent = t;
+    clearTimeout(sayT); sayT = setTimeout(() => { const v = some ? (hits.length ? W.of(at + 1, hits.length) + '. ' : '') + note.textContent : ''; if (say.textContent !== v) say.textContent = v; }, 400);
+  }
+  let sayT = 0;
+  function more() {   // the other chapters, one at a time, between two frames
+    const id = others().find(i => !off.has(i)); if (!id || !on) return;
+    const go = () => { if (!on) return; read(id); show(); more(); };
+    idle = setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 300 }) : go()), 16);
+  }
+  function step(d) {
+    if (q.length < 2) return;
+    if (at >= 0 && hits[at + d]) return set(at + d, true);
+    const ids = all().map(c => c.id), here = inLearn() ? ids.indexOf(openId()) : -1, N = ids.length;
+    for (let k = 1; k <= N; k++) {
+      const i = here < 0 ? (d > 0 ? k - 1 : N - k) : ((here + d * k) % N + N) % N; if (i === here || !count(ids[i])) continue;
+      S[KEY] = ids[i]; save(); land = d; if (inLearn()) render(); else location.hash = 'learn'; later(40); return;
+    }
+    if (hits.length) set(d > 0 ? 0 : hits.length - 1, true);
+  }
+  const later = t => { clearTimeout(sT); sT = setTimeout(scan, t, true); };
+  const look = new MutationObserver(() => later(land ? 40 : 100));
+  const type = () => { const v = fold(field.value).t.replace(/ +/g, ' ').trim(); if (v === q) return; q = v; scan(); };
+  field.addEventListener('input', () => { clearTimeout(tT); tT = setTimeout(type, 100); });
+  field.addEventListener('keydown', e => {
+    const d = e.key === 'Enter' ? (e.shiftKey ? -1 : 1) : e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+    if (d && !e.isComposing) { e.preventDefault(); clearTimeout(tT); const was = q; type(); if (q === was) step(d); }
+  });
+  addEventListener('i18n:ready', () => { off.clear(); if (on) later(40); });
+  const find = window.RHFind = {
+    el: bar, name: W.name, field, shut: null,
+    open() { on = true; look.observe(APP_EL, { childList: true, subtree: true, characterData: true }); q = ''; type(); field.focus({ preventScroll: true }); field.select(); },
+    close() { on = false; look.disconnect(); clearTimeout(tT); clearTimeout(sT); clearTimeout(idle); land = 0; wipe(); hits = []; at = -1; },
+  };
+  show();
+})();
+</script>
+<script data-dock data-page="word">
+(() => {
+  /* The study dock (December 2026). Bottom right. On a phone: folded, one round button and Ask AI in the other corner; open, one glass for all, Ask AI
+     in it. Ask AI never leaves the bottom left corner; the bar opens and folds from the right one. One panel at a time: Ask AI, search (find.js), Say it All, calculator or Pomodoro; the cookies' settings open from the page's foot.
+     The bar is laid out once, at its open width: only transform and opacity change when it folds. When it does so by itself: see "when the bar folds". */
+  const root = document.documentElement, FR = root.lang === 'fr', PAGE = document.currentScript.dataset.page, KEY = 'rh-dock-v1';
+  const askFab = document.querySelector('.ask-fab'), askPanel = document.querySelector('.ask-panel');
+  if (!askFab || !askPanel) return;
+  const W = FR ? {
+    ask: 'Demander à l\'IA',
+    tools: 'Outils', open: 'Ouvrir les outils', off: 'Outils : disponibles dans les autres onglets', shut: 'Replier les outils', say: 'Say it All', sph: 'Explique ce chapitre avec tes mots, comme à quelqu\'un qui ne l\'a pas suivi…', sfor: 'Ce que tu retiens du chapitre', hideC: 'Masquer le cours', showC: 'Afficher le cours', speak: 'Parler', stopS: 'Stop', grade: 'Évaluer', wait: 'Analyse de ta réponse…', cancel: 'Annuler',
+    tip: 'À voix haute ou au clavier. Ton navigateur transcrit la voix en ligne.', noSR: 'Saisie écrite uniquement sur ce navigateur.', more: 'Encore {n} caractères', full: 'Longueur maximale', quota: n => `${n} restante${n > 1 ? 's' : ''}`,
+    eMic: 'Micro bloqué : autorise-le dans ton navigateur, ou écris.', eNet: 'La dictée ne répond pas ici. Écris ta réponse.', eNoMic: 'Aucun micro trouvé. Écris ta réponse.', left: n => (n === 1 ? 'Encore 1 question aujourd\'hui' : `Encore ${n} questions aujourd'hui`),
+    good: 'Bien retenu', miss: 'Oublié', fix: 'À corriger', again: 'Réessayer', add: 'Compléter', noGood: 'Rien de précis pour l\'instant.', noMiss: 'Rien d\'important.', aiN: 'Note donnée par l\'IA : elle peut se tromper.', min: 'min restantes',
+    pomo: 'Pomodoro', calc: 'Calculatrice', close: 'Fermer', big: 'Agrandir', small: 'Réduire',
+    focus: 'Travail', brk: 'Pause', start: 'Démarrer', pause: 'Suspendre', go: 'Reprendre', reset: 'Annuler', own: 'Autre', length: 'Durée du Pomodoro', fmin: 'Travail (min)', bmin: 'Pause (min)', snd: 'Son à la fin',
+    ready: 'Travaille, puis fais une pause.', run: 'Reste sur ton cours.', rest: 'Lâche l\'écran un moment.', held: 'Suspendu.', done: 'Pause terminée. On repart ?',
+    expr: 'Calcul', clear: 'Tout effacer', del: 'Effacer le dernier caractère', par: 'Parenthèse', err: 'Erreur',
+  } : {
+    ask: 'Ask AI', tools: 'Tools', open: 'Open the tools', off: 'Tools: available in the other tabs', shut: 'Fold the tools', say: 'Say it All', sph: 'Explain this chapter in your own words, as if to someone who missed it…', sfor: 'What you remember of the chapter', hideC: 'Hide course', showC: 'Show course', speak: 'Speak', stopS: 'Stop', grade: 'Grade me', wait: 'Grading your recall…', cancel: 'Cancel',
+    tip: 'Out loud or typed. Your browser turns speech into text online.', noSR: 'Typing only on this browser.', more: '{n} more characters', full: 'Longest it can be', quota: n => `${n} left`,
+    eMic: 'Microphone blocked: allow it in your browser, or type.', eNet: 'Dictation is not answering here. Type instead.', eNoMic: 'No microphone found. Type instead.', left: n => (n === 1 ? '1 question left today' : `${n} questions left today`),
+    good: 'Mastered', miss: 'Missed', fix: 'To fix', again: 'Try again', add: 'Add missing points', noGood: 'Nothing precise yet.', noMiss: 'Nothing important.', aiN: 'Marked by AI: it can make mistakes.', min: 'min left',
+    pomo: 'Pomodoro', calc: 'Calculator', close: 'Close', big: 'Enlarge', small: 'Make smaller',
+    focus: 'Focus', brk: 'Break', start: 'Start', pause: 'Pause', go: 'Resume', reset: 'Cancel', own: 'Custom', length: 'Pomodoro length', fmin: 'Focus (min)', bmin: 'Break (min)', snd: 'Sound at the end',
+    ready: 'Work, then take a break.', run: 'Stay on your course.', rest: 'Leave the screen for a while.', held: 'On hold.', done: 'Break over. Another one?',
+    expr: 'Calculation', clear: 'Clear all', del: 'Delete the last character', par: 'Bracket', err: 'Error',
+  };
+  const el = (tag, props, ...kids) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(props || {})) { if (v == null || v === false) continue; if (k === 'text') n.textContent = v; else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v === true ? '' : v); }
+    n.append(...kids.filter(Boolean)); return n;
+  };
+  const svg = (d, cls, box) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', box || '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); if (cls) s.setAttribute('class', cls); s.innerHTML = d; return s; };
+  const I = {
+    // one set: 24 x 24, 18 units of drawing, the stroke set in dock.css
+    tools: '<path d="M4.5 8.5h15A1.5 1.5 0 0 1 21 10v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a1.5 1.5 0 0 1 1.5-1.5zM8.5 8.5V6A2 2 0 0 1 10.5 4h3a2 2 0 0 1 2 2v2.500M3 13.500h18M12 12v3"/>',
+    fold: '<path d="M5.500 6l6 6-6 6M12.500 6l6 6-6 6"/>',
+    say: '<rect x="8.500" y="2.500" width="7" height="12" rx="3.500"/><path d="M5 11.500a7 7 0 0 0 14 0M12 18.500v3"/>',
+    pomo: '<circle cx="12" cy="13" r="8"/><path d="M12 8.500V13l3 2M9.500 2.500h5"/>',
+    calc: '<rect x="4" y="3" width="16" height="18" rx="2.500"/><path d="M8 7.500h8M8 12.500h.01M12 12.500h.01M16 12.500h.01M8 16.500h.01M12 16.500h.01M16 16.500h.01"/>',
+    find: '<circle cx="11" cy="11" r="7"/><path d="M16 16l4.500 4.500"/>',
+    x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  };
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches, token = n => getComputedStyle(root).getPropertyValue(n).trim();
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+  const st = Object.assign({ f: 25, b: 5, own: false, snd: false, phase: 'focus', end: 0, left: 0, done: false, shut: false }, load());   // shut: folded by hand on a computer
+  let at = 0;   // when the bar last changed   // end: when the phase ends (running); left: seconds kept (on hold)
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+
+  /* ---- the bar ---- */
+  // the running Pomodoro: the exam timer's circle, the minutes left inside a ring that empties. It is as wide as an icon, so nothing moves when it starts
+  const LEN = 2 * Math.PI * 22, rings = [];
+  const mini = () => { const s = svg(`<circle class="bg" cx="24" cy="24" r="22"/><circle class="fg" cx="24" cy="24" r="22" stroke-dasharray="${LEN}"/>`, '', '0 0 48 48'), n = el('b'); rings.push({ arc: s.querySelector('.fg'), n }); return el('span', { class: 'dk-ring', 'aria-hidden': 'true' }, s, n); };
+  const toggle = el('button', { class: 'dk-t', type: 'button', 'aria-controls': 'dk-in' }, svg(I.tools, 'tools'), svg(I.fold, 'shut'), mini());
+  const item = (name, label, extra) => el('button', { type: 'button', 'data-dk': name, 'aria-label': label, title: label, 'aria-expanded': 'false', 'aria-haspopup': 'dialog', onclick: () => show(name) }, el('span', { class: 'dk-i' }, svg(I[name]), extra), el('span', { class: 'dk-l', text: label }));
+  const dot = el('i', { class: 'dk-n', 'aria-hidden': 'true' });
+  const FIND = window.RHFind, btn = { find: item('find', FIND.name), say: item('say', W.say, dot), calc: item('calc', W.calc), pomo: item('pomo', W.pomo, mini()) };
+  const inner = el('div', { class: 'dk-in', id: 'dk-in' }, btn.find, btn.say, btn.calc, btn.pomo);
+  // the glass slides right inside a clip that never moves, and what it holds slides back by as much: the pill keeps its round ends and the icons stand still
+  const bar = el('nav', { class: 'dk', 'aria-label': W.tools, 'data-noi18n': true }, el('i', { class: 'dk-sh' }), el('i', { class: 'dk-sh one' }),
+    el('div', { class: 'dk-clip' }, el('div', { class: 'dk-glass' }, el('div', { class: 'dk-keep' }, inner)), el('i', { class: 'dk-rim' }, el('i')), el('i', { class: 'dk-cap' })), toggle);
+  askFab.setAttribute('aria-label', W.ask); askFab.prepend(el('i', { class: 'ask-skin', 'aria-hidden': 'true' }, el('i', { class: 'dk-sh' }), el('i', { class: 'dk-sh one' }), el('i', { class: 'as-clip' }, el('i', { class: 'as-glass' }), el('i', { class: 'as-rim' }, el('i')), el('i', { class: 'as-cap' }))));   // Ask AI's own glass, apart from the button: it fades away when the bar comes under it
+  let open = null;
+  const phone = matchMedia('(max-width: 767.98px)'), wide = matchMedia('(min-width: 900px)'), askLbl = askFab.querySelector('.ask-lbl');   // wide: where the open bar has words
+  // measured when the page or the screen changes, never when the bar folds. A phone: the open bar runs across the screen and leaves Ask AI its place at the left end
+  let was = '';
+  const pageFoot = document.querySelector('.rh-foot');
+  function size() {
+    const t = toggle.offsetWidth, f = wide.matches ? t + 8 + askLbl.offsetWidth : t,   // Ask AI with its words, when the bar is open; folded it is the toolbox's circle
+      g = parseFloat(getComputedStyle(bar).right) || 16, room = root.clientWidth - 2 * g;
+    inner.style.width = phone.matches ? (room - t) * .8 + 'px' : ''; inner.style.marginRight = phone.matches ? t * .4 + room * .1 + 'px' : '';   // a phone: four equal places, so that the six icons stand at the same distance from one another
+    const full = phone.matches ? room : t + inner.offsetWidth;
+    if (pageFoot) { pageFoot.classList.toggle('dk-up', !phone.matches && room - f - full < 400); pageFoot.style.setProperty('--dk-m', phone.matches ? '0px' : (f - full) / 2 + 'px'); }   // the page's foot beside the open bar, or over it where there is no room (dock.css)
+    const key = [f, t, full].join(); if (key === was) return; was = key;
+    still(); root.style.setProperty('--dk-w', full + 'px'); root.style.setProperty('--dk-d', full - t + 'px'); root.style.setProperty('--dk-f', f + 'px');
+  }
+  // a phone: Ask AI lives in the bar, at its left end. Two boxes laid over each other could come apart; one cannot. From 768 px it is a button of its own, in the page
+  const seat = () => { if (phone.matches) bar.prepend(askFab); else document.body.append(askFab); };
+  let sT = 0, mT = 0;
+  const still = () => { root.classList.add('dk-still'); cancelAnimationFrame(sT); sT = requestAnimationFrame(() => { sT = requestAnimationFrame(() => root.classList.remove('dk-still')); }); };
+  const home = () => root.dataset.rhv === 'home';   // Overview: the toolbox stays folded (asked), whatever would open it; its button is there, not dimmed (asked)
+  function fold(v) {   // v: true = open
+    if (home()) v = false;
+    if (v === open) return;
+    open = v; at = performance.now(); bar.classList.add('dk-mov'); for (const n of [bar, askFab, pageFoot]) if (n) n.classList.toggle('dk-open', v); inner.inert = !v;   // on these, not on the page: a class on <html> made the browser look at every element again. dk-mov: the layers are made ready for the movement only
+    clearTimeout(mT); mT = setTimeout(() => bar.classList.remove('dk-mov'), 420);
+    toggle.setAttribute('aria-expanded', String(v)); name();
+  }
+  function name() { const m = root.classList.contains('dk-run') ? ` · ${rings[0].n.textContent} ${W.min}` : ''; toggle.title = home() ? W.off + m : open ? W.shut : W.open + m; toggle.setAttribute('aria-disabled', String(home())); toggle.setAttribute('aria-label', toggle.title); askFab.title = open && wide.matches ? '' : W.ask; btn.pomo.title = W.pomo + m; btn.pomo.setAttribute('aria-label', btn.pomo.title); }
+
+  /* ---- one panel at a time ---- */
+  const EASE = 'cubic-bezier(.22,1,.36,1)';   // the one curve of the bar and its panels
+  const pops = { find: FIND.el };
+  FIND.shut = () => { if (cur === 'find') hide(true); };
+  let cur = null;
+  const pop = (name, label, ...kids) => {
+    const x = el('button', { class: 'dk-x', type: 'button', 'aria-label': W.close, onclick: () => hide(true) }, svg(I.x));
+    const p = el('section', { class: 'dk-pop ' + name, role: 'dialog', 'aria-label': label, tabindex: '-1', hidden: true, 'data-noi18n': true }, el('div', { class: 'dk-hd' }, el('b', { text: label }), x), ...kids);
+    pops[name] = p; swipe(p, p.firstChild, () => hide(true)); return p;
+  };
+  const askOpen = () => !askPanel.hidden, cookOpen = () => !!document.querySelector('.cc[data-view="panel"]');
+  const mark = () => { root.classList.toggle('dk-pan', !!((cur && cur !== 'find') || askOpen() || cookOpen())); root.classList.toggle('dk-finding', cur === 'find'); for (const k in btn) btn[k].setAttribute('aria-expanded', String(cur === k)); };   // while searching, the course behind stays in reach
+  function hide(back) {
+    if (!cur) return;
+    const p = pops[cur], b = btn[cur]; if (cur === 'say') sayShut(); else if (cur === 'find') FIND.close(); cur = null; mark();
+    const end = () => { p.hidden = true; p.getAnimations().forEach(a => a.cancel()); };
+    if (calm()) end(); else p.animate([{ opacity: 1, transform: p.style.transform || 'none' }, { opacity: 0, transform: 'translate3d(0,8px,0) scale(.98)' }], { duration: 160, easing: EASE, fill: 'forwards' }).finished.then(end, () => {});
+    p.style.transform = '';
+    if (back) (open ? b : toggle).focus({ preventScroll: true });
+  }
+  const closeAsk = () => { if (askOpen()) askPanel.querySelector('.ask-x').click(); };
+  const closeCook = () => { if (cookOpen()) document.querySelector('.cc-x').click(); };
+  function show(name) {
+    if (home()) return;
+    if (cur === name) return hide(true);
+    hide(); closeAsk(); closeCook(); cur = name; mark(); if (name === 'say') sayDraw();
+    const p = pops[name]; p.getAnimations().forEach(a => a.cancel()); p.hidden = false; p.style.transformOrigin = 'right bottom';
+    if (!calm()) p.animate([{ opacity: 0, transform: 'translate3d(0,8px,0) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: EASE });
+    if (name === 'find') FIND.open(); else p.focus({ preventScroll: true });
+  }
+  // a swipe down on a panel's header closes it (phones)
+  function swipe(p, grip, shut) {
+    let y0 = null, dy = 0;
+    grip.addEventListener('pointerdown', e => { if (e.target.closest('button') || e.pointerType === 'mouse') return; y0 = e.clientY; dy = 0; grip.setPointerCapture(e.pointerId); });
+    grip.addEventListener('pointermove', e => { if (y0 == null) return; dy = Math.max(0, e.clientY - y0); p.style.transform = dy ? `translateY(${dy}px)` : ''; });
+    const up = () => { if (y0 == null) return; y0 = null; if (dy > 60) shut(); p.style.transform = ''; };
+    grip.addEventListener('pointerup', up); grip.addEventListener('pointercancel', up);
+  }
+  // a press on the course behind closes the panel and does nothing else: this clear sheet takes it, so no box, answer or link under the finger is pressed. The page still scrolls through it
+  const sheet = el('div', { class: 'dk-sheet', 'aria-hidden': 'true', onclick: () => { hide(); closeAsk(); closeCook(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && cur) { e.stopPropagation(); hide(true); } }, true);
+  document.addEventListener('keydown', e => {   // Ctrl or Cmd + K; the browser's own Ctrl + F is left alone, and so are Word's page and the spreadsheet, where Ctrl + K is a link
+    if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey || e.key.toLowerCase() !== 'k' || !bar.getClientRects().length || document.querySelector('.fb-ov,.rh-pn-ov') || e.target.isContentEditable || (e.target.closest && e.target.closest('.wd,.xl,[data-u-comp]'))) return;
+    e.preventDefault(); if (home()) return; if (cur === 'find') { FIND.field.focus(); FIND.field.select(); } else show('find');
+  });
+
+  /* ---- Ask AI: the site's own panel, half as high, with a button to enlarge it ---- */
+  const big = el('button', { class: 'ask-big', type: 'button', 'aria-label': W.big, title: W.big, 'aria-pressed': 'false', 'data-noi18n': true, onclick: () => { const v = askPanel.classList.toggle('big'); big.setAttribute('aria-pressed', String(v)); big.title = v ? W.small : W.big; big.setAttribute('aria-label', big.title); } },
+    svg('<path d="M14 5h5v5M19 5l-6 6M10 19H5v-5M5 19l6-6"/>', 'more'), svg('<path d="M19 11h-5V6M14 11l6-6M5 13h5v5M10 13l-6 6"/>', 'less'));
+  const fresh1 = askPanel.querySelector('.ask-new'); fresh1.prepend(svg('<path d="M12 5v14M5 12h14"/>'));   // New chat as a plus: its words left no room for the title
+  askPanel.querySelector('.ask-x').before(big); swipe(askPanel, askPanel.querySelector('.ask-head'), closeAsk);
+  // the head keeps one line: the title and the questions left. The note about the answers goes to the foot, in one quiet line
+  const ttl = askPanel.querySelector('.ask-ttl'), foot = askPanel.querySelector('.ask-foot'), note1 = ttl.querySelector('span'), left1 = foot.firstElementChild;
+  foot.replaceChildren(note1); ttl.append(left1); ttl.querySelector('b').textContent = 'Ask AI';   // the button's own words: they fit in both languages
+  new MutationObserver(mark).observe(askPanel, { attributes: true, attributeFilter: ['hidden'] });
+  const box = askPanel.querySelector('textarea');
+  askFab.addEventListener('click', () => { hide(); closeCook(); });
+  addEventListener('click', e => {   // on the window, before the site's own listener: a second press closes the panel
+    if (!e.target.closest || !e.target.closest('.ask-fab')) return;
+    if (askOpen()) { e.stopPropagation(); closeAsk(); return; }
+    if (matchMedia('(hover: none)').matches) { box.disabled = true; setTimeout(() => { box.disabled = false; }, 120); }   // the keyboard waits for a tap in the box: it would hide the course
+  }, true);
+  const vv = window.visualViewport;   // the phone's keyboard: the panel stands on it
+  if (vv) {
+    const fit = () => {
+      const kb = Math.max(0, innerHeight - vv.height - vv.offsetTop), on = kb > 80 && Math.abs(vv.scale - 1) < .01;
+      if (on) { root.style.setProperty('--dk-kb', kb + 'px'); root.style.setProperty('--dk-vv', Math.round(vv.height * .62) + 'px'); } else { root.style.removeProperty('--dk-kb'); root.style.removeProperty('--dk-vv'); }
+    };
+    let vT = 0; const soon = () => { if (!vT) vT = requestAnimationFrame(() => { vT = 0; fit(); }); };
+    vv.addEventListener('resize', soon, { passive: true }); vv.addEventListener('scroll', soon, { passive: true });
+  }
+
+  /* ---- Say it All: the student tells the open chapter from memory, out loud or typed, and the AI compares it with that chapter's notes (say.mjs) ---- */
+  const MIN = 20, MAX = 4000, TALK = 300;   // characters; the longest dictation, in seconds
+  const APP_EL = document.getElementById('app'), mem = { get: k => { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: (k, v) => { try { if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } catch (e) {} } };
+  const chap = () => {   // the chapter Learn shows, or shows next
+    const L = { spanish: () => UNITS, word: () => LEARN[APP], excel: () => LEARN[APP] }[PAGE], all = L ? L() : CHAPTERS, id = PAGE === 'spanish' ? S.unit : S.chap, c = all.find(x => x.id === id) || all[0];
+    return { id: c.id, key: 'rh-say-' + PAGE + ':' + c.id, title: Array.isArray(c.title) ? c.title[FR ? 1 : 0] : (window.uiT || String)(c.title) };
+  };
+  let ch = null, res = null, wait = null, err = '';   // the chapter on screen, its result, the request on its way, the last failure
+  const sTtl = el('span', { class: 'sa-t' }), sHide = el('button', { class: 'sa-hide', type: 'button', text: W.hideC, onclick: () => { sHide.textContent = sHide.classList.toggle('on') ? W.showC : W.hideC; veil(); } });   // its words say what a press does
+  const sBox = el('textarea', { maxlength: MAX, placeholder: W.sph, 'aria-label': W.sfor, spellcheck: 'false' });
+  const mic = el('button', { class: 'dk-b sa-mic', type: 'button', onclick: () => (rec ? hush() : talk()) }, svg(I.say), el('i', { 'aria-hidden': 'true' }), el('span', { text: W.speak }));
+  const sTip = el('p', { class: 'sa-tip', role: 'status' }), sMid = el('span', { class: 'sa-mid', role: 'status' }), sLeft = el('span', { class: 'sa-left' }), sGo = el('button', { class: 'dk-b main', type: 'button', text: W.grade, onclick: gradeMe });
+  const vWrite = el('div', { class: 'sa-v' }, sBox, sTip, el('div', { class: 'sa-r' }, mic, sMid, sGo));   // one row: the microphone, the time or what is missing, Grade me. Failures are said above it
+  const vWait = el('div', { class: 'sa-v sa-wait', role: 'status' }, el('span', { class: 'sa-spin', 'aria-hidden': 'true' }), el('p', { text: W.wait }), el('button', { class: 'dk-b', type: 'button', text: W.cancel, onclick: () => wait && wait.abort() }));
+  const vDone = el('div', { class: 'sa-v sa-done', tabindex: '-1' });
+  pop('say', W.say, vWrite, vWait, vDone);
+  { const hd = pops.say.querySelector('.dk-hd'); hd.querySelector('b').after(sHide); hd.append(el('div', { class: 'sa-sub' }, sTtl, sLeft)); }   // the chapter and the questions left, on a line of their own
+  // the course is blurred only while the student tells it: with the marks on screen, it can be read again
+  const cover = el('div', { class: 'dk-cover', 'aria-hidden': 'true' }); document.body.append(cover);   // a layer of frost over the page: only its opacity changes
+  const veil = v => { const on = v !== false && cur === 'say' && !res && sHide.classList.contains('on'); APP_EL.classList.toggle('dk-veil', on); cover.classList.toggle('on', on); };
+  const put = (n, x) => { if (n.textContent !== x) n.textContent = x; };
+  function sayState() {
+    const n = sBox.value.trim().length, left = window.RHAsk ? RHAsk.left() : 0;
+    vWrite.hidden = !!(res || wait); vWait.hidden = !wait; vDone.hidden = !res || !!wait; sHide.hidden = !!res && !wait; sGo.disabled = n < MIN || !left; put(sLeft, W.quota(left)); sLeft.title = W.left(left);
+    if (!rec) put(sMid, sBox.value.length >= MAX ? W.full : n && n < MIN ? W.more.replace('{n}', MIN - n) : '');
+    put(sTip, rec ? '' : err || (left ? '' : W.left(0))); sTip.classList.toggle('bad', !!err); veil();
+  }
+  function sayDraw() { const c = chap(); if (!ch || c.key !== ch.key) { if (wait) wait.abort(); res = null; err = ''; sBox.value = mem.get(c.key); } ch = c; sTtl.textContent = sTtl.title = c.title; if (res) marks(); sayState(); }
+  function sayShut() { hush(); veil(false); }   // a marking on its way goes on: the result is there when the panel opens again
+  sBox.addEventListener('input', () => { err = ''; mem.set(ch.key, sBox.value); sayState(); });
+  addEventListener('i18n:ready', () => { if (cur === 'say') sTtl.textContent = sTtl.title = chap().title; });
+
+  // the voice: the browser's own dictation, written into the box as it comes
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let rec = null, since = 0, clk = 0, before = '';
+  if (!SR) mic.hidden = true;
+  sBox.placeholder = W.sph + '\n\n' + (SR ? W.tip : W.noSR);   // gone as soon as something is said or typed
+  function talk() {
+    err = ''; before = sBox.value.trimEnd(); if (before) before += ' '; since = Date.now(); const r = rec = new SR(); let dead = false, quick = 0, up = 0;
+    r.lang = FR ? 'fr-FR' : 'en-US'; r.continuous = true; r.interimResults = true;
+    r.onresult = e => {
+      if (rec !== r) return;
+      const parts = [];   // some phones send the whole sentence again in each result: a result that starts like the one before replaces it
+      for (const x of e.results) { const s = x[0].transcript.trim(), k = parts.length - 1; if (!s) continue; if (k >= 0 && s.toLowerCase().startsWith(parts[k].toLowerCase())) parts[k] = s; else parts.push(s); }
+      sBox.value = (before + parts.join(' ')).slice(0, MAX); sBox.scrollTop = sBox.scrollHeight; mem.set(ch.key, sBox.value); sayState(); if (sBox.value.length >= MAX) hush();
+    };
+    r.onerror = e => { if (rec !== r || e.error === 'no-speech' || e.error === 'aborted') return; dead = true; err = /not-allowed/.test(e.error) ? W.eMic : e.error === 'audio-capture' ? W.eNoMic : W.eNet; };
+    r.onstart = () => { up = Date.now(); };
+    r.onend = () => {   // the browser stops by itself after a silence: it listens again until the student presses Stop
+      if (rec !== r) return; quick = Date.now() - up < 400 ? quick + 1 : 0;
+      if (dead || quick > 3) { if (!dead) err = W.eNet; return hush(); }
+      before = sBox.value.trimEnd(); if (before) before += ' '; try { r.start(); } catch (e) { hush(); }
+    };
+    try { r.start(); } catch (e) { err = W.eNet; return hush(); }
+    clk = setInterval(second, 500); second(); listening(true);
+  }
+  function second() { const s = Math.floor((Date.now() - since) / 1000); if (s >= TALK) return hush(); put(sMid, mmss(s)); }
+  function listening(on) { mic.classList.toggle('on', on); mic.lastChild.textContent = on ? W.stopS : W.speak; dot.hidden = !on; sBox.readOnly = on; sMid.setAttribute('aria-live', on ? 'off' : 'polite'); sayState(); }
+  function hush() { if (!rec) return; const r = rec; rec = null; clearInterval(clk); try { r.stop(); } catch (e) {} listening(false); }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) hush(); }); addEventListener('pagehide', hush);
+  dot.hidden = true;
+
+  // the marking
+  async function gradeMe() {
+    hush(); if (sGo.disabled || wait) return; const c = ch, ac = wait = new AbortController(); err = ''; sayState(); vWait.lastChild.focus({ preventScroll: true });
+    let out = null, why = '';
+    try { out = (await RHAsk.send({ mode: 'say_it_all', chapter: c.id, lang: FR ? 'fr' : 'en', answer: sBox.value.trim() }, ac, 25000)).result; } catch (e) { if (!ac.signal.aborted || e.retry !== undefined) why = (window.uiT || String)(RHAsk.whyNot(e)); }
+    if (wait === ac) wait = null; if (!ch || ch.key !== c.key) return;
+    res = out; err = why; if (res) marks(); sayState(); if (cur === 'say') (res ? vDone : sBox).focus({ preventScroll: true });
+  }
+  function marks() {   // text only: nothing the AI writes is read as HTML
+    const part = (kind, title, items, none) => el('section', { class: 'sa-p ' + kind }, el('h3', { text: title }), items.length ? el('ul', {}, ...items.map(x => el('li', { text: x }))) : el('p', { text: none }));
+    const back = keepText => () => { if (!keepText) { sBox.value = ''; mem.set(ch.key, ''); } res = null; sayState(); sBox.focus({ preventScroll: true }); if (keepText) { sBox.value = sBox.value.trimEnd() + '\n'; sBox.setSelectionRange(MAX, MAX); sBox.scrollTop = sBox.scrollHeight; } };
+    vDone.replaceChildren(el('div', { class: 'sa-list', tabindex: '0', role: 'group', 'aria-label': W.say }, el('div', { class: 'sa-s' }, el('b', { text: res.score + '/' + res.maxScore }), el('p', { text: res.summary })),
+      part('good', W.good, res.mastered, W.noGood), part('miss', W.miss, res.missed, W.noMiss), ...(res.corrections.length ? [part('fix', W.fix, res.corrections)] : []),
+      el('p', { class: 'sa-ai', text: W.aiN })), el('div', { class: 'sa-r sa-act' }, el('button', { class: 'dk-b', type: 'button', text: W.again, onclick: back(false) }), res.missed.length ? el('button', { class: 'dk-b main', type: 'button', text: W.add, onclick: back(true) }) : null));
+    const list = vDone.firstChild, more = () => list.classList.toggle('more', list.scrollHeight - list.clientHeight - list.scrollTop > 2);   // a fade while something is left below
+    list.addEventListener('scroll', more, { passive: true }); new ResizeObserver(more).observe(list);
+  }
+
+  /* ---- Pomodoro ---- */
+  const C = 2 * Math.PI * 50, SETS = [[25, 5], [45, 15], null];
+  const ring = svg(`<circle class="bg" cx="56" cy="56" r="50"/><circle class="fg" cx="56" cy="56" r="50" stroke-dasharray="${C}"/>`, '', '0 0 112 112'), arc = ring.querySelector('.fg');
+  const audio = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); return ac; } catch (e) { return null; } };
+  let ac = null, tick = 0;
+  function chime() {
+    const a = audio(); if (!a) return;
+    [[660, 0], [880, .18]].forEach(([f, t]) => { const o = a.createOscillator(), g = a.createGain(), s = a.currentTime + t; o.frequency.value = f; g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(.12, s + .02); g.gain.exponentialRampToValueAtTime(.001, s + .7); o.connect(g).connect(a.destination); o.start(s); o.stop(s + .75); });
+  }
+  const stop = () => { st.phase = 'focus'; st.end = 0; st.left = 0; st.done = false; go(); };
+  const total = () => (st.phase === 'focus' ? st.f : st.b) * 60, mmss = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  const remain = () => (st.end ? Math.max(0, Math.ceil((st.end - Date.now()) / 1000)) : st.left || total());
+  function press() {
+    if (st.end) { st.left = remain(); st.end = 0; } else { st.end = Date.now() + remain() * 1000; st.left = 0; st.done = false; if (st.snd) audio(); }
+    go();
+  }
+  const clock = el('b', { role: 'timer' }), phase = el('b'), note = el('p'), main = el('button', { class: 'dk-b main', type: 'button', onclick: press }), reset = el('button', { class: 'dk-b', type: 'button', text: W.reset, onclick: stop });
+  const chips = SETS.map(s => el('button', { type: 'button', role: 'radio', text: s ? s.join(' / ') : W.own, onclick: () => { st.own = !s; if (s) [st.f, st.b] = s; stop(); } }));
+  const pre = el('div', { class: 'pm-pre', role: 'radiogroup', 'aria-label': W.length }, ...chips);
+  pre.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key], i = chips.indexOf(document.activeElement); if (d && i >= 0) { e.preventDefault(); const n = chips[(i + d + 3) % 3]; n.click(); n.focus(); } });
+  const num = (k, label, max) => { const i = el('input', { type: 'number', inputmode: 'numeric', min: 1, max, onchange: () => { st[k] = Math.min(max, Math.max(1, Math.round(+i.value) || 1)); stop(); } }); i.dataset.k = k; return el('label', {}, label, i); };
+  const own = el('div', { class: 'pm-own' }, num('f', W.fmin, 180), num('b', W.bmin, 60));
+  const sw = el('button', { class: 'cc-sw', type: 'button', role: 'switch', 'aria-labelledby': 'pm-snd', onclick: () => { st.snd = !st.snd; if (st.snd) chime(); go(); } }, el('i', { 'aria-hidden': 'true' }));
+  pop('pomo', W.pomo, el('div', { class: 'pm-now' }, el('div', { class: 'pm-ring' }, ring, clock), el('div', { class: 'pm-side' }, phase, note, el('div', { class: 'pm-row' }, main, reset))), pre, own, el('div', { class: 'pm-snd' }, el('span', { id: 'pm-snd', text: W.snd }), sw));
+  function go() { save(); clearInterval(tick); tick = st.end ? setInterval(draw, 1000) : 0; draw(); }   // the seconds run only while the timer does
+  function draw() {
+    if (st.end && Date.now() >= st.end) {   // a phase is over: the break starts by itself, and the round stops after it
+      const late = Date.now() - st.end;
+      if (st.phase === 'focus' && late < st.b * 6e4) { st.phase = 'brk'; st.end += st.b * 6e4; } else { st.phase = 'focus'; st.end = 0; st.left = 0; st.done = true; }
+      if (st.snd && late < 5000) chime();
+      return go();
+    }
+    const left = remain(), on = !!st.end, held = !on && !!st.left, t = mmss(left), run = on || held;
+    clock.textContent = t; arc.style.strokeDashoffset = C * (1 - left / total());
+    phase.textContent = st.phase === 'focus' ? W.focus : W.brk; note.textContent = on ? (st.phase === 'focus' ? W.run : W.rest) : held ? W.held : st.done ? W.done : W.ready;
+    main.textContent = on ? W.pause : held ? W.go : W.start; reset.hidden = !(on || held);
+    chips.forEach((c, i) => { const v = st.own ? i === 2 : !!SETS[i] && SETS[i][0] === st.f && SETS[i][1] === st.b; c.setAttribute('aria-checked', String(v)); c.tabIndex = v ? 0 : -1; });
+    own.hidden = !st.own; own.querySelectorAll('input').forEach(i => { if (i !== document.activeElement) i.value = st[i.dataset.k]; }); sw.setAttribute('aria-checked', String(!!st.snd));
+    root.classList.toggle('dk-run', run); root.classList.toggle('dk-held', held); root.classList.toggle('dk-brk', st.phase === 'brk');
+    rings.forEach(r => { r.n.textContent = Math.ceil(left / 60); r.arc.style.strokeDashoffset = LEN * (1 - left / total()); }); name();
+  }
+
+  /* ---- calculator (it reads a sum as Accounting's own one does, with the comma in French) ---- */
+  function calcEval(src) {
+    let s = String(src).replace(/\s+/g, '').replace(/[×xX*]/g, '*').replace(/[÷:\/]/g, '/').replace(/[−–]/g, '-');
+    s = FR ? s.replace(/,/g, '.') : s.replace(/(\d),(?=\d{3}(?!\d))/g, '$1').replace(/,/g, '.');
+    if (!s) return null;
+    s += ')'.repeat(Math.max(0, (s.match(/\(/g) || []).length - (s.match(/\)/g) || []).length));
+    let p = 0; const peek = () => s[p];
+    const primary = () => { if (peek() === '(') { p++; const v = expr(); if (peek() !== ')') throw 0; p++; return v; } const m = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(p)); if (!m) throw 0; p += m[0].length; return parseFloat(m[0]); };
+    const factor = () => { if (peek() === '-') { p++; return -factor(); } if (peek() === '+') { p++; return factor(); } let v = primary(); while (peek() === '%') { p++; v /= 100; } return v; };
+    const term = () => { let v = factor(); while (peek() === '*' || peek() === '/') { const o = s[p++], w = factor(); v = o === '*' ? v * w : v / w; } return v; };
+    const expr = () => { let v = term(); while (peek() === '+' || peek() === '-') { const o = s[p++], w = term(); v = o === '+' ? v + w : v - w; } return v; };
+    try { const v = expr(); return p === s.length && isFinite(v) ? v : NaN; } catch (e) { return NaN; }
+  }
+  const fmt = v => (Math.abs(v) >= 1e12 ? v.toExponential(4) : ((Math.round(v * 1e4) / 1e4) || 0).toLocaleString(FR ? 'fr-FR' : 'en-GB', { maximumFractionDigits: 4 }));
+  const raw = v => { const t = String(+v.toPrecision(12)); return FR ? t.replace('.', ',') : t; };
+  const DOT = FR ? ',' : '.', touch = matchMedia('(hover: none)').matches, FA = PAGE === 'accounting';
+  const inp = el('input', { type: 'text', 'aria-label': W.expr, placeholder: '0', autocomplete: 'off', spellcheck: 'false', readonly: touch }), out = el('output', { 'aria-live': 'polite' });
+  let fresh = false;
+  const sync = () => { const v = calcEval(inp.value); out.textContent = v == null ? '0' : isNaN(v) ? '…' : fmt(v); inp.scrollLeft = 9999; };
+  function key(k, kind) {
+    if (k === 'C') { inp.value = ''; fresh = false; }
+    else if (k === '⌫') { inp.value = fresh ? '' : inp.value.slice(0, -1); fresh = false; }
+    else if (k === '=' || kind === 'fx') {
+      const v = calcEval(inp.value); if (v == null) return; if (isNaN(v)) { out.textContent = W.err; return; }
+      inp.value = raw(k === '=' ? v : calcEval(raw(v) + k)); fresh = true;
+    } else {
+      if (k === '( )') k = (inp.value.match(/\(/g) || []).length > (inp.value.match(/\)/g) || []).length && /[\d)%]$/.test(inp.value) ? ')' : '(';
+      if (fresh && /[\d.,(]/.test(k)) inp.value = '';
+      inp.value += k; fresh = false;
+    }
+    sync();
+  }
+  inp.addEventListener('input', () => { fresh = false; sync(); });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); key('='); } });
+  const FX = FA ? ['×1' + DOT + '2', '÷1' + DOT + '2', '÷6', '÷12'] : [];   // Accounting's VAT and month keys
+  const KEYS = [...FX, ...(FA ? ['%'] : []), '7', '8', '9', '÷', 'C', '4', '5', '6', '×', '⌫', '1', '2', '3', '−', '( )', '0', DOT, FA ? '00' : '%', '+', '='];
+  const NAME = { C: W.clear, '⌫': W.del, '( )': W.par }, kindOf = k => (FX.includes(k) ? 'fx' : k === '=' ? 'eq' : /^[\d.,]+$/.test(k) ? null : 'op');
+  pop('calc', W.calc, el('div', { class: 'dc-scr' }, inp, out), el('div', { class: 'dc-keys' }, ...KEYS.map(k => el('button', { type: 'button', text: k, 'aria-label': NAME[k], class: kindOf(k), onclick: () => { key(k, kindOf(k)); if (!touch) inp.focus({ preventScroll: true }); } }))));
+
+  /* ---- when the bar folds ---- */
+  root.classList.add('dk-on'); if (PAGE === 'macro') root.style.setProperty('--dk-on', '#1a1305');   // dark words on its yellow, as on its own main buttons
+  seat(); document.body.append(sheet, bar, pops.find, pops.say, pops.pomo, pops.calc); go(); sync();
+  /* On a phone the bar follows the reading, with a will of its own only when the student clearly moves:
+     - it folds after 70 px down without a break, and opens after 110 px up without a break or near the top of the page (under 100 px);
+     - after any change it waits 400 ms; the bounce at the top and at the end of the page counts for nothing;
+     - pressed by hand, it stays as the student put it until 250 px in one direction or another view;
+     - it never changes while a panel is open, a field has the focus or the keyboard is up; it does not open over a section's Ask AI field.
+     - on Overview it is always folded, on every screen (`home`).
+     From 768 px only the button folds and opens it, and the choice is kept on this device. */
+  const DOWN = 70, UP = 110, TOP = 100, WAIT = 400, FREE = 250;
+  let last = scrollY, run = 0, lock = false, tick2 = 0;
+  const typing = () => { const a = document.activeElement; return !!a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable); };
+  const busy = () => !!cur || askOpen() || cookOpen() || typing() || root.style.getPropertyValue('--dk-kb') !== '';
+  const overField = () => [...document.querySelectorAll('.lask')].some(n => { const r = n.getBoundingClientRect(); return r.height && r.top < innerHeight && r.bottom > innerHeight * 2 / 3; });
+  const follow = () => {   // once a frame
+    tick2 = 0;
+    const y = scrollY, d = y - last, end = y + innerHeight >= root.scrollHeight - 4; last = y;
+    if (!d || (end && d < 0) || (y <= 0 && !(d < -TOP))) { run = 0; return; }   // the edges: no bounce is read as a change of direction (a jump to the top or down to the foot still counts)
+    if (busy()) { run = 0; return; }
+    run = Math.sign(d) === Math.sign(run) ? run + d : d;
+    if (lock) { if (Math.abs(run) < FREE) return; lock = false; }
+    if (performance.now() - at < WAIT) return;
+    if (open && run >= DOWN) { fold(false); run = 0; } else if (!open && (run <= -UP || (d < 0 && y < TOP)) && !overField()) { fold(true); run = 0; }
+  };
+  addEventListener('scroll', () => { if (phone.matches && !tick2) tick2 = requestAnimationFrame(follow); }, { passive: true });
+  addEventListener('hashchange', () => { lock = false; run = 0; });
+  toggle.addEventListener('click', () => { if (home()) return; if (open) { hide(); closeAsk(); closeCook(); } fold(!open); lock = true; run = 0; if (!phone.matches) { st.shut = !open; save(); } });
+  const start = () => fold(phone.matches ? scrollY < TOP : !st.shut);
+  still(); start(); size();
+  let atHome = home(); name();
+  new MutationObserver(() => {   // the tab has changed: folded on Overview, back as it would open on any other
+    if (home() === atHome) return; atHome = !atHome; lock = false; run = 0; name();
+    if (atHome) { hide(); fold(false); } else requestAnimationFrame(start);
+  }).observe(root, { attributes: true, attributeFilter: ['data-rhv'] });
+  phone.addEventListener('change', () => { still(); seat(); start(); size(); }); wide.addEventListener('change', name);
+  const watch = () => { const cc = document.querySelector('.cc'); if (cc) new MutationObserver(() => { if (cookOpen()) { hide(); closeAsk(); } mark(); }).observe(cc, { attributes: true, attributeFilter: ['data-view'] }); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(watch, 0)); else watch();   // the cookie surface is made once the page is read
+  addEventListener('rh:cookies', () => setTimeout(() => { const c = document.querySelector('.rh-cook'), r = c && c.getBoundingClientRect(); (r && r.top < innerHeight && r.bottom > 0 ? c : home() ? askFab : toggle).focus({ preventScroll: true }); }, 0));   // its own resting button is hidden here: the foot's Cookies opened it
+  let rT = 0; addEventListener('resize', () => { if (!rT) rT = requestAnimationFrame(() => { rT = 0; size(); }); }, { passive: true }); new ResizeObserver(size).observe(askLbl); if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+  addEventListener('storage', e => { if (e.key === KEY) { Object.assign(st, load()); clearInterval(tick); tick = st.end ? setInterval(draw, 1000) : 0; draw(); } });   // the same timer in every tab
 })();
 </script>
 <i id="rh-end" hidden></i>

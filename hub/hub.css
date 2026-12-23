@@ -38,14 +38,14 @@ button,a{font:inherit;color:inherit}
 .bm-i{display:grid;flex:none;width:var(--ic-md);height:var(--ic-md)}
 .bm-i svg{grid-area:1/1;transition:opacity var(--dur-2) var(--ease), transform var(--dur-3) var(--spring)}
 .bm-w{display:grid;justify-items:center;white-space:nowrap}
-.bm-w>span{grid-area:1/1;transition:opacity var(--dur-2) var(--ease), transform var(--dur-3) var(--ease), filter var(--dur-2) var(--ease)}
+.bm-w>span{grid-area:1/1;transition:opacity var(--dur-2) var(--ease), transform var(--dur-3) var(--ease)}
 .back-main .bm-i svg+svg,.back-main .bm-b{opacity:0}
 .back-main .bm-i svg+svg{transform:rotate(-70deg) scale(.5)}
-.back-main .bm-b{transform:translateY(6px);filter:blur(3px)}
+.back-main .bm-b{transform:translateY(6px)}
 html[data-view]:not([data-view="hub"]) .back-main{cursor:pointer}
 html[data-view]:not([data-view="hub"]) .back-main .bm-i svg:first-child{opacity:0;transform:rotate(70deg) scale(.5)}
 html[data-view]:not([data-view="hub"]) .back-main .bm-i svg+svg,html[data-view]:not([data-view="hub"]) .back-main .bm-b{opacity:1;transform:none;filter:none}
-html[data-view]:not([data-view="hub"]) .back-main :is(.bm-l,.bm-s){opacity:0;transform:translateY(-6px);filter:blur(3px)}
+html[data-view]:not([data-view="hub"]) .back-main :is(.bm-l,.bm-s){opacity:0;transform:translateY(-6px)}
 @media (prefers-reduced-motion:reduce){.bm-i svg,.bm-w>span{transition:none}}
 :is(.acct-link,.back-main,.about-link) svg{width:var(--ic-md);height:var(--ic-md);flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 :is([data-view="services"] .about-link,[data-view="account"] .acct-link){background-color:color-mix(in oklab, var(--accent) 22%, transparent)}   /* the view that is open */
@@ -111,7 +111,7 @@ html:not(.rh-placed) :is(.hubbar,.stage){visibility:hidden;animation:rh-unhide 0
 :root{--enter-h:48px}   /* the Enter course button's height: Review & Contact takes it too */
 .hit .enter-btn.lg{position:absolute;left:var(--bp,20px);right:var(--bp,20px);bottom:var(--bp,20px);height:var(--enter-h);min-height:var(--enter-h);padding:0;margin:0;
   pointer-events:auto;color:transparent;background-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
-  transition:opacity var(--dur-2) var(--ease), background-color var(--dur-3) var(--ease), background-position var(--dur-4) var(--ease), box-shadow var(--dur-3) var(--ease)}
+  transition:opacity var(--dur-2) var(--ease), background-color var(--dur-3) var(--ease), background-position var(--dur-4) var(--ease)}
 .hit .enter-btn.lg:hover{transform:none;background-color:rgba(255,255,255,.1);
   box-shadow:0 8px 26px -10px color-mix(in oklab, var(--accent) 70%, transparent)}
 .hit .enter-btn.lg::after{opacity:.1}
@@ -146,14 +146,15 @@ html:not(.rh-placed) :is(.hubbar,.stage){visibility:hidden;animation:rh-unhide 0
 #prev:hover svg{translate:-2px 0} #next:hover svg{translate:2px 0}
 .track{position:relative;z-index:3;flex:0 1 180px;min-width:0;height:40px;overflow:hidden;touch-action:pan-y;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent)}   /* five 36 px slots; narrower when the dock (as wide as Review & Contact) is, so the arrows stay inside it. The dots past them fade out at the edges */
-.dot{position:absolute;left:0;top:0;width:36px;height:40px;will-change:transform;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+.dot{position:absolute;left:0;top:0;width:36px;height:40px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
 .dot i{display:block;width:7px;height:7px;border-radius:var(--r-pill);background:color-mix(in oklab, var(--ink) 32%, transparent);
-  transition:scale var(--dur-2) var(--spring), background-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease)}
+  transition:scale var(--dur-2) var(--spring), background-color var(--dur-2) var(--ease)}
 .dot:hover i{scale:1.3;background:var(--dc);box-shadow:0 0 8px var(--dc)}
+.stage.moving :is(.dot,.ind){will-change:transform}   /* layers of their own only while they slide */
 /* the middle course is shown by the bubble: its own dot stays hidden under it, hovered or not */
 .dot[aria-current="true"] i,.dot[aria-current="true"]:hover i{opacity:0;scale:1}
 /* the course bubble: a little jelly of the course colour that glows, stretches when it travels and wobbles when it lands */
-.ind{position:absolute;left:0;top:50%;width:26px;height:10px;margin:-5px 0 0 -13px;border-radius:var(--r-pill);pointer-events:none;will-change:transform;
+.ind{position:absolute;left:0;top:50%;width:26px;height:10px;margin:-5px 0 0 -13px;border-radius:var(--r-pill);pointer-events:none;
   background:linear-gradient(90deg, var(--c1,#0f9d6b), var(--c2,#7fe0bd));
   box-shadow:0 0 16px -1px var(--c1,#0f9d6b), 0 0 4px var(--c2,#7fe0bd), inset 0 1px 1px rgba(255,255,255,.7), inset 0 -1px 2px rgba(0,0,0,.15)}
 .stage>.down{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));margin:0 auto;width:var(--btn-w,max-content);box-sizing:border-box;height:var(--enter-h);min-height:var(--enter-h);padding-block:0;z-index:6}   /* as wide and as high as Enter course */
@@ -184,28 +185,45 @@ html:not(.rh-placed) :is(.hubbar,.stage){visibility:hidden;animation:rh-unhide 0
 .prg .pf{stroke:color-mix(in oklab,var(--rc) 28%,#fff)}
 html[data-mood="day"] .prg .pf{stroke:color-mix(in oklab,var(--rc) 55%,var(--ink))}
 .prg b{position:relative;font-size:.75rem;font-weight:var(--w-semibold);font-variant-numeric:tabular-nums}
-@media (prefers-reduced-motion:no-preference){.prg .pf{transition:stroke-dasharray var(--dur-3) var(--ease)}}
 .flat-card button.pill{color:var(--muted);cursor:default}
 
 /* view change, going down: controls lift away, the room pushes in and melts, then the reviews rise in a cascade.
    Coming back is slower and calmer: the reviews sink away, the room settles, the controls ease back in. */
 .stage>.title,.stage>.dock,.stage>.down,.stage>.hit,.stage>.hub-flat{
-  transition:opacity var(--dur-3) var(--ease) var(--back,0s), translate var(--dur-4) var(--ease) var(--back,0s), filter var(--dur-3) var(--ease) var(--back,0s)}
+  transition:opacity var(--dur-3) var(--ease) var(--back,0s), translate var(--dur-4) var(--ease) var(--back,0s)}
 .stage>.title{--back:.7s} .stage>.hit,.stage>.hub-flat{--back:.78s} .stage>.dock{--back:.86s} .stage>.down{--back:.92s}
 /* Pricing, Account, Word / Excel, Enter course (.rh-leaving) and the arrival from a course (.rh-returning, then settling back) use the same movement */
 :is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="services"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"],.rh-leaving,.rh-returning) .stage>:is(.title,.dock,.down,.hit,.hub-flat){
-  opacity:0;filter:blur(6px);pointer-events:none;transition-duration:var(--dur-2),var(--dur-2),var(--dur-2)}
+  opacity:0;pointer-events:none;transition-duration:var(--dur-2),var(--dur-2)}
 :is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="services"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"],.rh-leaving,.rh-returning) .stage>.title{translate:0 -42px;transition-delay:0s}
 :is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="services"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"],.rh-leaving,.rh-returning) .stage>:is(.hit,.hub-flat){translate:0 -18px;transition-delay:.04s}
 :is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="services"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"],.rh-leaving,.rh-returning) .stage>.dock{translate:0 26px;transition-delay:.08s}
 :is([data-view="more"],[data-view="pricing"],[data-view="about"],[data-view="services"],[data-view="account"],[data-view="software"],[data-view="legal"],[data-view="patches"],.rh-leaving,.rh-returning) .stage>.down{translate:0 40px;transition-delay:.12s}
 /* arriving already melted, and restoring from the history: no transition */
+/* the rating, a thin glass pill over Review & Contact: it leaves and comes back with it */
+.stage>.home-rev{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(max(16px,env(safe-area-inset-bottom)) + var(--enter-h) + var(--rev-gap,6px));z-index:6;display:flex;align-items:center;justify-content:center;gap:var(--sp-3);white-space:nowrap;font-size:.84rem;
+  --back:.9s;transition:opacity var(--dur-3) var(--ease) var(--back), translate var(--dur-4) var(--ease) var(--back)}
+.stage.phone>.home-rev{bottom:calc(max(20px,calc(env(safe-area-inset-bottom) + 12px)) + var(--enter-h) + var(--rev-gap,6px))}
+.stage>.home-rev[hidden],.stage.no-rev>.home-rev{display:none}
+:is([data-view]:not([data-view="hub"]),.rh-leaving,.rh-returning) .stage>.home-rev{opacity:0;pointer-events:none;translate:0 34px;transition-duration:var(--dur-2);transition-delay:.1s}
+.home-rev button{position:relative;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 var(--sp-3);border:1px solid var(--rev-line);border-radius:var(--r-pill);background:var(--rev-glass);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 2px 8px -4px rgba(0,0,0,.25);
+  color:var(--ink);font:500 .75rem/1 var(--f-body,inherit);font-variant-numeric:tabular-nums;cursor:pointer;touch-action:manipulation;transition:background-color var(--dur-1) var(--ease)}
+.home-rev{--rev-glass:color-mix(in oklab,var(--room) 62%,transparent);--rev-line:color-mix(in oklab,var(--ink) 14%,transparent)}
+.home-rev button::after{content:"";position:absolute;inset:-8px 0}   /* a finger's target: 44 px high */
+.home-rev button:hover{background:color-mix(in oklab,var(--room) 82%,transparent)}
+.home-rev .hr-n{display:inline-flex;align-items:center;gap:var(--sp-1)}
+.home-rev i{font-style:normal;opacity:.6}
+.home-rev b,.home-rev .hr-go{font-weight:600}
+.home-rev .hr-s{color:#b97a06;font-size:.88rem;line-height:1}
+[data-mood="night"] .home-rev .hr-s{color:#f0b23c}
+.home-rev button:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
+.rv-none{display:grid;justify-items:center;gap:var(--sp-1);padding:var(--sp-5) var(--sp-4);text-align:center;color:var(--muted)}.rv-none b{color:var(--ink)}
 :is(.rh-returning,.rh-instant) .stage>*{transition:none!important}
 .rh-instant :is(#gl,.more,.more [data-anim]){transition:none!important}
 
 /* ---------- views 2 to 5: Review & Contact, Pricing, Account, Business Software (Word / Excel), laid over the melted room ---------- */
 .more{position:fixed;inset:0;z-index:20;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;visibility:hidden;
-  padding:max(76px,calc(env(safe-area-inset-top) + 66px)) 0 40px;transition:visibility 0s linear .85s;
+  padding:max(76px,calc(env(safe-area-inset-top) + 66px)) 0 var(--vf-b);transition:visibility 0s linear .85s;
   scrollbar-gutter:stable both-edges}   /* a view that starts to scroll (Register's longer card) keeps its place: no sideways jump */
 :is([data-view="more"] #more,[data-view="pricing"] #pricing,[data-view="about"] #about,[data-view="services"] #services,[data-view="account"] #account,[data-view="software"] #software,[data-view="legal"] #legal,[data-view="patches"] #patches){visibility:visible;transition:visibility 0s}
 .more-in{display:flex;flex-direction:column;align-items:center;gap:var(--sp-5);min-height:100%;padding:0 16px}
@@ -236,9 +254,9 @@ html[data-mood="day"] .prg .pf{stroke:color-mix(in oklab,var(--rc) 55%,var(--ink
 @media (max-width:600px){.links{grid-auto-flow:row;width:100%}.links .pill{width:100%}}
 /* under the contact: the disclaimer, the copyright and the way to the legal information */
 .legal-foot{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2)}
-.legal-foot .pill{margin-top:8px;min-height:30px;padding:4px 12px 4px 12px;gap:var(--sp-2);font-size:.78rem}   /* a quiet link, not a call to action */
+.legal-foot .pill{min-height:30px;padding:4px 12px 4px 12px;gap:var(--sp-2);font-size:.78rem}   /* a quiet link, not a call to action */
 .legal-pills{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--sp-2)}   /* two equal pills */
-.legal-pills .pill{justify-content:center;margin-top:8px;white-space:nowrap;width:9.8rem}   /* the same width, wide enough for the longer name */
+.legal-pills .pill{justify-content:center;white-space:nowrap;width:9.8rem}   /* the same width, wide enough for the longer name */
 .legal-foot .pill svg{width:var(--ic-sm);height:var(--ic-sm)}
 
 /* Legal information: the sections as frosted sheets (long text reads on an even surface), pills to jump to each. The pills
@@ -303,10 +321,11 @@ html[data-mood="day"] .prg .pf{stroke:color-mix(in oklab,var(--rc) 55%,var(--ink
 .pn.small p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.5}
 .pn.small .pn-v{font-size:.75rem;padding:4px 8px}
 .pn-more{display:flex;flex-direction:column;gap:var(--sp-4)}
-.pn-fold{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows var(--dur-3) var(--glide), opacity var(--dur-3) var(--ease)}
-.pn-fold.open{grid-template-rows:1fr;opacity:1}
+.pn-fold{display:grid;grid-template-rows:0fr;visibility:hidden}
+.pn-fold.open{grid-template-rows:1fr;visibility:visible}
+.pn-fold.open .pn-more,.pn-fold.open .pn-list{animation:rh-unfold var(--dur-3) var(--ease)}
 .pn-fold-in{overflow:hidden;min-height:0}
-@media (prefers-reduced-motion:reduce){.pn-fold{transition:none}}
+@media (prefers-reduced-motion:reduce){.pn-fold.open :is(.pn-more,.pn-list){animation:none}}
 .pn-toggle{width:100%;border:0;display:flex;align-items:center;justify-content:center;gap:var(--sp-2);cursor:pointer;min-height:40px;padding:8px 8px 8px 16px;border-radius:var(--r-pill);font:600 .9rem var(--f-display);color:var(--ink);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);transition:background-color var(--dur-2) var(--ease)}
 .pn-toggle:hover{background:var(--glass-hi)}
 .pn-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -355,10 +374,10 @@ html[data-mood="day"] .prg .pf{stroke:color-mix(in oklab,var(--rc) 55%,var(--ink
    softly blurred, the new ones arrive just after them */
 .swap{display:grid}
 .swap>*{grid-area:1/1;transition:opacity var(--dur-2) var(--ease), translate var(--dur-2) var(--ease), visibility 0s}
-.acct .swap>*{opacity:0;translate:0 6px;filter:blur(3px);visibility:hidden;
-  transition:opacity var(--dur-1) var(--ease), translate var(--dur-2) var(--ease), filter var(--dur-1) var(--ease), visibility 0s linear .3s}
-:is(.acct[data-mode="login"] .on-login,.acct[data-mode="register"] .on-register,.acct[data-mode="forgot"] .on-forgot,.acct[data-mode="reset"] .on-reset,.acct[data-mode="confirm"] .on-confirm){opacity:1;translate:0 0;filter:none;visibility:visible;
-  transition:opacity var(--dur-2) var(--ease) .12s, translate var(--dur-3) var(--ease) .12s, filter var(--dur-2) var(--ease) .12s, visibility 0s}
+.acct .swap>*{opacity:0;translate:0 6px;visibility:hidden;
+  transition:opacity var(--dur-1) var(--ease), translate var(--dur-2) var(--ease), visibility 0s linear .3s}
+:is(.acct[data-mode="login"] .on-login,.acct[data-mode="register"] .on-register,.acct[data-mode="forgot"] .on-forgot,.acct[data-mode="reset"] .on-reset,.acct[data-mode="confirm"] .on-confirm){opacity:1;translate:0 0;visibility:visible;
+  transition:opacity var(--dur-2) var(--ease) .12s, translate var(--dur-3) var(--ease) .12s, visibility 0s}
 .acct-head{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);text-align:center;padding:16px 0 4px}
 .acct-head h2{margin:0;font-family:var(--f-display);font-weight:600;letter-spacing:-.03em;font-size:clamp(1.7rem,3.6vw,2.15rem);line-height:1.05;text-wrap:balance}
 .acct-head p{margin:0;color:var(--muted);font-size:.95rem}
@@ -371,9 +390,10 @@ html[data-mood="day"] .prg .pf{stroke:color-mix(in oklab,var(--rc) 55%,var(--ink
 .acct-f input:hover{background-color:color-mix(in oklab, var(--room) 30%, transparent)}
 .acct-f input:focus-visible{outline:2px solid color-mix(in oklab, var(--ink) 75%, transparent);outline-offset:2px}
 /* the rows a mode needs open, the others close (Name to register, the second password to choose a new one) */
-.acct-grow{display:grid;grid-template-rows:0fr;opacity:0;margin-bottom:-12px;transition:grid-template-rows var(--dur-3) var(--glide), opacity var(--dur-1) var(--ease), margin var(--dur-3) var(--glide)}
+.acct-grow{display:grid;grid-template-rows:0fr;opacity:0;margin-bottom:-12px}
 .acct-grow>*{min-height:0;overflow:hidden;padding:3px;margin:-3px}   /* room for the focus ring */
-.acct-grow.open{grid-template-rows:1fr;opacity:1;margin-bottom:0;transition:grid-template-rows var(--dur-3) var(--glide), opacity var(--dur-2) var(--ease) .15s, margin var(--dur-3) var(--glide)}   /* the row opens, then its field fades in */
+.acct-grow.open{grid-template-rows:1fr;opacity:1;margin-bottom:0}   /* the row takes its place, then its field fades in */
+@media (prefers-reduced-motion:no-preference){.acct-grow.open>*{animation:rh-unfold var(--dur-2) var(--ease)}}
 .acct-go{width:100%;height:48px;margin-top:8px}
 .acct-msg{margin:0;text-align:center;font-size:.88rem;color:var(--muted)}
 .acct-msg:empty{display:none}
@@ -578,8 +598,8 @@ rect.dash-hit:hover{fill:color-mix(in oklab, var(--dash-ink) 5%, transparent)}
 .plan.sw-word{--c:#2b5fc4} .plan.sw-excel{--c:#107c41}
 .plan .sw-sub{margin:-10px 0 4px;text-align:center;color:var(--muted);font-size:.84rem;line-height:1.35}
 /* Enter Training: as the hub's controls on Enter course, the view lifts away, fading and blurring, before the training opens */
-html.rh-view-out #software [data-anim]{opacity:0;filter:blur(6px);translate:0 -18px;pointer-events:none;
-  transition:opacity var(--dur-2) var(--ease) calc(var(--i,0) * 40ms), translate var(--dur-2) var(--ease) calc(var(--i,0) * 40ms), filter var(--dur-2) var(--ease) calc(var(--i,0) * 40ms)}
+html.rh-view-out #software [data-anim]{opacity:0;translate:0 -18px;pointer-events:none;
+  transition:opacity var(--dur-2) var(--ease) calc(var(--i,0) * 40ms), translate var(--dur-2) var(--ease) calc(var(--i,0) * 40ms)}
 
 @media (prefers-reduced-motion:reduce){
   #gl,.more,.more [data-anim],.stage>*,.enter-btn,.swap>*,.acct-grow,.acct .seg.acct-mode :is(.thumb,button){transition:none!important}
@@ -633,11 +653,15 @@ html:has(.stage.phone) .nb svg{width:16px;height:16px}
 .push-ic{width:38px;height:38px}
 
 /* entering a course: the Updates bubble is restyled as the Ask AI bubble of the course pages (same corner, size and look) */
-html.rh .nb.lg.nb-ask{left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));min-height:48px;height:auto;width:auto;padding:12px 20px 12px 16px;border-radius:25px;pointer-events:none}
-html.rh:has(.stage.phone) .nb.lg.nb-ask{left:max(16px,env(safe-area-inset-left,0px));width:auto;height:auto;min-height:48px;padding:12px 20px 12px 16px;border-radius:25px;justify-content:flex-start}
-html.rh:has(.stage.phone) .nb.nb-ask svg{width:var(--ic-lg);height:var(--ic-lg)}
-@media (max-width:600px){html.rh .nb.lg.nb-ask,html.rh:has(.stage.phone) .nb.lg.nb-ask{padding:13px}}
-@media (min-width:701px){html.rh:has(#down):not(:has(.stage.phone)) .nb.lg.nb-ask{border-radius:25px;min-height:48px;height:auto;padding:12px 20px 12px 16px}}
+/* entering a course on a phone: the bubble becomes the course page's round Ask AI button, at the same corner and size (dock/dock.css). From 768 px that button
+   stands by the tools bar, bottom right: the bubble fades instead. The Cookies button is in that bar too, so it fades on every screen */
+html.rh .nb.lg.nb-ask.nb-ask{left:max(16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));box-sizing:border-box;width:48px;height:48px;min-height:0;padding:0;justify-content:center;border-radius:24px;pointer-events:none}
+html.rh .nb.nb-ask.nb-ask svg{width:18px;height:18px}.nb.nb-ask:not(.nb-wide) .nb-lbl{display:none}
+@media (min-width:768px){html.rh .nb.lg.nb-ask.nb-ask{left:max(20px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px))}}
+html.rh .nb.lg.nb-ask.nb-wide{width:auto;padding:0 15px}
+html.rh:has(#down):not(:has(.stage.phone)) .nb.lg.nb-ask{height:48px;min-height:0;border-radius:24px}
+html.rh .nb.lg.nb-ask::before{opacity:0;transition:opacity .4s ease}
+html.rh.rh-leaving :is(div.cc.lg.lg[data-view="dot"],.nb.lg:not(.nb-ask)){opacity:0;pointer-events:none;transition:opacity var(--dur-2) ease}
 
 /* Patch notes: the notification switch (the kit's segmented switch, Off | On) */
 .pn-notify{width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);margin-top:var(--sp-4);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-lg);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);text-align:left}
@@ -742,7 +766,6 @@ html.rh body :is(h1,h2){font-family:var(--f-head);font-weight:900;font-stretch:1
 /* Touch targets (16 December 2026): the phones' 32 px icon controls press from a slightly larger area; the small links and the
    disclosure toggle get padding that reaches past their text (it does not move anything) */
 @media (max-width:700px){:is(.back-main,.acct-link,.about-link)::after{content:"";position:absolute;inset:-6px -2px}}
-.legal-pills .pill{min-height:36px}
 .acct-linkbtn{padding:10px 8px;margin:-6px -2px}
 .acct-legal{padding-block:8px}
 .dash-table summary{padding-block:12px;margin-block:-10px}
@@ -759,3 +782,28 @@ html.rh body :is(h1,h2){font-family:var(--f-head);font-weight:900;font-stretch:1
   .arrow::after{content:"";position:absolute;inset:-2px}
   .dot::after{content:"";position:absolute;inset:-2px 0}
 }
+
+/* The last row of a view (.vfoot, 23 December 2026): pills or one line of small print, on the same line as the two round buttons in the
+   corners (Updates and Cookies) and between them, with nothing under it. A long small print grows upwards. --vf-b: how far the buttons'
+   line is from the screen's bottom, --vf-h: their height, --vf-x: a button's place, from the edge of the screen (cookies.css, .nb) */
+html{--vf-b:var(--ck-b,16px);--vf-h:46px;--vf-x:156px}
+html[lang="fr"]{--vf-x:172px}   /* Mises à jour is a longer word */
+/* a small phone held sideways: Review & Contact is not in a view, so the buttons come down to the corners there */
+@media (max-width:700px){html.rh:has(#down):not([data-view="hub"]):not(:has(.stage.phone)){--ck-b:max(16px,env(safe-area-inset-bottom,0px))}}
+html.rh:has(.stage.phone){--vf-h:var(--ck-s,36px);--vf-x:calc(var(--ck-s,36px) + 12px)}
+.vfoot{box-sizing:border-box;min-height:var(--vf-h);max-width:calc(100vw - 2*var(--vf-x));margin-top:auto;align-self:center}
+p.vfoot{align-content:center;text-wrap:balance}
+.legal-foot{margin-top:auto}
+.legal-foot .legal-pills{align-items:stretch;margin-top:var(--sp-2)}
+.legal-pills .pill{min-height:var(--vf-h)}
+@media (max-width:700px){
+  p.vfoot{font-size:.75rem;line-height:1.35}
+  :is(#software,#legal) .price-head h2{font-size:clamp(1.6rem,9.4vw,2.4rem)}
+  html[lang="fr"] :is(#software,#legal) .price-head h2{font-size:clamp(1.6rem,8.4vw,2.2rem)}   /* one long word: it ran off the screen */
+  .legal-foot .legal-pills{display:flex;width:100%;gap:var(--sp-1)}
+  .legal-foot .legal-pills .pill{flex:1 1 auto;width:auto;min-width:0;max-width:170px;padding:2px 6px;gap:var(--sp-1);font-size:.75rem}
+}
+/* About on a computer: its two cards stay centred side by side, the copyright under them */
+@media (min-width:900px){#about .more-in{position:relative;box-sizing:border-box;padding-bottom:calc(var(--vf-h) + var(--sp-5))}#about .vfoot{position:absolute;inset:auto 0 0;margin:0 auto;width:fit-content}}
+/* the first visit's cookie bar lies over the bottom: the last row can still be scrolled above it */
+@media (max-width:1100px){html:has(.cc[data-view="bar"]){--vf-b:calc(var(--ck-b,16px) + var(--cc-room,0px) + 46px)}}

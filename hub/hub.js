@@ -79,12 +79,12 @@
     const top = 14 + 44, T = short ? Math.max(40, Math.min(H * 0.12, 56)) : phone ? Math.min(Math.max(H * 0.12, 70), 112) : Math.min(Math.max(H * 0.15, 76), 160);
     let Wb = phone ? Math.min(W - 2 * Math.max(20, Math.min(W * 0.06, 28)), 380) : narrow ? Math.min(W * 0.64, 290) : Math.max(300, Math.min(W * 0.25, 400));
     const gap = phone ? (W - Wb) / 2 + 32 : narrow ? 10 : Math.max(22, W * 0.02);   // a phone's neighbours start 32 px off the screen
-    const below = short ? 14 + 50 + 12 : phone ? 24 + 50 + 12 + 46 + 16 : 24 + 50 + 16 + 48 + 16, under = short ? 14 : 24;
+    const below = short ? 14 + 50 + 12 : phone ? 24 + 50 + 12 + 46 + 16 : 24 + 50 + 40 + 48 + 16, under = short ? 14 : 24;
     const Hb = short ? Math.max(150, H - top - T - below - 4)
       : phone ? Math.max(190, Math.min(Wb * 0.76, H - top - T - below - 8))
       : Math.max(220, Math.min(Wb * (narrow ? 1.34 : 1.12), H - top - T - below - 8, H * 0.56));
     if (short) Wb = Math.min(Wb, Hb * 1.15);
-    const group = T + 4 + Hb + under + 50 + (phone ? 12 + 46 : 0), shift = short ? 0 : Math.max(0, (H - top - (phone ? 16 : 80) - group) * 0.4);
+    const group = T + 4 + Hb + under + 50 + (phone ? 12 + 46 : 0), shift = short ? 0 : Math.max(0, (H - top - (phone ? 16 : 104) - group) * 0.4);
     const cy = top + shift + T + 4 + Hb / 2;
     const x0 = Wb / 2 + gap, sMax = Math.max(cy, H - cy) * 1.12 / (Hb / 2);
     const titleFs = Math.round(Math.min(Math.max(Math.min(W * (narrow ? 0.135 : 0.085), T * 0.66), short ? 30 : 34), 104));
@@ -105,6 +105,7 @@
       const room = G.W * 0.88;
       if (tt.scrollWidth > room) { fs = Math.max(18, Math.floor(fs * room / tt.scrollWidth)); st.setProperty('--title-fs', fs + 'px'); }
     }
+    { const room = G.H - (G.phone ? 20 : 16) - 48 - (G.dockY + 24); stage.classList.toggle('no-rev', G.short || room < 36); st.setProperty('--rev-gap', (room - 28) / 2 + 'px'); }   // the rating pill stands half way between the carousel dock and Review & Contact
     st.setProperty('--dock-y', G.dockY + 'px'); st.setProperty('--down-y', G.downY + 'px'); st.setProperty('--cy', G.cy + 'px'); st.setProperty('--bp', G.bp + 'px');
     root.style.setProperty('--btn-w', (G.Wb - 2 * G.bp) + 'px');
     { const dn = $('down'), dh = dn && dn.offsetHeight; if (dh) root.style.setProperty('--down-h', dh + 'px'); }   // the carousel dock takes Review & Contact's height too   // the Enter course button: the phones' top bar and Review & Contact take its width
@@ -463,7 +464,7 @@ void main(){
         [...flatRow.children].forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
         if (best !== mod(Math.round(target))) { target = offset = best; wake(); }
       }, 90);
-    });
+    }, { passive: true });
   }
 
   // ---------- carousel state ----------
@@ -477,6 +478,9 @@ void main(){
     b.onclick = () => { if (!swiped) goTo(i); }; track.append(b); return b;
   });
   let glow = unit(COURSES[START].color);
+  // the course's colour on the whole page: every element is styled again, so it waits until the cards are still, or a view opens (the cards and the dots carry their own)
+  let tone = '', toneT = 0;
+  const setTone = () => { clearTimeout(toneT); if (tone && root.style.getPropertyValue('--rh-accent') !== tone) root.style.setProperty('--rh-accent', tone); };
   function setActive(a) {
     active = a;
     const k = COURSES[a];
@@ -485,7 +489,7 @@ void main(){
     if (k.href) enterBtn.href = k.href;
     if (k.ext) { enterBtn.target = '_blank'; enterBtn.rel = 'noopener noreferrer'; } else { enterBtn.removeAttribute('target'); enterBtn.removeAttribute('rel'); }
     enterBtn.setAttribute('aria-label', enterName(k));
-    root.style.setProperty('--rh-accent', k.color);
+    tone = k.color; clearTimeout(toneT); toneT = setTimeout(setTone, live.textContent && root.dataset.view === 'hub' ? 1200 : 0);
     live.textContent = k.course + (k.href ? '' : ', ' + k.soon.toLowerCase()) + '. Course ' + (a + 1) + ' of ' + N + '.';
     if (flat) {
       const c = flatRow.children[a], mid = flatRow.scrollLeft + flatRow.clientWidth / 2;
@@ -496,9 +500,12 @@ void main(){
   // edges (asked on 21 December 2026, when Nexus's subjects joined). The bubble stays in the middle; its springy lag makes it stretch and wobble.
   let indX = null, indV = 0;
   const IK = 420, IC = 2 * Math.sqrt(IK) * 0.6;
+  let trackW = track.clientWidth || 180, slotW = 0, tint = '';   // measured when the dock changes size, never inside a frame
+  if (window.ResizeObserver) new ResizeObserver(() => { trackW = track.clientWidth || 180; wake(); }).observe(track);
   function moveIndicator(dt) {
-    const m = mod(offset), wide = track.clientWidth || 180, slot = wide / SHOWN, tx = slot * offset;   // a dot's room: 36, less when the dock is narrow
-    dots.forEach((d, i) => { d.style.transform = `translateX(${(wide / 2 + slot * (wrap(i - m) - 0.5)).toFixed(2)}px)`; d.style.width = slot + 'px'; });
+    const m = mod(offset), wide = trackW, slot = wide / SHOWN, tx = slot * offset;   // a dot's room: 36, less when the dock is narrow
+    dots.forEach((d, i) => { d.style.transform = `translate3d(${(wide / 2 + slot * (wrap(i - m) - 0.5)).toFixed(2)}px,0,0)`; });
+    if (slot !== slotW) { slotW = slot; dots.forEach(d => { d.style.width = slot + 'px'; }); }
     if (indX === null || reduce) { indX = tx; indV = 0; }
     else for (let left = dt; left > 0; left -= 1 / 240) {
       const h = Math.min(left, 1 / 240);
@@ -507,9 +514,8 @@ void main(){
     const i0 = Math.floor(m) % N, c = mix(COURSES[i0].color, COURSES[(i0 + 1) % N].color, m - Math.floor(m));
     const sp = Math.abs(indV), sx = 1 + Math.min(sp / 380, 0.9), sy = 1 - Math.min(sp / 2600, 0.22);
     const lag = Math.max(-slot * 0.7, Math.min(slot * 0.7, indX - tx));
-    ind.style.transform = `translateX(${(wide / 2 + lag).toFixed(2)}px) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
-    ind.style.setProperty('--c1', css(c));
-    ind.style.setProperty('--c2', css(c.map(v => Math.round(v + (255 - v) * 0.45))));
+    ind.style.transform = `translate3d(${(wide / 2 + lag).toFixed(2)}px,0,0) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
+    if (css(c) !== tint) { tint = css(c); ind.style.setProperty('--c1', tint); ind.style.setProperty('--c2', css(c.map(v => Math.round(v + (255 - v) * 0.45)))); }
     return Math.abs(tx - indX) < 0.05 && Math.abs(indV) < 1;
   }
   // a dot goes to its course by the way it shows on
@@ -542,7 +548,7 @@ void main(){
     target += d / 360; wake();
     clearTimeout(snapT); snapT = setTimeout(() => { target = Math.round(target); wake(); }, 130);
   }, { passive: false });
-  const UI = '.dock,.down,.enter-btn';
+  const UI = '.dock,.down,.home-rev,.enter-btn';
   let drag = null, justDragged = false;
   stage.addEventListener('pointerdown', e => {
     if (flat || e.button !== 0 || e.target.closest(UI)) return;
@@ -586,7 +592,7 @@ void main(){
   function showView(v, instant) {
     const was = root.dataset.view;
     if (was === v) return;
-    root.dataset.view = v;
+    setTone(); root.dataset.view = v;
     restRims();
     const away = v !== 'hub';
     stage.inert = away;
@@ -685,17 +691,17 @@ void main(){
   $('down').onclick = () => { pushed = true; location.hash = 'reviews'; };
   for (const [id, v] of [['aboutLink2', 'about'], ['accountLink', 'account'], ['legalLink', 'legal'], ['patchLink', 'patches']])
     $(id).addEventListener('click', e => { e.preventDefault(); if (e.currentTarget.getAttribute('aria-disabled') !== 'true') openView(v); });
-  // entering a course: the Updates bubble turns into the Ask AI bubble that waits at the same corner on the course page
+  // entering a course: the Updates bubble turns into the Ask AI button that waits at the same corner on the course page
   let toAsk = false;
   function nbToAsk() {
     const nb = $('notifyBubble'); if (!nb || toAsk || reduce) return; toAsk = true;
-    const box = q => ({ left: q.left + 'px', top: q.top + 'px', width: q.width + 'px', height: q.height + 'px', borderRadius: getComputedStyle(nb).borderRadius });
-    const a = nb.getBoundingClientRect(), r0 = box(a);
-    nb.classList.add('nb-ask'); nb.setAttribute('aria-hidden', 'true'); nb.tabIndex = -1;
-    nb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a8.5 8.5 0 1 1-3.9 16.06L3.6 20.4l1.3-4.2A8.5 8.5 0 0 1 12 3z"/><path d="M9.9 9.4a2.2 2.2 0 1 1 3 2.05c-.55.27-.9.7-.9 1.3v.35M12 15.6h.01"/></svg><span class="nb-lbl">' + shown('Ask AI') + '</span>';
-    const b = nb.getBoundingClientRect(), r1 = box(b);
-    nb.animate([r0, r1], { duration: 620, easing: 'cubic-bezier(.32,.72,0,1)' });
-    for (const c of nb.children) c.animate([{ opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 360, delay: 160, easing: 'ease-out', fill: 'backwards' });
+    const a = nb.getBoundingClientRect();
+    let shut = false; try { shut = !!JSON.parse(localStorage.getItem('rh-dock-v1')).shut; } catch (e) {}   // the course's tools bar, open or folded: Ask AI has its words while it is open, from 900 px (dock/dock.css)
+    nb.classList.add('nb-ask'); nb.classList.toggle('nb-wide', innerWidth >= 900 && !shut); nb.setAttribute('aria-hidden', 'true'); nb.tabIndex = -1;
+    nb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a8.5 8.5 0 1 1-3.9 16.06L3.6 20.4l1.3-4.2A8.5 8.5 0 0 1 12 3z"/><path d="M12 8.4c.35 2 1.1 2.75 3.1 3.1-2 .35-2.75 1.1-3.1 3.1-.35-2-1.1-2.75-3.1-3.1 2-.35 2.75-1.1 3.1-3.1z" fill="currentColor"/></svg><span class="nb-lbl">' + shown('Ask AI') + '</span>';
+    const b = nb.getBoundingClientRect(), one = 'cubic-bezier(.22,1,.36,1)';   // it takes its new shape at once and slides from its old corner: transform and opacity alone
+    nb.animate([{ transform: `translate3d(${(a.left - b.left).toFixed(1)}px,${(a.bottom - b.bottom).toFixed(1)}px,0)` }, { transform: 'none' }], { duration: 420, easing: one });
+    for (const c of nb.children) c.animate([{ opacity: 0, transform: 'scale(.8)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: one, fill: 'backwards' });
   }
   // Services: Break (the click and collect) and Room (the school's booking form). The links are in one place each
   const BREAK_URL = 'https://allresto.moneweb.fr/external-auth/signin-saml2-customer';
@@ -724,7 +730,7 @@ void main(){
   addEventListener('pointerdown', e => { if (svcOpen && !svcMenu.contains(e.target) && !svcLink.contains(e.target)) svcShow(false); }, true);
   addEventListener('keydown', e => { if (e.key === 'Escape' && svcOpen) { svcShow(false); svcLink.focus(); } });
   addEventListener('hashchange', () => { if (svcOpen) svcShow(false); });   // Account, Legal, Review & Contact: the menu does not stay over them
-  addEventListener('resize', () => { if (svcOpen) svcPlace(); });
+  addEventListener('resize', RH.frame(() => { if (svcOpen) svcPlace(); }), { passive: true });
   if (window.ResizeObserver) new ResizeObserver(() => { if (svcOpen) svcPlace(); }).observe(document.querySelector('.hubbar'));
   if (window.ResizeObserver) new ResizeObserver(() => { if (svcOpen) svcPlace(); }).observe(document.querySelector('.topdock'));
   // Room: the last moment to book is 48 hours before the time wanted
@@ -811,7 +817,7 @@ void main(){
   const ROWS = { login: ['acctGoogleRow', 'acctEmailRow', 'acctPassRow'], register: ['acctGoogleRow', 'acctNameRow', 'acctEmailRow', 'acctPassRow', 'acctTermsRow', 'acctShareRow'], forgot: ['acctEmailRow'], reset: ['acctPassRow', 'acctPass2Row'], confirm: [] };
   // the terms of use in force (Legal information, "Last updated": change both together). Registering needs them ticked;
   // the account keeps this date (rh_terms), and Continue with Google saves it on an account that has none yet
-  const TERMS = '2026-12-22';
+  const TERMS = '2026-12-23';
   let resetting = false, busy = false;
   const say = (m, ...v) => { acctMsg.textContent = ''; requestAnimationFrame(() => { acctMsg.textContent = v.reduce((s, x, i) => s.replace('{' + i + '}', x), m); }); };   // said again on every try
   const setMode = (m, keepMsg) => {
@@ -1074,8 +1080,8 @@ void main(){
   viewBtn.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); viewDrop(true); } });
   addEventListener('pointerdown', e => { if (viewOpen && !viewMenu.contains(e.target) && !viewBtn.contains(e.target)) viewDrop(false); }, true);
   addEventListener('keydown', e => { if (e.key === 'Escape' && viewOpen) { e.stopImmediatePropagation(); viewDrop(false); viewBtn.focus(); } }, true);   // first, and alone: Escape also closes the hub's open page
-  addEventListener('scroll', () => { if (viewOpen) viewPlace(); }, true);   // the header scrolls with the page: the panel stays with its button
-  addEventListener('resize', () => { if (viewOpen) viewPlace(); });
+  addEventListener('scroll', RH.frame(() => { if (viewOpen) viewPlace(); }), { capture: true, passive: true });   // the header scrolls with the page: the panel stays with its button
+  addEventListener('resize', RH.frame(() => { if (viewOpen) viewPlace(); }), { passive: true });
   addEventListener('hashchange', () => viewDrop(false));
   function dashShow(v) {
     const own = v === 'admin'; for (const i of viewItems) i.setAttribute('aria-checked', String(i.dataset.view === v));
@@ -1166,25 +1172,16 @@ void main(){
       const open = box.getBoundingClientRect();   // the open size, and the button it grows out of
       const to = { left: from.left, width: from.width, height: open.height, top: Math.max(8, from.bottom - open.height) };   // open upward from the button: both share the bottom edge
       const place = q => Object.assign(box.style, { left: q.left + 'px', top: q.top + 'px', width: q.width + 'px', height: q.height + 'px', bottom: 'auto', transform: 'none' });
-      const rad = q => (q === from ? from.height / 2 : 28) + 'px';
       place(to); box.style.visibility = ''; down.style.visibility = 'hidden';
       const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const morph = (a, b, then) => {
-        if (still) { place(b); box.style.borderRadius = rad(b); if (then) then(); return; }
-        const kf = q => ({ left: q.left + 'px', top: q.top + 'px', width: q.width + 'px', height: q.height + 'px', borderRadius: rad(q) });
-        const an = box.animate([kf(a), kf(b)], { duration: 520, easing: 'cubic-bezier(.32,.72,0,1)', fill: 'forwards' });
-        an.onfinish = () => { place(b); box.style.borderRadius = rad(b); an.cancel(); if (then) then(); };
-      };
-      box.style.borderRadius = rad(from);
-      morph(from, to, () => { box.style.borderRadius = ''; });
-      face.animate([{ opacity: 0, filter: 'blur(6px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 320, delay: still ? 0 : 240, easing: 'ease-out', fill: 'backwards' });
+      const move = (from, to, ms, then) => { if (still) { if (then) then(); return; } box.animate([from, to], { duration: ms, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' }).finished.then(then || (() => {}), () => {}); };
+      const away = { opacity: 0, transform: 'translate3d(0,8px,0) scale(.98)' }, there = { opacity: 1, transform: 'none' };
+      box.style.transformOrigin = '50% 100%'; move(away, there, 260);
       let closing = false;
       const close = () => {
         if (closing) return; closing = true; mark();
-        const cur = box.getBoundingClientRect(); box.style.borderRadius = rad(to);
-        face.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' });
         const back = () => { box.remove(); down.style.visibility = ''; };
-        morph(cur, down.getBoundingClientRect(), back);
+        move(there, away, 160, back);
         setTimeout(back, still ? 0 : 700);   // whatever the animation does, the button is back
         document.removeEventListener('keydown', esc);
       };

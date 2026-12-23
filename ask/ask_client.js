@@ -2,7 +2,7 @@
   /* Ask AI panel: text only. Talks to the site's own function at /api/ask. */
   const me = document.currentScript; if (!me || !/^https?:$/.test(location.protocol)) return;
   const COURSE = me.dataset.course, NAME = me.dataset.name || 'this course';
-  let EX = []; try { EX = JSON.parse(me.dataset.examples || '[]'); } catch (e) {}
+  let EX = []; try { EX = JSON.parse(me.dataset.examples || '{}')[document.documentElement.lang === 'fr' ? 'fr' : 'en'] || []; } catch (e) {}   // two example questions, in the page's language
   const DAILY = 30, KEY = 'ask-ai-v1';
   const el = (tag, attrs, ...kids) => { const e = document.createElement(tag); for (const k in attrs || {}) { const v = attrs[k]; if (v == null || v === false) continue; if (k === 'text') e.textContent = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
   const store = { get() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }, set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} } };
@@ -73,8 +73,8 @@
 
   /* ---- UI ---- */
   const icon = () => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true');
-    // a round speech bubble (centre 12, 11.5) and a question mark centred inside it
-    s.innerHTML = '<path d="M12 3a8.5 8.5 0 1 1-3.9 16.06L3.6 20.4l1.3-4.2A8.5 8.5 0 0 1 12 3z"/><path d="M9.9 9.4a2.2 2.2 0 1 1 3 2.05c-.55.27-.9.7-.9 1.3v.35M12 15.6h.01"/>'; return s; };
+    // a round speech bubble (centre 12, 11.5) and a sparkle centred inside it: AI, not help. The same drawing is in hub/hub.js (nbToAsk)
+    s.innerHTML = '<path d="M12 3a8.5 8.5 0 1 1-3.9 16.06L3.6 20.4l1.3-4.2A8.5 8.5 0 0 1 12 3z"/><path d="M12 8.4c.35 2 1.1 2.75 3.1 3.1-2 .35-2.75 1.1-3.1 3.1-.35-2-1.1-2.75-3.1-3.1 2-.35 2.75-1.1 3.1-3.1z" fill="currentColor"/>'; return s; };
   const fab = el('button', { class: 'ask-fab', type: 'button', 'aria-haspopup': 'dialog', 'aria-label': `Ask the AI a question about ${NAME}` }, icon(), el('span', { class: 'ask-lbl', text: 'Ask AI' }));
   const log = el('div', { class: 'ask-log', 'aria-live': 'polite' });
   const ta = el('textarea', { rows: '1', maxlength: '500', placeholder: 'Type your question…', 'aria-label': 'Your question', dir: 'auto' });
@@ -91,55 +91,34 @@
   const showLeft = () => { const n = Math.max(0, DAILY - used()); left.textContent = `${n} question${n === 1 ? '' : 's'} left today`; };
   const scroll = () => { log.scrollTop = log.scrollHeight; };
   function intro() {
-    log.replaceChildren(el('div', { class: 'ask-msg bot' }, el('div', { class: 'ask-intro', text: `Hi! Ask me anything about ${NAME}: a definition, a method, an exercise you are stuck on. I answer from the course notes on this site, in the language you write in. Don't share personal information.` })),
+    log.replaceChildren(el('div', { class: 'ask-msg bot' }, el('div', { class: 'ask-intro', text: document.documentElement.lang === 'fr' ? 'Une définition, une méthode, un exercice : je réponds à partir des notes du cours. Ne partage pas d\'informations personnelles.' : 'A definition, a method, an exercise: I answer from the course notes. Don\'t share personal information.' })),
       // a chip sends its question as shown (in French when the page is)
       EX.length ? el('div', { class: 'ask-chips' }, EX.map(q => el('button', { type: 'button', text: q, onclick: e => { ta.value = e.currentTarget.textContent; ask(); } }))) : null);
     showLeft();
   }
   function bubble(cls, html, text) { const b = el('div', { class: 'ask-msg ' + cls, dir: 'auto' }); if (html != null) b.innerHTML = html; else b.textContent = text; log.append(b); scroll(); return b; }
-  /* The morph (as the cookie surface, base/cookies.js): one glass shape that changes size. The panel's box animates from the
-     button's box to its own (left, top, width, height, radius and colour), on the spring; its content rises from a short blur,
-     and the button's content leaves at once. Closing runs it back into the button, which fades in as the panel lands.
-     Reduced motion: no morph. */
+  /* The panel rises from its button and sinks back into it, on opacity and transform alone: no size is animated, so nothing is laid out while it moves.
+     Reduced motion: it is simply there. */
   let closing = false;
-  const token = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  const ms = name => parseFloat(token(name)) * 1000;
+  const ONE = 'cubic-bezier(.22,1,.36,1)', HERE = { opacity: 1, transform: 'none' }, AWAY = { opacity: 0, transform: 'translate3d(0,8px,0) scale(.98)' };
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const boxOf = n => {
-    const b = n.getBoundingClientRect(), cs = getComputedStyle(n);
-    const r = Math.min(parseFloat(cs.borderTopLeftRadius) || 0, b.height / 2);   // the button's pill radius is capped to half its height
-    return { left: b.left, top: b.top, width: b.width, height: b.height, r, bg: cs.backgroundColor };
-  };
-  const frame = f => ({ left: f.left + 'px', top: f.top + 'px', width: f.width + 'px', height: f.height + 'px', borderRadius: f.r + 'px', backgroundColor: f.bg });
-  // the panel's content keeps the panel's final width while the box is smaller (as the cookie face): it is clipped, not reflowed
-  const keepWidth = w => [...panel.children].forEach(c => { c.style.width = w ? w + 'px' : ''; });
   function open() {
     if (!panel.hidden || closing) return;
     back = document.activeElement;
-    const from = boxOf(fab);
     panel.hidden = false; fab.hidden = true; document.documentElement.classList.add('ask-lock');
     if (!log.childElementCount) intro(); showLeft();
     if (!calm()) {
-      const to = boxOf(panel);
-      keepWidth(to.width);
-      panel.animate([frame(from), frame(to)], { duration: ms('--dur-3'), easing: token('--spring') }).finished.then(() => keepWidth(0), () => keepWidth(0));
-      [...panel.children].forEach(c => c.animate([{ opacity: 0, transform: 'translateY(10px)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],
-        { duration: ms('--dur-2'), delay: 140, easing: token('--ease'), fill: 'backwards' }));
+      panel.getAnimations().forEach(a => a.cancel());
+      panel.animate([AWAY, HERE], { duration: 240, easing: ONE });
     }
     setTimeout(() => ta.focus(), 30); track('ask-open', 'Ask AI: opened');
   }
   function shut() {
     if (panel.hidden || closing) return;
     closing = true; panel.style.pointerEvents = 'none';
-    const finish = () => { closing = false; panel.hidden = true; panel.style.pointerEvents = ''; fab.hidden = false; document.documentElement.classList.remove('ask-lock'); (back && back.focus ? back : fab).focus(); };
+    const finish = () => { closing = false; panel.hidden = true; panel.getAnimations().forEach(a => a.cancel()); panel.style.pointerEvents = ''; fab.hidden = false; document.documentElement.classList.remove('ask-lock'); (back && back.focus ? back : fab).focus(); };
     if (calm()) { finish(); return; }
-    const from = boxOf(panel);
-    keepWidth(from.width);
-    fab.hidden = false;   // shown behind the panel (measured once shown), so it can land where the panel lands
-    const to = boxOf(fab);
-    fab.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms('--dur-2') * 0.6, delay: ms('--dur-2') * 0.5, fill: 'backwards' });
-    [...panel.children].forEach(c => c.animate([{ opacity: 1, filter: 'blur(0)' }, { opacity: 0, filter: 'blur(6px)', transform: 'translateY(10px)' }], { duration: ms('--dur-1'), easing: token('--ease') }));
-    panel.animate([frame(from), frame(to)], { duration: ms('--dur-2'), easing: token('--glide') }).finished.then(() => { keepWidth(0); finish(); }, () => { keepWidth(0); finish(); });
+    fab.hidden = false; panel.animate([HERE, AWAY], { duration: 160, easing: ONE, fill: 'forwards' }).finished.then(finish, finish);
   }
   fab.addEventListener('click', open); close.addEventListener('click', shut);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { e.stopPropagation(); shut(); } });
@@ -169,15 +148,17 @@
   }
   /* One question to /api/ask: the panel above and the Ask AI strips of the Learn views (base/learnkit.js) both use it, so they share
      the daily count. context = { t, x }: the title and text of the section being read. Resolves to the answer, or throws an Error with `retry`. */
-  async function call(q, history, context) {
+  const call = (q, history, context) => post({ question: q, history: history.slice(-4), context: context || undefined }).then(d => d.answer);
+  // one POST to /api/ask, counted in the same daily number: a question, or the dock's Say it All (dock/dock.js), which may cancel it
+  async function post(part, ac = new AbortController(), ms = 20000) {
     if (used() >= DAILY) throw Object.assign(new Error(`You have used your ${DAILY} questions for today. Come back tomorrow!`), { retry: false });
-    const ac = new AbortController(), timer = setTimeout(() => ac.abort(), 20000);
+    let late = false; const timer = setTimeout(() => { late = true; ac.abort(); }, ms);
     try {
       const headers = { 'content-type': 'application/json' };
       try { const tok = window.RH && RH.auth && await RH.auth.token(); if (tok) headers.authorization = 'Bearer ' + tok; } catch (e) {}
-      const r = await fetch('/api/ask', { method: 'POST', signal: ac.signal, headers, body: JSON.stringify({ course: COURSE, question: q, history: history.slice(-4), context: context || undefined }) });
+      const r = await fetch('/api/ask', { method: 'POST', signal: ac.signal, headers, body: JSON.stringify({ course: COURSE, ...part }) });
       let data = null; try { data = await r.json(); } catch (e) {}
-      if (!r.ok || !data || !data.answer) {
+      if (!r.ok || !data || !(data.answer || data.result)) {
         const msg = data && data.error === 'daily' ? data.message
           : r.status === 429 ? 'Too many questions in a short time. Wait a minute and try again.'
           : r.status === 404 ? 'The assistant is not available on this copy of the site. Open the website version to use it.'
@@ -185,12 +166,13 @@
         throw Object.assign(new Error(msg), { retry: r.status !== 404 && !(data && data.error === 'config') });
       }
       bump(); track('ask-question', 'Ask AI: question');
-      return data.answer;
+      return data;
     } catch (e) {
+      if (e.name === 'AbortError' && !late) throw e;   // cancelled by the student
       if (e.name === 'AbortError') throw Object.assign(new Error('The answer took too long. Try again.'), { retry: true });
       throw e;
     } finally { clearTimeout(timer); }
   }
   const whyNot = e => (e.retry === undefined ? 'No connection. Check your internet and try again.' : e.message);
-  window.RHAsk = { call, md, whyNot, left: () => Math.max(0, DAILY - used()) };
+  window.RHAsk = { call, send: post, md, whyNot, left: () => Math.max(0, DAILY - used()) };
 })();

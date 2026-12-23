@@ -339,7 +339,7 @@ VIEWS.mcq = function () {
           h('div', { class: 'ring', style: `--p:${pct}`, role: 'img', 'aria-label': `${pct}%` }, h('b', { class: 'num', text: `${pct}%` })),
           h('h1', { class: 'num', text: `${correct} / ${N}` }),
           h('p', { text: pct >= 80 ? 'Very good. Read the reasons to lock it in.' : pct >= 50 ? 'Good start. Read the reasons under the questions you missed.' : 'Keep going: read the reasons, then go back to Learn.' }),
-          h('div', { class: 'doms' }, per.map(([c, r, n]) => h('div', { class: 'dom' }, h('span', { text: c.title }), h('div', { class: 'bar' }, h('i', { style: `width:${r / n * 100}%` })), h('b', { class: 'num', text: `${r} / ${n}` })))),
+          h('div', { class: 'doms' }, per.map(([c, r, n]) => h('div', { class: 'dom' }, h('span', { text: c.title }), h('div', { class: 'bar' }, h('i', { style: `--v:${r / n * 100}%` })), h('b', { class: 'num', text: `${r} / ${n}` })))),
           h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: again }, 'New MCQ'),
             wrong ? h('button', { class: 'btn', type: 'button', 'aria-pressed': String(!!run.wrongOnly), onclick: () => { run.wrongOnly = !run.wrongOnly; save(); draw(); } }, run.wrongOnly ? 'Show every question' : 'Show only my mistakes') : null)),
         qs, h('div', { class: 'row center' }, h('button', { class: 'btn primary', type: 'button', onclick: again }, 'New MCQ')));
@@ -347,7 +347,7 @@ VIEWS.mcq = function () {
     }
     let ask = null;
     // the fill keeps the width it had and glides to the new one after the redraw (see below)
-    const pctNow = answered() / N * 100, fill = h('i', { style: `width:${barPct == null ? pctNow : barPct}%` }), bar = h('div', { class: 'mq-bar' }, fill);
+    const pctNow = answered() / N * 100, fill = h('i', { style: `--v:${barPct == null ? pctNow : barPct}%` }), bar = h('div', { class: 'mq-bar' }, fill);
     const sub = h('button', { class: 'btn primary', type: 'button', onclick: () => {
       if (answered() === N) return submit();
       if (ask) return;
@@ -356,7 +356,7 @@ VIEWS.mcq = function () {
     const quit = h('button', { class: 'btn ghost small lg leave', type: 'button', onclick: again }, 'Leave this MCQ');
     const foot = h('div', { class: 'mq-foot' }, h('div', { class: 'count' }, h('span', { text: `${answered()} / ${N} answered` }), bar), sub);
     put(wrap, h('div', { class: 'row' }, h('h2', { text: 'Test yourself' }), h('span', { class: 'grow' }), quit), qs, foot);
-    if (barPct != null && barPct !== pctNow) { void fill.offsetWidth; fill.style.width = pctNow + '%'; }   // glide
+    if (barPct != null && barPct !== pctNow) { void fill.offsetWidth; fill.style.setProperty('--v', pctNow + '%'); }   // glide
     barPct = pctNow;
   }
   draw(); return wrap;
@@ -378,13 +378,11 @@ function scoreOf(run, items) {
 
 VIEWS.exam = function () {
   clearInterval(examClock); examClock = null;
-  // /macro.html?preview=marking#exam shows this loading screen and the review box as they look, without a paper or the AI
-  if (/[?&]preview=marking\b/.test(location.search)) { if (!(window.RH && RH.review)) addEventListener('load', () => render(), { once: true }); return examMarking({ aiErr: false, preview: true }); }
   const run = S.exam;
   if (!run) return examIntro();
   const P = paperOf(run.seed), items = itemsOf(P, examLang());
   if (run.phase === 'paper') return examPaper(run, P, items);
-  if (run.phase === 'done') return window.RH && RH.review && RH.review.pending() ? examMarking(run) : examResults(run, items);   // the result waits for the review box (fb/feedback.js)
+  if (run.phase === 'done') return examResults(run, items);
   return examMarking(run);
 };
 
@@ -508,18 +506,14 @@ async function markWritten() {
   if (location.hash.slice(1) === 'exam') render();
 }
 
-// the loading screen; the review box (fb/feedback.js) stands under it, and once the marking is done the result waits for the box
+// the loading screen
 function examMarking(run) {
-  const marked = run.phase === 'done';
-  const box = window.RH && RH.review ? RH.review.box('macro', { preview: run.preview, onResolve: () => { if (location.hash.slice(1) === 'exam') render(); } }) : null;
-  const main = h('section', { class: 'sheet stack', style: 'align-items:center;text-align:center' },
-    h('h2', { text: marked ? tx('Your exam is marked', 'Votre examen est corrigé') : tx('Marking your exam', 'Correction de votre examen') }),
+  return h('section', { class: 'sheet stack', style: 'align-items:center;text-align:center' },
+    h('h2', { text: tx('Marking your exam', 'Correction de votre examen') }),
     run.aiErr
       ? h('p', { class: 'muted', text: tx('The AI marker did not answer. Your answers are saved: try again.', 'Le correcteur IA n\'a pas répondu. Vos réponses sont enregistrées : réessayez.') })
-      : marked ? h('p', { class: 'muted', text: tx('Leave a review below, or click "Not now", to see your result.', 'Laissez un avis ci-dessous, ou cliquez sur « Pas maintenant », pour voir votre résultat.') })
       : h('p', { class: 'muted', text: tx('The figures are checked; the written answers are being marked by the AI.', 'Les chiffres sont vérifiés ; les réponses écrites sont en cours de correction par l\'IA.') }),
-    marked ? null : h('div', { class: 'row center' }, h('button', { class: 'btn primary', type: 'button', onclick: e => { if (run.preview) return; e.currentTarget.disabled = true; run.aiErr = null; save(); markWritten(); render(); } }, tx('Mark the written answers', 'Corriger les réponses écrites'))));
-  return box ? h('div', { class: 'stack' }, main, box) : main;
+    h('div', { class: 'row center' }, h('button', { class: 'btn primary', type: 'button', onclick: e => { e.currentTarget.disabled = true; run.aiErr = null; save(); markWritten(); render(); } }, tx('Mark the written answers', 'Corriger les réponses écrites'))));
 }
 
 function examResults(run, items) {

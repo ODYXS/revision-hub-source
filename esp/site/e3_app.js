@@ -100,7 +100,7 @@ function mountLevel() {
   btn.addEventListener('click', () => show(!open));
   addEventListener('pointerdown', e => { if (open && !menu.contains(e.target) && !btn.contains(e.target)) show(false); }, true);
   addEventListener('keydown', e => { if (e.key === 'Escape' && open) { show(false); btn.focus(); } });
-  addEventListener('resize', () => { if (open) place(); });
+  addEventListener('resize', RH.frame(() => { if (open) place(); }), { passive: true });
   host.prepend(btn);
 }
 VIEWS.home = function () {
@@ -286,14 +286,14 @@ function quizView(key) {   // key: 'mcq' (the language drill is an MCQ run of ty
           h('div', { class: 'ring', style: `--p:${pct}`, role: 'img', 'aria-label': `${pct}%` }, h('b', { class: 'num', text: `${pct}%` })),
           h('h1', { class: 'num', text: `${correct} / ${N}` }),
           h('p', { text: pct >= 80 ? tx('Very good. Read the reasons to lock it in.', 'Très bien. Lisez les explications pour bien retenir.') : pct >= 50 ? tx('Good start. Read the reasons under the questions you missed.', 'Bon début. Lisez les explications sous les questions manquées.') : tx('Keep going: read the reasons, then go back to Learn.', 'Continuez : lisez les explications, puis retournez dans Learn.') }),
-          per.length > 1 ? h('div', { class: 'doms' }, per.map(([u, r, n]) => h('div', { class: 'dom' }, h('span', { text: unitTitle(u.id) }), h('div', { class: 'bar' }, h('i', { style: `width:${r / n * 100}%` })), h('b', { class: 'num', text: `${r} / ${n}` })))) : null,
+          per.length > 1 ? h('div', { class: 'doms' }, per.map(([u, r, n]) => h('div', { class: 'dom' }, h('span', { text: unitTitle(u.id) }), h('div', { class: 'bar' }, h('i', { style: `--v:${r / n * 100}%` })), h('b', { class: 'num', text: `${r} / ${n}` })))) : null,
           h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', onclick: again }, tx('New exercise', 'Nouvel exercice')),
             N - correct ? h('button', { class: 'btn', type: 'button', 'aria-pressed': String(!!run.wrongOnly), onclick: () => { run.wrongOnly = !run.wrongOnly; save(); draw(); } }, run.wrongOnly ? tx('Show every question', 'Afficher toutes les questions') : tx('Show only my mistakes', 'Afficher seulement mes erreurs')) : null)),
         qs, h('div', { class: 'row center' }, h('button', { class: 'btn primary', type: 'button', onclick: again }, tx('New exercise', 'Nouvel exercice'))));
       return;
     }
     let ask = null;
-    const pctNow = answered() / N * 100, fill = h('i', { style: `width:${barPct == null ? pctNow : barPct}%` }), bar = h('div', { class: 'mq-bar' }, fill);
+    const pctNow = answered() / N * 100, fill = h('i', { style: `--v:${barPct == null ? pctNow : barPct}%` }), bar = h('div', { class: 'mq-bar' }, fill);
     const sub = h('button', { class: 'btn primary', type: 'button', onclick: () => {
       if (answered() === N) return submit();
       if (ask) return;
@@ -303,7 +303,7 @@ function quizView(key) {   // key: 'mcq' (the language drill is an MCQ run of ty
     const quit = h('button', { class: 'btn ghost small lg leave', type: 'button', onclick: again }, tx('Leave this exercise', 'Quitter cet exercice'));
     const foot = h('div', { class: 'mq-foot' }, h('div', { class: 'count' }, h('span', { text: `${answered()} / ${N} ${tx('answered', 'répondues')}` }), bar), sub);
     put(wrap, h('div', { class: 'row' }, h('h2', { text: run.type === 'lang' ? tx('Language', 'Langue') : tx('MCQ', 'QCM') }), h('span', { class: 'grow' }), quit), qs, foot);
-    if (barPct != null && barPct !== pctNow) { void fill.offsetWidth; fill.style.width = pctNow + '%'; }
+    if (barPct != null && barPct !== pctNow) { void fill.offsetWidth; fill.style.setProperty('--v', pctNow + '%'); }
     barPct = pctNow;
   }
   draw(); return wrap;

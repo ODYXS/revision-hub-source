@@ -190,7 +190,7 @@ const TEST = (() => {
       const scale = h('div', { class: 'scale', role: 'img', 'aria-label': `${rec.score} out of 1000` },
         ADAPT.LEVELS.map(([name, lo, hi]) => h('div', { class: 'seg' + (name === rec.level ? ' on' : ''), style: `flex:${hi - lo + 1}` }, h('span', { text: name }), h('small', { class: 'num', text: `${lo}–${hi}` }))),
         h('i', { class: 'mark', style: `left:${pct(rec.score)}%` }));
-      const doms = h('div', { class: 'doms' }, A.domains.map(([name], d) => h('div', { class: 'dom' }, h('span', { text: name }), h('div', { class: 'bar' }, h('i', { style: `width:${rec.domains[d] || 0}%` })), h('b', { class: 'num', text: rec.domains[d] == null ? '—' : rec.domains[d] + ' %' }))));
+      const doms = h('div', { class: 'doms' }, A.domains.map(([name], d) => h('div', { class: 'dom' }, h('span', { text: name }), h('div', { class: 'bar' }, h('i', { style: `--v:${rec.domains[d] || 0}%` })), h('b', { class: 'num', text: rec.domains[d] == null ? '—' : rec.domains[d] + ' %' }))));
       const list = h('ol', { class: 'review', hidden: true }, rec.ids.map((id, k) => reviewItem(qById(id), rec.ans[k], rec.picks[k], k)));
       const toggle = h('button', { class: 'btn', type: 'button', onclick: () => { list.hidden = !list.hidden; toggle.textContent = list.hidden ? 'See the corrections' : 'Hide the corrections'; } }, 'See the corrections');
       return h('div', { class: 'stack' },

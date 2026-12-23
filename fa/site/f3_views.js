@@ -525,8 +525,8 @@ function makeCalc(onClose) {
   };
   let ro = null;
   if (window.ResizeObserver) { ro = new ResizeObserver(measure); ro.observe(el); }
-  window.addEventListener('resize', measure);
-  cleanup.push(() => { if (ro) ro.disconnect(); window.removeEventListener('resize', measure); document.body.classList.remove('calc-open'); document.body.style.removeProperty('--kc-h'); });
+  const onMeasure = RH.frame(measure); window.addEventListener('resize', onMeasure, { passive: true });
+  cleanup.push(() => { if (ro) ro.disconnect(); window.removeEventListener('resize', onMeasure); document.body.classList.remove('calc-open'); document.body.style.removeProperty('--kc-h'); });
   return { el, measure };
 }
 
@@ -809,9 +809,9 @@ function mcqBegin(level) {
 VIEWS.mcq = function () {
   const wrap = h('section', null);
   let timer = null;
-  const setTop = () => { const t = $('.top'); document.documentElement.style.setProperty('--toph', (t ? t.offsetHeight : 100) + 'px'); };
-  window.addEventListener('resize', setTop);
-  cleanup.push(() => { clearInterval(timer); window.removeEventListener('resize', setTop); save(); });
+  const setTop = () => { const t = $('.top'); document.documentElement.style.setProperty('--toph', (t ? t.offsetHeight : 100) + 'px'); }, onSize = RH.frame(setTop);
+  window.addEventListener('resize', onSize);
+  cleanup.push(() => { clearInterval(timer); window.removeEventListener('resize', onSize); save(); });
   // back to the Exercises start page (a new case is chosen after Start)
   const restart = () => { clearInterval(timer); S.mcqx = null; save(); render(); window.scrollTo(0, 0); };
   draw();   // VIEWS.exercises only calls this while a run is saved

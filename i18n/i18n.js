@@ -76,7 +76,7 @@
     return pieces(n, ' · ', depth, false);
   }
   /* ---------- applying it to the page ---------- */
-  const SKIP = 'script,style,textarea,code,pre,[contenteditable],[data-noi18n],.fb-rev p,.fb-rev-top b';
+  const SKIP = 'script,style,textarea,code,pre,[contenteditable],[data-noi18n],.pn-v,:is(.fb-rev,.fb-rev-copy,.dash-rev) p:not(.fb-bare),.fb-rev-top b:not(.fb-anon)';
   const done = new WeakMap();
   const skipEl = el => !el || (el.closest && (el.closest(SKIP) || (el.closest('.ask-msg') && !el.closest('.ask-intro,.ask-msg.err'))));
   /* French amounts: 1,234.50 → 1 234,50 · €80 and 80€ → 80 € · 25% → 25 % (thin no-break spaces). The answer boxes accept both forms. */
@@ -118,6 +118,7 @@
   function start(dict) {
     compile(dict);
     window.uiT = s => tr(s) ?? s;
+    window.i18nWalk = walk;   // a chapter drawn off the page (the dock's search)
     // every node is translated as it arrives: the page's own markup as the parser reads it (with the dictionary at hand,
     // a French page is French from its first paint, which the English / French morph needs) and whatever scripts draw later
     new MutationObserver(ms => { for (const m of ms) {

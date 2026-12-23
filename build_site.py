@@ -102,13 +102,13 @@ SITES = [
   ('spanish.html', 'esp/site/e_head.html', ['esp/site/' + x for x in ['e1a_texts.js', 'e1b_vocab.js', 'e1c_units.js', 'e1f_sheet.js', 'e1d_quiz.js', 'e2_numbers.js', 'e4_photo.js', 'e5_bg.js', 'e3_app.js']],
    'Spanish for business, BBA 1, Intermediate: the course texts, vocabulary and numbers in Learn, MCQ, language and reading exercises, a short essay and a timed exam.', '%23e0552b', 'S'),
 ]
-ASK = {  # course id, display name, example questions for the Ask AI panel
-  'accounting.html': ('fa', 'Financial Accounting', ['How do I record a sale on credit with VAT?', 'Quelle est la différence entre Input VAT et Output VAT ?', 'How do I calculate monthly depreciation?']),
-  'macro.html': ('macro', 'Macroeconomics', ['How does the Keynesian multiplier work?', 'Quelle est la différence entre PIB nominal et PIB réel ?', 'Why is the APC falling when income rises?']),
-  'word.html': ('word', 'Word', ['How do I make one page landscape in a portrait document?', 'Quelle est la différence entre un saut de page et un saut de section ?', 'How do I build a table of contents?']),
-  'excel.html': ('excel', 'Excel', ['What is the difference between VLOOKUP and INDEX MATCH?', 'Comment fixer une cellule dans une formule avec le signe dollar ?', 'How do I build a PivotTable?']),
-  'spanish.html': ('spa', 'Spanish', ['What is the difference between negocio and empresa?', 'Comment écrit-on 2 001 euros en espagnol ?', 'How do I present a company in the past and the present?']),
-  'polsci.html': ('pol', 'Political Science', ['What is the substitution thesis?', 'Quelle est la différence entre un État et une nation ?', 'What is the difference between power and authority?']),
+ASK = {  # course id, display name, two example questions for the Ask AI panel in English and in French
+  'accounting.html': ('fa', 'Financial Accounting', {'en': ['How do I record a credit sale with VAT?', 'How do Input VAT and Output VAT differ?'], 'fr': ['Comment noter une vente à crédit avec TVA ?', 'Input VAT, Output VAT : quelle différence ?']}),
+  'macro.html': ('macro', 'Macroeconomics', {'en': ['How does the Keynesian multiplier work?', 'How do nominal and real GDP differ?'], 'fr': ['Comment marche le multiplicateur keynésien ?', 'PIB nominal, PIB réel : quelle différence ?']}),
+  'word.html': ('word', 'Word', {'en': ['How do I build a table of contents?', 'How do page and section breaks differ?'], 'fr': ['Comment créer une table des matières ?', 'Saut de page, de section : quelle différence ?']}),
+  'excel.html': ('excel', 'Excel', {'en': ['How do I build a PivotTable?', 'How do I lock a cell with the dollar sign?'], 'fr': ['Comment créer un tableau croisé dynamique ?', 'Comment fixer une cellule avec le dollar ?']}),
+  'spanish.html': ('spa', 'Spanish', {'en': ['How do negocio and empresa differ?', 'How do I write 2,001 euros in Spanish?'], 'fr': ['Negocio, empresa : quelle différence ?', 'Comment écrire 2 001 euros en espagnol ?']}),
+  'polsci.html': ('pol', 'Political Science', {'en': ['What is the substitution thesis?', 'How do a state and a nation differ?'], 'fr': ["Qu'est-ce que la thèse de la substitution ?", 'État, nation : quelle différence ?']}),
 }
 def wrangler_toml():
     d1 = (f'[[d1_databases]]\nbinding = "DB"\ndatabase_name = "revision-hub"\ndatabase_id = "{CF_D1_ID}"\n' if CF_D1_ID else
@@ -143,6 +143,9 @@ def ask_block(out):
     cid, name, ex = ASK[out]
     css = (ROOT / 'ask' / 'ask.css').read_text(encoding='utf-8'); js = (ROOT / 'ask' / 'ask_client.js').read_text(encoding='utf-8')
     return (f'<style data-ask>\n{css}</style>\n<script data-ask data-course="{cid}" data-name="{html.escape(name)}" data-examples="{html.escape(json.dumps(ex, ensure_ascii=False))}">\n{js}</script>\n')
+def dock_block(out):   # the study dock (dock/), on every course page, after Ask AI: the search bar (find.js) first; it moves Ask AI's button into its row
+    css = (ROOT / 'dock' / 'dock.css').read_text(encoding='utf-8'); find, js = ((ROOT / 'dock' / f).read_text(encoding='utf-8') for f in ('find.js', 'dock.js'))
+    return f'<style data-dock>\n{css}</style>\n<script data-dock data-page="{out[:-5]}">\n{find}</script>\n<script data-dock data-page="{out[:-5]}">\n{js}</script>\n'
 RH_PAGES = {'index.html', 'accounting.html', 'word.html', 'excel.html', 'macro.html', 'polsci.html', 'spanish.html'}   # pages already on the liquid-glass base (<html class="rh">); the others keep their old look until migrated
 RH_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">\n')
@@ -175,7 +178,7 @@ def BUILT(f):  # files produced by this build (skips .git, node_modules and .wra
     return f.relative_to(OUT).parts[0] in OWNED
 # The server side: one host-neutral module per function (ask/ask.mjs, ask/grade.mjs with their AI call ask/groq.mjs,
 # fb/reviews.mjs, acct/progress.mjs with its user check acct/auth.mjs), wrapped by the Cloudflare functions and D1 (host/cloudflare/).
-SHARED = ['ask/groq.mjs', 'ask/ask.mjs', 'ask/grade.mjs', 'ask/exam.mjs', 'ask/exam_rubric.mjs', 'ask/exam_pol_rubric.mjs', 'ask/exam_pol_rubric_more.mjs', 'fb/reviews.mjs', 'acct/progress.mjs', 'acct/auth.mjs', 'acct/stats.mjs', 'acct/push.mjs']
+SHARED = ['ask/groq.mjs', 'ask/ask.mjs', 'ask/say.mjs', 'ask/grade.mjs', 'ask/exam.mjs', 'ask/exam_rubric.mjs', 'ask/exam_pol_rubric.mjs', 'ask/exam_pol_rubric_more.mjs', 'fb/reviews.mjs', 'acct/progress.mjs', 'acct/auth.mjs', 'acct/stats.mjs', 'acct/push.mjs']
 def copy_shared(f, lib):   # the user check gets the Supabase project baked in; the others are copied as they are
     if f == 'acct/push.mjs': (lib / 'push.mjs').write_text((ROOT / f).read_text(encoding='utf-8').replace("const VAPID_PUBLIC = '';", "const VAPID_PUBLIC = " + json.dumps(VAPID_PUBLIC) + ";", 1), encoding='utf-8', newline='\n')
     elif f == 'acct/auth.mjs': (lib / 'auth.mjs').write_text(supabase_slot((ROOT / f).read_text(encoding='utf-8'), f), encoding='utf-8', newline='\n')
@@ -252,7 +255,7 @@ def build():
         '  Strict-Transport-Security: max-age=31536000; includeSubDomains',
         '  X-Content-Type-Options: nosniff',
         '  Referrer-Policy: strict-origin-when-cross-origin',
-        '  Permissions-Policy: camera=(), microphone=(), geolocation=()',
+        '  Permissions-Policy: camera=(), microphone=(self), geolocation=()',   # the microphone, for Say it All in the dock (the browser still asks)
         "  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline'; "
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; "
         "img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://" + supa + "; "
@@ -331,7 +334,7 @@ def build():
                 f'<link rel="icon" href="{icon(color, letter)}">'
                 '<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">'
                 '<style>@media (max-width:400px){#themeBtn{font-size:0!important;padding:5px 9px!important;line-height:1}#themeBtn::before{content:"\\25D0";font-size:.95rem}}</style>')
-        page = '<!doctype html>\n' + html_tag(out) + '\n<head>\n' + meta + base_block(out) + analytics() + '\n' + headpart + i18n_block(out) + '</head>\n<body>\n' + body + '<script data-site>\n' + code + '</script>\n' + (ask_block(out) + fb_block('site', ASK[out][0]) if out in ASK else '') + END + '</body>\n</html>\n'
+        page = '<!doctype html>\n' + html_tag(out) + '\n<head>\n' + meta + base_block(out) + analytics() + '\n' + headpart + i18n_block(out) + '</head>\n<body>\n' + body + '<script data-site>\n' + code + '</script>\n' + (ask_block(out) + fb_block('site', ASK[out][0]) + dock_block(out) if out in ASK else '') + END + '</body>\n</html>\n'
         (PUB / out).write_text(page, encoding='utf-8', newline='\n')
     today = datetime.date.today()
     hub = (ROOT / 'hub_template.html').read_text(encoding='utf-8')

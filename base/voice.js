@@ -26,13 +26,6 @@
   addEventListener('hashchange', () => setTimeout(() => { if (cur && !cur.bar.isConnected) { cur.stop(); cur = null; } }));   // after render() has run
   addEventListener('pagehide', stopCur);
 
-  // the width of an element changes from its old size to its new one (the Listen button becomes Pause or Resume and back)
-  const morphWidth = (el, change) => {
-    const a = el.getBoundingClientRect().width; change();
-    if (reduced() || !el.animate) return;
-    const b = el.getBoundingClientRect().width;
-    if (Math.abs(a - b) > 1) el.animate([{ width: a + 'px' }, { width: b + 'px' }], { duration: ms('--dur-2'), easing: EASE() });
-  };
   // an element appears or disappears: it grows from its own middle, or shrinks back into it, and is then hidden
   const show = (el, on) => {
     if (on) { el.hidden = false; if (!reduced() && el.animate) el.animate([{ opacity: 0, transform: 'scale(.5)' }, { opacity: 1, transform: 'none' }], { duration: ms('--dur-2'), easing: EASE() }); return; }
@@ -60,11 +53,11 @@
     const paintSpeed = () => { spdVal.textContent = speed + 'x'; opts.forEach(li => li.setAttribute('aria-selected', String(Number(li.dataset.v) === speed))); };
     const paint = () => {
       const label = state === 'playing' ? 'Pause' : state === 'paused' ? 'Resume' : 'Listen';
-      morphWidth(play, () => {
+      {
         play.querySelector('.vic').innerHTML = state === 'playing' ? ICON.pause : ICON.play;
         play.querySelector('.vt').textContent = label; play.setAttribute('aria-label', label);
         play.setAttribute('aria-pressed', String(state === 'playing'));
-      });
+      }
       if (!reduced() && play.querySelector('.vt').animate) play.querySelector('.vt').animate([{ opacity: 0, transform: 'translateX(-4px)' }, { opacity: 1, transform: 'none' }], { duration: ms('--dur-1'), easing: EASE() });
       show(stopBtn, state !== 'idle');
       seg.classList.toggle('is-2', gender === 'femme');

@@ -604,7 +604,6 @@ Each chapter in short sections, with the formulas and worked examples of the cou
 Exercises with new numbers every time: GDP three ways, the multiplier, real growth…||Des exercices avec de nouveaux chiffres à chaque fois : le PIB de trois façons, le multiplicateur, la croissance réelle…
 Built from the EDHEC BBA course slides (2026/2027). A student project to help with revision, not an official EDHEC website.||Construit à partir des diapositives du cours EDHEC BBA (2026/2027). Un projet étudiant pour aider à réviser, pas un site officiel de l'EDHEC.
 Chapters||Chapitres
-Next chapter||Chapitre suivant
 All chapters||Tous les chapitres
 Multiple-choice questions||Questions à choix multiples
 Pick the chapters and the number of questions. You see every question on one page, answer them in any order, then submit.||Choisis les chapitres et le nombre de questions. Toutes les questions sont sur une page : réponds dans l'ordre que tu veux, puis valide.

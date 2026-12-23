@@ -197,10 +197,10 @@ function finRun(wrap, F, back) {
   const st = finState(F); S.finLast = { mode: 'run' }; S.fxFormat = 'fin';
   if (!st.startedAt) { st.startedAt = Date.now(); window.trackEvent && window.trackEvent('fa-finals-start', 'Started: finals'); }
   save();
-  const setTop = () => { const t = $('.top'); document.documentElement.style.setProperty('--toph', (t ? t.offsetHeight : 100) + 'px'); };
-  setTop(); window.addEventListener('resize', setTop); window.scrollTo(0, 0);
+  const setTop = () => { const t = $('.top'); document.documentElement.style.setProperty('--toph', (t ? t.offsetHeight : 100) + 'px'); }, onSize = RH.frame(setTop);
+  setTop(); window.addEventListener('resize', onSize); window.scrollTo(0, 0);
   let timer = null;
-  FIN.stop = () => { if (timer) clearInterval(timer); timer = null; document.body.classList.remove('fx-wide'); window.removeEventListener('resize', setTop); FIN.stop = () => {}; };
+  FIN.stop = () => { if (timer) clearInterval(timer); timer = null; document.body.classList.remove('fx-wide'); window.removeEventListener('resize', onSize); FIN.stop = () => {}; };
   cleanup.push(() => { FIN.stop(); save(); });
   const clock = rhTimer(F.minutes * 60000), showClock = () => clock.set(F.minutes * 60000 - (st.sec || 0) * 1000); showClock();
   const T = s => (window.uiT ? window.uiT(s) : s);

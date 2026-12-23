@@ -1,0 +1,340 @@
+/* The study dock (December 2026). Bottom right. On a phone the open bar takes Ask AI in, one glass for all of it; from 768 px Ask AI is always a pill
+   of its own, always in the left corner, the bar in the right one. Folded, it is a circle like the toolbox; its words come with the bar's. Tokens only; nothing moves at rest. The layers follow the site's own order: the bar (45) over the header (20), the
+   panels (62) over the cookie surface (60), the dialogs (66) over all. */
+html.dk-on{--dk-h:48px;--z-dock:45;--z-dock-panel:62;--z-modal:66;--dk-b:max(16px,env(safe-area-inset-bottom,0px));--dk-clear:calc(var(--dk-b) + var(--dk-h) + var(--sp-3));
+  --dk-g:max(16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));scroll-padding-bottom:104px;--dk-glass:color-mix(in oklab,var(--room) 78%,transparent)}
+@media (min-width:768px){html.dk-on{--dk-b:max(20px,env(safe-area-inset-bottom,0px));--dk-g:max(20px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}}
+/* the bar keeps its open width; folding only slides the glass (dk-glass) to the right inside a clip, and slides what it holds back by as much. The clip's round
+   right end and the glass's round left end make the pill at every moment. Its shadow and its right rim are drawn apart, since the clip would cut them */
+.dk{position:fixed;right:var(--dk-g);bottom:var(--dk-b);z-index:var(--z-dock);height:var(--dk-h);width:var(--dk-w,var(--dk-h));color:var(--ink);isolation:isolate;pointer-events:none}
+.dk-clip{position:absolute;inset:0;overflow:hidden;border-radius:calc(var(--dk-h) / 2)}
+.dk-clip{--rim:inset 0 var(--bw) 0 var(--edge),inset 0 -1px 1px color-mix(in oklab,var(--edge) 35%,transparent),inset 0 0 0 1px var(--hair)}
+.dk-glass{position:absolute;inset:0 -4px 0 0;overflow:hidden;border-radius:calc(var(--dk-h) / 2) 0 0 calc(var(--dk-h) / 2);pointer-events:auto;background:var(--dk-glass);
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);transform:translate3d(var(--dk-d,0px),0,0)}
+/* the glass's edge: dk-rim draws it up to the right end's middle, dk-cap from there. Once each: drawn twice, the folded circle had a brighter half */
+.dk-rim{position:absolute;inset:0 calc(var(--dk-h) / 2) 0 0;overflow:hidden}
+.dk-rim i{position:absolute;inset:0 calc(-4px - var(--dk-h) / 2) 0 0;border-radius:calc(var(--dk-h) / 2) 0 0 calc(var(--dk-h) / 2);box-shadow:var(--rim);transform:translate3d(var(--dk-d,0px),0,0)}
+.dk-keep{position:absolute;right:4px;top:0;height:100%;transform:translate3d(calc(-1 * var(--dk-d,0px)),0,0)}
+.dk-open :is(.dk-glass,.dk-keep,.dk-rim i){transform:translate3d(0,0,0)}
+.dk-cap{position:absolute;top:0;right:0;width:calc(var(--dk-h) / 2 + 1px);height:100%;clip-path:inset(0 0 0 1px);box-shadow:var(--rim);border-radius:0 calc(var(--dk-h) / 2) calc(var(--dk-h) / 2) 0}
+.dk-sh{position:absolute;inset:0;border-radius:calc(var(--dk-h) / 2);box-shadow:var(--shadow-2);opacity:0}
+.dk-sh.one{left:auto;width:var(--dk-h);opacity:1}
+.dk-open .dk-sh{opacity:1}
+.dk-open .dk-sh.one{opacity:0}
+.dk button{position:relative;isolation:isolate;pointer-events:auto;box-sizing:border-box;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);height:var(--dk-h);min-width:44px;padding:0 var(--sp-3);border:0;background:none;color:inherit;
+  font:600 .92rem/1 var(--f-display);letter-spacing:-.01em;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* one drawing for the six icons and the toolbox: the same grid, the same stroke */
+.dk svg,html.rh.dk-on .ask-fab svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.dk .dk-t{position:absolute;top:0;right:0;width:var(--dk-h);padding:0;display:grid;place-items:center;border-radius:50%}
+.dk-t>*{grid-area:1/1}
+.dk-t .shut{opacity:0}
+.dk-open .dk-t .shut{opacity:1}
+.dk-open .dk-t .tools,.dk-run .dk-t .tools{opacity:0}
+.dk-in{box-sizing:border-box;display:flex;justify-content:space-evenly;width:max-content;height:100%;margin-right:var(--dk-h);visibility:hidden}
+.dk-in>*{opacity:0}
+.dk-open .dk-in{visibility:visible}
+.dk-open .dk-in>*{opacity:1}
+@media (min-width:768px){.dk-in{gap:2px;padding-left:4px}}
+/* the light under the mouse and under an open tool: 40 px high, 4 px inside the glass all round, a full circle where the button is an icon */
+.dk button::before,html.rh.dk-on .ask-fab::after{content:"";position:absolute;top:50%;left:50%;width:100%;height:40px;box-sizing:border-box;translate:-50% -50%;z-index:-1;border-radius:var(--r-pill);background:var(--glass-hi);opacity:0;pointer-events:none}
+.dk .dk-t::before{width:40px}
+@media (max-width:899.98px){.dk button::before{width:40px}}   /* where the tools are icons without words */
+@media (max-width:767.98px){html.rh.dk-on .ask-fab.dk-open::after{width:40px}}
+/* folded, the light of the mouse fills the circle up to its rim: 4 px inside, it read as a second ring */
+.dk:not(.dk-open) .dk-t::before,html.rh.dk-on .ask-fab:not(.dk-open)::after{width:calc(var(--dk-h) - 2px);height:calc(var(--dk-h) - 2px)}
+@media (hover:hover){.dk button:hover::before,html.rh.dk-on .ask-fab:hover::after{opacity:1}}
+@media (hover:none){html.rh.dk-on .ask-fab:hover{transform:none}}   /* a touch leaves no hover behind */
+.dk-in>[aria-expanded="true"]::before,html.rh.dk-on .ask-fab[hidden]::after{opacity:1;background:color-mix(in oklab,var(--accent) 24%,transparent)}
+@media (min-width:768px){html.rh.dk-on .ask-fab.dk-open::after{width:calc(100% - 8px)}}
+.dk button:focus-visible{outline:2.5px solid var(--ink);outline-offset:-5px;border-radius:var(--r-pill)}
+.dk-i{position:relative;display:grid;place-items:center;width:32px;height:32px}
+.dk-i>*{grid-area:1/1}
+/* the microphone is on */
+.dk-n{position:absolute;top:2px;right:2px;width:8px;height:8px;border-radius:50%;background:var(--sa-red);box-shadow:0 0 0 2px var(--room)}
+.dk-n[hidden]{display:none}
+/* the running Pomodoro, in the bar and in the folded button: the exam timer's circle. The same width as an icon */
+.dk-ring{position:relative;display:grid;place-items:center;width:32px;height:32px;opacity:0}
+.dk .dk-t .dk-ring{width:var(--dk-h);height:var(--dk-h)}
+.dk .dk-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);stroke-width:4}
+.dk .dk-t .dk-ring svg{stroke-width:3}
+.dk-ring .bg{stroke:var(--hair)}
+.dk-ring .fg{stroke:var(--accent)}
+.dk-brk :is(.dk-ring,.pm-ring) .fg{stroke:var(--good,#2f9e63)}
+.dk-held .dk-ring{filter:grayscale(1)}
+.dk-ring b{font:600 .8rem/1 var(--f-display);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.dk-run .dk-ring{opacity:1}
+.dk-run .dk-i:has(.dk-ring)>svg,.dk-open .dk-t .dk-ring{opacity:0}
+@media (max-width:899.98px){.dk-in .dk-l{display:none}.dk .dk-in>*{padding:0}}   /* on a small tablet too: the words would take most of the screen */
+/* Ask AI: one button. Its glass is a layer of its own (ask-skin). On a phone it is a part of the bar, and that layer goes as the bar opens:
+   nothing round is left but the light of an open panel */
+html.rh.dk-on .ask-fab{--bar-h:var(--dk-h);box-sizing:border-box;height:var(--dk-h);min-height:0;z-index:calc(var(--z-dock) + 1);left:var(--dk-g);right:auto;bottom:var(--dk-b);
+  width:var(--dk-h);padding:0 calc((var(--dk-h) - 18px) / 2);justify-content:flex-start;gap:var(--sp-2);white-space:nowrap;background:none;box-shadow:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.rh.dk-on .ask-fab::before{content:none}   /* the glass is the toolbox's own (ask-skin): no rim of its own */
+html.rh.dk-on .ask-fab .ask-lbl{opacity:0;visibility:hidden}
+@media (max-width:899.98px){html.rh.dk-on .ask-fab .ask-lbl{display:none}}
+@media (min-width:900px){html.rh.dk-on .ask-fab.dk-open{width:var(--dk-f)}html.rh.dk-on .ask-fab.dk-open .ask-lbl{opacity:1;visibility:visible}}
+html.rh.dk-on .ask-fab[hidden]{display:inline-flex}   /* it stays under its open panel: a second press closes it */
+.ask-skin{position:absolute;top:0;left:0;bottom:0;width:var(--dk-f,100%);z-index:-2;pointer-events:none;--as-d:calc(var(--dk-h) - var(--dk-f,var(--dk-h)))}
+/* the bar's own way, mirrored: the skin keeps its open width, and the glass slides to the left inside a clip. No width moves */
+.as-clip{position:absolute;inset:0;overflow:hidden;border-radius:calc(var(--dk-h) / 2);--rim:inset 0 var(--bw) 0 var(--edge),inset 0 -1px 1px color-mix(in oklab,var(--edge) 35%,transparent),inset 0 0 0 1px var(--hair)}
+.as-glass{position:absolute;inset:0 0 0 -4px;border-radius:0 calc(var(--dk-h) / 2) calc(var(--dk-h) / 2) 0;background:var(--dk-glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);transform:translate3d(var(--as-d),0,0)}
+.as-rim{position:absolute;inset:0 0 0 calc(var(--dk-h) / 2);overflow:hidden}
+.as-rim i{position:absolute;inset:0 0 0 calc(-4px - var(--dk-h) / 2);border-radius:0 calc(var(--dk-h) / 2) calc(var(--dk-h) / 2) 0;box-shadow:var(--rim);transform:translate3d(var(--as-d),0,0)}
+.ask-fab.dk-open :is(.as-glass,.as-rim i){transform:translate3d(0,0,0)}
+.as-cap{position:absolute;top:0;left:0;width:calc(var(--dk-h) / 2 + 1px);height:100%;clip-path:inset(0 1px 0 0);box-shadow:var(--rim);border-radius:calc(var(--dk-h) / 2) 0 0 calc(var(--dk-h) / 2)}
+.ask-skin .dk-sh.one{left:0;right:auto}
+/* a phone: the button is in the bar (dock.js), at its left end. Folded, one layer of the toolbox's own glass; open, no surface at all, the bar's glass is under it.
+   It never lifts or shrinks: the bar's other icons do not */
+@media (max-width:767.98px){
+  html.rh.dk-on .dk .ask-fab,html.rh.dk-on .dk .ask-fab:is(:hover,:active){position:absolute;inset:0 auto auto 0;margin:0;transform:none;background:none;box-shadow:none}
+  .ask-skin{width:100%;border-radius:50%;background:var(--dk-glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+    box-shadow:inset 0 var(--bw) 0 var(--edge),inset 0 -1px 1px color-mix(in oklab,var(--edge) 35%,transparent),inset 0 0 0 1px var(--hair),var(--shadow-2)}
+  .ask-skin>*{display:none}
+  .dk-open .ask-skin{opacity:0;visibility:hidden}
+  html.rh.dk-on .ask-fab.dk-open:focus-visible{outline-offset:-5px}
+  .dk .dk-in>*{flex:1 1 0}
+  .dk-open .dk-in>:not([aria-expanded="true"])::before,.dk.dk-open .dk-t::before,html.rh.dk-on .ask-fab.dk-open:not([hidden])::after{background:color-mix(in oklab,var(--ink) 9%,transparent)}   /* a soft tint, the same for the six: the Day glass's own light was a white disc on the bar */
+}
+
+/* the movement, 260 ms, on transform and opacity alone. Opening: the icons come in from the right as the glass reaches them. Folding: they are gone in 90 ms */
+html.dk-on{--dk-t:.26s;--dk-e:cubic-bezier(.22,1,.36,1)}
+@media (prefers-reduced-motion:no-preference){
+  .dk-glass,.dk-keep,.dk-rim i{transition:transform var(--dk-t) var(--dk-e)}
+  .dk-sh{transition:opacity var(--dk-t) var(--dk-e)}
+  .dk-in{transition:visibility 0s .09s}
+  .dk-open .dk-in{transition:none}
+  .dk-in>*{transform:translate3d(6px,0,0);transition:opacity .09s ease-out,transform 0s .09s}
+  .dk-open .dk-in>*{transform:none;transition:opacity .15s ease-out var(--d,40ms),transform .2s var(--dk-e) var(--d,40ms)}
+  .dk-in>:nth-child(3){--d:58ms}.dk-in>:nth-child(2){--d:76ms}.dk-in>:nth-child(1){--d:94ms}
+  .dk-t>*{transition:opacity .06s ease-out}
+  .dk-t>:is(.tools,.dk-ring),.dk-open .dk-t>.shut{transition:opacity .12s ease-out .06s}
+  .dk-open .dk-t>:is(.tools,.dk-ring){transition:opacity .06s ease-out}
+  .dk button::before,html.rh.dk-on .ask-fab::after{transition:opacity var(--dur-1) var(--ease)}
+  .as-glass,.as-rim i{transition:transform var(--dk-t) var(--dk-e)}
+  html.rh.dk-on .ask-fab{transition:transform var(--dur-3) var(--soft-spring)}
+  html.rh.dk-on .ask-fab .ask-lbl{transition:opacity .09s ease-out,visibility 0s .09s}
+  html.rh.dk-on .ask-fab.dk-open .ask-lbl{transition:opacity .15s ease-out .1s}
+  .dk-mov :is(.dk-glass,.dk-keep,.dk-rim i,.dk-in>*){will-change:transform,opacity}
+}
+@media (prefers-reduced-motion:no-preference) and (max-width:767.98px){
+  .ask-skin{transition:opacity .15s ease-out}
+  .dk-open .ask-skin{transition:opacity .06s linear,visibility 0s .06s}   /* gone before the bar's glass is under it: never two circles */
+}
+@media (prefers-reduced-motion:reduce){.dk-in>*,.dk-t>*,.dk-sh,.ask-skin,.dk-cover{transition:opacity .1s linear}html.rh.dk-on .ask-fab{transition:none}}
+html.dk-still :is(.dk *,.ask-fab,.ask-fab .ask-lbl,.ask-skin,.ask-skin *){transition:none!important}
+
+/* the panels: above the bar, half the screen at most on a phone, the course stays readable behind */
+.dk-sheet{position:fixed;inset:0;z-index:calc(var(--z-dock) - 1);display:none}   /* over the course and its header, under the bar */
+.dk-pan .dk-sheet{display:block}
+.dk-pop,html.rh.dk-on .ask-panel{position:fixed;z-index:var(--z-dock-panel);box-sizing:border-box;bottom:max(var(--dk-clear),calc(var(--dk-kb,0px) + var(--sp-2)));border-radius:var(--r-xl);color:var(--ink);contain:layout style;
+  background:color-mix(in oklab,var(--room) 92%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);
+  box-shadow:inset 0 1px 0 var(--edge),0 0 0 1px color-mix(in oklab,var(--ink) 18%,transparent),0 16px 40px rgba(0,0,0,.5)}
+html.dk-on[data-mood="day"] :is(.dk-pop,.ask-panel){box-shadow:0 0 0 1px color-mix(in oklab,var(--ink) 20%,transparent),0 16px 40px rgba(0,0,0,.14),0 2px 8px rgba(0,0,0,.06)}
+.dk-pop{right:var(--dk-g);width:min(340px,calc(100vw - 32px));max-height:min(520px,calc(100dvh - var(--dk-clear) - 96px));overflow:auto;overscroll-behavior:contain;padding:var(--sp-4);display:grid;gap:var(--sp-3);align-content:start}
+.dk-pop:focus{outline:none}
+.dk-pop[hidden]{display:none}
+html.rh.dk-on .ask-panel{inset:auto auto max(var(--dk-clear),calc(var(--dk-kb,0px) + var(--sp-2))) var(--dk-g);transform-origin:left bottom;width:min(400px,calc(100vw - 32px));height:min(520px,calc(100dvh - var(--dk-clear) - 96px));padding:0}
+html.rh.dk-on .ask-panel.big{width:min(680px,calc(100vw - 32px));height:calc(100dvh - var(--dk-clear) - 16px)}
+.dk-hd{display:flex;align-items:center;gap:var(--sp-2);touch-action:none}
+.dk-hd b{flex:1;font:600 1.02rem/1.25 var(--f-display);letter-spacing:-.02em}
+.dk-x,.ask-big{position:relative;box-sizing:border-box;width:34px;height:34px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:50%;cursor:pointer;color:var(--ink);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge),0 0 0 1px var(--hair)}
+.dk-x::after,.ask-big::after{content:"";position:absolute;inset:-5px}
+:is(.dk-x,.ask-big) svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ask-panel .ask-big .less,.ask-panel.big .ask-big .more{display:none}
+.ask-panel.big .ask-big .less{display:block}
+.dk-pop :is(button,input):focus-visible,.ask-big:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
+@media (max-width:767.98px){
+  .dk-pop{width:auto;left:var(--dk-g);max-height:min(50dvh,var(--dk-vv,50dvh))}
+  html.rh.dk-on .ask-panel{right:var(--dk-g);width:auto;height:min(48dvh,360px,var(--dk-vv,48dvh))}   /* as high as the calculator */
+  html.rh.dk-on .ask-panel.big{width:auto;height:min(calc(100dvh - var(--dk-clear) - 16px),var(--dk-vv,100dvh))}
+  html.dk-on.ask-lock,html.dk-on.ask-lock body{overflow:visible}   /* the course still scrolls behind the panel */
+  html.dk-on .ask-head{position:relative;padding:18px var(--sp-3) var(--sp-2) var(--sp-4);touch-action:none;align-items:center}
+  html.dk-on .ask-log{padding:var(--sp-3) var(--sp-4)}
+  html.dk-on .ask-form{padding:var(--sp-2) var(--sp-3)}
+  .dk-pop{padding-top:18px}
+  .dk-pop::before,html.dk-on .ask-head::before{content:"";position:absolute;top:7px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:color-mix(in oklab,var(--ink) 26%,transparent)}   /* swipe down to close */
+}
+
+html.dk-on .ask-head{align-items:center;padding:var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4);gap:var(--sp-2)}
+html.dk-on .ask-ttl{gap:2px}
+html.dk-on .ask-ttl :is(b,span){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.dk-on .ask-ttl span{font-size:.75rem}
+html.dk-on .ask-foot{justify-content:center;padding:0 var(--sp-3) var(--sp-2)}
+html.dk-on .ask-foot span{font-size:.72rem;white-space:nowrap}
+html.dk-on .ask-msg:has(.ask-intro){padding:var(--sp-2) var(--sp-3)}
+html.dk-on .ask-log{gap:var(--sp-2)}
+@media (max-width:767.98px){html.dk-on .ask-chips button{font-size:.8rem;padding:var(--sp-2) var(--sp-3)}html.dk-on .ask-intro{font-size:.82rem}}
+html.rh.dk-on :is(.ask-send,.ask-msg.user){color:var(--dk-on,#fff)}
+html.rh.dk-on .ask-new{position:relative;box-sizing:border-box;width:34px;height:34px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:0}
+html.rh.dk-on .ask-new::after{content:"";position:absolute;inset:-5px}
+.dk-on .ask-new svg{position:absolute;inset:9px;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+
+/* Pomodoro */
+.pm-now{display:flex;align-items:center;gap:var(--sp-4)}
+.pm-ring{position:relative;flex:none;width:112px;height:112px;display:grid;place-items:center}
+.pm-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke-width:6}
+.pm-ring .bg{stroke:color-mix(in oklab,var(--ink) 13%,transparent)}
+.pm-ring .fg{stroke:var(--accent);stroke-linecap:round}
+.pm-ring b{font:600 1.5rem/1 var(--f-display);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.pm-side{flex:1;min-width:0;display:grid;gap:var(--sp-2)}
+.pm-side p{margin:0;font-size:.9rem;line-height:1.4;color:var(--muted)}
+.pm-row{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.dk-b{box-sizing:border-box;min-height:44px;flex:1 1 auto;padding:0 var(--sp-3);border:0;border-radius:var(--r-pill);cursor:pointer;color:var(--ink);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge),0 0 0 1px var(--hair);font:600 .92rem/1 var(--f-display)}
+.dk-b[hidden]{display:none}
+.dk-b:hover{background:var(--glass-hi)}
+.dk-b.main{background:var(--accent-fill);color:var(--dk-on,#fff);box-shadow:none}
+.pm-pre{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-1);padding:var(--sp-1);border-radius:var(--r-pill);background:color-mix(in oklab,var(--ink) 7%,transparent)}
+.pm-pre button{min-height:40px;padding:0 var(--sp-1);border:0;border-radius:var(--r-pill);background:none;color:var(--ink);cursor:pointer;font:600 .9rem/1 var(--f-display);font-variant-numeric:tabular-nums}
+.pm-pre button[aria-checked="true"]{background:var(--ink);color:var(--room)}
+.pm-own{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)}
+.pm-own[hidden]{display:none}
+.pm-own label{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);font-size:.9rem;color:var(--muted)}
+.pm-own input{box-sizing:border-box;width:60px;min-height:44px;border:0;border-radius:var(--r-md);box-shadow:inset 0 0 0 1px var(--hair);background:var(--solid);color:var(--ink);font:600 1rem var(--f-display);text-align:center;font-variant-numeric:tabular-nums}
+.pm-snd{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);font-size:.9rem}
+
+@media (max-width:389px){.pm-own label{flex-direction:column;align-items:stretch;gap:var(--sp-1)}.pm-own input{width:100%}.pm-now{gap:var(--sp-3)}.pm-ring{width:96px;height:96px}.pm-ring b{font-size:1.3rem}.pm-row .dk-b{padding:0 var(--sp-2);font-size:.88rem}}
+
+/* Say it All */
+html.dk-on{--sa-red:#e5484d;--sa-good:#3fbf83;--sa-miss:#e8a33a}
+html.dk-on[data-mood="day"]{--sa-red:#c8353b;--sa-good:#1f8a57;--sa-miss:#b87310}
+.dk-pop.say{display:flex;flex-direction:column;overflow:hidden;height:min(360px,calc(100dvh - var(--dk-clear) - 96px))}
+.dk-pop.say[hidden]{display:none}
+.dk-pop.say .dk-hd{flex-wrap:wrap;row-gap:2px}
+.sa-sub{flex:0 0 100%;min-width:0;display:flex;align-items:baseline;gap:var(--sp-3)}
+.sa-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.75rem;color:var(--muted)}
+.sa-hide{position:relative;flex:none;height:34px;padding:0 var(--sp-3);border:0;border-radius:var(--r-pill);cursor:pointer;color:var(--ink);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge),0 0 0 1px var(--hair);font:600 .8rem/1 var(--f-display);white-space:nowrap}
+.sa-hide[hidden]{display:none}
+.sa-hide::after{content:"";position:absolute;inset:-5px 0}
+.sa-hide.on{background:var(--ink);color:var(--room);box-shadow:none}
+.sa-v{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.sa-v[hidden]{display:none}
+.sa-v textarea{flex:1;min-height:56px;box-sizing:border-box;width:100%;resize:none;padding:var(--sp-3);border:0;border-radius:var(--r-md);box-shadow:inset 0 0 0 1px var(--hair);background:var(--solid);color:var(--ink);font:400 16px/1.45 var(--f-body);overscroll-behavior:contain}
+.sa-v textarea::placeholder{color:var(--muted);opacity:1}
+html.rh .sa-v textarea:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--accent)}
+.sa-r{flex:none;display:flex;align-items:center;gap:10px}
+.sa-r .dk-b{flex:none;padding:0 var(--sp-4)}
+.sa-left{flex:none;font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.sa-mid{flex:1;min-width:0;font-size:.75rem;line-height:1.3;color:var(--muted);font-variant-numeric:tabular-nums}
+.sa-mic.on+.sa-mid{font-size:.92rem;font-weight:600;color:var(--ink)}
+.sa-tip{flex:none;margin:0;font-size:.75rem;line-height:1.35;color:var(--muted)}
+.sa-tip:empty{margin-top:calc(-1 * var(--sp-2))}
+.sa-tip.bad{color:var(--sa-red)}
+.sa-mic{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2)}
+.sa-mic[hidden]{display:none}
+.sa-mic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.sa-mic i{display:none;width:10px;height:10px;margin:4px;border-radius:50%;background:var(--sa-red)}
+.sa-mic.on svg{display:none}
+.sa-mic.on i{display:block}
+.sa-mic.on{box-shadow:inset 0 0 0 1.5px var(--sa-red)}
+.dk-b:disabled{opacity:.45;cursor:default}
+.sa-wait{align-items:center;justify-content:center;text-align:center;gap:var(--sp-3)}
+.sa-wait p{margin:0}
+.sa-wait .dk-b{flex:none;padding:0 var(--sp-5,24px)}
+.sa-spin{width:32px;height:32px;border-radius:50%;box-sizing:border-box;border:3px solid color-mix(in oklab,var(--ink) 14%,transparent);border-top-color:var(--accent)}
+/* the marks: read in five seconds, the score first */
+.sa-done:focus{outline:none}
+.sa-list{padding-bottom:var(--sp-3);flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;margin-inline:calc(-1 * var(--sp-1));padding-inline:var(--sp-1);scrollbar-width:thin}
+.sa-list.more{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(to bottom,#000 calc(100% - 18px),transparent 100%)}
+.sa-s{display:flex;align-items:center;gap:var(--sp-3)}
+.sa-s b{flex:none;font:700 1.9rem/1 var(--f-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sa-s p{margin:0;font-size:.88rem;line-height:1.35}
+.sa-p{margin-top:var(--sp-3)}
+.sa-p h3{display:flex;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-1);font:600 .9rem/1.3 var(--f-display);letter-spacing:-.01em}
+.sa-p h3::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.sa-p.good{--c:var(--sa-good)}.sa-p.miss{--c:var(--sa-miss)}.sa-p.fix{--c:var(--sa-red)}
+.sa-p ul{margin:0;padding:0 0 0 17px;list-style:none;display:grid;gap:3px}
+.sa-p :is(li,p){margin:0;font-size:.85rem;line-height:1.4;overflow-wrap:anywhere}
+.sa-p p{padding-left:17px;color:var(--muted)}
+.sa-ai{margin:var(--sp-3) 0 var(--sp-2);font-size:.72rem;color:var(--muted)}
+.sa-act .dk-b{flex:1 1 0;padding:0 var(--sp-2);white-space:nowrap}
+@media (max-width:767.98px){.dk-pop.say{height:min(50dvh,340px,var(--dk-vv,50dvh));gap:var(--sp-2)}}
+/* the course, hidden while it is told: a layer of frost laid over the page, its blur always the same, only its opacity changing (blurring the page itself drew all of it again at each frame) */
+.dk-cover{position:fixed;inset:0;z-index:10;visibility:hidden;opacity:0;pointer-events:none;background:color-mix(in oklab,var(--room) 58%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.dk-cover.on{visibility:visible;opacity:1}
+#app.dk-veil{user-select:none}
+@media (prefers-reduced-motion:no-preference){
+  .dk-cover{transition:opacity var(--dk-t) var(--dk-e),visibility 0s var(--dk-t)}
+  .dk-cover.on{transition:opacity var(--dk-t) var(--dk-e)}
+  .dk-n:not([hidden]),.sa-mic.on i{animation:sa-pulse 1.2s ease-in-out infinite}   /* only while the microphone is on */
+  .sa-wait:not([hidden]) .sa-spin{animation:sa-turn .9s linear infinite}
+}
+@keyframes sa-pulse{50%{opacity:.35}}
+@keyframes sa-turn{to{transform:rotate(360deg)}}
+
+/* calculator */
+.dc-scr{display:grid;gap:2px;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-md);background:var(--solid);box-shadow:inset 0 0 0 1px var(--hair);font-variant-numeric:tabular-nums;text-align:right}
+.dc-scr input{width:100%;box-sizing:border-box;border:0;padding:0;background:none;color:var(--muted);font:400 16px/1.3 var(--f-display);text-align:right;outline:none}
+html.rh .dc-scr input:focus-visible{outline:none}   /* the whole screen shows the ring */
+.dc-scr:focus-within{box-shadow:inset 0 0 0 2px var(--accent)}
+.dc-scr output{font:600 1.55rem/1.15 var(--f-display);overflow-wrap:anywhere}
+.dc-keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.dc-keys button{min-height:44px;padding:0;border:0;border-radius:var(--r-md);background:var(--glass);color:var(--ink);box-shadow:inset 0 1px 0 var(--edge),0 0 0 1px var(--hair);font:600 1.08rem/1 var(--f-display);cursor:pointer;touch-action:manipulation}
+.dc-keys button:hover{background:var(--glass-hi)}
+.dc-keys .op{background:color-mix(in oklab,var(--ink) 9%,transparent)}
+.dc-keys .fx{font-size:.88rem;background:color-mix(in oklab,var(--accent) 16%,transparent)}
+.dc-keys .eq{background:var(--accent-fill);color:var(--dk-on,#fff);box-shadow:none}
+@media (prefers-reduced-motion:no-preference){.dc-keys button:active,.dk-b:active{transform:scale(.96)}}
+@media (max-width:767.98px){.dk-pop.calc{gap:var(--sp-2)}.dc-keys button{min-height:40px}}
+@media (max-width:767.98px) and (max-height:790px){.dc-keys button{min-height:36px}.dc-scr output{font-size:1.3rem}}
+
+/* Search: a low bar over the tools, as macOS's Find. The course stays in reach behind it */
+.dk-pop.dk-find{width:min(420px,calc(100vw - 32px));max-height:none;overflow:visible;padding:var(--sp-1);display:block;border-radius:calc(var(--dk-h) / 2 + var(--sp-1))}
+.dk-pop.dk-find[hidden]{display:none}
+html.rh:has(.cc[data-view="bar"]) .dk-pop.dk-find{bottom:max(calc(var(--dk-clear) + var(--cc-room,0px) - var(--sp-2)),calc(var(--dk-kb,0px) + 8px))}   /* a first visit: over the cookies' question, whose buttons stay free */
+.dk-pop.dk-find::before{content:none}
+.fi-row{display:flex;align-items:center;height:44px;padding-left:var(--sp-3)}
+.fi-row svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.fi-in{flex:1;min-width:0;height:44px;padding:0 var(--sp-2);border:0;background:none;color:var(--ink);font:500 16px/1.2 var(--f-body);text-overflow:ellipsis}
+.fi-in::placeholder{color:var(--muted);opacity:1}
+html.rh .dk-find .fi-in:focus-visible{outline:none}
+.dk-find:focus-within{outline:2px solid color-mix(in oklab,var(--accent) 70%,transparent);outline-offset:-2px}
+.fi-n{flex:none;padding:0 var(--sp-2);font:600 .85rem/1 var(--f-display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fi-n.no{color:var(--muted)}
+.fi-b{position:relative;flex:none;width:36px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:var(--r-pill);background:none;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.fi-b::after{content:"";position:absolute;inset:-2px 0}
+@media (hover:hover){.fi-b:hover:not(:disabled){background:var(--glass-hi)}}
+.fi-b:disabled{opacity:.35;cursor:default}
+.dk-find:not(.on) :is(.fi-n,.fi-b:not(.fi-x)){display:none}
+.fi-note{margin:0;padding:0 var(--sp-4) 6px calc(var(--sp-3) + 18px + var(--sp-2));min-height:1.3em;font-size:.75rem;line-height:1.3;color:var(--muted);font-variant-numeric:tabular-nums}
+.dk-find:not(.on) .fi-note{display:none}
+.fi-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+::highlight(rh-find){background-color:color-mix(in oklab,var(--accent,#0f9d6b) 30%,transparent)}
+::highlight(rh-find-on){background-color:var(--accent-fill,#0b7450);color:var(--dk-on,#fff)}
+.rh-fm{border-radius:2px;color:inherit;background:color-mix(in oklab,var(--accent) 30%,transparent)}
+.rh-fm.on{background:var(--accent-fill);color:var(--dk-on,#fff)}
+html.dk-finding .fb-ask{visibility:hidden}
+
+/* Cookies: opened from the page's foot (.rh-cook); the first-visit question and the settings open over the bar */
+html.rh.dk-on div.cc.lg{left:auto;right:var(--dk-g);bottom:var(--dk-clear)}
+html.rh.dk-on div.cc.lg[data-view="dot"]{opacity:0;visibility:hidden;pointer-events:none}
+html.rh.dk-on{--ck-w:min(560px,calc(100% - 32px));--ck-pw:min(420px,calc(100% - 32px))}
+
+/* the page's foot is level with the bar's row, between the two round buttons once it is folded; open, from 768 px, it moves to the middle of what the bar leaves, or over the bar where that is too narrow */
+html.dk-on{--ft:calc(var(--dk-g) + var(--dk-h) + var(--sp-1))}
+html.dk-on .rh-foot{padding-bottom:var(--dk-b)}
+@media (max-width:767.98px){html.rh.dk-on .rh-foot{--bar-h:var(--dk-h)}}   /* exactly the bar's height: the open bar covers it whole */
+@media (min-width:768px){
+  .rh-foot.dk-open:not(.dk-up){transform:translate3d(var(--dk-m,0),0,0)}
+  html.dk-on .rh-foot.dk-open.dk-up{padding-bottom:calc(var(--dk-b) + var(--dk-h) + var(--sp-2))}
+}
+@media (min-width:768px) and (prefers-reduced-motion:no-preference){html:not(.dk-still) .rh-foot{transition:transform var(--dk-t) var(--dk-e)}}
+@media (min-width:600.02px){html.rh.dk-on .rh-foot .rh-foot-links{width:23rem;max-width:100%;flex-wrap:nowrap}html.rh.dk-on .rh-foot .rh-foot-links .pill{width:auto;flex:1 1 auto}html.rh.dk-on .rh-foot .rh-copy{width:23rem}}
+@media (max-width:600px){
+  html.rh.dk-on .rh-foot{margin-inline:0;padding-inline:var(--ft);width:100%}
+  html.rh.dk-on .rh-foot .rh-foot-links{gap:var(--sp-1)}
+  html.rh.dk-on .rh-foot :is(.rh-foot-links .pill,.rh-copy){white-space:nowrap;font-size:clamp(9.5px,3.05vw,12px);letter-spacing:-.02em;padding-inline:4px}
+  html.rh.dk-on .rh-foot .rh-foot-links .pill{flex:1 1 auto}
+  html.rh.dk-on .rh-foot .pill svg{display:none}   /* three words between the two round buttons: no room for their icons */
+}
+/* the quiz's own foot and the review cards stand above the bar */
+html.rh.dk-on .mq-foot{bottom:var(--dk-clear);margin-inline:0;padding:0 4px 0 16px}
+html.dk-on .fb-ask{bottom:var(--dk-clear)}
+html.dk-pan .fb-ask{visibility:hidden}   /* a panel opens in the same corner: the card waits behind it */
+/* Overview: the toolbox stays folded. Its button looks as on the other tabs (not dimmed: asked) and answers no press */
+.dk .dk-t[aria-disabled="true"]{cursor:default}
+.dk .dk-t[aria-disabled="true"]::before{content:none}
+/* never in an exam, and never over Accounting's own calculator on a small screen */
+html.dk-on:has(.exam-timer,.rh-timer) :is(.dk,.dk-pop,.dk-sheet){display:none}
+@media (max-width:999px){html.dk-on body:has(.kcalc:not([hidden])) .dk{display:none}}
+html.dk-on.rh-leave .dk{opacity:0;transition:opacity .38s var(--ease)}
+@media print{.dk,.dk-pop{display:none!important}}

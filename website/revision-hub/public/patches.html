@@ -32,7 +32,6 @@ html.rh-leave :is(.top,#app,.rh-foot,.ask-fab){opacity:0;pointer-events:none;tra
 /* the page's picture (the dither canvas, a direct child of the body) leaves and arrives with the content, so it never cuts or pops */
 @keyframes rh-bg-in{from{opacity:0}}
 /* Learn (base.js sets data-rhv on <html> with the open view) and an exercise or exam under way (html.rh-run): the picture is a little softer and duller behind the work, in every course */
-html.rh body>canvas[aria-hidden]{transition:filter var(--dur-3) var(--ease)}
 html.rh:is([data-rhv="learn"],.rh-run) body>canvas[aria-hidden]{filter:blur(2.2px) saturate(.5)}
 html.rh-leave body>canvas[aria-hidden]{opacity:0!important;transition:opacity .42s var(--ease)}
 html.rh-arrive body>canvas[aria-hidden]{animation:rh-bg-in 1.1s var(--ease) both}
@@ -50,11 +49,9 @@ html.rh-leave .top{translate:0 -36px} html.rh-leave :is(#app,.rh-foot){translate
    The frost is deep (70%): under a light veil the blurred titles still showed as dark shapes, which jumped when the
    language changed (one line in English, two in French); at 70% they fade into the frost */
 @keyframes rh-blur-out{
-  from{-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);background-color:transparent}
-  to{-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);background-color:var(--rh-veil)}}
+  from{opacity:0}}   /* the frost is always the same, only its opacity moves (60 frames a second) */
 @keyframes rh-blur-in{
-  from{-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);background-color:var(--rh-veil)}
-  to{-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);background-color:transparent}}
+  to{opacity:0}}
 html:is(.rh-lang-out,.rh-lang-in)::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;
   --rh-veil:color-mix(in oklab, var(--room, #888) 70%, transparent)}
 html.rh-lang-out::after{animation:rh-blur-out .65s cubic-bezier(.45,0,.3,1) both}
@@ -120,7 +117,6 @@ html.rh{
   --room:var(--rh-room);--ink:var(--rh-ink);--muted:var(--rh-muted);--glass:var(--rh-glass);--glass-hi:var(--rh-glass-hi);--edge:var(--rh-edge);--accent:var(--rh-accent);
   --accent-fill:color-mix(in oklab, var(--accent) 72%, #000);   /* filled buttons: white text keeps 4.5:1 */
   background:var(--room);
-  transition:--rh-room .7s var(--ease),--rh-ink .7s var(--ease),--rh-muted .7s var(--ease),--rh-glass .7s var(--ease),--rh-glass-hi .7s var(--ease),--rh-edge .7s var(--ease),--rh-accent .8s var(--ease);
 }
 html.rh[data-mood="night"]{--sh:0 0 0;--rh-room:#0a0d1a;--rh-ink:#f1f3fb;--rh-muted:#a3abc6;--rh-glass:rgba(255,255,255,.08);--rh-glass-hi:rgba(255,255,255,.15);--rh-edge:rgba(255,255,255,.34);
   --solid:#161a28;--hair:rgba(255,255,255,.12);--card:rgba(255,255,255,.055);
@@ -145,13 +141,15 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
 :where(.rh) .lg::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:var(--bw-rim);pointer-events:none;z-index:2;
   background:conic-gradient(from var(--hue), rgba(255,255,255,.85), rgba(255,255,255,.12) 25%, rgba(255,255,255,.55) 50%, rgba(255,255,255,.1) 75%, rgba(255,255,255,.85));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.75;
-  transition:opacity var(--dur-2) var(--ease), filter var(--dur-2) var(--ease)}
+  transition:opacity var(--dur-2) var(--ease)}
 /* iridescent rim: primary navigation actions only */
 :where(.rh) .irid::before{background:conic-gradient(from var(--hue), var(--iris));opacity:.95;animation:rh-spin 9s linear infinite}
 :where(.rh) .irid::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;opacity:.3;mix-blend-mode:overlay;
   background:conic-gradient(from var(--hue) at 35% 30%, #ff9fd8, #8fe3ff, #b9ffa8, #ffe39a, #c6a8ff, #ff9fd8);animation:rh-spin 9s linear infinite reverse;
   transition:opacity var(--dur-2) var(--ease)}
 @keyframes rh-spin{to{--hue:360deg}}
+/* the rim rests, and turns under the pointer only: turning all the time, it made the browser style and paint the button again at every frame */
+:where(.rh) .irid:not(:hover)::before,:where(.rh) .irid:not(:hover)::after{animation-play-state:paused}
 
 /* pills: on hover the glass lifts and brightens, a sheen sweeps across once, the rim turns iridescent
    and a soft glow in the course colour gathers underneath */
@@ -159,7 +157,7 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
   text-decoration:none;font-family:var(--f-display);font-weight:600;font-size:.96rem;letter-spacing:-.01em;
   background-color:var(--glass);background-image:linear-gradient(105deg, transparent 38%, rgba(255,255,255,.3) 50%, transparent 62%);
   background-size:280% 100%;background-position:115% 0;background-repeat:no-repeat;
-  transition:transform var(--dur-3) var(--soft-spring), background-color var(--dur-3) var(--ease), background-position var(--dur-4) var(--ease), box-shadow var(--dur-3) var(--ease)}
+  transition:transform var(--dur-3) var(--soft-spring), background-color var(--dur-3) var(--ease), background-position var(--dur-4) var(--ease)}
 :where(.rh) :is(a,button).pill>*{position:relative;z-index:3}
 :where(.rh) :is(a,button).pill:hover{transform:translateY(-2px) scale(1.03);background-color:var(--glass-hi);background-position:-15% 0;
   box-shadow:inset 0 1px 0 var(--edge), 0 14px 34px -16px rgba(0,0,0,.5), 0 8px 26px -10px color-mix(in oklab, var(--accent) 60%, transparent)}
@@ -179,7 +177,7 @@ html.rh[data-mood="day"]{--sh:16 21 42;--rh-room:#e6e9f1;--rh-ink:#10152a;--rh-m
 :where(.rh) [data-fade~="l"]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px);mask-image:linear-gradient(90deg,transparent,#000 36px)}
 :where(.rh) [data-fade~="r"]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
 :where(.rh) [data-fade="l r"]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
-:where(.rh) .dock-bubble{position:absolute;left:0;bottom:4px;width:26px;height:6px;margin-left:-13px;border-radius:var(--r-pill);pointer-events:none;z-index:1;will-change:transform;
+:where(.rh) .dock-bubble{position:absolute;left:0;bottom:4px;width:26px;height:6px;margin-left:-13px;border-radius:var(--r-pill);pointer-events:none;z-index:1;
   background:linear-gradient(90deg, var(--c1,var(--accent)), var(--c2,color-mix(in oklab, var(--accent) 55%, #fff)));
   box-shadow:0 0 14px -1px var(--c1,var(--accent)), 0 0 4px var(--c2,#fff), inset 0 1px 1px rgba(255,255,255,.7), inset 0 -1px 2px rgba(0,0,0,.15)}
 
@@ -272,10 +270,10 @@ html.rh-sb::-webkit-scrollbar{width:0;height:0;display:none}
 .rh-sb-track[hidden]{display:none}
 .rh-sb-thumb{position:absolute;top:0;right:3px;width:6px;min-height:44px;border-radius:var(--r-pill);cursor:pointer;
   background:color-mix(in oklab, var(--ink) 14%, transparent);box-shadow:inset 0 1px 0 var(--edge), inset 0 0 0 1px var(--hair);
-  transition:width var(--dur-3) var(--ease), background-color var(--dur-3) var(--ease)}
-.rh-sb-track:hover .rh-sb-thumb,.rh-sb-thumb.rh-sb-drag{width:10px;background:color-mix(in oklab, var(--ink) 28%, transparent)}
+  transform-origin:100% 50%;transition:scale var(--dur-3) var(--ease), background-color var(--dur-3) var(--ease)}
+.rh-sb-track:hover .rh-sb-thumb,.rh-sb-thumb.rh-sb-drag{scale:1.65 1;background:color-mix(in oklab, var(--ink) 28%, transparent)}
 /* a change of page (base.js glide): the thumb's size and place glide over the new page length */
-.rh-sb-track.rh-sb-glide .rh-sb-thumb{transition:transform var(--dur-3) var(--ease), height var(--dur-3) var(--ease), width var(--dur-3) var(--ease), background-color var(--dur-3) var(--ease)}
+.rh-sb-track.rh-sb-glide .rh-sb-thumb{transition:transform var(--dur-3) var(--ease), scale var(--dur-3) var(--ease), background-color var(--dur-3) var(--ease)}
 @media (prefers-reduced-motion:reduce){.rh-sb-thumb,.rh-sb-track.rh-sb-glide .rh-sb-thumb{transition:none}}
 /* short screens (a phone turned sideways): the top bar and the tabs share one row, so the page keeps its height */
 @media (max-height:500px){
@@ -377,7 +375,7 @@ html.rh main.wrap#app{width:100%;box-sizing:border-box}
 :where(.rh) .rh-pick select:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
 :where(.rh) .rh-pick option{background:var(--solid);color:var(--ink)}
 :where(.rh) .rh-chev{position:absolute;right:8px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:var(--r-pill);pointer-events:none;
-  background:color-mix(in oklab, var(--accent) 16%, transparent);transition:background var(--dur-1) var(--ease)}
+  background:color-mix(in oklab, var(--accent) 16%, transparent);transition:background-color var(--dur-1) var(--ease)}
 :where(.rh) .rh-chev svg{position:absolute;inset:0;margin:auto;width:var(--ic-sm);height:var(--ic-sm);fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 :where(.rh) .rh-pick:hover .rh-chev{background:color-mix(in oklab, var(--accent) 26%, transparent)}
 
@@ -427,14 +425,14 @@ html.rh main.wrap#app{width:100%;box-sizing:border-box}
 :where(.rh) .split{display:flex;height:12px;border-radius:var(--r-pill);overflow:hidden;background:var(--rule)}
 :where(.rh) .split i{display:block;height:100%} :where(.rh) .split i.ok{background:var(--good)} :where(.rh) .split i.no{background:var(--bad)}
 :where(.rh) .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:var(--sp-2)}
-:where(.rh) .acell{height:38px;border-radius:var(--r-sm);border:0;font-family:var(--f-mono);font-weight:600;font-size:.85rem;cursor:pointer;color:var(--sheet);padding:0;transition:filter var(--dur-1) var(--ease)}
+:where(.rh) .acell{height:38px;border-radius:var(--r-sm);border:0;font-family:var(--f-mono);font-weight:600;font-size:.85rem;cursor:pointer;color:var(--sheet);padding:0}
 :where(.rh) .acell.ok{background:var(--good)} :where(.rh) .acell.no{background:var(--bad)} :where(.rh) .acell.skip{background:var(--rule);color:var(--muted)}
 :where(.rh) .acell:hover{filter:brightness(1.12)}
 :where(.rh) .rv2{background:var(--sheet);border:var(--bw-strong) solid var(--rule-strong);border-radius:var(--r-md);padding:12px 16px;display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 :where(.rh) .rv2.ok{background:var(--good-soft);border-color:var(--good)} :where(.rh) .rv2.no{background:var(--bad-soft);border-color:var(--bad)}
 :where(.rh) .rv2.skip{border-style:dashed}   /* right and wrong: tint and border colour; not answered: a dashed border */
 :where(.rh) .rv2.flash{animation:rh-flash var(--dur-4) var(--ease)}
-@keyframes rh-flash{0%{box-shadow:0 0 0 4px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes rh-flash{0%,100%{transform:none}35%{transform:scale(1.012)}}
 :where(.rh) .rvhead{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 :where(.rh) .rvnum{font-family:var(--f-mono);font-weight:600;color:var(--muted);font-size:.85rem}
 :where(.rh) .rvq{font-weight:700}
@@ -450,8 +448,22 @@ html.rh main.wrap#app{width:100%;box-sizing:border-box}
 @media (max-width:600px){:where(.rh) .opt.right>.grow,:where(.rh) .opt.wrong>.grow{flex:1 1 calc(100% - 44px)}}
 @media (max-width:480px){:where(.rh) .vhead{font-size:1.2rem}:where(.rh) .vicon{width:36px;height:36px;font-size:1.2rem}:where(.rh) .verdict{padding:12px}:where(.rh) .qcard{padding:12px}}
 
+/* what unfolds (a cheat sheet, older patches, a form's extra rows) takes its place at once; its content then rises, on opacity and transform alone */
+@keyframes rh-unfold{from{opacity:0;transform:translate3d(0,-6px,0)}}
+/* the light under a lifted button: a layer of its own whose opacity changes, never the shadow itself */
+:where(.rh :is(.btn,.dbtn)){position:relative}
+:where(.rh) :is(.btn,.dbtn)::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;box-shadow:0 8px 20px -12px color-mix(in oklab, var(--accent) 70%, transparent);transition:opacity var(--dur-2) var(--ease)}
+:where(.rh) .dbtn::before{box-shadow:0 12px 30px -16px color-mix(in oklab, var(--accent) 70%, transparent)}
+:where(.rh) :is(.btn,.dbtn):not(:disabled):hover::before{opacity:1}
+/* a card's changes stay its own: the browser does not look at the rest of the page again */
+:where(.rh) :is(.lsec,.fb-dlg,.rh-pn-box){contain:layout style}
+/* Night / Day: one cross-fade of two pictures of the page (base.js), not every colour of the page easing by itself */
+html.rh-vt-mood::view-transition-group(root){animation-duration:.4s}
+html.rh-vt-mood::view-transition-image-pair(root){animation:none}
+html.rh-vt-mood::view-transition-old(root){animation:rh-soft-out .4s linear both}
+html.rh-vt-mood::view-transition-new(root){animation:rh-soft-in .4s linear both}
+
 @media (prefers-reduced-motion:reduce){
-  html.rh{transition:none}
   :where(.rh) .rh-view-in>*,:where(.rh) .anim-pop,:where(.rh) .anim-shake,:where(.rh) .rv2.flash,:where(.rh) :is(.opt,.dbtn,.chip,.fx-dot,.fx-sw,.rh-pick)::after{animation:none}
   :where(.rh) .irid::before,:where(.rh) .irid::after,:where(.rh) :is(a,button).pill::after{animation:none}
   :where(.rh) :is(a,button).pill,:where(.rh) .seg[role="radiogroup"] .thumb,:where(.rh) .seg[role="radiogroup"] button{transition:none}
@@ -554,10 +566,11 @@ html.rh,html.rh body{background:transparent;margin:0}body{padding:0;font-family:
 .pn.small p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.5}
 .pn.small .pn-v{font-size:.75rem;padding:4px 8px}
 .pn-more{display:flex;flex-direction:column;gap:var(--sp-4)}
-.pn-fold{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows var(--dur-3) var(--glide), opacity var(--dur-3) var(--ease)}
-.pn-fold.open{grid-template-rows:1fr;opacity:1}
+.pn-fold{display:grid;grid-template-rows:0fr;visibility:hidden}
+.pn-fold.open{grid-template-rows:1fr;visibility:visible}
+.pn-fold.open .pn-more,.pn-fold.open .pn-list{animation:rh-unfold var(--dur-3) var(--ease)}
 .pn-fold-in{overflow:hidden;min-height:0}
-@media (prefers-reduced-motion:reduce){.pn-fold{transition:none}}
+@media (prefers-reduced-motion:reduce){.pn-fold.open :is(.pn-more,.pn-list){animation:none}}
 .pn-toggle{width:100%;border:0;display:flex;align-items:center;justify-content:center;gap:var(--sp-2);cursor:pointer;min-height:40px;padding:8px 8px 8px 16px;border-radius:var(--r-pill);font:600 .9rem var(--f-display);color:var(--ink);background:var(--glass);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--hair);transition:background-color var(--dur-2) var(--ease)}
 .pn-toggle:hover{background:var(--glass-hi)}
 .pn-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -582,7 +595,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="64c85d56741a" data-parts="core">
+<script data-i18n data-ver="9d3c48f4c685" data-parts="core">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -661,7 +674,7 @@ html.i18n-wait body{visibility:hidden}
     return pieces(n, ' · ', depth, false);
   }
   /* ---------- applying it to the page ---------- */
-  const SKIP = 'script,style,textarea,code,pre,[contenteditable],[data-noi18n],.fb-rev p,.fb-rev-top b';
+  const SKIP = 'script,style,textarea,code,pre,[contenteditable],[data-noi18n],.pn-v,:is(.fb-rev,.fb-rev-copy,.dash-rev) p:not(.fb-bare),.fb-rev-top b:not(.fb-anon)';
   const done = new WeakMap();
   const skipEl = el => !el || (el.closest && (el.closest(SKIP) || (el.closest('.ask-msg') && !el.closest('.ask-intro,.ask-msg.err'))));
   /* French amounts: 1,234.50 → 1 234,50 · €80 and 80€ → 80 € · 25% → 25 % (thin no-break spaces). The answer boxes accept both forms. */
@@ -703,6 +716,7 @@ html.i18n-wait body{visibility:hidden}
   function start(dict) {
     compile(dict);
     window.uiT = s => tr(s) ?? s;
+    window.i18nWalk = walk;   // a chapter drawn off the page (the dock's search)
     // every node is translated as it arrives: the page's own markup as the parser reads it (with the dictionary at hand,
     // a French page is French from its first paint, which the English / French morph needs) and whatever scripts draw later
     new MutationObserver(ms => { for (const m of ms) {
@@ -737,6 +751,11 @@ html.i18n-wait body{visibility:hidden}
         
       </div>
       <ol class="pn-list">
+        <li class="pn-g"><div class="pn big"><div class="pn-top"><span class="pn-v">v2.1</span><span class="pn-tag">Big update</span><time datetime="2026-12-24" data-noi18n>24 Dec 2026</time></div><h4>Study tools on every course</h4><ul><li>One bar at the bottom right: Ask AI, Say it All, a calculator and a Pomodoro timer</li><li>Say it All: explain a chapter from memory, out loud or in writing, and see what you forgot</li></ul></div>
+          <ol class="pn-kids">
+            <li class="pn small"><div class="pn-top"><span class="pn-v">v2.1.1</span><time datetime="2026-12-24" data-noi18n>24 Dec 2026</time></div><p>Leaving a review takes one star; the comment is optional</p></li>
+            <li class="pn small"><div class="pn-top"><span class="pn-v">v2.1.2</span><time datetime="2026-12-24" data-noi18n>24 Dec 2026</time></div><p>Search a whole course from the bar at the bottom</p></li>
+          </ol></li>
         <li class="pn-g"><div class="pn big"><div class="pn-top"><span class="pn-v">v2.0</span><span class="pn-tag">Big update</span><time datetime="2026-12-21" data-noi18n>21 Dec 2026</time></div><h4>Track your revision</h4><ul><li>Tick each Learn section as read: your progress shows on the course and on the hub</li><li>Ask AI inside every Learn section</li><li>Weak spots: practise the questions you missed</li></ul></div>
           <ol class="pn-kids">
             <li class="pn small"><div class="pn-top"><span class="pn-v">v2.0.1</span><time datetime="2026-12-21" data-noi18n>21 Dec 2026</time></div><p>A cheat sheet in every chapter, and the whole course to download as a PDF</p></li>

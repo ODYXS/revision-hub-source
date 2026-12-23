@@ -1,7 +1,7 @@
 // Reviews: /api/reviews
 //   GET    → published reviews + star statistics. Names go only to a logged-in visitor (Authorization: Bearer <login token>);
 //            the admin account (STATS_ADMIN_EMAIL) also gets the hidden reviews, flagged
-//   POST   → add a review (shown straight away). Logged in: it carries the account's name and a checkmark (verified); logged out: neither
+//   POST   → add a review (shown straight away). Logged in: it carries the account's name (unless `anon`) and a checkmark (verified); logged out: neither
 //   PATCH  → ?id=… with {hidden: true|false}: hide a review from the site, or show it again (admin only)
 //   DELETE → remove a review (admin only: the admin account, or the REVIEWS_ADMIN_KEY secret set on the host)
 // The host's own function calls reviews(request, env, store) (host/cloudflare/api/reviews.mjs);
@@ -75,9 +75,10 @@ export async function reviews(req, env, store) {
     if (!COURSES.includes(course)) return fail(400, 'bad', 'Unknown course.');
     const text = clean(b.text).slice(0, MAX_TEXT);
     if (/https?:\/\/|www\.|\.(com|net|org|io|xyz)\b/i.test(text)) return fail(400, 'link', 'Links are not allowed in reviews.');
-    // a name (and the checkmark) only comes with an account: it is the account's own name, never typed in the form
+    // a name (and the checkmark) only comes with an account: it is the account's own name, never typed in the form.
+    // anon: the account chose to post without its name; the checkmark stays
     const v = await viewer(req, env);
-    let name = v.user ? clean(v.name).replace(/\n/g, ' ').slice(0, MAX_NAME) : '';
+    let name = v.user && b.anon !== true ? clean(v.name).replace(/\n/g, ' ').slice(0, MAX_NAME) : '';
     if (!/^[\p{L}\p{M} .'’-]*$/u.test(name)) name = '';
     const rec = { id: Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8), t: Date.now(), stars, text, name, course, verified: v.user };
     try { await store.add(rec); } catch (e) { return fail(500, 'storage', 'Your review could not be saved. Try again in a moment.'); }

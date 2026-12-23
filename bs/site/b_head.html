@@ -38,8 +38,8 @@ main{padding-top:24px}
 /* buttons map onto the base pill: glass, or filled in the software's colour for the main action */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:42px;border:0;border-radius:var(--r-pill);padding:8px 16px;cursor:pointer;
   font-family:var(--f-display);font-weight:600;font-size:.95rem;letter-spacing:-.01em;color:var(--ink);background:var(--glass);
-  box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--rule);transition:transform var(--dur-2) var(--soft-spring), background-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease)}
-.btn:hover{background:var(--glass-hi);transform:translateY(-1px);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--rule-strong), 0 8px 20px -12px color-mix(in oklab, var(--accent) 70%, transparent)}
+  box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--rule);transition:transform var(--dur-2) var(--soft-spring), background-color var(--dur-2) var(--ease)}
+.btn:hover{background:var(--glass-hi);transform:translateY(-1px);box-shadow:inset 0 1px 0 var(--edge), 0 0 0 1px var(--rule-strong)}
 .btn:active{transform:scale(.97);transition-duration:var(--dur-1)}
 .btn.primary{background:var(--accent-fill);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 10px 24px -14px var(--accent-fill)}
 .btn.primary:hover{background:color-mix(in oklab, var(--accent-fill) 88%, #fff)}
@@ -89,7 +89,7 @@ main{padding-top:24px}
 .tq-text{font-family:var(--f-display);font-size:clamp(1.05rem,2.2vw,1.22rem);font-weight:600;line-height:1.4;letter-spacing:-.01em}
 .opts{display:grid;gap:var(--sp-2)}
 .opt{display:flex;align-items:center;gap:var(--sp-3);text-align:left;border:0;border-radius:var(--r-md);padding:12px 16px;background:var(--card);box-shadow:var(--card-shadow);cursor:pointer;color:var(--ink);font:inherit;
-  transition:background-color var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease)}
+  transition:background-color var(--dur-1) var(--ease)}
 .opt:hover{background:var(--glass-hi)}
 .opt .key{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-mono);font-size:.82rem;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--rule-strong)}
 .opt[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent), var(--card-shadow);background:var(--accent-soft)}
@@ -126,7 +126,7 @@ main{padding-top:24px}
 .scale .mark{position:absolute;top:-8px;bottom:-8px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
 .doms{display:flex;flex-direction:column;gap:var(--sp-3)}
 .dom{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) 4.5em;gap:var(--sp-3);align-items:center}
-.dom .bar{height:8px;background:var(--rule);border-radius:var(--r-pill);overflow:hidden}.dom .bar i{display:block;height:100%;background:var(--accent);border-radius:var(--r-pill)}
+.dom .bar{height:8px;background:var(--rule);border-radius:var(--r-pill);overflow:hidden}.dom .bar i{display:block;height:100%;background:var(--accent);border-radius:var(--r-pill);width:100%;transform:translate3d(calc(var(--v,0%) - 100%),0,0)}
 .dom b{text-align:right}
 .row.center{justify-content:center}
 .review{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-3)}
@@ -190,7 +190,7 @@ main.wrap{width:100%;box-sizing:border-box}
 .mcq-label{font-family:var(--f-display);font-weight:600;font-size:.86rem;color:var(--muted)}
 .mcq-len{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-1);padding:4px;border-radius:var(--r-lg);background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule);width:100%}
 .mcq-len.five{grid-template-columns:repeat(5,minmax(0,1fr))}
-.mcq-len button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border:0;border-radius:var(--r-md);padding:8px;cursor:pointer;font:inherit;color:var(--ink);background:none;transition:background-color var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease),color var(--dur-2) var(--ease)}
+.mcq-len button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border:0;border-radius:var(--r-md);padding:8px;cursor:pointer;font:inherit;color:var(--ink);background:none;transition:background-color var(--dur-2) var(--ease),color var(--dur-2) var(--ease)}
 .mcq-len b{font:600 .98rem/1.15 var(--f-display);letter-spacing:-.02em}
 .mcq-len small{color:var(--muted);font-size:.76rem;transition:color var(--dur-2) var(--ease)}
 .mcq-len button[aria-checked="true"]{background:var(--accent-fill);color:#fff}.mcq-len button[aria-checked="true"] small{color:rgba(255,255,255,.85)}
@@ -221,7 +221,7 @@ main.wrap{width:100%;box-sizing:border-box}
 .exam-timer .xt-ring{display:none}
 @media (max-width:600px){.exam-timer{width:48.6px;padding:0;justify-content:center}.exam-timer .hm,.exam-timer .sec,.exam-timer>svg:not(.xt-ring){display:none}.exam-timer .mn{display:inline}.exam-timer b{font-size:.8rem}
   .exam-timer .xt-ring{display:block;position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}
-  .exam-timer .xt-track{fill:none;stroke:var(--hair);stroke-width:3}.exam-timer .xt-fill{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+  .exam-timer .xt-track{fill:none;stroke:var(--hair);stroke-width:3}.exam-timer .xt-fill{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
   .exam-timer.low .xt-fill{stroke:var(--bad)}}
 body:has(.rh-timer) .ask-fab,body:has(.rh-timer) .ask-panel{display:none!important}
 /* every card and question sits on frosted glass: the picture behind never runs through the text */

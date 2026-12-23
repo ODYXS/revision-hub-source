@@ -26,6 +26,7 @@ globalThis.fetch = async (url, opt) => {
   CALLS.push({ url: String(url), model: b.model, q, sys: b.messages[0].content, n: b.messages.length, params: Object.keys(b) });
   if (gemini && q.includes('GEMINIDOWN')) return new Response('{"error":{"message":"internal"}}', { status: 500 });
   if (b.messages[0].content.includes('RH-GRADE v1') || b.messages[0].content.includes('RH-EXAM v1')) return fakeGrade(q);
+  if (b.messages[0].content.includes('RH-SAY v1')) return fakeSay(b.messages[0].content, q);
   if (q.includes('BUSY')) return new Response('{"error":{"message":"rate"}}', { status: 429 });
   if (q.includes('FALLBACK') && (gemini || b.model === 'openai/gpt-oss-120b')) return new Response('{"error":{"message":"rate"}}', { status: 429 });
   if (q.includes('LATEX')) return new Response(JSON.stringify({ choices: [{ message: { content: 'Cost of the asset **excluding recoverable VAT** minus any residual value.\n\n- **Step 2 – Annual depreciation**\n\n\\[\n\\text{Annual Depreciation}= \\frac{\\text{Cost – Residual Value}}{\\text{Useful life (years)}}\n\\]\n\n- **Step 3 – Monthly depreciation**\n\n\\[\n\\text{Monthly Depreciation}= \\frac{\\text{Annual Depreciation}}{12}\n\\]\n\nInline: \\( 12{,}000 \\times 20\\% = 2{,}400 \\) and $$\\frac{12\\,000}{3} = 4\\,000$$ cost $5 only.' } }] }), { status: 200 });
@@ -50,6 +51,22 @@ function fakeGrade(q) {
     return { id, ideas, comment: 'Local preview: no AI key here, so this is a fixed test grading (the real site asks the AI).' };
   });
   return say('Here is the grading:\n' + JSON.stringify({ results }));
+}
+// Say it All (the system prompt starts RH-SAY v1): a section of the chapter counts as explained when the text has one long word of its title or two
+// of its notes. A pretend mark, not the real one. SAYBUSY, SAYBAD and SAYSLOW in the text try the failures and the wait.
+async function fakeSay(sys, q) {
+  const rep = c => new Response(JSON.stringify({ choices: [{ message: { content: c } }] }), { status: 200 });
+  if (q.includes('SAYBUSY')) return new Response('{}', { status: 429 });
+  if (q.includes('SAYBAD')) return rep('I cannot do that.');
+  await new Promise(r => setTimeout(r, q.includes('SAYSLOW') ? 6000 : 1300));
+  const low = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), long = s => [...new Set(low(s).split(/[^a-z]+/).filter(w => w.length >= 6))];
+  const fr = sys.includes('Write in French'), x = low(q), dir = path.join(ROOT, 'public', 'i18n');
+  const D = fr ? Object.assign({}, ...fs.readdirSync(dir).filter(f => /^fr-.*json$/.test(f)).map(f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')))) : {}, tr = s => D[s] || s;
+  const secs = sys.split('CHAPTER NOTES:')[1].split(/\n?## /).slice(1).map(s => { const i = s.indexOf('\n'); return { t: s.slice(0, i), x: s.slice(i) }; }).filter(s => s.t !== 'Overview');
+  const hit = secs.filter(s => long(s.t).some(w => x.includes(w)) || long(s.x).filter(w => x.includes(w)).length >= 2), miss = secs.filter(s => !hit.includes(s));
+  const wrong = /adds? up (all )?(the )?intermediate|additionne (tous )?les biens intermediaires/.test(x) ? [fr ? 'Le PIB compte les biens finaux, pas les biens intermédiaires.' : 'GDP counts final goods only, not intermediate goods.'] : [];
+  return rep(JSON.stringify({ score: Math.round(10 * hit.length / Math.max(1, secs.length)), summary: fr ? 'Aperçu local : note fictive, faite en comptant des mots. Le vrai site demande à l\'IA.' : 'Local preview: a pretend mark, made by counting words. The real site asks the AI.',
+    mastered: hit.slice(0, 4).map(s => tr(s.t)), missed: miss.slice(0, 4).map(s => tr(s.t)), corrections: wrong }));
 }
 process.env.REVIEWS_ADMIN_KEY = 'admin-key-123456';
 // the login service the functions ask: the real project when RH_AUTH_URL is set, else the stand-in below

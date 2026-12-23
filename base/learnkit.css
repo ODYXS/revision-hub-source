@@ -9,7 +9,7 @@
 .ltick[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:#fff}
 html.rh[data-mood="night"] .ltick[aria-pressed="true"]{color:#08170f}
 @media (prefers-reduced-motion:no-preference){
-  .ltick{transition:background var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease)}
+  .ltick{transition:background-color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease)}
   .ltick:active{transform:scale(.92)}
   .ltick.pop{animation:ltick-pop var(--dur-2) var(--spring)}   /* a small spring scale-up when a section is ticked */
   .ltick.pop svg{animation:ltick-pop var(--dur-2) var(--spring) 60ms backwards}
@@ -67,8 +67,8 @@ html.rh[data-mood="night"] .ltick[aria-pressed="true"]{color:#08170f}
 .cs-eqs dd{justify-content:flex-end;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .cs-eqs :is(dt,dd):is(:nth-child(1),:nth-child(2)){border-top:0}
 @media (prefers-reduced-motion:no-preference){
-  .cs-in{transition:grid-template-rows var(--dur-2) var(--ease),visibility 0s var(--dur-2)}.cs.open .cs-in{transition:grid-template-rows var(--dur-2) var(--ease),visibility 0s}
-  .cs-ch{transition:transform var(--dur-2) var(--ease)}.cs-go{transition:transform var(--dur-1) var(--spring),filter var(--dur-1) var(--ease)}
+  .cs.open .cs-pad{animation:rh-unfold var(--dur-2) var(--ease)}
+  .cs-ch{transition:transform var(--dur-2) var(--ease)}.cs-go{transition:transform var(--dur-1) var(--spring)}
 }
 @media (max-width:760px){.cs-pad{grid-template-columns:minmax(0,1fr)}.cs-go{padding-inline:var(--sp-3)}}
 @media (max-width:640px){.cs-more,.cs-go{flex:1 1 100%}.cs-ch{margin-left:auto}}   /* the button takes its own row, and fills it */

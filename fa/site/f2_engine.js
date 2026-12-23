@@ -95,7 +95,7 @@ function runner(cfg) {
   if (cfg.minutes) { tick(); timerId = setInterval(() => { left--; tick(); if (left <= 0) finish(); }, 1000); cleanup.push(() => clearInterval(timerId)); }
   const isRight = k => ans[k] != null && ans[k] === qs[k].a;
   function track(answered) {
-    if (qs.length > 60) return h('div', { class: 'bar' }, h('i', { style: `width:${pct(instant ? i : answered, qs.length)}%` }));
+    if (qs.length > 60) return h('div', { class: 'bar' }, h('i', { style: `--v:${pct(instant ? i : answered, qs.length)}%` }));
     return h('div', { class: 'track' }, qs.map((q, k) => {
       const st = ans[k] == null ? 'todo' : instant ? (isRight(k) ? 'ok' : 'no') : 'done';
       const name = `Question ${k + 1}` + (st === 'ok' ? ': right' : st === 'no' ? ': wrong' : st === 'done' ? ': answered' : '');

@@ -32,7 +32,7 @@
       if (on()) delete S.done[key(c, k)]; else S.done[key(c, k)] = 1;
       S.pct = stats(S, chapters).pct; save();
       b.setAttribute('aria-pressed', String(on()));
-      if (on()) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }   // the pop plays on a tick only, not on an untick or at rest
+      if (on()) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); if (c.sections.every((_, i) => S.done[key(c, i)])) document.dispatchEvent(new Event('rh:chapter')); }   // a chapter finished: the review card (fb/feedback.js) listens; the pop plays on a tick only, not on an untick or at rest
     });
     b.addEventListener('animationend', e => { if (e.target === b.firstChild) b.classList.remove('pop'); });   // the check's pop is the last to end
     return b;
@@ -102,6 +102,7 @@
       a.addEventListener('click', () => {
         a.download = say(o.course) + ' - ' + say('Cheat sheet') + '.pdf';
         fetch('/api/presence?download=' + o.id, { method: 'POST', keepalive: true }).catch(() => {});   // one more on the owner's count (acct/stats.mjs), nothing about the student
+        document.dispatchEvent(new Event('rh:sheet'));   // the review card (fb/feedback.js) listens
       });
       return a;
     };

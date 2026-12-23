@@ -3,6 +3,7 @@
 // secrets set on the host and never in the site files, and the optional GEMINI_MODEL and GROQ_MODEL (the call itself: groq.mjs).
 import { KB, ACCOUNTS, FR_KEYS } from './kb.mjs';
 import { chat, fail, foreign, json } from './groq.mjs';
+import { say } from './say.mjs';
 
 const MAX_Q = 500, MAX_HIST = 4, MAX_HIST_LEN = 900, CONTEXT_CHARS = 3400, TOP_K = 5, MAX_SEC_T = 160, MAX_SEC_X = 1400;
 
@@ -119,6 +120,7 @@ export async function ask(req, env) {
   if (foreign(req)) return fail(403, 'origin', 'Not allowed.');
   if (!env.GEMINI_API_KEY && !env.GROQ_API_KEY) return fail(500, 'config', 'The assistant is not set up yet: the GEMINI_API_KEY and GROQ_API_KEY secrets are missing on the host.');
   let body; try { body = await req.json(); } catch (e) { return fail(400, 'bad', 'Invalid request.'); }
+  if (body && body.mode === 'say_it_all') return say(body, env);   // the dock's Say it All: its own checks, prompt and answer
   const course = String(body && body.course || '');
   const question = String(body && body.question || '').trim();
   if (!Object.hasOwn(COURSES, course)) return fail(400, 'bad', 'Unknown course.');

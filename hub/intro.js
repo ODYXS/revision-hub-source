@@ -9,7 +9,7 @@
   let seen = false, handoff = false;
   try { seen = !!sessionStorage.getItem(KEY); handoff = !!sessionStorage.getItem('rh-enter-v1'); } catch (e) {}
   const conn = navigator.connection;
-  if (!force && (seen || handoff || navigator.webdriver || (location.hash && location.hash !== '#') ||
+  if (!force && (seen || handoff || navigator.webdriver || (location.hash && location.hash !== '#') || /[?&]review=1\b/.test(location.search) ||
       matchMedia('(prefers-reduced-motion: reduce)').matches || (conn && conn.saveData))) return;
   try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
   const ov = document.createElement('div'), v = document.createElement('video'), skip = document.createElement('button');

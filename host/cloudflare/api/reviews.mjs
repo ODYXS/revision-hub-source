@@ -3,17 +3,17 @@
 import { reviews } from '../_lib/reviews.mjs';
 import { daily, limit, reviewStore } from '../_lib/d1.mjs';
 
-const REVIEWS_DAY = 5;
+const REVIEWS_DAY = 40;
 
 export async function onRequest({ request, env }) {
-  // posting and deleting: at most 60 a minute per IP, and 5 new reviews a day from one address. Reading the list is not
+  // posting and deleting: at most 60 a minute per IP, and 40 new reviews a day from one address. Reading the list is not
   // counted: each count is a D1 write, and the hub reads the list on every visit
   if (request.method === 'GET') return reviews(request, env, reviewStore(env));
   const minute = await limit(env, request, 'reviews', 60);
   if (minute) return minute;
   if (request.method === 'POST') {
     const ip = request.headers.get('cf-connecting-ip') || '';
-    const day = await daily(env, 'reviews:' + ip, REVIEWS_DAY, { message: 'Five reviews a day from this connection is the limit. Try again tomorrow.' });
+    const day = await daily(env, 'reviews:' + ip, REVIEWS_DAY, { message: 'Forty reviews a day from this connection is the limit. Try again tomorrow.' });
     if (day) return day;
   }
   return reviews(request, env, reviewStore(env));

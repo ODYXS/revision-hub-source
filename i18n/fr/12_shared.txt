@@ -31,12 +31,13 @@ Number formats and conditional formatting||Formats de nombre et mise en forme co
 Sorting, filters and tables||Tris, filtres et tableaux
 Charts and pivot tables||Graphiques et tableaux croisés dynamiques
 Enter Training||Commencer l'entraînement
-TOSA is a certification by Isograd. This is independent practice, not an official TOSA test.||Le TOSA est une certification d'Isograd. Cet entraînement est indépendant : ce n'est pas un test TOSA officiel.
+TOSA is a certification by Isograd. This is independent practice, not an official TOSA test.||Le TOSA est une certification d'Isograd. Cet entraînement est indépendant : ce n'est pas un test TOSA officiel.
 Cases||Cas
 Exam||Examen
 cases done||cas faits
 best||meilleur score
 Next question||Question suivante
+Next chapter||Chapitre suivant
 GDP||PIB
 France||France
 GDP per capita||PIB par habitant
