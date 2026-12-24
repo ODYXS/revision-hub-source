@@ -504,6 +504,10 @@ html.rh .rh-pn-x svg{width:var(--ic-md);height:var(--ic-md);fill:none;stroke:cur
 /* No default tap highlight on touch (16 December 2026): the property is inherited, so one rule on the root covers every link, button and
    clickable box. The site's own press feedback (lift, scale .97) and the visible keyboard focus ring are not touched. */
 html.rh{-webkit-tap-highlight-color:transparent}
+/* Reset progress on every Overview: nearly opaque glass, or its words are lost in the picture behind (24 December 2026) */
+html.rh[data-mood] .progress :is(.btn,.confirm){color:var(--ink);background:color-mix(in oklab,var(--solid) 90%,transparent);
+  box-shadow:inset 0 1px 0 var(--edge),0 0 0 1px color-mix(in oklab,var(--ink) 22%,transparent),var(--shadow-1)}
+html.rh[data-mood] .progress .btn{font-weight:600}
 /* UI-craft pass (21 December 2026): on phones the foot's pills, the top bar's pills and Reset progress can be pressed from 44 px
    (Apple HIG, WCAG 2.5.5); the top bar keeps its short-landscape size. */
 @media (max-width:700px){
@@ -615,7 +619,7 @@ html.rh div.cc.lg[data-view="dot"]:has(.cc-dot:focus-visible){outline:2.5px soli
 }
 /* the hub on a tablet or desktop: its middle column (the card, dock and Review & Contact) stays clear, the bar takes the free right side and stacks */
 @media (min-width:701px){
-  html.rh:has(#down){--ck-w:max(300px,min(560px,calc(50% - 172px)))}
+  html.rh:has(#down){--ck-w:min(560px,calc(50% - var(--btn-w,262px) / 2 - 28px))}   /* 28 = 16 from the edge and 12 of air: it never touches Review & Contact */
   html.rh:has(#down):not(:has(.stage.phone)) div.cc.lg[data-view="dot"]{border-radius:23px}   /* the resting button is as high as Review & Contact (46 px); its width stays its content's */
   html:has(#down):not(:has(.stage.phone)) .cc-dot{min-height:46px;height:46px;padding-block:0}
   html:has(#down) .cc-bar{grid-template-columns:minmax(0,1fr)}
@@ -629,6 +633,25 @@ html.rh:has(.stage.phone) div.cc.lg[data-view="dot"]{right:4px;width:var(--ck-s)
 html.rh:has(.stage.phone) div.cc.lg:not([data-view="dot"]){bottom:calc(var(--ck-row) + 58px)}
 html:has(.stage.phone) .cc-dot{padding:0;min-height:0;height:var(--ck-s);justify-content:center}
 html:has(.stage.phone) .cc-dot svg{width:16px;height:16px}
+/* the first question on the hub's main screen, on a phone or a tablet held upright: under the top bar, low and wide, so that Leave a review and Review & Contact stay free
+   (asked, 24 December 2026). Inside a view it goes back to the bottom */
+html.rh[data-view="hub"]:has(.stage.phone) div.cc.lg[data-view="bar"]{top:calc(max(14px,env(safe-area-inset-top,0px)) + 48px);bottom:auto}
+html[data-view="hub"]:has(.stage.phone) .cc-bar{padding:10px var(--sp-3)}
+html[data-view="hub"]:has(.stage.phone) .cc-bar .cc-msg{font-size:.82rem;line-height:1.35}
+html[data-view="hub"]:has(.stage.phone) .cc-bar .cc-actions{flex-wrap:nowrap}
+html[data-view="hub"]:has(.stage.phone) .cc-bar .cc-b{min-width:0;min-height:40px;padding:var(--sp-1) var(--sp-2);font-size:.82rem}
+/* a phone on its side: in the free right side, over the row that holds Review & Contact */
+html.rh[data-view="hub"]:has(.stage.short) div.cc.lg[data-view="bar"]{bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 60px);width:calc(50% - var(--btn-w,204px) / 2 - 28px)}
+html[data-view="hub"]:has(.stage.short) .cc-bar{padding:var(--sp-3);gap:var(--sp-2)}
+html[data-view="hub"]:has(.stage.short) .cc-bar .cc-msg{font-size:.82rem;line-height:1.35}
+html[data-view="hub"]:has(.stage.short) .cc-bar .cc-msg span+span{display:none}
+html[data-view="hub"]:has(.stage.short) .cc-bar .cc-actions{display:flex;flex-wrap:wrap}
+html[data-view="hub"]:has(.stage.short) .cc-bar .cc-b{min-height:36px;padding:var(--sp-1) var(--sp-2);font-size:.8rem}
+@media (min-width:701px) and (max-width:1100px) and (orientation:portrait){
+  html.rh[data-view="hub"]:has(#down) div.cc.lg[data-view="bar"]{top:calc(max(16px,env(safe-area-inset-top,0px)) + 56px);bottom:auto;left:0;right:0;margin-inline:auto;width:min(720px,calc(100% - 32px))}
+  html[data-view="hub"]:has(#down) .cc-bar{grid-template-columns:minmax(0,1fr) auto}
+  html[data-view="hub"]:has(#down) .cc-bar .cc-actions{flex-wrap:nowrap}
+}
 @media (max-width:600px){html.rh:has(.ask-fab){--ck-w:calc(100% - 88px);--ck-pw:calc(100% - 88px)}}
 
 /* the page foot (RH.shell) keeps room under its last row for the surface, so it never sits on the text */
@@ -2281,7 +2304,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="9d3c48f4c685" data-parts="core,pol">
+<script data-i18n data-ver="fbc459b11231" data-parts="core,pol">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -4436,7 +4459,7 @@ html.rh .ask-chips button:hover{background:var(--glass-hi);box-shadow:inset 0 0 
 html.rh .ask-form,html.rh .ask-foot{background:transparent}
 html.rh .ask-form{border-top-color:var(--hair)}
 html.rh .ask-form textarea{background:var(--solid);border-color:var(--hair)}
-html.rh .ask-form textarea:focus{outline-color:var(--ink)}
+html.rh .ask-form textarea:focus{outline:none;border-color:color-mix(in srgb,var(--accent) 75%,transparent);box-shadow:0 0 0 2.5px color-mix(in srgb,var(--accent) 22%,transparent)}   /* 75%: 3 to 1 against the field on every course, Night and Day */
 html.rh .ask-send{border-radius:var(--r-pill);padding:12px 16px;background:var(--accent-fill);color:#fff;font-family:var(--f-display);font-weight:600}
 @media (max-width:600px){html.rh .ask-fab{padding:13px}html.rh .ask-panel{border-radius:0;box-shadow:none;background:var(--room);-webkit-backdrop-filter:none;backdrop-filter:none}}
 /* opening and closing: the morph is in ask_client.js (a clip from the button's box to the panel's, as the cookie surface) */
@@ -5124,13 +5147,13 @@ html.rh .fb-rate .fb-row .fb-btn{flex:1 1 0;min-width:0;min-height:44px;padding-
    of its own, always in the left corner, the bar in the right one. Folded, it is a circle like the toolbox; its words come with the bar's. Tokens only; nothing moves at rest. The layers follow the site's own order: the bar (45) over the header (20), the
    panels (62) over the cookie surface (60), the dialogs (66) over all. */
 html.dk-on{--dk-h:48px;--z-dock:45;--z-dock-panel:62;--z-modal:66;--dk-b:max(16px,env(safe-area-inset-bottom,0px));--dk-clear:calc(var(--dk-b) + var(--dk-h) + var(--sp-3));
-  --dk-g:max(16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));scroll-padding-bottom:104px;--dk-glass:color-mix(in oklab,var(--room) 78%,transparent)}
+  --dk-g:max(16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));scroll-padding-bottom:104px;--dk-glass:color-mix(in oklab,var(--room) 78%,transparent);
+  --rim:inset 0 var(--bw) 0 var(--edge),inset 0 -1px 1px color-mix(in oklab,var(--edge) 35%,transparent),inset 0 0 0 1px var(--hair)}   /* the glass's own edge, for the bar, its two circles and the search bar */
 @media (min-width:768px){html.dk-on{--dk-b:max(20px,env(safe-area-inset-bottom,0px));--dk-g:max(20px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}}
 /* the bar keeps its open width; folding only slides the glass (dk-glass) to the right inside a clip, and slides what it holds back by as much. The clip's round
    right end and the glass's round left end make the pill at every moment. Its shadow and its right rim are drawn apart, since the clip would cut them */
 .dk{position:fixed;right:var(--dk-g);bottom:var(--dk-b);z-index:var(--z-dock);height:var(--dk-h);width:var(--dk-w,var(--dk-h));color:var(--ink);isolation:isolate;pointer-events:none}
 .dk-clip{position:absolute;inset:0;overflow:hidden;border-radius:calc(var(--dk-h) / 2)}
-.dk-clip{--rim:inset 0 var(--bw) 0 var(--edge),inset 0 -1px 1px color-mix(in oklab,var(--edge) 35%,transparent),inset 0 0 0 1px var(--hair)}
 .dk-glass{position:absolute;inset:0 -4px 0 0;overflow:hidden;border-radius:calc(var(--dk-h) / 2) 0 0 calc(var(--dk-h) / 2);pointer-events:auto;background:var(--dk-glass);
   -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);transform:translate3d(var(--dk-d,0px),0,0)}
 /* the glass's edge: dk-rim draws it up to the right end's middle, dk-cap from there. Once each: drawn twice, the folded circle had a brighter half */
@@ -5198,7 +5221,7 @@ html.rh.dk-on .ask-fab .ask-lbl{opacity:0;visibility:hidden}
 html.rh.dk-on .ask-fab[hidden]{display:inline-flex}   /* it stays under its open panel: a second press closes it */
 .ask-skin{position:absolute;top:0;left:0;bottom:0;width:var(--dk-f,100%);z-index:-2;pointer-events:none;--as-d:calc(var(--dk-h) - var(--dk-f,var(--dk-h)))}
 /* the bar's own way, mirrored: the skin keeps its open width, and the glass slides to the left inside a clip. No width moves */
-.as-clip{position:absolute;inset:0;overflow:hidden;border-radius:calc(var(--dk-h) / 2);--rim:inset 0 var(--bw) 0 var(--edge),inset 0 -1px 1px color-mix(in oklab,var(--edge) 35%,transparent),inset 0 0 0 1px var(--hair)}
+.as-clip{position:absolute;inset:0;overflow:hidden;border-radius:calc(var(--dk-h) / 2)}
 .as-glass{position:absolute;inset:0 0 0 -4px;border-radius:0 calc(var(--dk-h) / 2) calc(var(--dk-h) / 2) 0;background:var(--dk-glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);transform:translate3d(var(--as-d),0,0)}
 .as-rim{position:absolute;inset:0 0 0 calc(var(--dk-h) / 2);overflow:hidden}
 .as-rim i{position:absolute;inset:0 0 0 calc(-4px - var(--dk-h) / 2);border-radius:0 calc(var(--dk-h) / 2) calc(var(--dk-h) / 2) 0;box-shadow:var(--rim);transform:translate3d(var(--as-d),0,0)}
@@ -5210,7 +5233,7 @@ html.rh.dk-on .ask-fab[hidden]{display:inline-flex}   /* it stays under its open
 @media (max-width:767.98px){
   html.rh.dk-on .dk .ask-fab,html.rh.dk-on .dk .ask-fab:is(:hover,:active){position:absolute;inset:0 auto auto 0;margin:0;transform:none;background:none;box-shadow:none}
   .ask-skin{width:100%;border-radius:50%;background:var(--dk-glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
-    box-shadow:inset 0 var(--bw) 0 var(--edge),inset 0 -1px 1px color-mix(in oklab,var(--edge) 35%,transparent),inset 0 0 0 1px var(--hair),var(--shadow-2)}
+    box-shadow:var(--rim),var(--shadow-2)}
   .ask-skin>*{display:none}
   .dk-open .ask-skin{opacity:0;visibility:hidden}
   html.rh.dk-on .ask-fab.dk-open:focus-visible{outline-offset:-5px}
@@ -5402,14 +5425,14 @@ html.rh .dc-scr input:focus-visible{outline:none}   /* the whole screen shows th
 /* Search: a low bar over the tools, as macOS's Find. The course stays in reach behind it */
 .dk-pop.dk-find{width:min(420px,calc(100vw - 32px));max-height:none;overflow:visible;padding:var(--sp-1);display:block;border-radius:calc(var(--dk-h) / 2 + var(--sp-1))}
 .dk-pop.dk-find[hidden]{display:none}
-html.rh:has(.cc[data-view="bar"]) .dk-pop.dk-find{bottom:max(calc(var(--dk-clear) + var(--cc-room,0px) - var(--sp-2)),calc(var(--dk-kb,0px) + 8px))}   /* a first visit: over the cookies' question, whose buttons stay free */
 .dk-pop.dk-find::before{content:none}
 .fi-row{display:flex;align-items:center;height:44px;padding-left:var(--sp-3)}
 .fi-row svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .fi-in{flex:1;min-width:0;height:44px;padding:0 var(--sp-2);border:0;background:none;color:var(--ink);font:500 16px/1.2 var(--f-body);text-overflow:ellipsis}
 .fi-in::placeholder{color:var(--muted);opacity:1}
-html.rh .dk-find .fi-in:focus-visible{outline:none}
-.dk-find:focus-within{outline:2px solid color-mix(in oklab,var(--accent) 70%,transparent);outline-offset:-2px}
+html.rh.dk-on[data-mood] .dk-pop.dk-find{box-shadow:var(--rim),var(--shadow-2)}   /* the bar's own edge */
+html.rh .dk-find .fi-in:focus-visible{outline:none;caret-color:var(--accent)}
+.fi-row:has(.fi-in:focus)>svg{color:var(--accent)}   /* the field has the focus: its glass takes the course's colour, not a heavier edge */
 .fi-n{flex:none;padding:0 var(--sp-2);font:600 .85rem/1 var(--f-display);font-variant-numeric:tabular-nums;white-space:nowrap}
 .fi-n.no{color:var(--muted)}
 .fi-b{position:relative;flex:none;width:36px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:var(--r-pill);background:none;color:var(--ink);cursor:pointer;touch-action:manipulation}
@@ -5429,17 +5452,16 @@ html.dk-finding .fb-ask{visibility:hidden}
 /* Cookies: opened from the page's foot (.rh-cook); the first-visit question and the settings open over the bar */
 html.rh.dk-on div.cc.lg{left:auto;right:var(--dk-g);bottom:var(--dk-clear)}
 html.rh.dk-on div.cc.lg[data-view="dot"]{opacity:0;visibility:hidden;pointer-events:none}
+html.rh:is(.dk-pan,.dk-finding) div.cc.lg[data-view="bar"]{opacity:0;visibility:hidden;pointer-events:none}   /* a first visit: the question waits while a tool is open, and comes back after it */
 html.rh.dk-on{--ck-w:min(560px,calc(100% - 32px));--ck-pw:min(420px,calc(100% - 32px))}
 
-/* the page's foot is level with the bar's row, between the two round buttons once it is folded; open, from 768 px, it moves to the middle of what the bar leaves, or over the bar where that is too narrow */
+/* the page's foot is level with the bar's row, between the two round buttons once it is folded; it stays in the middle of the page (asked, 24 December 2026): the open bar may cover its right end. Only where the bar would reach past the middle does the foot stand above it (.dk-up) */
 html.dk-on{--ft:calc(var(--dk-g) + var(--dk-h) + var(--sp-1))}
 html.dk-on .rh-foot{padding-bottom:var(--dk-b)}
 @media (max-width:767.98px){html.rh.dk-on .rh-foot{--bar-h:var(--dk-h)}}   /* exactly the bar's height: the open bar covers it whole */
 @media (min-width:768px){
-  .rh-foot.dk-open:not(.dk-up){transform:translate3d(var(--dk-m,0),0,0)}
   html.dk-on .rh-foot.dk-open.dk-up{padding-bottom:calc(var(--dk-b) + var(--dk-h) + var(--sp-2))}
 }
-@media (min-width:768px) and (prefers-reduced-motion:no-preference){html:not(.dk-still) .rh-foot{transition:transform var(--dk-t) var(--dk-e)}}
 @media (min-width:600.02px){html.rh.dk-on .rh-foot .rh-foot-links{width:23rem;max-width:100%;flex-wrap:nowrap}html.rh.dk-on .rh-foot .rh-foot-links .pill{width:auto;flex:1 1 auto}html.rh.dk-on .rh-foot .rh-copy{width:23rem}}
 @media (max-width:600px){
   html.rh.dk-on .rh-foot{margin-inline:0;padding-inline:var(--ft);width:100%}
@@ -5695,7 +5717,7 @@ html.dk-on.rh-leave .dk{opacity:0;transition:opacity .38s var(--ease)}
       g = parseFloat(getComputedStyle(bar).right) || 16, room = root.clientWidth - 2 * g;
     inner.style.width = phone.matches ? (room - t) * .8 + 'px' : ''; inner.style.marginRight = phone.matches ? t * .4 + room * .1 + 'px' : '';   // a phone: four equal places, so that the six icons stand at the same distance from one another
     const full = phone.matches ? room : t + inner.offsetWidth;
-    if (pageFoot) { pageFoot.classList.toggle('dk-up', !phone.matches && room - f - full < 400); pageFoot.style.setProperty('--dk-m', phone.matches ? '0px' : (f - full) / 2 + 'px'); }   // the page's foot beside the open bar, or over it where there is no room (dock.css)
+    if (pageFoot) { pageFoot.classList.toggle('dk-up', !phone.matches && g + full > root.clientWidth / 2); }   // the page's foot never moves aside; it stands above an open bar that reaches past the middle of the page (dock.css)
     const key = [f, t, full].join(); if (key === was) return; was = key;
     still(); root.style.setProperty('--dk-w', full + 'px'); root.style.setProperty('--dk-d', full - t + 'px'); root.style.setProperty('--dk-f', f + 'px');
   }
@@ -5704,6 +5726,7 @@ html.dk-on.rh-leave .dk{opacity:0;transition:opacity .38s var(--ease)}
   let sT = 0, mT = 0;
   const still = () => { root.classList.add('dk-still'); cancelAnimationFrame(sT); sT = requestAnimationFrame(() => { sT = requestAnimationFrame(() => root.classList.remove('dk-still')); }); };
   const home = () => root.dataset.rhv === 'home';   // Overview: the toolbox stays folded (asked), whatever would open it; its button is there, not dimmed (asked)
+  const work = () => root.classList.contains('rh-run');   // an exercise under way: the bar starts folded, clear of the answers, and only the student opens it
   function fold(v) {   // v: true = open
     if (home()) v = false;
     if (v === open) return;
@@ -5954,7 +5977,7 @@ html.dk-on.rh-leave .dk{opacity:0;transition:opacity .38s var(--ease)}
      - after any change it waits 400 ms; the bounce at the top and at the end of the page counts for nothing;
      - pressed by hand, it stays as the student put it until 250 px in one direction or another view;
      - it never changes while a panel is open, a field has the focus or the keyboard is up; it does not open over a section's Ask AI field.
-     - on Overview it is always folded, on every screen (`home`).
+     - on Overview it is always folded, on every screen (`home`); an exercise under way starts with it folded, and it opens only by hand (`work`).
      From 768 px only the button folds and opens it, and the choice is kept on this device. */
   const DOWN = 70, UP = 110, TOP = 100, WAIT = 400, FREE = 250;
   let last = scrollY, run = 0, lock = false, tick2 = 0;
@@ -5969,18 +5992,18 @@ html.dk-on.rh-leave .dk{opacity:0;transition:opacity .38s var(--ease)}
     run = Math.sign(d) === Math.sign(run) ? run + d : d;
     if (lock) { if (Math.abs(run) < FREE) return; lock = false; }
     if (performance.now() - at < WAIT) return;
-    if (open && run >= DOWN) { fold(false); run = 0; } else if (!open && (run <= -UP || (d < 0 && y < TOP)) && !overField()) { fold(true); run = 0; }
+    if (open && run >= DOWN) { fold(false); run = 0; } else if (!open && !work() && (run <= -UP || (d < 0 && y < TOP)) && !overField()) { fold(true); run = 0; }
   };
   addEventListener('scroll', () => { if (phone.matches && !tick2) tick2 = requestAnimationFrame(follow); }, { passive: true });
   addEventListener('hashchange', () => { lock = false; run = 0; });
-  toggle.addEventListener('click', () => { if (home()) return; if (open) { hide(); closeAsk(); closeCook(); } fold(!open); lock = true; run = 0; if (!phone.matches) { st.shut = !open; save(); } });
-  const start = () => fold(phone.matches ? scrollY < TOP : !st.shut);
+  toggle.addEventListener('click', () => { if (home()) return; if (open) { hide(); closeAsk(); closeCook(); } fold(!open); lock = true; run = 0; if (!phone.matches && !work()) { st.shut = !open; save(); } });
+  const start = () => fold(!work() && (phone.matches ? scrollY < TOP : !st.shut));
   still(); start(); size();
-  let atHome = home(); name();
+  let atHome = home(), atWork = work(); name();
   new MutationObserver(() => {   // the tab has changed: folded on Overview, back as it would open on any other
-    if (home() === atHome) return; atHome = !atHome; lock = false; run = 0; name();
-    if (atHome) { hide(); fold(false); } else requestAnimationFrame(start);
-  }).observe(root, { attributes: true, attributeFilter: ['data-rhv'] });
+    if (home() === atHome && work() === atWork) return; atHome = home(); atWork = work(); lock = false; run = 0; name();
+    if (atHome || atWork) { hide(); fold(false); } else requestAnimationFrame(start);
+  }).observe(root, { attributes: true, attributeFilter: ['data-rhv', 'class'] });
   phone.addEventListener('change', () => { still(); seat(); start(); size(); }); wide.addEventListener('change', name);
   const watch = () => { const cc = document.querySelector('.cc'); if (cc) new MutationObserver(() => { if (cookOpen()) { hide(); closeAsk(); } mark(); }).observe(cc, { attributes: true, attributeFilter: ['data-view'] }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(watch, 0)); else watch();   // the cookie surface is made once the page is read

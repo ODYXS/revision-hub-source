@@ -506,6 +506,10 @@ html.rh .rh-pn-x svg{width:var(--ic-md);height:var(--ic-md);fill:none;stroke:cur
 /* No default tap highlight on touch (16 December 2026): the property is inherited, so one rule on the root covers every link, button and
    clickable box. The site's own press feedback (lift, scale .97) and the visible keyboard focus ring are not touched. */
 html.rh{-webkit-tap-highlight-color:transparent}
+/* Reset progress on every Overview: nearly opaque glass, or its words are lost in the picture behind (24 December 2026) */
+html.rh[data-mood] .progress :is(.btn,.confirm){color:var(--ink);background:color-mix(in oklab,var(--solid) 90%,transparent);
+  box-shadow:inset 0 1px 0 var(--edge),0 0 0 1px color-mix(in oklab,var(--ink) 22%,transparent),var(--shadow-1)}
+html.rh[data-mood] .progress .btn{font-weight:600}
 /* UI-craft pass (21 December 2026): on phones the foot's pills, the top bar's pills and Reset progress can be pressed from 44 px
    (Apple HIG, WCAG 2.5.5); the top bar keeps its short-landscape size. */
 @media (max-width:700px){
@@ -595,7 +599,7 @@ html.i18n-wait body{visibility:hidden}
 .lang-menu button[aria-checked="true"]::after{content:"✓"}
 @media (max-width:480px){.topbtns .lang-btn{padding:5px 8px}}
 </style>
-<script data-i18n data-ver="9d3c48f4c685" data-parts="core">
+<script data-i18n data-ver="fbc459b11231" data-parts="core">
 (() => {
   /* Translation: in French, every text of the page (interface and course content) is swapped for its translation from
      the dictionary (i18n/<lang>.json): exact sentences, and patterns with {0} {1}… for text built from numbers and names.
@@ -755,6 +759,7 @@ html.i18n-wait body{visibility:hidden}
           <ol class="pn-kids">
             <li class="pn small"><div class="pn-top"><span class="pn-v">v2.1.1</span><time datetime="2026-12-24" data-noi18n>24 Dec 2026</time></div><p>Leaving a review takes one star; the comment is optional</p></li>
             <li class="pn small"><div class="pn-top"><span class="pn-v">v2.1.2</span><time datetime="2026-12-24" data-noi18n>24 Dec 2026</time></div><p>Search a whole course from the bar at the bottom</p></li>
+            <li class="pn small"><div class="pn-top"><span class="pn-v">v2.1.3</span><time datetime="2026-12-24" data-noi18n>24 Dec 2026</time></div><p>The tools stay folded during exercises, clear of the answers</p></li>
           </ol></li>
         <li class="pn-g"><div class="pn big"><div class="pn-top"><span class="pn-v">v2.0</span><span class="pn-tag">Big update</span><time datetime="2026-12-21" data-noi18n>21 Dec 2026</time></div><h4>Track your revision</h4><ul><li>Tick each Learn section as read: your progress shows on the course and on the hub</li><li>Ask AI inside every Learn section</li><li>Weak spots: practise the questions you missed</li></ul></div>
           <ol class="pn-kids">

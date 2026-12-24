@@ -70,7 +70,7 @@
       g = parseFloat(getComputedStyle(bar).right) || 16, room = root.clientWidth - 2 * g;
     inner.style.width = phone.matches ? (room - t) * .8 + 'px' : ''; inner.style.marginRight = phone.matches ? t * .4 + room * .1 + 'px' : '';   // a phone: four equal places, so that the six icons stand at the same distance from one another
     const full = phone.matches ? room : t + inner.offsetWidth;
-    if (pageFoot) { pageFoot.classList.toggle('dk-up', !phone.matches && room - f - full < 400); pageFoot.style.setProperty('--dk-m', phone.matches ? '0px' : (f - full) / 2 + 'px'); }   // the page's foot beside the open bar, or over it where there is no room (dock.css)
+    if (pageFoot) { pageFoot.classList.toggle('dk-up', !phone.matches && g + full > root.clientWidth / 2); }   // the page's foot never moves aside; it stands above an open bar that reaches past the middle of the page (dock.css)
     const key = [f, t, full].join(); if (key === was) return; was = key;
     still(); root.style.setProperty('--dk-w', full + 'px'); root.style.setProperty('--dk-d', full - t + 'px'); root.style.setProperty('--dk-f', f + 'px');
   }
@@ -79,6 +79,7 @@
   let sT = 0, mT = 0;
   const still = () => { root.classList.add('dk-still'); cancelAnimationFrame(sT); sT = requestAnimationFrame(() => { sT = requestAnimationFrame(() => root.classList.remove('dk-still')); }); };
   const home = () => root.dataset.rhv === 'home';   // Overview: the toolbox stays folded (asked), whatever would open it; its button is there, not dimmed (asked)
+  const work = () => root.classList.contains('rh-run');   // an exercise under way: the bar starts folded, clear of the answers, and only the student opens it
   function fold(v) {   // v: true = open
     if (home()) v = false;
     if (v === open) return;
@@ -329,7 +330,7 @@
      - after any change it waits 400 ms; the bounce at the top and at the end of the page counts for nothing;
      - pressed by hand, it stays as the student put it until 250 px in one direction or another view;
      - it never changes while a panel is open, a field has the focus or the keyboard is up; it does not open over a section's Ask AI field.
-     - on Overview it is always folded, on every screen (`home`).
+     - on Overview it is always folded, on every screen (`home`); an exercise under way starts with it folded, and it opens only by hand (`work`).
      From 768 px only the button folds and opens it, and the choice is kept on this device. */
   const DOWN = 70, UP = 110, TOP = 100, WAIT = 400, FREE = 250;
   let last = scrollY, run = 0, lock = false, tick2 = 0;
@@ -344,18 +345,18 @@
     run = Math.sign(d) === Math.sign(run) ? run + d : d;
     if (lock) { if (Math.abs(run) < FREE) return; lock = false; }
     if (performance.now() - at < WAIT) return;
-    if (open && run >= DOWN) { fold(false); run = 0; } else if (!open && (run <= -UP || (d < 0 && y < TOP)) && !overField()) { fold(true); run = 0; }
+    if (open && run >= DOWN) { fold(false); run = 0; } else if (!open && !work() && (run <= -UP || (d < 0 && y < TOP)) && !overField()) { fold(true); run = 0; }
   };
   addEventListener('scroll', () => { if (phone.matches && !tick2) tick2 = requestAnimationFrame(follow); }, { passive: true });
   addEventListener('hashchange', () => { lock = false; run = 0; });
-  toggle.addEventListener('click', () => { if (home()) return; if (open) { hide(); closeAsk(); closeCook(); } fold(!open); lock = true; run = 0; if (!phone.matches) { st.shut = !open; save(); } });
-  const start = () => fold(phone.matches ? scrollY < TOP : !st.shut);
+  toggle.addEventListener('click', () => { if (home()) return; if (open) { hide(); closeAsk(); closeCook(); } fold(!open); lock = true; run = 0; if (!phone.matches && !work()) { st.shut = !open; save(); } });
+  const start = () => fold(!work() && (phone.matches ? scrollY < TOP : !st.shut));
   still(); start(); size();
-  let atHome = home(); name();
+  let atHome = home(), atWork = work(); name();
   new MutationObserver(() => {   // the tab has changed: folded on Overview, back as it would open on any other
-    if (home() === atHome) return; atHome = !atHome; lock = false; run = 0; name();
-    if (atHome) { hide(); fold(false); } else requestAnimationFrame(start);
-  }).observe(root, { attributes: true, attributeFilter: ['data-rhv'] });
+    if (home() === atHome && work() === atWork) return; atHome = home(); atWork = work(); lock = false; run = 0; name();
+    if (atHome || atWork) { hide(); fold(false); } else requestAnimationFrame(start);
+  }).observe(root, { attributes: true, attributeFilter: ['data-rhv', 'class'] });
   phone.addEventListener('change', () => { still(); seat(); start(); size(); }); wide.addEventListener('change', name);
   const watch = () => { const cc = document.querySelector('.cc'); if (cc) new MutationObserver(() => { if (cookOpen()) { hide(); closeAsk(); } mark(); }).observe(cc, { attributes: true, attributeFilter: ['data-view'] }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(watch, 0)); else watch();   // the cookie surface is made once the page is read

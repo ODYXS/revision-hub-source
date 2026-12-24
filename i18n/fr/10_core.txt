@@ -299,6 +299,7 @@ Study tools on every course||Des outils de révision sur chaque cours
 One bar at the bottom right: Ask AI, Say it All, a calculator and a Pomodoro timer||Une barre en bas à droite : l'IA, Say it All, une calculatrice et un minuteur Pomodoro
 Say it All: explain a chapter from memory, out loud or in writing, and see what you forgot||Say it All : explique un chapitre de mémoire, à voix haute ou par écrit, et vois ce que tu as oublié
 Search a whole course from the bar at the bottom||Cherche dans tout un cours depuis la barre du bas
+The tools stay folded during exercises, clear of the answers||Les outils restent repliés pendant les exercices, sans cacher les réponses
 Leaving a review takes one star; the comment is optional||Une étoile suffit pour laisser un avis ; le commentaire est facultatif
 Your rating||Ta note
 Poor||Médiocre

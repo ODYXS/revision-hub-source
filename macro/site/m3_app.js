@@ -45,7 +45,7 @@ const shell = RH.shell({ course: 'macro', color: '#d99a1e', hero: '#hero' });
 const VIEWS = {};
 function go(v) { if (location.hash.slice(1) === v) render(); else location.hash = v; }
 function render() {
-  let v = location.hash.slice(1); if (v === 'formulas') v = 'learn'; if (!VIEWS[v]) v = 'home';   // Formulas went into Learn (13 December 2026) window.scrollTo(0, 0);
+  let v = location.hash.slice(1); if (v === 'formulas') v = 'learn'; if (!VIEWS[v]) v = 'home'; window.scrollTo(0, 0);   // Formulas went into Learn (13 December 2026)
   const app = $('#app'); app.replaceChildren();
   const node = VIEWS[v](); node.classList.add('view'); app.append(node);
   shell.show(v, node);
